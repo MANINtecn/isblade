@@ -1471,7 +1471,7 @@
       "rec": 0.9,
       "size": 1.0,
       "altura": 2,
-      "css": "#ff5a3a",
+      "css": "#ffb040",
       "xp": 18,
       "armor": true,
       "modelo": "l2_zombie",
@@ -1587,47 +1587,68 @@
         }
       ]
     },
-    "l2_uoph": {
-      "name": "Uoph",
-      "hp": 260,
-      "dmg": 12,
-      "speed": 2.6,
-      "range": 1.8,
-      "wind": 0.6,
-      "rec": 1.0,
-      "size": 1.0,
-      "altura": 1,
-      "css": "#ffb040",
-      "xp": 10,
-      "armor": false,
-      "modelo": "l2_orc_fighter",
-      "l2": {
-        "id": 27059,
-        "nivel": 11,
-        "tipo": "Monster",
-        "aggro": 0
-      }
-    },
     "l2_kracha": {
       "name": "Kracha",
-      "hp": 260,
-      "dmg": 12,
-      "speed": 2.6,
-      "range": 1.8,
-      "wind": 0.6,
-      "rec": 1.0,
+      "hp": 2083,
+      "dmg": 20,
+      "speed": 3.4,
+      "range": 5.4,
+      "wind": 0.45,
+      "rec": 0.9,
       "size": 1.0,
-      "altura": 1,
+      "altura": 2,
       "css": "#ffb040",
       "xp": 10,
-      "armor": false,
+      "armor": true,
       "modelo": "l2_orc_archer",
       "l2": {
         "id": 27060,
         "nivel": 11,
         "tipo": "Monster",
         "aggro": 0
-      }
+      },
+      "agressivo": true,
+      "isMiniBoss": true,
+      "golpes": [
+        {
+          "id": "mordida",
+          "nome": "Mordida",
+          "k": "cone",
+          "rad": 8.0,
+          "half": 0.7,
+          "wind": 0.65,
+          "rec": 0.5,
+          "dist": 6.4,
+          "mul": 1,
+          "parry": true,
+          "peso": 3
+        },
+        {
+          "id": "investida",
+          "nome": "Investida",
+          "k": "rect",
+          "len": 17.6,
+          "w": 4.16,
+          "wind": 0.85,
+          "rec": 0.7,
+          "dist": 16.0,
+          "min": 4.8,
+          "mul": 1.5,
+          "avanca": 14.4,
+          "peso": 3
+        },
+        {
+          "id": "pisao",
+          "nome": "Tremor",
+          "k": "hex",
+          "rad": 9.6,
+          "wind": 1.05,
+          "rec": 0.8,
+          "dist": 8.0,
+          "mul": 1.7,
+          "peso": 2
+        }
+      ]
     }
   },
   "rooms": [

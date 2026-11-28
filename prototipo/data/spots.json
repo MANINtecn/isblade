@@ -681,5 +681,5 @@
     {"tipo": "l2_cursed_seer", "n": 1, "raio": 5, "agr": 0.7, "x": -209.1, "z": 273.6, "h": -24.36},
     {"tipo": "l2_lizardmen_leader_hellion", "n": 1, "raio": 6, "agr": 1, "x": -244.4, "z": 489.0, "h": -42.04, "chefe": true, "resp": 3600}
   ]},
-  "dion_inicio": {"_nota": "Canto dos iniciantes (Nv 1-19, mobs da Floresta Elfica do L2). FALTA O LUGAR: o dono vai escolher em Dion; depois preencher spots (x, z) e o chefinho (resp 180-300 s).", "tipos": ["l2_young_red_keltir", "l2_gray_wolf", "l2_goblin_raider", "l2_kaboo_orc_grunt", "l2_spore_fungus", "l2_kaboo_orc_fighter_leader", "l2_dryad_elder", "l2_hook_spider", "l2_lirein_elder"], "chefinho": null, "spots": []}
+  "dion_inicio": {"_nota": "Canto dos iniciantes (Nv 1-19, mobs da Floresta Elfica do L2) + 2 chefinhos (Kracha Nv 11 = inicio, Farakelsus Nv 20 = meio termo; volta 3-5 min). FALTA O LUGAR: o dono vai escolher em Dion; depois preencher spots (x, z).", "tipos": ["l2_young_red_keltir", "l2_gray_wolf", "l2_goblin_raider", "l2_kaboo_orc_grunt", "l2_spore_fungus", "l2_kaboo_orc_fighter_leader", "l2_dryad_elder", "l2_hook_spider", "l2_lirein_elder"], "chefinhos": [{"tipo": "l2_zombie_lord_farakelsus", "nivel": 20, "resp": 240}, {"tipo": "l2_kracha", "nivel": 11, "resp": 240}], "spots": []}
 }

@@ -15,7 +15,7 @@ TAB = json.load(open(os.path.join(PROTO, 'tools', 'blender_mobs', 'dion_l2_mobs.
 hpC = lambda L: 150 + 10 * L + 0.003 * L * L
 dmgC = lambda L: 5 + 0.65 * L + 0.0008 * L * L
 DISTANCIA = ('Ranger', 'Shaman', 'Eye', 'Watchman', 'Seer', 'Lirein')      # no L2 atacam de longe (arco/magia)
-CORES = {'dion': '#c8a070', 'inicio': '#8fd07a', 'chefe': '#ff5a3a', 'chefe_opcao': '#ffb040'}
+CORES = {'dion': '#c8a070', 'inicio': '#8fd07a', 'chefe': '#ff5a3a', 'chefinho': '#ffb040'}
 CHEFE_DION = 25170                                                             # Lizardmen Leader Hellion (Nv 38): lider dos Delu Lizardman (noroeste de Dion)
 
 def slug(s): return 'l2_' + re.sub(r'[^a-z0-9]+', '_', s.lower()).strip('_')
@@ -34,8 +34,10 @@ S = json.load(open(os.path.join(PROTO, 'data', 'spots.json'), encoding='utf8'))
 base_golpes = D['mobs']['chefe20_formiga']['golpes']
 tabela = P['mobsNivel'].setdefault('dion', {}); tabela.clear()
 tipo_de_id = {}
+for k_ in [k for k in D['mobs'] if k.startswith('l2_')]: del D['mobs'][k_]      # tira tipos l2_ que sairam da tabela (ex.: Uoph)
+TAB = [m for m in TAB if m['grupo'] != 'descartado']
 for m in TAB:
-    L = m['nv']; chefe = m['grupo'] in ('chefe', 'chefe_opcao') and m['tipo'] == 'RaidBoss'
+    L = m['nv']; chefe = m['grupo'] in ('chefe', 'chefinho')      # chefinhos do canto dos iniciantes (Kracha Nv 11 e Farakelsus Nv 20) tambem viram chefe
     mid = slug(m['nome']); tipo_de_id[m['id']] = mid
     longe = any(w in m['nome'] for w in DISTANCIA)
     t = {'name': m['nome'], 'hp': round(hpC(L) * (8 if chefe else 1)), 'dmg': round(dmgC(L) * (1.6 if chefe else 1)), 'speed': 3.4 if chefe else 2.6,
@@ -80,8 +82,8 @@ if ag:
     spots.append({'tipo': tipo_de_id[CHEFE_DION], 'n': 1, 'raio': 6, 'agr': 1, 'x': round(cx, 1), 'z': round(cz, 1), 'h': round(chao(cx, cz), 2), 'chefe': True, 'resp': 3600})
 S['dion_l2'] = {'_nota': 'Spawns REAIS do L2 no tile 20_22 (aCis spawnlist), agrupados em bolsoes; gerado por tools/dion/gerar_mobs_dion_l2.py. O servidor junta com os spots do GM (dados/dion_spots.json).', 'spots': spots}
 ini = [tipo_de_id[m['id']] for m in TAB if m['grupo'] == 'inicio']
-S['dion_inicio'] = {'_nota': 'Canto dos iniciantes (Nv 1-19, mobs da Floresta Elfica do L2). FALTA O LUGAR: o dono vai escolher em Dion; depois preencher spots (x, z) e o chefinho (resp 180-300 s).',
-                    'tipos': ini, 'chefinho': None, 'spots': []}
+S['dion_inicio'] = {'_nota': 'Canto dos iniciantes (Nv 1-19, mobs da Floresta Elfica do L2) + 2 chefinhos (Kracha Nv 11 = inicio, Farakelsus Nv 20 = meio termo; volta 3-5 min). FALTA O LUGAR: o dono vai escolher em Dion; depois preencher spots (x, z).',
+                    'tipos': ini, 'chefinhos': [{'tipo': tipo_de_id[m['id']], 'nivel': m['nv'], 'resp': 240} for m in TAB if m['grupo'] == 'chefinho'], 'spots': []}      # resp 240 s (3-5 min com a variacao do servidor)
 # ---- grava mantendo o formato de cada arquivo (CRLF; progressao e spots tem layout proprio: so os trechos novos entram como texto) ----
 def grava(nome, texto): open(os.path.join(PROTO, 'data', nome), 'wb').write(texto.replace('\r\n', '\n').replace('\n', '\r\n').encode('utf8'))
 grava('dungeon.json', json.dumps(D, indent=2, ensure_ascii=False) + '\n')
