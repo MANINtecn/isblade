@@ -476,7 +476,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/mago_fx.js?v=4"></script>
 <script src="js/mago_fx2.js?v=1"></script>
 <script src="js/clerigo_fx.js?v=9"></script>
-<script src="js/elemental_fx.js?v=7"></script>
+<script src="js/elemental_fx.js?v=8"></script>
 <script src="js/guerreiro_fx.js?v=28"></script>
 <script src="js/l2_cache.js?v=1"></script>
 <script src="js/remote_vis.js?v=3"></script>
@@ -486,7 +486,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/musica.js?v=2"></script>
 <script src="js/alvo_l2.js?v=30"></script>
 <script src="js/loja.js?v=6"></script>
-<script src="js/arma_grau.js?v=42"></script>
+<script src="js/arma_grau.js?v=43"></script>
 <script src="js/expedicao.js?v=5"></script>
 <script src="js/modo_camera.js?v=1"></script>
 <script src="js/inventario_ui.js?v=39"></script>
@@ -727,8 +727,8 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 import * as THREE from './lib/vendor.js';
 window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [assets-web] troca a origem pela entrega (meshopt + WebP/KTX2); regras em REGRAS_ASSETS_WEB.md */
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
-import { Guardiao } from './js/guardiao.js?v=41';
-import { Net } from './js/net.js?v=58';
+import { Guardiao } from './js/guardiao.js?v=42';
+import { Net } from './js/net.js?v=59';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -1322,6 +1322,9 @@ var SFX=(function(){
 
     getVol:function(){return vol;},isMuted:function(){return muted;},ready:function(){return !!ctx;},
 
+    addSons:function(o,baixar){Object.keys(o).forEach(function(k){var v=o[k];function pega(n){if(bufs[n]||!ctx||pega[n])return;pega[n]=1;fetch('assets/audio/'+n+'.wav').then(function(r){return r.arrayBuffer();}).then(function(ab){return ctx.decodeAudioData(ab);}).then(function(b){bufs[n]=b;}).catch(function(){});}
+      if(baixar)v.forEach(function(s){if(L2_SOUND_FILES.indexOf(s[0])<0)L2_SOUND_FILES.push(s[0]);pega(s[0]);});
+      R_[k]=function(){var ok=false;v.forEach(function(s){if(!bufs[s[0]])pega(s[0]);else ok=smp(s[0],s[1]||.6,s[2]||1,s[3]||0)||ok;});return ok;};});},/* [classes-l2] sons por skill vindos de data/armas/<classe>.json -> sons */
     names:function(){return Object.keys(R_);},samples:function(){return nSamples+'/'+(SAMPLE_FILES.length+BAIUM_SOUND_FILES.length+L2_SOUND_FILES.length+MU_SOUND_FILES.length);},dbg:function(){return {ctx:ctx,master:master};}
 
   };
@@ -2134,7 +2137,7 @@ var CLIPFILES=['idle','run','guard','block_hit','slash1','slash2','slash3','slas
 function getPlayerIdleClip(){
 
   if(vrm&&vrm.isL2){
-    if(WPN==='none'||WPN==='staff'||WPN==='book'||WPN==='elemental')return (vrm.clips['idle_hand'] ? 'idle_hand' : 'idle');
+    if(WPN==='none'||WPN==='staff'||WPN==='book'||L2CLS[WPN])return (vrm.clips['idle_hand'] ? 'idle_hand' : 'idle');
     /* >>> CLAUDE [guardiao] 2026-10-27 — parado do Guardiao: descanso (escudo de lado) ou guarda de combate */
     if(WPN==='shield'){var _gc=Guardiao.clipeLoco(WPN,vrm,'idle');if(_gc&&vrm.clips[_gc])return _gc;return 'idle';}
     /* <<< CLAUDE [guardiao] */
@@ -2486,11 +2489,13 @@ var GREADY={
 var FORCE_READY=/[?&]ready=1/.test(location.search);
 
 /* >>> CLAUDE [clerigo] 10/11/2026: Livro Astral (arma do Clerigo) na mao esquerda: desenho de js/clerigo_fx.js; o livro fica em pe e aberto para a frente no osso do escudo */
-function wpnCaster(){return WPN==='staff'||WPN==='book'||WPN==='elemental';}
+function wpnCaster(){return WPN==='staff'||WPN==='book'||!!L2CLS[WPN];}
 function souClerigo(){if(S&&S.classe==='clerico')return true;try{return localStorage.getItem('isblade.weapon')==='book';}catch(_){return false;}}
-function souElemental(){if(S&&S.classe==='elemental')return true;try{return localStorage.getItem('isblade.weapon')==='elemental';}catch(_){return false;}}/* [elemental] Mago Elemental: cajado do mago, skills do Sorcerer (data/armas/elemental.json) */
-function wpnDoItem(w){if(w==='staff'&&souElemental())return 'elemental';return (w==='staff'&&souClerigo())?'book':w;}/* [clerigo] usa os cajados do mago: o item e 'staff', o jeito de lutar (skills) e 'book' */
-function itemDaArma(w){return (w==='book'||w==='elemental')?'staff':w;}/* conjuradores: mesmas animacoes do cajado (idle, corrida, CastShort da raca) */
+var L2CLS={elemental:1,spellsinger:1,spellhowler:1,bishop:1};/* [classes-l2] classes do L2 com as skills nativas (id da classe = id das skills em data/armas) */
+function classeL2(){var c=S&&S.classe;if(c&&L2CLS[c])return c;try{var w=localStorage.getItem('isblade.weapon');if(L2CLS[w])return w;}catch(_){}return null;}
+function souElemental(){return !!classeL2();}/* [elemental] Mago Elemental: cajado do mago, skills do Sorcerer (data/armas/elemental.json) */
+function wpnDoItem(w){if(w==='staff'&&classeL2())return classeL2();return (w==='staff'&&souClerigo())?'book':w;}/* [clerigo] usa os cajados do mago: o item e 'staff', o jeito de lutar (skills) e 'book' */
+function itemDaArma(w){return (w==='book'||L2CLS[w])?'staff':w;}/* conjuradores: mesmas animacoes do cajado (idle, corrida, CastShort da raca) */
 function livroNoRig(rig,on){
   // [clerigo] Healer no L2 usa cajado na mao direita e NAO usa livro na mao esquerda
   if(!rig)return;
@@ -2504,7 +2509,7 @@ function livroNoRig(rig,on){
 }
 function poderSkill(s){if(!s||!s.niveis||!s.niveis.length)return s?s.dmg:0;var L=S.lvl||1,p=s.niveis[0][1];s.niveis.forEach(function(n){if(L>=n[0])p=n[1];});return p;}/* [skills-l2] poder do nivel da skill que o personagem tem (como no L2) */
 function elementalBasicoIni(id){/* [elemental] Aura Bolt: cada golpe do combo dispara uma esfera de aura (data/armas/elemental.json -> basico) */
-  var w=(DATA.armas.elemental&&DATA.armas.elemental.basico)||null,an=S.anim;if(!w||!w.proj||!an)return;var nv=w.niveis[id]||{};
+  var w=(DATA.armas[WPN]&&DATA.armas[WPN].basico)||null,an=S.anim;if(!w||!w.proj||!an)return;var nv=w.niveis[id]||{};
   an.skill={name:w.name||'Aura Bolt',range:w.range,proj:w.proj,css:w.css||'#c9a6ff',pose:w.som||'e_b',half:.3};an.clerB=1;an.dmg=Math.round(an.dmg*(nv.mul||1));
 }
 function clerigoBasicoIni(id){/* Lamina de Luz: cada golpe do combo dispara uma lamina (data/armas/book.json -> basico) */
@@ -2514,7 +2519,7 @@ function clerigoBasicoIni(id){/* Lamina de Luz: cada golpe do combo dispara uma 
 }
 /* <<< CLAUDE [clerigo] */
 function applyWeaponVis(rig){
-  if(GREADY.staff&&!GREADY.elemental)GREADY.elemental=GREADY.staff;/* [elemental] */
+  if(GREADY.staff)Object.keys(L2CLS).forEach(function(k){if(!GREADY[k])GREADY[k]=GREADY.staff;});/* [classes-l2] */
   if(GREADY.staff&&!GREADY.book)GREADY.book=GREADY.staff;livroNoRig(rig,false);/* [clerigo] sem livro */
 
   if(!rig)return;
@@ -3181,7 +3186,7 @@ function projRemoto(m){
 function projFim(pid){PROJ.forEach(function(p){if(p.pid===pid&&p.sk.proj&&!p.sk.proj.pierce){if(!p.fx)burst(p.x,1.3,p.z,8,0x8bc1ff,2);p.t=p.range+1;}});}
 /* [mago] skills 2 a 5: area com aviso, paralisia e zona de espinhos (efeitos em js/mago_fx2.js; numeros em data/armas/staff.json) */
 var ZONAS=[];
-function magoAreaFx(sk,al,dl){if(sk.fx&&window.ElementalFX&&ElementalFX.pronto){try{ElementalFX.area(sk.fx,al.x,al.z,dl,sk.area.raio,sk,S.px,S.pz);setTimeout(function(){SFX.play(sk.pose+'_boom');},dl*1000);}catch(_){}return;}/* [elemental] */if(sk.area&&sk.area.cura){try{ClerigoFX.glifo(al.x,al.z,dl,sk.area.raio,(sk.area.pulsos||4)*(sk.area.iv||1),sk.area.pulsos);SFX.play('c_s2_hit');}catch(_){}return;}/* [clerigo] */try{if(sk.pose==='m_s2')MagoFX2.meteoro(al.x,al.z,dl);else MagoFX2.coluna(al.x,al.z,dl,S.px,S.pz);}catch(_){}}
+function magoAreaFx(sk,al,dl){if(sk.fx&&window.ElementalFX&&ElementalFX.pronto){try{ElementalFX.area(sk.fx,al.x,al.z,dl,sk.area.raio,sk,S.px,S.pz);setTimeout(function(){SFX.play((sk.som||sk.pose)+'_boom');},dl*1000);}catch(_){}return;}/* [elemental] */if(sk.area&&sk.area.cura){try{ClerigoFX.glifo(al.x,al.z,dl,sk.area.raio,(sk.area.pulsos||4)*(sk.area.iv||1),sk.area.pulsos);SFX.play('c_s2_hit');}catch(_){}return;}/* [clerigo] */try{if(sk.pose==='m_s2')MagoFX2.meteoro(al.x,al.z,dl);else MagoFX2.coluna(al.x,al.z,dl,S.px,S.pz);}catch(_){}}
 function paralisaAlvo(x,z,sz,sk){try{var dur=sk.proj.paralisa||3,zn=sk.zona;MagoFX2.paralisia(x,z,1.8*(sz||1),dur);
   if(zn)setTimeout(function(){MagoFX2.zona(x,z,zn.raio,zn.dur,zn.tick);ZONAS.push({x:x,z:z,r:zn.raio,t:0,dur:zn.dur,tick:zn.tick,nx:0,dmg:zn.dmg,sk:Object.assign({},sk,{golpe:null,q:0})});},dur*1000);}catch(_){}}
 function zonasTick(dt){
@@ -3927,7 +3932,7 @@ function hexCss(c){return '#'+('000000'+c.toString(16)).slice(-6);}
 /* >>> CLAUDE [pvp-fx] efeito das skills dos OUTROS jogadores: o servidor avisa (atk) e cada cliente refaz a explosao na posicao do atacante, trocando S por instantes */
 var REMOTEFX=false;
 function skillFxRemoto(e,i,f,m){
-  var w=DATA.armas&&DATA.armas[e.arma],sk=w&&w.skills&&w.skills[i];if(!sk||!sk.pose)return;var Q=m&&m._q;if(window.RemoteVis&&!Q){try{RemoteVis.aviso(e,sk,f);}catch(_){}if(!RemoteVis.cota())return;}/* [vis-remota] marca no chao sempre; enfeite com cota */if(/^w_[sn]/.test(sk.pose)&&window.GuerreiroFX){if(sk.pose!=='w_s5'&&!Q){try{GuerreiroFX.remoto(sk.pose,{x:e.x,z:e.z,f:f});}catch(_){}}return;}/* [guerreiro] */if(sk.suporte)return;/* [clerigo] efeito vem do aviso sup */if(sk.fx&&window.ElementalFX&&ElementalFX.pronto){try{if(sk.area&&m&&m.x!==undefined){ElementalFX.area(sk.fx,m.x,m.z,m.d||sk.area.delay,sk.area.raio,sk,e.x,e.z);setTimeout(function(){SFX.play(sk.pose+'_boom');},(m.d||sk.area.delay)*1000);}else if(!sk.area)ElementalFX.swing(sk.fx,e.x,e.z,f,sk);}catch(_){}return;}/* [elemental] */if(sk.taunt&&DG.grp==='host')tauntAplica(e.id,e.x,e.z,sk.range||10);/* [ameaca] Guardiao do grupo provocou */if(sk.proj&&sk.proj.visual)return;if(sk.area&&sk.area.cura&&m&&m.x!==undefined){try{ClerigoFX.glifo(m.x,m.z,m.d||sk.area.delay,sk.area.raio,(sk.area.pulsos||4)*(sk.area.iv||1),sk.area.pulsos);}catch(_){}return;}/* [clerigo] */if(sk.area&&m&&m.x!==undefined){try{if(sk.pose==='m_s2')MagoFX2.meteoro(m.x,m.z,m.d||sk.area.delay);else MagoFX2.coluna(m.x,m.z,m.d||sk.area.delay,e.x,e.z);}catch(_){}return;}
+  var w=DATA.armas&&DATA.armas[e.arma],sk=w&&w.skills&&w.skills[i];if(!sk||!sk.pose)return;var Q=m&&m._q;if(window.RemoteVis&&!Q){try{RemoteVis.aviso(e,sk,f);}catch(_){}if(!RemoteVis.cota())return;}/* [vis-remota] marca no chao sempre; enfeite com cota */if(/^w_[sn]/.test(sk.pose)&&window.GuerreiroFX){if(sk.pose!=='w_s5'&&!Q){try{GuerreiroFX.remoto(sk.pose,{x:e.x,z:e.z,f:f});}catch(_){}}return;}/* [guerreiro] */if(sk.suporte)return;/* [clerigo] efeito vem do aviso sup */if(sk.fx&&window.ElementalFX&&ElementalFX.pronto){try{if(sk.area&&m&&m.x!==undefined){ElementalFX.area(sk.fx,m.x,m.z,m.d||sk.area.delay,sk.area.raio,sk,e.x,e.z);setTimeout(function(){SFX.play((sk.som||sk.pose)+'_boom');},(m.d||sk.area.delay)*1000);}else if(!sk.area)ElementalFX.swing(sk.fx,e.x,e.z,f,sk);}catch(_){}return;}/* [elemental] */if(sk.taunt&&DG.grp==='host')tauntAplica(e.id,e.x,e.z,sk.range||10);/* [ameaca] Guardiao do grupo provocou */if(sk.proj&&sk.proj.visual)return;if(sk.area&&sk.area.cura&&m&&m.x!==undefined){try{ClerigoFX.glifo(m.x,m.z,m.d||sk.area.delay,sk.area.raio,(sk.area.pulsos||4)*(sk.area.iv||1),sk.area.pulsos);}catch(_){}return;}/* [clerigo] */if(sk.area&&m&&m.x!==undefined){try{if(sk.pose==='m_s2')MagoFX2.meteoro(m.x,m.z,m.d||sk.area.delay);else MagoFX2.coluna(m.x,m.z,m.d||sk.area.delay,e.x,e.z);}catch(_){}return;}
   if(!Q&&Math.hypot(e.x-S.px,e.z-S.pz)>80)return;
   var n=(sk.hits||[1]).length;
   for(var k=0;k<n;k++)(function(k){(Q?function(fn){fn();}:function(fn){setTimeout(fn,350+k*260);})(function(){
@@ -3982,7 +3987,7 @@ function skillSwingFx(an){
 
   if(!(an&&an.skill&&/^(w_[sn]|e_)/.test(an.skill.pose)))spark(S.px, 1.4, S.pz, 2.0, 0xcfe6ff, 0.25);
 
-  SFX.skill(an.skill.pose,'swing');if(!REMOTEFX)try{Voz.tocar('skill');}catch(_){}
+  SFX.skill(an.skill.som||an.skill.pose,'swing');if(!REMOTEFX)try{Voz.tocar('skill');}catch(_){}
 
   var sk=an.skill,f=fwd(S.face),px=S.px,pz=S.pz,col=parseInt(sk.css.slice(1),16),last=!an.part||an.part===an.parts;
   if(/^e_/.test(sk.pose)&&window.ElementalFX&&ElementalFX.pronto){try{if(sk.fx&&!sk.area)ElementalFX.swing(sk.fx,S.px,S.pz,S.face,sk);else ElementalFX.conjura(S.px,S.pz,!sk.fx);}catch(_){}return;}/* [elemental] chama do L2 em vez do brilho azul */
@@ -4280,7 +4285,7 @@ function perform(id,q){
   S.anim=mkAnim(id,dmg,sk,perfect,null);
   if(WPN==='staff'&&window.MagoFX&&MagoFX.basico&&S.anim.clipMode&&(id==='sweep'||id==='thrust'||id==='spin')&&vrm&&vrm.mCast)magoBasicoIni(id);/* [mago] */
   if(WPN==='book'&&S.anim&&S.anim.clipMode&&(id==='sweep'||id==='thrust'||id==='spin'))clerigoBasicoIni(id);/* [clerigo] */
-  if(WPN==='elemental'&&S.anim&&S.anim.clipMode&&(id==='sweep'||id==='thrust'||id==='spin'))elementalBasicoIni(id);/* [elemental] */
+  if(L2CLS[WPN]&&S.anim&&S.anim.clipMode&&(id==='sweep'||id==='thrust'||id==='spin'))elementalBasicoIni(id);/* [classes-l2] ataque padrao de projetil */
   /* >>> CLAUDE [guardiao] 2026-10-28 — efeitos de antes do golpe do ataque padrao (rastro, poeira) */ if(WPN==='shield')Guardiao.aoAtacar(S.anim); /* <<< CLAUDE [guardiao] */
 
   /* [hud-clean] aviso 'Combo interrompido' removido: poluia a tela */
@@ -4365,7 +4370,7 @@ function supChao(x,z,y){return 0;}
 var SUP={escudo:null,ccAte:0,preceAte:0,atk:0,def:0};window.__sup=function(){return SUP;};window.__alvoSup=function(sk){return alvoSuporte(sk);};/* depuracao dos testes */
 function posDe(id){if(window.Net&&id===Net.id)return {x:S.px,y:supChao(S.px,S.pz,S.py),z:S.pz};var o=window.Net&&Net.alvos().filter(function(q){return q.id===id;})[0];return o?{x:o.x,y:supChao(o.x,o.z),z:o.z}:null;}
 function alvoSuporte(sk){/* aliado na mira: o outro jogador mais alinhado com a frente, dentro do alcance; 0 = o proprio clerigo (o servidor confere) */
-  if(!sk||!sk.suporte||sk.suporte.tipo==='prece'||sk.suporte.tipo==='grito'||sk.suporte.tipo==='modo'||!window.Net)return 0;var b=0,bd=.5,rev=sk.suporte.tipo==='revive';
+  if(!sk||!sk.suporte||sk.suporte.tipo==='prece'||sk.suporte.tipo==='grito'||sk.suporte.tipo==='modo'||sk.suporte.tipo==='curagrupo'||(sk.suporte.tipo==='buffl2'&&sk.suporte.alvo==='grupo')||!window.Net)return 0;var b=0,bd=.5,rev=sk.suporte.tipo==='revive';
   Net.alvos().forEach(function(o){var caido=o.morto||o.hp<=0;if(rev?!caido:caido)return;/* Ressurreicao: so quem caiu */var dx=o.x-S.px,dz=o.z-S.pz,d=Math.hypot(dx,dz);if(d>(sk.range||14)+1||d<.3)return;var a=Math.abs(angDiff(S.face,Math.atan2(dx,dz)));if(a<bd){bd=a;b=o.id;}});return b;}
 function suporteRecebe(m){try{
   var eu=window.Net&&m.v===Net.id,now=performance.now()/1000;
@@ -4374,6 +4379,9 @@ function suporteRecebe(m){try{
     else{if(eu&&SUP.escudo){SUP.escudo.hp=m.hp;if(m.hp<=0)SUP.escudo=null;}ClerigoFX.escudoParte(m.v,m.max?m.hp/m.max:0);}
   }else if(m.k==='purifica'){
     if(eu){S.stun=0;SUP.ccAte=now+(m.dur||2);floatText('PURIFICADO','#fff6dc',22,'p');}ClerigoFX.purifica(function(){return posDe(m.v);},m.dur||2);SFX.play('c_s4_hit');
+  }else if(m.k==='buffl2'){/* [classes-l2] buff do L2 (Bishop): soma com os ativos; visual curto de luz em quem recebeu */
+    var Lb=m.l||[];if(window.Net&&Lb.indexOf(Net.id)>=0){var on=(SUP.preceAte||0)>now;SUP.atk=Math.max(on?SUP.atk||0:0,m.atk||0);SUP.def=Math.max(on?SUP.def||0:0,m.def||0);SUP.preceAte=Math.max(on?SUP.preceAte:0,now+(m.dur||1200));floatText((m.n||'BUFF').toUpperCase(),'#ffe9a8',22,'p');}
+    try{Lb.forEach(function(id){var q=posDe(id);if(q&&window.ElementalFX)ElementalFX.cura(q.x,q.z,false);});}catch(_){}
   }else if(m.k==='prece'){
     var L=m.l||[];if(window.Net&&L.indexOf(Net.id)>=0){SUP.preceAte=now+(m.dur||20);SUP.atk=m.atk||.15;SUP.def=m.def||.15;floatText('PRECE','#ffd977',22,'p');}
     ClerigoFX.prece(m.x,m.z,5,L.map(function(id){return function(){return posDe(id);};}),m.dur||20);SFX.play('c_s5_hit');
@@ -4512,7 +4520,7 @@ var soVisual=S.dead&&!MOBS.length&&!(an.skill&&(an.skill.proj||an.skill.area)&&!
 
   spark(hx,1.8,hz,big?3.6:2.2,tc,.38);burst(hx,1.8,hz,big?26:10,tc,big?4:2.4);
 
-  if(an.skill){SFX.skill(an.skill.pose,'hit');skillHitFx(an,S.ex,S.ez);}else{SFX.play(big?'hitBig':'hit');if(an.ss)SFX.play('soulshot_hit');}
+  if(an.skill){SFX.skill(an.skill.som||an.skill.pose,'hit');skillHitFx(an,S.ex,S.ez);}else{SFX.play(big?'hitBig':'hit');if(an.ss)SFX.play('soulshot_hit');}
   if(an.ss&&!an.skill){try{if(window.Brilho&&Brilho.soulshotImpacto)Brilho.soulshotImpacto();burst(hx,1.8,hz,18,wpnCaster()?0x38e1ff:0x52d4ff,3.5);spark(hx,1.8,hz,3.0,0xffffff,.25);}catch(_){}}
 
   if(an.sk){
@@ -5720,7 +5728,7 @@ function damageMob(m,dmg,an){
 
   spark(m.x,1.4*m.T.size,m.z,an.skill?3:2,0x8bc1ff,.3);burst(m.x,1.4*m.T.size,m.z,an.skill?18:8,0x8bc1ff,an.skill?3.5:2.2);
 
-  if(an.skill){SFX.skill(an.skill.pose,'hit');skillHitFx(an,m.x,m.z);}else{SFX.play('hit');if(an.ss)SFX.play('soulshot_hit');}
+  if(an.skill){SFX.skill(an.skill.som||an.skill.pose,'hit');skillHitFx(an,m.x,m.z);}else{SFX.play('hit');if(an.ss)SFX.play('soulshot_hit');}
   if(an.ss&&!an.skill){try{if(window.Brilho&&Brilho.soulshotImpacto)Brilho.soulshotImpacto();burst(m.x,1.4*m.T.size,m.z,18,wpnCaster()?0x38e1ff:0x52d4ff,3.5);spark(m.x,1.4*m.T.size,m.z,3.0,0xffffff,.25);}catch(_){}}
   try{if(m.hp>0)Voz.mob(m.type,'dmg',Math.hypot(m.x-S.px,m.z-S.pz));}catch(_){}/* [voz] gemido do monstro (L2) */
 
@@ -9768,7 +9776,7 @@ Guardiao.init({
 /* <<< CLAUDE [guardiao] */
 /* >>> CLAUDE [net] 2026-10-28 — liga o cliente de rede (multiplayer) ao jogo */
 try{MagoFX.init(THREE,scene);}catch(_){}/* [mago] efeitos da Shuriken de Vento */
-try{MagoFX2.init(THREE,scene);}catch(_){}try{ClerigoFX.init(THREE,scene);}catch(_){}try{ElementalFX.init(THREE,scene);}catch(_){}/* [elemental] */try{GuerreiroFX.init(THREE,scene);}catch(_){}try{RemoteVis.init(THREE,scene);}catch(_){}try{GuerreiroFX.preparar({renderer:renderer,camera:camera,scene:scene,rt:function(){if(BLOOM.on){bloomInit();return BLOOM.rt;}return null;},rig:function(){return WPN==='sword'?vrm:null;}});}catch(_){}/* [guerreiro] sobe texturas e compila os shaders dos efeitos antes da 1a skill *//* [guerreiro] *//* [clerigo] *//* [mago] skills 2 a 5 (js/mago_fx2.js) */
+try{MagoFX2.init(THREE,scene);}catch(_){}try{ClerigoFX.init(THREE,scene);}catch(_){}try{Object.keys(DATA.armas||{}).forEach(function(k){var w=DATA.armas[k];if(w&&w.sons)SFX.addSons(w.sons,k===WPN);});}catch(_){}/* [classes-l2] sons nativos de cada classe (so baixa os da sua) */try{ElementalFX.init(THREE,scene);}catch(_){}/* [elemental] */try{GuerreiroFX.init(THREE,scene);}catch(_){}try{RemoteVis.init(THREE,scene);}catch(_){}try{GuerreiroFX.preparar({renderer:renderer,camera:camera,scene:scene,rt:function(){if(BLOOM.on){bloomInit();return BLOOM.rt;}return null;},rig:function(){return WPN==='sword'?vrm:null;}});}catch(_){}/* [guerreiro] sobe texturas e compila os shaders dos efeitos antes da 1a skill *//* [guerreiro] *//* [clerigo] *//* [mago] skills 2 a 5 (js/mago_fx2.js) */
 try{PerfLog.init(renderer,scene,function(){var o={pg:'arena'};try{var st=Net.status();o.mapa=st.mapa;o.canal=st.canal;o.rem=st.remotos;}catch(e){}try{o.mobs=MOBS.length;}catch(e){}try{o.dg=!!DG.on;}catch(e){}try{o.boss=!!BOSS_ON;}catch(e){}return o;});}catch(_){}/* [perf] log de desempenho (so no aparelho; Config > LOG DE DESEMPENHO) */
 try{Chat.init({enviar:function(t,c){if(!Net.chat(t,c))Chat.sistema('Sem conexao com o servidor: a mensagem nao foi enviada.');}});}catch(_){}/* [chat] Enter abre; # = grupo */
 try{Loja.init({estado:lojaEstado,comprar:function(l,id,q){Net.loja('comprar',{loja:l,id:id,qtd:q});},vender:function(uid){Net.loja('vender',{uid:uid});},encantar:function(uid){Net.loja('encantar',{uid:uid});},arm:function(k,o){Net.arm(k,o);},desc:function(i){var b=baseOf(i.base),r=ITM.rarities[i.rar]||{};return {nome:b?b.name:i.base,cor:r.css,raridade:r.name};},usar:usarConsumivel,equip:function(id){var b=baseOf(id);if(!b||(b.weapon&&b.weapon!==WPN))return null;return {nome:b.name,slot:b.slot,grau:b.grau||'sem',tag:grauTag(b),stats:statTxt(b.stats),tipo:ITM.slots[b.slot],ico:window.InvUI?InvUI.icone(b,{tam:30}):''};}});}catch(_){}/* [loja] tecla H = pocao; [graus] equipamento a venda */
@@ -9778,7 +9786,7 @@ try{Musica.init({lugar:function(){var q=location.search;if(/[?&]go=pvp/.test(q))
 try{SomL2.ambiente('dungeon');}catch(_){}/* [ambiente-zonas] Torre do Baium e DGs: vento fundo, gotas, tremor ao longe */
 Net.init({
   suporte:suporteRecebe,alvoSuporte:alvoSuporte,/* [clerigo] fase 2 */
-  curaFx:function(m,x,z){if(m&&m.de&&window.ClerigoFX&&ClerigoFX.pronto)try{ClerigoFX.cura(x,z,(m.q|0)>=40);SFX.play('c_s1_hit');}catch(_){}},livroRemoto:function(r,on){livroNoRig(r,false);},/* [clerigo] sem livro */
+  curaFx:function(m,x,z){if(m&&m.fx==='l2'&&window.ElementalFX&&ElementalFX.pronto){try{ElementalFX.cura(x,z,(m.q|0)>=150);SFX.play('bp1_hit');}catch(_){}return;}/* [classes-l2] cura do Bishop */if(m&&m.de&&window.ClerigoFX&&ClerigoFX.pronto)try{ClerigoFX.cura(x,z,(m.q|0)>=40);SFX.play('c_s1_hit');}catch(_){}},livroRemoto:function(r,on){livroNoRig(r,false);},/* [clerigo] sem livro */
   armaRemota:function(rig,b){try{ArmaGrau.aplica(rig,b?baseOf(b):null,attachL2Item);}catch(_){}},/* [graus] arma do grau nos outros jogadores */
   ms:mobSrvSnap,mdmg:mobSrvDano,mtiro:mobSrvTiro,dgs:dgsRecebe,/* [mobs-servidor] [dg-servidor] */
   getY:function(){return Torre.on?Torre.y:undefined;},alturaRemota:function(y){return Torre.on?y-Torre.baseY:0;},chaoRemoto:function(x,z){return 0;},/* [mapas-multi] arena baium chao fixo em 0 */

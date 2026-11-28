@@ -14,12 +14,18 @@
   function rnd(a, b){ return a + (b - a) * alea(); }
   function leve(){ return !!(window.QUAL && (QUAL.nivel === 'baixa' || QUAL.touch)); }
   function kf(k, t){ if(t <= k[0][0]) return k[0][1]; for(var i = 1; i < k.length; i++) if(t <= k[i][0]){ var a = k[i - 1], b = k[i], u = (t - a[0]) / Math.max(1e-6, b[0] - a[0]); return a[1] + (b[1] - a[1]) * u; } return k[k.length - 1][1]; }
-  var FOGO = [[0.75, 0.12, 0.02], [1.0, 0.93, 0.62]], AURA = [[0.42, 0.12, 0.85], [0.92, 0.88, 1.0]], VENTO = [[0.35, 0.5, 0.75], [1.0, 1.0, 1.0]], FLASH = [[0.05, 0.5, 0.55], [0.85, 1.0, 1.0]];      /* VENTO = Aura Flare (icone branco-azulado), FLASH = Aura Flash (icone turquesa) */
+  var FOGO = [[0.75, 0.12, 0.02], [1.0, 0.93, 0.62]], AURA = [[0.42, 0.12, 0.85], [0.92, 0.88, 1.0]], VENTO = [[0.35, 0.5, 0.75], [1.0, 1.0, 1.0]], FLASH = [[0.05, 0.5, 0.55], [0.85, 1.0, 1.0]];
+  /* paletas dos outros magos do L2 (28/11: Spellsinger = agua/gelo, Spellhowler = vento/sombra, Bishop = luz de cura) */
+  var P = { fogo: FOGO, aura: AURA, vento: VENTO, flash: FLASH, agua: [[0.03, 0.22, 0.8], [0.7, 0.93, 1.0]], gelo: [[0.25, 0.55, 0.9], [0.95, 1.0, 1.0]], sol: [[1.0, 0.55, 0.08], [1.0, 1.0, 0.85]],
+    ventoverde: [[0.12, 0.5, 0.25], [0.85, 1.0, 0.85]], sombra: [[0.3, 0.04, 0.42], [0.9, 0.62, 1.0]], sangue: [[0.55, 0.02, 0.05], [1.0, 0.55, 0.55]], veneno: [[0.18, 0.45, 0.04], [0.8, 1.0, 0.45]], cura: [[0.45, 0.55, 0.12], [1.0, 1.0, 0.75]] };
+  E.P = P;      /* VENTO = Aura Flare (icone branco-azulado), FLASH = Aura Flash (icone turquesa) */
 
   E.init = function(THREE_, cena_){
     if(T) return; T = THREE_; cena = cena_;
     tex = new T.TextureLoader().load('assets/fx/elemental/chama_l2.jpg?v=1'); tex.wrapS = T.ClampToEdgeWrapping;
-    if(window.MagoFX2 && MagoFX2.cria){ MagoFX2.cria.aura_bolt = E.criarBolt; MagoFX2.cria.prominence_disco = E.criarDisco; MagoFX2.cria.sono = E.criarSono; }       /* projeteis por proj.visual (data/armas/elemental.json) */
+    if(window.MagoFX2 && MagoFX2.cria){ MagoFX2.cria.aura_bolt = E.criarBolt; MagoFX2.cria.prominence_disco = E.criarDisco; MagoFX2.cria.sono = E.criarSono;
+      Object.keys(ORBES).forEach(function(k){ MagoFX2.cria[k] = function(e){ return orbe(e, ORBES[k]); }; });
+      Object.keys(DISCOS).forEach(function(k){ MagoFX2.cria[k] = function(e){ var c = P[DISCOS[k]], d = disco(e || 1, c); return { group: d.group, update: function(dt){ d.tick(dt); }, impacto: function(p){ explosao(p.x, 1.0, p.z, 0.8, c); }, dispose: d.dispose }; }; }); }       /* projeteis por proj.visual (data/armas/elemental.json) */
     E.pronto = true;
   };
   E.tick = function(dt){ for(var i = vivos.length - 1; i >= 0; i--) if(vivos[i](dt)) vivos.splice(i, 1); };
@@ -84,6 +90,13 @@
   E.explosao = function(x, z, R){ explosao(x, 0, z, R || 1, FOGO); };
 
   /* ---------- clarao de conjuracao no mago (todas as skills) ---------- */
+  function conjuraCor(x, z, cores){ var L = []; clarao(L, 1.5, 0.9, 0, 0.28); for(var i = 0; i < (leve() ? 4 : 8); i++){ var a = rnd(0, 6.283); L.push({ p: [Math.cos(a) * 0.5, 0.4, Math.sin(a) * 0.5], v: [0, rnd(1.5, 3), 0], b: rnd(0, 0.12), l: rnd(0.3, 0.5), s: rnd(0.5, 0.8), g: 0.4 }); } efeito(x, 0, z, L, cores, 0.7); }
+  /* cura do L2 (Bishop): brilho dourado-verde sobe em volta de quem foi curado */
+  E.cura = function(x, z, grande){
+    if(!T || !cena) return; var L = [], n = leve() ? 8 : 16, i;
+    for(i = 0; i < n; i++){ var a = rnd(0, 6.283), r = rnd(0.2, 0.8); L.push({ p: [Math.cos(a) * r, rnd(0, 0.4), Math.sin(a) * r], v: [0, rnd(1.6, 3.4), 0], b: rnd(0, 0.35), l: rnd(0.5, 0.8), s: rnd(0.5, 0.9) * (grande ? 1.3 : 1), g: 0.4 }); }
+    clarao(L, 1.2, grande ? 1.8 : 1.2, 0, 0.3); efeito(x, 0, z, L, P.cura, 1.3, { k: 0.9 });
+  };
   E.conjura = function(x, z, aura){ var L = []; clarao(L, 1.5, 0.9, 0, 0.28); for(var i = 0; i < (leve() ? 4 : 8); i++){ var a = rnd(0, 6.283); L.push({ p: [Math.cos(a) * 0.5, 0.4, Math.sin(a) * 0.5], v: [0, rnd(1.5, 3), 0], b: rnd(0, 0.12), l: rnd(0.3, 0.5), s: rnd(0.5, 0.8), g: 0.4 }); } efeito(x, 0, z, L, aura ? AURA : FOGO, 0.7); };
 
   /* ---------- AURA BOLT (ataque padrao): esfera de aura lilas com chamas puxadas para tras ---------- */
@@ -98,6 +111,18 @@
       dispose: function(){ solta(raiz); me.geometry.dispose(); me.material.dispose(); } };
   };
 
+  /* ---------- ORBES (projeteis dos magos): esfera com chamas do L2 tingidas pela paleta; no acerto explode (ou sobe uma coluna) na mesma cor ---------- */
+  var ORBES = { energy_bolt: { c: 'sol', t: 0.8 }, hydro: { c: 'agua', t: 1.2, col: 1 }, gelo: { c: 'gelo', t: 1.0 }, sol: { c: 'sol', t: 1.5, col: 1 }, wind: { c: 'ventoverde', t: 0.9 },
+    sombra: { c: 'sombra', t: 1.5, col: 1 }, sangue: { c: 'sangue', t: 1.1 }, ventania: { c: 'ventoverde', t: 1.3 } };
+  function orbe(escala, o){
+    var cores = P[o.c], L = [], i; clarao(L, 0, 1.0 * o.t, 0, 0.2); L[0].g = 1;
+    for(i = 0; i < (leve() ? 6 : 12); i++){ var a = rnd(0, 6.283); L.push({ p: [Math.cos(a) * 0.12, Math.sin(a) * 0.12, 0], v: [Math.cos(a) * 0.4, Math.sin(a) * 0.4 + 0.3, -rnd(3, 6)], b: rnd(0, 0.3), l: rnd(0.22, 0.32), s: rnd(0.5, 0.85) * o.t, g: 0.35 }); }
+    var me = sistema(L, cores, { laco: true, k: 1.4 }), raiz = new T.Group(); raiz.add(me); raiz.scale.setScalar(escala || 1); var t = 0;
+    return { group: raiz, update: function(dt){ t += dt; me.material.uniforms.uT.value = t; },
+      impacto: function(p){ if(o.col) coluna(p.x, p.z, 0, 1.1 * o.t, cores); else explosao(p.x, 1.0, p.z, 0.6 * o.t, cores); },
+      dispose: function(){ solta(raiz); me.geometry.dispose(); me.material.dispose(); } };
+  }
+  var DISCOS = { aqua_swirl: 'agua', hurricane: 'ventoverde', twister: 'ventoverde' };
   /* ---------- SLEEP: esfera de sono lilas-azulada, lenta; no acerto, nuvenzinha de sono ---------- */
   E.criarSono = function(escala){
     var L = [], i; clarao(L, 0, 0.9, 0, 0.25); L[0].g = 1;
@@ -107,13 +132,14 @@
       impacto: function(p){ nuvemSono(p.x, p.z, 0.05, 1.6); }, dispose: function(){ solta(raiz); me.geometry.dispose(); me.material.dispose(); } };
   };
   /* ---------- PROMINENCE: aviso; no tempo T uma coluna de fogo sobe do chao e estoura ---------- */
-  function prominence(x, z, Tt, R){
-    aviso(x, z, R, Tt); var L = [], n = leve() ? 12 : 24, i, a, r;
+  function prominence(x, z, Tt, R, cores){ aviso(x, z, R, Tt, cores ? cores[1] : null); coluna(x, z, Tt, R, cores || FOGO); }
+  function coluna(x, z, Tt, R, cores){
+    var L = [], n = leve() ? 12 : 24, i, a, r;
     for(i = 0; i < n; i++){ a = rnd(0, 6.283); r = rnd(0, 0.55) * R; L.push({ p: [Math.cos(a) * r, rnd(0, 0.4), Math.sin(a) * r], v: [Math.cos(a) * 0.3, rnd(4.5, 9), Math.sin(a) * 0.3], b: Tt + rnd(0, 0.45), l: rnd(0.55, 0.85), s: rnd(1.3, 2.1) * R * 0.5, g: 1.25 }); }
     for(i = 0; i < (leve() ? 8 : 16); i++){ a = i / 16 * 6.283; L.push({ p: [Math.cos(a) * 0.3, 0.1, Math.sin(a) * 0.3], v: [Math.cos(a) * R * 3.2, 0.6, Math.sin(a) * R * 3.2], b: Tt, l: 0.4, s: 1.2 * R * 0.6, g: 1.4 }); }   /* onda no chao */
     for(i = 0; i < (leve() ? 8 : 18); i++){ a = rnd(0, 6.283); L.push({ p: [0, 1, 0], v: [Math.cos(a) * rnd(1, 4), rnd(6, 12), Math.sin(a) * rnd(1, 4)], b: Tt + rnd(0, 0.2), l: rnd(0.5, 0.8), s: rnd(0.15, 0.28), g: 0.3 }); }       /* fagulhas */
     clarao(L, 0.8, 1.7 * R * 0.6, Tt, 0.3);
-    efeito(x, 0, z, L, FOGO, Tt + 1.4, { grav: 7, k: 0.7 });
+    efeito(x, 0, z, L, cores, Tt + 1.4, { grav: 7, k: 0.7 });
   }
   /* ---------- RAIN OF FIRE: aviso; bolas de fogo caem do ceu dentro da area ---------- */
   function rainFire(x, z, Tt, R, ticks){
@@ -127,11 +153,11 @@
   }
   /* ---------- SLEEPING CLOUD: aviso lilas; nuvem de sono (chamas do L2 tingidas de lilas, lentas) cobre a area ---------- */
   var SONO = [[0.25, 0.1, 0.55], [0.75, 0.7, 1.0]];
-  function nuvemSono(x, z, Tt, R){
-    aviso(x, z, R, Tt, [0.55, 0.35, 1.0]); var L = [], n = leve() ? 14 : 28, i, a, r;
+  function nuvemSono(x, z, Tt, R, cores, dura){
+    aviso(x, z, R, Tt, cores ? cores[1] : [0.55, 0.35, 1.0]); var L = [], n = leve() ? 14 : 28, i, a, r;
     for(i = 0; i < n; i++){ a = rnd(0, 6.283); r = Math.sqrt(alea()) * R * 0.85; L.push({ p: [Math.cos(a) * r, rnd(0.1, 0.6), Math.sin(a) * r], v: [Math.cos(a) * 0.4, rnd(0.2, 0.7), Math.sin(a) * 0.4], b: Tt + rnd(0, 0.5), l: rnd(1.4, 2.0), s: rnd(2.0, 3.2), g: 1.4 }); }
     clarao(L, 0.6, 2.2, Tt, 0.3);
-    efeito(x, 0, z, L, SONO, Tt + 2.6, { k: 0.55 });
+    efeito(x, 0, z, L, cores || SONO, Tt + (dura || 2.6), { k: 0.55 });
   }
   E.area = function(fx, x, z, Tt, R, sk, cx, cz){
     if(!T || !cena) return; Tt = Math.max(0.15, Tt || 0.6); R = R || 2;
@@ -139,15 +165,17 @@
     if(fx === 'prominence') prominence(x, z, Tt, R);
     else if(fx === 'rain_fire') rainFire(x, z, Tt, R, sk && sk.area && sk.area.ticks);
     else if(fx === 'sleeping_cloud') nuvemSono(x, z, Tt, R);
+    else if(fx === 'flame_strike') prominence(x, z, Tt, R);
+    else if(fx === 'poison_cloud') nuvemSono(x, z, Tt, R, P.veneno, 3.2);
   };
   /* ---------- DISCO DE FOGO (Prominence e os discos do Blazing Circle): disco deitado que gira, espiral de fogo ---------- */
-  var FSD = 'uniform float uT; uniform float uK; varying vec2 vUv; void main(){ vec2 q = vUv * 2.0 - 1.0; float r = length(q), a = atan(q.y, q.x);' +
+  var FSD = 'uniform float uT; uniform float uK; uniform vec3 uA; uniform vec3 uB; varying vec2 vUv; void main(){ vec2 q = vUv * 2.0 - 1.0; float r = length(q), a = atan(q.y, q.x);' +
     ' float sp = 0.5 + 0.5 * sin(a * 5.0 - r * 10.0 + uT * 16.0); float corpo = (1.0 - smoothstep(0.72, 1.0, r)) * (0.3 + 0.7 * sp) * smoothstep(0.08, 0.3, r);' +
-    ' float nuc = exp(-r * r * 9.0); vec3 c = mix(vec3(0.85, 0.16, 0.02), vec3(1.0, 0.8, 0.45), clamp(sp * (1.0 - r) + nuc, 0.0, 1.0));' +
+    ' float nuc = exp(-r * r * 9.0); vec3 c = mix(uA, uB, clamp(sp * (1.0 - r) + nuc, 0.0, 1.0));' +
     ' gl_FragColor = vec4(c * (corpo * 1.5 + nuc * 1.4) * uK, 1.0); }';
-  function disco(escala){
+  function disco(escala, cores){ cores = cores || [[0.85, 0.16, 0.02], [1.0, 0.8, 0.45]];
     var raiz = new T.Group(), giro = new T.Group(); raiz.add(giro); raiz.scale.setScalar(escala || 1);
-    var md = new T.ShaderMaterial({ vertexShader: VSR, fragmentShader: FSD, transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, uniforms: { uT: { value: 0 }, uK: { value: 1 } } });
+    var md = new T.ShaderMaterial({ vertexShader: VSR, fragmentShader: FSD, transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, uniforms: { uT: { value: 0 }, uK: { value: 1 }, uA: { value: new T.Vector3().fromArray(cores[0]) }, uB: { value: new T.Vector3().fromArray(cores[1]) } } });
     var pl = new T.Mesh(new T.PlaneGeometry(2.2, 2.2), md); pl.rotation.x = -Math.PI / 2; pl.frustumCulled = false; pl.renderOrder = 5; giro.add(pl);
     var t = 0;      /* so o disco (dono 28/11: sem os foguinhos em cima) */
     return { group: raiz,
@@ -160,11 +188,11 @@
     return { group: d.group, update: function(dt){ d.tick(dt); }, impacto: function(p){ explosao(p.x, 1.0, p.z, 0.85, FOGO); }, dispose: d.dispose };
   };
   /* ---------- AURA FLARE: rajada curta de aura branca (como o icone) para a frente (alcance da skill) com clarao no fim ---------- */
-  function auraFlare(x, z, face, sk){
+  function auraFlare(x, z, face, sk, cores){
     var Rr = (sk && sk.range) || 4.5, dx = Math.sin(face), dz = Math.cos(face), L = [], n = leve() ? 10 : 20, i;
     for(i = 0; i < n; i++){ var sp = rnd(-0.35, 0.35), v = Rr / 0.4 * rnd(0.8, 1.05), cx = Math.sin(face + sp), cz = Math.cos(face + sp); L.push({ p: [dx * 0.6, 1.2 + rnd(-0.15, 0.15), dz * 0.6], v: [cx * v, rnd(-0.3, 0.8), cz * v], b: rnd(0, 0.12), l: 0.5, s: rnd(1.2, 1.9), g: 2.2 }); }
     clarao(L, 1.2, 1.0, 0, 0.18); L.push({ p: [dx * Rr * 0.85, 1.2, dz * Rr * 0.85], b: 0.3, l: 0.32, s: 2.6, g: 0.5, q: 1 });
-    efeito(x, 0, z, L, VENTO, 0.9, { k: 1.0 });
+    efeito(x, 0, z, L, cores || VENTO, 0.9, { k: 1.0 });
   }
   /* ---------- AURA FLASH: clarao de aura que estoura em volta do mago e empurra (onda turquesa-branca ate o raio, como o icone) ---------- */
   function auraFlash(x, z, R){
@@ -189,6 +217,8 @@
     if(!T || !cena) return; var R = (sk && sk.range) || 6;
     if(fx === 'aura_flare'){ auraFlare(x, z, face, sk); return; }
     if(fx === 'aura_flash'){ auraFlash(x, z, R); return; }
+    if(fx === 'aura_burn'){ auraFlare(x, z, face, sk, P.aura); return; }
+    if(sk && sk.cores && P[sk.cores]){ conjuraCor(x, z, P[sk.cores]); return; }
     E.conjura(x, z, fx === 'sleep');
   };
 })();

@@ -200,3 +200,14 @@ Vídeos de bastidores podem sair desde a semana 1; o convite para jogar fica par
   - Paperdoll anatômico no topo, grade 5x8 (40 slots com moldura oficial `inventory_outline.png`), abas Inventory/Quest e rodapé com Adena e botões de ação.
 - [x] **Extração de 37 Texturas Oficiais do L2 Interlude**:
   - Extraídas diretamente do cliente oficial (`l2ui.utx` e `L2UI_CH3.utx`).
+
+## 7. Classes do L2 com as skills nativas (decisão do dono, 28/11/2026)
+Regra: a skill do L2 vem idêntica (números do aCis por script, visual com a arte nativa, ícone e som do cliente); o diferencial é só a jogabilidade (na mira, sem target). Receita: `prototipo/tools/classes_l2/RECEITA_CLASSE_L2.md`.
+Sistema **em paralelo**: Guardião, Guerreiro, Mago e Clérigo atuais ficam como estão. Raça = só o visual. Cap inicial no **Nv 40** (skills e itens até o 40); a expansão até o 76 vem depois.
+- [x] **Sorcerer** (fogo) — 7 skills + Aura Bolt, números do L2, poder pelo nível.
+- [x] **Spellsinger** (água), **Spellhowler** (vento/sombra), **Bishop** (cura, Shield, Might, Resurrection) até o Nv 40 — `tools/classes_l2/montar_magos.py`. Teste: só conta admin.
+- [ ] **Fighter e Mystic** na criação (classe base Nv 1–19, skills do L2) e **escolha da classe no Nv 20** (status = molde do L2 daquele caminho, qualquer raça).
+- [ ] **4 tanks**, cada um com a sua identidade: Paladin, Dark Avenger, Temple Knight, Shillien Knight (até o Nv 40).
+- [ ] **Status do L2** (STR, DEX, CON, INT, WIT, MEN), velocidade de conjuração/ataque e crítico pelos status — mexe em todas as classes: plano e medição antes.
+- [ ] Mecânicas que faltam para skills do L2: lentidão (Slow), fraqueza a elemento (Surrender), refletir (Blazing/Freezing Skin), dano contínuo (veneno de 30 s), sono que quebra com dano, raiz (Dryad Root).
+- [ ] Depois: arqueiro, dagger, Orc Destroyer; expansão até o Nv 76.

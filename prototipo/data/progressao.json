@@ -139,10 +139,103 @@
       },
       "principal": "int",
       "danoAttr": "int"
+    },
+    "spellsinger": {
+      "nome": "Spellsinger",
+      "arma": "spellsinger",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "teste": "28/11/2026: classe teste do L2 ate o Nv 40 (data/armas/spellsinger.json, gerado por tools/classes_l2/montar_magos.py).",
+      "papel": "Elven Mystic do L2: agua (Hydro Blast, Frost Bolt, Aqua Swirl), sem target, na mira.",
+      "inicial": {
+        "for": 3,
+        "int": 20,
+        "agi": 9,
+        "vit": 8
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
+    "spellhowler": {
+      "nome": "Spellhowler",
+      "arma": "spellhowler",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "teste": "28/11/2026: classe teste do L2 ate o Nv 40 (data/armas/spellhowler.json, gerado por tools/classes_l2/montar_magos.py).",
+      "papel": "Dark Elf Mystic do L2: vento e sombra (Hurricane, Vampiric Claw, Twister), sem target, na mira.",
+      "inicial": {
+        "for": 3,
+        "int": 22,
+        "agi": 8,
+        "vit": 7
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
+    "bishop": {
+      "nome": "Bishop",
+      "arma": "bishop",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "teste": "28/11/2026: classe teste do L2 ate o Nv 40 (data/armas/bishop.json, gerado por tools/classes_l2/montar_magos.py).",
+      "papel": "Cleric do L2: cura (Greater Battle Heal, Greater Heal, Group Heal), Shield, Might e Resurrection.",
+      "inicial": {
+        "for": 4,
+        "int": 20,
+        "agi": 7,
+        "vit": 9
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
     }
   },
   "skillsNivel": {
     "_nota": "Nivel de personagem que libera cada slot de skill (0..5): 1, 5, 10, 20, 25 e 30. Fonte unica; `node tools/aplicar_niveis_skills.js` grava isso no campo `unlock` de data/armas/*.json.",
+    "spellsinger": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "6": 1
+    },
+    "spellhowler": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "6": 1
+    },
+    "bishop": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "6": 1
+    },
     "elemental": {
       "0": 1,
       "1": 1,

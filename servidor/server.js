@@ -214,7 +214,7 @@ function fimDuelo(c, perdedor, vencedor, motivo){
    DANO_L2=0 volta a formula antiga (dano fixo do JSON x PVP_MULT). */
 const Combate = require('./combate_l2.js'); Combate.carrega(RAIZ);
 const DANO_L2 = process.env.DANO_L2 !== '0';
-const CLASSE_DA_ARMA = { sword: 'guerreiro', shield: 'guardiao', staff: 'mago', book: 'clerico', elemental: 'elemental' };      /* [elemental] Mago Elemental: skills nativas do Sorcerer (data/armas/elemental.json) */
+const CLASSE_DA_ARMA = { sword: 'guerreiro', shield: 'guardiao', staff: 'mago', book: 'clerico', elemental: 'elemental', spellsinger: 'spellsinger', spellhowler: 'spellhowler', bishop: 'bishop' };      /* [elemental] Mago Elemental: skills nativas do Sorcerer (data/armas/elemental.json) */
 function fichaDe(J, t){
   if(J._ficha && t - J._fichaT < 4) return J._ficha;
   let f; try {
@@ -310,7 +310,7 @@ function curaJog(c, A, V, base, t){
   if(!V || V.morto || !(base > 0)) return; const it = A.pers ? (Prog.statsDe(A.pers).int | 0) : 18, q = Math.max(1, Math.round(base * (1 + Math.max(0, it - 18) / 100)));
   const antes = V.hp; V.hp = Math.min(V.pmax, V.hp + q);
   if(V !== A && abertoAqui(c, V) && (temFlag(V, t) || temKarma(V)) && !temKarma(A)) A.flagAte = Math.max(A.flagAte || 0, t + FLAG_S);
-  difunde(c, { t: 'cura', v: V.id, hp: V.hp, q: V.hp - antes, de: A.id });
+  difunde(c, { t: 'cura', v: V.id, hp: V.hp, q: V.hp - antes, de: A.id, fx: A.arma === 'bishop' ? 'l2' : undefined });      /* [classes-l2] visual da cura do L2 */
 }
 /* [clerigo] fase 2: skills de suporte. Alvo = aliado que o jogo mirou (m.al), se estiver perto; senao o proprio Clerigo. Ajudar quem esta em PvP flaga o Clerigo. */
 const fatorInt = A => 1 + Math.max(0, (A.pers ? (Prog.statsDe(A.pers).int | 0) : 18) - 18) / 100;
@@ -336,6 +336,14 @@ function suporteSkill(c, A, d, m, t){
   if(S.tipo === 'escudo'){
     const max = Math.round(V.pmax * (S.parte || .25) * fatorInt(A)); V.escudo = { hp: max, max, ate: t + (S.dur || 10) }; ajudaFlag(c, A, V, t);
     difunde(c, { t: 'sup', k: 'escudo', v: V.id, de: A.id, hp: max, max, dur: S.dur || 10, n: S.placas || 8 });
+  } else if(S.tipo === 'buffl2'){                                              /* [classes-l2] buff do L2 (Shield, Might...): soma com os outros buffs ativos; quem recebe segue o alvo da skill no L2 */
+    const R = (S.raio || 12) + .45, L = [];
+    for(const W of c.jog.values()){ if(S.alvo === 'grupo' ? (!aliado(W) || (W !== A && !(A.party && W.party === A.party)) || Math.hypot(W.x - A.x, W.z - A.z) > R) : W !== V) continue; const on = (W.preceAte || 0) > t;      /* alvo 'um' (TARGET_ONE do L2) = o aliado da mira ou o proprio; 'grupo' (TARGET_PARTY) = grupo perto */ W.preceAtk = Math.max(on ? W.preceAtk || 0 : 0, +S.atk || 0); W.preceDef = Math.max(on ? W.preceDef || 0 : 0, +S.def || 0); W.preceAte = Math.max(on ? W.preceAte : 0, t + (S.dur || 1200)); ajudaFlag(c, A, W, t); L.push(W.id); }
+    difunde(c, { t: 'sup', k: 'buffl2', de: A.id, x: r2(A.x), z: r2(A.z), l: L, dur: S.dur || 1200, atk: +S.atk || 0, def: +S.def || 0, n: S.nome || '' });
+  } else if(S.tipo === 'cura'){                                                /* [classes-l2] Heal do L2: cura o aliado da mira (ou o proprio) */
+    curaJog(c, A, V, d.cura || 0, t);
+  } else if(S.tipo === 'curagrupo'){                                           /* [classes-l2] TARGET_PARTY do L2 (Group Heal): cura quem lanca + os membros do GRUPO ate o raio (skillRadius) em volta dele; sem grupo, so ele */
+    const R = (S.raio || 30) + .45; for(const W of c.jog.values()){ if(!aliado(W) || (W !== A && !(A.party && W.party === A.party)) || Math.hypot(W.x - A.x, W.z - A.z) > R) continue; curaJog(c, A, W, d.cura || 0, t); }
   } else if(S.tipo === 'purifica'){
     V.ccAte = t + (S.imune || 2); ajudaFlag(c, A, V, t);
     difunde(c, { t: 'sup', k: 'purifica', v: V.id, de: A.id, dur: S.imune || 2 });

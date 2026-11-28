@@ -427,7 +427,7 @@ function darKit(c, J, grauKey, targetId){
   const armaAtual = alvo.arma || (alvo.pers && alvo.pers.classe) || '';
   if(armaAtual.includes('clerigo') || armaAtual.includes('healer') || armaAtual === 'book') tipoArma = 'book';
   else if(armaAtual.includes('guardiao') || armaAtual.includes('tank') || armaAtual === 'shield' || inv.equip.shield) tipoArma = 'shield';
-  else if(armaAtual.includes('mago') || armaAtual.includes('magic') || armaAtual === 'staff' || armaAtual.includes('elemental')) tipoArma = 'staff';
+  else if(armaAtual.includes('mago') || armaAtual.includes('magic') || armaAtual === 'staff' || /elemental|spellsinger|spellhowler|bishop/.test(armaAtual)) tipoArma = 'staff';
 
   const wpnBase = kit.armas[tipoArma] || kit.armas.sword;
   const shdBase = (tipoArma === 'shield') ? (kit.armas.escudo || 'shield_guardian') : null;
