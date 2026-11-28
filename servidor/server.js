@@ -22,7 +22,7 @@ const SERVE_STATIC = process.env.STATIC !== '0', ORIGINS = (process.env.ORIGINS 
 if(ORIGINS.length) for(const o of ['https://jogar.l2ikarus.com']) if(!ORIGINS.includes(o)) ORIGINS.push(o);      /* [dominio] 17/11/2026: endereco novo do jogo sempre liberado (a lista do .bat da VPS nao precisa mudar) */
 const casa = (p, o) => { if(!p.includes('*')) return p === o; const [a, b] = p.split('*'); return !!o && o.startsWith(a) && o.endsWith(b) && o.length > a.length + b.length && !o.slice(a.length, o.length - b.length).includes('.'); };   /* um '*' vale um trecho sem ponto (um nivel de subdominio) */
 const origemOk = o => !ORIGINS.length || ORIGINS.some(p => casa(p, o));
-const Contas = require('./contas')({ dir: process.env.DATA_DIR || path.join(__dirname, 'dados'), origemOk });      /* cadastro rapido + salvamento na nuvem (contas.js) */
+const Contas = require('./contas')({ dir: process.env.DATA_DIR || path.join(__dirname, 'dados'), origemOk, ehAdminConta: c => Admins.ehAdmin(Admins.chaveDaConta(c)) });      /* [elemental] ehAdminConta: classe em teste so para admin */      /* cadastro rapido + salvamento na nuvem (contas.js) */
 const SiteDB = require('./site_db')({ dir: process.env.DATA_DIR || path.join(__dirname, 'dados'), jogadores: () => { try { return todosCanais().reduce((a, c) => a + c.jog.size, 0); } catch(e){ return 0; } } });      /* [site-db] substitui a API da VPS antiga do L2 */
 const AUTH = process.env.AUTH !== '0';                              /* MMO: so entra no mundo quem tem conta e personagem dela (AUTH=0 so para teste local sem conta) */
 const RAIZ = path.join(__dirname, '..', 'prototipo'), TICK = 1000 / 12, RESP_S = 4;
@@ -214,7 +214,7 @@ function fimDuelo(c, perdedor, vencedor, motivo){
    DANO_L2=0 volta a formula antiga (dano fixo do JSON x PVP_MULT). */
 const Combate = require('./combate_l2.js'); Combate.carrega(RAIZ);
 const DANO_L2 = process.env.DANO_L2 !== '0';
-const CLASSE_DA_ARMA = { sword: 'guerreiro', shield: 'guardiao', staff: 'mago', book: 'clerico' };
+const CLASSE_DA_ARMA = { sword: 'guerreiro', shield: 'guardiao', staff: 'mago', book: 'clerico', elemental: 'elemental' };      /* [elemental] Mago Elemental: skills nativas do Sorcerer (data/armas/elemental.json) */
 function fichaDe(J, t){
   if(J._ficha && t - J._fichaT < 4) return J._ficha;
   let f; try {

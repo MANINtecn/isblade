@@ -102,9 +102,9 @@ module.exports = function(opts){
       }
     } catch(e){}
   }
-  const NIVEL_MAX = 99, ARMA_CLASSE = { guardiao: 'shield', mago: 'staff', guerreiro: 'sword', clerico: 'staff' };   /* classe define a arma (data/progressao.json); [clerigo] cajado nativo L2 */
+  const NIVEL_MAX = 99, ARMA_CLASSE = { guardiao: 'shield', mago: 'staff', guerreiro: 'sword', clerico: 'staff', elemental: 'staff' };   /* classe define a arma (data/progressao.json); [clerigo] cajado nativo L2 */
 const nivelInicial = () => Math.max(1, Math.min(NIVEL_MAX, ((process.env.NIVEL_INICIAL || require('./progressao').dados().nivelInicial) | 0) || 1));   /* personagem novo nasce no nivel do tutorial (data/progressao.json -> nivelInicial) */
-  function classeDe(x){ if(ARMA_CLASSE[x.classe]) return x.classe; return x.weapon === 'shield' || x.weapon === 'swordshield' ? 'guardiao' : x.weapon === 'staff' ? 'mago' : x.weapon === 'book' ? 'clerico' : 'guerreiro'; }   /* personagens antigos: classe pela arma */
+  function classeDe(x){ if(ARMA_CLASSE[x.classe]) return x.classe; return x.weapon === 'shield' || x.weapon === 'swordshield' ? 'guardiao' : x.weapon === 'staff' ? 'mago' : x.weapon === 'book' ? 'clerico' : x.weapon === 'elemental' ? 'elemental' : 'guerreiro'; }   /* personagens antigos: classe pela arma */
   function limpaPers(x){
     const id = /^char_[A-Za-z0-9_]{1,40}$/.test(x.id) ? x.id : 'char_' + crypto.randomBytes(6).toString('hex'), tok = (v, d) => (/^[a-z0-9_]{1,30}$/.test(String(v || '')) ? String(v) : d);
     return { id, name: String(x.name).trim().slice(0, 16), race: tok(x.race, 'human_fighter'), charType: tok(x.charType, tok(x.race, 'human_fighter')), set: tok(x.set, 'starter'), weapon: ARMA_CLASSE[classeDe(x)], classe: classeDe(x),
@@ -218,6 +218,7 @@ const nivelInicial = () => Math.max(1, Math.min(NIVEL_MAX, ((process.env.NIVEL_I
           if(!NOME_RE.test(nome)) return resp(res, 400, { erro: 'Nome: 2 a 16 letras, numeros, espaco, _ ou -.' });
           if(c.pers.length >= PERS_MAX) return resp(res, 400, { erro: 'Limite de ' + PERS_MAX + ' personagens por conta.' });
           if(!nomeLivre(nome)) return resp(res, 409, { erro: 'Esse nome ja esta em uso. Escolha outro.' });
+          if(classeDe(b) === 'elemental' && !(opts.ehAdminConta && opts.ehAdminConta(c))) return resp(res, 403, { erro: 'Mago Elemental esta em teste: por enquanto so contas admin.' });      /* [elemental] 28/11/2026 classe teste */
           const novo = limpaPers(Object.assign({}, b, { id: '', name: nome, level: nivelInicial(), location: 'Dion', createdAt: new Date().toLocaleDateString('pt-BR') })); c.pers.push(novo); mexeu();
           return resp(res, 200, { pers: c.pers, char: novo, rev: c.dados.rev });
         }

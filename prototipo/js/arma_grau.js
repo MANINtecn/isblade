@@ -533,7 +533,7 @@
     }
 
     /* cajado do mago / healer na mao direita */
-    var isStaff = (w === 'staff' || w === 'book');
+    var isStaff = (w === 'staff' || w === 'book' || w === 'elemental');
     if(isStaff && url){
       if(!rig.stfL2){
         rig.stfL2 = attach(rig.root, 'Weapon_R_Bone', url, { isL2: true });

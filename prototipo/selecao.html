@@ -1258,6 +1258,7 @@ function updateHeroCard(){
   if(c.weapon === 'swordshield' || c.weapon === 'shield' || c.classe === 'guardiao') wLabel = '🛡️ Guardião · Espada & Escudo';
   else if(c.weapon === 'staff') wLabel = '🔮 Mago · Cajado';
   else if(c.weapon === 'book') wLabel = '✝️ Clérigo · Cajado Sagrado';
+  if(c.classe === 'elemental') wLabel = '🔥 Mago Elemental · Cajado (teste)';/* [elemental] */
   var elW = document.getElementById('gearWeapon'); if(elW) elW.textContent = wLabel;
 
   var sLabel = (c.charType === 'imperial' || c.set === 'imperial') ? '👑 Imperial Crusader S-Grade' : '🛡️ Traje Trainee de Iniciante';
@@ -1328,7 +1329,7 @@ window.enterGame = function(){
   localStorage.setItem('isblade.player_name', c.name);
   localStorage.setItem('isblade.char_type', c.charType || c.race);
   localStorage.setItem('isblade.char_race', c.race);
-  localStorage.setItem('isblade.weapon', (c.weapon === 'swordshield' || c.weapon === 'shield') ? 'shield' : (c.weapon === 'staff' ? 'staff' : (c.weapon === 'book' ? 'book' : 'sword'))/* classe */);
+  localStorage.setItem('isblade.weapon', c.classe === 'elemental' ? 'elemental' : (c.weapon === 'swordshield' || c.weapon === 'shield') ? 'shield' : (c.weapon === 'staff' ? 'staff' : (c.weapon === 'book' ? 'book' : 'sword'))/* classe */);
   localStorage.setItem('isblade.hair_style', c.hairStyle || 'both');
   localStorage.setItem('isblade.hair_color', c.hairColor || '#ffffff');
 
@@ -1566,7 +1567,7 @@ var L2_WPN_AXIS_FIX = Math.PI / 2;
 /* CLAUDE [lobby-arma]: previa da arma pela classe (mago e clerigo usam o cajado, como no jogo; resto = espada de 2 maos) */
 function modeloArmaLobby(c){
   var cls = c.classe || (c.weapon === 'staff' ? 'mago' : c.weapon === 'book' ? 'clerico' : (c.weapon === 'shield' || c.weapon === 'swordshield') ? 'guardiao' : '');
-  if(c.weapon === 'staff' || c.weapon === 'book' || cls === 'mago' || cls === 'clerico') return 'assets/personagens/cedar_staff.glb';
+  if(c.weapon === 'staff' || c.weapon === 'book' || cls === 'mago' || cls === 'clerico' || cls === 'elemental') return 'assets/personagens/cedar_staff.glb';
   if(c.weapon === 'shield' || c.weapon === 'swordshield' || cls === 'guardiao') return 'assets/personagens/gladius.glb';
   return 'assets/personagens/twohanded_sword.glb';
 }
@@ -1733,7 +1734,7 @@ function loadCharacter3D(){
     var clip1H = clips['idle_1hs'] || clips['Wait_1HS'] || gltf.animations.find(function(a){ return /Wait_1HS/i.test(a.name); });
     var mainIdleClip = clips['idle'] || gltf.animations.find(function(a){ return a.name === 'idle' || /Wait_2HS/i.test(a.name); });
     var mainHandClip = clips['idle_hand'] || gltf.animations.find(function(a){ return a.name === 'idle_hand' || /Wait_Hand/i.test(a.name); });
-    var isCaster = (c.weapon === 'staff' || c.weapon === 'book' || c.classe === 'mago' || c.classe === 'clerico');
+    var isCaster = (c.weapon === 'staff' || c.weapon === 'book' || c.classe === 'mago' || c.classe === 'clerico' || c.classe === 'elemental');
     var is1H = (c.weapon === 'shield' || c.weapon === 'swordshield' || c.classe === 'guardiao');
     // Mago (staff), Clérigo (staff) e Guardião (1H+escudo) usam a postura oficial de 1 mão do Lineage 2 (Wait_1HS / idle_1hs), nunca a de espada 2 mãos (Wait_2HS)
     var clipToPlay = null;
@@ -1839,7 +1840,7 @@ function loadBackgroundCharacters3D(){
       var bClip1H = bClips['idle_1hs'] || bClips['Wait_1HS'] || gltf.animations.find(function(a){ return /Wait_1HS/i.test(a.name); });
       var bIdleClip = bClips['idle'] || gltf.animations.find(function(a){ return a.name === 'idle' || /Wait_2HS/i.test(a.name); });
       var bHandClip = bClips['idle_hand'] || gltf.animations.find(function(a){ return a.name === 'idle_hand' || /Wait_Hand/i.test(a.name); });
-      var isBgCaster = (c.weapon === 'staff' || c.weapon === 'book' || c.classe === 'mago' || c.classe === 'clerico');
+      var isBgCaster = (c.weapon === 'staff' || c.weapon === 'book' || c.classe === 'mago' || c.classe === 'clerico' || c.classe === 'elemental');
       var isBg1H = (c.weapon === 'shield' || c.weapon === 'swordshield' || c.classe === 'guardiao');
       var bClip = null;
       if(c.weapon === 'none'){

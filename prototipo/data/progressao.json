@@ -117,10 +117,37 @@
       },
       "principal": "int",
       "danoAttr": "int"
+    },
+    "elemental": {
+      "nome": "Mago Elemental",
+      "arma": "elemental",
+      "armaNome": "Cajado Elemental",
+      "disponivel": true,
+      "teste": "28/11/2026: classe teste com as skills NATIVAS do Sorcerer do L2 (data/armas/elemental.json). Status iniciais na proporcao do Sorcerer (INT 41, MEN 39, CON 27, STR 22, DEX 21).",
+      "papel": "Sorcerer do L2: fogo a distancia (Prominence, Blazing Circle, Rain of Fire), sem target, na mira.",
+      "inicial": {
+        "for": 4,
+        "int": 21,
+        "agi": 7,
+        "vit": 8
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
     }
   },
   "skillsNivel": {
     "_nota": "Nivel de personagem que libera cada slot de skill (0..5): 1, 5, 10, 20, 25 e 30. Fonte unica; `node tools/aplicar_niveis_skills.js` grava isso no campo `unlock` de data/armas/*.json.",
+    "elemental": {
+      "0": 1,
+      "1": 1,
+      "2": 1
+    },
     "guardiao": {
       "0": 1,
       "5": 5,

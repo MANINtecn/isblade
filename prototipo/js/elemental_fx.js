@@ -1,0 +1,135 @@
+/* Efeitos do MAGO ELEMENTAL (classe teste 28/11/2026: skills NATIVAS do Sorcerer do L2 refeitas sem target, na mira).
+   Base visual = a chama nativa do L2 (FX_E_T flame_a00..07 -> assets/fx/elemental/chama_l2.jpg, 8 quadros em tira, so o brilho).
+   Cada efeito e UM sistema de particulas (1 desenho por efeito): leve no celular.
+     Aura Bolt      (ataque padrao) -> ElementalFX.criarBolt(escala)          projetil {group, update, impacto, dispose} (ligado em MagoFX2.cria.aura_bolt)
+     Prominence     (skill 1)       -> ElementalFX.area('prominence', x, z, T, raio)   aviso no chao; no tempo T sobe a coluna de fogo
+     Blazing Circle (skill 2)       -> ElementalFX.swing('blazing_circle', x, z, face, sk)   anel de fogo que abre em volta do mago
+     Rain of Fire   (skill 3)       -> ElementalFX.area('rain_fire', x, z, T, raio)    aviso; bolas de fogo caem na area
+   Toda skill tem o clarao (Optical Lens Flare: nucleo losango + feixe anamorfico com falloff).
+   Uso: ElementalFX.init(THREE, cena); ElementalFX.tick(dt) todo quadro. */
+(function(){
+  var E = window.ElementalFX = { pronto: false };
+  var T, cena, tex = null, vivos = [], AL = 7;
+  function alea(){ AL = (AL * 16807) % 2147483647; return AL / 2147483647; }
+  function rnd(a, b){ return a + (b - a) * alea(); }
+  function leve(){ return !!(window.QUAL && (QUAL.nivel === 'baixa' || QUAL.touch)); }
+  function kf(k, t){ if(t <= k[0][0]) return k[0][1]; for(var i = 1; i < k.length; i++) if(t <= k[i][0]){ var a = k[i - 1], b = k[i], u = (t - a[0]) / Math.max(1e-6, b[0] - a[0]); return a[1] + (b[1] - a[1]) * u; } return k[k.length - 1][1]; }
+  var FOGO = [[0.75, 0.12, 0.02], [1.0, 0.93, 0.62]], AURA = [[0.42, 0.12, 0.85], [0.92, 0.88, 1.0]];
+
+  E.init = function(THREE_, cena_){
+    if(T) return; T = THREE_; cena = cena_;
+    tex = new T.TextureLoader().load('assets/fx/elemental/chama_l2.jpg?v=1'); tex.wrapS = T.ClampToEdgeWrapping;
+    if(window.MagoFX2 && MagoFX2.cria) MagoFX2.cria.aura_bolt = E.criarBolt;       /* projeteis por proj.visual (data/armas/elemental.json) */
+    E.pronto = true;
+  };
+  E.tick = function(dt){ for(var i = vivos.length - 1; i >= 0; i--) if(vivos[i](dt)) vivos.splice(i, 1); };
+
+  /* ---------- sistema de particulas: cada particula = quadrado virado para a camera ----------
+     p = posicao inicial, v = velocidade (m/s), b = nasce em (s), l = vida (s), s = tamanho (m), g = cresce (x no fim), q = 0 chama do L2 / 1 clarao (lens flare)
+     laco = repete (projetil). Cor = mistura de duas cores pelo brilho da chama (borda escura -> miolo claro). */
+  var VS = 'attribute vec3 aP; attribute vec3 aV; attribute vec4 aD; attribute vec2 aC; attribute float aQ; uniform float uT; uniform float uLaco; uniform float uGrav;' +
+    ' varying vec2 vUv; varying float vA; varying float vF; varying float vQ;' +
+    ' void main(){ float age = uT - aD.x; if(uLaco > 0.5) age = mod(age, aD.y); float u = age / aD.y; vQ = aQ;' +
+    '  if(age < 0.0 || u > 1.0){ gl_Position = vec4(2.0, 2.0, 2.0, 1.0); vA = 0.0; return; }' +
+    '  vec3 p = aP + aV * age; p.y -= 0.5 * uGrav * age * age * step(0.5, 1.0 - aQ);' +
+    '  float s = aD.z * mix(1.0, aD.w, u); vA = smoothstep(0.0, 0.12, u) * (1.0 - smoothstep(0.55, 1.0, u)); vF = floor(mod(aC.x * 7.0 + age * 18.0 + float(gl_VertexID / 4) * 3.0, 8.0));' +
+    '  vec4 mv = modelViewMatrix * vec4(p, 1.0); vec2 c = vec2(mod(float(gl_VertexID), 2.0), floor(mod(float(gl_VertexID), 4.0) / 2.0)); vUv = c;' +
+    '  mv.xy += (c - vec2(0.5, aQ > 0.5 ? 0.5 : 0.18)) * vec2(aQ > 0.5 ? s * 3.2 : s * 0.55, s); gl_Position = projectionMatrix * mv; }';
+  var FS = 'uniform sampler2D uTex; uniform vec3 uC1; uniform vec3 uC2; uniform float uK; varying vec2 vUv; varying float vA; varying float vF; varying float vQ;' +
+    ' void main(){ if(vA <= 0.0) discard; vec3 c;' +
+    '  if(vQ > 0.5){ vec2 q = (vUv - 0.5) * vec2(3.2, 2.0); float d = abs(q.x) * 1.6 + abs(q.y) * 1.6; float nuc = pow(max(0.0, 1.0 - d), 3.0);' +
+    '   float fx = exp(-q.y * q.y * 260.0) * pow(max(0.0, 1.0 - abs(q.x) / 1.6), 2.2); c = uC2 * (nuc * 1.6 + fx * 0.9) + uC1 * nuc * 0.6; }' +
+    '  else { float l = texture2D(uTex, vec2((vF + vUv.x) / 8.0, vUv.y)).r; c = mix(uC1, uC2, smoothstep(0.5, 1.0, l)) * l * l * 1.5; }' +
+    '  gl_FragColor = vec4(c * vA * uK, 1.0); }';
+  function sistema(lista, cores, opt){
+    opt = opt || {}; var n = lista.length, P = new Float32Array(n * 12), V = new Float32Array(n * 12), D = new Float32Array(n * 16), C = new Float32Array(n * 8), Q = new Float32Array(n * 4), idx = [], i, k;
+    for(i = 0; i < n; i++){ var q = lista[i], fr = alea();
+      for(k = 0; k < 4; k++){ var j = i * 4 + k; P.set(q.p, j * 3); V.set(q.v || [0, 0, 0], j * 3); D.set([q.b || 0, q.l, q.s, q.g == null ? 1 : q.g], j * 4); C.set([fr, 0], j * 2); Q[j] = q.q || 0; }
+      idx.push(i * 4, i * 4 + 1, i * 4 + 3, i * 4, i * 4 + 3, i * 4 + 2); }
+    var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('aP', new T.BufferAttribute(P, 3)); g.setAttribute('aV', new T.BufferAttribute(V, 3)); g.setAttribute('aD', new T.BufferAttribute(D, 4)); g.setAttribute('aC', new T.BufferAttribute(C, 2)); g.setAttribute('aQ', new T.BufferAttribute(Q, 1)); g.setIndex(idx);
+    var m = new T.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, transparent: true, depthWrite: false, blending: T.AdditiveBlending,
+      uniforms: { uT: { value: 0 }, uLaco: { value: opt.laco ? 1 : 0 }, uGrav: { value: opt.grav || 0 }, uTex: { value: tex }, uC1: { value: new T.Vector3().fromArray(cores[0]) }, uC2: { value: new T.Vector3().fromArray(cores[1]) }, uK: { value: opt.k || 1 } } });
+    var me = new T.Mesh(g, m); me.frustumCulled = false; me.renderOrder = 5; return me;
+  }
+  function solta(o){ var pa = o.parent; if(!pa) return; pa.remove(o); if(pa.userData && pa.userData.fxSup && pa.parent && !pa.children.length) pa.parent.remove(pa); }
+  function some(me){ solta(me); me.geometry.dispose(); me.material.dispose(); }
+  /* efeito solto no mundo: dura `dur`; upd(t) opcional */
+  function efeito(x, y, z, lista, cores, dur, opt, upd){
+    if(!T || !cena) return null; var me = sistema(lista, cores, opt); me.position.set(x, y, z); cena.add(me); var t = 0;
+    vivos.push(function(dt){ t += dt; me.material.uniforms.uT.value = t; if(upd) upd(t, me); if(t >= dur){ some(me); return true; } return false; }); return me;
+  }
+  function clarao(lista, y, s, b, l){ lista.push({ p: [0, y, 0], b: b || 0, l: l || 0.35, s: s, g: 0.6, q: 1 }); }
+
+  /* ---------- aviso no chao: anel fino com marcas (some no tempo T) ---------- */
+  var VSR = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
+  var FSR = 'uniform float uT; uniform float uD; uniform vec3 uC; varying vec2 vUv; void main(){ vec2 q = vUv * 2.0 - 1.0; float r = length(q), a = atan(q.y, q.x);' +
+    ' float anel = smoothstep(0.035, 0.0, abs(r - 0.94)) + 0.55 * smoothstep(0.02, 0.0, abs(r - 0.78)) * step(0.5, fract(a * 2.546 + uT * 0.6));' +
+    ' float enche = smoothstep(0.03, 0.0, abs(r - min(0.94, uT / uD * 0.94))) * 0.8 + (1.0 - smoothstep(0.0, 0.94, r)) * 0.12;' +
+    ' float k = (anel + enche) * (1.0 - smoothstep(uD, uD + 0.12, uT)); gl_FragColor = vec4(uC * k, 1.0); }';
+  function aviso(x, z, raio, Tt, cor){
+    if(!T || !cena) return; var m = new T.ShaderMaterial({ vertexShader: VSR, fragmentShader: FSR, transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide,
+      uniforms: { uT: { value: 0 }, uD: { value: Math.max(0.2, Tt) }, uC: { value: new T.Vector3().fromArray(cor || [1, 0.42, 0.08]) } } });
+    var me = new T.Mesh(new T.PlaneGeometry(raio * 2, raio * 2), m); me.rotation.x = -Math.PI / 2; me.position.set(x, 0.06, z); me.renderOrder = 4; cena.add(me); var t = 0;
+    vivos.push(function(dt){ t += dt; m.uniforms.uT.value = t; if(t > Tt + 0.15){ solta(me); me.geometry.dispose(); m.dispose(); return true; } return false; });
+  }
+
+  /* ---------- explosao de chamas do L2 (impactos) ---------- */
+  function explosao(x, y, z, R, cores, b0){
+    var L = [], n = leve() ? 9 : 18, i, a, v; b0 = b0 || 0;
+    for(i = 0; i < n; i++){ a = rnd(0, 6.283); v = rnd(0.6, 2.4) * R; L.push({ p: [Math.cos(a) * 0.2 * R, rnd(0, 0.3), Math.sin(a) * 0.2 * R], v: [Math.cos(a) * v, rnd(1.6, 4.2) * R, Math.sin(a) * v], b: b0 + rnd(0, 0.08), l: rnd(0.45, 0.8), s: rnd(1.1, 1.9) * R, g: 1.6 }); }
+    for(i = 0; i < (leve() ? 6 : 12); i++){ a = rnd(0, 6.283); v = rnd(3, 7) * R; L.push({ p: [0, 0.3, 0], v: [Math.cos(a) * v, rnd(2, 6), Math.sin(a) * v], b: b0, l: rnd(0.3, 0.55), s: rnd(0.18, 0.32), g: 0.3 }); }
+    clarao(L, 0.6 * R, 1.5 * R, b0, 0.25);
+    return efeito(x, y, z, L, cores, b0 + 0.9, { grav: 6, k: 0.75 });
+  }
+  E.explosao = function(x, z, R){ explosao(x, 0, z, R || 1, FOGO); };
+
+  /* ---------- clarao de conjuracao no mago (todas as skills) ---------- */
+  E.conjura = function(x, z, aura){ var L = []; clarao(L, 1.5, 0.9, 0, 0.28); for(var i = 0; i < (leve() ? 4 : 8); i++){ var a = rnd(0, 6.283); L.push({ p: [Math.cos(a) * 0.5, 0.4, Math.sin(a) * 0.5], v: [0, rnd(1.5, 3), 0], b: rnd(0, 0.12), l: rnd(0.3, 0.5), s: rnd(0.5, 0.8), g: 0.4 }); } efeito(x, 0, z, L, aura ? AURA : FOGO, 0.7); };
+
+  /* ---------- AURA BOLT (ataque padrao): esfera de aura lilas com chamas puxadas para tras ---------- */
+  E.criarBolt = function(escala){
+    escala = escala || 1; var L = [], n = leve() ? 7 : 14, i;
+    clarao(L, 0, 1.0, 0, 0.18); L[0].g = 1;                                  /* nucleo (laco curto = pulsa) */
+    for(i = 0; i < n; i++){ var a = rnd(0, 6.283); L.push({ p: [Math.cos(a) * 0.12, Math.sin(a) * 0.12, 0], v: [Math.cos(a) * 0.4, Math.sin(a) * 0.4 + 0.3, -rnd(3, 6)], b: rnd(0, 0.3), l: rnd(0.22, 0.32), s: rnd(0.5, 0.85), g: 0.35 }); }
+    var me = sistema(L, AURA, { laco: true, k: 1.6 }), raiz = new T.Group(); raiz.add(me); raiz.scale.setScalar(escala); var t = 0;
+    return { group: raiz,
+      update: function(dt){ t += dt; me.material.uniforms.uT.value = t; },
+      impacto: function(p){ explosao(p.x, 1.1, p.z, 0.55, AURA); },
+      dispose: function(){ solta(raiz); me.geometry.dispose(); me.material.dispose(); } };
+  };
+
+  /* ---------- PROMINENCE: aviso; no tempo T uma coluna de fogo sobe do chao e estoura ---------- */
+  function prominence(x, z, Tt, R){
+    aviso(x, z, R, Tt); var L = [], n = leve() ? 12 : 24, i, a, r;
+    for(i = 0; i < n; i++){ a = rnd(0, 6.283); r = rnd(0, 0.55) * R; L.push({ p: [Math.cos(a) * r, rnd(0, 0.4), Math.sin(a) * r], v: [Math.cos(a) * 0.3, rnd(4.5, 9), Math.sin(a) * 0.3], b: Tt + rnd(0, 0.45), l: rnd(0.55, 0.85), s: rnd(1.3, 2.1) * R * 0.5, g: 1.25 }); }
+    for(i = 0; i < (leve() ? 8 : 16); i++){ a = i / 16 * 6.283; L.push({ p: [Math.cos(a) * 0.3, 0.1, Math.sin(a) * 0.3], v: [Math.cos(a) * R * 3.2, 0.6, Math.sin(a) * R * 3.2], b: Tt, l: 0.4, s: 1.2 * R * 0.6, g: 1.4 }); }   /* onda no chao */
+    for(i = 0; i < (leve() ? 8 : 18); i++){ a = rnd(0, 6.283); L.push({ p: [0, 1, 0], v: [Math.cos(a) * rnd(1, 4), rnd(6, 12), Math.sin(a) * rnd(1, 4)], b: Tt + rnd(0, 0.2), l: rnd(0.5, 0.8), s: rnd(0.15, 0.28), g: 0.3 }); }       /* fagulhas */
+    clarao(L, 0.8, 1.7 * R * 0.6, Tt, 0.3);
+    efeito(x, 0, z, L, FOGO, Tt + 1.4, { grav: 7, k: 0.7 });
+  }
+  /* ---------- RAIN OF FIRE: aviso; bolas de fogo caem do ceu dentro da area ---------- */
+  function rainFire(x, z, Tt, R, ticks){
+    aviso(x, z, R, Tt); var tk = ticks && ticks.length ? ticks : [0, 0.25, 0.5, 0.75, 1.0], k;
+    for(k = 0; k < tk.length; k++)(function(k){
+      var a = rnd(0, 6.283), r = rnd(0, 0.7) * R, ix = Math.cos(a) * r, iz = Math.sin(a) * r, tc = Tt + tk[k], dq = 0.32, L = [], i;
+      for(i = 0; i < (leve() ? 4 : 8); i++) L.push({ p: [ix - 5 + rnd(-0.2, 0.2), 11 + rnd(-0.2, 0.2), iz - 2], v: [5 / dq, -11 / dq, 2 / dq], b: tc - dq + i * 0.025, l: dq - i * 0.025, s: rnd(1.1, 1.6), g: 0.7 });
+      efeito(x, 0, z, L, FOGO, tc + 0.05);
+      setTimeout(function(){ explosao(x + ix, 0, z + iz, 0.8, FOGO); }, tc * 1000);
+    })(k);
+  }
+  E.area = function(fx, x, z, Tt, R, sk){
+    if(!T || !cena) return; Tt = Math.max(0.15, Tt || 0.6); R = R || 2;
+    if(fx === 'prominence') prominence(x, z, Tt, R);
+    else if(fx === 'rain_fire') rainFire(x, z, Tt, R, sk && sk.area && sk.area.ticks);
+  };
+  /* ---------- BLAZING CIRCLE: anel de chamas do L2 abre em volta do mago ate o raio da skill ---------- */
+  E.swing = function(fx, x, z, face, sk){
+    if(!T || !cena) return; var R = (sk && sk.range) || 6;
+    if(fx !== 'blazing_circle'){ E.conjura(x, z); return; }
+    var L = [], n = leve() ? 18 : 36, i, a;
+    for(i = 0; i < n; i++){ a = i / n * 6.283 + rnd(-0.08, 0.08); var r0 = 0.8, v = (R - r0) / 0.32; L.push({ p: [Math.cos(a) * r0, 0, Math.sin(a) * r0], v: [Math.cos(a) * v, 0.9, Math.sin(a) * v], b: rnd(0, 0.05), l: 0.36, s: rnd(1.4, 2.0), g: 1.3 }); }
+    for(i = 0; i < n; i++){ a = i / n * 6.283 + rnd(-0.1, 0.1); var rr = R * rnd(0.88, 1.02); L.push({ p: [Math.cos(a) * rr, 0, Math.sin(a) * rr], v: [0, rnd(2, 4.5), 0], b: 0.28 + rnd(0, 0.25), l: rnd(0.55, 0.85), s: rnd(1.4, 2.3), g: 1.2 }); }   /* parede de fogo no raio */
+    clarao(L, 1.2, 2.0, 0, 0.25);
+    efeito(x, 0, z, L, FOGO, 1.3, { k: 0.85 });
+  };
+})();
