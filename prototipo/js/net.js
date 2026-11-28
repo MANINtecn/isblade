@@ -328,7 +328,7 @@ export const Net = (function(){
   /* ---------- jogadores remotos ---------- */
   function aplicaArma(e){
     var r = e.rig; if(!r) return; var a = e.arma;
-    if(r.swd2h) r.swd2h.visible = a === 'sword'; if(r.swd1h) r.swd1h.visible = false; if(r.shd) r.shd.visible = a === 'shield'; if(r.stf) r.stf.visible = /^(staff|book|elemental|spellsinger|spellhowler|bishop)$/.test(a); if(ctx.livroRemoto) ctx.livroRemoto(r, false);      /* [clerigo] Healer usa cajado (L2), sem livro */
+    if(r.swd2h) r.swd2h.visible = a === 'sword' || a === 'l2fighter'; if(r.swd1h) r.swd1h.visible = false; if(r.shd) r.shd.visible = a === 'shield'; if(r.stf) r.stf.visible = /^(staff|book|elemental|spellsinger|spellhowler|bishop|l2mystic)$/.test(a); if(ctx.livroRemoto) ctx.livroRemoto(r, false);      /* [clerigo] Healer usa cajado (L2), sem livro */
     if(ctx.armaRemota) ctx.armaRemota(r, e.wb || '');      /* [graus] modelo da arma pelo grau */
   }
   function addRemoto(p){
@@ -874,6 +874,7 @@ export const Net = (function(){
   N.mhit = function(id, d){ if(N.on) send({ t: 'mhit', id: id, d: Math.round(d) }); };
   N.mfx = function(id, o){ if(N.on) send({ t: 'mfx', id: id, k: o.k, x: Math.round((o.x || 0) * 100) / 100, z: Math.round((o.z || 0) * 100) / 100, s: o.s || 0 }); };      /* [puxao] efeito de skill num mob do servidor */      /* [mobs-servidor] dano num mob do servidor */
   N.mconv = function(n, txt){ if(N.on) send({ t: 'mconv', n: n, m: String(txt || '').slice(0, 160) }); };      /* [moradores] conversa */
+  N.classe = function(c){ if(N.on) send({ t: 'classe', c: String(c || '') }); };      /* [classes-l2] escolha da classe no Nv 20 */
   N.mtaunt = function(r){ if(N.on) send({ t: 'mtaunt', r: r }); };
   N.mago = function(id, x, z, f, d){ if(N.on) send({ t: 'atk', k: 'b', id: id, f: r2(f), x: r2(x), z: r2(z), d: r2(d) }); };      /* ataque padrao do mago: ponto mirado + tempo ate os cristais brotarem */
   N.atacou = function(an){

@@ -794,7 +794,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/musica.js?v=2"></script>
 <script src="js/alvo_l2.js?v=30"></script>
 <script src="js/loja.js?v=6"></script>
-<script src="js/arma_grau.js?v=43"></script>
+<script src="js/arma_grau.js?v=44"></script>
 <script src="js/expedicao.js?v=6"></script>
 <script src="js/modo_camera.js?v=1"></script>
 <script src="js/inventario_ui.js?v=39"></script>
@@ -1287,8 +1287,8 @@ window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [
 
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 
-import { Guardiao } from './js/guardiao.js?v=42';
-import { Net } from './js/net.js?v=63';
+import { Guardiao } from './js/guardiao.js?v=43';
+import { Net } from './js/net.js?v=64';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -5240,7 +5240,7 @@ function getPlayerIdleClip(){
 
 
 
-  if(WPN==='sword'&&MX.clips.sword2h_idle)return 'sword2h_idle';
+  if((WPN==='sword'||L2LUTA[WPN])&&MX.clips.sword2h_idle)return 'sword2h_idle';
 
 
 
@@ -5935,11 +5935,25 @@ var FORCE_READY=/[?&]ready=1/.test(location.search);
 /* >>> CLAUDE [clerigo] 10/11/2026: Livro Astral (arma do Clerigo) na mao esquerda: desenho de js/clerigo_fx.js; o livro fica em pe e aberto para a frente no osso do escudo */
 function wpnCaster(){return WPN==='staff'||WPN==='book'||!!L2CLS[WPN];}
 function souClerigo(){if(S&&S.classe==='clerico')return true;try{return localStorage.getItem('isblade.weapon')==='book';}catch(_){return false;}}
-var L2CLS={elemental:1,spellsinger:1,spellhowler:1,bishop:1};/* [classes-l2] classes do L2 com as skills nativas (id da classe = id das skills em data/armas) */
+var L2CLS={elemental:1,spellsinger:1,spellhowler:1,bishop:1,l2mystic:1},L2LUTA={l2fighter:1};/* [classes-l2] L2LUTA = classes do L2 corpo a corpo (espada) *//* [classes-l2] classes do L2 com as skills nativas (id da classe = id das skills em data/armas) */
 function classeL2(){var c=S&&S.classe;if(c&&L2CLS[c])return c;try{var w=localStorage.getItem('isblade.weapon');if(L2CLS[w])return w;}catch(_){}return null;}
-function souElemental(){return !!classeL2();}/* [elemental] Mago Elemental: cajado do mago, skills do Sorcerer (data/armas/elemental.json) */
-function wpnDoItem(w){if(w==='staff'&&classeL2())return classeL2();return (w==='staff'&&souClerigo())?'book':w;}/* [clerigo] usa os cajados do mago: o item e 'staff', o jeito de lutar (skills) e 'book' */
-function itemDaArma(w){return (w==='book'||L2CLS[w])?'staff':w;}/* conjuradores: mesmas animacoes do cajado (idle, corrida, CastShort da raca) */
+function souElemental(){return !!classeL2();}
+function classeLuta(){var c=S&&S.classe;if(c&&L2LUTA[c])return c;try{var w=localStorage.getItem('isblade.weapon');if(L2LUTA[w])return w;}catch(_){}return null;}
+/* [classes-l2] 28/11/2026 (dono): classe base do L2 (Fighter/Mystic, Nv 1-19); no Nv 20 o jogador escolhe a classe final. O servidor valida (t:'classe') e devolve o prog; a pagina recarrega com a classe nova. */
+var RAMOS_L2={l2mystic:[['elemental','Sorcerer','Fogo: Prominence, Blazing Circle, Aura Flare...'],['spellsinger','Spellsinger','Agua: Hydro Blast, Frost Bolt, Aqua Swirl...'],['spellhowler','Spellhowler','Vento e sombra: Hurricane, Vampiric Claw, Twister...'],['bishop','Bishop','Cura: Greater Heal, Group Heal, Shield, Might, Resurrection']],
+  l2fighter:[['','Paladin','Tank (em breve)'],['','Dark Avenger','Tank (em breve)'],['','Temple Knight','Tank (em breve)'],['','Shillien Knight','Tank (em breve)']]};
+function escolhaClasseL2(){
+  var R0=RAMOS_L2[S.classe];if(!R0||(S.lvl|0)<20||document.getElementById('escClasse'))return;
+  var d=document.createElement('div');d.id='escClasse';d.style.cssText='position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55)';
+  var h='<div style="background:#14110c;border:1px solid #6b5a3a;padding:16px 18px;max-width:420px;width:92%;font-family:inherit;color:#e8dcc0"><div style="font-weight:700;color:#f5c451;font-size:16px;margin-bottom:4px">Nivel 20: escolha a sua classe</div><div style="font-size:12px;opacity:.8;margin-bottom:10px">Como no Lineage 2. A escolha e definitiva.</div>';
+  R0.forEach(function(c){h+='<button data-c="'+c[0]+'" '+(c[0]?'':'disabled ')+'style="display:block;width:100%;text-align:left;margin:6px 0;padding:8px 10px;background:'+(c[0]?'#2a2216':'#1a1712')+';border:1px solid #5a4a2e;color:'+(c[0]?'#f0e2c0':'#7a6a50')+';cursor:'+(c[0]?'pointer':'default')+'"><b>'+c[1]+'</b><br><small>'+c[2]+'</small></button>';});
+  h+='<button data-c="-" style="margin-top:6px;background:none;border:none;color:#a89a7a;cursor:pointer">Depois</button></div>';d.innerHTML=h;document.body.appendChild(d);
+  d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var c=b.getAttribute('data-c');d.remove();if(c==='-'){ESC_ADIADO=performance.now();return;}if(window.Net&&Net.classe)Net.classe(c);});
+}
+var ESC_ADIADO=-1e9;setInterval(function(){try{if(performance.now()-ESC_ADIADO>120000)escolhaClasseL2();}catch(_){}},4000);
+/* [elemental] Mago Elemental: cajado do mago, skills do Sorcerer (data/armas/elemental.json) */
+function wpnDoItem(w){if(w==='staff'&&classeL2())return classeL2();if(w==='sword'&&classeLuta())return classeLuta();return (w==='staff'&&souClerigo())?'book':w;}/* [clerigo] usa os cajados do mago: o item e 'staff', o jeito de lutar (skills) e 'book' */
+function itemDaArma(w){return (w==='book'||L2CLS[w])?'staff':(L2LUTA[w]?'sword':w);}/* conjuradores: mesmas animacoes do cajado (idle, corrida, CastShort da raca) */
 function livroNoRig(rig,on){
   // [clerigo] Healer no L2 usa cajado na mao direita e NAO usa livro na mao esquerda
   if(!rig)return;
@@ -5963,7 +5977,7 @@ function clerigoBasicoIni(id){/* Lamina de Luz: cada golpe do combo dispara uma 
 }
 /* <<< CLAUDE [clerigo] */
 function applyWeaponVis(rig){
-  if(GREADY.staff)Object.keys(L2CLS).forEach(function(k){if(!GREADY[k])GREADY[k]=GREADY.staff;});/* [classes-l2] */
+  if(GREADY.staff)Object.keys(L2CLS).forEach(function(k){if(!GREADY[k])GREADY[k]=GREADY.staff;});if(GREADY.sword)Object.keys(L2LUTA).forEach(function(k){if(!GREADY[k])GREADY[k]=GREADY.sword;});/* [classes-l2] */
   if(GREADY.staff&&!GREADY.book)GREADY.book=GREADY.staff;livroNoRig(rig,false);/* [clerigo] sem livro */
 
 
@@ -6070,7 +6084,7 @@ function weaponPose(rig,dt){
 
 
 
-  var hasNativeIdle=(WPN==='sword'&&MX.clips.sword2h_idle)||(wpnCaster()&&(MX.clips.staff_idle||MX.clips.staff_idle2));
+  var hasNativeIdle=((WPN==='sword'||L2LUTA[WPN])&&MX.clips.sword2h_idle)||(wpnCaster()&&(MX.clips.staff_idle||MX.clips.staff_idle2));
 
 
 
@@ -8773,7 +8787,7 @@ function skillSwingFx(an){
 
 
   var sk=an.skill,f=fwd(S.face),px=S.px,pz=S.pz,col=parseInt(sk.css.slice(1),16),last=!an.part||an.part===an.parts;
-  if(/^e_/.test(sk.pose)&&window.ElementalFX&&ElementalFX.pronto){try{if(sk.fx&&!sk.area)ElementalFX.swing(sk.fx,S.px,S.pz,S.face,sk);else ElementalFX.conjura(S.px,S.pz,!sk.fx);}catch(_){}return;}/* [elemental] chama do L2 em vez do brilho azul */
+  if(/^e_/.test(sk.pose)&&sk.fx!=='golpe'&&window.ElementalFX&&ElementalFX.pronto){try{if(sk.fx&&!sk.area)ElementalFX.swing(sk.fx,S.px,S.pz,S.face,sk);else ElementalFX.conjura(S.px,S.pz,!sk.fx);}catch(_){}return;}/* [elemental] chama do L2 em vez do brilho azul */
 
 
 
@@ -9461,7 +9475,7 @@ function supChao(x,z,y){try{return getGroundHeight(x,z,y);}catch(_){return 0;}}
 var SUP={escudo:null,ccAte:0,preceAte:0,atk:0,def:0};window.__sup=function(){return SUP;};window.__alvoSup=function(sk){return alvoSuporte(sk);};/* depuracao dos testes */
 function posDe(id){if(window.Net&&id===Net.id)return {x:S.px,y:supChao(S.px,S.pz,S.py),z:S.pz};var o=window.Net&&Net.alvos().filter(function(q){return q.id===id;})[0];return o?{x:o.x,y:supChao(o.x,o.z),z:o.z}:null;}
 function alvoSuporte(sk){/* aliado na mira: o outro jogador mais alinhado com a frente, dentro do alcance; 0 = o proprio clerigo (o servidor confere) */
-  if(!sk||!sk.suporte||sk.suporte.tipo==='prece'||sk.suporte.tipo==='grito'||sk.suporte.tipo==='modo'||sk.suporte.tipo==='curagrupo'||(sk.suporte.tipo==='buffl2'&&sk.suporte.alvo==='grupo')||!window.Net)return 0;var b=0,bd=.5,rev=sk.suporte.tipo==='revive';
+  if(!sk||!sk.suporte||sk.suporte.tipo==='prece'||sk.suporte.tipo==='grito'||sk.suporte.tipo==='modo'||sk.suporte.tipo==='curagrupo'||(sk.suporte.tipo==='buffl2'&&(sk.suporte.alvo==='grupo'||sk.suporte.alvo==='eu'))||!window.Net)return 0;var b=0,bd=.5,rev=sk.suporte.tipo==='revive';
   Net.alvos().forEach(function(o){var caido=o.morto||o.hp<=0;if(rev?!caido:caido)return;/* Ressurreicao: so quem caiu */var dx=o.x-S.px,dz=o.z-S.pz,d=Math.hypot(dx,dz);if(d>(sk.range||14)+1||d<.3)return;var a=Math.abs(angDiff(S.face,Math.atan2(dx,dz)));if(a<bd){bd=a;b=o.id;}});return b;}
 function suporteRecebe(m){try{
   var eu=window.Net&&m.v===Net.id,now=performance.now()/1000;
@@ -13891,7 +13905,7 @@ function skillsNovas(de,ate){/* nomes das skills/variantes da arma atual que lib
 
 /* [servidor] nivel, xp, pontos e atributos do personagem (mensagem prog e boas-vindas) */
 function aplicaProg(p,ini){
-  var antes=S.lvl;S.lvl=p.lvl;S.xp=p.xp;if(p.need)S.need=p.need;if(p.max)S.max=p.max;if(p.classe)S.classe=p.classe;S.pontos=p.pontos|0;if(p.attr)S.attr=p.attr;if(p.st)S.atr=p.st;
+  var antes=S.lvl;S.lvl=p.lvl;S.xp=p.xp;if(p.need)S.need=p.need;if(p.max)S.max=p.max;if(p.classe){var _cA=S.classe;S.classe=p.classe;if(_cA&&_cA!==p.classe&&RAMOS_L2[_cA]&&!RAMOS_L2[p.classe]){try{localStorage.setItem('isblade.weapon',p.classe);}catch(_){}try{banner('NOVA CLASSE',(DATA.armas[p.classe]&&DATA.armas[p.classe].name)||p.classe,'#f5c451');}catch(_){}setTimeout(function(){location.reload();},1800);}}/* [classes-l2] escolheu a classe no Nv 20 */S.pontos=p.pontos|0;if(p.attr)S.attr=p.attr;if(p.st)S.atr=p.st;
   if(S.lvl!==antes||ini){try{buildSkills();}catch(_){}}
   try{applyStats();}catch(_){}
   if(!ini&&p.subiu){var un=skillsNovas(antes,S.lvl);try{SFX.levelup();}catch(_){}banner('NIVEL '+S.lvl,(p.pontos?p.pontos+' pontos para distribuir (U)':'')+(un.length?'  -  nova skill: '+un.join(', '):''),'#f5c451');}

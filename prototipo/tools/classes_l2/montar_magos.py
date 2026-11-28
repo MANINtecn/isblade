@@ -13,7 +13,7 @@ for f in glob.glob(os.path.join(ACIS, 'skills', '*.xml')):
     for m in re.finditer(r'<skill id="(\d+)"[^>]*name="([^"]+)"[^>]*>(.*?)</skill>', s, re.S):
         b = m.group(3)
         SK[int(m.group(1))] = {'nome': m.group(2), 'tab': {k: v.split() for k, v in re.findall(r'<table name="#(\w+)">\s*([^<]+)', b)},
-                               'set': dict(re.findall(r'<set name="(\w+)" val="([^"]+)"', b)), 'efeitos': re.findall(r'<effect name="(\w+)"[^>]*?time="(\d+)"', b)}
+                               'set': dict(re.findall(r'<set name="(\w+)" val="([^"]+)"', b)), 'corpo': b.split('<enchant1for>')[0], 'efeitos': re.findall(r'<effect name="(\w+)"[^>]*?time="(\d+)"', b)}
 def val(sk, campo, nivel=1):
     v = sk['set'].get(campo)
     if v is None: return None
@@ -21,8 +21,14 @@ def val(sk, campo, nivel=1):
         L = sk['tab'].get(v[1:]); return float(L[min(nivel, len(L)) - 1]) if L else None
     try: return float(v)
     except ValueError: return None
-def arvore(arq, classes):
-    t = open(os.path.join(ACIS, 'classes', arq + '.xml'), encoding='utf8').read(); A = {}
+def bonus(sk, stat, nivel):      # buff do L2: <mul stat="pDef" val="1.15"/> ou val="#rate" -> +15%
+    m = re.search(r'<mul stat="%s" val="([^"]+)"' % stat, sk['corpo'])
+    if not m: return 0
+    v = m.group(1)
+    if v.startswith('#'): L = sk['tab'].get(v[1:]); v = L[min(nivel, len(L)) - 1] if L else '1'
+    return round(float(v) - 1, 3)
+def arvore(arq, classes):      # arq pode ser varios arquivos separados por virgula (fighter base = todas as racas)
+    t = ''.join(open(os.path.join(ACIS, 'classes', q + '.xml'), encoding='utf8').read() for q in arq.split(',')); A = {}
     for nome, corpo in re.findall(r'<class><!-- (.*?) -->(.*?)</class>', t, re.S):
         if nome in classes:
             for i, l, ml in re.findall(r'skill id="(\d+)" lvl="(\d+)"[^>]*minLvl="(\d+)"', corpo):
@@ -37,7 +43,7 @@ def skill(A, sid, nome_pose, kind, extra):
          'half': 0.3, 'ifr': 0, 'intr': 1, 'hitk': 0.5, 'css': extra.pop('css', '#9fd0ff'), 'iconPng': 'skill%d' % sid,
          'l2': {'id': sid, 'tipo': sk['set'].get('skillType'), 'alvo': sk['set'].get('target'), 'castRange': cr, 'skillRadius': rr, 'reuse': reuse, 'minLvl': min(niv.values()), 'niveis': tabela}, 'unlock': 1}
     tipo = sk['set'].get('skillType')
-    if tipo in ('MDAM', 'DRAIN') and kind in ('proj', 'area', 'cone', 'aura'): s['niveis'] = tabela; s['dmg'] = tabela[-1][1]
+    if tipo in ('MDAM', 'DRAIN', 'PDAM', 'BLOW') and kind in ('proj', 'area', 'cone', 'aura', 'melee'): s['niveis'] = tabela; s['dmg'] = tabela[-1][1]
     if tipo == 'POISON' and 'dmg' in sk['tab'] and kind == 'area':      # veneno do L2: dano por tick (DamOverTime, 10 x a cada 3 s); aqui os ticks da area levam o valor de cada tick do L2 (o resto do veneno de 30 s fica para quando houver dano continuo)
         nt = len(extra.get('ticks') or [0]); tabela = [[niv[l], int(float(sk['tab']['dmg'][min(l, len(sk['tab']['dmg'])) - 1])) * nt] for l in sorted(niv)]; s['niveis'] = tabela; s['dmg'] = tabela[-1][1]; s['l2']['niveis'] = tabela
     if kind == 'proj': s['proj'] = {'speed': extra.pop('speed', 16), 'width': extra.pop('width', 1.1), 'pierce': False, 'visual': extra.pop('visual'), 'escala': extra.pop('escala', 1.1)}
@@ -45,6 +51,7 @@ def skill(A, sid, nome_pose, kind, extra):
         raio = round((rr or 150) * K, 1); s.update({'half': 3.14, 'mira': True, 'mira_min': 3, 'mira_max': s['range'], 'raio': [raio], 'area': {'delay': extra.pop('delay', 0.6), 'raio': raio}})
         if 'ticks' in extra: s['area']['ticks'] = extra.pop('ticks'); s['area']['peso'] = [1] * len(s['area']['ticks'])
     elif kind == 'cone': s['half'] = 0.7
+    elif kind == 'melee': s['range'] = extra.pop('alcance', 3.2); s['half'] = extra.pop('abertura', 0.9); s['dur'] = 0.3
     elif kind == 'aura': s['half'] = 3.14; s['range'] = round((rr or 200) * K, 1)
     elif kind == 'cura': s['cura'] = tabela[-1][1]; s['suporte'] = {'tipo': 'cura'}; s['l2']['curaNiveis'] = tabela
     elif kind == 'curagrupo': s['cura'] = tabela[-1][1]; s['suporte'] = {'tipo': 'curagrupo', 'raio': round((rr or 1000) * K, 1)}; s['range'] = s['suporte']['raio']; s['l2']['curaNiveis'] = tabela
@@ -54,12 +61,16 @@ def skill(A, sid, nome_pose, kind, extra):
     if kind == 'cura': assert alvoL2 in ('TARGET_ONE', 'TARGET_SELF'), (sid, alvoL2)
     elif kind == 'buff':
         dur = next((int(tm) for nm, tm in sk['efeitos'] if nm == 'Buff'), 1200); s['l2']['durBuff'] = dur      # o aCis do 300x tem 10800 s (personalizado); o Interlude original e 1200 s (20 min)
-        s['suporte'] = {'tipo': 'buffl2', 'nome': sk['nome'], 'alvo': 'grupo' if sk['set'].get('target') in ('TARGET_PARTY', 'TARGET_PARTY_MEMBER') else 'um', 'raio': round((rr or 1000) * K, 1), 'dur': min(dur, 1200), 'atk': extra.pop('atk', 0), 'def': extra.pop('def', 0)}
+        alvo = 'grupo' if sk['set'].get('target') in ('TARGET_PARTY', 'TARGET_PARTY_MEMBER') else ('eu' if sk['set'].get('target') == 'TARGET_SELF' else 'um')
+        if 'atk' not in extra: extra['atk'] = max(bonus(sk, 'pAtk', top), bonus(sk, 'mAtk', top))
+        if 'def' not in extra: extra['def'] = max(bonus(sk, 'pDef', top), bonus(sk, 'mDef', top))
+        s['suporte'] = {'tipo': 'buffl2', 'nome': sk['nome'], 'alvo': alvo, 'raio': round((rr or 1000) * K, 1), 'dur': min(dur, 1200), 'atk': extra.pop('atk', 0), 'def': extra.pop('def', 0)}
         if s['suporte']['alvo'] == 'um': s['range'] = round((cr or 400) * K, 1)
     elif kind == 'revive': s['suporte'] = {'tipo': 'revive', 'vida': 0.3, 'canal': 2, 'imune': 2}; s['cd'] = min(s['cd'], 120)
     if 'golpe' in extra: s['golpe'] = extra.pop('golpe')
     if 'sono' in extra: s['sono'] = extra.pop('sono'); s['golpe'] = {'e': 'stun', 't': s['sono']}; s['dmg'] = 5
     if 'roubo' in extra: s['roubo'] = extra.pop('roubo')
+    if extra.pop('unlockL2', False): s['unlock'] = min(niv.values())      # classe base: libera no nivel real do L2
     s['fx'] = extra.pop('fx', 'conjura'); s['cores'] = extra.pop('cores', None) or 'aura'
     s['som'] = extra.pop('som'); s['desc'] = extra.pop('desc')
     assert not extra, (sid, extra)
@@ -73,19 +84,20 @@ def sons(lista):     # som -> { "<som>_swing": [[arquivo, ganho, taxa, atraso]],
         if boom: o[som + '_boom'] = [[boom, .8, 1]]
     return o
 
-def classe(cid, nome, arq, ramo, basico, kit, desc_classe, lista_sons):
-    A = arvore(arq, ramo); b = SK[basico['id']]; niv = A.get(basico['id']) or {1: 1}
-    tb = [[niv[l], round(val(b, 'power', l) or 0)] for l in sorted(niv)]
+def classe(cid, nome, arq, ramo, basico, kit, desc_classe, lista_sons, real=False):
+    A = arvore(arq, ramo)
+    if basico: b = SK[basico['id']]; niv = A.get(basico['id']) or {1: 1}; tb = [[niv[l], round(val(b, 'power', l) or 0)] for l in sorted(niv)]
     J = {'id': cid, 'name': nome, '_nota': '%s do L2 (classe teste ate o Nv %d, dono 28/11/2026). Gerado por tools/classes_l2/montar_magos.py com os numeros do aCis (%s). %s' % (nome, CAP, ' > '.join(ramo), desc_classe),
          'mastery': {'xpHit': 1, 'xpSkill': 2, 'levels': [0, 30, 90, 180, 320, 520]}, 'variants': [],
-         'basico': {'_nota': '%s do L2 vira o ataque padrao (3 golpes do combo).' % b['nome'], 'name': b['nome'], 'tipo': 'proj', 'dmg': 18, 'range': round(val(b, 'castRange') * K, 1), 'css': basico['css'], 'som': basico['som'],
+         'basico': None if not basico else {'_nota': '%s do L2 vira o ataque padrao (3 golpes do combo).' % b['nome'], 'name': b['nome'], 'tipo': 'proj', 'dmg': 18, 'range': round(val(b, 'castRange') * K, 1), 'css': basico['css'], 'som': basico['som'],
                     'proj': {'speed': 18, 'width': 0.9, 'pierce': False, 'visual': basico['visual'], 'escala': 1.3}, 'l2': {'id': basico['id'], 'power': tb[-1][1], 'niveis': tb, 'reuse': val(b, 'reuseDelay')},
                     'niveis': {'sweep': {'n': 1, 'mul': 0.8}, 'thrust': {'n': 2, 'mul': 1.0}, 'spin': {'n': 3, 'mul': 1.2}}},
          'sons': sons(lista_sons), 'skills': []}
-    for k, (sid, kind, extra) in enumerate(kit): J['skills'].append(skill(A, sid, 'e_s%d' % (k + 1), kind, dict(extra)))
+    if not J['basico']: del J['basico']      # fighter: ataque padrao corpo a corpo (combo da espada)
+    for k, (sid, kind, extra) in enumerate(kit): J['skills'].append(skill(A, sid, 'e_s%d' % (k + 1), kind, dict(extra, unlockL2=real)))
     txt = json.dumps(J, indent=2, ensure_ascii=False); txt = re.sub(r'\[\s+(-?[\d.]+),\s+(-?[\d.]+)\s+\]', r'[\1, \2]', txt)
     open(os.path.join(PROTO, 'data', 'armas', cid + '.json'), 'w', encoding='utf8', newline='\n').write(txt + '\n')
-    print(nome, [(s['name'], s['cd'], s['dmg'] or s.get('cura'), s['range']) for s in J['skills']])
+    print(nome, [(s['name'], s['cd'], s['dmg'] or s.get('cura') or s.get('suporte', {}).get('atk') or s.get('suporte', {}).get('def'), s['range'], s['unlock']) for s in J['skills']])
 
 classe('spellsinger', 'Spellsinger', 'elvenMystic', ['Elven Mystic', 'Elven Wizard', 'Spellsinger'],
   {'id': 1274, 'visual': 'energy_bolt', 'css': '#ffe9a0', 'som': 'sg_b'},
@@ -125,3 +137,28 @@ classe('bishop', 'Bishop', 'humanMystic', ['Human Mystic', 'Cleric', 'Bishop'],
   'Healer: cura, buffs do L2 e ressurreicao.',
   [('bp_b', 'wind_strike_cast', 'wind_strike_explotion', None), ('bp1', 'heal_cast', 'heal_shot', None), ('bp2', 'greater_heal_cast', 'greater_heal_shot', None),
    ('bp5', 'shield_cast', 'shield_shot', None), ('bp6', 'might_cast', 'might_shot', None), ('bp7', 'resurrection_cast', 'resurrection_shot', None)])
+
+# ---- classes BASE (Nv 1-19, raca livre): o jogador escolhe Fighter ou Mystic na criacao e, no Nv 20, a classe final (dono 28/11/2026) ----
+classe('l2mystic', 'Mystic', 'humanMystic', ['Human Mystic'],
+  {'id': 1177, 'visual': 'wind', 'css': '#e8ffe0', 'som': 'bp_b'},
+  [(1184, 'proj', {'visual': 'gelo', 'speed': 17, 'css': '#b4e6ff', 'golpe': {'e': 'leve'}, 'cores': 'gelo', 'som': 'ms1', 'desc': 'Lasca de gelo na mira (ate 18 m).'}),
+   (1147, 'proj', {'visual': 'sangue', 'speed': 17, 'css': '#ff7a8a', 'roubo': 0.4, 'cores': 'sangue', 'som': 'sh2', 'desc': 'Toque vampirico na mira (ate 18 m): rouba vida.'}),
+   (1015, 'cura', {'fx': 'conjura', 'cores': 'cura', 'css': '#9dff9a', 'som': 'bp1', 'desc': 'Cura rapida no aliado da mira (ate 18 m); sem aliado na mira, cura voce.'}),
+   (1011, 'cura', {'fx': 'conjura', 'cores': 'cura', 'css': '#c8ff8a', 'som': 'bp1', 'desc': 'Cura no aliado da mira (ate 18 m); sem aliado na mira, cura voce.'}),
+   (1027, 'cura', {'fx': 'conjura', 'cores': 'cura', 'css': '#e8ff9a', 'som': 'bp1', 'desc': 'Como no L2: cura voce e o seu grupo ate 30 m de voce (sem grupo, so voce).'}),
+   (1040, 'buff', {'fx': 'conjura', 'cores': 'cura', 'css': '#a8d8ff', 'som': 'bp5', 'desc': 'Shield: mais defesa no aliado da mira (ate 12 m) ou em voce, por 20 min.'}),
+   (1068, 'buff', {'fx': 'conjura', 'cores': 'cura', 'css': '#ffb08a', 'som': 'bp6', 'desc': 'Might: mais ataque no aliado da mira (ate 12 m) ou em voce, por 20 min.'})],
+  'Classe base de mago (Nv 1-19). No Nv 20 escolhe: Sorcerer, Spellsinger, Spellhowler ou Bishop.',
+  [('bp_b', 'wind_strike_cast', 'wind_strike_explotion', None), ('ms1', 'ice_bolt_cast', 'ice_bolt_shot', None), ('sh2', 'vampiric_touch_cast', 'vampiric_touch_shot', None),
+   ('bp1', 'heal_cast', 'heal_shot', None), ('bp5', 'shield_cast', 'shield_shot', None), ('bp6', 'might_cast', 'might_shot', None)], real=True)
+
+classe('l2fighter', 'Fighter', 'humanFighter,darkFighter,orcFighter', ['Human Fighter', 'Dark Fighter', 'Orc Fighter'], None,
+  [(3, 'melee', {'fx': 'golpe', 'css': '#ffd27a', 'golpe': {'e': 'leve'}, 'som': 'fg1', 'desc': 'Power Strike: golpe forte a frente.'}),
+   (16, 'melee', {'fx': 'golpe', 'css': '#ff9a7a', 'golpe': {'e': 'medio'}, 'som': 'fg2', 'desc': 'Mortal Blow: golpe certeiro a frente.'}),
+   (29, 'melee', {'fx': 'golpe', 'css': '#ffb05a', 'golpe': {'e': 'empurrao'}, 'som': 'fg3', 'desc': 'Iron Punch (Orc): soco que empurra o alvo.'}),
+   (70, 'proj', {'visual': 'sangue', 'speed': 17, 'css': '#ff5a6a', 'roubo': 0.4, 'cores': 'sangue', 'som': 'fg4', 'desc': 'Drain Health (Dark Elf): rouba vida do alvo na mira (ate 18 m).'}),
+   (91, 'buff', {'fx': 'conjura', 'cores': 'cura', 'css': '#a8d8ff', 'som': 'bp5', 'desc': 'Defense Aura (Dark Elf): mais defesa em voce.'}),
+   (77, 'buff', {'fx': 'conjura', 'cores': 'fogo', 'css': '#ffb08a', 'som': 'bp6', 'desc': 'Attack Aura (Dark Elf): mais ataque em voce.'})],
+  'Classe base de guerreiro (Nv 1-19). No Nv 20 escolhe o tank (Paladin, Dark Avenger, Temple Knight, Shillien Knight - em breve).',
+  [('fg1', 'power_strike_cast', 'power_strike_shot', None), ('fg2', None, 'mortal_blow_shot', None), ('fg3', 'iron_punch_cast', 'iron_punch_shot', None), ('fg4', 'drain_energy_cast', 'drain_energy_shot', None),
+   ('bp5', 'shield_cast', 'shield_shot', None), ('bp6', 'might_cast', 'might_shot', None)], real=True)

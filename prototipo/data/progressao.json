@@ -205,6 +205,48 @@
       },
       "principal": "int",
       "danoAttr": "int"
+    },
+    "l2mystic": {
+      "nome": "Mystic",
+      "arma": "l2mystic",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "papel": "Classe base do L2 (Nv 1-19, qualquer raca). No Nv 20 escolhe Sorcerer, Spellsinger, Spellhowler ou Bishop.",
+      "inicial": {
+        "for": 4,
+        "int": 20,
+        "agi": 8,
+        "vit": 8
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
+    "l2fighter": {
+      "nome": "Fighter",
+      "arma": "l2fighter",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe base do L2 (Nv 1-19, qualquer raca). No Nv 20 escolhe o tank.",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
     }
   },
   "skillsNivel": {

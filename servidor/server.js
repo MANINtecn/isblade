@@ -214,7 +214,7 @@ function fimDuelo(c, perdedor, vencedor, motivo){
    DANO_L2=0 volta a formula antiga (dano fixo do JSON x PVP_MULT). */
 const Combate = require('./combate_l2.js'); Combate.carrega(RAIZ);
 const DANO_L2 = process.env.DANO_L2 !== '0';
-const CLASSE_DA_ARMA = { sword: 'guerreiro', shield: 'guardiao', staff: 'mago', book: 'clerico', elemental: 'elemental', spellsinger: 'spellsinger', spellhowler: 'spellhowler', bishop: 'bishop' };      /* [elemental] Mago Elemental: skills nativas do Sorcerer (data/armas/elemental.json) */
+const CLASSE_DA_ARMA = { sword: 'guerreiro', shield: 'guardiao', staff: 'mago', book: 'clerico', elemental: 'elemental', spellsinger: 'spellsinger', spellhowler: 'spellhowler', bishop: 'bishop', l2mystic: 'l2mystic', l2fighter: 'l2fighter' };      /* [elemental] Mago Elemental: skills nativas do Sorcerer (data/armas/elemental.json) */
 function fichaDe(J, t){
   if(J._ficha && t - J._fichaT < 4) return J._ficha;
   let f; try {
@@ -338,7 +338,7 @@ function suporteSkill(c, A, d, m, t){
     difunde(c, { t: 'sup', k: 'escudo', v: V.id, de: A.id, hp: max, max, dur: S.dur || 10, n: S.placas || 8 });
   } else if(S.tipo === 'buffl2'){                                              /* [classes-l2] buff do L2 (Shield, Might...): soma com os outros buffs ativos; quem recebe segue o alvo da skill no L2 */
     const R = (S.raio || 12) + .45, L = [];
-    for(const W of c.jog.values()){ if(S.alvo === 'grupo' ? (!aliado(W) || (W !== A && !(A.party && W.party === A.party)) || Math.hypot(W.x - A.x, W.z - A.z) > R) : W !== V) continue; const on = (W.preceAte || 0) > t;      /* alvo 'um' (TARGET_ONE do L2) = o aliado da mira ou o proprio; 'grupo' (TARGET_PARTY) = grupo perto */ W.preceAtk = Math.max(on ? W.preceAtk || 0 : 0, +S.atk || 0); W.preceDef = Math.max(on ? W.preceDef || 0 : 0, +S.def || 0); W.preceAte = Math.max(on ? W.preceAte : 0, t + (S.dur || 1200)); ajudaFlag(c, A, W, t); L.push(W.id); }
+    for(const W of c.jog.values()){ if(S.alvo === 'grupo' ? (!aliado(W) || (W !== A && !(A.party && W.party === A.party)) || Math.hypot(W.x - A.x, W.z - A.z) > R) : (S.alvo === 'eu' ? W !== A : W !== V)) continue; const on = (W.preceAte || 0) > t;      /* alvo 'um' (TARGET_ONE do L2) = o aliado da mira ou o proprio; 'grupo' (TARGET_PARTY) = grupo perto */ W.preceAtk = Math.max(on ? W.preceAtk || 0 : 0, +S.atk || 0); W.preceDef = Math.max(on ? W.preceDef || 0 : 0, +S.def || 0); W.preceAte = Math.max(on ? W.preceAte : 0, t + (S.dur || 1200)); ajudaFlag(c, A, W, t); L.push(W.id); }
     difunde(c, { t: 'sup', k: 'buffl2', de: A.id, x: r2(A.x), z: r2(A.z), l: L, dur: S.dur || 1200, atk: +S.atk || 0, def: +S.def || 0, n: S.nome || '' });
   } else if(S.tipo === 'cura'){                                                /* [classes-l2] Heal do L2: cura o aliado da mira (ou o proprio) */
     curaJog(c, A, V, d.cura || 0, t);
@@ -526,6 +526,11 @@ wss.on('connection', ws => {
     }
     else if(m.t === 'attr'){                                         /* distribuir pontos de atributo: o servidor valida e devolve o estado (prog) */
       const t = agora(); if(t - (J.attrT || 0) < .1) return; J.attrT = t; if(J.pers && Prog.distribui(J.pers, m.v)) Contas.grava(); enviaProg(J);
+    }
+    else if(m.t === 'classe'){                                       /* [classes-l2] 28/11/2026: no Nv 20 a classe base do L2 (Fighter/Mystic) escolhe a classe final; definitivo */
+      const P = J.pers, RAMO = { l2mystic: ['elemental', 'spellsinger', 'spellhowler', 'bishop'], l2fighter: [] }, op = P && RAMO[P.classe];
+      if(!op || !op.includes(String(m.c)) || (P.level | 0) < 20) return;
+      P.classe = String(m.c); J.arma = P.classe; Contas.grava(); console.log('[classe] ' + J.nome + ' virou ' + P.classe); enviaProg(J);
     }
     else if(m.t === 'attrreset'){                                    /* reset de pontos: sempre gratis */
       if(J.pers){ Prog.reseta(J.pers); Contas.grava(); } enviaProg(J);
