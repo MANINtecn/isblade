@@ -530,7 +530,8 @@ wss.on('connection', ws => {
       const mo = W.hit(J, m.id | 0, +m.d || 0, t); if(mo){ abateMundo(c, W, mo); if(W.aoMatar) W.aoMatar(mo); }
     }
     else if(m.t === 'mfx'){                                         /* [puxao] efeito de skill num mob do servidor (hoje: k 'puxa' = Corrente de Puxao do Guardiao) */
-      const W = mundoDe(c); if(!W || J.morto || m.k !== 'puxa' || typeof W.puxa !== 'function') return; const t = agora(); J.mfT = (J.mfT || []).filter(x => t - x < 1); if(J.mfT.length >= 12) return; J.mfT.push(t);
+      const W = mundoDe(c); if(!W || J.morto || (m.k !== 'puxa' && m.k !== 'dorme') || typeof W.puxa !== 'function') return; const t = agora(); J.mfT = (J.mfT || []).filter(x => t - x < 1); if(J.mfT.length >= 12) return; J.mfT.push(t);
+      if(m.k === 'dorme'){ const r = W.dorme(J, m.id | 0, Math.max(.5, Math.min(2, +m.s || 2)), t); if(r) envia(J, { t: 'mfxr', k: 'dorme', id: m.id | 0, ok: r.ok ? 1 : 0, mt: r.motivo || '' }); return; }      /* [elemental] Sleep / Sleeping Cloud: o mob dorme (para de agir) ate 2 s */
       const r = W.puxa(J, m.id | 0, +m.x || 0, +m.z || 0, t); if(r) envia(J, { t: 'mfxr', k: 'puxa', id: m.id | 0, ok: r.ok ? 1 : 0, mt: r.motivo || '' });
     }
     else if(m.t === 'cla'){                                         /* [cla] criar / convidar / aceitar / recusar / sair / expulsar / ver */

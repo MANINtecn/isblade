@@ -872,7 +872,7 @@ export const Net = (function(){
   N.chat = function(txt, c){ if(N.on) send({ t: 'chat', m: String(txt).slice(0, 120), c: c || '' }); return N.on; };      /* chat: '' geral, 'g' grupo */
   if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){ N._dbgSend = send; N._dbgRemotos = remotos; }      /* so testes locais */
   N.mhit = function(id, d){ if(N.on) send({ t: 'mhit', id: id, d: Math.round(d) }); };
-  N.mfx = function(id, o){ if(N.on) send({ t: 'mfx', id: id, k: o.k, x: Math.round(o.x * 100) / 100, z: Math.round(o.z * 100) / 100 }); };      /* [puxao] efeito de skill num mob do servidor */      /* [mobs-servidor] dano num mob do servidor */
+  N.mfx = function(id, o){ if(N.on) send({ t: 'mfx', id: id, k: o.k, x: Math.round((o.x || 0) * 100) / 100, z: Math.round((o.z || 0) * 100) / 100, s: o.s || 0 }); };      /* [puxao] efeito de skill num mob do servidor */      /* [mobs-servidor] dano num mob do servidor */
   N.mconv = function(n, txt){ if(N.on) send({ t: 'mconv', n: n, m: String(txt || '').slice(0, 160) }); };      /* [moradores] conversa */
   N.mtaunt = function(r){ if(N.on) send({ t: 'mtaunt', r: r }); };
   N.mago = function(id, x, z, f, d){ if(N.on) send({ t: 'atk', k: 'b', id: id, f: r2(f), x: r2(x), z: r2(z), d: r2(d) }); };      /* ataque padrao do mago: ponto mirado + tempo ate os cristais brotarem */

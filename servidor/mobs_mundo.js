@@ -270,6 +270,13 @@ class Mundo {
     if(!m.engaj || m.volta){ m.volta = false; m.alvo = Jg.id; this.engaja(m); }
     return { ok: true };
   }
+  /* [elemental] 28/11/2026: Sleep / Sleeping Cloud do Mago Elemental: o mob dorme (fica parado, sem golpe) por `s` s (regra de controle 1,5-2 s); chefe/mini-chefe imune. */
+  dorme(Jg, id, s, t){
+    const m = this.mobs.get(id); if(!m || m.morto) return null;
+    if(Math.hypot(Jg.x - m.x, Jg.z - m.z) > 26) return null;
+    if(/^chefe|^mini_boss/.test(m.tipo) || m.T.isMiniBoss || m.T.golpes) return { ok: false, motivo: 'imune' };
+    m.st = 0; m.pausaAte = Math.max(m.pausaAte || 0, t + s); return { ok: true };
+  }
   taunt(Jg, r, t){ let n = 0; for(const m of this.mobs.values()){ if(m.morto || Math.hypot(m.x - Jg.x, m.z - Jg.z) > r) continue; m.foco = { id: Jg.id, ate: t + FOCO_S }; m.alvo = Jg.id; if(!m.engaj) this.engaja(m, false); n++; } return n; }
   /* quem mais bateu leva o abate */
   dono(m){ let b = 0, bd = -1; for(const [id, v] of m.dano) if(v > bd){ bd = v; b = id; } return b; }
@@ -361,6 +368,7 @@ class Mundos {
   tick(t, dt, jog){ for(const W of this.subs) W.tick(t, dt, jog); }
   hit(Jg, id, d, t){ for(const W of this.subs) if(W.mobs.has(id)) return W.hit(Jg, id, d, t); return null; }
   puxa(Jg, id, x, z, t){ for(const W of this.subs) if(W.mobs.has(id)) return W.puxa(Jg, id, x, z, t); return null; }
+  dorme(Jg, id, s, t){ for(const W of this.subs) if(W.mobs.has(id)) return W.dorme(Jg, id, s, t); return null; }      /* [elemental] */
   taunt(Jg, r, t){ let n = 0; for(const W of this.subs) n += W.taunt(Jg, r, t); return n; }
   dono(m){ return this.subs[0].dono(m); }
   sub(mapa){ return this.subs.find(W => W.mapa === mapa) || null; }
