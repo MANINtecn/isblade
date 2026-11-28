@@ -397,7 +397,7 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--l2-bg); 
         <div class="opt-card" id="cls-guardiao" onclick="selectClasse('guardiao')"><span class="opt-name">Guardi&atilde;o</span><span class="opt-sub">Espada & Escudo</span></div>
         <div class="opt-card" id="cls-mago" onclick="selectClasse('mago')"><span class="opt-name">Mago</span><span class="opt-sub">Cajado &middot; magia</span></div>
         <div class="opt-card" id="cls-clerico" onclick="selectClasse('clerico')"><span class="opt-name">Cl&eacute;rigo</span><span class="opt-sub">Cajado &middot; cura</span></div>
-        <div class="opt-card" id="cls-elemental" onclick="selectClasse('elemental')" style="grid-column:1/-1"><span class="opt-name">Mago Elemental</span><span class="opt-sub">Skills do Sorcerer &middot; teste (admin)</span></div>
+        <div class="opt-card" id="cls-elemental" onclick="selectClasse('elemental')" style="grid-column:1/-1"><span class="opt-name">Sorcerer</span><span class="opt-sub">Skills do L2 &middot; teste (admin)</span></div>
       </div>
       <div id="clsInfo" class="info"></div>
     </div>
@@ -1106,7 +1106,7 @@ var CLASSES = {
   mago:      { nome: 'Mago',      wpn: 'staff',  save: 'staff',  papel: 'Dano mágico à distância: empunha o cajado arcano com feitiços destrutivos de área.' },
   guerreiro: { nome: 'Guerreiro', wpn: 'sword',  save: 'sword',  papel: 'Dano físico corpo a corpo: montante colossal de 2 mãos com cortes devastadores.' },
   clerico:   { nome: 'Clérigo',   wpn: 'staff',  save: 'staff',  papel: 'Suporte sagrado: canaliza bênçãos de cura e punição divina com seu cajado sacerdotal.' },
-  elemental: { nome: 'Mago Elemental', wpn: 'staff', save: 'elemental', papel: 'Classe teste: as skills nativas do Sorcerer do L2 (Aura Bolt, Prominence, Blazing Circle, Rain of Fire), sem target, na mira. Por enquanto so contas admin.' }/* [elemental] 28/11/2026 */
+  elemental: { nome: 'Sorcerer', wpn: 'staff', save: 'elemental', papel: 'Classe teste: o Sorcerer do L2 com as skills nativas (Aura Bolt, Prominence, Blazing Circle, Rain of Fire), sem target, na mira. Por enquanto so contas admin.' }/* [elemental] 28/11/2026 */
 };
 var currentClasse = 'guerreiro';
 window.selectClasse = function(id){

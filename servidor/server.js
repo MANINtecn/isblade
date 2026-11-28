@@ -39,7 +39,7 @@ const DUELO_CONTAGEM = 3, DUELO_FUGA = 45, DUELO_PEDIDO_S = 15;
 
 /* ---- dados de combate (os mesmos do jogo) ---- */
 const SKILLS = {};                                                 /* arma -> [{cd, dmg (por golpe), range, half}] */
-try { fs.readdirSync(path.join(RAIZ, 'data', 'armas')).filter(f => f.endsWith('.json')).forEach(f => { const j = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data', 'armas', f), 'utf8')); if(j.id && j.skills) SKILLS[j.id] = j.skills.map(s => ({ nome: s.name, cd: s.cd, dmg: s.dmg, range: s.range, half: s.half, proj: s.proj || null, area: s.area || null, zona: s.zona || null, cura: s.cura || 0, suporte: s.suporte || null, dur: s.dur || 0, carga: Array.isArray(s.carga) ? s.carga : null, caminho: !!s.caminho, linha: s.linha || null, lg: s.lg || 0, nh: Array.isArray(s.hits) ? s.hits.length : 1 })); }); } catch (e) { console.warn('sem data/armas:', e.message); }
+try { fs.readdirSync(path.join(RAIZ, 'data', 'armas')).filter(f => f.endsWith('.json')).forEach(f => { const j = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data', 'armas', f), 'utf8')); if(j.id && j.skills) SKILLS[j.id] = j.skills.map(s => ({ nome: s.name, cd: s.cd, dmg: s.dmg, range: s.range, half: s.half, proj: s.proj || null, area: s.area || null, zona: s.zona || null, cura: s.cura || 0, suporte: s.suporte || null, dur: s.dur || 0, carga: Array.isArray(s.carga) ? s.carga : null, caminho: !!s.caminho, linha: s.linha || null, lg: s.lg || 0, nh: Array.isArray(s.hits) ? s.hits.length : 1, niveis: Array.isArray(s.niveis) && s.niveis.length ? s.niveis : null })); }); } catch (e) { console.warn('sem data/armas:', e.message); }
 const BASICO = {};                                              /* arma -> ataque padrao em ponto mirado (data/armas/<arma>.json -> basico), ex.: cajado/mago */
 try { fs.readdirSync(path.join(RAIZ, 'data', 'armas')).filter(f => f.endsWith('.json')).forEach(f => { const j = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data', 'armas', f), 'utf8')); if(j.id && j.basico && j.basico.niveis) BASICO[j.id] = j.basico; }); } catch(e){ console.log('basico:', e.message); }
 const BASIC = { sweep: { dmg: 18, range: 3.6, half: 1.6 }, thrust: { dmg: 27, range: 4.2, half: .5 }, spin: { dmg: 33, range: 3.6, half: Math.PI }, up: { dmg: 21, range: 3.4, half: 1 }, down: { dmg: 24, range: 3.4, half: 1 }, wedge: { dmg: 30, range: 3.6, half: 1 } };
@@ -345,6 +345,8 @@ function suporteSkill(c, A, d, m, t){
     difunde(c, { t: 'sup', k: S.tipo === 'prece' ? 'prece' : S.tipo, de: A.id, x: r2(A.x), z: r2(A.z), l: L, dur: S.dur || 20, atk: S.atk || .15, def: S.def || .15 });
   }
 }
+/* [skills-l2] 28/11/2026 (dono): skill do L2 com o poder do nivel que o personagem tem (niveis = [[nivel do personagem, poder]] do aCis) */
+function poderL2(s, A){ if(!s.niveis) return s.dmg; const L = (A.pers && A.pers.level) || A.lv || 1; let p = s.niveis[0][1]; for(const n of s.niveis) if(L >= n[0]) p = n[1]; return p; }
 function tiro(J){ if(!J) return 0; if(J.isBot) return (J.en || 0) >= 4 ? 0.35 : 0; const r = J.pers && Inv.tiro(J.pers); if(!r) return 0; envia(J, { t: 'ss', id: r.id, n: r.n }); return r.bonus; }      /* soulshot automatico: 1 por ataque */
 /* ---- ataque padrao em ponto mirado (mago): o cristal brota onde ele mira (ate `alcance`) apos o aviso; quem ainda estiver no raio leva o dano (da para sair) ---- */
 function ataqueMira(c, A, m, t){
@@ -377,7 +379,7 @@ function ataque(c, A, m){
     const i = m.i | 0, lista = SKILLS[A.arma], s = lista && lista[i]; if(!s) return;
     if((m.p | 0) > 1){ if(A.ultSk !== A.arma + i || t - A.ultSkT > Math.max(3, (s.dur || 0) + 1)) return; if((A.skPartes = (A.skPartes || 0) + 1) >= (s.nh || 1)) return; parte2 = true; }      /* [hits-cabal] no maximo nh-1 golpes extras por lancamento (antes: ilimitado dentro da janela) */   /* [guerreiro] janela = duracao da skill (Tufao ~4,2 s) */            /* 2o golpe da mesma skill: sem nova recarga */
     else { if((A.cd[A.arma + i] || 0) > t + .9) return; A.cd[A.arma + i] = t + s.cd; A.ultSk = A.arma + i; A.ultSkT = t; A.skPartes = 0; }
-    d = { dmg: s.dmg, range: s.range, half: s.half, linha: s.linha, proj: s.proj, area: s.area, zona: s.zona, cura: s.cura, suporte: s.suporte };
+    d = { dmg: poderL2(s, A), range: s.range, half: s.half, linha: s.linha, proj: s.proj, area: s.area, zona: s.zona, cura: s.cura, suporte: s.suporte };
     if(s.caminho && isFinite(m.x0) && isFinite(m.z0) && Math.hypot(m.x0 - A.x, m.z0 - A.z) <= (s.lg || 8) + 2) d.p0 = { x: +m.x0, z: +m.z0 };   /* [caminho] Investida: corredor do ponto de partida ate onde o golpe sai (limitado ao avanco da skill) */
     if(s.carga){ const mc = typeof m.mc === 'number' && isFinite(m.mc) ? Math.max(s.carga[0], Math.min(s.carga[1], m.mc)) : s.carga[0]; d.dmg = Math.round(d.dmg * mc); }   /* [feixe-escudo] skill carregada: o cliente manda o multiplicador da carga, o servidor limita (sem carga informada = o minimo) */
   } else return;

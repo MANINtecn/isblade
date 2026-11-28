@@ -1,11 +1,18 @@
 {
   "id": "elemental",
-  "name": "Cajado Elemental",
-  "_nota": "MAGO ELEMENTAL (classe teste, dono 28/11/2026): skills NATIVAS do Sorcerer do L2 (aCis: skills/*.xml), refeitas sem target, na mira. Regra de conversao: alcance/raio = unidades do L2 x 0,03 (900 -> 27 m, 600 -> 18, 400 -> 12, raio 200 -> 6); recarga = a do L2; dano = poder maximo da skill no L2 (Prominence 108 = Meteoro 110 do Mago); conjuracao do L2 (2-7 s) vira o CastShort da raca (ritmo DN). Usa os cajados do Mago (item 'staff'); visual: js/elemental_fx.js (chama nativa do L2); icones e sons nativos do cliente. Fonte unica: cliente e servidor leem daqui.",
+  "name": "Sorcerer",
+  "_nota": "SORCERER (classe teste; id interno \"elemental\", dono 28/11/2026): skills NATIVAS do Sorcerer do L2 (aCis: skills/*.xml), refeitas sem target, na mira. Regra de conversao: alcance/raio = unidades do L2 x 0,03 (900 -> 27 m, 600 -> 18, 400 -> 12, raio 200 -> 6); recarga = reuseDelay do L2; dano = poder do nivel da skill que o personagem tem (niveis, arvore do aCis), tudo importado por tools/classes_l2/importar_skills_l2.py; conjuracao do L2 (2-7 s) vira o CastShort da raca (ritmo DN). Usa os cajados do Mago (item 'staff'); visual: js/elemental_fx.js (chama nativa do L2); icones e sons nativos do cliente. Fonte unica: cliente e servidor leem daqui.",
   "mastery": {
     "xpHit": 1,
     "xpSkill": 2,
-    "levels": [0, 30, 90, 180, 320, 520]
+    "levels": [
+      0,
+      30,
+      90,
+      180,
+      320,
+      520
+    ]
   },
   "variants": [],
   "basico": {
@@ -16,39 +23,150 @@
     "range": 12,
     "css": "#c9a6ff",
     "som": "e_b",
-    "proj": { "speed": 18, "width": 0.9, "pierce": false, "visual": "aura_bolt", "escala": 1.5 },
-    "l2": { "id": 1275, "castRange": 400, "power": 54, "reuse": 3 },
+    "proj": {
+      "speed": 18,
+      "width": 0.9,
+      "pierce": false,
+      "visual": "aura_bolt",
+      "escala": 1.5
+    },
+    "l2": {
+      "id": 1275,
+      "castRange": 400,
+      "power": 54,
+      "reuse": 3,
+      "niveis": [
+        [40, 26],
+        [44, 29],
+        [48, 33],
+        [52, 36],
+        [56, 39],
+        [58, 41],
+        [60, 43],
+        [62, 45],
+        [64, 46],
+        [66, 48],
+        [68, 50],
+        [70, 51],
+        [72, 53],
+        [74, 54]
+      ],
+      "minLvl": 40
+    },
     "niveis": {
-      "sweep": { "n": 1, "mul": 0.8 },
-      "thrust": { "n": 2, "mul": 1.0 },
-      "spin": { "n": 3, "mul": 1.2 }
+      "sweep": {
+        "n": 1,
+        "mul": 0.8
+      },
+      "thrust": {
+        "n": 2,
+        "mul": 1.0
+      },
+      "spin": {
+        "n": 3,
+        "mul": 1.2
+      }
     }
   },
   "skills": [
     {
       "name": "Prominence",
       "pose": "e_s1",
-      "cd": 2,
-      "dmg": 40,
+      "cd": 6.0,
+      "dmg": 108,
       "dur": 0.26,
-      "range": 27,
+      "range": 27.0,
       "half": 0.3,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
       "css": "#ff6a1a",
-      "proj": { "speed": 18, "width": 1.4, "pierce": false, "visual": "prominence_disco", "escala": 1.35 },
-      "golpe": { "e": "leve" },
+      "proj": {
+        "speed": 18,
+        "width": 1.4,
+        "pierce": false,
+        "visual": "prominence_disco",
+        "escala": 1.35
+      },
+      "golpe": {
+        "e": "leve"
+      },
       "fx": "prominence",
       "iconPng": "skill1230",
-      "l2": { "id": 1230, "castRange": 900, "power": 108, "reuse": 6, "minLvl": 40, "nota": "dono 28/11: recarga 2 s (no L2 6 s) e dano menor (40) para o ritmo do disco" },
+      "l2": {
+        "id": 1230,
+        "castRange": 900,
+        "power": 108,
+        "reuse": 6.0,
+        "minLvl": 40,
+        "niveis": [
+          [40, 49],
+          [40, 52],
+          [44, 55],
+          [44, 58],
+          [48, 61],
+          [48, 65],
+          [52, 68],
+          [52, 72],
+          [56, 75],
+          [56, 78],
+          [58, 80],
+          [58, 82],
+          [60, 84],
+          [60, 85],
+          [62, 87],
+          [62, 89],
+          [64, 90],
+          [64, 92],
+          [66, 94],
+          [66, 96],
+          [68, 97],
+          [68, 99],
+          [70, 100],
+          [70, 102],
+          [72, 104],
+          [72, 105],
+          [74, 107],
+          [74, 108]
+        ]
+      },
       "unlock": 1,
-      "desc": "Sorcerer (L2): disco de fogo na direcao da mira (ate 27 m, 18 m/s); estoura no primeiro inimigo que pegar. Recarga curta (2 s)."
+      "desc": "Sorcerer (L2): disco de fogo na direcao da mira (ate 27 m, 18 m/s); estoura no primeiro inimigo que pegar.",
+      "niveis": [
+        [40, 49],
+        [40, 52],
+        [44, 55],
+        [44, 58],
+        [48, 61],
+        [48, 65],
+        [52, 68],
+        [52, 72],
+        [56, 75],
+        [56, 78],
+        [58, 80],
+        [58, 82],
+        [60, 84],
+        [60, 85],
+        [62, 87],
+        [62, 89],
+        [64, 90],
+        [64, 92],
+        [66, 94],
+        [66, 96],
+        [68, 97],
+        [68, 99],
+        [70, 100],
+        [70, 102],
+        [72, 104],
+        [72, 105],
+        [74, 107],
+        [74, 108]
+      ]
     },
     {
       "name": "Blazing Circle",
       "pose": "e_s2",
-      "cd": 15,
+      "cd": 15.0,
       "dmg": 64,
       "dur": 0.3,
       "range": 18,
@@ -60,22 +178,77 @@
       "mira": true,
       "mira_min": 3,
       "mira_max": 18,
-      "raio": [6],
-      "area": { "delay": 0.55, "raio": 6 },
-      "golpe": { "e": "leve" },
+      "raio": [
+        6.0
+      ],
+      "area": {
+        "delay": 0.55,
+        "raio": 6.0
+      },
+      "golpe": {
+        "e": "leve"
+      },
       "fx": "blazing_circle",
       "iconPng": "skill1171",
-      "l2": { "id": 1171, "skillRadius": 200, "power": 64, "reuse": 15, "minLvl": 40 },
+      "l2": {
+        "id": 1171,
+        "skillRadius": 200,
+        "power": 64,
+        "reuse": 15.0,
+        "minLvl": 40,
+        "niveis": [
+          [40, 29],
+          [40, 30],
+          [44, 32],
+          [44, 34],
+          [48, 36],
+          [48, 38],
+          [52, 40],
+          [52, 42],
+          [56, 44],
+          [56, 46],
+          [58, 48],
+          [60, 50],
+          [62, 52],
+          [64, 55],
+          [66, 57],
+          [68, 58],
+          [70, 60],
+          [72, 62],
+          [74, 64]
+        ]
+      },
       "unlock": 1,
-      "desc": "Sorcerer (L2): 3 discos de fogo vao ate o ponto da mira (ate 18 m) e estouram em area (raio 6 m), pegando quem estiver perto do alvo."
+      "desc": "Sorcerer (L2): 3 discos de fogo vao ate o ponto da mira (ate 18 m) e estouram em area (raio 6 m), pegando quem estiver perto do alvo.",
+      "niveis": [
+        [40, 29],
+        [40, 30],
+        [44, 32],
+        [44, 34],
+        [48, 36],
+        [48, 38],
+        [52, 40],
+        [52, 42],
+        [56, 44],
+        [56, 46],
+        [58, 48],
+        [60, 50],
+        [62, 52],
+        [64, 55],
+        [66, 57],
+        [68, 58],
+        [70, 60],
+        [72, 62],
+        [74, 64]
+      ]
     },
     {
       "name": "Rain of Fire",
       "pose": "e_s3",
-      "cd": 20,
+      "cd": 20.0,
       "dmg": 54,
       "dur": 0.3,
-      "range": 15,
+      "range": 15.0,
       "half": 3.14,
       "ifr": 0,
       "intr": 1,
@@ -83,18 +256,267 @@
       "css": "#ff5a2a",
       "mira": true,
       "mira_min": 3,
-      "mira_max": 15,
-      "raio": [3],
-      "area": { "delay": 0.7, "raio": 3, "ticks": [0, 0.25, 0.5, 0.75, 1.0], "peso": [1, 1, 1, 1, 1] },
+      "mira_max": 15.0,
+      "raio": [
+        3.0
+      ],
+      "area": {
+        "delay": 0.7,
+        "raio": 3.0,
+        "ticks": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "peso": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
       "fx": "rain_fire",
       "iconPng": "skill1296",
-      "l2": { "id": 1296, "castRange": 500, "skillRadius": 100, "power": 54, "reuse": 20, "minLvl": 58 },
+      "l2": {
+        "id": 1296,
+        "castRange": 500,
+        "skillRadius": 100,
+        "power": 54,
+        "reuse": 20.0,
+        "minLvl": 58,
+        "niveis": [
+          [58, 41],
+          [60, 43],
+          [62, 45],
+          [64, 46],
+          [66, 48],
+          [68, 50],
+          [70, 51],
+          [72, 53],
+          [74, 54]
+        ]
+      },
       "unlock": 1,
-      "desc": "Sorcerer (L2): chuva de fogo no ponto da mira (ate 15 m, raio 3 m): cinco bolas de fogo caem na area."
+      "desc": "Sorcerer (L2): chuva de fogo no ponto da mira (ate 15 m, raio 3 m): cinco bolas de fogo caem na area.",
+      "niveis": [
+        [58, 41],
+        [60, 43],
+        [62, 45],
+        [64, 46],
+        [66, 48],
+        [68, 50],
+        [70, 51],
+        [72, 53],
+        [74, 54]
+      ]
+    },
+    {
+      "name": "Aura Flare",
+      "pose": "e_s4",
+      "cd": 2.5,
+      "dmg": 87,
+      "dur": 0.26,
+      "range": 4.5,
+      "half": 0.7,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#ffb060",
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "aura_flare",
+      "iconPng": "skill1231",
+      "l2": {
+        "id": 1231,
+        "castRange": 150,
+        "power": 87,
+        "reuse": 2.5,
+        "minLvl": 40,
+        "niveis": [
+          [40, 39],
+          [40, 42],
+          [44, 44],
+          [44, 47],
+          [48, 49],
+          [48, 52],
+          [52, 55],
+          [52, 57],
+          [56, 60],
+          [56, 63],
+          [58, 64],
+          [58, 66],
+          [60, 67],
+          [60, 68],
+          [62, 70],
+          [62, 71],
+          [64, 72],
+          [64, 74],
+          [66, 75],
+          [66, 77],
+          [68, 78],
+          [68, 79],
+          [70, 80],
+          [70, 82],
+          [72, 83],
+          [72, 84],
+          [74, 85],
+          [74, 87]
+        ]
+      },
+      "unlock": 1,
+      "desc": "Sorcerer (L2): rajada curta de fogo a frente (4,5 m). Recarga de 2,5 s: e o golpe de perto do mago.",
+      "niveis": [
+        [40, 39],
+        [40, 42],
+        [44, 44],
+        [44, 47],
+        [48, 49],
+        [48, 52],
+        [52, 55],
+        [52, 57],
+        [56, 60],
+        [56, 63],
+        [58, 64],
+        [58, 66],
+        [60, 67],
+        [60, 68],
+        [62, 70],
+        [62, 71],
+        [64, 72],
+        [64, 74],
+        [66, 75],
+        [66, 77],
+        [68, 78],
+        [68, 79],
+        [70, 80],
+        [70, 82],
+        [72, 83],
+        [72, 84],
+        [74, 85],
+        [74, 87]
+      ]
+    },
+    {
+      "name": "Aura Flash",
+      "pose": "e_s5",
+      "cd": 12.0,
+      "dmg": 65,
+      "dur": 0.3,
+      "range": 6,
+      "half": 3.14,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.6,
+      "css": "#d8c4ff",
+      "golpe": {
+        "e": "empurrao"
+      },
+      "fx": "aura_flash",
+      "iconPng": "skill1417",
+      "l2": {
+        "id": 1417,
+        "skillRadius": 200,
+        "power": 65,
+        "reuse": 12.0,
+        "minLvl": 58,
+        "niveis": [
+          [58, 49],
+          [62, 53],
+          [66, 58],
+          [70, 61],
+          [74, 65]
+        ]
+      },
+      "unlock": 1,
+      "desc": "Sorcerer (L2): clarao de aura estoura em volta do mago (6 m) e empurra quem estiver perto. Para fugir quando cercado.",
+      "niveis": [
+        [58, 49],
+        [62, 53],
+        [66, 58],
+        [70, 61],
+        [74, 65]
+      ]
+    },
+    {
+      "name": "Sleep",
+      "pose": "e_s6",
+      "cd": 10.0,
+      "dmg": 5,
+      "dur": 0.26,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fb4ff",
+      "proj": {
+        "speed": 14,
+        "width": 1.0,
+        "pierce": false,
+        "visual": "sono",
+        "escala": 1.2
+      },
+      "golpe": {
+        "e": "stun",
+        "t": 2
+      },
+      "sono": 2,
+      "fx": "sleep",
+      "iconPng": "skill1069",
+      "l2": {
+        "id": 1069,
+        "castRange": 600,
+        "chance": 70,
+        "reuse": 10.0,
+        "minLvl": 40,
+        "nota": "no L2 o sono dura 15 s e quebra com dano; aqui 2 s (regra de controle de 1,5-2 s)"
+      },
+      "unlock": 1,
+      "desc": "Wizard/Sorcerer (L2): esfera de sono na direcao da mira (ate 18 m): o primeiro inimigo dorme 2 s."
+    },
+    {
+      "name": "Sleeping Cloud",
+      "pose": "e_s7",
+      "cd": 20.0,
+      "dmg": 5,
+      "dur": 0.3,
+      "range": 15.0,
+      "half": 3.14,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#b49cff",
+      "mira": true,
+      "mira_min": 3,
+      "mira_max": 15.0,
+      "raio": [
+        6.0
+      ],
+      "area": {
+        "delay": 0.6,
+        "raio": 6.0
+      },
+      "golpe": {
+        "e": "stun",
+        "t": 2
+      },
+      "sono": 2,
+      "fx": "sleeping_cloud",
+      "iconPng": "skill1072",
+      "l2": {
+        "id": 1072,
+        "castRange": 500,
+        "skillRadius": 200,
+        "chance": 40,
+        "reuse": 20.0,
+        "minLvl": 44
+      },
+      "unlock": 1,
+      "desc": "Sorcerer (L2): nuvem de sono no ponto da mira (ate 15 m, raio 6 m): quem estiver dentro dorme 2 s."
     }
-,
-    {"name": "Aura Flare", "pose": "e_s4", "cd": 2.5, "dmg": 87, "dur": 0.26, "range": 4.5, "half": 0.7, "ifr": 0, "intr": 1, "hitk": 0.5, "css": "#ffb060", "golpe": {"e": "leve"}, "fx": "aura_flare", "iconPng": "skill1231", "l2": {"id": 1231, "castRange": 150, "power": 87, "reuse": 2.5, "minLvl": 40}, "unlock": 1, "desc": "Sorcerer (L2): rajada curta de fogo a frente (4,5 m). Recarga de 2,5 s: e o golpe de perto do mago."},
-    {"name": "Aura Flash", "pose": "e_s5", "cd": 12, "dmg": 65, "dur": 0.3, "range": 6, "half": 3.14, "ifr": 0, "intr": 1, "hitk": 0.6, "css": "#d8c4ff", "golpe": {"e": "empurrao"}, "fx": "aura_flash", "iconPng": "skill1417", "l2": {"id": 1417, "skillRadius": 200, "power": 65, "reuse": 12, "minLvl": 58}, "unlock": 1, "desc": "Sorcerer (L2): clarao de aura estoura em volta do mago (6 m) e empurra quem estiver perto. Para fugir quando cercado."},
-    {"name": "Sleep", "pose": "e_s6", "cd": 10, "dmg": 5, "dur": 0.26, "range": 18, "half": 0.3, "ifr": 0, "intr": 1, "hitk": 0.5, "css": "#9fb4ff", "proj": {"speed": 14, "width": 1.0, "pierce": false, "visual": "sono", "escala": 1.2}, "golpe": {"e": "stun", "t": 2}, "sono": 2, "fx": "sleep", "iconPng": "skill1069", "l2": {"id": 1069, "castRange": 600, "chance": 70, "reuse": 10, "minLvl": 40, "nota": "no L2 o sono dura 15 s e quebra com dano; aqui 2 s (regra de controle de 1,5-2 s)"}, "unlock": 1, "desc": "Wizard/Sorcerer (L2): esfera de sono na direcao da mira (ate 18 m): o primeiro inimigo dorme 2 s."},
-    {"name": "Sleeping Cloud", "pose": "e_s7", "cd": 20, "dmg": 5, "dur": 0.3, "range": 15, "half": 3.14, "ifr": 0, "intr": 1, "hitk": 0.5, "css": "#b49cff", "mira": true, "mira_min": 3, "mira_max": 15, "raio": [6], "area": {"delay": 0.6, "raio": 6}, "golpe": {"e": "stun", "t": 2}, "sono": 2, "fx": "sleeping_cloud", "iconPng": "skill1072", "l2": {"id": 1072, "castRange": 500, "skillRadius": 200, "chance": 40, "reuse": 20, "minLvl": 44}, "unlock": 1, "desc": "Sorcerer (L2): nuvem de sono no ponto da mira (ate 15 m, raio 6 m): quem estiver dentro dorme 2 s."}  ]
+  ]
 }

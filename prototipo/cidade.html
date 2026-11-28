@@ -1287,7 +1287,7 @@ window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [
 
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 
-import { Guardiao } from './js/guardiao.js?v=40';
+import { Guardiao } from './js/guardiao.js?v=41';
 import { Net } from './js/net.js?v=62';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
@@ -5946,6 +5946,7 @@ function livroNoRig(rig,on){
     rig.livro=null;
   }
 }
+function poderSkill(s){if(!s||!s.niveis||!s.niveis.length)return s?s.dmg:0;var L=S.lvl||1,p=s.niveis[0][1];s.niveis.forEach(function(n){if(L>=n[0])p=n[1];});return p;}/* [skills-l2] poder do nivel da skill que o personagem tem (como no L2) */
 function elementalBasicoIni(id){/* [elemental] Aura Bolt: cada golpe do combo dispara uma esfera de aura (data/armas/elemental.json -> basico) */
   var w=(DATA.armas.elemental&&DATA.armas.elemental.basico)||null,an=S.anim;if(!w||!w.proj||!an)return;var nv=w.niveis[id]||{};
   an.skill={name:w.name||'Aura Bolt',range:w.range,proj:w.proj,css:w.css||'#c9a6ff',pose:w.som||'e_b',half:.3};an.clerB=1;an.dmg=Math.round(an.dmg*(nv.mul||1));
@@ -9424,7 +9425,7 @@ function castSkill(i){
 
 
 
-  var dmg=Math.round(sk.dmg*(sk.hits?sk.hits.length:1)*(.92+Math.random()*.16));
+  var dmg=Math.round(poderSkill(sk)*(sk.hits?sk.hits.length:1)*(.92+Math.random()*.16));
 
 
 
@@ -13495,7 +13496,7 @@ function skStats(s){
 
 
 
-  return 'Recarga '+s.cd+'s · Dano '+s.dmg+(n>1?' x'+n:'')+' · Alcance '+s.range+(s.proj?'':' · Abertura '+(s.half>=3.1?'360°':Math.round(s.half*2*57.3)+'°'));
+  return 'Recarga '+s.cd+'s · Dano '+poderSkill(s)+(n>1?' x'+n:'')+' · Alcance '+s.range+(s.proj?'':' · Abertura '+(s.half>=3.1?'360°':Math.round(s.half*2*57.3)+'°'));
 
 
 

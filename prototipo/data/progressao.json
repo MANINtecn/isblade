@@ -119,9 +119,9 @@
       "danoAttr": "int"
     },
     "elemental": {
-      "nome": "Mago Elemental",
+      "nome": "Sorcerer",
       "arma": "elemental",
-      "armaNome": "Cajado Elemental",
+      "armaNome": "Cajado",
       "disponivel": true,
       "teste": "28/11/2026: classe teste com as skills NATIVAS do Sorcerer do L2 (data/armas/elemental.json). Status iniciais na proporcao do Sorcerer (INT 41, MEN 39, CON 27, STR 22, DEX 21).",
       "papel": "Sorcerer do L2: fogo a distancia (Prominence, Blazing Circle, Rain of Fire), sem target, na mira.",
