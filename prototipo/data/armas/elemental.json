@@ -28,8 +28,8 @@
     {
       "name": "Prominence",
       "pose": "e_s1",
-      "cd": 6,
-      "dmg": 108,
+      "cd": 2,
+      "dmg": 40,
       "dur": 0.26,
       "range": 27,
       "half": 0.3,
@@ -41,9 +41,9 @@
       "golpe": { "e": "leve" },
       "fx": "prominence",
       "iconPng": "skill1230",
-      "l2": { "id": 1230, "castRange": 900, "power": 108, "reuse": 6, "minLvl": 40 },
+      "l2": { "id": 1230, "castRange": 900, "power": 108, "reuse": 6, "minLvl": 40, "nota": "dono 28/11: recarga 2 s (no L2 6 s) e dano menor (40) para o ritmo do disco" },
       "unlock": 1,
-      "desc": "Sorcerer (L2): disco de fogo na direcao da mira (ate 27 m, 18 m/s); estoura no primeiro inimigo que pegar."
+      "desc": "Sorcerer (L2): disco de fogo na direcao da mira (ate 27 m, 18 m/s); estoura no primeiro inimigo que pegar. Recarga curta (2 s)."
     },
     {
       "name": "Blazing Circle",
@@ -51,18 +51,23 @@
       "cd": 15,
       "dmg": 64,
       "dur": 0.3,
-      "range": 6,
+      "range": 18,
       "half": 3.14,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.6,
       "css": "#ff8a2a",
+      "mira": true,
+      "mira_min": 3,
+      "mira_max": 18,
+      "raio": [6],
+      "area": { "delay": 0.55, "raio": 6 },
       "golpe": { "e": "leve" },
       "fx": "blazing_circle",
       "iconPng": "skill1171",
       "l2": { "id": 1171, "skillRadius": 200, "power": 64, "reuse": 15, "minLvl": 40 },
       "unlock": 1,
-      "desc": "Sorcerer (L2): varios discos de fogo saem girando em volta do mago e queimam quem estiver ate 6 m. Para quando o inimigo encosta."
+      "desc": "Sorcerer (L2): 3 discos de fogo vao ate o ponto da mira (ate 18 m) e estouram em area (raio 6 m), pegando quem estiver perto do alvo."
     },
     {
       "name": "Rain of Fire",

@@ -40,6 +40,7 @@
   };
   M.volume = function(v){ vol = Math.max(0, Math.min(1, v)); try { localStorage.setItem('isblade.vol_musica', String(vol)); } catch(e){} clearInterval(fades[cur]); fades[cur] = null; A[cur].volume = alvo(); };
   M.agora = function(){ return atual; };
+  M.estado = function(){ var a = A[cur]; return { lugar: op.lugar ? op.lugar() : null, arquivo: atual, liberado: liberado, tocando: !a.paused, volume: Math.round(a.volume * 100) / 100, volConfig: vol, erro: a.error ? a.error.code : 0, pronto: a.readyState }; };      /* diagnostico: Musica.estado() no console */
   /* controle nas Config: logo abaixo do titulo SOM */
   function ui(){
     if(document.getElementById('cfgMus')) return;

@@ -783,7 +783,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/mago_fx.js?v=4"></script>
 <script src="js/mago_fx2.js?v=1"></script>
 <script src="js/clerigo_fx.js?v=9"></script>
-<script src="js/elemental_fx.js?v=6"></script>
+<script src="js/elemental_fx.js?v=7"></script>
 <script src="js/guerreiro_fx.js?v=28"></script>
 <script src="js/l2_cache.js?v=1"></script>
 <script src="js/remote_vis.js?v=3"></script>
@@ -791,7 +791,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/perf_log.js?v=5"></script>
 <script src="js/mira_toque.js?v=1"></script>
 <script src="js/chat.js?v=3"></script>
-<script src="js/musica.js?v=1"></script>
+<script src="js/musica.js?v=2"></script>
 <script src="js/alvo_l2.js?v=30"></script>
 <script src="js/loja.js?v=6"></script>
 <script src="js/arma_grau.js?v=42"></script>
@@ -7236,7 +7236,7 @@ function projRemoto(m){
 function projFim(pid){PROJ.forEach(function(p){if(p.pid===pid&&p.sk.proj&&!p.sk.proj.pierce){if(!p.fx)burst(p.x,1.3,p.z,8,0x8bc1ff,2);p.t=p.range+1;}});}
 /* [mago] skills 2 a 5: area com aviso, paralisia e zona de espinhos (efeitos em js/mago_fx2.js; numeros em data/armas/staff.json) */
 var ZONAS=[];
-function magoAreaFx(sk,al,dl){if(sk.fx&&window.ElementalFX&&ElementalFX.pronto){try{ElementalFX.area(sk.fx,al.x,al.z,dl,sk.area.raio,sk);setTimeout(function(){SFX.play(sk.pose+'_boom');},dl*1000);}catch(_){}return;}/* [elemental] */if(sk.area&&sk.area.cura){try{ClerigoFX.glifo(al.x,al.z,dl,sk.area.raio,(sk.area.pulsos||4)*(sk.area.iv||1),sk.area.pulsos);SFX.play('c_s2_hit');}catch(_){}return;}/* [clerigo] */try{if(sk.pose==='m_s2')MagoFX2.meteoro(al.x,al.z,dl);else MagoFX2.coluna(al.x,al.z,dl,S.px,S.pz);}catch(_){}}
+function magoAreaFx(sk,al,dl){if(sk.fx&&window.ElementalFX&&ElementalFX.pronto){try{ElementalFX.area(sk.fx,al.x,al.z,dl,sk.area.raio,sk,S.px,S.pz);setTimeout(function(){SFX.play(sk.pose+'_boom');},dl*1000);}catch(_){}return;}/* [elemental] */if(sk.area&&sk.area.cura){try{ClerigoFX.glifo(al.x,al.z,dl,sk.area.raio,(sk.area.pulsos||4)*(sk.area.iv||1),sk.area.pulsos);SFX.play('c_s2_hit');}catch(_){}return;}/* [clerigo] */try{if(sk.pose==='m_s2')MagoFX2.meteoro(al.x,al.z,dl);else MagoFX2.coluna(al.x,al.z,dl,S.px,S.pz);}catch(_){}}
 function paralisaAlvo(x,z,sz,sk){try{var dur=sk.proj.paralisa||3,zn=sk.zona;MagoFX2.paralisia(x,z,1.8*(sz||1),dur);
   if(zn)setTimeout(function(){MagoFX2.zona(x,z,zn.raio,zn.dur,zn.tick);ZONAS.push({x:x,z:z,r:zn.raio,t:0,dur:zn.dur,tick:zn.tick,nx:0,dmg:zn.dmg,sk:Object.assign({},sk,{golpe:null,q:0})});},dur*1000);}catch(_){}}
 function zonasTick(dt){
@@ -8705,7 +8705,7 @@ function hexCss(c){return '#'+('000000'+c.toString(16)).slice(-6);}
 /* >>> CLAUDE [pvp-fx] efeito das skills dos OUTROS jogadores (o servidor avisa 'atk'; cada cliente refaz a explosao na posicao do atacante) */
 var REMOTEFX=false;
 function skillFxRemoto(e,i,f,m){
-  var w=DATA.armas&&DATA.armas[e.arma],sk=w&&w.skills&&w.skills[i];if(!sk||!sk.pose)return;var Q=m&&m._q;if(window.RemoteVis&&!Q){try{RemoteVis.aviso(e,sk,f);}catch(_){}if(!RemoteVis.cota())return;}/* [vis-remota] marca no chao sempre; enfeite com cota */if(/^w_[sn]/.test(sk.pose)&&window.GuerreiroFX){if(sk.pose!=='w_s5'&&!Q){try{GuerreiroFX.remoto(sk.pose,{x:e.x,z:e.z,f:f});}catch(_){}}return;}/* [guerreiro] */if(sk.suporte)return;/* [clerigo] efeito vem do aviso sup */if(sk.fx&&window.ElementalFX&&ElementalFX.pronto){try{if(sk.area&&m&&m.x!==undefined){ElementalFX.area(sk.fx,m.x,m.z,m.d||sk.area.delay,sk.area.raio,sk);setTimeout(function(){SFX.play(sk.pose+'_boom');},(m.d||sk.area.delay)*1000);}else if(!sk.area)ElementalFX.swing(sk.fx,e.x,e.z,f,sk);}catch(_){}return;}/* [elemental] */if(sk.proj&&sk.proj.visual)return;if(sk.area&&sk.area.cura&&m&&m.x!==undefined){try{ClerigoFX.glifo(m.x,m.z,m.d||sk.area.delay,sk.area.raio,(sk.area.pulsos||4)*(sk.area.iv||1),sk.area.pulsos);}catch(_){}return;}/* [clerigo] */if(sk.area&&m&&m.x!==undefined){try{if(sk.pose==='m_s2')MagoFX2.meteoro(m.x,m.z,m.d||sk.area.delay);else MagoFX2.coluna(m.x,m.z,m.d||sk.area.delay,e.x,e.z);}catch(_){}return;}
+  var w=DATA.armas&&DATA.armas[e.arma],sk=w&&w.skills&&w.skills[i];if(!sk||!sk.pose)return;var Q=m&&m._q;if(window.RemoteVis&&!Q){try{RemoteVis.aviso(e,sk,f);}catch(_){}if(!RemoteVis.cota())return;}/* [vis-remota] marca no chao sempre; enfeite com cota */if(/^w_[sn]/.test(sk.pose)&&window.GuerreiroFX){if(sk.pose!=='w_s5'&&!Q){try{GuerreiroFX.remoto(sk.pose,{x:e.x,z:e.z,f:f});}catch(_){}}return;}/* [guerreiro] */if(sk.suporte)return;/* [clerigo] efeito vem do aviso sup */if(sk.fx&&window.ElementalFX&&ElementalFX.pronto){try{if(sk.area&&m&&m.x!==undefined){ElementalFX.area(sk.fx,m.x,m.z,m.d||sk.area.delay,sk.area.raio,sk,e.x,e.z);setTimeout(function(){SFX.play(sk.pose+'_boom');},(m.d||sk.area.delay)*1000);}else if(!sk.area)ElementalFX.swing(sk.fx,e.x,e.z,f,sk);}catch(_){}return;}/* [elemental] */if(sk.proj&&sk.proj.visual)return;if(sk.area&&sk.area.cura&&m&&m.x!==undefined){try{ClerigoFX.glifo(m.x,m.z,m.d||sk.area.delay,sk.area.raio,(sk.area.pulsos||4)*(sk.area.iv||1),sk.area.pulsos);}catch(_){}return;}/* [clerigo] */if(sk.area&&m&&m.x!==undefined){try{if(sk.pose==='m_s2')MagoFX2.meteoro(m.x,m.z,m.d||sk.area.delay);else MagoFX2.coluna(m.x,m.z,m.d||sk.area.delay,e.x,e.z);}catch(_){}return;}
   if(!Q&&Math.hypot(e.x-S.px,e.z-S.pz)>80)return;
   var n=(sk.hits||[1]).length;
   for(var k=0;k<n;k++)(function(k){(Q?function(fn){fn();}:function(fn){setTimeout(fn,350+k*260);})(function(){

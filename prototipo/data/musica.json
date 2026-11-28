@@ -1,6 +1,6 @@
 {
   "_nota": "Musica por lugar (js/musica.js). Arquivos do cliente Interlude (pasta music) copiados para assets/musica/. Para trocar a musica de um lugar, copie o .ogg do cliente para assets/musica/ e mude o nome aqui; suba 'v' para o navegador baixar de novo. Escolha inicial pelo nome do arquivo (nt_speaking = Talking Island, ct_* = criacao por raca, s_tower = Torre, bs = chefe, b = batalha, d = masmorra/campo); o dono confere ouvindo.",
-  "v": 1,
+  "v": 2,
   "volumePadrao": 0.35,
   "lugares": {
     "lobby": "intro.ogg",
