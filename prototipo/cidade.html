@@ -783,7 +783,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/mago_fx.js?v=4"></script>
 <script src="js/mago_fx2.js?v=1"></script>
 <script src="js/clerigo_fx.js?v=9"></script>
-<script src="js/elemental_fx.js?v=2"></script>
+<script src="js/elemental_fx.js?v=4"></script>
 <script src="js/guerreiro_fx.js?v=28"></script>
 <script src="js/l2_cache.js?v=1"></script>
 <script src="js/remote_vis.js?v=3"></script>
@@ -2013,7 +2013,7 @@ var SFX=(function(){
     e_b_hit:function(){return smp('aura_burn_shot',.55,1.2) || smp(F.gL,.4,1.2);},
     e_s1_swing:function(){return smp('blaze_cast',.6,1.15) || smp(F.las,.3,1.2);},
     e_s1_boom:function(){return smp('blaze_explotion',.85,.9) || smp(F.gH,.6,.8);},
-    e_s1_hit:function(){return smp('aura_burn_shot',.35,.9);},
+    e_s1_hit:function(){return smp('blaze_explotion',.8,1) || smp(F.gH,.6,.9);},/* Prominence: o disco estoura no alvo */
     e_s2_swing:function(){return (smp('flame_strike_cast',.5,1.4) && smp('flame_strike_explotion',.85,1,.12)) || smp(F.gH,.6,1);},
     e_s2_hit:function(){return smp('aura_burn_shot',.35,.9);},
     e_s3_swing:function(){return smp('blaze_cast',.6,1.3) || smp(F.las,.3,1.2);},
@@ -18433,7 +18433,7 @@ function ambZona(){
 }
 setInterval(function(){if(document.hidden)return;try{SomL2.ambiente(ambZona());}catch(_){}},1500);
 setTimeout(function(){try{Chat.sistema('Você entrou em: '+('Dion')+'.');}catch(_){}},2500);/* [chat] aviso de zona */
-try{Musica.init({lugar:function(){var r=MUNDO_ABERTO&&Math.hypot(S.px,S.pz)>100?MundoCampo.regiao(S.px,S.pz):0;return ['cidade','curuma','fortress','blazing_swamp','cidade'][r]||'cidade';},mudo:function(){return SFX.isMuted();}});}catch(_){}/* [musica] faixas do L2 por lugar (data/musica.json) */
+try{Musica.init({lugar:function(){if(MUNDO_ABERTO&&window.MapaVivo&&MapaVivo.on&&S.px>800&&S.px<2250)return 'dion';/* [musica-dion] 28/11: o mapa de Dion toca nt_dion (antes caia em 'cidade') */var r=MUNDO_ABERTO&&Math.hypot(S.px,S.pz)>100?MundoCampo.regiao(S.px,S.pz):0;return ['cidade','curuma','fortress','blazing_swamp','cidade'][r]||'cidade';},mudo:function(){return SFX.isMuted();}});}catch(_){}/* [musica] faixas do L2 por lugar (data/musica.json) */
 try{Expedicao.init({pagina:'cidade',unica:true,mapa:function(){var r=MUNDO_ABERTO&&Math.hypot(S.px,S.pz)>100?MundoCampo.regiao(S.px,S.pz):0;return window.MapaVivo&&MapaVivo.porRegiao(r);},S:function(){return S;}});}catch(_){}/* [expedicao] */
 try{Moradores.init({THREE:THREE,scene:scene,camera:function(){return camera;},getS:function(){return S;},chao:function(x,z){return getGroundHeight(x,z);},enviar:function(n,t){Net.mconv(n,t);},
   loadL2:function(url,cb){loadL2Player(url,{blade:0xdfe8ff,emis:0x3a5fb0,glow:0x5aa9ff,guard:0x8b7bff},cb);}});}catch(e){console.warn('moradores',e);}/* [moradores] NPCs com rotina (servidor/moradores.js) */

@@ -2,8 +2,8 @@
    Base visual = a chama nativa do L2 (FX_E_T flame_a00..07 -> assets/fx/elemental/chama_l2.jpg, 8 quadros em tira, so o brilho).
    Cada efeito e UM sistema de particulas (1 desenho por efeito): leve no celular.
      Aura Bolt      (ataque padrao) -> ElementalFX.criarBolt(escala)          projetil {group, update, impacto, dispose} (ligado em MagoFX2.cria.aura_bolt)
-     Prominence     (skill 1)       -> ElementalFX.area('prominence', x, z, T, raio)   aviso no chao; no tempo T sobe a coluna de fogo
-     Blazing Circle (skill 2)       -> ElementalFX.swing('blazing_circle', x, z, face, sk)   anel de fogo que abre em volta do mago
+     Prominence     (skill 1)       -> ElementalFX.criarDisco(escala)          disco de fogo que voa e estoura no 1o alvo (MagoFX2.cria.prominence_disco)
+     Blazing Circle (skill 2)       -> ElementalFX.swing('blazing_circle', x, z, face, sk)   varios discos de fogo saem em volta do mago
      Rain of Fire   (skill 3)       -> ElementalFX.area('rain_fire', x, z, T, raio)    aviso; bolas de fogo caem na area
    Toda skill tem o clarao (Optical Lens Flare: nucleo losango + feixe anamorfico com falloff).
    Uso: ElementalFX.init(THREE, cena); ElementalFX.tick(dt) todo quadro. */
@@ -19,7 +19,7 @@
   E.init = function(THREE_, cena_){
     if(T) return; T = THREE_; cena = cena_;
     tex = new T.TextureLoader().load('assets/fx/elemental/chama_l2.jpg?v=1'); tex.wrapS = T.ClampToEdgeWrapping;
-    if(window.MagoFX2 && MagoFX2.cria) MagoFX2.cria.aura_bolt = E.criarBolt;       /* projeteis por proj.visual (data/armas/elemental.json) */
+    if(window.MagoFX2 && MagoFX2.cria){ MagoFX2.cria.aura_bolt = E.criarBolt; MagoFX2.cria.prominence_disco = E.criarDisco; }       /* projeteis por proj.visual (data/armas/elemental.json) */
     E.pronto = true;
   };
   E.tick = function(dt){ for(var i = vivos.length - 1; i >= 0; i--) if(vivos[i](dt)) vivos.splice(i, 1); };
@@ -122,14 +122,37 @@
     if(fx === 'prominence') prominence(x, z, Tt, R);
     else if(fx === 'rain_fire') rainFire(x, z, Tt, R, sk && sk.area && sk.area.ticks);
   };
-  /* ---------- BLAZING CIRCLE: anel de chamas do L2 abre em volta do mago ate o raio da skill ---------- */
+  /* ---------- DISCO DE FOGO (Prominence e os discos do Blazing Circle): disco deitado que gira, espiral de fogo + chamas do L2 na borda ---------- */
+  var FSD = 'uniform float uT; uniform float uK; varying vec2 vUv; void main(){ vec2 q = vUv * 2.0 - 1.0; float r = length(q), a = atan(q.y, q.x);' +
+    ' float sp = 0.5 + 0.5 * sin(a * 5.0 - r * 10.0 + uT * 16.0); float corpo = (1.0 - smoothstep(0.72, 1.0, r)) * (0.3 + 0.7 * sp) * smoothstep(0.08, 0.3, r);' +
+    ' float nuc = exp(-r * r * 9.0); vec3 c = mix(vec3(0.85, 0.16, 0.02), vec3(1.0, 0.8, 0.45), clamp(sp * (1.0 - r) + nuc, 0.0, 1.0));' +
+    ' gl_FragColor = vec4(c * (corpo * 1.5 + nuc * 1.4) * uK, 1.0); }';
+  function disco(escala){
+    var raiz = new T.Group(), giro = new T.Group(); raiz.add(giro); raiz.scale.setScalar(escala || 1);
+    var md = new T.ShaderMaterial({ vertexShader: VSR, fragmentShader: FSD, transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, uniforms: { uT: { value: 0 }, uK: { value: 1 } } });
+    var pl = new T.Mesh(new T.PlaneGeometry(2.2, 2.2), md); pl.rotation.x = -Math.PI / 2; pl.frustumCulled = false; pl.renderOrder = 5; giro.add(pl);
+    var L = [], n = leve() ? 6 : 12, i; for(i = 0; i < n; i++){ var a = i / n * 6.283; L.push({ p: [Math.cos(a) * 0.95, 0.05, Math.sin(a) * 0.95], v: [-Math.sin(a) * 1.2, 1.2, Math.cos(a) * 1.2], b: rnd(0, 0.3), l: 0.3, s: rnd(0.55, 0.8), g: 0.5 }); }
+    clarao(L, 0.1, 1.1, 0, 0.2); L[L.length - 1].g = 1;
+    var ch = sistema(L, FOGO, { laco: true, k: 0.9 }); giro.add(ch); var t = 0;
+    return { group: raiz,
+      tick: function(dt){ t += dt; md.uniforms.uT.value = t; ch.material.uniforms.uT.value = t; giro.rotation.y -= Math.min(dt * 14, 0.6); raiz.rotation.z = 0.18 * Math.sin(t * 5); },
+      dispose: function(){ solta(raiz); pl.geometry.dispose(); md.dispose(); ch.geometry.dispose(); ch.material.dispose(); } };
+  }
+  /* Prominence: projetil (MagoFX2.cria.prominence_disco); acerta o primeiro alvo e estoura (estouro curto, sem coluna) */
+  E.criarDisco = function(escala){
+    var d = disco(escala || 1);
+    return { group: d.group, update: function(dt){ d.tick(dt); }, impacto: function(p){ explosao(p.x, 1.0, p.z, 0.85, FOGO); }, dispose: d.dispose };
+  };
+  /* ---------- BLAZING CIRCLE: varios discos de fogo saem do mago em leque circular ate o raio da skill e estouram ---------- */
   E.swing = function(fx, x, z, face, sk){
     if(!T || !cena) return; var R = (sk && sk.range) || 6;
     if(fx !== 'blazing_circle'){ E.conjura(x, z); return; }
-    var L = [], n = leve() ? 18 : 36, i, a;
-    for(i = 0; i < n; i++){ a = i / n * 6.283 + rnd(-0.08, 0.08); var r0 = 0.8, v = (R - r0) / 0.32; L.push({ p: [Math.cos(a) * r0, 0, Math.sin(a) * r0], v: [Math.cos(a) * v, 0.9, Math.sin(a) * v], b: rnd(0, 0.05), l: 0.36, s: rnd(1.4, 2.0), g: 1.3 }); }
-    for(i = 0; i < n; i++){ a = i / n * 6.283 + rnd(-0.1, 0.1); var rr = R * rnd(0.88, 1.02); L.push({ p: [Math.cos(a) * rr, 0, Math.sin(a) * rr], v: [0, rnd(2, 4.5), 0], b: 0.28 + rnd(0, 0.25), l: rnd(0.55, 0.85), s: rnd(1.4, 2.3), g: 1.2 }); }   /* parede de fogo no raio */
-    clarao(L, 1.2, 2.0, 0, 0.25);
-    efeito(x, 0, z, L, FOGO, 1.3, { k: 0.85 });
+    E.conjura(x, z); var n = leve() ? 5 : 6, ida = 0.75, k;
+    for(k = 0; k < n; k++)(function(k){
+      var a = face + k / n * 6.283, d = disco(0.9), g = d.group, t = 0, feito = false; g.position.set(x, 1.2, z); cena.add(g);
+      vivos.push(function(dt){ t += dt; d.tick(dt); var u = Math.min(1, t / ida), r = 0.6 + (R - 0.6) * (1 - Math.pow(1 - u, 2)), aa = a + u * 1.4;
+        g.position.set(x + Math.sin(aa) * r, 1.2 + 0.25 * Math.sin(u * Math.PI), z + Math.cos(aa) * r);
+        if(u >= 1 && !feito){ feito = true; d.dispose(); explosao(g.position.x, 0.6, g.position.z, 0.7, FOGO); return true; } return false; });
+    })(k);
   };
 })();

@@ -30,24 +30,20 @@
       "pose": "e_s1",
       "cd": 6,
       "dmg": 108,
-      "dur": 0.3,
+      "dur": 0.26,
       "range": 27,
-      "half": 3.14,
+      "half": 0.3,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
       "css": "#ff6a1a",
-      "mira": true,
-      "mira_min": 3,
-      "mira_max": 27,
-      "raio": [2.4],
-      "area": { "delay": 0.55, "raio": 2.4, "ticks": [0, 0.18], "peso": [1, 1.4] },
+      "proj": { "speed": 18, "width": 1.4, "pierce": false, "visual": "prominence_disco", "escala": 1.35 },
       "golpe": { "e": "leve" },
       "fx": "prominence",
       "iconPng": "skill1230",
       "l2": { "id": 1230, "castRange": 900, "power": 108, "reuse": 6 },
       "unlock": 1,
-      "desc": "Sorcerer (L2): coluna de fogo no ponto da mira (ate 27 m). O chao marca e 0,55 s depois o fogo sobe; da para sair do aviso."
+      "desc": "Sorcerer (L2): disco de fogo na direcao da mira (ate 27 m, 18 m/s); estoura no primeiro inimigo que pegar."
     },
     {
       "name": "Blazing Circle",
@@ -66,7 +62,7 @@
       "iconPng": "skill1171",
       "l2": { "id": 1171, "skillRadius": 200, "power": 64, "reuse": 15 },
       "unlock": 1,
-      "desc": "Sorcerer (L2): anel de fogo abre em volta do mago e queima quem estiver ate 6 m. Para quando o inimigo encosta."
+      "desc": "Sorcerer (L2): varios discos de fogo saem girando em volta do mago e queimam quem estiver ate 6 m. Para quando o inimigo encosta."
     },
     {
       "name": "Rain of Fire",
