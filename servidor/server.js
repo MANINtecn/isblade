@@ -26,7 +26,7 @@ const Contas = require('./contas')({ dir: process.env.DATA_DIR || path.join(__di
 const SiteDB = require('./site_db')({ dir: process.env.DATA_DIR || path.join(__dirname, 'dados'), jogadores: () => { try { return todosCanais().reduce((a, c) => a + c.jog.size, 0); } catch(e){ return 0; } } });      /* [site-db] substitui a API da VPS antiga do L2 */
 const AUTH = process.env.AUTH !== '0';                              /* MMO: so entra no mundo quem tem conta e personagem dela (AUTH=0 so para teste local sem conta) */
 const RAIZ = path.join(__dirname, '..', 'prototipo'), TICK = 1000 / 12, RESP_S = 4;
-const VMAX = 17;                                                   /* m/s: base 6.2 m/s, sprint 11.5 m/s, esquiva 4.6 m em 0.4 s; folga de latencia */
+const VMAX = 21;                                                   /* m/s: base 6.2 m/s, corrida 13 m/s, arrancada do dash ate 17,7 m/s (28/11/2026), esquiva 4.6 m em 0.4 s; folga de latencia */
 const MAPAS = { cidade: { spawn: { x: 1572, z: -42, r: 4 } }, pvp: { spawn: { x: 0, z: 0, r: 3 } }, masmorra: { spawn: { x: 0, z: 6, r: 4 } }, curuma: { aberto: 1 }, fortress: { aberto: 1 }, pantano: { aberto: 1 }, dion: { aberto: 1 } };
 /* [mapas-multi] 08/11/2026 (dono: todos os mapas multijogador): Cruma, Fortaleza e Pantano tem canais como a cidade (50 por canal); o jogador entra onde o
    jogo o coloca (posicao inicial vem do cliente) e manda a altura (y) para os outros o desenharem no relevo. Ninguem fere ninguem la (PvP com flag vem depois);

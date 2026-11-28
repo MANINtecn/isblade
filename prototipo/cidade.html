@@ -805,7 +805,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/lagos.js?v=2"></script>
 <script src="js/brilho_encanto.js?v=2"></script>
 <script src="js/sons_l2.js?v=2"></script>
-<script src="js/ceu_l2.js?v=2"></script>
+<script src="js/ceu_l2.js?v=4"></script>
 <script src="js/agua_l2.js?v=1"></script>
 <script src="js/status.js?v=31"></script>
 <script src="js/l2_teleport.js?v=2"></script>
@@ -9940,7 +9940,7 @@ function applyMode(){
 
 
 
-    player.visible=true;camera.fov=46;camera.updateProjectionMatrix();
+    player.visible=true;camera.fov=46;camera.userData.fovBase=46;camera.updateProjectionMatrix();
 
 
 
@@ -9964,7 +9964,7 @@ function applyView(){
 
 
 
-  player.visible=!fp;camera.fov=fp?78:46;camera.updateProjectionMatrix();
+  player.visible=!fp;camera.fov=fp?78:46;camera.userData.fovBase=camera.fov;camera.updateProjectionMatrix();
 
 
 
@@ -10268,7 +10268,9 @@ function doAct(type,arg){
 /* >>> CLAUDE [pulo] Espaco pula; a guarda virou a skill universal 'C' (segurar). Igual a arena.html. */
 var JUMP_V=12,JUMP_G=34,JUMP_COST=5;
 /* >>> CLAUDE [corrida] Shift: esquiva NA HORA ao apertar; continuar segurando (> SPRINT_HOLD s) = correr; segurar (> SPRINT_HOLD s) = correr mais rapido, gastando estamina aos poucos. Ajustar aqui. */
-var SPRINT_HOLD=.35,SPRINT_MULT=1.855,SPRINT_DRAIN=7,SPRINT_MIN=12;
+var SPRINT_HOLD=.35,SPRINT_MULT=2.1,SPRINT_DRAIN=7,SPRINT_MIN=12,DASH_T=.28,DASH_BURST=.75;/* [dash 28/11/2026] estilo Dragon Nest: arrancada (DASH_T s, ate ~2,85x = 17,7 m/s) que assenta na corrida (2,1x = 13 m/s); camera abre e linhas de velocidade */
+function dashInicio(){try{if(window.spark)spark(S.px,.25,S.pz,1.8,0xf4efe6,.3);}catch(_){}S.shake=Math.max(S.shake||0,.08);}
+function dashVisual(dt){S.dashK=(S.dashK||0)+((S.sprint?1:0)-(S.dashK||0))*Math.min(1,dt*(S.sprint?9:5));var dk=S.dashT>0?S.dashT/DASH_T:0,fb=camera.userData.fovBase||camera.fov;if(!camera.userData.fovBase)camera.userData.fovBase=fb;var fv=fb+7*S.dashK+5*dk;if(Math.abs(camera.fov-fv)>.02){camera.fov=fv;camera.updateProjectionMatrix();}var el=document.getElementById('dashLinhas');if(!el){el=document.createElement('div');el.id='dashLinhas';el.style.cssText='position:fixed;inset:-10%;pointer-events:none;z-index:3;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.8) 0deg .5deg,transparent .5deg 6deg);-webkit-mask:radial-gradient(circle at 50% 50%,transparent 38%,#000 78%);mask:radial-gradient(circle at 50% 50%,transparent 38%,#000 78%)';document.body.appendChild(el);}var op=Math.min(.6,.35*S.dashK+.3*dk);if(Math.abs((+el.style.opacity||0)-op)>.01){el.style.opacity=op.toFixed(2);}if(op>.01)el.style.transform='rotate('+(Math.random()*6).toFixed(1)+'deg)';}
 /* <<< CLAUDE [corrida] */
 function jumpH(){return S.jy||0;}
 function doJump(){
@@ -16058,12 +16060,12 @@ function frame2(dt,T){
 
     /* [corrida] segurou Shift: corre se ha estamina, nao esta guardando nem usando skill; so volta a correr soltando e apertando de novo */
     var segurando=S.shiftDown&&(performance.now()-S.shiftT)>=SPRINT_HOLD*1000;
-    if(segurando&&!S.guard&&!an0&&S.st>(S.sprint?0:SPRINT_MIN)){S.sprint=true;S.st=Math.max(0,S.st-SPRINT_DRAIN*dt);S.stDelay=Math.max(S.stDelay,.5);if(S.st<=0){S.shiftDown=false;S.sprint=false;}}else S.sprint=false;
-    var spd=(S.guard?3.0:RUN)*mv.m*(an0?MOVE_CAST:1)*(S.sprint?SPRINT_MULT:1)*(window._adminSpeedMult||1);
+    if(S.dashT>0)S.dashT-=dt;if(segurando&&!S.guard&&!an0&&S.st>(S.sprint?0:SPRINT_MIN)){if(!S.sprint){S.dashT=DASH_T;dashInicio();}S.sprint=true;S.st=Math.max(0,S.st-SPRINT_DRAIN*dt);S.stDelay=Math.max(S.stDelay,.5);if(S.st<=0){S.shiftDown=false;S.sprint=false;}}else S.sprint=false;
+    var spd=(S.guard?3.0:RUN)*mv.m*(an0?MOVE_CAST:1)*(S.sprint?SPRINT_MULT+(S.dashT>0?DASH_BURST*S.dashT/DASH_T:0):1)*(window._adminSpeedMult||1);try{dashVisual(dt);}catch(_){}
 
 
 
-    tvx=mv.x*spd;tvz=mv.z*spd;
+    tvx=mv.x*spd;tvz=mv.z*spd;if(S.sprint&&S.dashT>DASH_T*.75&&mv.m>.1){S.vx=tvx;S.vz=tvz;}/* [dash] arrancada instantanea como no Dragon Nest (a suavizacao de aceleracao comia a arrancada) */
 
 
 
