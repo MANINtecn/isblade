@@ -111,6 +111,24 @@
    "para": 23840,
    "k": 1
   },
+  "assets/dion/dion_brushes_20_22.glb": {
+   "h": "ad14cbcb84",
+   "de": 803660,
+   "para": 607104,
+   "k": 1
+  },
+  "assets/dion/dion_chao.glb": {
+   "h": "8e1e68087e",
+   "de": 11028704,
+   "para": 3246788,
+   "k": 1
+  },
+  "assets/dion/dion_cidade_20_22.glb": {
+   "h": "cf177bae6a",
+   "de": 46222560,
+   "para": 22565376,
+   "k": 1
+  },
   "assets/fx/shuriken_vento.glb": {
    "h": "d04ddfc4f4",
    "de": 162800,
@@ -157,7 +175,7 @@
   "assets/maps/dion/dion.glb": {
    "h": "3c565d3735",
    "de": 59416300,
-   "para": 26144656,
+   "para": 27971972,
    "k": 1
   },
   "assets/maps/dion/dion_portoes.glb": {

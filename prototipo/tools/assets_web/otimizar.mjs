@@ -20,9 +20,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const VERSAO_PIPELINE = 4;          // subir quando mudar as opcoes abaixo: refaz tudo
-const TETO_TEXTURA = 2048;          // px (lado maior)
+const TETO_TEXTURA = 2048;
+const CHAO_4K = /^assets\/(maps\/dion\/dion|dion\/dion_chao)\.glb$/;     // [chao-dion 28/11/2026] a textura de cor do chao (4096 px, cobre o mapa inteiro) nao pode cair para 2048: o chao ficava borrado/esquisito. Vai a 3456 px (o codificador Basis aceita no maximo ~12 Mpx por imagem; 4096 = 16,7 Mpx) com qualidade maxima do ETC1S
+const TETO_CHAO = 3456;          // px (lado maior)
 const QUALIDADE_WEBP = 86;
-const KTX2_ALVO = /^assets\/(maps|talking_island|mobs|baium|cenario)\//;   // texturas grandes (mapas, cidade, mobs, chefe): KTX2 (Basis ETC1S) = 4 a 8x menos memoria de video. Personagens e armas ficam em WebP (so ~4 MB de video por personagem)
+const KTX2_ALVO = /^assets\/(maps|talking_island|mobs|baium|cenario|dion)\//;   // texturas grandes (mapas, cidade, mobs, chefe): KTX2 (Basis ETC1S) = 4 a 8x menos memoria de video. Personagens e armas ficam em WebP (so ~4 MB de video por personagem)
 const KTX2_QUALIDADE = 170, KTX2_ESFORCO = 2;   // ETC1S: qualidade 1-255, esforco 0-6 (so a lentidao da conversao)
 const PODAR = (() => { try { return JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'anims_podar.json'), 'utf8')).remover.map(r => new RegExp(r)); } catch (_) { return []; } })();   // clips que ficam fora da entrega (anims_podar.json)
 const GANHO_MINIMO = 0.10;          // se nao ficar pelo menos 10% menor, o jogo continua usando a origem
@@ -62,16 +64,17 @@ function slotsDaTextura(t) {
 function podaAnimacoes(doc) {         // tira da entrega os clips listados em anims_podar.json (a origem nao muda)
   let n = 0; for (const a of doc.getRoot().listAnimations()) if (PODAR.some(r => r.test(a.getName()))) { a.dispose(); n++; } return n;
 }
-async function texturasKtx2(doc) {    // PNG/JPEG/WebP embutidos -> KTX2 ETC1S com mipmaps (cor e emissiva em sRGB); teto de 2048 px
+async function texturasKtx2(doc, teto = TETO_TEXTURA) {    // PNG/JPEG/WebP embutidos -> KTX2 ETC1S com mipmaps (cor e emissiva em sRGB); teto de 2048 px
   let n = 0; const log = console.log;
   for (const t of doc.getRoot().listTextures()) {
     const img = t.getImage(), mime = t.getMimeType();
     if (!img || !/image\/(png|jpeg|webp)/.test(mime)) continue;
     let b = Buffer.from(img); const md = await sharp(b).metadata();
-    if (Math.max(md.width || 0, md.height || 0) > TETO_TEXTURA) b = await sharp(b).resize(TETO_TEXTURA, TETO_TEXTURA, { fit: 'inside' }).png().toBuffer();
+    if (Math.max(md.width || 0, md.height || 0) > teto) b = await sharp(b).resize(teto, teto, { fit: 'inside' }).png().toBuffer();
+    const grande = Math.max(md.width || 0, md.height || 0) > TETO_TEXTURA;      // so a textura do chao (CHAO_4K) passa daqui
     const sl = slotsDaTextura(t), srgb = !sl.length || sl.some(x => /baseColor|emissive/i.test(x));
     console.log = () => {};                                     // o codificador despeja uma linha por fatia
-    let out; try { out = await encodeToKTX2(new Uint8Array(b), { isUASTC: false, qualityLevel: KTX2_QUALIDADE, compressionLevel: KTX2_ESFORCO, generateMipmap: true, isSetKTX2SRGBTransferFunc: srgb, imageDecoder: decodificaImagem, enableDebug: false }); } finally { console.log = log; }
+    let out; try { out = await encodeToKTX2(new Uint8Array(b), { isUASTC: false, qualityLevel: grande ? 255 : KTX2_QUALIDADE, compressionLevel: KTX2_ESFORCO, generateMipmap: true, isSetKTX2SRGBTransferFunc: srgb, imageDecoder: decodificaImagem, enableDebug: false }); } finally { console.log = log; }
     t.setImage(out).setMimeType('image/ktx2');
     if (t.getURI()) t.setURI(t.getURI().replace(/\.(png|jpe?g|webp)$/i, '.ktx2'));
     n++;
@@ -103,7 +106,7 @@ for (const src of alvo) {
       reorder({ encoder: MeshoptEncoder, target: 'size' }),
     );
     const ktx = KTX2_ALVO.test(src);
-    if (ktx) { if (await texturasKtx2(doc)) doc.createExtension(KHRTextureBasisu).setRequired(true); }
+    if (ktx) { if (await texturasKtx2(doc, CHAO_4K.test(src) ? TETO_CHAO : TETO_TEXTURA)) doc.createExtension(KHRTextureBasisu).setRequired(true); }
     else if (await texturasWebp(doc)) doc.createExtension(EXTTextureWebP).setRequired(true);
     doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.FILTER });
     const out = await io.writeBinary(doc);

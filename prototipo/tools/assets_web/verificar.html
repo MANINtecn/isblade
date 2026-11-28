@@ -56,6 +56,7 @@ function difAnim(a, b) {                                             // maior di
 }
 function libera(g) { g.scene.traverse(o => { if (o.isMesh) { o.geometry.dispose(); (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { for (const k in m) if (m[k] && m[k].isTexture) m[k].dispose(); m.dispose(); }); } }); }
 
+const CHAO_4K = /assets\/(maps\/dion\/dion|dion\/dion_chao)\.glb$/;
 const PODAR = (await (await fetch('/tools/assets_web/anims_podar.json')).json()).remover.map(r => new RegExp(r));   // clips que a entrega tira de proposito (anims_podar.json)
 const res = { total: nomes.length, ok: 0, problemas: [], three: THREE.REVISION };
 for (let i = 0; i < nomes.length; i++) {
@@ -67,6 +68,7 @@ for (let i = 0; i < nomes.length; i++) {
     const ra = resumo(a), rb = resumo(b);
     for (const k of ['malhas', 'skinned', 'vert', 'tri', 'ossos', 'mats', 'anims']) if (ra[k] !== rb[k]) p.push(k + ' ' + ra[k] + ' -> ' + rb[k]);
     if (ra.nos.join('|') !== rb.nos.join('|')) p.push('nomes dos nos mudaram');
+    if (CHAO_4K.test(u)) { ra.tex = ra.tex.map(x => x.replace(/:4096x4096$/, ':3456x3456')); }      // [chao-dion] a textura do chao vai de proposito a 3456 px (limite do codificador KTX2); ver otimizar.mjs CHAO_4K
     if ([...new Set(ra.tex)].join('|') !== [...new Set(rb.tex)].join('|') || rb.tex.length > ra.tex.length) p.push('texturas mudaram: ' + ra.tex.length + ' -> ' + rb.tex.length);   // menos texturas = imagens repetidas foram unidas (ok)
     const dc = ra.malhas ? Math.max(...ra.caixa.map((v, j) => Math.abs(v - rb.caixa[j]))) / ra.tam : 0; if (!(dc < 1e-3)) p.push('caixa mudou ' + dc.toExponential(2));
     const da = difAnim(a.animations, b.animations);
