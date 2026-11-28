@@ -11499,7 +11499,7 @@ function mob3dCarregar(tipos){
       new THREE.GLTFLoader().load('assets/mobs/modelos/'+md+'.glb?v=1',function(g){
         g.scene.traverse(function(n){if(!n.isMesh)return;n.frustumCulled=false;n.castShadow=false;
           (Array.isArray(n.material)?n.material:[n.material]).forEach(function(mt){mt.side=THREE.DoubleSide;if(mt.transparent){mt.transparent=false;mt.alphaTest=.45;mt.depthWrite=true;}if(mt.emissive){mt.emissive.setHex(0xffffff);if(mt.map)mt.emissiveMap=mt.map;}mt.emissiveIntensity=.22;});});
-        MOB3D.cache[md]={scene:g.scene,clips:g.animations};try{prepShaders(g.scene);}catch(_){}try{if(/^chefe/.test(t)&&window.AuraChefe)AuraChefe.preparar(g.scene,T.css);}catch(_){}/* [aura-chefe] *//* [preparo] mob pronto antes de aparecer */ok();
+        MOB3D.cache[md]={scene:g.scene,clips:g.animations};try{prepShaders(g.scene);}catch(_){}try{if((/^chefe/.test(t)||T.isMiniBoss)&&window.AuraChefe)AuraChefe.preparar(g.scene,T.css);}catch(_){}/* [dion-l2] chefes reais do L2 (l2_*) tambem tem aura *//* [aura-chefe] *//* [preparo] mob pronto antes de aparecer */ok();
       },undefined,function(){ok();});
     });
     ps.push(MOB3D.pend[md]);

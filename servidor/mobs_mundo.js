@@ -21,7 +21,7 @@ let SP = null, DG = null; const GRADES = {};
 const ARQ_DION = path.join(process.env.DATA_DIR || path.join(__dirname, 'dados'), 'dion_spots.json');
 function spotsDion(){ try { const a = JSON.parse(fs.readFileSync(ARQ_DION, 'utf8')); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
 function salvaSpotsDion(lista){ try { fs.mkdirSync(path.dirname(ARQ_DION), { recursive: true }); fs.writeFileSync(ARQ_DION, JSON.stringify(lista, null, 1)); return { ok: 1, arq: ARQ_DION, n: lista.length }; } catch(e){ console.error('mobs_mundo: nao salvou dion_spots', e.message); return { erro: e.message, arq: ARQ_DION }; } }
-function carrega(){ try { SP = J('data/spots.json'); DG = J('data/dungeon.json'); SP.dion = { dif: 'dion', respawn: 45, ativa: 80, solta: 110, spots: spotsDion().map(q => Object.assign({}, q, { adm: 1 })) }; } catch(e){ console.error('mobs_mundo: dados', e.message); } }
+function carrega(){ try { SP = J('data/spots.json'); DG = J('data/dungeon.json'); SP.dion = { dif: 'dion', respawn: 30, ativa: 80, solta: 110, spots: ((SP.dion_l2 && SP.dion_l2.spots) || []).concat((SP.dion_inicio && SP.dion_inicio.spots) || [], spotsDion().map(q => Object.assign({}, q, { adm: 1 }))) };      /* [dion-l2 28/11/2026] spawns REAIS do L2 (data/spots.json dion_l2) + canto dos iniciantes (dion_inicio) + os do GM (F10); respawn ~ L2 (24-30 s) */ } catch(e){ console.error('mobs_mundo: dados', e.message); } }
 carrega();
 
 /* [campo] 09/11/2026: Campo de Talking Island (mundo aberto): relevo e spots vem do mapa-mundi (prototipo/assets/mundo/mundo_grade.*, tools/blender_mundo/exporta_mundo.py).
@@ -86,7 +86,7 @@ class Mundo {
     }
     this.difMapa = mapa === 'campo' ? 'campo' : ((SP && SP[CFG[mapa].spots] && SP[CFG[mapa].spots].dif) || mapa);
     const A = (DG && DG.agressao) || {}; this.A = { visao: A.visao || 7, ajuda: A.ajuda || 4.5, volta: A.volta || 26 };
-    this.L = (this.M ? this.M.spots : []).map(s => ({ s, v: Array.from({ length: s.chefe ? 1 : Math.max(2, s.n | 0) }, () => ({ m: null, t: 0 })) }));
+    this.L = (this.M ? this.M.spots : []).map(s => ({ s, v: Array.from({ length: s.chefe ? 1 : Math.max(1, (s.n | 0) || 2) }, () => ({ m: null, t: 0 }))      /* [dion-l2] respeita n (no L2 os mobs de Dion ficam um a um) */ }));
   }
   ok(){ return !!(this.M && this.G); }
   /* [gm] F10 > Mobs: cria um spot de mob/boss onde o GM esta (coordenadas do MUNDO). fixo = grava em dados/dion_spots.json (volta a nascer apos reiniciar). */

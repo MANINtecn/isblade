@@ -1,0 +1,371 @@
+[
+ {
+  "grupo": "dion",
+  "id": 20203,
+  "nome": "Dion Grizzly",
+  "nv": 20,
+  "tipo": "Monster",
+  "hp": "342.5127",
+  "exp": "705",
+  "mesh": "LineageMonsters.grizzly_m00",
+  "tex": [
+   "LineageMonstersTex.grizzly_t00"
+  ]
+ },
+ {
+  "grupo": "dion",
+  "id": 20292,
+  "nome": "Enku Orc Shaman",
+  "nv": 20,
+  "tipo": "Monster",
+  "hp": "342.5127",
+  "exp": "813",
+  "mesh": "LineageMonsters.orc_shaman_m00",
+  "tex": [
+   "LineageMonstersTex.orc_shaman_t00"
+  ]
+ },
+ {
+  "grupo": "dion",
+  "id": 20147,
+  "nome": "Hobgoblin",
+  "nv": 21,
+  "tipo": "Monster",
+  "hp": "364.30351",
+  "exp": "764",
+  "mesh": "LineageMonsters.hobgoblin_m00",
+  "tex": [
+   "LineageMonstersTex.hobgoblin_t00",
+   "LineageMonstersTex.hobgoblin_t01"
+  ]
+ },
+ {
+  "grupo": "dion",
+  "id": 20291,
+  "nome": "Enku Orc Champion",
+  "nv": 21,
+  "tipo": "Monster",
+  "hp": "364.30351",
+  "exp": "927",
+  "mesh": "LineageMonsters.orc_champion_m00",
+  "tex": [
+   "LineageMonstersTex.orc_champion_t00"
+  ]
+ },
+ {
+  "grupo": "dion",
+  "id": 20224,
+  "nome": "Ol Mahum Ranger",
+  "nv": 22,
+  "tipo": "Monster",
+  "hp": "387.02878",
+  "exp": "1059",
+  "mesh": "LineageMonsters.ol_mahum_archer_m00",
+  "tex": [
+   "LineageMonstersTex.ol_mahum_archer_t00",
+   "LineageMonstersTex.ol_mahum_archer_t01"
+  ]
+ },
+ {
+  "grupo": "dion",
+  "id": 20265,
+  "nome": "Monster Eye Searcher",
+  "nv": 22,
+  "tipo": "Monster",
+  "hp": "387.02878",
+  "exp": "1526",
+  "mesh": "LineageMonsters.monster_eye_m00",
+  "tex": [
+   "LineageMonstersTex.monster_eye_t00"
+  ]
+ },
+ {
+  "grupo": "dion",
+  "id": 20062,
+  "nome": "Tumran Bugbear",
+  "nv": 23,
+  "tipo": "Monster",
+  "hp": "410.70422",
+  "exp": "878",
+  "mesh": "LineageMonsters.bugbear_m00",
+  "tex": [
+   "LineageMonstersTex.bugbear_t00",
+   "LineageMonstersTex.bugbear_t01"
+  ]
+ },
+ {
+  "grupo": "dion",
+  "id": 20205,
+  "nome": "Dire Wolf",
+  "nv": 24,
+  "tipo": "Monster",
+  "hp": "435.34437",
+  "exp": "954",
+  "mesh": "LineageMonsters.dire_wolf_m00",
+  "tex": [
+   "LineageMonstersTex.dire_wolf_t00"
+  ]
+ },
+ {
+  "grupo": "dion",
+  "id": 20266,
+  "nome": "Monster Eye Gazer",
+  "nv": 25,
+  "tipo": "Monster",
+  "hp": "460.96247",
+  "exp": "992",
+  "mesh": "LineageMonsters.monster_eye_m00",
+  "tex": [
+   "LineageMonstersTex.monster_eye_t00"
+  ]
+ },
+ {
+  "grupo": "dion",
+  "id": 21102,
+  "nome": "Watchman of the Plains",
+  "nv": 30,
+  "tipo": "Monster",
+  "hp": "604.08419",
+  "exp": "1335",
+  "mesh": "LineageMonsters.magical_weaver_m00",
+  "tex": [
+   "LineageMonstersTex.magical_weaver_t00",
+   "LineageMonstersTex.magical_weaver_t01"
+  ]
+ },
+ {
+  "grupo": "dion",
+  "id": 21103,
+  "nome": "Roughly Hewn Rock Golem",
+  "nv": 31,
+  "tipo": "Monster",
+  "hp": "635.76437",
+  "exp": "1397",
+  "mesh": "LineageMonsters.stone_golem_m00",
+  "tex": [
+   "LineageMonstersTex.stone_golem_t00",
+   "LineageMonstersTex.stone_golem_t01"
+  ]
+ },
+ {
+  "grupo": "dion",
+  "id": 21104,
+  "nome": "Delu Lizardman Supplier",
+  "nv": 32,
+  "tipo": "Monster",
+  "hp": "668.47132",
+  "exp": "1754",
+  "mesh": "LineageMonsters.virud_lizardman_m00",
+  "tex": [
+   "LineageMonstersTex.virud_lizardman_t00",
+   "LineageMonstersTex.virud_lizardman_t01"
+  ]
+ },
+ {
+  "grupo": "dion",
+  "id": 21105,
+  "nome": "Delu Lizardman Special Agent",
+  "nv": 33,
+  "tipo": "Monster",
+  "hp": "702.20463",
+  "exp": "2022",
+  "mesh": "LineageMonsters.virud_lizardman_scout_m00",
+  "tex": [
+   "LineageMonstersTex.virud_lizardman_scout_t00",
+   "LineageMonstersTex.virud_lizardman_scout_t01"
+  ]
+ },
+ {
+  "grupo": "dion",
+  "id": 21106,
+  "nome": "Cursed Seer",
+  "nv": 34,
+  "tipo": "Monster",
+  "hp": "736.96177",
+  "exp": "1714",
+  "mesh": "LineageMonsters.magical_weaver_m00",
+  "tex": [
+   "LineageMonstersTex.magical_weaver_t00",
+   "LineageMonstersTex.magical_weaver_t01"
+  ]
+ },
+ {
+  "grupo": "inicio",
+  "id": 20530,
+  "nome": "Young Red Keltir",
+  "nv": 1,
+  "tipo": "Monster",
+  "hp": "39.74519",
+  "exp": "35",
+  "mesh": "LineageMonsters.fox_m00",
+  "tex": [
+   "LineageMonstersTex.keltir_t00"
+  ]
+ },
+ {
+  "grupo": "inicio",
+  "id": 20525,
+  "nome": "Gray Wolf",
+  "nv": 4,
+  "tipo": "Monster",
+  "hp": "68.20985",
+  "exp": "141",
+  "mesh": "LineageMonsters.wolf_m00",
+  "tex": [
+   "LineageMonstersTex.wolf_t00"
+  ]
+ },
+ {
+  "grupo": "inicio",
+  "id": 20325,
+  "nome": "Goblin Raider",
+  "nv": 5,
+  "tipo": "Monster",
+  "hp": "80.17319",
+  "exp": "178",
+  "mesh": "LineageMonsters.goblin_m00",
+  "tex": [
+   "LineageMonstersTex.goblin_t00",
+   "LineageMonstersTex.goblin_t01"
+  ]
+ },
+ {
+  "grupo": "inicio",
+  "id": 20470,
+  "nome": "Kaboo Orc Grunt",
+  "nv": 7,
+  "tipo": "Monster",
+  "hp": "108.42254",
+  "exp": "249",
+  "mesh": "LineageMonsters.orc_m00",
+  "tex": [
+   "LineageMonstersTex.orc_t00",
+   "LineageMonstersTex.orc_t01"
+  ]
+ },
+ {
+  "grupo": "inicio",
+  "id": 20509,
+  "nome": "Spore Fungus",
+  "nv": 9,
+  "tipo": "Monster",
+  "hp": "143.17564",
+  "exp": "321",
+  "mesh": "LineageMonsters.walking_fungus_m00",
+  "tex": [
+   "LineageMonstersTex.walking_fungus_t00"
+  ]
+ },
+ {
+  "grupo": "inicio",
+  "id": 20472,
+  "nome": "Kaboo Orc Fighter Leader",
+  "nv": 12,
+  "tipo": "Monster",
+  "hp": "199.62322",
+  "exp": "436",
+  "mesh": "LineageMonsters.orc_fighter_m00",
+  "tex": [
+   "LineageMonstersTex.orc_fighter_t00",
+   "LineageMonstersTex.orc_fighter_t01"
+  ]
+ },
+ {
+  "grupo": "inicio",
+  "id": 20019,
+  "nome": "Dryad Elder",
+  "nv": 14,
+  "tipo": "Monster",
+  "hp": "230.38548",
+  "exp": "498",
+  "mesh": "LineageMonsters.dryad_m00",
+  "tex": [
+   "LineageMonstersTex.dryad_t00",
+   "LineageMonstersTex.dryad_t01"
+  ]
+ },
+ {
+  "grupo": "inicio",
+  "id": 20308,
+  "nome": "Hook Spider",
+  "nv": 16,
+  "tipo": "Monster",
+  "hp": "264.34345",
+  "exp": "570",
+  "mesh": "LineageMonsters.giant_spider_m00",
+  "tex": [
+   "LineageMonstersTex.giant_spider_t00",
+   "LineageMonstersTex.giant_spider_t01"
+  ]
+ },
+ {
+  "grupo": "inicio",
+  "id": 20044,
+  "nome": "Lirein Elder",
+  "nv": 19,
+  "tipo": "Monster",
+  "hp": "321.63954",
+  "exp": "691",
+  "mesh": "LineageMonsters.sylph_m00",
+  "tex": [
+   "LineageMonstersTex.sylph_t00",
+   "LineageMonstersTex.sylph_t01"
+  ]
+ },
+ {
+  "grupo": "chefe",
+  "id": 25375,
+  "nome": "Zombie Lord Farakelsus",
+  "nv": 20,
+  "tipo": "RaidBoss",
+  "hp": "36847.1860753942",
+  "exp": "436632",
+  "mesh": "LineageMonsters.zombie_m00",
+  "tex": [
+   "LineageMonstersTex.zombie_t00",
+   "LineageMonstersTex.zombie_t01"
+  ]
+ },
+ {
+  "grupo": "chefe",
+  "id": 25170,
+  "nome": "Lizardmen Leader Hellion",
+  "nv": 38,
+  "tipo": "RaidBoss",
+  "hp": "82089.0524454172",
+  "exp": "1064286",
+  "mesh": "LineageMonsters.zenta_lizardman_matriarch_m00",
+  "tex": [
+   "LineageMonstersTex.zenta_lizardman_matriarch_t00",
+   "LineageMonstersTex.zenta_lizardman_matriarch_t01"
+  ]
+ },
+ {
+  "grupo": "chefe_opcao",
+  "id": 27059,
+  "nome": "Uoph",
+  "nv": 11,
+  "tipo": "Monster",
+  "hp": "185.38552",
+  "exp": "0",
+  "mesh": "LineageMonsters.orc_fighter_m00",
+  "tex": [
+   "LineageMonstersTex.orc_fighter_t00",
+   "LineageMonstersTex.orc_fighter_t01"
+  ]
+ },
+ {
+  "grupo": "chefe_opcao",
+  "id": 27060,
+  "nome": "Kracha",
+  "nv": 11,
+  "tipo": "Monster",
+  "hp": "185.38552",
+  "exp": "0",
+  "mesh": "LineageMonsters.orc_archer_m00",
+  "tex": [
+   "LineageMonstersTex.orc_archer_t00",
+   "LineageMonstersTex.orc_archer_t01"
+  ]
+ }
+]
