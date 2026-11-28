@@ -16,6 +16,7 @@ hpC = lambda L: 150 + 10 * L + 0.003 * L * L
 dmgC = lambda L: 5 + 0.65 * L + 0.0008 * L * L
 DISTANCIA = ('Ranger', 'Shaman', 'Eye', 'Watchman', 'Seer', 'Lirein')      # no L2 atacam de longe (arco/magia)
 CORES = {'dion': '#c8a070', 'inicio': '#8fd07a', 'chefe': '#ff5a3a', 'chefinho': '#ffb040'}
+M_UU = 2.25 / 44.5                                                             # metros do jogo por unidade do L2: humano do L2 = 44,5 uu (MFighter, medido no psk) = humano do jogo 2,25 m
 CHEFE_DION = 25170                                                             # Lizardmen Leader Hellion (Nv 38): lider dos Delu Lizardman (noroeste de Dion)
 
 def slug(s): return 'l2_' + re.sub(r'[^a-z0-9]+', '_', s.lower()).strip('_')
@@ -40,8 +41,9 @@ for m in TAB:
     L = m['nv']; chefe = m['grupo'] in ('chefe', 'chefinho')      # chefinhos do canto dos iniciantes (Kracha Nv 11 e Farakelsus Nv 20) tambem viram chefe
     mid = slug(m['nome']); tipo_de_id[m['id']] = mid
     longe = any(w in m['nome'] for w in DISTANCIA)
+    alt = round(m['alt_l2'] * M_UU * (1.3 if chefe else 1), 2)      # altura REAL do modelo no L2 (bugbear 3,6 m, lobo 1,1 m...); chefe 30% maior
     t = {'name': m['nome'], 'hp': round(hpC(L) * (8 if chefe else 1)), 'dmg': round(dmgC(L) * (1.6 if chefe else 1)), 'speed': 3.4 if chefe else 2.6,
-         'range': 12 if longe else (5.4 if chefe else 1.8), 'wind': .45 if chefe else .6, 'rec': .9 if chefe else 1.0, 'size': 1.0, 'altura': 2 if chefe else 1,
+         'range': 12 if longe else (5.4 if chefe else 1.8), 'wind': .45 if chefe else .6, 'rec': .9 if chefe else 1.0, 'size': round(alt / 2, 2), 'altura': alt,
          'css': CORES.get(m['grupo'], '#c8a070'), 'xp': max(1, round(L * .9)), 'armor': chefe, 'modelo': 'l2_' + m['mesh'].split('.', 1)[1].replace('_m00', ''),
          'l2': {'id': m['id'], 'nivel': L, 'tipo': m['tipo'], 'aggro': AGR.get(m['id'], 0)}}
     if longe: t.update({'ranged': True, 'keep': 7, 'projSpeed': 11})

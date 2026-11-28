@@ -10,7 +10,8 @@
   "mesh": "LineageMonsters.grizzly_m00",
   "tex": [
    "LineageMonstersTex.grizzly_t00"
-  ]
+  ],
+  "alt_l2": 76.0
  },
  {
   "grupo": "dion",
@@ -23,7 +24,8 @@
   "mesh": "LineageMonsters.orc_shaman_m00",
   "tex": [
    "LineageMonstersTex.orc_shaman_t00"
-  ]
+  ],
+  "alt_l2": 47.0
  },
  {
   "grupo": "dion",
@@ -37,7 +39,8 @@
   "tex": [
    "LineageMonstersTex.hobgoblin_t00",
    "LineageMonstersTex.hobgoblin_t01"
-  ]
+  ],
+  "alt_l2": 46.6
  },
  {
   "grupo": "dion",
@@ -50,7 +53,8 @@
   "mesh": "LineageMonsters.orc_champion_m00",
   "tex": [
    "LineageMonstersTex.orc_champion_t00"
-  ]
+  ],
+  "alt_l2": 47.5
  },
  {
   "grupo": "dion",
@@ -64,7 +68,8 @@
   "tex": [
    "LineageMonstersTex.ol_mahum_archer_t00",
    "LineageMonstersTex.ol_mahum_archer_t01"
-  ]
+  ],
+  "alt_l2": 54.7
  },
  {
   "grupo": "dion",
@@ -77,7 +82,8 @@
   "mesh": "LineageMonsters.monster_eye_m00",
   "tex": [
    "LineageMonstersTex.monster_eye_t00"
-  ]
+  ],
+  "alt_l2": 46.6
  },
  {
   "grupo": "dion",
@@ -91,7 +97,8 @@
   "tex": [
    "LineageMonstersTex.bugbear_t00",
    "LineageMonstersTex.bugbear_t01"
-  ]
+  ],
+  "alt_l2": 71.7
  },
  {
   "grupo": "dion",
@@ -104,7 +111,8 @@
   "mesh": "LineageMonsters.dire_wolf_m00",
   "tex": [
    "LineageMonstersTex.dire_wolf_t00"
-  ]
+  ],
+  "alt_l2": 27.6
  },
  {
   "grupo": "dion",
@@ -117,7 +125,8 @@
   "mesh": "LineageMonsters.monster_eye_m00",
   "tex": [
    "LineageMonstersTex.monster_eye_t00"
-  ]
+  ],
+  "alt_l2": 46.6
  },
  {
   "grupo": "dion",
@@ -131,7 +140,8 @@
   "tex": [
    "LineageMonstersTex.magical_weaver_t00",
    "LineageMonstersTex.magical_weaver_t01"
-  ]
+  ],
+  "alt_l2": 29.9
  },
  {
   "grupo": "dion",
@@ -145,7 +155,8 @@
   "tex": [
    "LineageMonstersTex.stone_golem_t00",
    "LineageMonstersTex.stone_golem_t01"
-  ]
+  ],
+  "alt_l2": 63.0
  },
  {
   "grupo": "dion",
@@ -159,7 +170,8 @@
   "tex": [
    "LineageMonstersTex.virud_lizardman_t00",
    "LineageMonstersTex.virud_lizardman_t01"
-  ]
+  ],
+  "alt_l2": 47.6
  },
  {
   "grupo": "dion",
@@ -173,7 +185,8 @@
   "tex": [
    "LineageMonstersTex.virud_lizardman_scout_t00",
    "LineageMonstersTex.virud_lizardman_scout_t01"
-  ]
+  ],
+  "alt_l2": 60.6
  },
  {
   "grupo": "dion",
@@ -187,7 +200,8 @@
   "tex": [
    "LineageMonstersTex.magical_weaver_t00",
    "LineageMonstersTex.magical_weaver_t01"
-  ]
+  ],
+  "alt_l2": 29.9
  },
  {
   "grupo": "inicio",
@@ -200,7 +214,8 @@
   "mesh": "LineageMonsters.fox_m00",
   "tex": [
    "LineageMonstersTex.keltir_t00"
-  ]
+  ],
+  "alt_l2": 21.5
  },
  {
   "grupo": "inicio",
@@ -213,7 +228,8 @@
   "mesh": "LineageMonsters.wolf_m00",
   "tex": [
    "LineageMonstersTex.wolf_t00"
-  ]
+  ],
+  "alt_l2": 22.4
  },
  {
   "grupo": "inicio",
@@ -227,7 +243,8 @@
   "tex": [
    "LineageMonstersTex.goblin_t00",
    "LineageMonstersTex.goblin_t01"
-  ]
+  ],
+  "alt_l2": 29.8
  },
  {
   "grupo": "inicio",
@@ -241,7 +258,8 @@
   "tex": [
    "LineageMonstersTex.orc_t00",
    "LineageMonstersTex.orc_t01"
-  ]
+  ],
+  "alt_l2": 38.0
  },
  {
   "grupo": "inicio",
@@ -254,7 +272,8 @@
   "mesh": "LineageMonsters.walking_fungus_m00",
   "tex": [
    "LineageMonstersTex.walking_fungus_t00"
-  ]
+  ],
+  "alt_l2": 45.5
  },
  {
   "grupo": "inicio",
@@ -268,7 +287,8 @@
   "tex": [
    "LineageMonstersTex.orc_fighter_t00",
    "LineageMonstersTex.orc_fighter_t01"
-  ]
+  ],
+  "alt_l2": 39.3
  },
  {
   "grupo": "inicio",
@@ -282,7 +302,8 @@
   "tex": [
    "LineageMonstersTex.dryad_t00",
    "LineageMonstersTex.dryad_t01"
-  ]
+  ],
+  "alt_l2": 44.2
  },
  {
   "grupo": "inicio",
@@ -296,7 +317,8 @@
   "tex": [
    "LineageMonstersTex.giant_spider_t00",
    "LineageMonstersTex.giant_spider_t01"
-  ]
+  ],
+  "alt_l2": 66.0
  },
  {
   "grupo": "inicio",
@@ -310,7 +332,8 @@
   "tex": [
    "LineageMonstersTex.sylph_t00",
    "LineageMonstersTex.sylph_t01"
-  ]
+  ],
+  "alt_l2": 53.2
  },
  {
   "grupo": "chefinho",
@@ -324,7 +347,8 @@
   "tex": [
    "LineageMonstersTex.zombie_t00",
    "LineageMonstersTex.zombie_t01"
-  ]
+  ],
+  "alt_l2": 41.9
  },
  {
   "grupo": "chefe",
@@ -338,7 +362,8 @@
   "tex": [
    "LineageMonstersTex.zenta_lizardman_matriarch_t00",
    "LineageMonstersTex.zenta_lizardman_matriarch_t01"
-  ]
+  ],
+  "alt_l2": 72.7
  },
  {
   "grupo": "descartado",
@@ -352,7 +377,8 @@
   "tex": [
    "LineageMonstersTex.orc_fighter_t00",
    "LineageMonstersTex.orc_fighter_t01"
-  ]
+  ],
+  "alt_l2": 39.3
  },
  {
   "grupo": "chefinho",
@@ -366,6 +392,7 @@
   "tex": [
    "LineageMonstersTex.orc_archer_t00",
    "LineageMonstersTex.orc_archer_t01"
-  ]
+  ],
+  "alt_l2": 38.0
  }
 ]

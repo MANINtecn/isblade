@@ -115,7 +115,7 @@ window.CeuL2 = (function(){
     if(!mat) return; mat.uniforms.uHor.value.copy(corHor); mat.uniforms.uNoite.value = noite;
     var hh = h === undefined ? C.hora() : h; corAlto(hh, mat.uniforms.uAlto.value);
     var pn = ((hh - 19 + 24) % 24) / 10;                                         /* lua: 0 = nasce no leste (19h) .. 1 = se poe no oeste (5h) */
-    if(pn <= 1){ var az = -1.25 + 2.5 * pn, el = .12 + .62 * Math.sin(Math.PI * pn); mat.uniforms.uLuaDir.value.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).normalize(); }
+    if(pn <= 1){ var az = -1.25 + 2.5 * pn, el = .12 + .16 * Math.sin(Math.PI * pn);      /* [lua-baixa 28/11/2026] dono: lua mais baixa no horizonte (antes subia ate 42 graus; agora 7-16 graus: o disco tem raio de 4,3 graus e nao encosta no horizonte) */ mat.uniforms.uLuaDir.value.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).normalize(); }
     mat.uniforms.uLuaK.value = pn <= 1 ? Math.min(1, noite * 1.25) * Math.min(1, pn * 12, (1 - pn) * 12) : 0;
   };
   /* mapas abertos: ciclo proprio a cada 1/4 s. o = {corDia, fundo:true (pinta scene.background), neblina:scene.fog, luzes:[{luz, int, corNoite?}]} */
