@@ -268,6 +268,150 @@
    "para": 388920,
    "k": 1
   },
+  "assets/mobs/modelos/l2_bugbear.glb": {
+   "h": "acdd102390",
+   "de": 1115796,
+   "para": 515552,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_dire_wolf.glb": {
+   "h": "f585226027",
+   "de": 511880,
+   "para": 260584,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_dryad.glb": {
+   "h": "c0962595ed",
+   "de": 1118348,
+   "para": 427016,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_fox.glb": {
+   "h": "760b34ab78",
+   "de": 435224,
+   "para": 228976,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_giant_spider.glb": {
+   "h": "79b0ebd306",
+   "de": 858228,
+   "para": 411560,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_goblin.glb": {
+   "h": "7caaa313ee",
+   "de": 480124,
+   "para": 250736,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_grizzly.glb": {
+   "h": "36b9b2d626",
+   "de": 722992,
+   "para": 262308,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_hobgoblin.glb": {
+   "h": "f3bc550901",
+   "de": 714212,
+   "para": 376088,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_magical_weaver.glb": {
+   "h": "6d0b64bc34",
+   "de": 472888,
+   "para": 244600,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_monster_eye.glb": {
+   "h": "8ac4b0f041",
+   "de": 421200,
+   "para": 155696,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_ol_mahum_archer.glb": {
+   "h": "00608aac63",
+   "de": 693436,
+   "para": 352772,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_orc.glb": {
+   "h": "26e8d055c9",
+   "de": 557072,
+   "para": 279532,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_orc_archer.glb": {
+   "h": "baed9fa846",
+   "de": 739244,
+   "para": 405640,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_orc_champion.glb": {
+   "h": "78cb2e34b9",
+   "de": 1077480,
+   "para": 399176,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_orc_fighter.glb": {
+   "h": "828700e45c",
+   "de": 628536,
+   "para": 339976,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_orc_shaman.glb": {
+   "h": "f50a2fc1e9",
+   "de": 696476,
+   "para": 375188,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_stone_golem.glb": {
+   "h": "03d36894cc",
+   "de": 1335784,
+   "para": 329248,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_sylph.glb": {
+   "h": "a212451a49",
+   "de": 813288,
+   "para": 428828,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_virud_lizardman.glb": {
+   "h": "8460e99253",
+   "de": 638556,
+   "para": 323488,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_virud_lizardman_scout.glb": {
+   "h": "c53713d14e",
+   "de": 792156,
+   "para": 380284,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_walking_fungus.glb": {
+   "h": "69d67f9a39",
+   "de": 612764,
+   "para": 343376,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_wolf.glb": {
+   "h": "f294b91b53",
+   "de": 531848,
+   "para": 258784,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_zenta_lizardman_matriarch.glb": {
+   "h": "ff3d822ed0",
+   "de": 1521788,
+   "para": 587764,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_zombie.glb": {
+   "h": "0b68205316",
+   "de": 571744,
+   "para": 258972,
+   "k": 1
+  },
   "assets/mobs/modelos/lamina.glb": {
    "h": "3fda36eea4",
    "de": 1592856,

@@ -3,7 +3,8 @@
 Cada malha sai UMA vez em assets/mobs/modelos/l2_<malha>.glb (no L2, Monster Eye Searcher/Gazer e Watchman/Cursed Seer dividem a malha).
 Uso (na pasta prototipo):  python tools/blender_mobs/exportar_mobs_dion.py [malha ...]
 Mesmo caminho do exportar_mobs.py: umodel (psk + png + psa) -> Blender (montar_mob.py) -> GLB."""
-import os, sys, json, glob, subprocess, shutil
+import os, sys, re, json, glob, subprocess, shutil
+from PIL import Image
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 UMODEL = r"C:\TECX SOFTHOUSE\L2 IKARUS INTERCROW\ferramentas para l2\umodel_materials.exe"
 CLIENTE = r"C:\TECX SOFTHOUSE\L2 IKARUS INTERCROW\L2 IKARUS PVP 300x\Cliente Interlud 300x"
@@ -33,9 +34,23 @@ for mesh in quais:
     for t in sorted(info['tex']):                                     # texturas que o npcgrp manda usar (o umodel nem sempre as traz junto com a malha; sem elas o montador apaga as faces)
         tp, tn = t.split('.', 1); subprocess.run([UMODEL, '-path=' + CLIENTE, '-export', '-png', '-obj=' + tn, tp + '.utx', '-out=' + d], stdout=subprocess.DEVNULL)
     pngs = {os.path.splitext(os.path.basename(q))[0].lower(): q for q in glob.glob(os.path.join(d, '**', '*.png'), recursive=True)}
+    # [shader-l2 28/11/2026] textura do npcgrp que e um SHADER (ex.: monster_eye_t00): a imagem e o Diffuse dele. Shader sem Opacity e sem AlphaTest usa o alfa
+    # como mascara de BRILHO (_sp), nao como recorte: o alfa sai da imagem (antes o montador furava o modelo: Monster Eye com asas em pedacos).
+    shaders = {}
+    for pr in glob.glob(os.path.join(d, '**', '*.props.txt'), recursive=True):
+        tx = open(pr, errors='replace').read(); dif = re.search(r"^Diffuse = \w+'(?:[\w]+\.)*([\w]+)'", tx, re.M)
+        opaco = re.search(r'^Opacity = None', tx, re.M) and re.search(r'^AlphaTest = false', tx, re.M)
+        shaders[os.path.basename(pr)[:-len('.props.txt')].lower()] = (dif.group(1).lower() if dif else None, bool(opaco))
+    for nm_, (dif, opaco) in shaders.items():
+        if opaco and dif and dif in pngs:
+            im = Image.open(pngs[dif])
+            if im.mode == 'RGBA': im.convert('RGB').save(pngs[dif])
     for k, t in enumerate(info['ordem']):                             # material com nome generico (material_0, material_1...): o npcgrp da a textura de cada slot NA ORDEM
-        nm = t.split('.', 1)[1].lower(); q = pngs.get(nm) or pngs.get(nm + '_ori')      # o pacote as vezes guarda a textura como <nome>_ori
-        if q: shutil.copy(q, os.path.join(d, 'material_%d.png' % k))
+        nm = t.split('.', 1)[1].lower(); q = pngs.get(nm) or pngs.get(nm + '_ori') or pngs.get((shaders.get(nm) or (None,))[0])      # o pacote as vezes guarda a textura como <nome>_ori; shader -> Diffuse
+        if q:
+            shutil.copy(q, os.path.join(d, 'material_%d.png' % k))
+            for mt_ in shaders:                                       # o material da malha tem nome de outro shader (monster_eye_t00_02): usa a textura que o npcgrp manda
+                if mt_ != nm and mt_.rsplit('_', 1)[0] == nm: shutil.copy(q, os.path.join(d, mt_ + '.png'))      # o montador procura a textura pelo nome do material
     psk = os.path.join(d, pk, 'SkeletalMesh', mesh + '.psk')
     if not os.path.exists(psk): print(mid, 'SEM MALHA'); res[mid] = 'sem malha'; continue
     psa = None
