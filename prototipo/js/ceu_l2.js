@@ -34,7 +34,7 @@ window.CeuL2 = (function(){
 
   var VS = 'varying vec3 vD; void main(){ vD = normalize(position); vec4 p = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * p; gl_Position.z = gl_Position.w * 0.99999; }';
   var FS = [
-    'uniform vec3 uHor; uniform vec3 uAlto; uniform float uNoite; uniform float uT; uniform float uNuv; uniform sampler2D uLuaTex; uniform vec3 uLuaDir; uniform float uLuaK;',
+    'uniform vec3 uHor; uniform vec3 uAlto; uniform float uNoite; uniform float uT; uniform float uNuv; uniform sampler2D uLuaTex; uniform vec3 uLuaDir; uniform float uLuaK; uniform vec2 uIris; uniform float uPup; uniform float uPisca; uniform float uPulso;',
     'varying vec3 vD;',
     'float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }',
     'float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y); }',
@@ -60,9 +60,22 @@ window.CeuL2 = (function(){
     '  if(uLuaK > 0.01){',                                              /* lua de sangue: disco com textura + halo vermelho */
     '    vec3 rt = normalize(cross(vec3(0.0, 1.0, 0.0), uLuaDir)); vec3 up = cross(uLuaDir, rt); float cl = dot(vN, uLuaDir);',
     '    if(cl > 0.9){ vec2 lu = vec2(dot(vN, rt), dot(vN, up)) / 0.075; float hd = length(lu); vec4 tx = vec4(0.0);',
-    '      if(hd < 1.0) tx = texture2D(uLuaTex, vec2(0.5 - lu.x * 0.5, 0.5 + lu.y * 0.5));',
-    '      c += vec3(0.6, 0.04, 0.02) * exp(-max(hd - 0.95, 0.0) * 1.6) * 0.45 * uLuaK * (1.0 - tx.a);',
-    '      c = mix(c, tx.rgb * 1.2, tx.a * uLuaK); } }',
+    '      vec3 cor = vec3(0.0);',
+    '      if(hd < 1.0){ tx = texture2D(uLuaTex, vec2(0.5 - lu.x * 0.5, 0.5 + lu.y * 0.5));',
+    /* [olho-vivo 28/11/2026] a iris e desenhada aqui (a textura e a lua SEM iris): segue o jogador (uIris), pisca (uPisca), pupila em fenda que dilata (uPup), brilho no ritmo do coracao (uPulso). Coordenadas iguais as de tools/ceu/lua_sangue.py */
+    '        vec2 g = vec2(-lu.x, -lu.y); float am = 1.0 - (g.x / 0.5) * (g.x / 0.5); float alt = 0.22 * am, abre = alt * (1.0 - uPisca);',
+    '        float dentro = am > 0.0 ? 1.0 - smoothstep(abre - 0.012, abre, abs(g.y)) : 0.0;',
+    '        float palp = am > 0.0 ? (1.0 - smoothstep(alt - 0.01, alt, abs(g.y))) * (1.0 - dentro) : 0.0;',
+    '        vec2 q = g - uIris; float ri = length(q) / 0.17; float fib = 0.75 + 0.25 * sin(atan(q.y, q.x) * 46.0 + ri * 4.0);',
+    '        vec3 irisC = vec3(1.0, (0.88 - 0.45 * ri) * fib, (0.32 - 0.25 * ri) * fib) * (1.0 - 0.35 * smoothstep(0.55, 1.0, ri));',
+    '        float mi = 1.0 - smoothstep(0.96, 1.02, ri);',
+    '        float fen = abs(q.x) / max(sqrt(max(1.0 - (q.y / 0.18) * (q.y / 0.18), 0.0)), 0.03), py = step(abs(q.y), 0.18);',
+    '        float pup = (1.0 - smoothstep(uPup * 0.6, uPup, fen)) * py, aroP = (1.0 - smoothstep(uPup, uPup * 1.5, fen)) * (1.0 - pup) * py;',
+    '        vec3 olho = mix(tx.rgb, irisC * (1.1 + 0.4 * uPulso), mi); olho = mix(olho, vec3(0.55, 0.03, 0.02), aroP); olho = mix(olho, vec3(0.02, 0.0, 0.0), pup);',
+    '        cor = mix(tx.rgb, olho, dentro); cor = mix(cor, vec3(0.32, 0.03, 0.02), palp);',
+    '        vec2 gg = g / vec2(0.55, 0.3); cor += vec3(1.0, 0.35, 0.08) * exp(-dot(gg, gg) * 3.0) * (0.1 + 0.2 * uPulso) * (1.0 - uPisca); }',
+    '      c += vec3(0.6, 0.04, 0.02) * exp(-max(hd - 0.95, 0.0) * 1.6) * (0.32 + 0.3 * uPulso) * uLuaK * (1.0 - tx.a);',
+    '      c = mix(c, cor * 1.2, tx.a * uLuaK); } }',
     '  gl_FragColor = vec4(c, 1.0);',
     '}'
   ].join('\n');
@@ -72,12 +85,32 @@ window.CeuL2 = (function(){
     var baixa = !!(window.QUAL && QUAL.nivel === 'baixa');
     mat = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false,
       uniforms: { uHor: { value: new THREE.Color(0x78b8e0) }, uAlto: { value: new THREE.Color(0x2a63a8) }, uNoite: { value: 0 }, uT: { value: 0 }, uNuv: { value: baixa ? 0 : 1 },
-        uLuaTex: { value: new THREE.TextureLoader().load('assets/fx/lua_sangue.png') }, uLuaDir: { value: new THREE.Vector3(0, .5, 1).normalize() }, uLuaK: { value: 0 } } });
+        uLuaTex: { value: new THREE.TextureLoader().load('assets/fx/lua_sangue_base.png') }, uLuaDir: { value: new THREE.Vector3(0, .5, 1).normalize() }, uLuaK: { value: 0 },
+        uIris: { value: new THREE.Vector2() }, uPup: { value: .05 }, uPisca: { value: 0 }, uPulso: { value: 0 } } });
     dome = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 12), mat); dome.frustumCulled = false; dome.renderOrder = -1000; dome.name = 'ceuL2';
     scene.add(dome);
-    dome.onBeforeRender = function(){ var r = cam.far * .9; dome.scale.set(r, r, r); dome.position.copy(cam.position); mat.uniforms.uT.value = (performance.now() - t0) / 1000; };
+    dome.onBeforeRender = function(){ var r = cam.far * .9; dome.scale.set(r, r, r); dome.position.copy(cam.position); var tt = (performance.now() - t0) / 1000, dt = Math.min(.1, Math.max(0, tt - (mat.uniforms.uT.value || 0))); mat.uniforms.uT.value = tt; if(mat.uniforms.uLuaK.value > .01) olhoVivo(tt, dt); };
     return C;
   };
+  /* [olho-vivo 28/11/2026] o olho da lua olha para o jogador: a iris vai para o lado em que o personagem esta (no plano da lua), com tremidas de olho de verdade;
+     pisca a cada 5-11 s; a pupila em fenda respira e afina quando o jogador corre (dash); o brilho bate no ritmo de um coracao. Custo: so uniforms (nada novo na cena). */
+  var OV = { ix: 0, iy: 0, sx: 0, sy: 0, sT: 0, pT: 6, pk: 0, pup: .05 };
+  var _rt = null, _up = null, _d = null;
+  function olhoVivo(tt, dt){
+    var U = mat.uniforms, L = U.uLuaDir.value, S = window.S;
+    _rt = _rt || new T3.Vector3(); _up = _up || new T3.Vector3(); _d = _d || new T3.Vector3();
+    _rt.set(0, 1, 0).cross(L).normalize(); _up.copy(L).cross(_rt);
+    var tx = 0, ty = 0;
+    if(S && typeof S.px === 'number'){ _d.set(S.px, (S.py || 0) + 1.5, S.pz).sub(cam.position); var ox = _d.dot(_rt), oy = _d.dot(_up), n = Math.hypot(ox, oy) || 1, k = Math.min(1, n / 2.5);
+      tx = -(ox / n) * .2 * k; ty = -(oy / n) * .065 * k; }                 /* coordenadas da textura (x e y invertidos em relacao a lu) */
+    OV.sT -= dt; if(OV.sT <= 0){ OV.sT = .35 + Math.random() * 1.4; OV.sx = (Math.random() - .5) * .035; OV.sy = (Math.random() - .5) * .015; }   /* tremidas */
+    var a = Math.min(1, dt * 5); OV.ix += (tx + OV.sx - OV.ix) * a; OV.iy += (ty + OV.sy - OV.iy) * a; U.uIris.value.set(OV.ix, OV.iy);
+    OV.pT -= dt; if(OV.pT <= 0){ OV.pk = .001; OV.pT = 5 + Math.random() * 6; }                      /* piscar: fecha e abre em ~0,22 s */
+    if(OV.pk > 0){ OV.pk += dt / .22; U.uPisca.value = Math.sin(Math.min(1, OV.pk) * Math.PI); if(OV.pk >= 1){ OV.pk = 0; U.uPisca.value = 0; } }
+    var alvoP = (S && S.sprint) ? .032 : .05 + .012 * Math.sin(tt * .7); OV.pup += (alvoP - OV.pup) * Math.min(1, dt * 3); U.uPup.value = OV.pup;
+    var b = tt % 1.15, p = Math.exp(-Math.pow(b / .07, 2)) + .65 * Math.exp(-Math.pow((b - .24) / .07, 2)); U.uPulso.value = Math.min(1, p);   /* tum-tum */
+  }
+
   C.atualiza = function(corHor, noite, h){
     if(!mat) return; mat.uniforms.uHor.value.copy(corHor); mat.uniforms.uNoite.value = noite;
     var hh = h === undefined ? C.hora() : h; corAlto(hh, mat.uniforms.uAlto.value);

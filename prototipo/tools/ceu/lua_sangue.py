@@ -45,11 +45,10 @@ mi = ss(1.02, .96, ri)
 fen = np.abs(u) / np.clip(np.sqrt(np.clip(1 - (v / .18) ** 2, 0, 1)), .03, None)
 pup = ss(.05, .03, fen) * (np.abs(v) < .18)   # fenda vertical (serpente)
 aroP = ss(.075, .05, fen) * (1 - pup) * (np.abs(v) < .18)
-olho = esc * (1 - mi[..., None]) + iris * mi[..., None]
-olho *= (1 - pup)[..., None]; olho = olho * (1 - aroP[..., None]) + aroP[..., None] * np.array([.55, .03, .02])
-olho *= (.6 + .4 * ss(-.3, .5, ey * -1 + .2))[..., None]        # sombra da palpebra de cima
-cor = base * (1 - dentro[..., None]) + olho * dentro[..., None]
-cor = cor * (1 - borda[..., None] * .8)                         # palpebra escura
+sombra = (.6 + .4 * ss(-.3, .5, ey * -1 + .2))[..., None]          # sombra da palpebra de cima
+olhoC = esc * (1 - mi[..., None]) + iris * mi[..., None]
+olhoC *= (1 - pup)[..., None]; olhoC = olhoC * (1 - aroP[..., None]) + aroP[..., None] * np.array([.55, .03, .02])
+OLHOS = {'completo': olhoC * sombra, 'base': esc * sombra}        # base = sem iris/pupila: o ceu (js/ceu_l2.js) desenha a iris VIVA por cima
 # veias escuras saindo do olho
 vei = np.zeros((N, N), np.float32)
 for k in range(14):
@@ -58,12 +57,14 @@ for k in range(14):
         a0 += rng.uniform(-.25, .25) * .3; px += np.cos(a0) * comp / 60; py += np.sin(a0) * comp / 60
         d = np.hypot(u - px, v - py); vei = np.maximum(vei, np.exp(-(d / (.003 + .004 * (1 - t))) ** 2) * (1 - t))
 vei *= (1 - dentro)
-cor *= (1 - .7 * vei[..., None]); cor += (vei[..., None] * np.array([.25, 0, 0]) * .4)
-# brilho do olho por cima (vaza um pouco para fora da palpebra)
 glow = np.exp(-(np.hypot(u / .55, v / .3)) ** 2 * 3) * .22
-cor += glow[..., None] * np.array([1, .35, .08])
-
 alfa = ss(R, R - .012, r)
-img = np.dstack([np.clip(cor, 0, 1), alfa])
-Image.fromarray((img * 255).astype(np.uint8), 'RGBA').filter(ImageFilter.SMOOTH).save(SAIDA)
-print('ok', os.path.abspath(SAIDA))
+for nome, olho in OLHOS.items():
+    cor = base * (1 - dentro[..., None]) + olho * dentro[..., None]
+    cor = cor * (1 - borda[..., None] * .8)                         # palpebra escura
+    cor *= (1 - .7 * vei[..., None]); cor += (vei[..., None] * np.array([.25, 0, 0]) * .4)
+    if nome == 'completo': cor += glow[..., None] * np.array([1, .35, .08])     # na base o brilho e do shader (pulsa)
+    img = np.dstack([np.clip(cor, 0, 1), alfa])
+    arq = SAIDA if nome == 'completo' else SAIDA.replace('lua_sangue.png', 'lua_sangue_base.png')
+    Image.fromarray((img * 255).astype(np.uint8)).filter(ImageFilter.SMOOTH).save(arq)
+    print('ok', os.path.abspath(arq))
