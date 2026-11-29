@@ -214,7 +214,7 @@
       "fx": "conjura",
       "cores": "fogo",
       "som": "tk_hate",
-      "desc": "Aggression: os inimigos perto passam a atacar voce.",
+      "desc": "Provoca o alvo a atacar voce. Aqui: os inimigos perto de voce.",
       "fxl2": {
         "ca": [
           "ph_hate_ca"
@@ -260,7 +260,7 @@
       "fx": "conjura",
       "cores": "fogo",
       "som": "tk_hate",
-      "desc": "Aura of Hate: todos os inimigos em volta (6 m) passam a atacar voce.",
+      "desc": "Provoca os inimigos proximos a atacar voce. Aqui: em volta de voce.",
       "fxl2": {
         "ca": [
           "ph_hate_ca"
@@ -343,18 +343,18 @@
       "suporte": {
         "tipo": "cura",
         "alvo": "eu",
-        "fx": "wh_heal_ta"
+        "fx": "wh_greater_heal_ta"
       },
       "fx": "conjura",
       "cores": "cura",
       "som": "bp1",
-      "desc": "Elemental Heal: cura voce.",
+      "desc": "Regenera o proprio HP. Aqui: em voce.",
       "fxl2": {
         "ca": [
-          "wh_heal_ca"
+          "wh_sec_heal_ca"
         ],
         "ta": [
-          "wh_heal_ta"
+          "wh_greater_heal_ta"
         ]
       }
     },
@@ -399,7 +399,7 @@
       "fx": "conjura",
       "cores": "cura",
       "som": "tk_wc",
-      "desc": "Defense Aura: mais defesa em voce.",
+      "desc": "Aumenta a P. Def por um tempo. Aqui: em voce.",
       "fxl2": {
         "ca": [
           "mo_war_cry_ca"
@@ -450,7 +450,7 @@
       "fx": "conjura",
       "cores": "fogo",
       "som": "tk_wc",
-      "desc": "Attack Aura: mais ataque em voce.",
+      "desc": "Aumenta o P. Atk por um tempo. Aqui: em voce.",
       "fxl2": {
         "ca": [
           "mo_war_cry_ca"
@@ -500,7 +500,7 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "tk_wc",
-      "desc": "Spirit Barrier: mais defesa magica em voce.",
+      "desc": "Aumenta a M. Def por um tempo. Aqui: em voce.",
       "fxl2": {
         "ca": [
           "mo_war_cry_ca"
@@ -550,7 +550,7 @@
       "fx": "conjura",
       "cores": "cura",
       "som": "tk_ud",
-      "desc": "Ultimate Defense: defesa enorme por 30 s (recarga longa, como no L2).",
+      "desc": "Aumenta na hora a P. Def, a M. Def e a resistencia a remocao de buffs. Voce nao pode se mover enquanto durar. Aqui: em voce.",
       "fxl2": {
         "ca": [
           "mo_ultimate_defence_ca"

@@ -16,7 +16,7 @@
   },
   "variants": [],
   "basico": {
-    "_nota": "Aura Bolt (L2 id 1275: alcance 400 = 12 m, poder 54, recarga 3 s): vira o ataque padrao, cada golpe do combo (3 niveis) dispara uma esfera de aura que para no primeiro inimigo. A recarga de 3 s do L2 vira o ritmo do combo; o dano por golpe fica em 20 (54 em 3 s ~ 18/s). mul = multiplicador do dano do PvE sobre o golpe base.",
+    "_nota": "Aura Bolt (L2 id 1275: alcance 400 = 12 m, poder 54, recarga 3 s): vira o ataque padrao, cada golpe do combo (3 niveis) dispara uma esfera de aura que para no primeiro inimigo. A recarga de 3 s do L2 vira o ritmo do combo; o dano por golpe fica em 20 (54 em 3 s ~ 18/s). mul = multiplicador do dano do PvE sobre o golpe base. Efeito NATIVO do L2 (29/11/2026): o skillgrp do cliente liga o Aura Bolt ao efeito do Aura Flare (skill.el.1231).",
     "name": "Aura Bolt",
     "tipo": "proj",
     "dmg": 20,
@@ -27,7 +27,7 @@
       "speed": 18,
       "width": 0.9,
       "pierce": false,
-      "visual": "aura_bolt",
+      "visual": "l2:|el_aura_flare_ta|",
       "escala": 1.5
     },
     "l2": {
@@ -66,6 +66,11 @@
         "n": 3,
         "mul": 1.2
       }
+    },
+    "fxl2": {
+      "ta": [
+        "el_aura_flare_ta"
+      ]
     }
   },
   "skills": [
@@ -85,7 +90,7 @@
         "speed": 18,
         "width": 1.4,
         "pierce": false,
-        "visual": "prominence_disco",
+        "visual": "l2:el_prominence_fl|el_prominence_ta|",
         "escala": 1.35
       },
       "golpe": {
@@ -131,7 +136,7 @@
         ]
       },
       "unlock": 1,
-      "desc": "Sorcerer (L2): disco de fogo na direcao da mira (ate 27 m, 18 m/s); estoura no primeiro inimigo que pegar.",
+      "desc": "Junta o ar em volta de quem conjura e cria uma bola de fogo gigante. Aqui: na mira (ate 27 m).",
       "niveis": [
         [40, 49],
         [40, 52],
@@ -161,7 +166,19 @@
         [72, 105],
         [74, 107],
         [74, 108]
-      ]
+      ],
+      "fxl2": {
+        "ca": [
+          "el_prominence_ca",
+          "el_prominence_cs"
+        ],
+        "fl": [
+          "el_prominence_fl"
+        ],
+        "ta": [
+          "el_prominence_ta"
+        ]
+      }
     },
     {
       "name": "Blazing Circle",
@@ -219,7 +236,7 @@
         ]
       },
       "unlock": 1,
-      "desc": "Sorcerer (L2): 3 discos de fogo vao ate o ponto da mira (ate 18 m) e estouram em area (raio 6 m), pegando quem estiver perto do alvo.",
+      "desc": "Lanca um anel de chamas em volta de si. Aqui: no ponto da mira (ate 18 m).",
       "niveis": [
         [40, 29],
         [40, 30],
@@ -300,7 +317,7 @@
         ]
       },
       "unlock": 1,
-      "desc": "Sorcerer (L2): chuva de fogo no ponto da mira (ate 15 m, raio 3 m): cinco bolas de fogo caem na area.",
+      "desc": "Chuva de granizo em chamas, boa contra varios inimigos. Aqui: no ponto da mira (ate 15 m).",
       "niveis": [
         [58, 41],
         [60, 43],
@@ -368,7 +385,7 @@
         ]
       },
       "unlock": 1,
-      "desc": "Sorcerer (L2): rajada curta de fogo a frente (4,5 m). Recarga de 2,5 s: e o golpe de perto do mago.",
+      "desc": "Ataca um alvo proximo. Aqui: a frente (4,5 m).",
       "niveis": [
         [40, 39],
         [40, 42],
@@ -398,7 +415,12 @@
         [72, 84],
         [74, 85],
         [74, 87]
-      ]
+      ],
+      "fxl2": {
+        "ta": [
+          "el_aura_flare_ta"
+        ]
+      }
     },
     {
       "name": "Aura Flash",
@@ -432,14 +454,19 @@
         ]
       },
       "unlock": 1,
-      "desc": "Sorcerer (L2): clarao de aura estoura em volta do mago (6 m) e empurra quem estiver perto. Para fugir quando cercado.",
+      "desc": "Ataque elemental nos inimigos proximos que cancela o alvo deles. Gasta 2 Spirit Ore. Aqui: em volta de voce (6 m).",
       "niveis": [
         [58, 49],
         [62, 53],
         [66, 58],
         [70, 61],
         [74, 65]
-      ]
+      ],
+      "fxl2": {
+        "ta": [
+          "el_aura_flare_ta"
+        ]
+      }
     },
     {
       "name": "Sleep",
@@ -457,7 +484,7 @@
         "speed": 14,
         "width": 1.0,
         "pierce": false,
-        "visual": "sono",
+        "visual": "l2:|su_sleep_ta|",
         "escala": 1.2
       },
       "golpe": {
@@ -476,7 +503,12 @@
         "nota": "no L2 o sono dura 15 s e quebra com dano; aqui 2 s (regra de controle de 1,5-2 s)"
       },
       "unlock": 1,
-      "desc": "Wizard/Sorcerer (L2): esfera de sono na direcao da mira (ate 18 m): o primeiro inimigo dorme 2 s."
+      "desc": "Faz o alvo dormir na hora. Se o alvo ja estiver dormindo, nao tem efeito. Aqui: na mira (ate 18 m).",
+      "fxl2": {
+        "ta": [
+          "su_sleep_ta"
+        ]
+      }
     },
     {
       "name": "Sleeping Cloud",
@@ -516,7 +548,7 @@
         "minLvl": 44
       },
       "unlock": 1,
-      "desc": "Sorcerer (L2): nuvem de sono no ponto da mira (ate 15 m, raio 6 m): quem estiver dentro dorme 2 s."
+      "desc": "Faz os inimigos proximos dormirem na hora. Se o alvo ja estiver dormindo, nao tem efeito. Aqui: no ponto da mira (ate 15 m)."
     }
   ]
 }

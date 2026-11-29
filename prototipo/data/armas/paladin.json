@@ -216,7 +216,7 @@
       "fx": "golpe",
       "cores": "aura",
       "som": "tk_stun",
-      "desc": "Shield Stun: golpe de escudo que atordoa o alvo (2 s).",
+      "desc": "Uma pancada brutal de escudo que atordoa o alvo. Enquanto durar, o alvo nao pode ser atordoado de novo. Exige escudo. Aqui: golpe a frente.",
       "fxl2": {
         "ca": [
           "at_shield_stun_ca"
@@ -275,7 +275,7 @@
       "fx": "conjura",
       "cores": "fogo",
       "som": "tk_hate",
-      "desc": "Aggression: os inimigos perto passam a atacar voce.",
+      "desc": "Provoca o alvo a atacar voce. Aqui: os inimigos perto de voce.",
       "fxl2": {
         "ca": [
           "ph_hate_ca"
@@ -321,7 +321,7 @@
       "fx": "conjura",
       "cores": "fogo",
       "som": "tk_hate",
-      "desc": "Aura of Hate: todos os inimigos em volta (6 m) passam a atacar voce.",
+      "desc": "Provoca os inimigos proximos a atacar voce. Aqui: em volta de voce.",
       "fxl2": {
         "ca": [
           "ph_hate_ca"
@@ -385,7 +385,7 @@
       "fx": "conjura",
       "cores": "cura",
       "som": "bp1",
-      "desc": "Divine Heal: cura voce.",
+      "desc": "Recupera HP. Aqui: em voce.",
       "fxl2": {
         "ca": [
           "wh_heal_ca"
@@ -436,7 +436,7 @@
       "fx": "conjura",
       "cores": "cura",
       "som": "bp2",
-      "desc": "Holy Blessing: cura o aliado da mira (ate 18 m) ou voce.",
+      "desc": "Recupera o HP do alvo. Aqui: o aliado da mira (ate 18 m) ou voce.",
       "fxl2": {
         "ca": [
           "wh_sec_heal_ca"
@@ -487,7 +487,7 @@
       "fx": "conjura",
       "cores": "cura",
       "som": "tk_maj",
-      "desc": "Majesty: mais defesa em voce (5 min).",
+      "desc": "Aumenta a P. Def por um tempo, mas diminui a Evasao. Aqui: em voce.",
       "fxl2": {
         "ca": [
           "mo_majesty_ca"
@@ -537,7 +537,7 @@
       "fx": "conjura",
       "cores": "cura",
       "som": "tk_ud",
-      "desc": "Ultimate Defense: defesa enorme por 30 s (recarga longa, como no L2).",
+      "desc": "Aumenta na hora a P. Def, a M. Def e a resistencia a remocao de buffs. Voce nao pode se mover enquanto durar. Aqui: em voce.",
       "fxl2": {
         "ca": [
           "mo_ultimate_defence_ca"

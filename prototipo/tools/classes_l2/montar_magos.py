@@ -2,7 +2,8 @@
 Os NUMEROS vem do servidor aCis (nada a mao): poder/cura por nivel (arvore da classe, ate o CAP), recarga (reuseDelay), alcance/raio x 0,03, duracao dos buffs.
 Aqui so se escolhe QUAIS skills ocupam os 7 atalhos e como cada tipo de alvo do L2 vira "na mira" (ver RECEITA_CLASSE_L2.md).
 Uso (na pasta prototipo):  python tools/classes_l2/montar_magos.py"""
-import os, re, json, glob
+import os, re, json, glob, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from descricoes_l2 import D as DESC_L2
 ACIS = r"C:\TECX SOFTHOUSE\L2 IKARUS INTERCROW\L2 IKARUS PVP 300x\aCis 384 Dev V4\aCis 384 Dev V4\gameserver\data\xml"
 PROTO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 K, CAP = 0.03, 40
@@ -83,6 +84,7 @@ def skill(A, sid, nome_pose, kind, extra):
     s['fx'] = extra.pop('fx', 'conjura'); s['cores'] = extra.pop('cores', None) or 'aura'
     s['som'] = extra.pop('som'); s['desc'] = extra.pop('desc'); poeFx(s, sid)
     assert not extra, (sid, extra)
+    if sid in DESC_L2: s['desc'] = DESC_L2[sid]      # dizeres originais do L2 (skillname-e.dat) + como mira aqui
     return s
 
 # efeitos NATIVOS (lineageeffect.u): ca = conjuracao no personagem, fl = o que voa, ta = no alvo. O skillgrp do cliente liga a skill ao efeito
@@ -95,7 +97,8 @@ FXL2 = {1235: {'ca': ['el_hydro_blast_ca'], 'ta': ['el_hydro_blast_ta']}, 1236: 
         1217: {'ca': ['wh_sec_heal_ca'], 'ta': ['wh_greater_heal_ta']}, 1218: {'ca': ['wh_third_heal_ca'], 'ta': ['wh_greater_heal_ta']}, 1219: {'ca': ['wh_third_heal_ca'], 'ta': ['wh_greater_heal_ta']},
         1011: {'ca': ['wh_heal_ca'], 'ta': ['wh_heal_ta']}, 1015: {'ca': ['wh_heal_ca'], 'ta': ['wh_heal_ta']}, 1027: {'ca': ['wh_heal_ca'], 'ta': ['wh_heal_ta']},
         1040: {'ta': ['wh_shield_ta']}, 92: {'ca': ['at_shield_stun_ca'], 'ta': ['at_shield_stun_ta']}, 28: {'ca': ['ph_hate_ca'], 'ta': ['ph_hate_ta']}, 18: {'ca': ['ph_hate_ca'], 'ta': ['ph_hate_ta']}, 82: {'ca': ['mo_majesty_ca'], 'ta': ['mo_majesty_ta']},
-        110: {'ca': ['mo_ultimate_defence_ca'], 'ta': ['mo_ultimate_defence_ta']}, 45: {'ca': ['wh_heal_ca'], 'ta': ['wh_heal_ta']}, 58: {'ca': ['wh_heal_ca'], 'ta': ['wh_heal_ta']}, 262: {'ca': ['wh_sec_heal_ca'], 'ta': ['wh_greater_heal_ta']},
+        110: {'ca': ['mo_ultimate_defence_ca'], 'ta': ['mo_ultimate_defence_ta']}, 45: {'ca': ['wh_heal_ca'], 'ta': ['wh_heal_ta']}, 58: {'ca': ['wh_sec_heal_ca'], 'ta': ['wh_greater_heal_ta']},      # Elemental Heal: o skillgrp aponta para o efeito do Greater Heal (skill.wh.1217)
+        262: {'ca': ['wh_sec_heal_ca'], 'ta': ['wh_greater_heal_ta']},
         112: {'ca': ['mo_war_cry_ca'], 'ta': ['mo_war_cry_ta']}, 91: {'ca': ['mo_war_cry_ca'], 'ta': ['mo_war_cry_ta']}, 77: {'ca': ['mo_war_cry_ca'], 'ta': ['mo_war_cry_ta']}, 123: {'ca': ['mo_war_cry_ca'], 'ta': ['mo_war_cry_ta']}, 223: {'ca': ['at_sting_ca', 'at_sting_cs'], 'ta': ['at_sting_ta']}, 1068: {'ta': ['su_might_ta']}, 1016: {'ta': ['wh_resurrection_ta']}, 3: {'ca': ['at_power_strike_cs']}, 16: {'ca': ['at_mortal_blow_ca', 'at_mortal_blow_cs']}}
 def poeFx(s, sid):
     f = FXL2.get(sid)

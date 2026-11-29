@@ -235,7 +235,7 @@
   }
   E.swing = function(fx, x, z, face, sk){
     if(!T || !cena) return; var R = (sk && sk.range) || 6;
-    if(sk && sk.fxl2 && window.L2FX && L2FX.pronto){ var foi = E.l2Conjura(sk, x, z, face); if(!sk.proj && !sk.area && !sk.suporte && sk.fxl2.ta){ var d = Math.min(R, 3) * (sk.half >= 3 ? 0 : 0.8); E.l2Alvo(sk, x + Math.sin(face) * d, z + Math.cos(face) * d, face); foi = true; } if(foi) return; }      /* conjuracao (e golpe a frente) nativos */
+    if(sk && sk.fxl2 && window.L2FX && L2FX.pronto){ var foi = E.l2Conjura(sk, x, z, face); if(!sk.proj && !sk.area && !sk.suporte && sk.fxl2.ta){ var d = Math.min(R, 3) * (sk.half >= 3 ? 0 : 0.8); E.l2Alvo(sk, x + Math.sin(face) * d, z + Math.cos(face) * d, face); foi = true; } return; }      /* conjuracao (e golpe a frente) nativos. [29/11/2026 dono] skill do L2 com efeito nativo = SO o nativo: sem clarao/particulas nossas por cima */
     if(fx === 'aura_flare'){ auraFlare(x, z, face, sk); return; }
     if(fx === 'aura_flash'){ auraFlash(x, z, R); return; }
     if(fx === 'aura_burn'){ auraFlare(x, z, face, sk, P.aura); return; }

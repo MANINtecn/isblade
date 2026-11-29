@@ -195,7 +195,7 @@
       "fx": "conjura",
       "cores": "agua",
       "som": "sg1",
-      "desc": "Esfera de agua na mira (ate 27 m); no alvo sobe uma coluna de agua.",
+      "desc": "Dispara um jato de agua em alta pressao. Aqui: na mira (ate 27 m).",
       "fxl2": {
         "ca": [
           "el_hydro_blast_ca"
@@ -249,7 +249,7 @@
       "fx": "conjura",
       "cores": "gelo",
       "som": "sg2",
-      "desc": "Lasca de gelo rapida na mira (ate 27 m).",
+      "desc": "Congela o inimigo e reduz a velocidade dele na hora. Aqui: na mira (ate 27 m).",
       "fxl2": {
         "ca": [
           "el_ice_bolt_ca"
@@ -312,7 +312,7 @@
       "fx": "conjura",
       "cores": "agua",
       "som": "sg3",
-      "desc": "Redemoinho de agua girando na mira (ate 22 m).",
+      "desc": "Ataca o alvo com uma explosao de agua. Aqui: na mira (ate 22 m).",
       "fxl2": {
         "ca": [
           "el_aqua_swirl_ca"
@@ -363,7 +363,7 @@
       "fx": "aura_flare",
       "cores": "aura",
       "som": "e_s4",
-      "desc": "Rajada curta de aura a frente (4,5 m).",
+      "desc": "Ataca um alvo proximo. Aqui: a frente (4,5 m).",
       "fxl2": {
         "ta": [
           "el_aura_flare_ta"
@@ -416,7 +416,7 @@
       "fx": "flame_strike",
       "cores": "aura",
       "som": "sg5",
-      "desc": "Explosao de fogo no ponto da mira (ate 15 m, raio 6 m).",
+      "desc": "Lanca uma chama que incendeia uma area grande. Aqui: no ponto da mira (ate 15 m).",
       "fxl2": {
         "ca": [
           "el_flame_strike_ca"
@@ -478,7 +478,7 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "e_s6",
-      "desc": "Esfera de sono na mira (ate 18 m): o alvo dorme 2 s.",
+      "desc": "Faz o alvo dormir na hora. Se o alvo ja estiver dormindo, nao tem efeito. Aqui: na mira (ate 18 m).",
       "fxl2": {
         "ta": [
           "su_sleep_ta"
@@ -527,7 +527,7 @@
       "fx": "conjura",
       "cores": "sol",
       "som": "sg7",
-      "desc": "Sol em miniatura na mira (ate 27 m): dano alto, recarga longa."
+      "desc": "Dispara um ataque magico sagrado. Over-hit possivel. Aqui: na mira (ate 27 m)."
     }
   ]
 }

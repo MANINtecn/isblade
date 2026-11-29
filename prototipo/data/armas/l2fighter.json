@@ -146,7 +146,7 @@
       "fx": "golpe",
       "cores": "aura",
       "som": "fg1",
-      "desc": "Power Strike: golpe forte a frente.",
+      "desc": "Concentra forca para um golpe feroz. Usada com espada ou arma de impacto. Over-hit possivel. Aqui: golpe a frente.",
       "fxl2": {
         "ca": [
           "at_power_strike_cs"
@@ -204,7 +204,7 @@
       "fx": "golpe",
       "cores": "aura",
       "som": "fg2",
-      "desc": "Mortal Blow: golpe certeiro a frente.",
+      "desc": "Um ataque potencialmente mortal. Exige adaga. Aqui: golpe a frente.",
       "fxl2": {
         "ca": [
           "at_mortal_blow_ca",
@@ -263,7 +263,7 @@
       "fx": "golpe",
       "cores": "aura",
       "som": "fg3",
-      "desc": "Iron Punch (Orc): soco que empurra o alvo."
+      "desc": "Golpeia o alvo com um punho de ferro. Exige arma de punho. Over-hit possivel. Aqui: golpe a frente."
     },
     {
       "name": "Drain Health",
@@ -307,7 +307,7 @@
       "fx": "conjura",
       "cores": "sangue",
       "som": "fg4",
-      "desc": "Drain Health (Dark Elf): rouba vida do alvo na mira (ate 18 m)."
+      "desc": "Transfere HP do alvo para voce. Aqui: na mira (ate 18 m)."
     },
     {
       "name": "Defense Aura",
@@ -349,7 +349,7 @@
       "fx": "conjura",
       "cores": "cura",
       "som": "bp5",
-      "desc": "Defense Aura (Dark Elf): mais defesa em voce.",
+      "desc": "Aumenta a P. Def por um tempo. Aqui: em voce.",
       "fxl2": {
         "ca": [
           "mo_war_cry_ca"
@@ -399,7 +399,7 @@
       "fx": "conjura",
       "cores": "fogo",
       "som": "bp6",
-      "desc": "Attack Aura (Dark Elf): mais ataque em voce.",
+      "desc": "Aumenta o P. Atk por um tempo. Aqui: em voce.",
       "fxl2": {
         "ca": [
           "mo_war_cry_ca"

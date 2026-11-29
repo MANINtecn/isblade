@@ -200,7 +200,7 @@
       "fx": "conjura",
       "cores": "ventoazul",
       "som": "sh1",
-      "desc": "Furacao girando na mira (ate 27 m).",
+      "desc": "Cria um redemoinho de destruicao. Aqui: na mira (ate 27 m).",
       "fxl2": {
         "fl": [
           "el_hurricane_fl",
@@ -253,7 +253,7 @@
       "fx": "conjura",
       "cores": "sangue",
       "som": "sh2",
-      "desc": "Garra vampirica na mira (ate 27 m): rouba vida (40% do dano)."
+      "desc": "Absorve HP. Aqui: na mira (ate 27 m)."
     },
     {
       "name": "Twister",
@@ -308,7 +308,7 @@
       "fx": "conjura",
       "cores": "ventoazul",
       "som": "sh3",
-      "desc": "Redemoinho de vento rapido na mira (ate 22 m).",
+      "desc": "Ataca o alvo com um redemoinho de vento. Aqui: na mira (ate 22 m).",
       "fxl2": {
         "ca": [
           "el_twister_ca"
@@ -371,7 +371,7 @@
       "fx": "aura_burn",
       "cores": "aura",
       "som": "e_b",
-      "desc": "Queimadura de aura curta a frente (4,5 m).",
+      "desc": "Ataque magico de curto alcance. Aqui: a frente (4,5 m).",
       "fxl2": {
         "ca": [
           "el_aura_burn_ca"
@@ -437,7 +437,7 @@
       "fx": "poison_cloud",
       "cores": "aura",
       "som": "sh5",
-      "desc": "Nuvem de veneno no ponto da mira (ate 15 m, raio 6 m): dano aos poucos.",
+      "desc": "Ataque instantaneo de nuvem de veneno. Aqui: no ponto da mira (ate 15 m).",
       "fxl2": {
         "ta": [
           "bl_poison_cloud_ta"
@@ -496,7 +496,7 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "e_s6",
-      "desc": "Esfera de sono na mira (ate 18 m): o alvo dorme 2 s.",
+      "desc": "Faz o alvo dormir na hora. Se o alvo ja estiver dormindo, nao tem efeito. Aqui: na mira (ate 18 m).",
       "fxl2": {
         "ta": [
           "su_sleep_ta"
@@ -545,7 +545,7 @@
       "fx": "conjura",
       "cores": "sombra",
       "som": "sh7",
-      "desc": "Chama sombria na mira (ate 27 m): dano alto, recarga longa."
+      "desc": "Dispara um ataque magico das trevas. Over-hit possivel. Aqui: na mira (ate 27 m)."
     }
   ]
 }

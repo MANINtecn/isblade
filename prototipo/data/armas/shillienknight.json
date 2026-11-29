@@ -228,7 +228,7 @@
       "fx": "golpe",
       "cores": "aura",
       "som": "fg1",
-      "desc": "Sting: golpe certeiro a frente.",
+      "desc": "Mira um ponto fraco e causa um ferimento grave que faz o inimigo sangrar por um momento. Exige espada, adaga ou duas espadas. Over-hit possivel. Aqui: golpe a frente.",
       "fxl2": {
         "ca": [
           "at_sting_ca",
@@ -287,7 +287,7 @@
       "fx": "conjura",
       "cores": "gelo",
       "som": "tk_fz",
-      "desc": "Freezing Strike: golpe de gelo na mira (ate 18 m)."
+      "desc": "Congela o inimigo e reduz a velocidade dele na hora. Aqui: na mira (ate 18 m)."
     },
     {
       "name": "Life Leech",
@@ -329,7 +329,7 @@
       "fx": "conjura",
       "cores": "sangue",
       "som": "tk_ll",
-      "desc": "Life Leech: rouba vida do alvo na mira (ate 18 m)."
+      "desc": "Absorve o HP do inimigo. Aqui: na mira (ate 18 m)."
     },
     {
       "name": "Drain Health",
@@ -407,7 +407,7 @@
       "fx": "conjura",
       "cores": "sangue",
       "som": "fg4",
-      "desc": "Drain Health: rouba vida do alvo na mira (ate 18 m)."
+      "desc": "Transfere HP do alvo para voce. Aqui: na mira (ate 18 m)."
     },
     {
       "name": "Aggression",
@@ -458,7 +458,7 @@
       "fx": "conjura",
       "cores": "fogo",
       "som": "tk_hate",
-      "desc": "Aggression: os inimigos perto passam a atacar voce.",
+      "desc": "Provoca o alvo a atacar voce. Aqui: os inimigos perto de voce.",
       "fxl2": {
         "ca": [
           "ph_hate_ca"
@@ -504,7 +504,7 @@
       "fx": "conjura",
       "cores": "fogo",
       "som": "tk_hate",
-      "desc": "Aura of Hate: todos os inimigos em volta (6 m) passam a atacar voce.",
+      "desc": "Provoca os inimigos proximos a atacar voce. Aqui: em volta de voce.",
       "fxl2": {
         "ca": [
           "ph_hate_ca"
@@ -554,7 +554,7 @@
       "fx": "conjura",
       "cores": "cura",
       "som": "tk_ud",
-      "desc": "Ultimate Defense: defesa enorme por 30 s (recarga longa, como no L2).",
+      "desc": "Aumenta na hora a P. Def, a M. Def e a resistencia a remocao de buffs. Voce nao pode se mover enquanto durar. Aqui: em voce.",
       "fxl2": {
         "ca": [
           "mo_ultimate_defence_ca"

@@ -197,7 +197,7 @@
       "fx": "conjura",
       "cores": "cura",
       "som": "bp1",
-      "desc": "Cura rapida no aliado da mira (ate 18 m); sem aliado na mira, cura voce.",
+      "desc": "Recupera o HP rapidamente. Aqui: o aliado da mira (ate 18 m) ou voce.",
       "fxl2": {
         "ca": [
           "wh_third_heal_ca"
@@ -248,7 +248,7 @@
       "fx": "conjura",
       "cores": "cura",
       "som": "bp2",
-      "desc": "Cura grande no aliado da mira (ate 18 m); sem aliado na mira, cura voce.",
+      "desc": "Recupera na hora o HP perdido e aumenta a regeneracao de HP. Aqui: o aliado da mira (ate 18 m) ou voce.",
       "fxl2": {
         "ca": [
           "wh_sec_heal_ca"
@@ -300,7 +300,7 @@
       "fx": "conjura",
       "cores": "cura",
       "som": "bp2",
-      "desc": "Como no L2: cura voce e o seu grupo ate 30 m de voce (sem grupo, so voce).",
+      "desc": "O seu grupo recupera o HP na hora e ganha mais regeneracao de HP. Aqui: voce e o seu grupo ate 30 m.",
       "fxl2": {
         "ca": [
           "wh_third_heal_ca"
@@ -352,7 +352,7 @@
       "fx": "conjura",
       "cores": "sangue",
       "som": "sh2",
-      "desc": "Toque vampirico na mira (ate 18 m): rouba vida."
+      "desc": "Absorve HP. Aqui: na mira (ate 18 m)."
     },
     {
       "name": "Shield",
@@ -395,7 +395,7 @@
       "fx": "conjura",
       "cores": "cura",
       "som": "bp5",
-      "desc": "Shield: +15% de defesa no aliado da mira (ate 12 m) ou em voce, por 20 min.",
+      "desc": "Aumenta a P. Def por um tempo. Aqui: o aliado da mira (ate 12 m) ou voce.",
       "fxl2": {
         "ta": [
           "wh_shield_ta"
@@ -443,7 +443,7 @@
       "fx": "conjura",
       "cores": "cura",
       "som": "bp6",
-      "desc": "Might: +15% de ataque no aliado da mira (ate 12 m) ou em voce, por 20 min.",
+      "desc": "Aumenta o P. Atk por um tempo. Aqui: o aliado da mira (ate 12 m) ou voce.",
       "fxl2": {
         "ta": [
           "su_might_ta"
@@ -488,7 +488,7 @@
       "fx": "conjura",
       "cores": "cura",
       "som": "bp7",
-      "desc": "Ressuscita o aliado caido na mira (canaliza 2 s).",
+      "desc": "Ressuscita um corpo. Aqui: o aliado caido na mira.",
       "fxl2": {
         "ta": [
           "wh_resurrection_ta"
