@@ -1,0 +1,9620 @@
+[
+ {
+  "id": 3,
+  "nome": "Power Strike",
+  "texto_l2": "Gathers power for a fierce strike. Used when equipped with a sword or blunt weapon. Over-hit is possible.  Power 25.",
+  "texto_pt": "Concentra forca para um golpe feroz. Usada com espada ou arma de impacto. Over-hit possivel. Aqui: golpe a frente.",
+  "icone": "icon.skill0003",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Human Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "nivel_personagem": [
+     5,
+     10,
+     15
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elf Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "nivel_personagem": [
+     5,
+     10,
+     15
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Dark Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "nivel_personagem": [
+     5,
+     10,
+     15
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Orc Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "nivel_personagem": [
+     5,
+     10,
+     15
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "PDAM",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 40.0,
+  "raio_l2": null,
+  "alcance_m": 1.2,
+  "raio_m": null,
+  "recarga_s": 13.0,
+  "conjuracao_s": 1.08,
+  "mp": 19.0,
+  "poder": [
+   [
+    5,
+    25.0
+   ],
+   [
+    5,
+    27.0
+   ],
+   [
+    5,
+    30.0
+   ],
+   [
+    10,
+    39.0
+   ],
+   [
+    10,
+    42.0
+   ],
+   [
+    10,
+    46.0
+   ],
+   [
+    15,
+    60.0
+   ],
+   [
+    15,
+    65.0
+   ],
+   [
+    15,
+    70.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": [
+   "at_power_strike_cs"
+  ],
+  "animacao_corpo": {
+   "anim": "S",
+   "cast_style": 3
+  },
+  "como_mira_aqui": "direto no alvo da mira (nada voa no L2)",
+  "no_jogo_hoje": [
+   "l2fighter"
+  ]
+ },
+ {
+  "id": 4,
+  "nome": "Dash",
+  "texto_l2": "Temporary burst of speed. Effect 1.",
+  "texto_pt": null,
+  "icone": "icon.skill0004",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Rogue",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 80.0,
+  "conjuracao_s": 1.0,
+  "mp": 10.0,
+  "poder": null,
+  "efeitos_l2": [
+   {
+    "nome": "Buff",
+    "tempo_s": null
+   }
+  ],
+  "visual": {
+   "chave": "Mo.4",
+   "ca": [
+    "mo_dash_ca"
+   ],
+   "fl": [],
+   "ta": [
+    "mo_dash_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "X",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "em voce",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 15,
+  "nome": "Charm",
+  "texto_l2": "Charms the enemy to decrease its desire to attack player. Power 132.",
+  "texto_pt": null,
+  "icone": "icon.skill0015",
+  "aprende": [
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elf Knight",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elven Scout",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "AGGREDUCE",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 600.0,
+  "raio_l2": null,
+  "alcance_m": 18.0,
+  "raio_m": null,
+  "recarga_s": 60.0,
+  "conjuracao_s": 1.5,
+  "mp": 8.0,
+  "poder": [
+   [
+    20,
+    132.0
+   ],
+   [
+    20,
+    137.0
+   ],
+   [
+    20,
+    143.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "C",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "direto no alvo da mira (nada voa no L2)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 16,
+  "nome": "Mortal Blow",
+  "texto_l2": "A potentially deadly attack. An equipped dagger weapon is required to use this skill. Power 73.",
+  "texto_pt": "Um ataque potencialmente mortal. Exige adaga. Aqui: golpe a frente.",
+  "icone": "icon.skill0016",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Human Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "nivel_personagem": [
+     5,
+     10,
+     15
+    ]
+   },
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Rogue",
+    "base": false,
+    "nivel_skill": [
+     10,
+     11,
+     12
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elf Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "nivel_personagem": [
+     5,
+     10,
+     15
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elven Scout",
+    "base": false,
+    "nivel_skill": [
+     10,
+     11,
+     12
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Dark Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "nivel_personagem": [
+     5,
+     10,
+     15
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Assassin",
+    "base": false,
+    "nivel_skill": [
+     10,
+     11,
+     12
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "BLOW",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 40.0,
+  "raio_l2": 40.0,
+  "alcance_m": 1.2,
+  "raio_m": 1.2,
+  "recarga_s": 11.0,
+  "conjuracao_s": 1.08,
+  "mp": 20.0,
+  "poder": [
+   [
+    5,
+    73.0
+   ],
+   [
+    5,
+    80.0
+   ],
+   [
+    5,
+    88.0
+   ],
+   [
+    10,
+    115.0
+   ],
+   [
+    10,
+    126.0
+   ],
+   [
+    10,
+    137.0
+   ],
+   [
+    15,
+    178.0
+   ],
+   [
+    15,
+    193.0
+   ],
+   [
+    15,
+    210.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": [
+   "at_mortal_blow_ca",
+   "at_mortal_blow_cs"
+  ],
+  "animacao_corpo": {
+   "anim": "t",
+   "cast_style": 3
+  },
+  "como_mira_aqui": "direto no alvo da mira (nada voa no L2)",
+  "no_jogo_hoje": [
+   "l2fighter"
+  ]
+ },
+ {
+  "id": 21,
+  "nome": "Poison Recovery",
+  "texto_l2": "Self-cures poison. Effect less than 3.",
+  "texto_pt": null,
+  "icone": "icon.skill0021",
+  "aprende": [
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elf Knight",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "NEGATE",
+  "magia": "magica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 6.0,
+  "conjuracao_s": 4.0,
+  "mp": 16.0,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": {
+   "chave": "wh.1012",
+   "ca": [
+    "wh_heal_ca"
+   ],
+   "fl": [],
+   "ta": [
+    "wh_cure_poison_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "D",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "em voce",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 27,
+  "nome": "Unlock",
+  "texto_l2": "Opens level 1 doors with a 30% chance for success. Requires 2 Keys of a Thief.  Also opens chests.",
+  "texto_pt": null,
+  "icone": "icon.skill0027",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Rogue",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elven Scout",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Assassin",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "UNLOCK",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_UNLOCKABLE",
+  "alcance_l2": 40.0,
+  "raio_l2": null,
+  "alcance_m": 1.2,
+  "raio_m": null,
+  "recarga_s": 120.0,
+  "conjuracao_s": 2.5,
+  "mp": 19.0,
+  "poder": [
+   [
+    20,
+    30.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "C",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "porta ou bau na mira",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 29,
+  "nome": "Iron Punch",
+  "texto_l2": "Strikes target with a fist of iron. An equipped fist weapon is required to use this skill. Power 29. Over-hit possible.",
+  "texto_pt": "Golpeia o alvo com um punho de ferro. Exige arma de punho. Over-hit possivel. Aqui: golpe a frente.",
+  "icone": "icon.skill0029",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Orc Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "nivel_personagem": [
+     5,
+     10,
+     15
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Monk",
+    "base": false,
+    "nivel_skill": [
+     10,
+     11,
+     12
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "PDAM",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 40.0,
+  "raio_l2": null,
+  "alcance_m": 1.2,
+  "raio_m": null,
+  "recarga_s": 15.0,
+  "conjuracao_s": 1.604,
+  "mp": 26.0,
+  "poder": [
+   [
+    5,
+    29.0
+   ],
+   [
+    5,
+    31.0
+   ],
+   [
+    5,
+    34.0
+   ],
+   [
+    10,
+    45.0
+   ],
+   [
+    10,
+    49.0
+   ],
+   [
+    10,
+    54.0
+   ],
+   [
+    15,
+    69.0
+   ],
+   [
+    15,
+    76.0
+   ],
+   [
+    15,
+    82.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "Mix02",
+   "cast_style": 9
+  },
+  "como_mira_aqui": "direto no alvo da mira (nada voa no L2)",
+  "no_jogo_hoje": [
+   "l2fighter"
+  ]
+ },
+ {
+  "id": 34,
+  "nome": "Bandage",
+  "texto_l2": "Heals one's own bleeding up to Effect 3.",
+  "texto_pt": null,
+  "icone": "icon.skill0034",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Orc Raider",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Artisan",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Scavenger",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "NEGATE",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 3.0,
+  "conjuracao_s": 1.5,
+  "mp": 19.0,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": {
+   "chave": "wh.1011",
+   "ca": [
+    "wh_heal_ca"
+   ],
+   "fl": [],
+   "ta": [
+    "wh_heal_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "j",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "em voce",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 42,
+  "nome": "Sweeper",
+  "texto_l2": "Used on the corpses of Spoiled monsters to obtain extra items.",
+  "texto_pt": null,
+  "icone": "icon.skill0042",
+  "aprende": [
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Dwarven Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     10
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "SWEEP",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_CORPSE_MOB",
+  "alcance_l2": 20.0,
+  "raio_l2": null,
+  "alcance_m": 0.6,
+  "raio_m": null,
+  "recarga_s": 0.5,
+  "conjuracao_s": 0.5,
+  "mp": 3.0,
+  "poder": [
+   [
+    10,
+    100.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "M",
+   "cast_style": 3
+  },
+  "como_mira_aqui": "corpo na mira",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 56,
+  "nome": "Power Shot",
+  "texto_l2": "A deadly damage-dealing volley from a bow. Power 65. Over-hit possible.",
+  "texto_pt": null,
+  "icone": "icon.skill0056",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Human Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "nivel_personagem": [
+     5,
+     10,
+     15
+    ]
+   },
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Rogue",
+    "base": false,
+    "nivel_skill": [
+     10,
+     11,
+     12
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elf Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "nivel_personagem": [
+     5,
+     10,
+     15
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elven Scout",
+    "base": false,
+    "nivel_skill": [
+     10,
+     11,
+     12
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Dark Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "nivel_personagem": [
+     5,
+     10,
+     15
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Assassin",
+    "base": false,
+    "nivel_skill": [
+     10,
+     11,
+     12
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "PDAM",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 700.0,
+  "raio_l2": null,
+  "alcance_m": 21.0,
+  "raio_m": null,
+  "recarga_s": 25.0,
+  "conjuracao_s": 3.2,
+  "mp": 44.0,
+  "poder": [
+   [
+    5,
+    65.0
+   ],
+   [
+    5,
+    71.0
+   ],
+   [
+    5,
+    78.0
+   ],
+   [
+    10,
+    102.0
+   ],
+   [
+    10,
+    112.0
+   ],
+   [
+    10,
+    122.0
+   ],
+   [
+    15,
+    158.0
+   ],
+   [
+    15,
+    172.0
+   ],
+   [
+    15,
+    187.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "S",
+   "cast_style": 5
+  },
+  "como_mira_aqui": "direto no alvo da mira (nada voa no L2)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 58,
+  "nome": "Elemental Heal",
+  "texto_l2": "Regenerates one's HP. Power 71.",
+  "texto_pt": "Regenera o proprio HP. Aqui: em voce.",
+  "icone": "icon.skill0058",
+  "aprende": [
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elf Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     15
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elf Knight",
+    "base": false,
+    "nivel_skill": [
+     4,
+     5,
+     6
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elven Scout",
+    "base": false,
+    "nivel_skill": [
+     4,
+     5,
+     6
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "HEAL",
+  "magia": "magica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 10.0,
+  "conjuracao_s": 5.0,
+  "mp": 47.0,
+  "poder": [
+   [
+    15,
+    71.0
+   ],
+   [
+    15,
+    75.0
+   ],
+   [
+    15,
+    80.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": {
+   "chave": "wh.1217",
+   "ca": [
+    "wh_sec_heal_ca"
+   ],
+   "fl": [],
+   "ta": [
+    "wh_greater_heal_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "D",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "em voce",
+  "no_jogo_hoje": [
+   "templeknight"
+  ]
+ },
+ {
+  "id": 70,
+  "nome": "Drain Health",
+  "texto_l2": "Transfers HP from a target to yourself. Power 20.",
+  "texto_pt": "Transfere HP do alvo para voce. Aqui: na mira (ate 18 m).",
+  "icone": "icon.skill0070",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Knight",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Dark Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     15
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Palus Knight",
+    "base": false,
+    "nivel_skill": [
+     3,
+     4
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Assassin",
+    "base": false,
+    "nivel_skill": [
+     3,
+     4
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "DRAIN",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 600.0,
+  "raio_l2": null,
+  "alcance_m": 18.0,
+  "raio_m": null,
+  "recarga_s": 15.0,
+  "conjuracao_s": 3.0,
+  "mp": 12.0,
+  "poder": [
+   [
+    20,
+    20.0
+   ],
+   [
+    20,
+    22.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "f",
+   "cast_style": 4
+  },
+  "como_mira_aqui": "direto no alvo da mira (nada voa no L2)",
+  "no_jogo_hoje": [
+   "darkavenger",
+   "l2fighter",
+   "shillienknight"
+  ]
+ },
+ {
+  "id": 77,
+  "nome": "Attack Aura",
+  "texto_l2": "Temporarily increases P. Atk. Effect 1.",
+  "texto_pt": "Aumenta o P. Atk por um tempo. Aqui: em voce.",
+  "icone": "icon.skill0077",
+  "aprende": [
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elf Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     10
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Dark Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     10
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "BUFF",
+  "magia": "magica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 6.0,
+  "conjuracao_s": 4.0,
+  "mp": 5.0,
+  "poder": null,
+  "efeitos_l2": [
+   {
+    "nome": "Buff",
+    "tempo_s": null
+   }
+  ],
+  "visual": {
+   "chave": "Mo.78",
+   "ca": [
+    "mo_war_cry_ca"
+   ],
+   "fl": [],
+   "ta": [
+    "mo_war_cry_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "D",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "em voce",
+  "no_jogo_hoje": [
+   "l2fighter",
+   "templeknight"
+  ]
+ },
+ {
+  "id": 78,
+  "nome": "War Cry",
+  "texto_l2": "Momentarily increases P. Atk. Effect 1.",
+  "texto_pt": null,
+  "icone": "icon.skill0078",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Warrior",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 180.0,
+  "conjuracao_s": 1.5,
+  "mp": 10.0,
+  "poder": null,
+  "efeitos_l2": [
+   {
+    "nome": "Buff",
+    "tempo_s": null
+   }
+  ],
+  "visual": {
+   "chave": "Mo.78",
+   "ca": [
+    "mo_war_cry_ca"
+   ],
+   "fl": [],
+   "ta": [
+    "mo_war_cry_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "X",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "em voce",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 82,
+  "nome": "Majesty",
+  "texto_l2": "Temporarily increase P. Def while decreasing Evasion. Effect 1.",
+  "texto_pt": "Aumenta a P. Def por um tempo, mas diminui a Evasao. Aqui: em voce.",
+  "icone": "icon.skill0082",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Knight",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 10.0,
+  "conjuracao_s": 1.5,
+  "mp": 10.0,
+  "poder": null,
+  "efeitos_l2": [
+   {
+    "nome": "Buff",
+    "tempo_s": null
+   }
+  ],
+  "visual": {
+   "chave": "Mo.82",
+   "ca": [
+    "mo_majesty_ca"
+   ],
+   "fl": [],
+   "ta": [
+    "mo_majesty_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "X",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "em voce",
+  "no_jogo_hoje": [
+   "darkavenger",
+   "paladin"
+  ]
+ },
+ {
+  "id": 83,
+  "nome": "Wolf Spirit Totem",
+  "texto_l2": "The spirit of the wolf possesses you, temporarily increasing Accuracy and Speed when using hand-to-hand combat weapons.  An equipped hand-to-hand combat weapon is required to use this skill.",
+  "texto_pt": null,
+  "icone": "icon.skill0083",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Monk",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 90.0,
+  "conjuracao_s": 2.0,
+  "mp": 10.0,
+  "poder": null,
+  "efeitos_l2": [
+   {
+    "nome": "Buff",
+    "tempo_s": null
+   }
+  ],
+  "visual": {
+   "chave": "Mo.78",
+   "ca": [
+    "mo_war_cry_ca"
+   ],
+   "fl": [],
+   "ta": [
+    "mo_war_cry_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "X",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "em voce",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 91,
+  "nome": "Defense Aura",
+  "texto_l2": "Temporarily increases P. Def. Effect 1.",
+  "texto_pt": "Aumenta a P. Def por um tempo. Aqui: em voce.",
+  "icone": "icon.skill0091",
+  "aprende": [
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elf Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     5
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elf Knight",
+    "base": false,
+    "nivel_skill": [
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elven Scout",
+    "base": false,
+    "nivel_skill": [
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Dark Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     5
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Palus Knight",
+    "base": false,
+    "nivel_skill": [
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Assassin",
+    "base": false,
+    "nivel_skill": [
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "BUFF",
+  "magia": "magica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 6.0,
+  "conjuracao_s": 4.0,
+  "mp": 8.0,
+  "poder": null,
+  "efeitos_l2": [
+   {
+    "nome": "Buff",
+    "tempo_s": null
+   }
+  ],
+  "visual": {
+   "chave": "Mo.78",
+   "ca": [
+    "mo_war_cry_ca"
+   ],
+   "fl": [],
+   "ta": [
+    "mo_war_cry_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "D",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "em voce",
+  "no_jogo_hoje": [
+   "l2fighter",
+   "templeknight"
+  ]
+ },
+ {
+  "id": 92,
+  "nome": "Shield Stun",
+  "texto_l2": "A brutal shield bash that stuns your target. The target cannot be stunned, shocked or dazed again while this is in effect. A shield must be equipped in order to use this skill.",
+  "texto_pt": "Uma pancada brutal de escudo que atordoa o alvo. Enquanto durar, o alvo nao pode ser atordoado de novo. Exige escudo. Aqui: golpe a frente.",
+  "icone": "icon.skill0092",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Knight",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "STUN",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 40.0,
+  "raio_l2": null,
+  "alcance_m": 1.2,
+  "raio_m": null,
+  "recarga_s": 12.0,
+  "conjuracao_s": 1.2,
+  "mp": 11.0,
+  "poder": [
+   [
+    20,
+    80.0
+   ],
+   [
+    20,
+    80.0
+   ],
+   [
+    20,
+    80.0
+   ]
+  ],
+  "efeitos_l2": [
+   {
+    "nome": "Stun",
+    "tempo_s": null
+   }
+  ],
+  "visual": {
+   "chave": "at.92",
+   "ca": [
+    "at_shield_stun_ca",
+    "at_shield_stun_cs"
+   ],
+   "fl": [],
+   "ta": [
+    "at_shield_stun_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "Y",
+   "cast_style": 3
+  },
+  "como_mira_aqui": "direto no alvo da mira (nada voa no L2)",
+  "no_jogo_hoje": [
+   "darkavenger",
+   "paladin"
+  ]
+ },
+ {
+  "id": 95,
+  "nome": "Cripple",
+  "texto_l2": "Instantly reduces enemy's Speed. An equipped hand-to-hand combat weapon is required to use this skill. Effect 2.",
+  "texto_pt": null,
+  "icone": "icon.skill0095",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Monk",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "DEBUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 40.0,
+  "raio_l2": null,
+  "alcance_m": 1.2,
+  "raio_m": null,
+  "recarga_s": 7.0,
+  "conjuracao_s": 1.604,
+  "mp": 10.0,
+  "poder": [
+   [
+    20,
+    80.0
+   ]
+  ],
+  "efeitos_l2": [
+   {
+    "nome": "Debuff",
+    "tempo_s": null
+   }
+  ],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "Mix03",
+   "cast_style": 9
+  },
+  "como_mira_aqui": "direto no alvo da mira (nada voa no L2)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 100,
+  "nome": "Stun Attack",
+  "texto_l2": "A stunning blow that inflicts great pain. Target is dazed. The target cannot be stunned, shocked or dazed again while this is in effect. An equipped blunt weapon is required to use this skill. Over-hit possible. Power 30.",
+  "texto_pt": null,
+  "icone": "icon.skill0100",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Warrior",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Orc Raider",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Shaman",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Artisan",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Scavenger",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "PDAM",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 40.0,
+  "raio_l2": null,
+  "alcance_m": 1.2,
+  "raio_m": null,
+  "recarga_s": 13.0,
+  "conjuracao_s": 1.08,
+  "mp": 21.0,
+  "poder": [
+   [
+    20,
+    30.0
+   ],
+   [
+    20,
+    33.0
+   ],
+   [
+    20,
+    35.0
+   ]
+  ],
+  "efeitos_l2": [
+   {
+    "nome": "Stun",
+    "tempo_s": null
+   }
+  ],
+  "visual": {
+   "chave": "at.100",
+   "ca": [
+    "at_stun_attack_ca",
+    "at_shield_stun_cs"
+   ],
+   "fl": [],
+   "ta": [
+    "at_stun_attack_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "S",
+   "cast_style": 3
+  },
+  "como_mira_aqui": "direto no alvo da mira (nada voa no L2)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 110,
+  "nome": "Ultimate Defense",
+  "texto_l2": "Instantly increases P. Def., M. Def. and resistance to buff-lifting attacks. User cannot move for its duration. Effect 1.",
+  "texto_pt": "Aumenta na hora a P. Def, a M. Def e a resistencia a remocao de buffs. Voce nao pode se mover enquanto durar. Aqui: em voce.",
+  "icone": "icon.skill0110",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Knight",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elf Knight",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Palus Knight",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 1800.0,
+  "conjuracao_s": 1.0,
+  "mp": 10.0,
+  "poder": null,
+  "efeitos_l2": [
+   {
+    "nome": "ImobileBuff",
+    "tempo_s": null
+   }
+  ],
+  "visual": {
+   "chave": "moment.110",
+   "ca": [
+    "mo_ultimate_defence_cs"
+   ],
+   "fl": [],
+   "ta": [
+    "mo_ultimate_defence_ca",
+    "mo_ultimate_defence_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "X",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "em voce",
+  "no_jogo_hoje": [
+   "darkavenger",
+   "paladin",
+   "shillienknight",
+   "templeknight"
+  ]
+ },
+ {
+  "id": 113,
+  "nome": "Long Shot",
+  "texto_l2": "Increase the range of your bow.",
+  "texto_pt": null,
+  "icone": "icon.skill0113",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Rogue",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elven Scout",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Assassin",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 118,
+  "nome": "Magician's Movement",
+  "texto_l2": "Increases attack speed when wearing a robe jacket and robe pants.",
+  "texto_pt": null,
+  "icone": "icon.skill0118",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 120,
+  "nome": "Stunning Fist",
+  "texto_l2": "Damage inflicted stuns enemy into a state of shock. An equipped hand-to-hand combat weapon is required to use this skill. Over-hit is possible. Power 45.",
+  "texto_pt": null,
+  "icone": "icon.skill0120",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Monk",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "PDAM",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 40.0,
+  "raio_l2": null,
+  "alcance_m": 1.2,
+  "raio_m": null,
+  "recarga_s": 13.0,
+  "conjuracao_s": 1.604,
+  "mp": 21.0,
+  "poder": [
+   [
+    20,
+    45.0
+   ],
+   [
+    20,
+    49.0
+   ],
+   [
+    20,
+    53.0
+   ]
+  ],
+  "efeitos_l2": [
+   {
+    "nome": "Stun",
+    "tempo_s": null
+   }
+  ],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "Mix04",
+   "cast_style": 9
+  },
+  "como_mira_aqui": "direto no alvo da mira (nada voa no L2)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 129,
+  "nome": "Poison",
+  "texto_l2": "Instantly poisons enemy. Effect 3.",
+  "texto_pt": null,
+  "icone": "icon.skill0129",
+  "aprende": [
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Palus Knight",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Assassin",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "POISON",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 600.0,
+  "raio_l2": null,
+  "alcance_m": 18.0,
+  "raio_m": null,
+  "recarga_s": 9.0,
+  "conjuracao_s": 3.0,
+  "mp": 8.0,
+  "poder": [
+   [
+    20,
+    70.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": [
+   "bl_curse_poison_ta",
+   "bl_poison_cloud_ta",
+   "mu_poison_earthquake_ta",
+   "wh_cure_poison_ta"
+  ],
+  "animacao_corpo": {
+   "anim": "f",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "direto no alvo da mira (nada voa no L2)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 134,
+  "nome": "Toughness",
+  "texto_l2": "Increases resistance to Sleep, Hold and Poison attacks.",
+  "texto_pt": null,
+  "icone": "icon.skill0134",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Orc Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 141,
+  "nome": "Weapon Mastery",
+  "texto_l2": "Attack power increase.",
+  "texto_pt": null,
+  "icone": "icon.skill0141",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Human Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     5,
+     10,
+     15
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elf Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     5,
+     10,
+     15
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Dark Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     5,
+     10,
+     15
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Orc Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     5,
+     10,
+     15
+    ]
+   },
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Dwarven Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     5,
+     10,
+     15
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 142,
+  "nome": "Armor Mastery",
+  "texto_l2": "Defense increase.",
+  "texto_pt": null,
+  "icone": "icon.skill0142",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Human Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "nivel_personagem": [
+     5,
+     10,
+     15
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elf Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "nivel_personagem": [
+     5,
+     10,
+     15
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Dark Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "nivel_personagem": [
+     5,
+     10,
+     15
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Orc Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "nivel_personagem": [
+     5,
+     10,
+     15
+    ]
+   },
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Dwarven Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "nivel_personagem": [
+     5,
+     10,
+     15
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 146,
+  "nome": "Anti Magic",
+  "texto_l2": "Increases M. Def.",
+  "texto_pt": null,
+  "icone": "icon.skill0146",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "nivel_personagem": [
+     7,
+     14
+    ]
+   },
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Wizard",
+    "base": false,
+    "nivel_skill": [
+     5,
+     6
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Cleric",
+    "base": false,
+    "nivel_skill": [
+     5,
+     6
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "nivel_personagem": [
+     7,
+     14
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Wizard",
+    "base": false,
+    "nivel_skill": [
+     5,
+     6
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Oracle",
+    "base": false,
+    "nivel_skill": [
+     5,
+     6
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "nivel_personagem": [
+     7,
+     14
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Wizard",
+    "base": false,
+    "nivel_skill": [
+     5,
+     6
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Shillien Oracle",
+    "base": false,
+    "nivel_skill": [
+     5,
+     6
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "nivel_personagem": [
+     7,
+     14
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Shaman",
+    "base": false,
+    "nivel_skill": [
+     5,
+     6
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 147,
+  "nome": "Magic Resistance",
+  "texto_l2": "Increases M. Def.",
+  "texto_pt": null,
+  "icone": "icon.skill0147",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Knight",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elf Knight",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Palus Knight",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 150,
+  "nome": "Weight Limit",
+  "texto_l2": "Double your weight limit.",
+  "texto_pt": null,
+  "icone": "icon.skill0150",
+  "aprende": [
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Dwarven Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     10
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 153,
+  "nome": "Shield Mastery",
+  "texto_l2": "Shield defense increases.",
+  "texto_pt": null,
+  "icone": "icon.skill0153",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Knight",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elf Knight",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Palus Knight",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 163,
+  "nome": "Spellcraft",
+  "texto_l2": "Doubles the spell casting speed when wearing a robe jacket and robe pants.",
+  "texto_pt": null,
+  "icone": "icon.skill0163",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 164,
+  "nome": "Quick Recovery",
+  "texto_l2": "Time between magic reuse shortens.",
+  "texto_pt": null,
+  "icone": "icon.skill0164",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Wizard",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Cleric",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Wizard",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Oracle",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Wizard",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Shillien Oracle",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Shaman",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 172,
+  "nome": "Create Item",
+  "texto_l2": "Level 1 items can be manufactured.",
+  "texto_pt": null,
+  "icone": "icon.skill0172",
+  "aprende": [
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Dwarven Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     5
+    ]
+   },
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Artisan",
+    "base": false,
+    "nivel_skill": [
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "COREDONE",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 173,
+  "nome": "Acrobatics",
+  "texto_l2": "Reduces falling damage.",
+  "texto_pt": null,
+  "icone": "icon.skill0173",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Rogue",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elven Scout",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Assassin",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 194,
+  "nome": "Lucky",
+  "texto_l2": "Prevents the Death Penalty while you are Level 9 or lower.",
+  "texto_pt": null,
+  "icone": "icon.skill0194",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Human Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elf Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Dark Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Orc Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Dwarven Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "LUCK",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 195,
+  "nome": "Breath Boost",
+  "texto_l2": "Increases lung capacity.",
+  "texto_pt": null,
+  "icone": "icon.skill0195",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Rogue",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elven Scout",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Assassin",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 205,
+  "nome": "Blunt Mastery",
+  "texto_l2": "Increases P. Atk. when a blunt weapon is used.",
+  "texto_pt": null,
+  "icone": "icon.skill0205",
+  "aprende": [
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Artisan",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Scavenger",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 208,
+  "nome": "Bow Mastery",
+  "texto_l2": "Increases P. Atk. when using a bow.",
+  "texto_pt": null,
+  "icone": "icon.skill0208",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Rogue",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elven Scout",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Assassin",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 209,
+  "nome": "Dagger Mastery",
+  "texto_l2": "Increases P. Atk. when using a dagger.",
+  "texto_pt": null,
+  "icone": "icon.skill0209",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Rogue",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elven Scout",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Assassin",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 210,
+  "nome": "Fist Mastery",
+  "texto_l2": "Increases P. Atk. when using a hand-to-hand combat weapon.",
+  "texto_pt": null,
+  "icone": "icon.skill0210",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Monk",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 211,
+  "nome": "Boost HP",
+  "texto_l2": "Increases maximum HP.",
+  "texto_pt": null,
+  "icone": "icon.skill0211",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Warrior",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Orc Raider",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Artisan",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Scavenger",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 213,
+  "nome": "Boost Mana",
+  "texto_l2": "Increases maximum MP.",
+  "texto_pt": null,
+  "icone": "icon.skill0213",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Wizard",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Cleric",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Wizard",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Oracle",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Wizard",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Shillien Oracle",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Shaman",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 214,
+  "nome": "Mana Recovery",
+  "texto_l2": "Increases MP regeneration when wearing a robe jacket and robe pants.",
+  "texto_pt": null,
+  "icone": "icon.skill0214",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 216,
+  "nome": "Polearm Mastery",
+  "texto_l2": "Increases P. Atk. when using a Polearm.",
+  "texto_pt": null,
+  "icone": "icon.skill0216",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Warrior",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Orc Raider",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Artisan",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Scavenger",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 217,
+  "nome": "Sword Blunt Mastery",
+  "texto_l2": "Increases P. Atk. when using a sword or blunt weapon.",
+  "texto_pt": null,
+  "icone": "icon.skill0217",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Knight",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elf Knight",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Palus Knight",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 226,
+  "nome": "Relax",
+  "texto_l2": "Recovers HP quickly when sitting.",
+  "texto_pt": null,
+  "icone": "icon.skill0226",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Human Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     5
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Orc Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     5
+    ]
+   }
+  ],
+  "tipo": "liga/desliga",
+  "skillType": "CONT",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": 2.0,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "liga/desliga em voce",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 227,
+  "nome": "Light Armor Mastery",
+  "texto_l2": "Increases P. Def. and Evasion when wearing light armor.",
+  "texto_pt": null,
+  "icone": "icon.skill0227",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Warrior",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Orc Raider",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Artisan",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Scavenger",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 231,
+  "nome": "Heavy Armor Mastery",
+  "texto_l2": "Increases P. Def. when wearing heavy armor.",
+  "texto_pt": null,
+  "icone": "icon.skill0231",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Warrior",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Orc Raider",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Artisan",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Scavenger",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 232,
+  "nome": "Heavy Armor Mastery",
+  "texto_l2": "Increases P. Def. when wearing heavy armor.",
+  "texto_pt": null,
+  "icone": "icon.skill0232",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Knight",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elf Knight",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Palus Knight",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 233,
+  "nome": "Light Armor Mastery",
+  "texto_l2": "Increases P. Def. when wearing light armor.",
+  "texto_pt": null,
+  "icone": "icon.skill0233",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Rogue",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elven Scout",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Assassin",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Monk",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 234,
+  "nome": "Robe Mastery",
+  "texto_l2": "Increases P. Def. when wearing a robe.",
+  "texto_pt": null,
+  "icone": "icon.skill0234",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Wizard",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Wizard",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Wizard",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 235,
+  "nome": "Robe Mastery",
+  "texto_l2": "Increases P. Def. when wearing a robe.",
+  "texto_pt": null,
+  "icone": "icon.skill0235",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Cleric",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Oracle",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Shillien Oracle",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 236,
+  "nome": "Light Armor Mastery",
+  "texto_l2": "Increases P. Def., Casting Spd., Atk. Spd. and MP regeneration when wearing light armor.",
+  "texto_pt": null,
+  "icone": "icon.skill0236",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Cleric",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Oracle",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Shillien Oracle",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 239,
+  "nome": "Expertise D",
+  "texto_l2": "You become familiar with D-grade equipment.",
+  "texto_pt": null,
+  "icone": "icon.skill0239",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Human Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elf Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Dark Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Orc Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Dwarven Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "NOTDONE",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 244,
+  "nome": "Armor Mastery",
+  "texto_l2": "Defense increase.",
+  "texto_pt": null,
+  "icone": "icon.skill0244",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     7,
+     14
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     7,
+     14
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     7,
+     14
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 245,
+  "nome": "Wild Sweep",
+  "texto_l2": "Strike multiple enemies while equipping a pole-arm. Power 90. Over-hit possible.",
+  "texto_pt": null,
+  "icone": "icon.skill0245",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Warrior",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Orc Raider",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Artisan",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Scavenger",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "PDAM",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_AREA",
+  "alcance_l2": 40.0,
+  "raio_l2": 150.0,
+  "alcance_m": 1.2,
+  "raio_m": 4.5,
+  "recarga_s": 17.0,
+  "conjuracao_s": 1.08,
+  "mp": 22.0,
+  "poder": [
+   [
+    20,
+    90.0
+   ],
+   [
+    20,
+    97.0
+   ],
+   [
+    20,
+    105.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "S",
+   "cast_style": 3
+  },
+  "como_mira_aqui": "area no ponto da mira",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 248,
+  "nome": "Crystallize",
+  "texto_l2": "Makes crystallization possible.",
+  "texto_pt": null,
+  "icone": "icon.skill0248",
+  "aprende": [
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Artisan",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "COREDONE",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 249,
+  "nome": "Weapon Mastery",
+  "texto_l2": "Increases P. Atk. and M. Atk.",
+  "texto_pt": null,
+  "icone": "icon.skill0249",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     7,
+     14
+    ]
+   },
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Wizard",
+    "base": false,
+    "nivel_skill": [
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Cleric",
+    "base": false,
+    "nivel_skill": [
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     7,
+     14
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Wizard",
+    "base": false,
+    "nivel_skill": [
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Oracle",
+    "base": false,
+    "nivel_skill": [
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     7,
+     14
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Wizard",
+    "base": false,
+    "nivel_skill": [
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Shillien Oracle",
+    "base": false,
+    "nivel_skill": [
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 250,
+  "nome": "Weapon Mastery",
+  "texto_l2": "Increases P. Atk. and M. Atk.",
+  "texto_pt": null,
+  "icone": "icon.skill0250",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     7,
+     14
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Shaman",
+    "base": false,
+    "nivel_skill": [
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 251,
+  "nome": "Robe Mastery",
+  "texto_l2": "Increases P. Def. when wearing a robe.",
+  "texto_pt": null,
+  "icone": "icon.skill0251",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "nivel_personagem": [
+     7,
+     14
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Shaman",
+    "base": false,
+    "nivel_skill": [
+     5,
+     6
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 252,
+  "nome": "Light Armor Mastery",
+  "texto_l2": "Increases P. Def., Casting Spd., Atk. Spd. and MP regeneration when wearing light armor.",
+  "texto_pt": null,
+  "icone": "icon.skill0252",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "nivel_personagem": [
+     7,
+     14
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Shaman",
+    "base": false,
+    "nivel_skill": [
+     5,
+     6
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 253,
+  "nome": "Heavy Armor Mastery",
+  "texto_l2": "Increases P. Def., Casting Spd., and Atk. Spd. when wearing heavy armor.",
+  "texto_pt": null,
+  "icone": "icon.skill0253",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     14
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Shaman",
+    "base": false,
+    "nivel_skill": [
+     3,
+     4
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 254,
+  "nome": "Spoil",
+  "texto_l2": "Imbues a monster with magic that renders it susceptible to the Sweeper skill.",
+  "texto_pt": null,
+  "icone": "icon.skill0254",
+  "aprende": [
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Dwarven Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     10
+    ]
+   },
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Scavenger",
+    "base": false,
+    "nivel_skill": [
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "SPOIL",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 40.0,
+  "raio_l2": null,
+  "alcance_m": 1.2,
+  "raio_m": null,
+  "recarga_s": 10.0,
+  "conjuracao_s": 1.8,
+  "mp": 19.0,
+  "poder": null,
+  "efeitos_l2": [
+   {
+    "nome": "Spoil",
+    "tempo_s": null
+   }
+  ],
+  "visual": {
+   "chave": "dwarfmagic.254",
+   "ca": [
+    "dw_spoil_ca"
+   ],
+   "fl": [],
+   "ta": [
+    "dw_spoil_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "j",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "direto no alvo da mira (nada voa no L2)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 255,
+  "nome": "Power Smash",
+  "texto_l2": "Harness a mighty power to smite foes down with. Usable when a sword or blunt weapon is equipped. Power 90. Over-hit possible.",
+  "texto_pt": null,
+  "icone": "icon.skill0255",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Warrior",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Orc Raider",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "PDAM",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 40.0,
+  "raio_l2": null,
+  "alcance_m": 1.2,
+  "raio_m": null,
+  "recarga_s": 13.0,
+  "conjuracao_s": 1.08,
+  "mp": 22.0,
+  "poder": [
+   [
+    20,
+    90.0
+   ],
+   [
+    20,
+    97.0
+   ],
+   [
+    20,
+    105.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "S",
+   "cast_style": 3
+  },
+  "como_mira_aqui": "direto no alvo da mira (nada voa no L2)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 257,
+  "nome": "Sword Blunt Mastery",
+  "texto_l2": "Increases P. Atk when using a sword or blunt weapon.",
+  "texto_pt": null,
+  "icone": "icon.skill0257",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Warrior",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Orc Raider",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 285,
+  "nome": "Higher Mana Gain",
+  "texto_l2": "Increases the recovery rate when MP is being recovered by recharge.",
+  "texto_pt": null,
+  "icone": "icon.skill0285",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Wizard",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Wizard",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Wizard",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 293,
+  "nome": "Two-handed Weapon Mastery",
+  "texto_l2": "Increases P. Atk. and Accuracy when using a two-handed type sword or a two-handed type blunt weapon.",
+  "texto_pt": null,
+  "icone": "icon.skill0293",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Orc Raider",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 294,
+  "nome": "Shadow Sense",
+  "texto_l2": "Increases Accuracy at night.",
+  "texto_pt": null,
+  "icone": "icon.skill0294",
+  "aprende": [
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Dark Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     15
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 295,
+  "nome": "Iron Body",
+  "texto_l2": "Resist damage from falling.",
+  "texto_pt": null,
+  "icone": "icon.skill0295",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Orc Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     15
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 312,
+  "nome": "Vicious Stance",
+  "texto_l2": "Increases one's critical attack power. MP will be consumed continuously.",
+  "texto_pt": null,
+  "icone": "icon.skill0312",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Warrior",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Rogue",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elven Scout",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Assassin",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Orc Raider",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "liga/desliga",
+  "skillType": "CONT",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "liga/desliga em voce",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 319,
+  "nome": "Agile Movement",
+  "texto_l2": "Increases Accuracy and Speed while wearing light armor.",
+  "texto_pt": null,
+  "icone": "icon.skill0319",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Monk",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "BUFF",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1001,
+  "nome": "Soul Cry",
+  "texto_l2": "Increases one's own P. Atk.  MP gets consumed continuously.",
+  "texto_pt": null,
+  "icone": "icon.skill1001",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     1,
+     14
+    ]
+   }
+  ],
+  "tipo": "liga/desliga",
+  "skillType": "CONT",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "liga/desliga em voce",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1006,
+  "nome": "Chant of Fire",
+  "texto_l2": "Temporarily increases party member's magic resistance. Effect 1.",
+  "texto_pt": null,
+  "icone": "icon.skill1006",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Shaman",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "BUFF",
+  "magia": "magica",
+  "alvo_l2": "TARGET_PARTY",
+  "alcance_l2": null,
+  "raio_l2": 1000.0,
+  "alcance_m": null,
+  "raio_m": 30.0,
+  "recarga_s": 20.0,
+  "conjuracao_s": 2.5,
+  "mp": 61.0,
+  "poder": null,
+  "efeitos_l2": [
+   {
+    "nome": "Buff",
+    "tempo_s": null
+   }
+  ],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "A",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "voce e o grupo",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1007,
+  "nome": "Chant of Battle",
+  "texto_l2": "Temporarily increases party member's attack power. Effect 1.",
+  "texto_pt": null,
+  "icone": "icon.skill1007",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     14
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "BUFF",
+  "magia": "magica",
+  "alvo_l2": "TARGET_PARTY",
+  "alcance_l2": null,
+  "raio_l2": 1000.0,
+  "alcance_m": null,
+  "raio_m": 30.0,
+  "recarga_s": 20.0,
+  "conjuracao_s": 2.5,
+  "mp": 48.0,
+  "poder": null,
+  "efeitos_l2": [
+   {
+    "nome": "Buff",
+    "tempo_s": null
+   }
+  ],
+  "visual": {
+   "chave": "sa.1007",
+   "ca": [
+    "sa_mass_frenzy_ca",
+    "sa_mass_frenzy_cs"
+   ],
+   "fl": [],
+   "ta": [
+    "sa_mass_frenzy_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "A",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "voce e o grupo",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1009,
+  "nome": "Chant of Shielding",
+  "texto_l2": "Temporarily increases party member's defense. Effect 1.",
+  "texto_pt": null,
+  "icone": "icon.skill1009",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Shaman",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "BUFF",
+  "magia": "magica",
+  "alvo_l2": "TARGET_PARTY",
+  "alcance_l2": null,
+  "raio_l2": 1000.0,
+  "alcance_m": null,
+  "raio_m": 30.0,
+  "recarga_s": 20.0,
+  "conjuracao_s": 2.5,
+  "mp": 61.0,
+  "poder": null,
+  "efeitos_l2": [
+   {
+    "nome": "Buff",
+    "tempo_s": null
+   }
+  ],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "A",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "voce e o grupo",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1010,
+  "nome": "Soul Shield",
+  "texto_l2": "Temporarily increases defense. Effect 1.",
+  "texto_pt": null,
+  "icone": "icon.skill1010",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     7
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "BUFF",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 400.0,
+  "raio_l2": null,
+  "alcance_m": 12.0,
+  "raio_m": null,
+  "recarga_s": 5.0,
+  "conjuracao_s": 2.5,
+  "mp": 8.0,
+  "poder": null,
+  "efeitos_l2": [
+   {
+    "nome": "Buff",
+    "tempo_s": null
+   }
+  ],
+  "visual": {
+   "chave": "Shaman.1010",
+   "ca": [
+    "sa_mass_frenzy_ca"
+   ],
+   "fl": [],
+   "ta": [
+    "s_devotion_of_shine_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "A",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "aliado da mira (ou voce)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1011,
+  "nome": "Heal",
+  "texto_l2": "Recovers HP. Power 49.",
+  "texto_pt": "Recupera HP. Aqui: o aliado da mira (ate 18 m) ou voce.",
+  "icone": "icon.skill1011",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "nivel_personagem": [
+     7,
+     14
+    ]
+   },
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Cleric",
+    "base": false,
+    "nivel_skill": [
+     7,
+     8,
+     9
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "nivel_personagem": [
+     7,
+     14
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Oracle",
+    "base": false,
+    "nivel_skill": [
+     7,
+     8,
+     9
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "nivel_personagem": [
+     7,
+     14
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Shillien Oracle",
+    "base": false,
+    "nivel_skill": [
+     7,
+     8,
+     9
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "HEAL",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 600.0,
+  "raio_l2": null,
+  "alcance_m": 18.0,
+  "raio_m": null,
+  "recarga_s": 10.0,
+  "conjuracao_s": 5.0,
+  "mp": 24.0,
+  "poder": [
+   [
+    7,
+    49.0
+   ],
+   [
+    7,
+    58.0
+   ],
+   [
+    7,
+    67.0
+   ],
+   [
+    14,
+    83.0
+   ],
+   [
+    14,
+    95.0
+   ],
+   [
+    14,
+    107.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": {
+   "chave": "wh.1011",
+   "ca": [
+    "wh_heal_ca"
+   ],
+   "fl": [],
+   "ta": [
+    "wh_heal_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "D",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "aliado da mira (ou voce)",
+  "no_jogo_hoje": [
+   "l2mystic"
+  ]
+ },
+ {
+  "id": 1012,
+  "nome": "Cure Poison",
+  "texto_l2": "Cures poisoning up to Effect 3.",
+  "texto_pt": null,
+  "icone": "icon.skill1012",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     7
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     7
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     7
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "NEGATE",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 600.0,
+  "raio_l2": null,
+  "alcance_m": 18.0,
+  "raio_m": null,
+  "recarga_s": 15.0,
+  "conjuracao_s": 4.0,
+  "mp": 8.0,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": {
+   "chave": "wh.1012",
+   "ca": [
+    "wh_heal_ca"
+   ],
+   "fl": [],
+   "ta": [
+    "wh_cure_poison_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "D",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "aliado da mira (ou voce)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1015,
+  "nome": "Battle Heal",
+  "texto_l2": "Quickly recovers HP. Power 83.",
+  "texto_pt": "Recupera HP rapidamente. Aqui: o aliado da mira (ate 18 m) ou voce.",
+  "icone": "icon.skill1015",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     14
+    ]
+   },
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Cleric",
+    "base": false,
+    "nivel_skill": [
+     4,
+     5,
+     6
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     14
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Oracle",
+    "base": false,
+    "nivel_skill": [
+     4,
+     5,
+     6
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     14
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Shillien Oracle",
+    "base": false,
+    "nivel_skill": [
+     4,
+     5,
+     6
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "HEAL",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 600.0,
+  "raio_l2": null,
+  "alcance_m": 18.0,
+  "raio_m": null,
+  "recarga_s": 3.0,
+  "conjuracao_s": 2.0,
+  "mp": 35.0,
+  "poder": [
+   [
+    14,
+    83.0
+   ],
+   [
+    14,
+    95.0
+   ],
+   [
+    14,
+    107.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": {
+   "chave": "wh.1011",
+   "ca": [
+    "wh_heal_ca"
+   ],
+   "fl": [],
+   "ta": [
+    "wh_heal_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "j",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "aliado da mira (ou voce)",
+  "no_jogo_hoje": [
+   "l2mystic"
+  ]
+ },
+ {
+  "id": 1016,
+  "nome": "Resurrection",
+  "texto_l2": "Resurrects a corpse.",
+  "texto_pt": "Ressuscita um corpo. Aqui: o aliado caido na mira.",
+  "icone": "icon.skill1016",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Cleric",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Oracle",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Shillien Oracle",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "RESURRECT",
+  "magia": "magica",
+  "alvo_l2": "TARGET_CORPSE_PLAYER",
+  "alcance_l2": 400.0,
+  "raio_l2": null,
+  "alcance_m": 12.0,
+  "raio_m": null,
+  "recarga_s": 120.0,
+  "conjuracao_s": 6.0,
+  "mp": 47.0,
+  "poder": [
+   [
+    20,
+    0.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": {
+   "chave": "wh.1016",
+   "ca": [
+    "wh_heal_ca"
+   ],
+   "fl": [],
+   "ta": [
+    "wh_resurrection_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "i",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "corpo na mira",
+  "no_jogo_hoje": [
+   "bishop"
+  ]
+ },
+ {
+  "id": 1027,
+  "nome": "Group Heal",
+  "texto_l2": "Recovers party member's HP. Power 66.",
+  "texto_pt": "Recupera o HP dos membros do grupo. Aqui: voce e o seu grupo ate 30 m.",
+  "icone": "icon.skill1027",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     14
+    ]
+   },
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Cleric",
+    "base": false,
+    "nivel_skill": [
+     4,
+     5,
+     6
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     14
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Oracle",
+    "base": false,
+    "nivel_skill": [
+     4,
+     5,
+     6
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     14
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Shillien Oracle",
+    "base": false,
+    "nivel_skill": [
+     4,
+     5,
+     6
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "HEAL",
+  "magia": "magica",
+  "alvo_l2": "TARGET_PARTY",
+  "alcance_l2": null,
+  "raio_l2": 1000.0,
+  "alcance_m": null,
+  "raio_m": 30.0,
+  "recarga_s": 25.0,
+  "conjuracao_s": 7.0,
+  "mp": 47.0,
+  "poder": [
+   [
+    14,
+    66.0
+   ],
+   [
+    14,
+    76.0
+   ],
+   [
+    14,
+    86.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": {
+   "chave": "wh.1011",
+   "ca": [
+    "wh_heal_ca"
+   ],
+   "fl": [],
+   "ta": [
+    "wh_heal_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "G",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "voce e o grupo",
+  "no_jogo_hoje": [
+   "l2mystic"
+  ]
+ },
+ {
+  "id": 1031,
+  "nome": "Disrupt Undead",
+  "texto_l2": "Does damage to undead monsters. Power 19.",
+  "texto_pt": null,
+  "icone": "icon.skill1031",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Cleric",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Oracle",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Shillien Oracle",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "MDAM",
+  "magia": "magica",
+  "alvo_l2": "TARGET_UNDEAD",
+  "alcance_l2": 400.0,
+  "raio_l2": null,
+  "alcance_m": 12.0,
+  "raio_m": null,
+  "recarga_s": 4.0,
+  "conjuracao_s": 2.5,
+  "mp": 16.0,
+  "poder": [
+   [
+    20,
+    19.0
+   ],
+   [
+    20,
+    21.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": {
+   "chave": "White.1031",
+   "ca": [
+    "wh_sec_heal_ca"
+   ],
+   "fl": [],
+   "ta": [
+    "wh_disrupt_undead_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "C",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "direto no alvo da mira (so morto-vivo)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1040,
+  "nome": "Shield",
+  "texto_l2": "Temporarily increases P. Def. Effect 1.",
+  "texto_pt": "Aumenta a P. Def por um tempo. Aqui: o aliado da mira (ate 12 m) ou voce.",
+  "icone": "icon.skill1040",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     7
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     7
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     7
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "BUFF",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 400.0,
+  "raio_l2": null,
+  "alcance_m": 12.0,
+  "raio_m": null,
+  "recarga_s": 6.0,
+  "conjuracao_s": 4.0,
+  "mp": 8.0,
+  "poder": null,
+  "efeitos_l2": [
+   {
+    "nome": "Buff",
+    "tempo_s": null
+   }
+  ],
+  "visual": {
+   "chave": "wh.1040",
+   "ca": [
+    "wh_heal_ca"
+   ],
+   "fl": [],
+   "ta": [
+    "wh_shield_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "D",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "aliado da mira (ou voce)",
+  "no_jogo_hoje": [
+   "bishop",
+   "l2mystic"
+  ]
+ },
+ {
+  "id": 1068,
+  "nome": "Might",
+  "texto_l2": "Temporarily increases P. Atk. Effect 1.",
+  "texto_pt": "Aumenta o P. Atk por um tempo. Aqui: o aliado da mira (ate 12 m) ou voce.",
+  "icone": "icon.skill1068",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     7
+    ]
+   },
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Cleric",
+    "base": false,
+    "nivel_skill": [
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     7
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Oracle",
+    "base": false,
+    "nivel_skill": [
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     7
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Shillien Oracle",
+    "base": false,
+    "nivel_skill": [
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "BUFF",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 400.0,
+  "raio_l2": null,
+  "alcance_m": 12.0,
+  "raio_m": null,
+  "recarga_s": 6.0,
+  "conjuracao_s": 4.0,
+  "mp": 16.0,
+  "poder": null,
+  "efeitos_l2": [
+   {
+    "nome": "Buff",
+    "tempo_s": null
+   }
+  ],
+  "visual": {
+   "chave": "su.1068",
+   "ca": [
+    "su_empower_ca"
+   ],
+   "fl": [],
+   "ta": [
+    "su_might_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "D",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "aliado da mira (ou voce)",
+  "no_jogo_hoje": [
+   "bishop",
+   "l2mystic"
+  ]
+ },
+ {
+  "id": 1073,
+  "nome": "Kiss of Eva",
+  "texto_l2": "Temporarily increases lung capacity. Effect 1.",
+  "texto_pt": null,
+  "icone": "icon.skill1073",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Cleric",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Oracle",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Shillien Oracle",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "BUFF",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 400.0,
+  "raio_l2": null,
+  "alcance_m": 12.0,
+  "raio_m": null,
+  "recarga_s": 6.0,
+  "conjuracao_s": 4.0,
+  "mp": 20.0,
+  "poder": null,
+  "efeitos_l2": [
+   {
+    "nome": "Buff",
+    "tempo_s": null
+   }
+  ],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "D",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "aliado da mira (ou voce)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1078,
+  "nome": "Concentration",
+  "texto_l2": "Temporarily lowers the probability of magic being canceled due to damage taken taken. Effect 1.",
+  "texto_pt": null,
+  "icone": "icon.skill1078",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Wizard",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Cleric",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Wizard",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Oracle",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Wizard",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Shillien Oracle",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "BUFF",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 400.0,
+  "raio_l2": null,
+  "alcance_m": 12.0,
+  "raio_m": null,
+  "recarga_s": 6.0,
+  "conjuracao_s": 4.0,
+  "mp": 16.0,
+  "poder": null,
+  "efeitos_l2": [
+   {
+    "nome": "Buff",
+    "tempo_s": null
+   }
+  ],
+  "visual": {
+   "chave": "su.1078",
+   "ca": [
+    "su_empower_ca"
+   ],
+   "fl": [],
+   "ta": [
+    "su_concentration_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "D",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "aliado da mira (ou voce)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1085,
+  "nome": "Acumen",
+  "texto_l2": "Temporarily increases Casting Spd. Effect 1.",
+  "texto_pt": null,
+  "icone": "icon.skill1085",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Cleric",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "BUFF",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 400.0,
+  "raio_l2": null,
+  "alcance_m": 12.0,
+  "raio_m": null,
+  "recarga_s": 6.0,
+  "conjuracao_s": 4.0,
+  "mp": 16.0,
+  "poder": null,
+  "efeitos_l2": [
+   {
+    "nome": "Buff",
+    "tempo_s": null
+   }
+  ],
+  "visual": {
+   "chave": "su.1085",
+   "ca": [
+    "su_empower_ca"
+   ],
+   "fl": [],
+   "ta": [
+    "su_acumen_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "D",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "aliado da mira (ou voce)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1090,
+  "nome": "Life Drain",
+  "texto_l2": "Absorbs target's HP. Power 15.",
+  "texto_pt": null,
+  "icone": "icon.skill1090",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     7,
+     14
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Shaman",
+    "base": false,
+    "nivel_skill": [
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "DRAIN",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 600.0,
+  "raio_l2": null,
+  "alcance_m": 18.0,
+  "raio_m": null,
+  "recarga_s": 6.0,
+  "conjuracao_s": 4.0,
+  "mp": 40.0,
+  "poder": [
+   [
+    7,
+    15.0
+   ],
+   [
+    14,
+    21.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "f",
+   "cast_style": 4
+  },
+  "como_mira_aqui": "direto no alvo da mira (nada voa no L2)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1092,
+  "nome": "Fear",
+  "texto_l2": "Instills fear into an enemy causing it to flee.",
+  "texto_pt": null,
+  "icone": "icon.skill1092",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     14
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Shaman",
+    "base": false,
+    "nivel_skill": [
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "FEAR",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 600.0,
+  "raio_l2": null,
+  "alcance_m": 18.0,
+  "raio_m": null,
+  "recarga_s": 30.0,
+  "conjuracao_s": 4.0,
+  "mp": 16.0,
+  "poder": [
+   [
+    14,
+    40.0
+   ]
+  ],
+  "efeitos_l2": [
+   {
+    "nome": "Fear",
+    "tempo_s": null
+   }
+  ],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "f",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "direto no alvo da mira (nada voa no L2)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1095,
+  "nome": "Venom",
+  "texto_l2": "Instantaneous poison attack. Effect 1.",
+  "texto_pt": null,
+  "icone": "icon.skill1095",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     7,
+     14
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Shaman",
+    "base": false,
+    "nivel_skill": [
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "POISON",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 600.0,
+  "raio_l2": null,
+  "alcance_m": 18.0,
+  "raio_m": null,
+  "recarga_s": 12.0,
+  "conjuracao_s": 4.0,
+  "mp": 16.0,
+  "poder": [
+   [
+    7,
+    70.0
+   ],
+   [
+    14,
+    70.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "f",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "direto no alvo da mira (nada voa no L2)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1097,
+  "nome": "Dreaming Spirit",
+  "texto_l2": "Instantly puts target to sleep. If cast on a sleeping target, the spell has no effect.",
+  "texto_pt": null,
+  "icone": "icon.skill1097",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     7,
+     14
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Shaman",
+    "base": false,
+    "nivel_skill": [
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "SLEEP",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 600.0,
+  "raio_l2": null,
+  "alcance_m": 18.0,
+  "raio_m": null,
+  "recarga_s": 6.0,
+  "conjuracao_s": 4.0,
+  "mp": 16.0,
+  "poder": [
+   [
+    7,
+    80.0
+   ],
+   [
+    14,
+    80.0
+   ]
+  ],
+  "efeitos_l2": [
+   {
+    "nome": "Sleep",
+    "tempo_s": null
+   }
+  ],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "f",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "direto no alvo da mira (nada voa no L2)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1100,
+  "nome": "Chill Flame",
+  "texto_l2": "Freezing flames that continuously drain enemy's HP. Effect 1.",
+  "texto_pt": null,
+  "icone": "icon.skill1100",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     7,
+     14
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "DOT",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 600.0,
+  "raio_l2": null,
+  "alcance_m": 18.0,
+  "raio_m": null,
+  "recarga_s": 6.0,
+  "conjuracao_s": 4.0,
+  "mp": 18.0,
+  "poder": [
+   [
+    7,
+    70.0
+   ],
+   [
+    14,
+    70.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "f",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "direto no alvo da mira (nada voa no L2)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1105,
+  "nome": "Madness",
+  "texto_l2": "Confuses the enemy into attacking random targets.",
+  "texto_pt": null,
+  "icone": "icon.skill1105",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Shaman",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "CONFUSION",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 600.0,
+  "raio_l2": null,
+  "alcance_m": 18.0,
+  "raio_m": null,
+  "recarga_s": 40.0,
+  "conjuracao_s": 4.0,
+  "mp": 16.0,
+  "poder": [
+   [
+    20,
+    20.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "f",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "direto no alvo da mira (nada voa no L2)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1107,
+  "nome": "Frost Flame",
+  "texto_l2": "Freezing flames that continuously drain enemy's HP. Effect 3.",
+  "texto_pt": null,
+  "icone": "icon.skill1107",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Shaman",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "DOT",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 750.0,
+  "raio_l2": null,
+  "alcance_m": 22.5,
+  "raio_m": null,
+  "recarga_s": 6.0,
+  "conjuracao_s": 4.0,
+  "mp": 23.0,
+  "poder": [
+   [
+    20,
+    70.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "f",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "direto no alvo da mira (nada voa no L2)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1111,
+  "nome": "Summon Kat the Cat",
+  "texto_l2": "Summons Kat the Cat, who provides an additional supply of MP. Requires 3 Crystals: D-Grade. While active, 30% of earned Exp will be consumed.",
+  "texto_pt": null,
+  "icone": "icon.skill1111",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Wizard",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "SUMMON",
+  "magia": "magica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 21600.0,
+  "conjuracao_s": 15.0,
+  "mp": 31.0,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": {
+   "chave": "sm.1111",
+   "ca": [
+    "su_summon_a_ca"
+   ],
+   "fl": [],
+   "ta": []
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "i",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "em voce",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1127,
+  "nome": "Servitor Heal",
+  "texto_l2": "Recovers servitor's HP. Power 145.",
+  "texto_pt": null,
+  "icone": "icon.skill1127",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Wizard",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Wizard",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Wizard",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2,
+     3
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "HEAL",
+  "magia": "magica",
+  "alvo_l2": "TARGET_PET",
+  "alcance_l2": 600.0,
+  "raio_l2": null,
+  "alcance_m": 18.0,
+  "raio_m": null,
+  "recarga_s": 10.0,
+  "conjuracao_s": 4.0,
+  "mp": 24.0,
+  "poder": [
+   [
+    20,
+    145.0
+   ],
+   [
+    20,
+    162.0
+   ],
+   [
+    20,
+    181.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": {
+   "chave": "wh.1011",
+   "ca": [
+    "wh_heal_ca"
+   ],
+   "fl": [],
+   "ta": [
+    "wh_heal_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "D",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "no seu pet",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1128,
+  "nome": "Summon Shadow",
+  "texto_l2": "Summons a Shadow. Requires 3 Crystals: D-Grade. 30% of acquired Exp will be consumed.",
+  "texto_pt": null,
+  "icone": "icon.skill1128",
+  "aprende": [
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Wizard",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "SUMMON",
+  "magia": "magica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 21600.0,
+  "conjuracao_s": 15.0,
+  "mp": 31.0,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "i",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "em voce",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1147,
+  "nome": "Vampiric Touch",
+  "texto_l2": "Absorbs HP. Power 18.",
+  "texto_pt": "Absorve HP. Aqui: na mira (ate 18 m).",
+  "icone": "icon.skill1147",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     14
+    ]
+   },
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Wizard",
+    "base": false,
+    "nivel_skill": [
+     3,
+     4
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     14
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Wizard",
+    "base": false,
+    "nivel_skill": [
+     3,
+     4
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "DRAIN",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 600.0,
+  "raio_l2": null,
+  "alcance_m": 18.0,
+  "raio_m": null,
+  "recarga_s": 12.0,
+  "conjuracao_s": 4.0,
+  "mp": 28.0,
+  "poder": [
+   [
+    14,
+    18.0
+   ],
+   [
+    14,
+    21.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "f",
+   "cast_style": 4
+  },
+  "como_mira_aqui": "direto no alvo da mira (nada voa no L2)",
+  "no_jogo_hoje": [
+   "bishop",
+   "l2mystic"
+  ]
+ },
+ {
+  "id": 1164,
+  "nome": "Curse: Weakness",
+  "texto_l2": "Instantaneous curse that reduces target's P. Atk. Effect 1.",
+  "texto_pt": null,
+  "icone": "icon.skill1164",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     14
+    ]
+   },
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Wizard",
+    "base": false,
+    "nivel_skill": [
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     14
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Wizard",
+    "base": false,
+    "nivel_skill": [
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "DEBUFF",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 600.0,
+  "raio_l2": null,
+  "alcance_m": 18.0,
+  "raio_m": null,
+  "recarga_s": 8.0,
+  "conjuracao_s": 1.5,
+  "mp": 8.0,
+  "poder": [
+   [
+    14,
+    80.0
+   ]
+  ],
+  "efeitos_l2": [
+   {
+    "nome": "Debuff",
+    "tempo_s": null
+   }
+  ],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "L",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "direto no alvo da mira (nada voa no L2)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1168,
+  "nome": "Curse: Poison",
+  "texto_l2": "Instantaneous poisonous curse. Effect 1.",
+  "texto_pt": null,
+  "icone": "icon.skill1168",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     7
+    ]
+   },
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Wizard",
+    "base": false,
+    "nivel_skill": [
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     7
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Wizard",
+    "base": false,
+    "nivel_skill": [
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "POISON",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 600.0,
+  "raio_l2": null,
+  "alcance_m": 18.0,
+  "raio_m": null,
+  "recarga_s": 12.0,
+  "conjuracao_s": 4.0,
+  "mp": 16.0,
+  "poder": [
+   [
+    7,
+    70.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": {
+   "chave": "bl.1168",
+   "ca": [
+    "bl_berserker_spirit_ca"
+   ],
+   "fl": [],
+   "ta": [
+    "bl_curse_poison_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "f",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "direto no alvo da mira (nada voa no L2)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1172,
+  "nome": "Aura Burn",
+  "texto_l2": "A short range magical attack. Power 19.",
+  "texto_pt": "Ataque magico de curto alcance. Aqui: a frente (4,5 m).",
+  "icone": "icon.skill1172",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Wizard",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Wizard",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Wizard",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "MDAM",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 150.0,
+  "raio_l2": null,
+  "alcance_m": 4.5,
+  "raio_m": null,
+  "recarga_s": 2.5,
+  "conjuracao_s": 1.5,
+  "mp": 16.0,
+  "poder": [
+   [
+    20,
+    19.0
+   ],
+   [
+    20,
+    21.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": {
+   "chave": "el.1172",
+   "ca": [
+    "el_aura_burn_ca"
+   ],
+   "fl": [],
+   "ta": [
+    "el_aura_burn_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "K",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "direto no alvo da mira (nada voa no L2)",
+  "no_jogo_hoje": [
+   "spellhowler"
+  ]
+ },
+ {
+  "id": 1175,
+  "nome": "Aqua Swirl",
+  "texto_l2": "Attacks target with a burst of water. Power 23.",
+  "texto_pt": "Ataca o alvo com uma explosao de agua. Aqui: na mira (ate 22 m).",
+  "icone": "icon.skill1175",
+  "aprende": [
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Wizard",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "MDAM",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 750.0,
+  "raio_l2": null,
+  "alcance_m": 22.5,
+  "raio_m": null,
+  "recarga_s": 6.0,
+  "conjuracao_s": 4.0,
+  "mp": 16.0,
+  "poder": [
+   [
+    20,
+    23.0
+   ],
+   [
+    20,
+    26.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": {
+   "chave": "el.1175",
+   "ca": [
+    "el_aqua_swirl_ca",
+    "el_aqua_swirl_pr",
+    "el_aqua_swirl_pt"
+   ],
+   "fl": [
+    "el_aqua_swirl_fl"
+   ],
+   "ta": [
+    "el_aqua_swirl_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "f",
+   "cast_style": 2
+  },
+  "como_mira_aqui": "projetil na mira (algo voa no L2)",
+  "no_jogo_hoje": [
+   "spellsinger"
+  ]
+ },
+ {
+  "id": 1177,
+  "nome": "Wind Strike",
+  "texto_l2": "Blasts a target with violent winds. Power 12.",
+  "texto_pt": "Atinge o alvo com ventos violentos. Aqui: na mira.",
+  "icone": "icon.skill1177",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "nivel_personagem": [
+     1,
+     7,
+     14
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "nivel_personagem": [
+     1,
+     7,
+     14
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "nivel_personagem": [
+     1,
+     7,
+     14
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "MDAM",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 600.0,
+  "raio_l2": null,
+  "alcance_m": 18.0,
+  "raio_m": null,
+  "recarga_s": 6.0,
+  "conjuracao_s": 4.0,
+  "mp": 12.0,
+  "poder": [
+   [
+    1,
+    12.0
+   ],
+   [
+    7,
+    13.0
+   ],
+   [
+    7,
+    15.0
+   ],
+   [
+    14,
+    18.0
+   ],
+   [
+    14,
+    21.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": {
+   "chave": "el.1177",
+   "ca": [
+    "el_wind_strike_ca",
+    "el_wind_strike_pr"
+   ],
+   "fl": [
+    "el_wind_strike_fl"
+   ],
+   "ta": [
+    "el_wind_strike_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "E",
+   "cast_style": 2
+  },
+  "como_mira_aqui": "projetil na mira (algo voa no L2)",
+  "no_jogo_hoje": [
+   "bishop",
+   "l2mystic",
+   "spellhowler"
+  ]
+ },
+ {
+  "id": 1178,
+  "nome": "Twister",
+  "texto_l2": "Attacks target with a . Power 23.",
+  "texto_pt": "Ataca o alvo com um redemoinho de vento. Aqui: na mira (ate 22 m).",
+  "icone": "icon.skill1178",
+  "aprende": [
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Wizard",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "MDAM",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 750.0,
+  "raio_l2": null,
+  "alcance_m": 22.5,
+  "raio_m": null,
+  "recarga_s": 6.0,
+  "conjuracao_s": 4.0,
+  "mp": 16.0,
+  "poder": [
+   [
+    20,
+    23.0
+   ],
+   [
+    20,
+    26.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": {
+   "chave": "el.1178",
+   "ca": [
+    "el_twister_ca",
+    "el_twister_pr"
+   ],
+   "fl": [
+    "el_twister_fl"
+   ],
+   "ta": [
+    "el_twister_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "E",
+   "cast_style": 2
+  },
+  "como_mira_aqui": "projetil na mira (algo voa no L2)",
+  "no_jogo_hoje": [
+   "spellhowler"
+  ]
+ },
+ {
+  "id": 1181,
+  "nome": "Flame Strike",
+  "texto_l2": "Toss flame that causes wide area to catch fire. Power 13.",
+  "texto_pt": "Lanca uma chama que incendeia uma area grande. Aqui: no ponto da mira (ate 15 m).",
+  "icone": "icon.skill1181",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Wizard",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Wizard",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Wizard",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "MDAM",
+  "magia": "magica",
+  "alvo_l2": "TARGET_AREA",
+  "alcance_l2": 500.0,
+  "raio_l2": 200.0,
+  "alcance_m": 15.0,
+  "raio_m": 6.0,
+  "recarga_s": 15.0,
+  "conjuracao_s": 4.0,
+  "mp": 23.0,
+  "poder": [
+   [
+    20,
+    13.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": {
+   "chave": "el.1181",
+   "ca": [
+    "el_flame_strike_ca",
+    "el_flame_strike_pr"
+   ],
+   "fl": [
+    "el_flame_strike_fl"
+   ],
+   "ta": [
+    "el_flame_strike_ta",
+    "el_flame_strike_ra"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "E",
+   "cast_style": 2
+  },
+  "como_mira_aqui": "area no ponto da mira",
+  "no_jogo_hoje": [
+   "spellsinger"
+  ]
+ },
+ {
+  "id": 1184,
+  "nome": "Ice Bolt",
+  "texto_l2": "Freezes an enemy, instantly reducing their speed. Effect 2. Power 8.",
+  "texto_pt": "Congela o inimigo e reduz a velocidade dele na hora. Aqui: na mira (ate 18 m).",
+  "icone": "icon.skill1184",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "nivel_personagem": [
+     7,
+     14
+    ]
+   },
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Wizard",
+    "base": false,
+    "nivel_skill": [
+     5,
+     6
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "nivel_personagem": [
+     7,
+     14
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Wizard",
+    "base": false,
+    "nivel_skill": [
+     5,
+     6
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "nivel_personagem": [
+     7,
+     14
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Wizard",
+    "base": false,
+    "nivel_skill": [
+     5,
+     6
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "MDAM",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 600.0,
+  "raio_l2": null,
+  "alcance_m": 18.0,
+  "raio_m": null,
+  "recarga_s": 8.0,
+  "conjuracao_s": 3.1,
+  "mp": 16.0,
+  "poder": [
+   [
+    7,
+    8.0
+   ],
+   [
+    7,
+    9.0
+   ],
+   [
+    14,
+    11.0
+   ],
+   [
+    14,
+    13.0
+   ]
+  ],
+  "efeitos_l2": [
+   {
+    "nome": "Debuff",
+    "tempo_s": null
+   }
+  ],
+  "visual": {
+   "chave": "el.1184",
+   "ca": [
+    "el_ice_bolt_ca"
+   ],
+   "fl": [],
+   "ta": [
+    "el_ice_bolt_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "f",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "direto no alvo da mira (nada voa no L2)",
+  "no_jogo_hoje": [
+   "l2mystic"
+  ]
+ },
+ {
+  "id": 1204,
+  "nome": "Wind Walk",
+  "texto_l2": "Temporarily increases Speed. Effect 1.",
+  "texto_pt": null,
+  "icone": "icon.skill1204",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Cleric",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Oracle",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Shillien Oracle",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "BUFF",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 400.0,
+  "raio_l2": null,
+  "alcance_m": 12.0,
+  "raio_m": null,
+  "recarga_s": 6.0,
+  "conjuracao_s": 4.0,
+  "mp": 16.0,
+  "poder": null,
+  "efeitos_l2": [
+   {
+    "nome": "Buff",
+    "tempo_s": null
+   }
+  ],
+  "visual": null,
+  "visual_por_nome": [
+   "sp_wind_walk_ta"
+  ],
+  "animacao_corpo": {
+   "anim": "D",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "aliado da mira (ou voce)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1206,
+  "nome": "Wind Shackle",
+  "texto_l2": "Spirit of the Wind attacks, reducing target's Atk. Spd. Effect 1.",
+  "texto_pt": null,
+  "icone": "icon.skill1206",
+  "aprende": [
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     14
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Wizard",
+    "base": false,
+    "nivel_skill": [
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Oracle",
+    "base": false,
+    "nivel_skill": [
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     14
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Wizard",
+    "base": false,
+    "nivel_skill": [
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Shillien Oracle",
+    "base": false,
+    "nivel_skill": [
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "DEBUFF",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 600.0,
+  "raio_l2": null,
+  "alcance_m": 18.0,
+  "raio_m": null,
+  "recarga_s": 8.0,
+  "conjuracao_s": 1.5,
+  "mp": 8.0,
+  "poder": [
+   [
+    14,
+    80.0
+   ]
+  ],
+  "efeitos_l2": [
+   {
+    "nome": "Debuff",
+    "tempo_s": null
+   }
+  ],
+  "visual": {
+   "chave": "sp.1206",
+   "ca": [
+    "m_u009_a"
+   ],
+   "fl": [],
+   "ta": [
+    "m_u009_c"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "j",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "direto no alvo da mira (nada voa no L2)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1209,
+  "nome": "Seal of Poison",
+  "texto_l2": "Instantly poisons nearby enemies. Effect 3.",
+  "texto_pt": null,
+  "icone": "icon.skill1209",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Shaman",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "POISON",
+  "magia": "magica",
+  "alvo_l2": "TARGET_AURA",
+  "alcance_l2": null,
+  "raio_l2": 200.0,
+  "alcance_m": null,
+  "raio_m": 6.0,
+  "recarga_s": 15.0,
+  "conjuracao_s": 4.0,
+  "mp": 23.0,
+  "poder": [
+   [
+    20,
+    40.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "f",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "em volta de voce (raio)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1216,
+  "nome": "Self Heal",
+  "texto_l2": "Recover HP. Power 42.",
+  "texto_pt": null,
+  "icone": "icon.skill1216",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "HEAL",
+  "magia": "magica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 10.0,
+  "conjuracao_s": 5.0,
+  "mp": 7.0,
+  "poder": [
+   [
+    1,
+    42.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": {
+   "chave": "wh.1011",
+   "ca": [
+    "wh_heal_ca"
+   ],
+   "fl": [],
+   "ta": [
+    "wh_heal_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "D",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "em voce",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1220,
+  "nome": "Blaze",
+  "texto_l2": "Causes your body to erupt in flames to send a ball of fire towards your target. Power 23.",
+  "texto_pt": null,
+  "icone": "icon.skill1220",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Wizard",
+    "base": false,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "MDAM",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 750.0,
+  "raio_l2": null,
+  "alcance_m": 22.5,
+  "raio_m": null,
+  "recarga_s": 6.0,
+  "conjuracao_s": 4.0,
+  "mp": 16.0,
+  "poder": [
+   [
+    20,
+    23.0
+   ],
+   [
+    20,
+    26.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": {
+   "chave": "el.1220",
+   "ca": [
+    "el_flame_strike_ca",
+    "el_flame_strike_pr"
+   ],
+   "fl": [
+    "el_flame_strike_fl"
+   ],
+   "ta": [
+    "el_flame_strike_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "f",
+   "cast_style": 2
+  },
+  "como_mira_aqui": "projetil na mira (algo voa no L2)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1225,
+  "nome": "Summon Mew the Cat",
+  "texto_l2": "Summons Mew the Cat, who assists in combat using attack magic. Requires 1 Crystal: D-Grade. Consumes 90% of acquired Exp.",
+  "texto_pt": null,
+  "icone": "icon.skill1225",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Wizard",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "SUMMON",
+  "magia": "magica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 21600.0,
+  "conjuracao_s": 15.0,
+  "mp": 31.0,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "i",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "em voce",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1226,
+  "nome": "Summon Boxer the Unicorn",
+  "texto_l2": "Summons a Boxer the Unicorn, who supplies additional MP.  Requires 3 Crystals: D-Grade. While active, 30% of earned Exp will be consumed.",
+  "texto_pt": null,
+  "icone": "icon.skill1226",
+  "aprende": [
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Wizard",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "SUMMON",
+  "magia": "magica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 21600.0,
+  "conjuracao_s": 15.0,
+  "mp": 31.0,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "i",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "em voce",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1227,
+  "nome": "Summon Mirage the Unicorn",
+  "texto_l2": "Summons a Mirage the Unicorn. The unicorn will use attack magic to assist one during combat. Requires 1 Crystal: D-Grade. Consumes 90% of acquired Exp.",
+  "texto_pt": null,
+  "icone": "icon.skill1227",
+  "aprende": [
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Wizard",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "SUMMON",
+  "magia": "magica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 21600.0,
+  "conjuracao_s": 15.0,
+  "mp": 31.0,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "i",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "em voce",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1228,
+  "nome": "Summon Silhouette",
+  "texto_l2": "Summons a Silhouette. The Silhouette will use attack magic to assist during combat. Requires 1 Crystal: D-Grade. 90% of acquired Exp is consumed.",
+  "texto_pt": null,
+  "icone": "icon.skill1228",
+  "aprende": [
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Wizard",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "SUMMON",
+  "magia": "magica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 21600.0,
+  "conjuracao_s": 15.0,
+  "mp": 31.0,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "i",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "em voce",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1229,
+  "nome": "Chant of Life",
+  "texto_l2": "Enhances party members' HP regeneration significantly. Effect 1.",
+  "texto_pt": null,
+  "icone": "icon.skill1229",
+  "aprende": [
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Shaman",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "HOT",
+  "magia": "magica",
+  "alvo_l2": "TARGET_PARTY",
+  "alcance_l2": null,
+  "raio_l2": 1000.0,
+  "alcance_m": null,
+  "raio_m": 30.0,
+  "recarga_s": 20.0,
+  "conjuracao_s": 7.0,
+  "mp": 47.0,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "G",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "voce e o grupo",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1274,
+  "nome": "Energy Bolt",
+  "texto_l2": "Unleashes a weak bolt of magical energy. MP consumption rate is low and Casting Speed is short. Power 13.",
+  "texto_pt": "Dispara um raio fraco de energia magica. Gasta pouco MP e conjura rapido. Aqui: na mira.",
+  "icone": "icon.skill1274",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Wizard",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Wizard",
+    "base": false,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     20
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "MDAM",
+  "magia": "magica",
+  "alvo_l2": "TARGET_ONE",
+  "alcance_l2": 400.0,
+  "raio_l2": null,
+  "alcance_m": 12.0,
+  "raio_m": null,
+  "recarga_s": 3.0,
+  "conjuracao_s": 2.0,
+  "mp": 8.0,
+  "poder": [
+   [
+    20,
+    13.0
+   ]
+  ],
+  "efeitos_l2": [],
+  "visual": {
+   "chave": "el.1172",
+   "ca": [
+    "el_aura_burn_ca"
+   ],
+   "fl": [],
+   "ta": [
+    "el_aura_burn_ta"
+   ]
+  },
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "f",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "direto no alvo da mira (nada voa no L2)",
+  "no_jogo_hoje": [
+   "spellsinger"
+  ]
+ },
+ {
+  "id": 1320,
+  "nome": "Create Common Item",
+  "texto_l2": "Creates level 1 common items.",
+  "texto_pt": null,
+  "icone": "icon.skill0172",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Human Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     1,
+     20
+    ]
+   },
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     1,
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elf Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     1,
+     20
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     1,
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Dark Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     1,
+     20
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     1,
+     20
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Orc Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     1,
+     20
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Mystic",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     1,
+     20
+    ]
+   },
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Dwarven Fighter",
+    "base": true,
+    "nivel_skill": [
+     1,
+     2
+    ],
+    "nivel_personagem": [
+     1,
+     20
+    ]
+   }
+  ],
+  "tipo": "passiva",
+  "skillType": "COREDONE",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.0,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 0
+  },
+  "como_mira_aqui": "passiva (sempre ativa, sem uso)",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1321,
+  "nome": "Dwarven Craft",
+  "texto_l2": "Can read Dwarven recipe books.",
+  "texto_pt": null,
+  "icone": "icon.skill0172",
+  "aprende": [
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Dwarven Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "DWARVEN_CRAFT",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.5,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "em voce",
+  "no_jogo_hoje": []
+ },
+ {
+  "id": 1322,
+  "nome": "Common Craft",
+  "texto_l2": "Can read common recipe books.",
+  "texto_pt": null,
+  "icone": "icon.skill0172",
+  "aprende": [
+   {
+    "raca": "Humano",
+    "tipo": "Lutador",
+    "classe": "Human Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Humano",
+    "tipo": "Mistico",
+    "classe": "Human Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Lutador",
+    "classe": "Elf Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Elfo",
+    "tipo": "Mistico",
+    "classe": "Elven Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Lutador",
+    "classe": "Dark Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Dark Elf",
+    "tipo": "Mistico",
+    "classe": "Dark Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Lutador",
+    "classe": "Orc Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Orc",
+    "tipo": "Mistico",
+    "classe": "Orc Mystic",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   },
+   {
+    "raca": "Anao",
+    "tipo": "Lutador",
+    "classe": "Dwarven Fighter",
+    "base": true,
+    "nivel_skill": [
+     1
+    ],
+    "nivel_personagem": [
+     1
+    ]
+   }
+  ],
+  "tipo": "ativa",
+  "skillType": "COMMON_CRAFT",
+  "magia": "fisica",
+  "alvo_l2": "TARGET_SELF",
+  "alcance_l2": null,
+  "raio_l2": null,
+  "alcance_m": null,
+  "raio_m": null,
+  "recarga_s": 0.0,
+  "conjuracao_s": 0.5,
+  "mp": null,
+  "poder": null,
+  "efeitos_l2": [],
+  "visual": null,
+  "visual_por_nome": null,
+  "animacao_corpo": {
+   "anim": "",
+   "cast_style": 1
+  },
+  "como_mira_aqui": "em voce",
+  "no_jogo_hoje": []
+ }
+]
