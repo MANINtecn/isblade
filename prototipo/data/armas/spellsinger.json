@@ -27,7 +27,7 @@
       "speed": 18,
       "width": 0.9,
       "pierce": false,
-      "visual": "l2:|el_aura_burn_ta|energy_bolt",
+      "visual": "l2:|el_aura_burn_ta|",
       "escala": 1.3
     },
     "fxl2": {
@@ -186,7 +186,7 @@
         "speed": 16,
         "width": 1.3,
         "pierce": false,
-        "visual": "l2:|el_hydro_blast_ta|hydro",
+        "visual": "l2:|el_hydro_blast_ta|",
         "escala": 1.2
       },
       "golpe": {
@@ -240,7 +240,7 @@
         "speed": 20,
         "width": 1.1,
         "pierce": false,
-        "visual": "l2:|el_ice_bolt_ta|gelo",
+        "visual": "l2:|el_ice_bolt_ta|",
         "escala": 1.1
       },
       "golpe": {
@@ -306,7 +306,7 @@
         "speed": 15,
         "width": 1.4,
         "pierce": false,
-        "visual": "l2:el_aqua_swirl_fl+el_aqua_swirl_pr|el_aqua_swirl_ta|aqua_swirl",
+        "visual": "l2:el_aqua_swirl_fl|el_aqua_swirl_ta|aqua_swirl",
         "escala": 1.1
       },
       "fx": "conjura",
@@ -315,11 +315,12 @@
       "desc": "Ataca o alvo com uma explosao de agua. Aqui: na mira (ate 22 m).",
       "fxl2": {
         "ca": [
-          "el_aqua_swirl_ca"
+          "el_aqua_swirl_ca",
+          "el_aqua_swirl_pr",
+          "el_aqua_swirl_pt"
         ],
         "fl": [
-          "el_aqua_swirl_fl",
-          "el_aqua_swirl_pr"
+          "el_aqua_swirl_fl"
         ],
         "ta": [
           "el_aqua_swirl_ta"
@@ -365,6 +366,9 @@
       "som": "e_s4",
       "desc": "Ataca um alvo proximo. Aqui: a frente (4,5 m).",
       "fxl2": {
+        "ca": [
+          "el_aura_burn_ca"
+        ],
         "ta": [
           "el_aura_flare_ta"
         ]
@@ -419,10 +423,15 @@
       "desc": "Lanca uma chama que incendeia uma area grande. Aqui: no ponto da mira (ate 15 m).",
       "fxl2": {
         "ca": [
-          "el_flame_strike_ca"
+          "el_flame_strike_ca",
+          "el_flame_strike_pr"
+        ],
+        "fl": [
+          "el_flame_strike_fl"
         ],
         "ta": [
-          "el_flame_strike_ta"
+          "el_flame_strike_ta",
+          "el_flame_strike_ra"
         ]
       }
     },
@@ -467,7 +476,7 @@
         "speed": 14,
         "width": 1.1,
         "pierce": false,
-        "visual": "l2:|su_sleep_ta|sono",
+        "visual": "l2:|su_sleep_ta|",
         "escala": 1.2
       },
       "sono": 2,
@@ -480,6 +489,9 @@
       "som": "e_s6",
       "desc": "Faz o alvo dormir na hora. Se o alvo ja estiver dormindo, nao tem efeito. Aqui: na mira (ate 18 m).",
       "fxl2": {
+        "ca": [
+          "su_empower_ca"
+        ],
         "ta": [
           "su_sleep_ta"
         ]
@@ -518,7 +530,7 @@
         "speed": 14,
         "width": 1.5,
         "pierce": false,
-        "visual": "sol",
+        "visual": "l2:|pm_lightening_strike_ta|",
         "escala": 1.2
       },
       "golpe": {
@@ -527,7 +539,15 @@
       "fx": "conjura",
       "cores": "sol",
       "som": "sg7",
-      "desc": "Dispara um ataque magico sagrado. Over-hit possivel. Aqui: na mira (ate 27 m)."
+      "desc": "Dispara um ataque magico sagrado. Over-hit possivel. Aqui: na mira (ate 27 m).",
+      "fxl2": {
+        "ca": [
+          "el_aura_burn_ca"
+        ],
+        "ta": [
+          "pm_lightening_strike_ta"
+        ]
+      }
     }
   ]
 }

@@ -27,16 +27,16 @@
       "speed": 18,
       "width": 0.9,
       "pierce": false,
-      "visual": "l2:el_wind_strike_fl+el_wind_strike_pr|el_wind_strike_ta|wind",
+      "visual": "l2:el_wind_strike_fl|el_wind_strike_ta|wind",
       "escala": 1.3
     },
     "fxl2": {
       "ca": [
-        "el_wind_strike_ca"
+        "el_wind_strike_ca",
+        "el_wind_strike_pr"
       ],
       "fl": [
-        "el_wind_strike_fl",
-        "el_wind_strike_pr"
+        "el_wind_strike_fl"
       ],
       "ta": [
         "el_wind_strike_ta"
@@ -200,7 +200,7 @@
       "desc": "Recupera o HP rapidamente. Aqui: o aliado da mira (ate 18 m) ou voce.",
       "fxl2": {
         "ca": [
-          "wh_third_heal_ca"
+          "wh_sec_heal_ca"
         ],
         "ta": [
           "wh_greater_heal_ta"
@@ -303,7 +303,7 @@
       "desc": "O seu grupo recupera o HP na hora e ganha mais regeneracao de HP. Aqui: voce e o seu grupo ate 30 m.",
       "fxl2": {
         "ca": [
-          "wh_third_heal_ca"
+          "wh_sec_heal_ca"
         ],
         "ta": [
           "wh_greater_heal_ta"
@@ -397,6 +397,9 @@
       "som": "bp5",
       "desc": "Aumenta a P. Def por um tempo. Aqui: o aliado da mira (ate 12 m) ou voce.",
       "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
         "ta": [
           "wh_shield_ta"
         ]
@@ -445,6 +448,9 @@
       "som": "bp6",
       "desc": "Aumenta o P. Atk por um tempo. Aqui: o aliado da mira (ate 12 m) ou voce.",
       "fxl2": {
+        "ca": [
+          "su_empower_ca"
+        ],
         "ta": [
           "su_might_ta"
         ]
@@ -490,6 +496,9 @@
       "som": "bp7",
       "desc": "Ressuscita um corpo. Aqui: o aliado caido na mira.",
       "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
         "ta": [
           "wh_resurrection_ta"
         ]

@@ -68,6 +68,9 @@
       }
     },
     "fxl2": {
+      "ca": [
+        "el_aura_burn_ca"
+      ],
       "ta": [
         "el_aura_flare_ta"
       ]
@@ -186,22 +189,12 @@
       "cd": 15.0,
       "dmg": 64,
       "dur": 0.3,
-      "range": 18,
+      "range": 6.0,
       "half": 3.14,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.6,
       "css": "#ff8a2a",
-      "mira": true,
-      "mira_min": 3,
-      "mira_max": 18,
-      "raio": [
-        6.0
-      ],
-      "area": {
-        "delay": 0.55,
-        "raio": 6.0
-      },
       "golpe": {
         "e": "leve"
       },
@@ -236,7 +229,7 @@
         ]
       },
       "unlock": 1,
-      "desc": "Lanca um anel de chamas em volta de si. Aqui: no ponto da mira (ate 18 m).",
+      "desc": "Lanca um anel de chamas em volta de si. Aqui: em volta de voce (6 m).",
       "niveis": [
         [40, 29],
         [40, 30],
@@ -257,7 +250,16 @@
         [70, 60],
         [72, 62],
         [74, 64]
-      ]
+      ],
+      "fxl2": {
+        "ca": [
+          "el_flame_strike_ca",
+          "el_flame_strike_ra"
+        ],
+        "ta": [
+          "el_flame_strike_ta"
+        ]
+      }
     },
     {
       "name": "Rain of Fire",
@@ -328,7 +330,17 @@
         [70, 51],
         [72, 53],
         [74, 54]
-      ]
+      ],
+      "fxl2": {
+        "ca": [
+          "el_flame_strike_ca",
+          "el_eruption_cs"
+        ],
+        "ta": [
+          "el_eruption_ta",
+          "el_eruption_ra"
+        ]
+      }
     },
     {
       "name": "Aura Flare",
@@ -417,6 +429,9 @@
         [74, 87]
       ],
       "fxl2": {
+        "ca": [
+          "el_aura_burn_ca"
+        ],
         "ta": [
           "el_aura_flare_ta"
         ]
@@ -463,6 +478,9 @@
         [74, 65]
       ],
       "fxl2": {
+        "ca": [
+          "el_aura_burn_ca"
+        ],
         "ta": [
           "el_aura_flare_ta"
         ]
@@ -505,6 +523,9 @@
       "unlock": 1,
       "desc": "Faz o alvo dormir na hora. Se o alvo ja estiver dormindo, nao tem efeito. Aqui: na mira (ate 18 m).",
       "fxl2": {
+        "ca": [
+          "su_empower_ca"
+        ],
         "ta": [
           "su_sleep_ta"
         ]

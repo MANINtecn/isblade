@@ -1,0 +1,9209 @@
+{
+ "4": {
+  "chave": "Mo.4",
+  "ca": [
+   "mo_dash_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_dash_ta"
+  ]
+ },
+ "8": {
+  "chave": "Mo.8",
+  "ca": [
+   "mo_focus_sonic_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_focus_sonic_ta"
+  ]
+ },
+ "18": {
+  "chave": "pH.28",
+  "ca": [
+   "ph_hate_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "ph_hate_ta"
+  ]
+ },
+ "21": {
+  "chave": "wh.1012",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_cure_poison_ta"
+  ]
+ },
+ "28": {
+  "chave": "pH.28",
+  "ca": [
+   "ph_hate_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "ph_hate_ta"
+  ]
+ },
+ "34": {
+  "chave": "wh.1011",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_heal_ta"
+  ]
+ },
+ "44": {
+  "chave": "wh.1012",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_cure_poison_ta"
+  ]
+ },
+ "45": {
+  "chave": "wh.1011",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_heal_ta"
+  ]
+ },
+ "48": {
+  "chave": "at.260",
+  "ca": [
+   "at_fatal_strike_ca",
+   "at_stun_attack_ca",
+   "at_shield_stun_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_stun_attack_ta"
+  ]
+ },
+ "50": {
+  "chave": "Mo.8",
+  "ca": [
+   "mo_focus_sonic_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_focus_sonic_ta"
+  ]
+ },
+ "58": {
+  "chave": "wh.1217",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_greater_heal_ta"
+  ]
+ },
+ "61": {
+  "chave": "wh.1012",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_cure_poison_ta"
+  ]
+ },
+ "69": {
+  "chave": "recovery.69",
+  "ca": [
+   "mo_battle_roar_ca",
+   "at_fatal_strike_ta"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_greater_heal_ta"
+  ]
+ },
+ "72": {
+  "chave": "moment.72",
+  "ca": [
+   "mo_iron_will_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_iron_will_ta"
+  ]
+ },
+ "75": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "76": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "77": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "78": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "80": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "81": {
+  "chave": "oa.81",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_flame_strike_ta"
+  ]
+ },
+ "82": {
+  "chave": "Mo.82",
+  "ca": [
+   "mo_majesty_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_majesty_ta"
+  ]
+ },
+ "83": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "86": {
+  "chave": "Mo.86",
+  "ca": [
+   "mo_reflect_damage_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_reflect_damage_ta"
+  ]
+ },
+ "87": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "88": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "91": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "92": {
+  "chave": "at.92",
+  "ca": [
+   "at_shield_stun_ca",
+   "at_shield_stun_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_shield_stun_ta"
+  ]
+ },
+ "94": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "96": {
+  "chave": "at.223",
+  "ca": [
+   "at_sting_ca",
+   "at_sting_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_sting_ta"
+  ]
+ },
+ "97": {
+  "chave": "pH.116",
+  "ca": [
+   "ph_howl_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "ph_howl_ta"
+  ]
+ },
+ "99": {
+  "chave": "Mo.99",
+  "ca": [
+   "mo_rapid_shot_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_rapid_shot_ta"
+  ]
+ },
+ "100": {
+  "chave": "at.100",
+  "ca": [
+   "at_stun_attack_ca",
+   "at_shield_stun_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_stun_attack_ta"
+  ]
+ },
+ "102": {
+  "chave": "phenomenon.102",
+  "ca": [
+   "sp_decay_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "ph_zero_g_ta"
+  ]
+ },
+ "104": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "105": {
+  "chave": "pm.105",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_ice_bolt_ta"
+  ]
+ },
+ "107": {
+  "chave": "pH.116",
+  "ca": [
+   "ph_howl_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "ph_howl_ta"
+  ]
+ },
+ "109": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "110": {
+  "chave": "moment.110",
+  "ca": [
+   "mo_ultimate_defence_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_ultimate_defence_ca",
+   "mo_ultimate_defence_ta"
+  ]
+ },
+ "112": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "116": {
+  "chave": "pH.116",
+  "ca": [
+   "ph_howl_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "ph_howl_ta"
+  ]
+ },
+ "121": {
+  "chave": "Mo.121",
+  "ca": [
+   "mo_battle_roar_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_battle_roar_ta"
+  ]
+ },
+ "127": {
+  "chave": "phenomenon.102",
+  "ca": [
+   "sp_decay_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "ph_zero_g_ta"
+  ]
+ },
+ "130": {
+  "chave": "Mo.4",
+  "ca": [
+   "mo_dash_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_dash_ta"
+  ]
+ },
+ "131": {
+  "chave": "Mo.4",
+  "ca": [
+   "mo_dash_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_dash_ta"
+  ]
+ },
+ "139": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "176": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "181": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "190": {
+  "chave": "at.190",
+  "ca": [
+   "at_fatal_strike_ca",
+   "at_fatal_strike_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "223": {
+  "chave": "at.223",
+  "ca": [
+   "at_sting_ca",
+   "at_sting_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_sting_ta"
+  ]
+ },
+ "230": {
+  "chave": "Mo.4",
+  "ca": [
+   "mo_dash_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_dash_ta"
+  ]
+ },
+ "254": {
+  "chave": "dwarfmagic.254",
+  "ca": [
+   "dw_spoil_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "dw_spoil_ta"
+  ]
+ },
+ "260": {
+  "chave": "at.260",
+  "ca": [
+   "at_fatal_strike_ca",
+   "at_stun_attack_ca",
+   "at_shield_stun_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_stun_attack_ta"
+  ]
+ },
+ "262": {
+  "chave": "wh.1217",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_greater_heal_ta"
+  ]
+ },
+ "263": {
+  "chave": "at.263",
+  "ca": [
+   "at_mortal_blow_ca",
+   "at_fatal_strike_ca",
+   "at_mortal_blow_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "264": {
+  "chave": "phenomenon.264",
+  "ca": [
+   "ph_song_of_earth_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "265": {
+  "chave": "phenomenon.265",
+  "ca": [
+   "ph_song_of_life_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "267": {
+  "chave": "phenomenon.267",
+  "ca": [
+   "ph_song_of_warding_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "268": {
+  "chave": "phenomenon.268",
+  "ca": [
+   "ph_song_of_wind_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "269": {
+  "chave": "phenomenon.269",
+  "ca": [
+   "ph_song_of_hunter_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "270": {
+  "chave": "phenomenon.270",
+  "ca": [
+   "ph_song_of_invocation_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "271": {
+  "chave": "phenomenon.271",
+  "ca": [
+   "ph_dance_of_warrior_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "272": {
+  "chave": "phenomenon.272",
+  "ca": [
+   "ph_dance_of_inspiration_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "273": {
+  "chave": "phenomenon.273",
+  "ca": [
+   "ph_dance_of_mystic_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "274": {
+  "chave": "phenomenon.274",
+  "ca": [
+   "ph_dance_of_fire_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "275": {
+  "chave": "phenomenon.275",
+  "ca": [
+   "ph_dance_of_fury_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "276": {
+  "chave": "phenomenon.276",
+  "ca": [
+   "ph_dance_of_concentration_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "277": {
+  "chave": "phenomenon.277",
+  "ca": [
+   "ph_dance_of_light_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "279": {
+  "chave": "pm.279",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "pm_lightening_strike_ta"
+  ]
+ },
+ "280": {
+  "chave": "oa.81",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_flame_strike_ta"
+  ]
+ },
+ "282": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "286": {
+  "chave": "pH.28",
+  "ca": [
+   "ph_hate_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "ph_hate_ta"
+  ]
+ },
+ "287": {
+  "chave": "Mo.121",
+  "ca": [
+   "mo_battle_roar_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_battle_roar_ta"
+  ]
+ },
+ "292": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "297": {
+  "chave": "Mo.99",
+  "ca": [
+   "mo_rapid_shot_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_rapid_shot_ta"
+  ]
+ },
+ "298": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "303": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "313": {
+  "chave": "Mo.4",
+  "ca": [
+   "mo_dash_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_dash_ta"
+  ]
+ },
+ "315": {
+  "chave": "oa.81",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_flame_strike_ta"
+  ]
+ },
+ "317": {
+  "chave": "at.190",
+  "ca": [
+   "at_fatal_strike_ca",
+   "at_fatal_strike_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "320": {
+  "chave": "at.190",
+  "ca": [
+   "at_fatal_strike_ca",
+   "at_fatal_strike_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "321": {
+  "chave": "at.263",
+  "ca": [
+   "at_mortal_blow_ca",
+   "at_fatal_strike_ca",
+   "at_mortal_blow_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "323": {
+  "chave": "it.323",
+  "ca": [
+   "su_summon_a_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "324": {
+  "chave": "it.323",
+  "ca": [
+   "su_summon_a_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "325": {
+  "chave": "no.325",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "326": {
+  "chave": "sm.1111",
+  "ca": [
+   "su_summon_a_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "327": {
+  "chave": "no.327",
+  "ca": [
+   "su_empower_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "341": {
+  "chave": "wh.1217",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_greater_heal_ta"
+  ]
+ },
+ "342": {
+  "chave": "bl.342",
+  "ca": [
+   "bl_berserker_spirit_ca",
+   "at_shock_blast_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "344": {
+  "chave": "at.344",
+  "ca": [
+   "at_fatal_strike_ca",
+   "at_fatal_strike_cs",
+   "at_mortal_blow_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "345": {
+  "chave": "at.345",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [
+   "at_sonic_rage_fl"
+  ],
+  "ta": [
+   "at_sonic_rage_ta"
+  ]
+ },
+ "346": {
+  "chave": "oa.346",
+  "ca": [
+   "oa_force_rage_ca",
+   "mo_battle_roar_ta"
+  ],
+  "fl": [
+   "oa_force_rage_fl"
+  ],
+  "ta": [
+   "oa_force_rage_ta"
+  ]
+ },
+ "347": {
+  "chave": "at.361",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_shock_blast_ra",
+   "at_shock_blast_ta"
+  ]
+ },
+ "348": {
+  "chave": "da.348",
+  "ca": [
+   "at_fatal_strike_ca",
+   "at_fatal_strike_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta",
+   "dw_spoil_ta"
+  ]
+ },
+ "349": {
+  "chave": "pH.363",
+  "ca": [
+   "ph_song_of_meditation_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "350": {
+  "chave": "Mo.86",
+  "ca": [
+   "mo_reflect_damage_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_reflect_damage_ta"
+  ]
+ },
+ "351": {
+  "chave": "Mo.86",
+  "ca": [
+   "mo_reflect_damage_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_reflect_damage_ta"
+  ]
+ },
+ "352": {
+  "chave": "at.92",
+  "ca": [
+   "at_shield_stun_ca",
+   "at_shield_stun_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_shield_stun_ta"
+  ]
+ },
+ "353": {
+  "chave": "at.353",
+  "ca": [
+   "at_shield_slam_ca",
+   "at_shield_stun_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_shield_slam_ta"
+  ]
+ },
+ "355": {
+  "chave": "Mo.4",
+  "ca": [
+   "mo_dash_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_dash_ta"
+  ]
+ },
+ "356": {
+  "chave": "Mo.4",
+  "ca": [
+   "mo_dash_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_dash_ta"
+  ]
+ },
+ "357": {
+  "chave": "Mo.4",
+  "ca": [
+   "mo_dash_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_dash_ta"
+  ]
+ },
+ "358": {
+  "chave": "at.358",
+  "ca": [
+   "at_bluff_ca",
+   "at_bluff_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_bluff_ta"
+  ]
+ },
+ "359": {
+  "chave": "Mo.4",
+  "ca": [
+   "mo_dash_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_dash_ta"
+  ]
+ },
+ "360": {
+  "chave": "Mo.4",
+  "ca": [
+   "mo_dash_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_dash_ta"
+  ]
+ },
+ "361": {
+  "chave": "at.361",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_shock_blast_ra",
+   "at_shock_blast_ta"
+  ]
+ },
+ "363": {
+  "chave": "pH.363",
+  "ca": [
+   "ph_song_of_meditation_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "364": {
+  "chave": "pH.363",
+  "ca": [
+   "ph_song_of_meditation_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "367": {
+  "chave": "pH.367",
+  "ca": [
+   "ph_dance_of_medusa_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "368": {
+  "chave": "Mo.368",
+  "ca": [
+   "mo_vengence_ca",
+   "mo_vengence_ra"
+  ],
+  "fl": [],
+  "ta": [
+   "ph_hate_ta"
+  ]
+ },
+ "395": {
+  "chave": "Hero.395",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_empower_ta"
+  ]
+ },
+ "396": {
+  "chave": "Hero.396",
+  "ca": [
+   "mo_dash_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_berserker_spirit_ta"
+  ]
+ },
+ "400": {
+  "chave": "at.260",
+  "ca": [
+   "at_fatal_strike_ca",
+   "at_stun_attack_ca",
+   "at_shield_stun_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_stun_attack_ta"
+  ]
+ },
+ "401": {
+  "chave": "attack.401",
+  "ca": [
+   "at_sting_ca",
+   "at_sting_cs",
+   "at_fatal_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_sting_ta"
+  ]
+ },
+ "402": {
+  "chave": "pH.28",
+  "ca": [
+   "ph_hate_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "ph_hate_ta"
+  ]
+ },
+ "403": {
+  "chave": "pH.116",
+  "ca": [
+   "ph_howl_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "ph_howl_ta"
+  ]
+ },
+ "404": {
+  "chave": "pH.116",
+  "ca": [
+   "ph_howl_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "ph_howl_ta"
+  ]
+ },
+ "405": {
+  "chave": "bl.1168",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_curse_poison_ta"
+  ]
+ },
+ "408": {
+  "chave": "pH.116",
+  "ca": [
+   "ph_howl_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "ph_howl_ta"
+  ]
+ },
+ "409": {
+  "chave": "at.263",
+  "ca": [
+   "at_mortal_blow_ca",
+   "at_fatal_strike_ca",
+   "at_mortal_blow_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "410": {
+  "chave": "su.1242",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_death_whisper_ta"
+  ]
+ },
+ "412": {
+  "chave": "pH.28",
+  "ca": [
+   "ph_hate_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "ph_hate_ta"
+  ]
+ },
+ "413": {
+  "chave": "Mo.99",
+  "ca": [
+   "mo_rapid_shot_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_rapid_shot_ta"
+  ]
+ },
+ "414": {
+  "chave": "Mo.99",
+  "ca": [
+   "mo_rapid_shot_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_rapid_shot_ta"
+  ]
+ },
+ "415": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "416": {
+  "chave": "Mo.4",
+  "ca": [
+   "mo_dash_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_dash_ta"
+  ]
+ },
+ "417": {
+  "chave": "bl.1157",
+  "ca": [
+   "bl_body_to_mind_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_body_to_mind_ta"
+  ]
+ },
+ "419": {
+  "chave": "it.323",
+  "ca": [
+   "su_summon_a_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "420": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "421": {
+  "chave": "sa.1007",
+  "ca": [
+   "sa_mass_frenzy_ca",
+   "sa_mass_frenzy_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "sa_mass_frenzy_ta"
+  ]
+ },
+ "423": {
+  "chave": "Shaman.1010",
+  "ca": [
+   "sa_mass_frenzy_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "s_devotion_of_shine_ta"
+  ]
+ },
+ "425": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "426": {
+  "chave": "White.426",
+  "ca": [
+   "s_u806_ca",
+   "s_u806_cs"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "427": {
+  "chave": "White.427",
+  "ca": [
+   "s_u806_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "437": {
+  "chave": "pH.363",
+  "ca": [
+   "ph_song_of_meditation_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "438": {
+  "chave": "wh.1016",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_resurrection_ta"
+  ]
+ },
+ "439": {
+  "chave": "Mo.86",
+  "ca": [
+   "mo_reflect_damage_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_reflect_damage_ta"
+  ]
+ },
+ "440": {
+  "chave": "wh.1012",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_cure_poison_ta"
+  ]
+ },
+ "441": {
+  "chave": "White.1218",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_greater_heal_ta"
+  ]
+ },
+ "442": {
+  "chave": "moment.443",
+  "ca": [
+   "s_u804_a_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_ultimate_defence_a_ca",
+   "mo_ultimate_defence_ta"
+  ]
+ },
+ "443": {
+  "chave": "moment.443",
+  "ca": [
+   "s_u804_a_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_ultimate_defence_a_ca",
+   "mo_ultimate_defence_ta"
+  ]
+ },
+ "445": {
+  "chave": "at.361",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_shock_blast_ra",
+   "at_shock_blast_ta"
+  ]
+ },
+ "446": {
+  "chave": "Mo.86",
+  "ca": [
+   "mo_reflect_damage_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_reflect_damage_ta"
+  ]
+ },
+ "447": {
+  "chave": "Mo.86",
+  "ca": [
+   "mo_reflect_damage_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_reflect_damage_ta"
+  ]
+ },
+ "448": {
+  "chave": "sm.1111",
+  "ca": [
+   "su_summon_a_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "449": {
+  "chave": "sm.1111",
+  "ca": [
+   "su_summon_a_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "450": {
+  "chave": "wh.1011",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_heal_ta"
+  ]
+ },
+ "451": {
+  "chave": "Mo.4",
+  "ca": [
+   "mo_dash_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_dash_ta"
+  ]
+ },
+ "452": {
+  "chave": "at.92",
+  "ca": [
+   "at_shield_stun_ca",
+   "at_shield_stun_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_shield_stun_ta"
+  ]
+ },
+ "453": {
+  "chave": "el.1231",
+  "ca": [
+   "el_aura_burn_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_aura_flare_ta"
+  ]
+ },
+ "454": {
+  "chave": "White.454",
+  "ca": [
+   "s_u807_fighter_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "s_u807_ta"
+  ]
+ },
+ "455": {
+  "chave": "White.454",
+  "ca": [
+   "s_u807_fighter_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "s_u807_ta"
+  ]
+ },
+ "456": {
+  "chave": "White.454",
+  "ca": [
+   "s_u807_fighter_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "s_u807_ta"
+  ]
+ },
+ "457": {
+  "chave": "White.454",
+  "ca": [
+   "s_u807_fighter_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "s_u807_ta"
+  ]
+ },
+ "458": {
+  "chave": "White.454",
+  "ca": [
+   "s_u807_fighter_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "s_u807_ta"
+  ]
+ },
+ "459": {
+  "chave": "White.454",
+  "ca": [
+   "s_u807_fighter_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "s_u807_ta"
+  ]
+ },
+ "460": {
+  "chave": "White.454",
+  "ca": [
+   "s_u807_fighter_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "s_u807_ta"
+  ]
+ },
+ "461": {
+  "chave": "Mo.4",
+  "ca": [
+   "mo_dash_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_dash_ta"
+  ]
+ },
+ "1007": {
+  "chave": "sa.1007",
+  "ca": [
+   "sa_mass_frenzy_ca",
+   "sa_mass_frenzy_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "sa_mass_frenzy_ta"
+  ]
+ },
+ "1010": {
+  "chave": "Shaman.1010",
+  "ca": [
+   "sa_mass_frenzy_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "s_devotion_of_shine_ta"
+  ]
+ },
+ "1011": {
+  "chave": "wh.1011",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_heal_ta"
+  ]
+ },
+ "1012": {
+  "chave": "wh.1012",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_cure_poison_ta"
+  ]
+ },
+ "1013": {
+  "chave": "White.1013",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_recharge_ta"
+  ]
+ },
+ "1015": {
+  "chave": "wh.1011",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_heal_ta"
+  ]
+ },
+ "1016": {
+  "chave": "wh.1016",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_resurrection_ta"
+  ]
+ },
+ "1018": {
+  "chave": "White.1018",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_cure_poison_ta"
+  ]
+ },
+ "1020": {
+  "chave": "White.1218",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_greater_heal_ta"
+  ]
+ },
+ "1027": {
+  "chave": "wh.1011",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_heal_ta"
+  ]
+ },
+ "1028": {
+  "chave": "White.1028",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_disrupt_undead_ta"
+  ]
+ },
+ "1031": {
+  "chave": "White.1031",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_disrupt_undead_ta"
+  ]
+ },
+ "1032": {
+  "chave": "White.1035",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_mental_shield_ta"
+  ]
+ },
+ "1033": {
+  "chave": "White.1035",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_mental_shield_ta"
+  ]
+ },
+ "1035": {
+  "chave": "White.1035",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_mental_shield_ta"
+  ]
+ },
+ "1036": {
+  "chave": "White.1036",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_magic_barrier_ta"
+  ]
+ },
+ "1040": {
+  "chave": "wh.1040",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_shield_ta"
+  ]
+ },
+ "1042": {
+  "chave": "White.1028",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_disrupt_undead_ta"
+  ]
+ },
+ "1043": {
+  "chave": "White.1043",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_holy_weapon_ta"
+  ]
+ },
+ "1044": {
+  "chave": "wh.1044",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_regeneration_ta"
+  ]
+ },
+ "1045": {
+  "chave": "wh.1045",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_bless_the_body_ta"
+  ]
+ },
+ "1047": {
+  "chave": "wh.1044",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_regeneration_ta"
+  ]
+ },
+ "1048": {
+  "chave": "wh.1048",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_bless_the_soul_ta"
+  ]
+ },
+ "1049": {
+  "chave": "su.1049",
+  "ca": [
+   "su_empower_third_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_empower_third_ta"
+  ]
+ },
+ "1056": {
+  "chave": "su.1056",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_detection_ta"
+  ]
+ },
+ "1059": {
+  "chave": "su.1059",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_empower_ta"
+  ]
+ },
+ "1062": {
+  "chave": "bl.1062",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_berserker_spirit_ta"
+  ]
+ },
+ "1068": {
+  "chave": "su.1068",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_might_ta"
+  ]
+ },
+ "1069": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "1077": {
+  "chave": "su.1077",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_focus_ta"
+  ]
+ },
+ "1078": {
+  "chave": "su.1078",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_concentration_ta"
+  ]
+ },
+ "1085": {
+  "chave": "su.1085",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_acumen_ta"
+  ]
+ },
+ "1086": {
+  "chave": "su.1086",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_haste_ta"
+  ]
+ },
+ "1087": {
+  "chave": "sp.1087",
+  "ca": [
+   "sp_agility_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sp_agility_ta"
+  ]
+ },
+ "1111": {
+  "chave": "sm.1111",
+  "ca": [
+   "su_summon_a_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "1126": {
+  "chave": "wh.1011",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_heal_ta"
+  ]
+ },
+ "1127": {
+  "chave": "wh.1011",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_heal_ta"
+  ]
+ },
+ "1157": {
+  "chave": "bl.1157",
+  "ca": [
+   "bl_body_to_mind_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_body_to_mind_ta"
+  ]
+ },
+ "1159": {
+  "chave": "bl.1159",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [
+   "el_flame_strike_fl"
+  ],
+  "ta": [
+   "el_flame_strike_ta"
+  ]
+ },
+ "1167": {
+  "chave": "bl.1167",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_poison_cloud_ta",
+   "bl_curse_poison_ta"
+  ]
+ },
+ "1168": {
+  "chave": "bl.1168",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_curse_poison_ta"
+  ]
+ },
+ "1171": {
+  "chave": "el.1171",
+  "ca": [
+   "el_flame_strike_ca",
+   "el_flame_strike_ra"
+  ],
+  "fl": [],
+  "ta": [
+   "el_flame_strike_ta"
+  ]
+ },
+ "1172": {
+  "chave": "el.1172",
+  "ca": [
+   "el_aura_burn_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_aura_burn_ta"
+  ]
+ },
+ "1174": {
+  "chave": "el.1184",
+  "ca": [
+   "el_ice_bolt_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_ice_bolt_ta"
+  ]
+ },
+ "1175": {
+  "chave": "el.1175",
+  "ca": [
+   "el_aqua_swirl_ca",
+   "el_aqua_swirl_pr",
+   "el_aqua_swirl_pt"
+  ],
+  "fl": [
+   "el_aqua_swirl_fl"
+  ],
+  "ta": [
+   "el_aqua_swirl_ta"
+  ]
+ },
+ "1176": {
+  "chave": "el.1239",
+  "ca": [
+   "el_twister_ca",
+   "el_hurricane_pr"
+  ],
+  "fl": [
+   "el_hurricane_fl"
+  ],
+  "ta": [
+   "el_hurricane_ta"
+  ]
+ },
+ "1177": {
+  "chave": "el.1177",
+  "ca": [
+   "el_wind_strike_ca",
+   "el_wind_strike_pr"
+  ],
+  "fl": [
+   "el_wind_strike_fl"
+  ],
+  "ta": [
+   "el_wind_strike_ta"
+  ]
+ },
+ "1178": {
+  "chave": "el.1178",
+  "ca": [
+   "el_twister_ca",
+   "el_twister_pr"
+  ],
+  "fl": [
+   "el_twister_fl"
+  ],
+  "ta": [
+   "el_twister_ta"
+  ]
+ },
+ "1181": {
+  "chave": "el.1181",
+  "ca": [
+   "el_flame_strike_ca",
+   "el_flame_strike_pr"
+  ],
+  "fl": [
+   "el_flame_strike_fl"
+  ],
+  "ta": [
+   "el_flame_strike_ta",
+   "el_flame_strike_ra"
+  ]
+ },
+ "1183": {
+  "chave": "el.1235",
+  "ca": [
+   "el_hydro_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_hydro_blast_ta"
+  ]
+ },
+ "1184": {
+  "chave": "el.1184",
+  "ca": [
+   "el_ice_bolt_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_ice_bolt_ta"
+  ]
+ },
+ "1201": {
+  "chave": "sp.1201",
+  "ca": [
+   "sp_agility_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sp_dryad_root_ta"
+  ]
+ },
+ "1206": {
+  "chave": "sp.1206",
+  "ca": [
+   "m_u009_a"
+  ],
+  "fl": [],
+  "ta": [
+   "m_u009_c"
+  ]
+ },
+ "1216": {
+  "chave": "wh.1011",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_heal_ta"
+  ]
+ },
+ "1217": {
+  "chave": "wh.1217",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_greater_heal_ta"
+  ]
+ },
+ "1218": {
+  "chave": "White.1218",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_greater_heal_ta"
+  ]
+ },
+ "1219": {
+  "chave": "White.1218",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_greater_heal_ta"
+  ]
+ },
+ "1220": {
+  "chave": "el.1220",
+  "ca": [
+   "el_flame_strike_ca",
+   "el_flame_strike_pr"
+  ],
+  "fl": [
+   "el_flame_strike_fl"
+  ],
+  "ta": [
+   "el_flame_strike_ta"
+  ]
+ },
+ "1230": {
+  "chave": "el.1230",
+  "ca": [
+   "el_prominence_ca",
+   "el_prominence_cs"
+  ],
+  "fl": [
+   "el_prominence_fl"
+  ],
+  "ta": [
+   "el_prominence_ta"
+  ]
+ },
+ "1231": {
+  "chave": "el.1231",
+  "ca": [
+   "el_aura_burn_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_aura_flare_ta"
+  ]
+ },
+ "1233": {
+  "chave": "sp.1233",
+  "ca": [
+   "sp_decay_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sp_decay_ta"
+  ]
+ },
+ "1235": {
+  "chave": "el.1235",
+  "ca": [
+   "el_hydro_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_hydro_blast_ta"
+  ]
+ },
+ "1236": {
+  "chave": "el.1184",
+  "ca": [
+   "el_ice_bolt_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_ice_bolt_ta"
+  ]
+ },
+ "1237": {
+  "chave": "el.1237",
+  "ca": [
+   "el_ice_dagger_ca",
+   "el_ice_dagger_pr"
+  ],
+  "fl": [
+   "el_ice_dagger_fl"
+  ],
+  "ta": [
+   "el_ice_dagger_ta"
+  ]
+ },
+ "1239": {
+  "chave": "el.1239",
+  "ca": [
+   "el_twister_ca",
+   "el_hurricane_pr"
+  ],
+  "fl": [
+   "el_hurricane_fl"
+  ],
+  "ta": [
+   "el_hurricane_ta"
+  ]
+ },
+ "1240": {
+  "chave": "Sub.1240",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_guidance_ta"
+  ]
+ },
+ "1242": {
+  "chave": "su.1242",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_death_whisper_ta"
+  ]
+ },
+ "1258": {
+  "chave": "White.1218",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_greater_heal_ta"
+  ]
+ },
+ "1259": {
+  "chave": "White.1035",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_mental_shield_ta"
+  ]
+ },
+ "1264": {
+  "chave": "el.1264",
+  "ca": [
+   "el_aura_burn_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "pm_lightening_strike_ta"
+  ]
+ },
+ "1265": {
+  "chave": "el.1264",
+  "ca": [
+   "el_aura_burn_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "pm_lightening_strike_ta"
+  ]
+ },
+ "1271": {
+  "chave": "White.1218",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_greater_heal_ta"
+  ]
+ },
+ "1274": {
+  "chave": "el.1172",
+  "ca": [
+   "el_aura_burn_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_aura_burn_ta"
+  ]
+ },
+ "1275": {
+  "chave": "el.1231",
+  "ca": [
+   "el_aura_burn_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_aura_flare_ta"
+  ]
+ },
+ "1286": {
+  "chave": "sp.1286",
+  "ca": [
+   "el_aqua_swirl_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_recharge_ta"
+  ]
+ },
+ "1288": {
+  "chave": "el.1288",
+  "ca": [
+   "el_aura_burn_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_aura_flare_ta"
+  ]
+ },
+ "1289": {
+  "chave": "el.1230",
+  "ca": [
+   "el_prominence_ca",
+   "el_prominence_cs"
+  ],
+  "fl": [
+   "el_prominence_fl"
+  ],
+  "ta": [
+   "el_prominence_ta"
+  ]
+ },
+ "1290": {
+  "chave": "el.1175",
+  "ca": [
+   "el_aqua_swirl_ca",
+   "el_aqua_swirl_pr",
+   "el_aqua_swirl_pt"
+  ],
+  "fl": [
+   "el_aqua_swirl_fl"
+  ],
+  "ta": [
+   "el_aqua_swirl_ta"
+  ]
+ },
+ "1291": {
+  "chave": "el.1239",
+  "ca": [
+   "el_twister_ca",
+   "el_hurricane_pr"
+  ],
+  "fl": [
+   "el_hurricane_fl"
+  ],
+  "ta": [
+   "el_hurricane_ta"
+  ]
+ },
+ "1292": {
+  "chave": "el.1288",
+  "ca": [
+   "el_aura_burn_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_aura_flare_ta"
+  ]
+ },
+ "1293": {
+  "chave": "el.1288",
+  "ca": [
+   "el_aura_burn_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_aura_flare_ta"
+  ]
+ },
+ "1294": {
+  "chave": "el.1288",
+  "ca": [
+   "el_aura_burn_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_aura_flare_ta"
+  ]
+ },
+ "1295": {
+  "chave": "el.1235",
+  "ca": [
+   "el_hydro_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_hydro_blast_ta"
+  ]
+ },
+ "1296": {
+  "chave": "el.1296",
+  "ca": [
+   "el_flame_strike_ca",
+   "el_eruption_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "el_eruption_ta",
+   "el_eruption_ra"
+  ]
+ },
+ "1298": {
+  "chave": "bl.1167",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_poison_cloud_ta",
+   "bl_curse_poison_ta"
+  ]
+ },
+ "1299": {
+  "chave": "su.1059",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_empower_ta"
+  ]
+ },
+ "1300": {
+  "chave": "White.1018",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_cure_poison_ta"
+  ]
+ },
+ "1301": {
+  "chave": "White.1018",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_cure_poison_ta"
+  ]
+ },
+ "1303": {
+  "chave": "su.1242",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_death_whisper_ta"
+  ]
+ },
+ "1305": {
+  "chave": "sa.1007",
+  "ca": [
+   "sa_mass_frenzy_ca",
+   "sa_mass_frenzy_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "sa_mass_frenzy_ta"
+  ]
+ },
+ "1306": {
+  "chave": "sa.1007",
+  "ca": [
+   "sa_mass_frenzy_ca",
+   "sa_mass_frenzy_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "sa_mass_frenzy_ta"
+  ]
+ },
+ "1307": {
+  "chave": "White.1043",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_holy_weapon_ta"
+  ]
+ },
+ "1308": {
+  "chave": "sa.1007",
+  "ca": [
+   "sa_mass_frenzy_ca",
+   "sa_mass_frenzy_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "sa_mass_frenzy_ta"
+  ]
+ },
+ "1309": {
+  "chave": "sa.1007",
+  "ca": [
+   "sa_mass_frenzy_ca",
+   "sa_mass_frenzy_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "sa_mass_frenzy_ta"
+  ]
+ },
+ "1310": {
+  "chave": "sa.1007",
+  "ca": [
+   "sa_mass_frenzy_ca",
+   "sa_mass_frenzy_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "sa_mass_frenzy_ta"
+  ]
+ },
+ "1311": {
+  "chave": "Mo.121",
+  "ca": [
+   "mo_battle_roar_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_battle_roar_ta"
+  ]
+ },
+ "1323": {
+  "chave": "wh.1048",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_bless_the_soul_ta"
+  ]
+ },
+ "1324": {
+  "chave": "it.323",
+  "ca": [
+   "su_summon_a_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "1325": {
+  "chave": "wh.1045",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_bless_the_body_ta"
+  ]
+ },
+ "1326": {
+  "chave": "el.1288",
+  "ca": [
+   "el_aura_burn_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_aura_flare_ta"
+  ]
+ },
+ "1327": {
+  "chave": "el.1288",
+  "ca": [
+   "el_aura_burn_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_aura_flare_ta"
+  ]
+ },
+ "1328": {
+  "chave": "sm.1111",
+  "ca": [
+   "su_summon_a_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "1329": {
+  "chave": "sm.1111",
+  "ca": [
+   "su_summon_a_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "1330": {
+  "chave": "sm.1111",
+  "ca": [
+   "su_summon_a_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "1331": {
+  "chave": "sm.1111",
+  "ca": [
+   "su_summon_a_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "1332": {
+  "chave": "sm.1111",
+  "ca": [
+   "su_summon_a_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "1333": {
+  "chave": "sm.1111",
+  "ca": [
+   "su_summon_a_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "1334": {
+  "chave": "sm.1111",
+  "ca": [
+   "su_summon_a_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "1335": {
+  "chave": "wh.1335",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_balance_life_ta"
+  ]
+ },
+ "1336": {
+  "chave": "bl.1168",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_curse_poison_ta"
+  ]
+ },
+ "1337": {
+  "chave": "bl.1168",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_curse_poison_ta"
+  ]
+ },
+ "1339": {
+  "chave": "sp.1201",
+  "ca": [
+   "sp_agility_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sp_dryad_root_ta"
+  ]
+ },
+ "1340": {
+  "chave": "sp.1201",
+  "ca": [
+   "sp_agility_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sp_dryad_root_ta"
+  ]
+ },
+ "1341": {
+  "chave": "sp.1201",
+  "ca": [
+   "sp_agility_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sp_dryad_root_ta"
+  ]
+ },
+ "1342": {
+  "chave": "sp.1201",
+  "ca": [
+   "sp_agility_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sp_dryad_root_ta"
+  ]
+ },
+ "1343": {
+  "chave": "sp.1201",
+  "ca": [
+   "sp_agility_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sp_dryad_root_ta"
+  ]
+ },
+ "1346": {
+  "chave": "su.1059",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_empower_ta"
+  ]
+ },
+ "1347": {
+  "chave": "su.1059",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_empower_ta"
+  ]
+ },
+ "1348": {
+  "chave": "su.1059",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_empower_ta"
+  ]
+ },
+ "1349": {
+  "chave": "su.1059",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_empower_ta"
+  ]
+ },
+ "1355": {
+  "chave": "sp.1356",
+  "ca": [
+   "sp_prophecy_of_fire_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sp_prophecy_of_fire_ta"
+  ]
+ },
+ "1356": {
+  "chave": "sp.1356",
+  "ca": [
+   "sp_prophecy_of_fire_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sp_prophecy_of_fire_ta"
+  ]
+ },
+ "1357": {
+  "chave": "sp.1356",
+  "ca": [
+   "sp_prophecy_of_fire_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sp_prophecy_of_fire_ta"
+  ]
+ },
+ "1374": {
+  "chave": "su.1242",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_death_whisper_ta"
+  ]
+ },
+ "1375": {
+  "chave": "bl.1167",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_poison_cloud_ta",
+   "bl_curse_poison_ta"
+  ]
+ },
+ "1376": {
+  "chave": "bl.1168",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_curse_poison_ta"
+  ]
+ },
+ "1380": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "1381": {
+  "chave": "bl.1167",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_poison_cloud_ta",
+   "bl_curse_poison_ta"
+  ]
+ },
+ "1382": {
+  "chave": "bl.1168",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_curse_poison_ta"
+  ]
+ },
+ "1383": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "1384": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "1385": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "1386": {
+  "chave": "bl.1168",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_curse_poison_ta"
+  ]
+ },
+ "1387": {
+  "chave": "it.323",
+  "ca": [
+   "su_summon_a_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "1388": {
+  "chave": "su.1068",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_might_ta"
+  ]
+ },
+ "1389": {
+  "chave": "wh.1040",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_shield_ta"
+  ]
+ },
+ "1390": {
+  "chave": "sa.1007",
+  "ca": [
+   "sa_mass_frenzy_ca",
+   "sa_mass_frenzy_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "sa_mass_frenzy_ta"
+  ]
+ },
+ "1391": {
+  "chave": "sa.1391",
+  "ca": [
+   "sa_mass_frenzy_ca",
+   "sa_mass_frenzy_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "sa_mass_frenzy_a_ta"
+  ]
+ },
+ "1394": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "1395": {
+  "chave": "it.2013",
+  "ca": [
+   "it_scroll_of_escape_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "it_scroll_of_escape_ta"
+  ]
+ },
+ "1396": {
+  "chave": "bl.1168",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_curse_poison_ta"
+  ]
+ },
+ "1397": {
+  "chave": "White.1013",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_recharge_ta"
+  ]
+ },
+ "1398": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "1399": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "1400": {
+  "chave": "bl.1168",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_curse_poison_ta"
+  ]
+ },
+ "1401": {
+  "chave": "wh.1217",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_greater_heal_ta"
+  ]
+ },
+ "1402": {
+  "chave": "White.1218",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_greater_heal_ta"
+  ]
+ },
+ "1403": {
+  "chave": "it.2013",
+  "ca": [
+   "it_scroll_of_escape_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "it_scroll_of_escape_ta"
+  ]
+ },
+ "1404": {
+  "chave": "it.2013",
+  "ca": [
+   "it_scroll_of_escape_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "it_scroll_of_escape_ta"
+  ]
+ },
+ "1406": {
+  "chave": "sm.1111",
+  "ca": [
+   "su_summon_a_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "1407": {
+  "chave": "sm.1111",
+  "ca": [
+   "su_summon_a_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "1408": {
+  "chave": "sm.1111",
+  "ca": [
+   "su_summon_a_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "1409": {
+  "chave": "su.1049",
+  "ca": [
+   "su_empower_third_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_empower_third_ta"
+  ]
+ },
+ "1410": {
+  "chave": "wh.1016",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_resurrection_ta"
+  ]
+ },
+ "1411": {
+  "chave": "su.1049",
+  "ca": [
+   "su_empower_third_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_empower_third_ta"
+  ]
+ },
+ "1412": {
+  "chave": "bl.1167",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_poison_cloud_ta",
+   "bl_curse_poison_ta"
+  ]
+ },
+ "1413": {
+  "chave": "Shaman.1010",
+  "ca": [
+   "sa_mass_frenzy_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "s_devotion_of_shine_ta"
+  ]
+ },
+ "1414": {
+  "chave": "sa.1414",
+  "ca": [
+   "sa_mass_frenzy_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sa_mass_frenzy_cs",
+   "sa_mass_frenzy_ta"
+  ]
+ },
+ "1415": {
+  "chave": "sa.1414",
+  "ca": [
+   "sa_mass_frenzy_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sa_mass_frenzy_cs",
+   "sa_mass_frenzy_ta"
+  ]
+ },
+ "1416": {
+  "chave": "sa.1414",
+  "ca": [
+   "sa_mass_frenzy_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sa_mass_frenzy_cs",
+   "sa_mass_frenzy_ta"
+  ]
+ },
+ "1417": {
+  "chave": "el.1231",
+  "ca": [
+   "el_aura_burn_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_aura_flare_ta"
+  ]
+ },
+ "1418": {
+  "chave": "moment.443",
+  "ca": [
+   "s_u804_a_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_ultimate_defence_a_ca",
+   "mo_ultimate_defence_ta"
+  ]
+ },
+ "1419": {
+  "chave": "White.1419",
+  "ca": [
+   "s_u807_mage_ca"
+  ],
+  "fl": [
+   "s_u807_fl"
+  ],
+  "ta": [
+   "s_u807_ta"
+  ]
+ },
+ "1425": {
+  "chave": "White.1425",
+  "ca": [
+   "s_u807_mage_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "s_u807_ta",
+   "wh_bless_the_body_ta"
+  ]
+ },
+ "1426": {
+  "chave": "White.1425",
+  "ca": [
+   "s_u807_mage_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "s_u807_ta",
+   "wh_bless_the_body_ta"
+  ]
+ },
+ "1427": {
+  "chave": "White.1425",
+  "ca": [
+   "s_u807_mage_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "s_u807_ta",
+   "wh_bless_the_body_ta"
+  ]
+ },
+ "1428": {
+  "chave": "White.1425",
+  "ca": [
+   "s_u807_mage_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "s_u807_ta",
+   "wh_bless_the_body_ta"
+  ]
+ },
+ "1429": {
+  "chave": "it.2013",
+  "ca": [
+   "it_scroll_of_escape_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "it_scroll_of_escape_ta"
+  ]
+ },
+ "1430": {
+  "chave": "White.1218",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_greater_heal_ta"
+  ]
+ },
+ "2003": {
+  "chave": "it.2003",
+  "ca": [
+   "su_summon_a_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2004": {
+  "chave": "it.2003",
+  "ca": [
+   "su_summon_a_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2005": {
+  "chave": "it.2011",
+  "ca": [
+   "it_quick_step_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2008": {
+  "chave": "it.2008",
+  "ca": [
+   "it_spirit_shot_d_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2009": {
+  "chave": "it.2008",
+  "ca": [
+   "it_spirit_shot_d_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2011": {
+  "chave": "it.2011",
+  "ca": [
+   "it_quick_step_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2012": {
+  "chave": "it.2011",
+  "ca": [
+   "it_quick_step_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2013": {
+  "chave": "it.2013",
+  "ca": [
+   "it_scroll_of_escape_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "it_scroll_of_escape_ta"
+  ]
+ },
+ "2031": {
+  "chave": "it.2031",
+  "ca": [
+   "it_healing_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2032": {
+  "chave": "it.2031",
+  "ca": [
+   "it_healing_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2033": {
+  "chave": "it.2033",
+  "ca": [
+   "it_soul_shot_d_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2034": {
+  "chave": "it.2011",
+  "ca": [
+   "it_quick_step_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2035": {
+  "chave": "it.2011",
+  "ca": [
+   "it_quick_step_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2042": {
+  "chave": "it.2042",
+  "ca": [
+   "it_antidote_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2051": {
+  "chave": "su.1242",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_death_whisper_ta"
+  ]
+ },
+ "2053": {
+  "chave": "su.1085",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_acumen_ta"
+  ]
+ },
+ "2054": {
+  "chave": "su.1086",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_haste_ta"
+  ]
+ },
+ "2055": {
+  "chave": "sp.1087",
+  "ca": [
+   "sp_agility_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sp_agility_ta"
+  ]
+ },
+ "2056": {
+  "chave": "su.1059",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_empower_ta"
+  ]
+ },
+ "2076": {
+  "chave": "it.2011",
+  "ca": [
+   "it_quick_step_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2122": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2123": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2124": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2125": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2126": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2127": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2128": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2129": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2130": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2131": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2132": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2133": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2134": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2135": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2165": {
+  "chave": "it.2165",
+  "ca": [
+   "mo_focus_sonic_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2166": {
+  "chave": "it.2166",
+  "ca": [
+   "mo_war_cry_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2167": {
+  "chave": "it.2167",
+  "ca": [
+   "su_haste_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2168": {
+  "chave": "it.2168",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_might_ta"
+  ]
+ },
+ "2169": {
+  "chave": "it.2011",
+  "ca": [
+   "it_quick_step_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2170": {
+  "chave": "it.2042",
+  "ca": [
+   "it_antidote_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2177": {
+  "chave": "it.2177",
+  "ca": [
+   "it_scroll_of_escape_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2178": {
+  "chave": "it.2177",
+  "ca": [
+   "it_scroll_of_escape_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2180": {
+  "chave": "it.2031",
+  "ca": [
+   "it_healing_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2213": {
+  "chave": "it.2013",
+  "ca": [
+   "it_scroll_of_escape_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "it_scroll_of_escape_ta"
+  ]
+ },
+ "2214": {
+  "chave": "it.2013",
+  "ca": [
+   "it_scroll_of_escape_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "it_scroll_of_escape_ta"
+  ]
+ },
+ "2240": {
+  "chave": "mu.4365",
+  "ca": [
+   "su_might_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2241": {
+  "chave": "item.5040",
+  "ca": [
+   "wh_heal_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2242": {
+  "chave": "mu.4329",
+  "ca": [
+   "su_acumen_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2244": {
+  "chave": "it.2031",
+  "ca": [
+   "it_healing_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2245": {
+  "chave": "it.2011",
+  "ca": [
+   "it_quick_step_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2246": {
+  "chave": "it.2031",
+  "ca": [
+   "it_healing_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2247": {
+  "chave": "it.2011",
+  "ca": [
+   "it_quick_step_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2276": {
+  "chave": "el.1235",
+  "ca": [
+   "el_hydro_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_hydro_blast_ta"
+  ]
+ },
+ "2278": {
+  "chave": "it.2031",
+  "ca": [
+   "it_healing_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2279": {
+  "chave": "it.2011",
+  "ca": [
+   "it_quick_step_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2280": {
+  "chave": "it.2031",
+  "ca": [
+   "it_healing_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2281": {
+  "chave": "it.2011",
+  "ca": [
+   "it_quick_step_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2282": {
+  "chave": "it.2031",
+  "ca": [
+   "it_healing_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2283": {
+  "chave": "it.2011",
+  "ca": [
+   "it_quick_step_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2284": {
+  "chave": "it.2031",
+  "ca": [
+   "it_healing_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2285": {
+  "chave": "it.2011",
+  "ca": [
+   "it_quick_step_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2286": {
+  "chave": "it.2167",
+  "ca": [
+   "su_haste_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2287": {
+  "chave": "it.2011",
+  "ca": [
+   "it_quick_step_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2288": {
+  "chave": "it.2011",
+  "ca": [
+   "it_quick_step_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2289": {
+  "chave": "it.2031",
+  "ca": [
+   "it_healing_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2291": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2292": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2293": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2294": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2295": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2296": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2297": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2298": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2299": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2300": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2301": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2302": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2303": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2304": {
+  "chave": "item.2291",
+  "ca": [
+   "e_u004_a"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2305": {
+  "chave": "it.2031",
+  "ca": [
+   "it_healing_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2306": {
+  "chave": "it.2167",
+  "ca": [
+   "su_haste_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "2310": {
+  "chave": "Sub.1240",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_guidance_ta"
+  ]
+ },
+ "2311": {
+  "chave": "su.1242",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_death_whisper_ta"
+  ]
+ },
+ "2312": {
+  "chave": "su.1077",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_focus_ta"
+  ]
+ },
+ "2313": {
+  "chave": "su.1085",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_acumen_ta"
+  ]
+ },
+ "2314": {
+  "chave": "su.1086",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_haste_ta"
+  ]
+ },
+ "2315": {
+  "chave": "sp.1087",
+  "ca": [
+   "sp_agility_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sp_agility_ta"
+  ]
+ },
+ "2316": {
+  "chave": "su.1059",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_empower_ta"
+  ]
+ },
+ "2317": {
+  "chave": "su.1068",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_might_ta"
+  ]
+ },
+ "2319": {
+  "chave": "wh.1040",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_shield_ta"
+  ]
+ },
+ "2321": {
+  "chave": "wh.1016",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_resurrection_ta"
+  ]
+ },
+ "3080": {
+  "chave": "pH.28",
+  "ca": [
+   "ph_hate_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "ph_hate_ta"
+  ]
+ },
+ "3082": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "3083": {
+  "chave": "phenomenon.102",
+  "ca": [
+   "sp_decay_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "ph_zero_g_ta"
+  ]
+ },
+ "3085": {
+  "chave": "at.92",
+  "ca": [
+   "at_shield_stun_ca",
+   "at_shield_stun_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_shield_stun_ta"
+  ]
+ },
+ "3089": {
+  "chave": "pH.367",
+  "ca": [
+   "ph_dance_of_medusa_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "3092": {
+  "chave": "at.223",
+  "ca": [
+   "at_sting_ca",
+   "at_sting_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_sting_ta"
+  ]
+ },
+ "3095": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "3096": {
+  "chave": "phenomenon.102",
+  "ca": [
+   "sp_decay_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "ph_zero_g_ta"
+  ]
+ },
+ "3098": {
+  "chave": "at.92",
+  "ca": [
+   "at_shield_stun_ca",
+   "at_shield_stun_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_shield_stun_ta"
+  ]
+ },
+ "3102": {
+  "chave": "pH.367",
+  "ca": [
+   "ph_dance_of_medusa_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "3105": {
+  "chave": "at.223",
+  "ca": [
+   "at_sting_ca",
+   "at_sting_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_sting_ta"
+  ]
+ },
+ "3108": {
+  "chave": "pH.28",
+  "ca": [
+   "ph_hate_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "ph_hate_ta"
+  ]
+ },
+ "3110": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "3111": {
+  "chave": "phenomenon.102",
+  "ca": [
+   "sp_decay_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "ph_zero_g_ta"
+  ]
+ },
+ "3113": {
+  "chave": "at.92",
+  "ca": [
+   "at_shield_stun_ca",
+   "at_shield_stun_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_shield_stun_ta"
+  ]
+ },
+ "3117": {
+  "chave": "pH.367",
+  "ca": [
+   "ph_dance_of_medusa_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "3120": {
+  "chave": "at.223",
+  "ca": [
+   "at_sting_ca",
+   "at_sting_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_sting_ta"
+  ]
+ },
+ "3123": {
+  "chave": "wh.1217",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_greater_heal_ta"
+  ]
+ },
+ "3124": {
+  "chave": "wh.1045",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_bless_the_body_ta"
+  ]
+ },
+ "3125": {
+  "chave": "wh.1045",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_bless_the_body_ta"
+  ]
+ },
+ "3126": {
+  "chave": "White.1043",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_holy_weapon_ta"
+  ]
+ },
+ "3127": {
+  "chave": "White.1013",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_recharge_ta"
+  ]
+ },
+ "3128": {
+  "chave": "wh.1045",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_bless_the_body_ta"
+  ]
+ },
+ "3129": {
+  "chave": "wh.1045",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_bless_the_body_ta"
+  ]
+ },
+ "3130": {
+  "chave": "sa.1007",
+  "ca": [
+   "sa_mass_frenzy_ca",
+   "sa_mass_frenzy_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "sa_mass_frenzy_ta"
+  ]
+ },
+ "3131": {
+  "chave": "wh.1045",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_bless_the_body_ta"
+  ]
+ },
+ "3132": {
+  "chave": "su.1068",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_might_ta"
+  ]
+ },
+ "3133": {
+  "chave": "su.1059",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_empower_ta"
+  ]
+ },
+ "3134": {
+  "chave": "Mo.99",
+  "ca": [
+   "mo_rapid_shot_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_rapid_shot_ta"
+  ]
+ },
+ "3135": {
+  "chave": "wh.1040",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_shield_ta"
+  ]
+ },
+ "3136": {
+  "chave": "White.1036",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_magic_barrier_ta"
+  ]
+ },
+ "3137": {
+  "chave": "pH.116",
+  "ca": [
+   "ph_howl_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "ph_howl_ta"
+  ]
+ },
+ "3138": {
+  "chave": "White.1043",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_holy_weapon_ta"
+  ]
+ },
+ "3139": {
+  "chave": "sp.1087",
+  "ca": [
+   "sp_agility_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sp_agility_ta"
+  ]
+ },
+ "3140": {
+  "chave": "Sub.1240",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_guidance_ta"
+  ]
+ },
+ "3141": {
+  "chave": "su.1077",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_focus_ta"
+  ]
+ },
+ "3142": {
+  "chave": "su.1242",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_death_whisper_ta"
+  ]
+ },
+ "3143": {
+  "chave": "su.1056",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_detection_ta"
+  ]
+ },
+ "3144": {
+  "chave": "su.1056",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_detection_ta"
+  ]
+ },
+ "3145": {
+  "chave": "su.1056",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_detection_ta"
+  ]
+ },
+ "3146": {
+  "chave": "it.2013",
+  "ca": [
+   "it_scroll_of_escape_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "it_scroll_of_escape_ta"
+  ]
+ },
+ "3147": {
+  "chave": "it.2013",
+  "ca": [
+   "it_scroll_of_escape_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "it_scroll_of_escape_ta"
+  ]
+ },
+ "3148": {
+  "chave": "su.1077",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_focus_ta"
+  ]
+ },
+ "3149": {
+  "chave": "pH.28",
+  "ca": [
+   "ph_hate_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "ph_hate_ta"
+  ]
+ },
+ "3150": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "3151": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "3152": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "3154": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "3155": {
+  "chave": "su.1068",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_might_ta"
+  ]
+ },
+ "3158": {
+  "chave": "White.1043",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_holy_weapon_ta"
+  ]
+ },
+ "3160": {
+  "chave": "wh.1016",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_resurrection_ta"
+  ]
+ },
+ "3161": {
+  "chave": "White.1013",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_recharge_ta"
+  ]
+ },
+ "3162": {
+  "chave": "White.1013",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_recharge_ta"
+  ]
+ },
+ "3163": {
+  "chave": "White.1013",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_recharge_ta"
+  ]
+ },
+ "3164": {
+  "chave": "White.1013",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_recharge_ta"
+  ]
+ },
+ "3165": {
+  "chave": "el.1230",
+  "ca": [
+   "el_prominence_ca",
+   "el_prominence_cs"
+  ],
+  "fl": [
+   "el_prominence_fl"
+  ],
+  "ta": [
+   "el_prominence_ta"
+  ]
+ },
+ "3167": {
+  "chave": "el.1235",
+  "ca": [
+   "el_hydro_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_hydro_blast_ta"
+  ]
+ },
+ "3168": {
+  "chave": "el.1239",
+  "ca": [
+   "el_twister_ca",
+   "el_hurricane_pr"
+  ],
+  "fl": [
+   "el_hurricane_fl"
+  ],
+  "ta": [
+   "el_hurricane_ta"
+  ]
+ },
+ "3169": {
+  "chave": "Mo.4",
+  "ca": [
+   "mo_dash_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_dash_ta"
+  ]
+ },
+ "3170": {
+  "chave": "el.1264",
+  "ca": [
+   "el_aura_burn_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "pm_lightening_strike_ta"
+  ]
+ },
+ "3172": {
+  "chave": "el.1231",
+  "ca": [
+   "el_aura_burn_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_aura_flare_ta"
+  ]
+ },
+ "3173": {
+  "chave": "el.1230",
+  "ca": [
+   "el_prominence_ca",
+   "el_prominence_cs"
+  ],
+  "fl": [
+   "el_prominence_fl"
+  ],
+  "ta": [
+   "el_prominence_ta"
+  ]
+ },
+ "3174": {
+  "chave": "el.1235",
+  "ca": [
+   "el_hydro_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_hydro_blast_ta"
+  ]
+ },
+ "3175": {
+  "chave": "el.1239",
+  "ca": [
+   "el_twister_ca",
+   "el_hurricane_pr"
+  ],
+  "fl": [
+   "el_hurricane_fl"
+  ],
+  "ta": [
+   "el_hurricane_ta"
+  ]
+ },
+ "3176": {
+  "chave": "Mo.4",
+  "ca": [
+   "mo_dash_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_dash_ta"
+  ]
+ },
+ "3177": {
+  "chave": "el.1264",
+  "ca": [
+   "el_aura_burn_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "pm_lightening_strike_ta"
+  ]
+ },
+ "3179": {
+  "chave": "el.1231",
+  "ca": [
+   "el_aura_burn_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_aura_flare_ta"
+  ]
+ },
+ "3180": {
+  "chave": "el.1230",
+  "ca": [
+   "el_prominence_ca",
+   "el_prominence_cs"
+  ],
+  "fl": [
+   "el_prominence_fl"
+  ],
+  "ta": [
+   "el_prominence_ta"
+  ]
+ },
+ "3181": {
+  "chave": "el.1235",
+  "ca": [
+   "el_hydro_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_hydro_blast_ta"
+  ]
+ },
+ "3182": {
+  "chave": "el.1239",
+  "ca": [
+   "el_twister_ca",
+   "el_hurricane_pr"
+  ],
+  "fl": [
+   "el_hurricane_fl"
+  ],
+  "ta": [
+   "el_hurricane_ta"
+  ]
+ },
+ "3183": {
+  "chave": "Mo.4",
+  "ca": [
+   "mo_dash_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_dash_ta"
+  ]
+ },
+ "3184": {
+  "chave": "el.1264",
+  "ca": [
+   "el_aura_burn_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "pm_lightening_strike_ta"
+  ]
+ },
+ "3186": {
+  "chave": "el.1231",
+  "ca": [
+   "el_aura_burn_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_aura_flare_ta"
+  ]
+ },
+ "3187": {
+  "chave": "phenomenon.102",
+  "ca": [
+   "sp_decay_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "ph_zero_g_ta"
+  ]
+ },
+ "3188": {
+  "chave": "phenomenon.102",
+  "ca": [
+   "sp_decay_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "ph_zero_g_ta"
+  ]
+ },
+ "3189": {
+  "chave": "at.92",
+  "ca": [
+   "at_shield_stun_ca",
+   "at_shield_stun_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_shield_stun_ta"
+  ]
+ },
+ "3190": {
+  "chave": "sp.1201",
+  "ca": [
+   "sp_agility_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sp_dryad_root_ta"
+  ]
+ },
+ "3191": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "3192": {
+  "chave": "bl.1167",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_poison_cloud_ta",
+   "bl_curse_poison_ta"
+  ]
+ },
+ "3193": {
+  "chave": "pH.367",
+  "ca": [
+   "ph_dance_of_medusa_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "3194": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "3195": {
+  "chave": "bl.1168",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_curse_poison_ta"
+  ]
+ },
+ "3196": {
+  "chave": "at.223",
+  "ca": [
+   "at_sting_ca",
+   "at_sting_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_sting_ta"
+  ]
+ },
+ "3197": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "3198": {
+  "chave": "sp.1201",
+  "ca": [
+   "sp_agility_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sp_dryad_root_ta"
+  ]
+ },
+ "3199": {
+  "chave": "White.1013",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_recharge_ta"
+  ]
+ },
+ "3200": {
+  "chave": "White.1013",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_recharge_ta"
+  ]
+ },
+ "3201": {
+  "chave": "White.1013",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_recharge_ta"
+  ]
+ },
+ "3202": {
+  "chave": "White.1013",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_recharge_ta"
+  ]
+ },
+ "3204": {
+  "chave": "Mo.86",
+  "ca": [
+   "mo_reflect_damage_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_reflect_damage_ta"
+  ]
+ },
+ "3205": {
+  "chave": "it.2013",
+  "ca": [
+   "it_scroll_of_escape_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "it_scroll_of_escape_ta"
+  ]
+ },
+ "3263": {
+  "chave": "wh.1016",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_resurrection_ta"
+  ]
+ },
+ "3264": {
+  "chave": "it.2177",
+  "ca": [
+   "it_scroll_of_escape_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "3626": {
+  "chave": "item.3626",
+  "ca": [
+   "s_u805_ca_third"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "3627": {
+  "chave": "item.3626",
+  "ca": [
+   "s_u805_ca_third"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "3628": {
+  "chave": "item.3626",
+  "ca": [
+   "s_u805_ca_third"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "3630": {
+  "chave": "item.3630",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_shock_blast_ra"
+  ]
+ },
+ "3631": {
+  "chave": "at.345",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [
+   "at_sonic_rage_fl"
+  ],
+  "ta": [
+   "at_sonic_rage_ta"
+  ]
+ },
+ "3632": {
+  "chave": "sm.3632",
+  "ca": [
+   "su_summon_a_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "3633": {
+  "chave": "White.1035",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_mental_shield_ta"
+  ]
+ },
+ "4001": {
+  "chave": "el.1177",
+  "ca": [
+   "el_wind_strike_ca",
+   "el_wind_strike_pr"
+  ],
+  "fl": [
+   "el_wind_strike_fl"
+  ],
+  "ta": [
+   "el_wind_strike_ta"
+  ]
+ },
+ "4027": {
+  "chave": "wh.1011",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_heal_ta"
+  ]
+ },
+ "4031": {
+  "chave": "wh.1040",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_shield_ta"
+  ]
+ },
+ "4032": {
+  "chave": "py.4168",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "4034": {
+  "chave": "el.1184",
+  "ca": [
+   "el_ice_bolt_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_ice_bolt_ta"
+  ]
+ },
+ "4044": {
+  "chave": "wh.1011",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_heal_ta"
+  ]
+ },
+ "4065": {
+  "chave": "wh.1011",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_heal_ta"
+  ]
+ },
+ "4088": {
+  "chave": "dp.4204",
+  "ca": [
+   "el_ice_dagger_ca",
+   "el_ice_dagger_pr",
+   "el_ice_dagger_fl"
+  ],
+  "fl": [],
+  "ta": [
+   "el_ice_dagger_ta"
+  ]
+ },
+ "4089": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "4090": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "4091": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "4092": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "4096": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "4099": {
+  "chave": "bl.1062",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_berserker_spirit_ta"
+  ]
+ },
+ "4100": {
+  "chave": "el.1230",
+  "ca": [
+   "el_prominence_ca",
+   "el_prominence_cs"
+  ],
+  "fl": [
+   "el_prominence_fl"
+  ],
+  "ta": [
+   "el_prominence_ta"
+  ]
+ },
+ "4101": {
+  "chave": "py.4101",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "4103": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "4115": {
+  "chave": "wh.1011",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_heal_ta"
+  ]
+ },
+ "4119": {
+  "chave": "bl.1168",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_curse_poison_ta"
+  ]
+ },
+ "4137": {
+  "chave": "el.1235",
+  "ca": [
+   "el_hydro_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_hydro_blast_ta"
+  ]
+ },
+ "4143": {
+  "chave": "mm.4143",
+  "ca": [
+   "el_flame_strike_ta",
+   "el_flame_strike_ra"
+  ],
+  "fl": [],
+  "ta": [
+   "el_flame_strike_ta"
+  ]
+ },
+ "4151": {
+  "chave": "el.1177",
+  "ca": [
+   "el_wind_strike_ca",
+   "el_wind_strike_pr"
+  ],
+  "fl": [
+   "el_wind_strike_fl"
+  ],
+  "ta": [
+   "el_wind_strike_ta"
+  ]
+ },
+ "4153": {
+  "chave": "el.1184",
+  "ca": [
+   "el_ice_bolt_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_ice_bolt_ta"
+  ]
+ },
+ "4163": {
+  "chave": "wh.1040",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_shield_ta"
+  ]
+ },
+ "4168": {
+  "chave": "py.4641",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_sonic_blast_ta"
+  ]
+ },
+ "4169": {
+  "chave": "ms.4708",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_stun_attack_ta"
+  ]
+ },
+ "4170": {
+  "chave": "py.4168",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "4171": {
+  "chave": "py.4737",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "4172": {
+  "chave": "mm.4172",
+  "ca": [
+   "s_u804_a_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "s_u804_a_ta"
+  ]
+ },
+ "4173": {
+  "chave": "su.1068",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_might_ta"
+  ]
+ },
+ "4174": {
+  "chave": "wh.1040",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_shield_ta"
+  ]
+ },
+ "4175": {
+  "chave": "su.1086",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_haste_ta"
+  ]
+ },
+ "4176": {
+  "chave": "Mo.86",
+  "ca": [
+   "mo_reflect_damage_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_reflect_damage_ta"
+  ]
+ },
+ "4177": {
+  "chave": "su.1056",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_detection_ta"
+  ]
+ },
+ "4178": {
+  "chave": "mm.4568",
+  "ca": [
+   "el_flame_strike_ca",
+   "el_eruption_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "el_eruption_ta",
+   "el_flame_strike_ra"
+  ]
+ },
+ "4179": {
+  "chave": "py.4641",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_sonic_blast_ta"
+  ]
+ },
+ "4180": {
+  "chave": "ms.4708",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_stun_attack_ta"
+  ]
+ },
+ "4181": {
+  "chave": "py.4168",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "4191": {
+  "chave": "el.1177",
+  "ca": [
+   "el_wind_strike_ca",
+   "el_wind_strike_pr"
+  ],
+  "fl": [
+   "el_wind_strike_fl"
+  ],
+  "ta": [
+   "el_wind_strike_ta"
+  ]
+ },
+ "4196": {
+  "chave": "el.1184",
+  "ca": [
+   "el_ice_bolt_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_ice_bolt_ta"
+  ]
+ },
+ "4204": {
+  "chave": "dp.4204",
+  "ca": [
+   "el_ice_dagger_ca",
+   "el_ice_dagger_pr",
+   "el_ice_dagger_fl"
+  ],
+  "fl": [],
+  "ta": [
+   "el_ice_dagger_ta"
+  ]
+ },
+ "4209": {
+  "chave": "wh.1011",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_heal_ta"
+  ]
+ },
+ "4210": {
+  "chave": "mm.4210",
+  "ca": [
+   "sa_mass_frenzy_ca",
+   "sa_mass_frenzy_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "sa_mass_frenzy_ta"
+  ]
+ },
+ "4212": {
+  "chave": "wh.1040",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_shield_ta"
+  ]
+ },
+ "4232": {
+  "chave": "mb.5009",
+  "ca": [
+   "mp_super_strike_a_ca",
+   "mp_super_strike_a_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "4236": {
+  "chave": "dp.4236",
+  "ca": [
+   "el_twister_ca",
+   "el_hurricane_pr"
+  ],
+  "fl": [
+   "el_hurricane_fl"
+  ],
+  "ta": [
+   "el_hurricane_ta"
+  ]
+ },
+ "4237": {
+  "chave": "el.1184",
+  "ca": [
+   "el_ice_bolt_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_ice_bolt_ta"
+  ]
+ },
+ "4247": {
+  "chave": "el.1177",
+  "ca": [
+   "el_wind_strike_ca",
+   "el_wind_strike_pr"
+  ],
+  "fl": [
+   "el_wind_strike_fl"
+  ],
+  "ta": [
+   "el_wind_strike_ta"
+  ]
+ },
+ "4249": {
+  "chave": "el.1184",
+  "ca": [
+   "el_ice_bolt_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_ice_bolt_ta"
+  ]
+ },
+ "4262": {
+  "chave": "mu.4322",
+  "ca": [
+   "sp_wind_walk_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4263": {
+  "chave": "mu.4327",
+  "ca": [
+   "su_haste_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4264": {
+  "chave": "mu.4331",
+  "ca": [
+   "su_empower_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4265": {
+  "chave": "mu.4329",
+  "ca": [
+   "su_acumen_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4266": {
+  "chave": "mu.4323",
+  "ca": [
+   "wh_shield_to"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4289": {
+  "chave": "mu.4289",
+  "ca": [],
+  "fl": [
+   "mu_wyvern_breath_fl"
+  ],
+  "ta": [
+   "el_flame_strike_ra",
+   "mu_wyvern_breath_ta"
+  ]
+ },
+ "4316": {
+  "chave": "mu.4316",
+  "ca": [
+   "mu_lilim_drain_boss_cs",
+   "mu_lilim_drain_boss_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mu_lilim_drain_boss_ta"
+  ]
+ },
+ "4317": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "4318": {
+  "chave": "mm.4318",
+  "ca": [
+   "mo_battle_roar_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4319": {
+  "chave": "mm.4319",
+  "ca": [
+   "pm_lightening_strike_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4320": {
+  "chave": "mm.4321",
+  "ca": [
+   "bl_curse_poison_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4321": {
+  "chave": "mm.4321",
+  "ca": [
+   "bl_curse_poison_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4322": {
+  "chave": "mu.4322",
+  "ca": [
+   "sp_wind_walk_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4323": {
+  "chave": "mu.4323",
+  "ca": [
+   "wh_shield_to"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4324": {
+  "chave": "mu.4324",
+  "ca": [
+   "wh_bless_the_body_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4325": {
+  "chave": "mu.4325",
+  "ca": [
+   "su_focus_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4326": {
+  "chave": "mu.4326",
+  "ca": [
+   "wh_regeneration_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4327": {
+  "chave": "mu.4327",
+  "ca": [
+   "su_haste_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4328": {
+  "chave": "mu.4328",
+  "ca": [
+   "wh_bless_the_soul_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4329": {
+  "chave": "mu.4329",
+  "ca": [
+   "su_acumen_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4330": {
+  "chave": "mu.4330",
+  "ca": [
+   "su_concentration_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4331": {
+  "chave": "mu.4331",
+  "ca": [
+   "su_empower_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4334": {
+  "chave": "mm.4334",
+  "ca": [
+   "su_sleep_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4339": {
+  "chave": "mu.4339",
+  "ca": [
+   "wh_resurrection_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4340": {
+  "chave": "mm.4318",
+  "ca": [
+   "mo_battle_roar_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4341": {
+  "chave": "mm.4318",
+  "ca": [
+   "mo_battle_roar_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4342": {
+  "chave": "mu.4322",
+  "ca": [
+   "sp_wind_walk_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4343": {
+  "chave": "mu.4343",
+  "ca": [
+   "su_detection_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4344": {
+  "chave": "mu.4323",
+  "ca": [
+   "wh_shield_to"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4345": {
+  "chave": "mu.4365",
+  "ca": [
+   "su_might_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4346": {
+  "chave": "mu.4346",
+  "ca": [
+   "wh_mental_shield_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4347": {
+  "chave": "mu.4324",
+  "ca": [
+   "wh_bless_the_body_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4348": {
+  "chave": "mu.4328",
+  "ca": [
+   "wh_bless_the_soul_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4349": {
+  "chave": "mu.4349",
+  "ca": [
+   "wh_magic_barrier_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4350": {
+  "chave": "mu.4346",
+  "ca": [
+   "wh_mental_shield_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4351": {
+  "chave": "mu.4330",
+  "ca": [
+   "su_concentration_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4352": {
+  "chave": "mu.4352",
+  "ca": [
+   "bl_berserker_spirit_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4354": {
+  "chave": "mu.4325",
+  "ca": [
+   "su_focus_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4355": {
+  "chave": "mu.4329",
+  "ca": [
+   "su_acumen_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4356": {
+  "chave": "mu.4331",
+  "ca": [
+   "su_empower_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4357": {
+  "chave": "mu.4327",
+  "ca": [
+   "su_haste_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4358": {
+  "chave": "mu.4358",
+  "ca": [
+   "su_guidance_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4359": {
+  "chave": "mu.4325",
+  "ca": [
+   "su_focus_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4360": {
+  "chave": "mu.4360",
+  "ca": [
+   "su_death_whisper_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4361": {
+  "chave": "mm.4321",
+  "ca": [
+   "bl_curse_poison_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4362": {
+  "chave": "mm.4321",
+  "ca": [
+   "bl_curse_poison_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4363": {
+  "chave": "mm.4321",
+  "ca": [
+   "bl_curse_poison_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4364": {
+  "chave": "mu.4326",
+  "ca": [
+   "wh_regeneration_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4365": {
+  "chave": "mu.4326",
+  "ca": [
+   "wh_regeneration_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4366": {
+  "chave": "mu.4326",
+  "ca": [
+   "wh_regeneration_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4377": {
+  "chave": "py.4032",
+  "ca": [
+   "py_npc_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "4378": {
+  "chave": "wh.1040",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_shield_ta"
+  ]
+ },
+ "4380": {
+  "chave": "mu.4380",
+  "ca": [
+   "sa_mass_frenzy_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4383": {
+  "chave": "raid.4383",
+  "ca": [
+   "wh_recharge_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4391": {
+  "chave": "mu.4322",
+  "ca": [
+   "sp_wind_walk_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4392": {
+  "chave": "mu.4323",
+  "ca": [
+   "wh_shield_to"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4393": {
+  "chave": "mu.4365",
+  "ca": [
+   "su_might_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4394": {
+  "chave": "mu.4324",
+  "ca": [
+   "wh_bless_the_body_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4395": {
+  "chave": "mu.4328",
+  "ca": [
+   "wh_bless_the_soul_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4396": {
+  "chave": "mu.4349",
+  "ca": [
+   "wh_magic_barrier_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4397": {
+  "chave": "mu.4352",
+  "ca": [
+   "bl_berserker_spirit_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4399": {
+  "chave": "mu.4325",
+  "ca": [
+   "su_focus_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4400": {
+  "chave": "mu.4329",
+  "ca": [
+   "su_acumen_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4401": {
+  "chave": "mu.4331",
+  "ca": [
+   "su_empower_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4402": {
+  "chave": "mu.4327",
+  "ca": [
+   "su_haste_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4403": {
+  "chave": "mu.4358",
+  "ca": [
+   "su_guidance_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4404": {
+  "chave": "mu.4325",
+  "ca": [
+   "su_focus_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4405": {
+  "chave": "mu.4360",
+  "ca": [
+   "su_death_whisper_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4406": {
+  "chave": "mu.4406",
+  "ca": [
+   "sp_agility_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4463": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "4464": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "4465": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "4466": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "4467": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "4468": {
+  "chave": "Mo.4",
+  "ca": [
+   "mo_dash_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_dash_ta"
+  ]
+ },
+ "4469": {
+  "chave": "it.2011",
+  "ca": [
+   "it_quick_step_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4470": {
+  "chave": "dwarfmagic.254",
+  "ca": [
+   "dw_spoil_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "dw_spoil_ta"
+  ]
+ },
+ "4471": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "4472": {
+  "chave": "el.1181",
+  "ca": [
+   "el_flame_strike_ca",
+   "el_flame_strike_pr"
+  ],
+  "fl": [
+   "el_flame_strike_fl"
+  ],
+  "ta": [
+   "el_flame_strike_ta",
+   "el_flame_strike_ra"
+  ]
+ },
+ "4473": {
+  "chave": "el.1184",
+  "ca": [
+   "el_ice_bolt_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_ice_bolt_ta"
+  ]
+ },
+ "4474": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "4475": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "4476": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "4477": {
+  "chave": "el.1184",
+  "ca": [
+   "el_ice_bolt_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_ice_bolt_ta"
+  ]
+ },
+ "4478": {
+  "chave": "raid.4478",
+  "ca": [
+   "el_aqua_swirl_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "ra_ice_fairy_ta"
+  ]
+ },
+ "4479": {
+  "chave": "raid.4482",
+  "ca": [
+   "ra_ice_fairy_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4480": {
+  "chave": "raid.4482",
+  "ca": [
+   "ra_ice_fairy_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4481": {
+  "chave": "raid.4482",
+  "ca": [
+   "ra_ice_fairy_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4482": {
+  "chave": "raid.4482",
+  "ca": [
+   "ra_ice_fairy_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4483": {
+  "chave": "el.1184",
+  "ca": [
+   "el_ice_bolt_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_ice_bolt_ta"
+  ]
+ },
+ "4484": {
+  "chave": "wh.1217",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_greater_heal_ta"
+  ]
+ },
+ "4485": {
+  "chave": "Mo.4",
+  "ca": [
+   "mo_dash_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_dash_ta"
+  ]
+ },
+ "4486": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "4487": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "4488": {
+  "chave": "mm.4143",
+  "ca": [
+   "el_flame_strike_ta",
+   "el_flame_strike_ra"
+  ],
+  "fl": [],
+  "ta": [
+   "el_flame_strike_ta"
+  ]
+ },
+ "4489": {
+  "chave": "mm.4143",
+  "ca": [
+   "el_flame_strike_ta",
+   "el_flame_strike_ra"
+  ],
+  "fl": [],
+  "ta": [
+   "el_flame_strike_ta"
+  ]
+ },
+ "4490": {
+  "chave": "el.1184",
+  "ca": [
+   "el_ice_bolt_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_ice_bolt_ta"
+  ]
+ },
+ "4492": {
+  "chave": "bl.1168",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_curse_poison_ta"
+  ]
+ },
+ "4493": {
+  "chave": "bl.1168",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_curse_poison_ta"
+  ]
+ },
+ "4513": {
+  "chave": "mu.4365",
+  "ca": [
+   "su_might_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4514": {
+  "chave": "mu.4366",
+  "ca": [
+   "ph_hate_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4515": {
+  "chave": "raid.4515",
+  "ca": [
+   "bl_curse_poison_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4516": {
+  "chave": "wh.1011",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_heal_ta"
+  ]
+ },
+ "4522": {
+  "chave": "qu.4522",
+  "ca": [
+   "su_focus_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4523": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "4524": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "4527": {
+  "chave": "mm.4318",
+  "ca": [
+   "mo_battle_roar_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4528": {
+  "chave": "mu.4322",
+  "ca": [
+   "sp_wind_walk_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4529": {
+  "chave": "mm.4143",
+  "ca": [
+   "el_flame_strike_ta",
+   "el_flame_strike_ra"
+  ],
+  "fl": [],
+  "ta": [
+   "el_flame_strike_ta"
+  ]
+ },
+ "4530": {
+  "chave": "qu.4527",
+  "ca": [
+   "wh_heal_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4531": {
+  "chave": "qu.4531",
+  "ca": [
+   "wh_recharge_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4539": {
+  "chave": "su.1077",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_focus_ta"
+  ]
+ },
+ "4540": {
+  "chave": "wh.1040",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_shield_ta"
+  ]
+ },
+ "4541": {
+  "chave": "su.1068",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_might_ta"
+  ]
+ },
+ "4544": {
+  "chave": "mm.4321",
+  "ca": [
+   "bl_curse_poison_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4546": {
+  "chave": "qu.4546",
+  "ca": [
+   "wh_recharge_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4547": {
+  "chave": "mu.4366",
+  "ca": [
+   "ph_hate_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4548": {
+  "chave": "qu.4548",
+  "ca": [],
+  "fl": [],
+  "ta": [
+   "wh_recharge_ta"
+  ]
+ },
+ "4549": {
+  "chave": "qu.4548",
+  "ca": [],
+  "fl": [],
+  "ta": [
+   "wh_recharge_ta"
+  ]
+ },
+ "4550": {
+  "chave": "qu.4549",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_poison_cloud_ta"
+  ]
+ },
+ "4560": {
+  "chave": "el.1220",
+  "ca": [
+   "el_flame_strike_ca",
+   "el_flame_strike_pr"
+  ],
+  "fl": [
+   "el_flame_strike_fl"
+  ],
+  "ta": [
+   "el_flame_strike_ta"
+  ]
+ },
+ "4561": {
+  "chave": "el.1220",
+  "ca": [
+   "el_flame_strike_ca",
+   "el_flame_strike_pr"
+  ],
+  "fl": [
+   "el_flame_strike_fl"
+  ],
+  "ta": [
+   "el_flame_strike_ta"
+  ]
+ },
+ "4562": {
+  "chave": "mm.4562",
+  "ca": [
+   "el_flame_strike_ca",
+   "el_eruption_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "el_eruption_ta"
+  ]
+ },
+ "4563": {
+  "chave": "mm.4562",
+  "ca": [
+   "el_flame_strike_ca",
+   "el_eruption_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "el_eruption_ta"
+  ]
+ },
+ "4564": {
+  "chave": "mm.4562",
+  "ca": [
+   "el_flame_strike_ca",
+   "el_eruption_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "el_eruption_ta"
+  ]
+ },
+ "4565": {
+  "chave": "el.1296",
+  "ca": [
+   "el_flame_strike_ca",
+   "el_eruption_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "el_eruption_ta",
+   "el_eruption_ra"
+  ]
+ },
+ "4566": {
+  "chave": "el.1296",
+  "ca": [
+   "el_flame_strike_ca",
+   "el_eruption_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "el_eruption_ta",
+   "el_eruption_ra"
+  ]
+ },
+ "4567": {
+  "chave": "el.1296",
+  "ca": [
+   "el_flame_strike_ca",
+   "el_eruption_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "el_eruption_ta",
+   "el_eruption_ra"
+  ]
+ },
+ "4568": {
+  "chave": "mm.4568",
+  "ca": [
+   "el_flame_strike_ca",
+   "el_eruption_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "el_eruption_ta",
+   "el_flame_strike_ra"
+  ]
+ },
+ "4569": {
+  "chave": "mm.4568",
+  "ca": [
+   "el_flame_strike_ca",
+   "el_eruption_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "el_eruption_ta",
+   "el_flame_strike_ra"
+  ]
+ },
+ "4570": {
+  "chave": "mm.4568",
+  "ca": [
+   "el_flame_strike_ca",
+   "el_eruption_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "el_eruption_ta",
+   "el_flame_strike_ra"
+  ]
+ },
+ "4571": {
+  "chave": "el.1171",
+  "ca": [
+   "el_flame_strike_ca",
+   "el_flame_strike_ra"
+  ],
+  "fl": [],
+  "ta": [
+   "el_flame_strike_ta"
+  ]
+ },
+ "4572": {
+  "chave": "py.4737",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "4573": {
+  "chave": "py.4573",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [
+   "at_sonic_blast_fl"
+  ],
+  "ta": [
+   "at_sonic_blast_ta"
+  ]
+ },
+ "4575": {
+  "chave": "su.1086",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_haste_ta"
+  ]
+ },
+ "4579": {
+  "chave": "py.4579",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_sting_ta"
+  ]
+ },
+ "4589": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "4590": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "4591": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "4592": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "4593": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "4594": {
+  "chave": "su.1069",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_sleep_ta"
+  ]
+ },
+ "4603": {
+  "chave": "bl.1168",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_curse_poison_ta"
+  ]
+ },
+ "4605": {
+  "chave": "oa.81",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_flame_strike_ta"
+  ]
+ },
+ "4606": {
+  "chave": "mm.4606",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mu_poison_earthquake_ta",
+   "bl_curse_poison_ta"
+  ]
+ },
+ "4607": {
+  "chave": "mu.4607",
+  "ca": [
+   "el_flame_strike_ca",
+   "el_flame_strike_pr"
+  ],
+  "fl": [
+   "el_flame_strike_fl"
+  ],
+  "ta": [
+   "el_flame_strike_ta"
+  ]
+ },
+ "4609": {
+  "chave": "su.1077",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_focus_ta"
+  ]
+ },
+ "4613": {
+  "chave": "wh.1011",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_heal_ta"
+  ]
+ },
+ "4614": {
+  "chave": "mm.4143",
+  "ca": [
+   "el_flame_strike_ta",
+   "el_flame_strike_ra"
+  ],
+  "fl": [],
+  "ta": [
+   "el_flame_strike_ta"
+  ]
+ },
+ "4616": {
+  "chave": "raid.4616",
+  "ca": [
+   "wh_recharge_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4618": {
+  "chave": "su.1056",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_detection_ta"
+  ]
+ },
+ "4620": {
+  "chave": "pm.279",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "pm_lightening_strike_ta"
+  ]
+ },
+ "4628": {
+  "chave": "mu.4628",
+  "ca": [
+   "etc_strider_breath",
+   "wh_recharge_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4630": {
+  "chave": "el.1178",
+  "ca": [
+   "el_twister_ca",
+   "el_twister_pr"
+  ],
+  "fl": [
+   "el_twister_fl"
+  ],
+  "ta": [
+   "el_twister_ta"
+  ]
+ },
+ "4631": {
+  "chave": "su.1242",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_death_whisper_ta"
+  ]
+ },
+ "4632": {
+  "chave": "sp.1356",
+  "ca": [
+   "sp_prophecy_of_fire_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sp_prophecy_of_fire_ta"
+  ]
+ },
+ "4634": {
+  "chave": "sp.1356",
+  "ca": [
+   "sp_prophecy_of_fire_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sp_prophecy_of_fire_ta"
+  ]
+ },
+ "4635": {
+  "chave": "su.1242",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_death_whisper_ta"
+  ]
+ },
+ "4636": {
+  "chave": "bl.1062",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_berserker_spirit_ta"
+  ]
+ },
+ "4637": {
+  "chave": "su.1242",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_death_whisper_ta"
+  ]
+ },
+ "4638": {
+  "chave": "sp.1356",
+  "ca": [
+   "sp_prophecy_of_fire_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sp_prophecy_of_fire_ta"
+  ]
+ },
+ "4640": {
+  "chave": "bl.1167",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_poison_cloud_ta",
+   "bl_curse_poison_ta"
+  ]
+ },
+ "4641": {
+  "chave": "py.4641",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_sonic_blast_ta"
+  ]
+ },
+ "4643": {
+  "chave": "py.4168",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "4649": {
+  "chave": "mm.4649",
+  "ca": [
+   "bl_poison_cloud_ta",
+   "bl_curse_poison_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4650": {
+  "chave": "qu.4650",
+  "ca": [
+   "sp_dryad_root_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4651": {
+  "chave": "mm.4321",
+  "ca": [
+   "bl_curse_poison_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4652": {
+  "chave": "mm.4334",
+  "ca": [
+   "su_sleep_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4654": {
+  "chave": "bl.1159",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [
+   "el_flame_strike_fl"
+  ],
+  "ta": [
+   "el_flame_strike_ta"
+  ]
+ },
+ "4655": {
+  "chave": "bl.1159",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [
+   "el_flame_strike_fl"
+  ],
+  "ta": [
+   "el_flame_strike_ta"
+  ]
+ },
+ "4671": {
+  "chave": "it.2177",
+  "ca": [
+   "it_scroll_of_escape_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4672": {
+  "chave": "it.2177",
+  "ca": [
+   "it_scroll_of_escape_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4683": {
+  "chave": "mb.4683",
+  "ca": [
+   "mb_valakas_breath_low_fl",
+   "mb_valakas_breath_low_fo"
+  ],
+  "fl": [],
+  "ta": [
+   "mb_valakas_breath_ta"
+  ]
+ },
+ "4684": {
+  "chave": "mb.4684",
+  "ca": [
+   "mb_valakas_breath_high_fl"
+  ],
+  "fl": [],
+  "ta": [
+   "mb_valakas_breath_ta"
+  ]
+ },
+ "4685": {
+  "chave": "mb.4685",
+  "ca": [
+   "mb_valakas_tail_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4688": {
+  "chave": "mb.4688",
+  "ca": [
+   "mb_valakas_lash_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4694": {
+  "chave": "mm.4334",
+  "ca": [
+   "su_sleep_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4695": {
+  "chave": "mm.4334",
+  "ca": [
+   "su_sleep_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4696": {
+  "chave": "mm.4321",
+  "ca": [
+   "bl_curse_poison_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4697": {
+  "chave": "nm.4697",
+  "ca": [
+   "ph_hate_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4699": {
+  "chave": "su.1077",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_focus_ta"
+  ]
+ },
+ "4700": {
+  "chave": "su.1068",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_might_ta"
+  ]
+ },
+ "4701": {
+  "chave": "wh.1012",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_cure_poison_ta"
+  ]
+ },
+ "4702": {
+  "chave": "wh.1044",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_regeneration_ta"
+  ]
+ },
+ "4703": {
+  "chave": "su.1085",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_acumen_ta"
+  ]
+ },
+ "4704": {
+  "chave": "wh.1012",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_cure_poison_ta"
+  ]
+ },
+ "4705": {
+  "chave": "ms.4706",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_curse_poison_ta",
+   "ph_hate_ta"
+  ]
+ },
+ "4706": {
+  "chave": "ms.4706",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_curse_poison_ta",
+   "ph_hate_ta"
+  ]
+ },
+ "4707": {
+  "chave": "ms.4707",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "ab_bleeding",
+   "wh_heal_ta"
+  ]
+ },
+ "4708": {
+  "chave": "ms.4708",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_stun_attack_ta"
+  ]
+ },
+ "4709": {
+  "chave": "py.4168",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "4710": {
+  "chave": "ms.4710",
+  "ca": [
+   "at_stun_attack_ca",
+   "at_shield_stun_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_stun_attack_ta"
+  ]
+ },
+ "4711": {
+  "chave": "Mo.4",
+  "ca": [
+   "mo_dash_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_dash_ta"
+  ]
+ },
+ "4712": {
+  "chave": "el.1172",
+  "ca": [
+   "el_aura_burn_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_aura_burn_ta"
+  ]
+ },
+ "4713": {
+  "chave": "wh.1011",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_heal_ta"
+  ]
+ },
+ "4717": {
+  "chave": "wh.1011",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_heal_ta"
+  ]
+ },
+ "4718": {
+  "chave": "wh.1011",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_heal_ta"
+  ]
+ },
+ "4719": {
+  "chave": "py.4641",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_sonic_blast_ta"
+  ]
+ },
+ "4720": {
+  "chave": "py.4641",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_sonic_blast_ta"
+  ]
+ },
+ "4721": {
+  "chave": "py.4641",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_sonic_blast_ta"
+  ]
+ },
+ "4722": {
+  "chave": "py.4641",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_sonic_blast_ta"
+  ]
+ },
+ "4723": {
+  "chave": "py.4641",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_sonic_blast_ta"
+  ]
+ },
+ "4724": {
+  "chave": "ms.4708",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_stun_attack_ta"
+  ]
+ },
+ "4725": {
+  "chave": "ms.4708",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_stun_attack_ta"
+  ]
+ },
+ "4726": {
+  "chave": "ms.4708",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_stun_attack_ta"
+  ]
+ },
+ "4727": {
+  "chave": "ms.4708",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_stun_attack_ta"
+  ]
+ },
+ "4728": {
+  "chave": "ms.4708",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_stun_attack_ta"
+  ]
+ },
+ "4729": {
+  "chave": "py.4168",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "4730": {
+  "chave": "py.4168",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "4731": {
+  "chave": "py.4168",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "4732": {
+  "chave": "py.4168",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "4733": {
+  "chave": "py.4168",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "4734": {
+  "chave": "py.4737",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "4735": {
+  "chave": "py.4737",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "4736": {
+  "chave": "py.4737",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "4737": {
+  "chave": "py.4737",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "4738": {
+  "chave": "py.4737",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "4739": {
+  "chave": "py.4641",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_sonic_blast_ta"
+  ]
+ },
+ "4740": {
+  "chave": "py.4641",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_sonic_blast_ta"
+  ]
+ },
+ "4741": {
+  "chave": "py.4641",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_sonic_blast_ta"
+  ]
+ },
+ "4742": {
+  "chave": "py.4641",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_sonic_blast_ta"
+  ]
+ },
+ "4743": {
+  "chave": "py.4641",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_sonic_blast_ta"
+  ]
+ },
+ "4744": {
+  "chave": "ms.4708",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_stun_attack_ta"
+  ]
+ },
+ "4745": {
+  "chave": "ms.4708",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_stun_attack_ta"
+  ]
+ },
+ "4746": {
+  "chave": "ms.4708",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_stun_attack_ta"
+  ]
+ },
+ "4748": {
+  "chave": "ms.4708",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_stun_attack_ta"
+  ]
+ },
+ "4751": {
+  "chave": "py.4168",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "4752": {
+  "chave": "py.4168",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "4753": {
+  "chave": "py.4168",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "4779": {
+  "chave": "wh.1011",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_heal_ta"
+  ]
+ },
+ "4780": {
+  "chave": "wh.1011",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_heal_ta"
+  ]
+ },
+ "4781": {
+  "chave": "wh.1011",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_heal_ta"
+  ]
+ },
+ "4782": {
+  "chave": "wh.1011",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_heal_ta"
+  ]
+ },
+ "4783": {
+  "chave": "wh.1011",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_heal_ta"
+  ]
+ },
+ "4784": {
+  "chave": "mm.4210",
+  "ca": [
+   "sa_mass_frenzy_ca",
+   "sa_mass_frenzy_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "sa_mass_frenzy_ta"
+  ]
+ },
+ "4785": {
+  "chave": "mm.4210",
+  "ca": [
+   "sa_mass_frenzy_ca",
+   "sa_mass_frenzy_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "sa_mass_frenzy_ta"
+  ]
+ },
+ "4786": {
+  "chave": "mm.4210",
+  "ca": [
+   "sa_mass_frenzy_ca",
+   "sa_mass_frenzy_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "sa_mass_frenzy_ta"
+  ]
+ },
+ "4787": {
+  "chave": "mm.4210",
+  "ca": [
+   "sa_mass_frenzy_ca",
+   "sa_mass_frenzy_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "sa_mass_frenzy_ta"
+  ]
+ },
+ "4788": {
+  "chave": "mm.4210",
+  "ca": [
+   "sa_mass_frenzy_ca",
+   "sa_mass_frenzy_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "sa_mass_frenzy_ta"
+  ]
+ },
+ "4989": {
+  "chave": "mu.4365",
+  "ca": [
+   "su_might_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4990": {
+  "chave": "item.5040",
+  "ca": [
+   "wh_heal_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4991": {
+  "chave": "mu.4329",
+  "ca": [
+   "su_acumen_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4992": {
+  "chave": "mm.4334",
+  "ca": [
+   "su_sleep_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "4993": {
+  "chave": "py.4032",
+  "ca": [
+   "py_npc_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "4994": {
+  "chave": "at.190",
+  "ca": [
+   "at_fatal_strike_ca",
+   "at_fatal_strike_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "4995": {
+  "chave": "it.2013",
+  "ca": [
+   "it_scroll_of_escape_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "it_scroll_of_escape_ta"
+  ]
+ },
+ "4996": {
+  "chave": "it.2013",
+  "ca": [
+   "it_scroll_of_escape_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "it_scroll_of_escape_ta"
+  ]
+ },
+ "4998": {
+  "chave": "el.1178",
+  "ca": [
+   "el_twister_ca",
+   "el_twister_pr"
+  ],
+  "fl": [
+   "el_twister_fl"
+  ],
+  "ta": [
+   "el_twister_ta"
+  ]
+ },
+ "5000": {
+  "chave": "py.4032",
+  "ca": [
+   "py_npc_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "5002": {
+  "chave": "su.1077",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_focus_ta"
+  ]
+ },
+ "5003": {
+  "chave": "el.1239",
+  "ca": [
+   "el_twister_ca",
+   "el_hurricane_pr"
+  ],
+  "fl": [
+   "el_hurricane_fl"
+  ],
+  "ta": [
+   "el_hurricane_ta"
+  ]
+ },
+ "5004": {
+  "chave": "mb.5004",
+  "ca": [
+   "mb_frintessa_portal_a",
+   "mb_frintessa_portal_b"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5007": {
+  "chave": "mb.5007",
+  "ca": [
+   "el_hurricane_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5008": {
+  "chave": "mm.4321",
+  "ca": [
+   "bl_curse_poison_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5009": {
+  "chave": "mb.5009",
+  "ca": [
+   "mp_super_strike_a_ca",
+   "mp_super_strike_a_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "5010": {
+  "chave": "mb.5010",
+  "ca": [
+   "mp_super_strike_a_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "md_aura_burn_a_ta",
+   "el_flame_strike_ra"
+  ]
+ },
+ "5011": {
+  "chave": "mb.5011",
+  "ca": [
+   "rm_self_blaster_ca",
+   "rm_self_blaster_ra"
+  ],
+  "fl": [],
+  "ta": [
+   "el_flame_strike_ta"
+  ]
+ },
+ "5012": {
+  "chave": "mb.5012",
+  "ca": [
+   "mb_frintessa_ghost_drain"
+  ],
+  "fl": [],
+  "ta": [
+   "mb_frintessa_ghost_clamp_to"
+  ]
+ },
+ "5013": {
+  "chave": "mb.5013",
+  "ca": [
+   "mb_frintessa_ghost_drain"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5014": {
+  "chave": "mb.5014",
+  "ca": [],
+  "fl": [],
+  "ta": [
+   "mb_frintessa_normal_a_ta"
+  ]
+ },
+ "5016": {
+  "chave": "mb.5016",
+  "ca": [
+   "mb_frintessa_trance_a_ta"
+  ],
+  "fl": [],
+  "ta": [
+   "mb_frintessa_trance_a_ra",
+   "mb_frintessa_trance_a_to"
+  ]
+ },
+ "5018": {
+  "chave": "mb.5014",
+  "ca": [],
+  "fl": [],
+  "ta": [
+   "mb_frintessa_normal_a_ta"
+  ]
+ },
+ "5019": {
+  "chave": "mb.5019",
+  "ca": [],
+  "fl": [],
+  "ta": [
+   "mb_frintessa_drain_ta"
+  ]
+ },
+ "5021": {
+  "chave": "el.1264",
+  "ca": [
+   "el_aura_burn_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "pm_lightening_strike_ta"
+  ]
+ },
+ "5022": {
+  "chave": "mm.4321",
+  "ca": [
+   "bl_curse_poison_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5023": {
+  "chave": "mm.5023",
+  "ca": [
+   "ph_howl_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5024": {
+  "chave": "mm.4321",
+  "ca": [
+   "bl_curse_poison_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5037": {
+  "chave": "mm.4321",
+  "ca": [
+   "bl_curse_poison_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5040": {
+  "chave": "it.2031",
+  "ca": [
+   "it_healing_potion_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5041": {
+  "chave": "mu.4329",
+  "ca": [
+   "su_acumen_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5043": {
+  "chave": "py.4573",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [
+   "at_sonic_blast_fl"
+  ],
+  "ta": [
+   "at_sonic_blast_ta"
+  ]
+ },
+ "5044": {
+  "chave": "moment.110",
+  "ca": [
+   "mo_ultimate_defence_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_ultimate_defence_ca",
+   "mo_ultimate_defence_ta"
+  ]
+ },
+ "5052": {
+  "chave": "mm.4568",
+  "ca": [
+   "el_flame_strike_ca",
+   "el_eruption_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "el_eruption_ta",
+   "el_flame_strike_ra"
+  ]
+ },
+ "5056": {
+  "chave": "el.1239",
+  "ca": [
+   "el_twister_ca",
+   "el_hurricane_pr"
+  ],
+  "fl": [
+   "el_hurricane_fl"
+  ],
+  "ta": [
+   "el_hurricane_ta"
+  ]
+ },
+ "5073": {
+  "chave": "el.1177",
+  "ca": [
+   "el_wind_strike_ca",
+   "el_wind_strike_pr"
+  ],
+  "fl": [
+   "el_wind_strike_fl"
+  ],
+  "ta": [
+   "el_wind_strike_ta"
+  ]
+ },
+ "5077": {
+  "chave": "item.5040",
+  "ca": [
+   "wh_heal_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5079": {
+  "chave": "su.1068",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_might_ta"
+  ]
+ },
+ "5080": {
+  "chave": "su.1068",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_might_ta"
+  ]
+ },
+ "5081": {
+  "chave": "mb.5081",
+  "ca": [
+   "s_u804_c_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "p_u004_a"
+  ]
+ },
+ "5082": {
+  "chave": "mb.5082",
+  "ca": [
+   "s_u804_c_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "s_u804_a_ta"
+  ]
+ },
+ "5083": {
+  "chave": "mb.5083",
+  "ca": [
+   "s_u804_c_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_shield_stun_ta"
+  ]
+ },
+ "5084": {
+  "chave": "py.4101",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "5085": {
+  "chave": "pm.279",
+  "ca": [
+   "at_fatal_strike_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "pm_lightening_strike_ta"
+  ]
+ },
+ "5086": {
+  "chave": "bl.1168",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_curse_poison_ta"
+  ]
+ },
+ "5088": {
+  "chave": "mm.4318",
+  "ca": [
+   "mo_battle_roar_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5089": {
+  "chave": "deco.5111",
+  "ca": [
+   "wh_recharge_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5090": {
+  "chave": "mb.831",
+  "ca": [
+   "e_u831_b"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5091": {
+  "chave": "mb.832",
+  "ca": [
+   "e_u832_ca",
+   "e_u832"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5093": {
+  "chave": "mb.5093",
+  "ca": [
+   "e_u828_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "e_u828_ta",
+   "e_u828_conestone_ta"
+  ]
+ },
+ "5094": {
+  "chave": "mb.5094",
+  "ca": [
+   "at_shock_blast_ca",
+   "e_u528_ta_bigsize_b"
+  ],
+  "fl": [],
+  "ta": [
+   "el_flame_strike_ta"
+  ]
+ },
+ "5095": {
+  "chave": "mb.5095",
+  "ca": [
+   "e_u829_ca_a"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "5096": {
+  "chave": "mb.5096",
+  "ca": [
+   "s_u804_c_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "e_u829_ta"
+  ]
+ },
+ "5097": {
+  "chave": "mb.5097",
+  "ca": [
+   "at_shock_blast_ca",
+   "rm_self_blaster_ra",
+   "el_flame_strike_ta"
+  ],
+  "fl": [],
+  "ta": [
+   "el_flame_strike_ta"
+  ]
+ },
+ "5098": {
+  "chave": "Mo.78",
+  "ca": [
+   "mo_war_cry_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "mo_war_cry_ta"
+  ]
+ },
+ "5103": {
+  "chave": "deco.5103",
+  "ca": [
+   "e_u544_levelup_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5109": {
+  "chave": "it.2013",
+  "ca": [
+   "it_scroll_of_escape_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "it_scroll_of_escape_ta"
+  ]
+ },
+ "5111": {
+  "chave": "deco.5111",
+  "ca": [
+   "wh_recharge_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5112": {
+  "chave": "at.190",
+  "ca": [
+   "at_fatal_strike_ca",
+   "at_fatal_strike_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "5113": {
+  "chave": "mu.4326",
+  "ca": [
+   "wh_regeneration_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5114": {
+  "chave": "sp.1201",
+  "ca": [
+   "sp_agility_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sp_dryad_root_ta"
+  ]
+ },
+ "5117": {
+  "chave": "mb.5122",
+  "ca": [
+   "e_u832_new_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_shield_stun_ta"
+  ]
+ },
+ "5118": {
+  "chave": "mb.5118",
+  "ca": [
+   "e_u831_b",
+   "e_u832_new_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_curse_poison_ta"
+  ]
+ },
+ "5119": {
+  "chave": "mb.5097",
+  "ca": [
+   "at_shock_blast_ca",
+   "rm_self_blaster_ra",
+   "el_flame_strike_ta"
+  ],
+  "fl": [],
+  "ta": [
+   "el_flame_strike_ta"
+  ]
+ },
+ "5120": {
+  "chave": "at.190",
+  "ca": [
+   "at_fatal_strike_ca",
+   "at_fatal_strike_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "5121": {
+  "chave": "sm.1111",
+  "ca": [
+   "su_summon_a_ca"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5122": {
+  "chave": "mb.5117",
+  "ca": [
+   "e_u832_new_ca",
+   "e_u832_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "e_u832"
+  ]
+ },
+ "5123": {
+  "chave": "mu.4330",
+  "ca": [
+   "su_concentration_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5130": {
+  "chave": "mu.5130",
+  "ca": [
+   "el_flame_strike_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5131": {
+  "chave": "mu.5131",
+  "ca": [
+   "s_u804_a_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5132": {
+  "chave": "mu.5130",
+  "ca": [
+   "el_flame_strike_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5133": {
+  "chave": "mu.5131",
+  "ca": [
+   "s_u804_a_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5135": {
+  "chave": "at.190",
+  "ca": [
+   "at_fatal_strike_ca",
+   "at_fatal_strike_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "5136": {
+  "chave": "at.190",
+  "ca": [
+   "at_fatal_strike_ca",
+   "at_fatal_strike_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "5137": {
+  "chave": "sp.1201",
+  "ca": [
+   "sp_agility_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sp_dryad_root_ta"
+  ]
+ },
+ "5138": {
+  "chave": "at.260",
+  "ca": [
+   "at_fatal_strike_ca",
+   "at_stun_attack_ca",
+   "at_shield_stun_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_stun_attack_ta"
+  ]
+ },
+ "5139": {
+  "chave": "el.1235",
+  "ca": [
+   "el_hydro_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_hydro_blast_ta"
+  ]
+ },
+ "5140": {
+  "chave": "bl.1168",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_curse_poison_ta"
+  ]
+ },
+ "5141": {
+  "chave": "at.190",
+  "ca": [
+   "at_fatal_strike_ca",
+   "at_fatal_strike_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_fatal_strike_ta"
+  ]
+ },
+ "5142": {
+  "chave": "mb.5142",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "rm_self_blaster_ra",
+   "el_flame_strike_ta"
+  ]
+ },
+ "5143": {
+  "chave": "mb.5143",
+  "ca": [
+   "e_u832_new_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "s_u804_a_ta"
+  ]
+ },
+ "5144": {
+  "chave": "mm.4334",
+  "ca": [
+   "su_sleep_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5145": {
+  "chave": "sp.1087",
+  "ca": [
+   "sp_agility_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sp_agility_ta"
+  ]
+ },
+ "5178": {
+  "chave": "mb.5097",
+  "ca": [
+   "at_shock_blast_ca",
+   "rm_self_blaster_ra",
+   "el_flame_strike_ta"
+  ],
+  "fl": [],
+  "ta": [
+   "el_flame_strike_ta"
+  ]
+ },
+ "5183": {
+  "chave": "mb.5004",
+  "ca": [
+   "mb_frintessa_portal_a",
+   "mb_frintessa_portal_b"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5185": {
+  "chave": "el.1239",
+  "ca": [
+   "el_twister_ca",
+   "el_hurricane_pr"
+  ],
+  "fl": [
+   "el_hurricane_fl"
+  ],
+  "ta": [
+   "el_hurricane_ta"
+  ]
+ },
+ "5186": {
+  "chave": "su.1086",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_haste_ta"
+  ]
+ },
+ "5188": {
+  "chave": "wh.1044",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_regeneration_ta"
+  ]
+ },
+ "5189": {
+  "chave": "wh.1045",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_bless_the_body_ta"
+  ]
+ },
+ "5190": {
+  "chave": "wh.1048",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_bless_the_soul_ta"
+  ]
+ },
+ "5191": {
+  "chave": "Sub.1240",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_guidance_ta"
+  ]
+ },
+ "5193": {
+  "chave": "su.1085",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_acumen_ta"
+  ]
+ },
+ "5194": {
+  "chave": "su.1059",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_empower_ta"
+  ]
+ },
+ "5195": {
+  "chave": "wh.1217",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_greater_heal_ta"
+  ]
+ },
+ "5200": {
+  "chave": "White.1013",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_recharge_ta"
+  ]
+ },
+ "5201": {
+  "chave": "su.1078",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_concentration_ta"
+  ]
+ },
+ "5202": {
+  "chave": "at.92",
+  "ca": [
+   "at_shield_stun_ca",
+   "at_shield_stun_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "at_shield_stun_ta"
+  ]
+ },
+ "5203": {
+  "chave": "mb.5082",
+  "ca": [
+   "s_u804_c_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "s_u804_a_ta"
+  ]
+ },
+ "5204": {
+  "chave": "mm.5204",
+  "ca": [
+   "ch_gourd_death_long"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5205": {
+  "chave": "wh.1011",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_heal_ta"
+  ]
+ },
+ "5206": {
+  "chave": "bl.1168",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_curse_poison_ta"
+  ]
+ },
+ "5207": {
+  "chave": "sp.1206",
+  "ca": [
+   "m_u009_a"
+  ],
+  "fl": [],
+  "ta": [
+   "m_u009_c"
+  ]
+ },
+ "5208": {
+  "chave": "mu.4322",
+  "ca": [
+   "sp_wind_walk_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5209": {
+  "chave": "mu.4323",
+  "ca": [
+   "wh_shield_to"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5210": {
+  "chave": "mu.4324",
+  "ca": [
+   "wh_bless_the_body_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5211": {
+  "chave": "mu.4325",
+  "ca": [
+   "su_focus_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5212": {
+  "chave": "mu.4326",
+  "ca": [
+   "wh_regeneration_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5213": {
+  "chave": "mu.4327",
+  "ca": [
+   "su_haste_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5214": {
+  "chave": "mu.4328",
+  "ca": [
+   "wh_bless_the_soul_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5215": {
+  "chave": "mu.4329",
+  "ca": [
+   "su_acumen_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5216": {
+  "chave": "mu.4330",
+  "ca": [
+   "su_concentration_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5217": {
+  "chave": "mu.4331",
+  "ca": [
+   "su_empower_ta"
+  ],
+  "fl": [],
+  "ta": []
+ },
+ "5218": {
+  "chave": "it.2013",
+  "ca": [
+   "it_scroll_of_escape_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "it_scroll_of_escape_ta"
+  ]
+ },
+ "5219": {
+  "chave": "mb.5219",
+  "ca": [
+   "at_shock_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "at_shield_stun_ta"
+  ]
+ },
+ "5220": {
+  "chave": "mb.5082",
+  "ca": [
+   "s_u804_c_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "s_u804_a_ta"
+  ]
+ },
+ "7005": {
+  "chave": "sa.1007",
+  "ca": [
+   "sa_mass_frenzy_ca",
+   "sa_mass_frenzy_cs"
+  ],
+  "fl": [],
+  "ta": [
+   "sa_mass_frenzy_ta"
+  ]
+ },
+ "7033": {
+  "chave": "el.1181",
+  "ca": [
+   "el_flame_strike_ca",
+   "el_flame_strike_pr"
+  ],
+  "fl": [
+   "el_flame_strike_fl"
+  ],
+  "ta": [
+   "el_flame_strike_ta",
+   "el_flame_strike_ra"
+  ]
+ },
+ "7034": {
+  "chave": "el.1235",
+  "ca": [
+   "el_hydro_blast_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "el_hydro_blast_ta"
+  ]
+ },
+ "7041": {
+  "chave": "su.1077",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_focus_ta"
+  ]
+ },
+ "7042": {
+  "chave": "su.1242",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_death_whisper_ta"
+  ]
+ },
+ "7043": {
+  "chave": "su.1086",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_haste_ta"
+  ]
+ },
+ "7044": {
+  "chave": "Sub.1240",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_guidance_ta"
+  ]
+ },
+ "7045": {
+  "chave": "wh.1045",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_bless_the_body_ta"
+  ]
+ },
+ "7046": {
+  "chave": "wh.1048",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_bless_the_soul_ta"
+  ]
+ },
+ "7047": {
+  "chave": "sp.1087",
+  "ca": [
+   "sp_agility_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sp_agility_ta"
+  ]
+ },
+ "7048": {
+  "chave": "su.1085",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_acumen_ta"
+  ]
+ },
+ "7049": {
+  "chave": "su.1056",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_detection_ta"
+  ]
+ },
+ "7050": {
+  "chave": "su.1068",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_might_ta"
+  ]
+ },
+ "7051": {
+  "chave": "wh.1040",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_shield_ta"
+  ]
+ },
+ "7052": {
+  "chave": "White.1036",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_magic_barrier_ta"
+  ]
+ },
+ "7053": {
+  "chave": "su.1077",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_focus_ta"
+  ]
+ },
+ "7054": {
+  "chave": "su.1059",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_empower_ta"
+  ]
+ },
+ "7056": {
+  "chave": "bl.1062",
+  "ca": [
+   "bl_berserker_spirit_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "bl_berserker_spirit_ta"
+  ]
+ },
+ "7057": {
+  "chave": "su.1068",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_might_ta"
+  ]
+ },
+ "7058": {
+  "chave": "wh.1040",
+  "ca": [
+   "wh_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_shield_ta"
+  ]
+ },
+ "7059": {
+  "chave": "su.1242",
+  "ca": [
+   "su_empower_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "su_death_whisper_ta"
+  ]
+ },
+ "7060": {
+  "chave": "White.1013",
+  "ca": [
+   "wh_sec_heal_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "wh_recharge_ta"
+  ]
+ },
+ "7061": {
+  "chave": "sp.1356",
+  "ca": [
+   "sp_prophecy_of_fire_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sp_prophecy_of_fire_ta"
+  ]
+ },
+ "7062": {
+  "chave": "sp.1356",
+  "ca": [
+   "sp_prophecy_of_fire_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sp_prophecy_of_fire_ta"
+  ]
+ },
+ "7063": {
+  "chave": "sp.1356",
+  "ca": [
+   "sp_prophecy_of_fire_ca"
+  ],
+  "fl": [],
+  "ta": [
+   "sp_prophecy_of_fire_ta"
+  ]
+ }
+}

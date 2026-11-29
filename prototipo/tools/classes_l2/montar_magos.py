@@ -99,13 +99,17 @@ FXL2 = {1235: {'ca': ['el_hydro_blast_ca'], 'ta': ['el_hydro_blast_ta']}, 1236: 
         1040: {'ta': ['wh_shield_ta']}, 92: {'ca': ['at_shield_stun_ca'], 'ta': ['at_shield_stun_ta']}, 28: {'ca': ['ph_hate_ca'], 'ta': ['ph_hate_ta']}, 18: {'ca': ['ph_hate_ca'], 'ta': ['ph_hate_ta']}, 82: {'ca': ['mo_majesty_ca'], 'ta': ['mo_majesty_ta']},
         110: {'ca': ['mo_ultimate_defence_ca'], 'ta': ['mo_ultimate_defence_ta']}, 45: {'ca': ['wh_heal_ca'], 'ta': ['wh_heal_ta']}, 58: {'ca': ['wh_sec_heal_ca'], 'ta': ['wh_greater_heal_ta']},      # Elemental Heal: o skillgrp aponta para o efeito do Greater Heal (skill.wh.1217)
         262: {'ca': ['wh_sec_heal_ca'], 'ta': ['wh_greater_heal_ta']},
-        112: {'ca': ['mo_war_cry_ca'], 'ta': ['mo_war_cry_ta']}, 91: {'ca': ['mo_war_cry_ca'], 'ta': ['mo_war_cry_ta']}, 77: {'ca': ['mo_war_cry_ca'], 'ta': ['mo_war_cry_ta']}, 123: {'ca': ['mo_war_cry_ca'], 'ta': ['mo_war_cry_ta']}, 223: {'ca': ['at_sting_ca', 'at_sting_cs'], 'ta': ['at_sting_ta']}, 1068: {'ta': ['su_might_ta']}, 1016: {'ta': ['wh_resurrection_ta']}, 3: {'ca': ['at_power_strike_cs']}, 16: {'ca': ['at_mortal_blow_ca', 'at_mortal_blow_cs']}}
+        112: {'ca': ['mo_war_cry_ca'], 'ta': ['mo_war_cry_ta']}, 91: {'ca': ['mo_war_cry_ca'], 'ta': ['mo_war_cry_ta']}, 77: {'ca': ['mo_war_cry_ca'], 'ta': ['mo_war_cry_ta']}, 223: {'ca': ['at_sting_ca', 'at_sting_cs'], 'ta': ['at_sting_ta']}, 1068: {'ta': ['su_might_ta']}, 1016: {'ta': ['wh_resurrection_ta']}, 3: {'ca': ['at_power_strike_cs']}, 16: {'ca': ['at_mortal_blow_ca', 'at_mortal_blow_cs']}}
+# [29/11/2026 dono] O MAPA DE VERDADE vem do cliente (skillgrp.dat + animations/skill.usk), lido por tools/classes_l2/mapa_fx_cliente.py:
+# ele manda sobre a lista acima (que fica so para as skills sem visual ligado no cliente, ex.: Power Strike e Mortal Blow usam o efeito de mesmo nome).
+for _k, _v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fx_cliente.json'), encoding='utf8')).items():
+    FXL2[int(_k)] = {c: _v[c] for c in ('ca', 'fl', 'ta') if _v[c]}
 def poeFx(s, sid):
     f = FXL2.get(sid)
     if not f: return
     s['fxl2'] = {k: v for k, v in f.items()}
     if s.get('proj') and f.get('fl'): s['proj']['visual'] = 'l2:' + '+'.join(f['fl']) + '|' + '+'.join(f.get('ta', [])) + '|' + s['proj']['visual']
-    elif s.get('proj') and f.get('ta'): s['proj']['visual'] = 'l2:|' + '+'.join(f['ta']) + '|' + s['proj']['visual']      # o L2 nao tem nada voando: fica a esfera de antes e o alvo nativo
+    elif s.get('proj') and f.get('ta'): s['proj']['visual'] = 'l2:|' + '+'.join(f['ta']) + '|'      # o L2 nao tem nada voando (a magia acerta na hora): so o efeito no alvo, sem esfera inventada
     if s.get('suporte') and f.get('ta'): s['suporte']['fx'] = f['ta'][0]
 def sons(lista):     # som -> { "<som>_swing": [[arquivo, ganho, taxa, atraso]], "_hit": ..., "_boom": ... }
     o = {}

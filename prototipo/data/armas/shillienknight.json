@@ -278,7 +278,7 @@
         "speed": 17,
         "width": 1.1,
         "pierce": false,
-        "visual": "gelo",
+        "visual": "l2:|el_ice_bolt_ta|",
         "escala": 1.1
       },
       "golpe": {
@@ -287,7 +287,15 @@
       "fx": "conjura",
       "cores": "gelo",
       "som": "tk_fz",
-      "desc": "Congela o inimigo e reduz a velocidade dele na hora. Aqui: na mira (ate 18 m)."
+      "desc": "Congela o inimigo e reduz a velocidade dele na hora. Aqui: na mira (ate 18 m).",
+      "fxl2": {
+        "ca": [
+          "at_fatal_strike_ca"
+        ],
+        "ta": [
+          "el_ice_bolt_ta"
+        ]
+      }
     },
     {
       "name": "Life Leech",
@@ -549,7 +557,7 @@
         "dur": 30,
         "atk": 0,
         "def": 4.0,
-        "fx": "mo_ultimate_defence_ta"
+        "fx": "mo_ultimate_defence_ca"
       },
       "fx": "conjura",
       "cores": "cura",
@@ -557,9 +565,10 @@
       "desc": "Aumenta na hora a P. Def, a M. Def e a resistencia a remocao de buffs. Voce nao pode se mover enquanto durar. Aqui: em voce.",
       "fxl2": {
         "ca": [
-          "mo_ultimate_defence_ca"
+          "mo_ultimate_defence_cs"
         ],
         "ta": [
+          "mo_ultimate_defence_ca",
           "mo_ultimate_defence_ta"
         ]
       }

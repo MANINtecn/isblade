@@ -31,7 +31,7 @@ D = {
     1072: 'Faz os inimigos proximos dormirem na hora. Se o alvo ja estiver dormindo, nao tem efeito. Aqui: no ponto da mira (ate 15 m).',
     1147: 'Absorve HP. Aqui: na mira (ate 18 m).',
     1167: 'Ataque instantaneo de nuvem de veneno. Aqui: no ponto da mira (ate 15 m).',
-    1171: 'Lanca um anel de chamas em volta de si. Aqui: no ponto da mira (ate 18 m).',
+    1171: 'Lanca um anel de chamas em volta de si. Aqui: em volta de voce (6 m).',
     1172: 'Ataque magico de curto alcance. Aqui: a frente (4,5 m).',
     1175: 'Ataca o alvo com uma explosao de agua. Aqui: na mira (ate 22 m).',
     1177: 'Atinge o alvo com ventos violentos. Aqui: na mira.',

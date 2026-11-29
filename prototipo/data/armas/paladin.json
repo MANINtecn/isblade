@@ -219,7 +219,8 @@
       "desc": "Uma pancada brutal de escudo que atordoa o alvo. Enquanto durar, o alvo nao pode ser atordoado de novo. Exige escudo. Aqui: golpe a frente.",
       "fxl2": {
         "ca": [
-          "at_shield_stun_ca"
+          "at_shield_stun_ca",
+          "at_shield_stun_cs"
         ],
         "ta": [
           "at_shield_stun_ta"
@@ -532,7 +533,7 @@
         "dur": 30,
         "atk": 0,
         "def": 4.0,
-        "fx": "mo_ultimate_defence_ta"
+        "fx": "mo_ultimate_defence_ca"
       },
       "fx": "conjura",
       "cores": "cura",
@@ -540,9 +541,10 @@
       "desc": "Aumenta na hora a P. Def, a M. Def e a resistencia a remocao de buffs. Voce nao pode se mover enquanto durar. Aqui: em voce.",
       "fxl2": {
         "ca": [
-          "mo_ultimate_defence_ca"
+          "mo_ultimate_defence_cs"
         ],
         "ta": [
+          "mo_ultimate_defence_ca",
           "mo_ultimate_defence_ta"
         ]
       }
