@@ -17,7 +17,7 @@
   var FOGO = [[0.75, 0.12, 0.02], [1.0, 0.93, 0.62]], AURA = [[0.42, 0.12, 0.85], [0.92, 0.88, 1.0]], VENTO = [[0.35, 0.5, 0.75], [1.0, 1.0, 1.0]], FLASH = [[0.05, 0.5, 0.55], [0.85, 1.0, 1.0]];
   /* paletas dos outros magos do L2 (28/11: Spellsinger = agua/gelo, Spellhowler = vento/sombra, Bishop = luz de cura) */
   var P = { fogo: FOGO, aura: AURA, vento: VENTO, flash: FLASH, agua: [[0.03, 0.22, 0.8], [0.7, 0.93, 1.0]], gelo: [[0.25, 0.55, 0.9], [0.95, 1.0, 1.0]], sol: [[1.0, 0.55, 0.08], [1.0, 1.0, 0.85]],
-    ventoverde: [[0.12, 0.5, 0.25], [0.85, 1.0, 0.85]], sombra: [[0.3, 0.04, 0.42], [0.9, 0.62, 1.0]], sangue: [[0.55, 0.02, 0.05], [1.0, 0.55, 0.55]], veneno: [[0.18, 0.45, 0.04], [0.8, 1.0, 0.45]], cura: [[0.45, 0.55, 0.12], [1.0, 1.0, 0.75]] };
+    ventoverde: [[0.12, 0.5, 0.25], [0.85, 1.0, 0.85]], ventoazul: [[0.1, 0.3, 0.95], [0.8, 0.93, 1.0]],      /* vento do L2 (Wind Strike, Twister, Hurricane): azul e branco */ sombra: [[0.3, 0.04, 0.42], [0.9, 0.62, 1.0]], sangue: [[0.55, 0.02, 0.05], [1.0, 0.55, 0.55]], veneno: [[0.18, 0.45, 0.04], [0.8, 1.0, 0.45]], cura: [[0.45, 0.55, 0.12], [1.0, 1.0, 0.75]] };
   E.P = P;      /* VENTO = Aura Flare (icone branco-azulado), FLASH = Aura Flash (icone turquesa) */
 
   E.init = function(THREE_, cena_){
@@ -131,7 +131,7 @@
   };
 
   /* ---------- ORBES (projeteis dos magos): esfera com chamas do L2 tingidas pela paleta; no acerto explode (ou sobe uma coluna) na mesma cor ---------- */
-  var ORBES = { energy_bolt: { c: 'sol', t: 0.8 }, hydro: { c: 'agua', t: 1.2, col: 1 }, gelo: { c: 'gelo', t: 1.0 }, sol: { c: 'sol', t: 1.5, col: 1 }, wind: { c: 'ventoverde', t: 0.9 },
+  var ORBES = { energy_bolt: { c: 'sol', t: 0.8 }, hydro: { c: 'agua', t: 1.2, col: 1 }, gelo: { c: 'gelo', t: 1.0 }, sol: { c: 'sol', t: 1.5, col: 1 }, wind: { c: 'ventoazul', t: 0.9 },
     sombra: { c: 'sombra', t: 1.5, col: 1 }, sangue: { c: 'sangue', t: 1.1 }, ventania: { c: 'ventoverde', t: 1.3 } };
   function orbe(escala, o){
     var cores = P[o.c], L = [], i; clarao(L, 0, 1.0 * o.t, 0, 0.2); L[0].g = 1;
@@ -141,7 +141,7 @@
       impacto: function(p){ if(o.col) coluna(p.x, p.z, 0, 1.1 * o.t, cores); else explosao(p.x, 1.0, p.z, 0.6 * o.t, cores); },
       dispose: function(){ solta(raiz); me.geometry.dispose(); me.material.dispose(); } };
   }
-  var DISCOS = { aqua_swirl: 'agua', hurricane: 'ventoverde', twister: 'ventoverde' };
+  var DISCOS = { aqua_swirl: 'agua', hurricane: 'ventoazul', twister: 'ventoazul' };
   /* ---------- SLEEP: esfera de sono lilas-azulada, lenta; no acerto, nuvenzinha de sono ---------- */
   E.criarSono = function(escala){
     var L = [], i; clarao(L, 0, 0.9, 0, 0.25); L[0].g = 1;

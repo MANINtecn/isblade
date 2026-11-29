@@ -21,7 +21,7 @@
     "tipo": "proj",
     "dmg": 18,
     "range": 18.0,
-    "css": "#b8ffc8",
+    "css": "#a8d4ff",
     "som": "sh_b",
     "proj": {
       "speed": 18,
@@ -167,7 +167,7 @@
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
-      "css": "#7dffa0",
+      "css": "#7db8ff",
       "iconPng": "skill1239",
       "l2": {
         "id": 1239,
@@ -198,7 +198,7 @@
         "e": "leve"
       },
       "fx": "conjura",
-      "cores": "ventoverde",
+      "cores": "ventoazul",
       "som": "sh1",
       "desc": "Furacao girando na mira (ate 27 m).",
       "fxl2": {
@@ -266,7 +266,7 @@
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
-      "css": "#a8ffbe",
+      "css": "#a8d4ff",
       "iconPng": "skill1178",
       "l2": {
         "id": 1178,
@@ -306,7 +306,7 @@
         "escala": 0.9
       },
       "fx": "conjura",
-      "cores": "ventoverde",
+      "cores": "ventoazul",
       "som": "sh3",
       "desc": "Redemoinho de vento rapido na mira (ate 22 m).",
       "fxl2": {

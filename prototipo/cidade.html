@@ -783,8 +783,8 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/mago_fx.js?v=4"></script>
 <script src="js/mago_fx2.js?v=1"></script>
 <script src="js/clerigo_fx.js?v=9"></script>
-<script src="js/l2fx.js?v=9"></script>
-<script src="js/elemental_fx.js?v=9"></script>
+<script src="js/l2fx.js?v=10"></script>
+<script src="js/elemental_fx.js?v=10"></script>
 <script src="js/guerreiro_fx.js?v=28"></script>
 <script src="js/l2_cache.js?v=1"></script>
 <script src="js/remote_vis.js?v=3"></script>
@@ -5971,7 +5971,7 @@ function livroNoRig(rig,on){
 function poderSkill(s){if(!s||!s.niveis||!s.niveis.length)return s?s.dmg:0;var L=S.lvl||1,p=s.niveis[0][1];s.niveis.forEach(function(n){if(L>=n[0])p=n[1];});return p;}/* [skills-l2] poder do nivel da skill que o personagem tem (como no L2) */
 function elementalBasicoIni(id){/* [elemental] Aura Bolt: cada golpe do combo dispara uma esfera de aura (data/armas/elemental.json -> basico) */
   var w=(DATA.armas[WPN]&&DATA.armas[WPN].basico)||null,an=S.anim;if(!w||!w.proj||!an)return;var nv=w.niveis[id]||{};
-  an.skill={name:w.name||'Aura Bolt',range:w.range,proj:w.proj,css:w.css||'#c9a6ff',pose:w.som||'e_b',half:.3};an.clerB=1;an.dmg=Math.round(an.dmg*(nv.mul||1));
+  an.skill={name:w.name||'Aura Bolt',range:w.range,proj:w.proj,css:w.css||'#c9a6ff',pose:w.som||'e_b',half:.3};an.clerB=1;an.dmg=(w.l2&&w.l2.niveis)?Math.round(poderSkill({niveis:w.l2.niveis})*(.92+Math.random()*.16)):Math.round(an.dmg*(nv.mul||1));/* [classes-l2] ataque padrao = magia do L2: poder do nivel (Wind Strike 12-21), nao o golpe do cajado */
 }
 function clerigoBasicoIni(id){/* Lamina de Luz: cada golpe do combo dispara uma lamina (data/armas/book.json -> basico) */
   var w=(DATA.armas.book&&DATA.armas.book.basico)||null,an=S.anim;if(!w||!an)return;var nv=w.niveis[id]||{};

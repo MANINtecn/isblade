@@ -142,10 +142,10 @@ classe('spellsinger', 'Spellsinger', 'elvenMystic', ['Elven Mystic', 'Elven Wiza
    ('sg3', 'aqua_swirl_cast', 'aqua_swirl_explosion', None), ('sg5', 'flame_strike_cast', None, 'flame_strike_explotion'), ('sg7', 'light_burst_cast', 'light_burst_shot', None)])
 
 classe('spellhowler', 'Spellhowler', 'darkMystic', ['Dark Mystic', 'Dark Wizard', 'Spellhowler'],
-  {'id': 1177, 'visual': 'wind', 'css': '#b8ffc8', 'som': 'sh_b'},
-  [(1239, 'proj', {'visual': 'hurricane', 'speed': 16, 'width': 1.4, 'escala': 1.2, 'css': '#7dffa0', 'golpe': {'e': 'leve'}, 'cores': 'ventoverde', 'som': 'sh1', 'desc': 'Furacao girando na mira (ate 27 m).'}),
+  {'id': 1177, 'visual': 'wind', 'css': '#a8d4ff', 'som': 'sh_b'},
+  [(1239, 'proj', {'visual': 'hurricane', 'speed': 16, 'width': 1.4, 'escala': 1.2, 'css': '#7db8ff', 'golpe': {'e': 'leve'}, 'cores': 'ventoazul', 'som': 'sh1', 'desc': 'Furacao girando na mira (ate 27 m).'}),
    (1234, 'proj', {'visual': 'sangue', 'speed': 17, 'css': '#ff5a6a', 'roubo': 0.4, 'cores': 'sangue', 'som': 'sh2', 'desc': 'Garra vampirica na mira (ate 27 m): rouba vida (40% do dano).'}),
-   (1178, 'proj', {'visual': 'twister', 'speed': 18, 'width': 1.1, 'escala': 0.9, 'css': '#a8ffbe', 'cores': 'ventoverde', 'som': 'sh3', 'desc': 'Redemoinho de vento rapido na mira (ate 22 m).'}),
+   (1178, 'proj', {'visual': 'twister', 'speed': 18, 'width': 1.1, 'escala': 0.9, 'css': '#a8d4ff', 'cores': 'ventoazul', 'som': 'sh3', 'desc': 'Redemoinho de vento rapido na mira (ate 22 m).'}),
    (1172, 'cone', {'fx': 'aura_burn', 'css': '#c9a6ff', 'golpe': {'e': 'leve'}, 'som': 'e_b', 'desc': 'Queimadura de aura curta a frente (4,5 m).'}),
    (1167, 'area', {'fx': 'poison_cloud', 'delay': 0.6, 'ticks': [0, 0.8, 1.6, 2.4], 'css': '#8fe05a', 'som': 'sh5', 'desc': 'Nuvem de veneno no ponto da mira (ate 15 m, raio 6 m): dano aos poucos.'}),
    (1069, 'proj', {'visual': 'sono', 'speed': 14, 'escala': 1.2, 'css': '#9fb4ff', 'sono': 2, 'cores': 'aura', 'som': 'e_s6', 'desc': 'Esfera de sono na mira (ate 18 m): o alvo dorme 2 s.'}),

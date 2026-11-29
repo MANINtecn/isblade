@@ -254,7 +254,7 @@ function fere(c, A, V, base, t, pid, tipo){
 let proxProj = 1;
 function criaProj(c, A, d, idx){
   const p = d.proj, dx = Math.sin(A.f), dz = Math.cos(A.f);
-  const pr = { basico: idx < 0, id: proxProj++, A, x: A.x + dx * 1.2, z: A.z + dz * 1.2, dx, dz, v: Math.max(4, Math.min(40, +p.speed || 12)), w: Math.max(.3, Math.min(4, +p.width || 1)), range: Math.max(2, Math.min(40, d.range || 12)), d: 0, dmg: d.dmg, pierce: !!p.pierce, hit: new Set(), tl: agora(), par: +p.paralisa || 0, zona: d.zona || null, cura: +d.cura || 0, passaAliado: !!p.passaAliado };
+  const pr = { basico: idx < 0 && !d.magia, id: proxProj++, A, x: A.x + dx * 1.2, z: A.z + dz * 1.2, dx, dz, v: Math.max(4, Math.min(40, +p.speed || 12)), w: Math.max(.3, Math.min(4, +p.width || 1)), range: Math.max(2, Math.min(40, d.range || 12)), d: 0, dmg: d.dmg, pierce: !!p.pierce, hit: new Set(), tl: agora(), par: +p.paralisa || 0, zona: d.zona || null, cura: +d.cura || 0, passaAliado: !!p.passaAliado };
   (c.proj = c.proj || []).push(pr); if(c.proj.length > 200) c.proj.shift();
   difunde(c, { t: 'proj', pid: pr.id, a: A.id, ar: A.arma, i: idx, x: r2(pr.x), z: r2(pr.z), dx: r2(dx), dz: r2(dz), v: pr.v, r: pr.range }, A);
 }
@@ -382,6 +382,7 @@ function ataque(c, A, m){
   if(!A.cd) A.cd = {};
   if(m.k === 'b' && BASICO[A.arma] && BASICO[A.arma].proj){                  /* [clerigo] ataque basico de projetil (Lamina de Luz): voa de verdade, cura aliado e fere inimigo */
     const mb = BASICO[A.arma]; if(!mb.niveis[m.id] || t - A.ultB < .22) return; A.ultB = t; if(typeof m.f === 'number') A.f = m.f;
+    if(mb.l2 && mb.l2.niveis){ criaProj(c, A, { dmg: Math.round(poderL2(mb.l2, A) * (1 + tiro(A))), range: mb.range, proj: mb.proj, magia: true }, -1); return; }      /* [classes-l2] ataque padrao = magia do L2 (Wind Strike, Aura Bolt...): dano pela formula da skill com o poder do nivel, nao pelo golpe da arma */
     criaProj(c, A, { dmg: Math.round(mb.dmg * (1 + tiro(A))), range: mb.range, proj: mb.proj, cura: mb.cura }, -1); return;
   }
   if(m.k === 'b' && BASICO[A.arma]){ ataqueMira(c, A, m, t); return; }

@@ -52,7 +52,7 @@
   /* ---------- materiais ---------- */
   var VS = 'attribute vec3 iP; attribute vec4 iC; attribute vec4 iS; attribute vec3 iD; varying vec2 vUv; varying vec4 vC; varying float vF; uniform vec2 uSub; uniform float uDir; uniform vec3 uN;' +
     ' void main(){ vUv = uv; vC = iC; vF = iS.w; vec2 c = (uv - 0.5) * iS.xy; float s = sin(iS.z), co = cos(iS.z); c = vec2(c.x * co - c.y * s, c.x * s + c.y * co);' +
-    '  if(uDir > 3.5){ vec3 n = normalize(uN); vec3 a = abs(n.y) < 0.99 ? normalize(cross(n, vec3(0.0, 1.0, 0.0))) : vec3(1.0, 0.0, 0.0); vec3 b = cross(n, a); gl_Position = projectionMatrix * viewMatrix * vec4(iP + a * c.x + b * c.y, 1.0); return; }' +
+    '  if(uDir > 2.5){ vec3 n = (uDir < 3.5 && length(iD) > 1e-5) ? normalize(iD) : normalize(uN); vec3 a = abs(n.y) < 0.99 ? normalize(cross(n, vec3(0.0, 1.0, 0.0))) : vec3(1.0, 0.0, 0.0); vec3 b = cross(n, a); gl_Position = projectionMatrix * viewMatrix * vec4(iP + a * c.x + b * c.y, 1.0); return; }' +
     '  vec4 mv = viewMatrix * vec4(iP, 1.0);' +
     '  if(uDir > 0.5){ vec4 d = viewMatrix * vec4(iD, 0.0); vec2 dir = length(d.xy) > 1e-5 ? normalize(d.xy) : vec2(0.0, 1.0); vec2 lat = vec2(-dir.y, dir.x); mv.xy += lat * c.x + dir * c.y; }' +
     '  else mv.xy += c;' +
