@@ -728,7 +728,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 import * as THREE from './lib/vendor.js';
 window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [assets-web] troca a origem pela entrega (meshopt + WebP/KTX2); regras em REGRAS_ASSETS_WEB.md */
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
-import { Guardiao } from './js/guardiao.js?v=44';
+import { Guardiao } from './js/guardiao.js?v=45';
 import { Net } from './js/net.js?v=61';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
@@ -2762,7 +2762,8 @@ var CM={
 
 };
 
-function getClipConfig(pose){if(WPN==='sword'&&/^w_[sn][0-9]$/.test(pose)&&vrm&&vrm.wClips&&vrm.wClips[pose]&&vrm.clips&&vrm.clips[pose])return vrm.wClips[pose];if(WPN==='sword'&&vrm&&vrm.isL2&&vrm.clips){var _nb={sweep:'Atk01_2HS',thrust:'Atk02_2HS',spin:'Atk03_2HS'}[pose];if(_nb&&vrm.clips[_nb])return {c:_nb,sp:1.6,hit:.52,cut:.8,lg:0};}/* [basico-l2] ataque padrao do Guerreiro = golpes nativos do L2 (Atk01 > Atk02 > Atk03); hit = pico medido da ponta da espada *//* [guerreiro] clipe do Blender (so Humano M) */
+function clipeSkillL2(pose){if(!(L2ESC[WPN]||L2LUTA[WPN])||!/^e_s[1-9]$/.test(pose)||!vrm||!vrm.clips||!DATA.armas||!DATA.armas[WPN])return null;var s=DATA.armas[WPN].skills[+pose.slice(3)-1];if(!s)return null;var l=s.l2||{},esc=!!L2ESC[WPN],c;if(s.fx==='golpe')c=(l.id===92&&esc)?{c:'ShieldAtk_1HS',sp:1.6,hit:.528,cut:.709,lg:.6}:((!esc&&vrm.clips.SpAtk01_2HS)?{c:'SpAtk01_2HS',sp:1.2,hit:.64,cut:.9,lg:.6}:{c:'SpAtk01_1HS',sp:1.3,hit:.5,cut:.8,lg:.6});else c=l.alvo==='TARGET_ONE'?{c:'Magicshot',sp:1,hit:.445,cut:.58,lg:0}:{c:'MagicNotarget',sp:1,hit:.4,cut:.62,lg:0};return vrm.clips[c.c]?c:null;}/* [classes-l2] 29/11/2026 (dono): skills dos tanks e do Fighter com a animacao NATIVA do L2: Shield Stun = escudada, golpe = SpAtk01, magia com alvo = Magicshot, buff/aura = MagicNotarget (antes caiam no golpe generico e o corpo deitava no chao) */
+function getClipConfig(pose){var _cn=clipeSkillL2(pose);if(_cn)return _cn;if(WPN==='sword'&&/^w_[sn][0-9]$/.test(pose)&&vrm&&vrm.wClips&&vrm.wClips[pose]&&vrm.clips&&vrm.clips[pose])return vrm.wClips[pose];if(WPN==='sword'&&vrm&&vrm.isL2&&vrm.clips){var _nb={sweep:'Atk01_2HS',thrust:'Atk02_2HS',spin:'Atk03_2HS'}[pose];if(_nb&&vrm.clips[_nb])return {c:_nb,sp:1.6,hit:.52,cut:.8,lg:0};}/* [basico-l2] ataque padrao do Guerreiro = golpes nativos do L2 (Atk01 > Atk02 > Atk03); hit = pico medido da ponta da espada *//* [guerreiro] clipe do Blender (so Humano M) */
 
   /* >>> CLAUDE [guardiao] 2026-10-27 — clipes do Guardiao (Blender) */
   if(wpnEscudo()){var _gm=Guardiao.clipeConfig(pose,vrm);if(_gm)return _gm;}
@@ -2877,6 +2878,10 @@ function playerLoco(){
   } else if(S.walking){
 
     if(WPN === 'none' && vrm && vrm.isL2 && vrm.clips.run_hand) want = 'run_hand';
+
+    else if(L2ESC[WPN] && vrm && vrm.clips.Run_1HS) want = 'Run_1HS';/* [classes-l2] 29/11/2026 (dono): os 4 tanks nativos do L2 correm com a corrida NATIVA de espada e escudo (Run_1HS), sem passar pelo Guardiao */
+
+
 
     else if(WPN === 'shield' && vrm && Guardiao.clipeLoco(WPN,vrm,'run')) want = Guardiao.clipeLoco(WPN,vrm,'run');/* CLAUDE [guardiao]: corrida do descanso da propria raca */
 

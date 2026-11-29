@@ -169,13 +169,12 @@ export const Guardiao = (function(){
 
   /* [postura 23/11/2026] clipes NATIVOS do L2 de 1 mao (espada curta + escudo). O Humano M tem os 255 clipes do L2, mas os outros modelos (ex.: Humana F, so 51 clipes) vieram sem eles e o Guardiao caia nos
      clipes de DUAS maos (espada vertical/esticada, escudo nas costas). Aqui busca esses clipes no Humano M e os entrega a qualquer raca/sexo (so rotacoes + quadril na escala da raca, como o resto). */
-  var NATIVOS_1H = ['Wait_1HS', 'AtkWait_1HS', 'Run_1HS', 'Walk_1HS', 'Atk01_1HS', 'Atk02_1HS', 'Atk03_1HS', 'ShieldAtk_1HS'], natCache = null;
+  var NATIVOS_1H = ['Wait_1HS', 'AtkWait_1HS', 'Run_1HS', 'Walk_1HS', 'Atk01_1HS', 'Atk02_1HS', 'Atk03_1HS', 'ShieldAtk_1HS', 'SpAtk01_1HS', 'Magicshot', 'MagicNotarget'], natCache = null;      /* [classes-l2] + golpe e conjuracao nativos das skills dos tanks */
   G.anexarNativos = function(rig, THREE){
-    if(!rig || !rig.clips || rig.clips.AtkWait_1HS) return;                       /* ja tem (Humano M) */
+    if(!rig || !rig.clips || NATIVOS_1H.every(function(n){ return rig.clips[n]; })) return;                       /* ja tem (Humano M) */
     var loader = window.L2Cache ? window.L2Cache.loader() : (window._l2GltfLoader = window._l2GltfLoader || new THREE.GLTFLoader());
     natCache = natCache || nativosL2(THREE);
     natCache.then(function(all){
-      if(rig.clips.AtkWait_1HS) return;
       var pelvis = null, bip = null; rig.root.traverse(function(o){ if(o.name === 'Bip01_Pelvis') pelvis = o; else if(o.name === 'Bip01') bip = o; });
       var ky = 1; if(pelvis){ rig.root.updateMatrixWorld(true); var wp = new THREE.Vector3(); pelvis.getWorldPosition(wp); ky = Math.max(.5, Math.min(1.6, (wp.y / rig.root.scale.y) / 25.9)); }
       var n = 0;
