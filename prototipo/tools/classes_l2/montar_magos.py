@@ -59,13 +59,22 @@ def skill(A, sid, nome_pose, kind, extra):
     if kind == 'cura' and alvoL2 == 'TARGET_PARTY': kind = 'curagrupo'; s['cura'] = tabela[-1][1]; s['suporte'] = {'tipo': 'curagrupo', 'raio': round((rr or 1000) * K, 1)}; s['range'] = s['suporte']['raio']; s['l2']['curaNiveis'] = tabela
     if kind == 'curagrupo': assert alvoL2 == 'TARGET_PARTY', (sid, alvoL2)
     if kind == 'cura': assert alvoL2 in ('TARGET_ONE', 'TARGET_SELF'), (sid, alvoL2)
+    if kind == 'cura' and alvoL2 == 'TARGET_SELF': s['suporte']['alvo'] = 'eu'      # Divine Heal, Elemental Heal: so em si
     elif kind == 'buff':
-        dur = next((int(tm) for nm, tm in sk['efeitos'] if nm == 'Buff'), 1200); s['l2']['durBuff'] = dur      # o aCis do 300x tem 10800 s (personalizado); o Interlude original e 1200 s (20 min)
+        dur = next((int(tm) for nm, tm in sk['efeitos']), 1200); s['l2']['durBuff'] = dur      # Buff, ImobileBuff...      # o aCis do 300x tem 10800 s (personalizado); o Interlude original e 1200 s (20 min)
         alvo = 'grupo' if sk['set'].get('target') in ('TARGET_PARTY', 'TARGET_PARTY_MEMBER') else ('eu' if sk['set'].get('target') == 'TARGET_SELF' else 'um')
         if 'atk' not in extra: extra['atk'] = max(bonus(sk, 'pAtk', top), bonus(sk, 'mAtk', top))
         if 'def' not in extra: extra['def'] = max(bonus(sk, 'pDef', top), bonus(sk, 'mDef', top))
+        if not extra['def']:      # buff que SOMA defesa (Ultimate Defense: +1800 P.Def): proporcao sobre a defesa de um tank no Nv 40 do L2 (~450)
+            m_ = re.search(r'<add stat="pDef" val="([^"]+)"', sk['corpo'])
+            if m_: v_ = m_.group(1); v_ = sk['tab'][v_[1:]][min(top, len(sk['tab'][v_[1:]])) - 1] if v_.startswith('#') else v_; extra['def'] = round(float(v_) / 450, 2)
         s['suporte'] = {'tipo': 'buffl2', 'nome': sk['nome'], 'alvo': alvo, 'raio': round((rr or 1000) * K, 1), 'dur': min(dur, 1200), 'atk': extra.pop('atk', 0), 'def': extra.pop('def', 0)}
         if s['suporte']['alvo'] == 'um': s['range'] = round((cr or 400) * K, 1)
+    elif kind == 'provoca':      # Aggression / Aura of Hate do L2: os mobs perto passam a atacar o tank (o servidor manda: Mundo.taunt)
+        raio = round(((rr or 0) or (cr or 200)) * K, 1); s['suporte'] = {'tipo': 'provoca', 'raio': max(4, raio)}; s['range'] = s['suporte']['raio']; s['half'] = 3.14
+        if sk['set'].get('target') == 'TARGET_ONE': s['suporte']['um'] = True      # Aggression: so o mob da mira (TARGET_ONE do L2)
+        if sk['set'].get('target') == 'TARGET_ONE': s['suporte']['um'] = True      # Aggression: so o mob da mira (TARGET_ONE do L2)
+        if sk['set'].get('target') == 'TARGET_ONE': s['suporte']['um'] = True      # Aggression: so o mob da mira (TARGET_ONE do L2)
     elif kind == 'revive': s['suporte'] = {'tipo': 'revive', 'vida': 0.3, 'canal': 2, 'imune': 2}; s['cd'] = min(s['cd'], 120)
     if 'golpe' in extra: s['golpe'] = extra.pop('golpe')
     if 'sono' in extra: s['sono'] = extra.pop('sono'); s['golpe'] = {'e': 'stun', 't': s['sono']}; s['dmg'] = 5
@@ -85,7 +94,9 @@ FXL2 = {1235: {'ca': ['el_hydro_blast_ca'], 'ta': ['el_hydro_blast_ta']}, 1236: 
         1177: {'ca': ['el_wind_strike_ca'], 'fl': ['el_wind_strike_fl', 'el_wind_strike_pr'], 'ta': ['el_wind_strike_ta']}, 1167: {'ta': ['bl_poison_cloud_ta']},
         1217: {'ca': ['wh_sec_heal_ca'], 'ta': ['wh_greater_heal_ta']}, 1218: {'ca': ['wh_third_heal_ca'], 'ta': ['wh_greater_heal_ta']}, 1219: {'ca': ['wh_third_heal_ca'], 'ta': ['wh_greater_heal_ta']},
         1011: {'ca': ['wh_heal_ca'], 'ta': ['wh_heal_ta']}, 1015: {'ca': ['wh_heal_ca'], 'ta': ['wh_heal_ta']}, 1027: {'ca': ['wh_heal_ca'], 'ta': ['wh_heal_ta']},
-        1040: {'ta': ['wh_shield_ta']}, 1068: {'ta': ['su_might_ta']}, 1016: {'ta': ['wh_resurrection_ta']}, 3: {'ca': ['at_power_strike_cs']}, 16: {'ca': ['at_mortal_blow_ca', 'at_mortal_blow_cs']}}
+        1040: {'ta': ['wh_shield_ta']}, 92: {'ca': ['at_shield_stun_ca'], 'ta': ['at_shield_stun_ta']}, 28: {'ca': ['ph_hate_ca'], 'ta': ['ph_hate_ta']}, 18: {'ca': ['ph_hate_ca'], 'ta': ['ph_hate_ta']}, 82: {'ca': ['mo_majesty_ca'], 'ta': ['mo_majesty_ta']},
+        110: {'ca': ['mo_ultimate_defence_ca'], 'ta': ['mo_ultimate_defence_ta']}, 45: {'ca': ['wh_heal_ca'], 'ta': ['wh_heal_ta']}, 58: {'ca': ['wh_heal_ca'], 'ta': ['wh_heal_ta']}, 262: {'ca': ['wh_sec_heal_ca'], 'ta': ['wh_greater_heal_ta']},
+        112: {'ca': ['mo_war_cry_ca'], 'ta': ['mo_war_cry_ta']}, 91: {'ca': ['mo_war_cry_ca'], 'ta': ['mo_war_cry_ta']}, 77: {'ca': ['mo_war_cry_ca'], 'ta': ['mo_war_cry_ta']}, 123: {'ca': ['mo_war_cry_ca'], 'ta': ['mo_war_cry_ta']}, 223: {'ca': ['at_sting_ca', 'at_sting_cs'], 'ta': ['at_sting_ta']}, 1068: {'ta': ['su_might_ta']}, 1016: {'ta': ['wh_resurrection_ta']}, 3: {'ca': ['at_power_strike_cs']}, 16: {'ca': ['at_mortal_blow_ca', 'at_mortal_blow_cs']}}
 def poeFx(s, sid):
     f = FXL2.get(sid)
     if not f: return
@@ -180,3 +191,32 @@ classe('l2fighter', 'Fighter', 'humanFighter,darkFighter,orcFighter', ['Human Fi
   'Classe base de guerreiro (Nv 1-19). No Nv 20 escolhe o tank (Paladin, Dark Avenger, Temple Knight, Shillien Knight - em breve).',
   [('fg1', 'power_strike_cast', 'power_strike_shot', None), ('fg2', None, 'mortal_blow_shot', None), ('fg3', 'iron_punch_cast', 'iron_punch_shot', None), ('fg4', 'drain_energy_cast', 'drain_energy_shot', None),
    ('bp5', 'shield_cast', 'shield_shot', None), ('bp6', 'might_cast', 'might_shot', None)], real=True)
+
+# ---- TANKS (dono 28/11/2026): Fighter escolhe no Nv 20; cada um com a sua identidade, skills do L2 ate o Nv 40 (Knight 20-39 + classe final 40) ----
+SONS_TANK = [('tk_stun', 'shieldstun_cast', 'shieldstun_shot', None), ('tk_hate', 'hate_cast', 'hate_shot', None), ('tk_maj', 'majesty_cast', 'majesty_shot', None), ('tk_ud', 'defence_cast', 'defence_shot', None),
+             ('bp1', 'heal_cast', 'heal_shot', None), ('bp2', 'greater_heal_cast', 'greater_heal_shot', None), ('fg4', 'drain_energy_cast', 'drain_energy_shot', None), ('tk_wc', 'war_cry_cast', 'war_cry_shot', None),
+             ('fg1', 'power_strike_cast', 'power_strike_shot', None), ('tk_fz', 'chill_flame_cast', 'chill_flame_explosion', None), ('tk_ll', None, 'life_leech_shot', None)]
+STUN = (92, 'melee', {'fx': 'golpe', 'css': '#9fd0ff', 'sono': 2, 'som': 'tk_stun', 'desc': 'Shield Stun: golpe de escudo que atordoa o alvo (2 s).'})
+AGR = (28, 'provoca', {'fx': 'conjura', 'cores': 'fogo', 'css': '#ff7a5a', 'som': 'tk_hate', 'desc': 'Aggression: os inimigos perto passam a atacar voce.'})
+HATE = (18, 'provoca', {'fx': 'conjura', 'cores': 'fogo', 'css': '#ff5a3a', 'som': 'tk_hate', 'desc': 'Aura of Hate: todos os inimigos em volta (6 m) passam a atacar voce.'})
+MAJ = (82, 'buff', {'fx': 'conjura', 'cores': 'cura', 'css': '#ffe08a', 'som': 'tk_maj', 'desc': 'Majesty: mais defesa em voce (5 min).'})
+UD = (110, 'buff', {'fx': 'conjura', 'cores': 'cura', 'css': '#d8e8ff', 'som': 'tk_ud', 'desc': 'Ultimate Defense: defesa enorme por 30 s (recarga longa, como no L2).'})
+DRAIN = (70, 'proj', {'visual': 'sangue', 'speed': 17, 'css': '#ff5a6a', 'roubo': 0.4, 'cores': 'sangue', 'som': 'fg4', 'desc': 'Drain Health: rouba vida do alvo na mira (ate 18 m).'})
+classe('paladin', 'Paladin', 'humanFighter', ['Human Fighter', 'Knight', 'Paladin'], None,
+  [STUN, AGR, HATE, (45, 'cura', {'fx': 'conjura', 'cores': 'cura', 'css': '#9dff9a', 'som': 'bp1', 'desc': 'Divine Heal: cura voce.'}),
+   (262, 'cura', {'fx': 'conjura', 'cores': 'cura', 'css': '#c8ff8a', 'som': 'bp2', 'desc': 'Holy Blessing: cura o aliado da mira (ate 18 m) ou voce.'}), MAJ, UD],
+  'Tank humano da luz: atordoa, segura o aggro e cura.', SONS_TANK)
+classe('darkavenger', 'Dark Avenger', 'humanFighter', ['Human Fighter', 'Knight', 'Dark Avenger'], None,
+  [STUN, AGR, HATE, DRAIN, (45, 'cura', {'fx': 'conjura', 'cores': 'cura', 'css': '#9dff9a', 'som': 'bp1', 'desc': 'Divine Heal: cura voce.'}), MAJ, UD],
+  'Tank humano das trevas: atordoa, segura o aggro e rouba vida.', SONS_TANK)
+classe('templeknight', 'Temple Knight', 'elvenFighter', ['Elf Fighter', 'Elf Knight', 'Temple Knight'], None,
+  [AGR, HATE, (58, 'cura', {'fx': 'conjura', 'cores': 'cura', 'css': '#9dff9a', 'som': 'bp1', 'desc': 'Elemental Heal: cura voce.'}),
+   (91, 'buff', {'fx': 'conjura', 'cores': 'cura', 'css': '#a8d8ff', 'som': 'tk_wc', 'desc': 'Defense Aura: mais defesa em voce.'}), (77, 'buff', {'fx': 'conjura', 'cores': 'fogo', 'css': '#ffb08a', 'som': 'tk_wc', 'desc': 'Attack Aura: mais ataque em voce.'}),
+   (123, 'buff', {'fx': 'conjura', 'cores': 'aura', 'css': '#c9a6ff', 'som': 'tk_wc', 'desc': 'Spirit Barrier: mais defesa magica em voce.'}), UD],
+  'Tank elfo: segura o aggro, se cura e se protege.', SONS_TANK)
+classe('shillienknight', 'Shillien Knight', 'darkFighter', ['Dark Fighter', 'Palus Knight', 'Shillien Knight'], None,
+  [(223, 'melee', {'fx': 'golpe', 'css': '#d08aff', 'golpe': {'e': 'leve'}, 'som': 'fg1', 'desc': 'Sting: golpe certeiro a frente.'}),
+   (105, 'proj', {'visual': 'gelo', 'speed': 17, 'css': '#b4e6ff', 'golpe': {'e': 'leve'}, 'cores': 'gelo', 'som': 'tk_fz', 'desc': 'Freezing Strike: golpe de gelo na mira (ate 18 m).'}),
+   (289, 'proj', {'visual': 'sangue', 'speed': 17, 'css': '#ff5a8a', 'roubo': 0.4, 'cores': 'sangue', 'som': 'tk_ll', 'desc': 'Life Leech: rouba vida do alvo na mira (ate 18 m).'}),
+   DRAIN, AGR, HATE, UD],
+  'Tank dark elf: rouba vida, gela e segura o aggro.', SONS_TANK)

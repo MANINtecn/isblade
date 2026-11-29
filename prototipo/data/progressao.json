@@ -247,6 +247,94 @@
       },
       "principal": "for",
       "danoAttr": "for"
+    },
+    "paladin": {
+      "nome": "Paladin",
+      "arma": "paladin",
+      "armaNome": "Espada e escudo",
+      "disponivel": true,
+      "teste": "28/11/2026: tank do L2 ate o Nv 40 (data/armas/paladin.json, gerado por tools/classes_l2/montar_magos.py).",
+      "papel": "Tank do L2.",
+      "inicial": {
+        "for": 16,
+        "int": 4,
+        "agi": 8,
+        "vit": 18
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "vit",
+      "danoAttr": "for"
+    },
+    "darkavenger": {
+      "nome": "Dark Avenger",
+      "arma": "darkavenger",
+      "armaNome": "Espada e escudo",
+      "disponivel": true,
+      "teste": "28/11/2026: tank do L2 ate o Nv 40 (data/armas/darkavenger.json, gerado por tools/classes_l2/montar_magos.py).",
+      "papel": "Tank do L2.",
+      "inicial": {
+        "for": 17,
+        "int": 4,
+        "agi": 8,
+        "vit": 17
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "vit",
+      "danoAttr": "for"
+    },
+    "templeknight": {
+      "nome": "Temple Knight",
+      "arma": "templeknight",
+      "armaNome": "Espada e escudo",
+      "disponivel": true,
+      "teste": "28/11/2026: tank do L2 ate o Nv 40 (data/armas/templeknight.json, gerado por tools/classes_l2/montar_magos.py).",
+      "papel": "Tank do L2.",
+      "inicial": {
+        "for": 15,
+        "int": 5,
+        "agi": 10,
+        "vit": 16
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "vit",
+      "danoAttr": "for"
+    },
+    "shillienknight": {
+      "nome": "Shillien Knight",
+      "arma": "shillienknight",
+      "armaNome": "Espada e escudo",
+      "disponivel": true,
+      "teste": "28/11/2026: tank do L2 ate o Nv 40 (data/armas/shillienknight.json, gerado por tools/classes_l2/montar_magos.py).",
+      "papel": "Tank do L2.",
+      "inicial": {
+        "for": 16,
+        "int": 5,
+        "agi": 11,
+        "vit": 15
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "vit",
+      "danoAttr": "for"
     }
   },
   "skillsNivel": {

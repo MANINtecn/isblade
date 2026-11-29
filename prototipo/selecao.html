@@ -1258,7 +1258,7 @@ function updateHeroCard(){
   if(c.weapon === 'swordshield' || c.weapon === 'shield' || c.classe === 'guardiao') wLabel = '🛡️ Guardião · Espada & Escudo';
   else if(c.weapon === 'staff') wLabel = '🔮 Mago · Cajado';
   else if(c.weapon === 'book') wLabel = '✝️ Clérigo · Cajado Sagrado';
-  var _l2 = { elemental: '🔥 Sorcerer', spellsinger: '💧 Spellsinger', spellhowler: '🌪️ Spellhowler', bishop: '✨ Bishop', l2mystic: '🔮 Mystic', l2fighter: '⚔️ Fighter' }; if(_l2[c.classe]) wLabel = _l2[c.classe] + ' · Cajado (teste)';/* [classes-l2] */
+  var _l2 = { elemental: '🔥 Sorcerer', spellsinger: '💧 Spellsinger', spellhowler: '🌪️ Spellhowler', bishop: '✨ Bishop', l2mystic: '🔮 Mystic', l2fighter: '⚔️ Fighter', paladin: '🛡️ Paladin', darkavenger: '🛡️ Dark Avenger', templeknight: '🛡️ Temple Knight', shillienknight: '🛡️ Shillien Knight' }; if(_l2[c.classe] && /^(paladin|darkavenger|templeknight|shillienknight)$/.test(c.classe)) wLabel = _l2[c.classe] + ' · Espada e escudo (teste)'; if(_l2[c.classe]) wLabel = _l2[c.classe] + ' · Cajado (teste)';/* [classes-l2] */
   var elW = document.getElementById('gearWeapon'); if(elW) elW.textContent = wLabel;
 
   var sLabel = (c.charType === 'imperial' || c.set === 'imperial') ? '👑 Imperial Crusader S-Grade' : '🛡️ Traje Trainee de Iniciante';
@@ -1329,7 +1329,7 @@ window.enterGame = function(){
   localStorage.setItem('isblade.player_name', c.name);
   localStorage.setItem('isblade.char_type', c.charType || c.race);
   localStorage.setItem('isblade.char_race', c.race);
-  localStorage.setItem('isblade.weapon', /^(elemental|spellsinger|spellhowler|bishop|l2mystic|l2fighter)$/.test(c.classe) ? c.classe : (c.weapon === 'swordshield' || c.weapon === 'shield') ? 'shield' : (c.weapon === 'staff' ? 'staff' : (c.weapon === 'book' ? 'book' : 'sword'))/* classe */);
+  localStorage.setItem('isblade.weapon', /^(elemental|spellsinger|spellhowler|bishop|l2mystic|l2fighter|paladin|darkavenger|templeknight|shillienknight)$/.test(c.classe) ? c.classe : (c.weapon === 'swordshield' || c.weapon === 'shield') ? 'shield' : (c.weapon === 'staff' ? 'staff' : (c.weapon === 'book' ? 'book' : 'sword'))/* classe */);
   localStorage.setItem('isblade.hair_style', c.hairStyle || 'both');
   localStorage.setItem('isblade.hair_color', c.hairColor || '#ffffff');
 

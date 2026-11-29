@@ -343,12 +343,21 @@
         "raio": 30.0,
         "dur": 1200,
         "atk": 0,
-        "def": 0.08
+        "def": 0.08,
+        "fx": "mo_war_cry_ta"
       },
       "fx": "conjura",
       "cores": "cura",
       "som": "bp5",
-      "desc": "Defense Aura (Dark Elf): mais defesa em voce."
+      "desc": "Defense Aura (Dark Elf): mais defesa em voce.",
+      "fxl2": {
+        "ca": [
+          "mo_war_cry_ca"
+        ],
+        "ta": [
+          "mo_war_cry_ta"
+        ]
+      }
     },
     {
       "name": "Attack Aura",
@@ -384,12 +393,21 @@
         "raio": 30.0,
         "dur": 1200,
         "atk": 0.08,
-        "def": 0
+        "def": 0,
+        "fx": "mo_war_cry_ta"
       },
       "fx": "conjura",
       "cores": "fogo",
       "som": "bp6",
-      "desc": "Attack Aura (Dark Elf): mais ataque em voce."
+      "desc": "Attack Aura (Dark Elf): mais ataque em voce.",
+      "fxl2": {
+        "ca": [
+          "mo_war_cry_ca"
+        ],
+        "ta": [
+          "mo_war_cry_ta"
+        ]
+      }
     }
   ]
 }

@@ -399,6 +399,10 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--l2-bg); 
         <div class="opt-card" id="cls-clerico" onclick="selectClasse('clerico')"><span class="opt-name">Cl&eacute;rigo</span><span class="opt-sub">Cajado &middot; cura</span></div>
         <div class="opt-card" id="cls-l2fighter" onclick="selectClasse('l2fighter')"><span class="opt-name">Fighter</span><span class="opt-sub">L2 &middot; tank no Nv 20</span></div>
         <div class="opt-card" id="cls-l2mystic" onclick="selectClasse('l2mystic')"><span class="opt-name">Mystic</span><span class="opt-sub">L2 &middot; mago no Nv 20</span></div>
+        <div class="opt-card" id="cls-paladin" onclick="selectClasse('paladin')"><span class="opt-name">Paladin</span><span class="opt-sub">L2 tank &middot; teste (admin)</span></div>
+        <div class="opt-card" id="cls-darkavenger" onclick="selectClasse('darkavenger')"><span class="opt-name">Dark Avenger</span><span class="opt-sub">L2 tank &middot; teste (admin)</span></div>
+        <div class="opt-card" id="cls-templeknight" onclick="selectClasse('templeknight')"><span class="opt-name">Temple Knight</span><span class="opt-sub">L2 tank &middot; teste (admin)</span></div>
+        <div class="opt-card" id="cls-shillienknight" onclick="selectClasse('shillienknight')"><span class="opt-name">Shillien Knight</span><span class="opt-sub">L2 tank &middot; teste (admin)</span></div>
         <div class="opt-card" id="cls-elemental" onclick="selectClasse('elemental')"><span class="opt-name">Sorcerer</span><span class="opt-sub">L2 &middot; teste (admin)</span></div>
         <div class="opt-card" id="cls-spellsinger" onclick="selectClasse('spellsinger')"><span class="opt-name">Spellsinger</span><span class="opt-sub">L2 &middot; teste (admin)</span></div>
         <div class="opt-card" id="cls-spellhowler" onclick="selectClasse('spellhowler')"><span class="opt-name">Spellhowler</span><span class="opt-sub">L2 &middot; teste (admin)</span></div>
@@ -1116,7 +1120,11 @@ var CLASSES = {
   spellhowler: { nome: 'Spellhowler', wpn: 'staff', save: 'spellhowler', papel: 'Classe teste: o Spellhowler do L2 (vento e sombra) com as skills nativas ate o Nv 40, sem target, na mira. So contas admin.' },
   bishop:      { nome: 'Bishop', wpn: 'staff', save: 'bishop', papel: 'Classe teste: o Bishop do L2 (cura, buffs e ressurreicao) ate o Nv 40. So contas admin.' },
   l2fighter: { nome: 'Fighter', wpn: 'sword', save: 'l2fighter', papel: 'Lineage 2: comeca como Fighter (skills do L2) e no Nv 20 escolhe o tank (Paladin, Dark Avenger, Temple Knight, Shillien Knight). Qualquer raca.' },
-  l2mystic:  { nome: 'Mystic', wpn: 'staff', save: 'l2mystic', papel: 'Lineage 2: comeca como Mystic (skills do L2) e no Nv 20 escolhe Sorcerer, Spellsinger, Spellhowler ou Bishop. Qualquer raca.' }/* [classes-l2] 28/11/2026 */
+  l2mystic:  { nome: 'Mystic', wpn: 'staff', save: 'l2mystic', papel: 'Lineage 2: comeca como Mystic (skills do L2) e no Nv 20 escolhe Sorcerer, Spellsinger, Spellhowler ou Bishop. Qualquer raca.' },
+  paladin: { nome: 'Paladin', wpn: 'shield', save: 'paladin', papel: 'Classe teste: o Paladin do L2 (tank) com as skills nativas ate o Nv 40. So contas admin.' },
+  darkavenger: { nome: 'Dark Avenger', wpn: 'shield', save: 'darkavenger', papel: 'Classe teste: o Dark Avenger do L2 (tank) com as skills nativas ate o Nv 40. So contas admin.' },
+  templeknight: { nome: 'Temple Knight', wpn: 'shield', save: 'templeknight', papel: 'Classe teste: o Temple Knight do L2 (tank) com as skills nativas ate o Nv 40. So contas admin.' },
+  shillienknight: { nome: 'Shillien Knight', wpn: 'shield', save: 'shillienknight', papel: 'Classe teste: o Shillien Knight do L2 (tank) com as skills nativas ate o Nv 40. So contas admin.' }/* [classes-l2] 28/11/2026 */
 };
 var currentClasse = 'guerreiro';
 window.selectClasse = function(id){

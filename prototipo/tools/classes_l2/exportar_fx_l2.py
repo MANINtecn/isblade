@@ -177,6 +177,7 @@ MAN = {}
 for f in glob.glob(os.path.join(SAIDA, '*.png')) + glob.glob(os.path.join(SAIDA, '*.jpg')):
     n, ext = os.path.splitext(os.path.basename(f))
     if n in MAN: continue
+    if ext == '.jpg': MAN[n] = 'jpg'; continue      # ja convertida antes: nao regravar (evita mexer no arquivo a cada exportacao)
     im = Image.open(f); w, h = im.size; k = min(1, 512 / max(w, h))
     if k < 1: im = im.resize((max(1, int(w * k)), max(1, int(h * k))), Image.LANCZOS)
     alfa = im.mode in ('RGBA', 'LA') and im.getchannel('A').getextrema()[0] < 250

@@ -783,7 +783,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/mago_fx.js?v=4"></script>
 <script src="js/mago_fx2.js?v=1"></script>
 <script src="js/clerigo_fx.js?v=9"></script>
-<script src="js/l2fx.js?v=7"></script>
+<script src="js/l2fx.js?v=9"></script>
 <script src="js/elemental_fx.js?v=9"></script>
 <script src="js/guerreiro_fx.js?v=28"></script>
 <script src="js/l2_cache.js?v=1"></script>
@@ -1288,8 +1288,8 @@ window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [
 
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 
-import { Guardiao } from './js/guardiao.js?v=43';
-import { Net } from './js/net.js?v=64';
+import { Guardiao } from './js/guardiao.js?v=44';
+import { Net } from './js/net.js?v=65';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -5234,7 +5234,7 @@ function getPlayerIdleClip(){
   if(vrm&&vrm.isL2){
     if(WPN==='none'||WPN==='staff'||WPN==='book'||L2CLS[WPN])return (vrm.clips['idle_hand'] ? 'idle_hand' : 'idle');
     /* >>> CLAUDE [guardiao] 2026-10-27 — parado do Guardiao: descanso (escudo de lado) ou guarda de combate */
-    if(WPN==='shield'){var _gc=Guardiao.clipeLoco(WPN,vrm,'idle');if(_gc&&vrm.clips[_gc])return _gc;return 'idle';}
+    if(wpnEscudo()){var _gc=Guardiao.clipeLoco('shield',vrm,'idle');if(_gc&&vrm.clips[_gc])return _gc;return 'idle';}
     /* <<< CLAUDE [guardiao] */
     return 'idle';
   }
@@ -5936,13 +5936,15 @@ var FORCE_READY=/[?&]ready=1/.test(location.search);
 /* >>> CLAUDE [clerigo] 10/11/2026: Livro Astral (arma do Clerigo) na mao esquerda: desenho de js/clerigo_fx.js; o livro fica em pe e aberto para a frente no osso do escudo */
 function wpnCaster(){return WPN==='staff'||WPN==='book'||!!L2CLS[WPN];}
 function souClerigo(){if(S&&S.classe==='clerico')return true;try{return localStorage.getItem('isblade.weapon')==='book';}catch(_){return false;}}
-var L2CLS={elemental:1,spellsinger:1,spellhowler:1,bishop:1,l2mystic:1},L2LUTA={l2fighter:1};/* [classes-l2] L2LUTA = classes do L2 corpo a corpo (espada) *//* [classes-l2] classes do L2 com as skills nativas (id da classe = id das skills em data/armas) */
+var L2CLS={elemental:1,spellsinger:1,spellhowler:1,bishop:1,l2mystic:1},L2LUTA={l2fighter:1},L2ESC={paladin:1,darkavenger:1,templeknight:1,shillienknight:1};/* [classes-l2] L2ESC = tanks do L2 (espada e escudo, animacoes do Guardiao) *//* [classes-l2] L2LUTA = classes do L2 corpo a corpo (espada) *//* [classes-l2] classes do L2 com as skills nativas (id da classe = id das skills em data/armas) */
 function classeL2(){var c=S&&S.classe;if(c&&L2CLS[c])return c;try{var w=localStorage.getItem('isblade.weapon');if(L2CLS[w])return w;}catch(_){}return null;}
 function souElemental(){return !!classeL2();}
 function classeLuta(){var c=S&&S.classe;if(c&&L2LUTA[c])return c;try{var w=localStorage.getItem('isblade.weapon');if(L2LUTA[w])return w;}catch(_){}return null;}
+function classeEsc(){var c=S&&S.classe;if(c&&L2ESC[c])return c;try{var w=localStorage.getItem('isblade.weapon');if(L2ESC[w])return w;}catch(_){}return null;}
+function wpnEscudo(){return WPN==='shield'||!!L2ESC[WPN];}
 /* [classes-l2] 28/11/2026 (dono): classe base do L2 (Fighter/Mystic, Nv 1-19); no Nv 20 o jogador escolhe a classe final. O servidor valida (t:'classe') e devolve o prog; a pagina recarrega com a classe nova. */
 var RAMOS_L2={l2mystic:[['elemental','Sorcerer','Fogo: Prominence, Blazing Circle, Aura Flare...'],['spellsinger','Spellsinger','Agua: Hydro Blast, Frost Bolt, Aqua Swirl...'],['spellhowler','Spellhowler','Vento e sombra: Hurricane, Vampiric Claw, Twister...'],['bishop','Bishop','Cura: Greater Heal, Group Heal, Shield, Might, Resurrection']],
-  l2fighter:[['','Paladin','Tank (em breve)'],['','Dark Avenger','Tank (em breve)'],['','Temple Knight','Tank (em breve)'],['','Shillien Knight','Tank (em breve)']]};
+  l2fighter:[['paladin','Paladin','Tank da luz: Shield Stun, Aggression, Aura of Hate, Holy Blessing'],['darkavenger','Dark Avenger','Tank das trevas: Shield Stun, Aggression, Drain Health'],['templeknight','Temple Knight','Tank elfo: Aggression, auras de defesa e ataque, Spirit Barrier'],['shillienknight','Shillien Knight','Tank dark elf: Sting, Freezing Strike, Life Leech, Aggression']]};
 function escolhaClasseL2(){
   var R0=RAMOS_L2[S.classe];if(!R0||(S.lvl|0)<20||document.getElementById('escClasse'))return;
   var d=document.createElement('div');d.id='escClasse';d.style.cssText='position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55)';
@@ -5953,8 +5955,8 @@ function escolhaClasseL2(){
 }
 var ESC_ADIADO=-1e9;setInterval(function(){try{if(performance.now()-ESC_ADIADO>120000)escolhaClasseL2();}catch(_){}},4000);
 /* [elemental] Mago Elemental: cajado do mago, skills do Sorcerer (data/armas/elemental.json) */
-function wpnDoItem(w){if(w==='staff'&&classeL2())return classeL2();if(w==='sword'&&classeLuta())return classeLuta();return (w==='staff'&&souClerigo())?'book':w;}/* [clerigo] usa os cajados do mago: o item e 'staff', o jeito de lutar (skills) e 'book' */
-function itemDaArma(w){return (w==='book'||L2CLS[w])?'staff':(L2LUTA[w]?'sword':w);}/* conjuradores: mesmas animacoes do cajado (idle, corrida, CastShort da raca) */
+function wpnDoItem(w){if(w==='staff'&&classeL2())return classeL2();if(w==='sword'&&classeLuta())return classeLuta();if((w==='shield'||w==='sword')&&classeEsc())return classeEsc();/* tank que ainda esta com a espada do Fighter */return (w==='staff'&&souClerigo())?'book':w;}/* [clerigo] usa os cajados do mago: o item e 'staff', o jeito de lutar (skills) e 'book' */
+function itemDaArma(w){return (w==='book'||L2CLS[w])?'staff':(L2LUTA[w]?'sword':(L2ESC[w]?'shield':w));}/* conjuradores: mesmas animacoes do cajado (idle, corrida, CastShort da raca) */
 function livroNoRig(rig,on){
   // [clerigo] Healer no L2 usa cajado na mao direita e NAO usa livro na mao esquerda
   if(!rig)return;
@@ -5978,7 +5980,7 @@ function clerigoBasicoIni(id){/* Lamina de Luz: cada golpe do combo dispara uma 
 }
 /* <<< CLAUDE [clerigo] */
 function applyWeaponVis(rig){
-  if(GREADY.staff)Object.keys(L2CLS).forEach(function(k){if(!GREADY[k])GREADY[k]=GREADY.staff;});if(GREADY.sword)Object.keys(L2LUTA).forEach(function(k){if(!GREADY[k])GREADY[k]=GREADY.sword;});/* [classes-l2] */
+  if(GREADY.staff)Object.keys(L2CLS).forEach(function(k){if(!GREADY[k])GREADY[k]=GREADY.staff;});if(GREADY.sword)Object.keys(L2LUTA).forEach(function(k){if(!GREADY[k])GREADY[k]=GREADY.sword;});if(GREADY.shield)Object.keys(L2ESC).forEach(function(k){if(!GREADY[k])GREADY[k]=GREADY.shield;});/* [classes-l2] */
   if(GREADY.staff&&!GREADY.book)GREADY.book=GREADY.staff;livroNoRig(rig,false);/* [clerigo] sem livro */
 
 
@@ -5987,11 +5989,11 @@ function applyWeaponVis(rig){
 
 
 
-  var is2H = (WPN === 'sword');
+  var is2H = (WPN === 'sword' || !!L2LUTA[WPN]);/* [classes-l2] Fighter: espada de 2 maos */
 
 
 
-  var is1H = (WPN === 'shield' || WPN === 'swordshield');
+  var is1H = (WPN === 'shield' || WPN === 'swordshield' || !!L2ESC[WPN]);/* [classes-l2] tanks: espada e escudo */
 
 
 
@@ -6424,7 +6426,7 @@ function getClipConfig(pose){if(WPN==='sword'&&/^w_[sn][0-9]$/.test(pose)&&vrm&&
 
   /* >>> CLAUDE [guardiao] 2026-10-27 — clipes do Guardiao (Blender) */
 
-  if(WPN==='shield'){var _gm=Guardiao.clipeConfig(pose,vrm);if(_gm)return _gm;}
+  if(wpnEscudo()){var _gm=Guardiao.clipeConfig(pose,vrm);if(_gm)return _gm;}
 
   /* <<< CLAUDE [guardiao] */
 
@@ -6612,7 +6614,7 @@ function playerLoco(){
 
 
 
-    if(WPN==='shield' && vrm && vrm.clips.g_guard) want = (vrm.clips.AtkWait_1HS && Guardiao.guardaNativa()) ? 'AtkWait_1HS' : 'g_guard';/* CLAUDE [guardiao]. [postura 23/11/2026] bloqueio com espada curta: a postura nativa do L2 + o escudo erguido a frente (o g_guard do Blender era para o escudo sozinho e deixava a espada vertical) */
+    if(wpnEscudo() && vrm && vrm.clips.g_guard) want = (vrm.clips.AtkWait_1HS && Guardiao.guardaNativa()) ? 'AtkWait_1HS' : 'g_guard';/* CLAUDE [guardiao]. [postura 23/11/2026] bloqueio com espada curta: a postura nativa do L2 + o escudo erguido a frente (o g_guard do Blender era para o escudo sozinho e deixava a espada vertical) */
 
 
 
@@ -9477,7 +9479,7 @@ function supChao(x,z,y){try{return getGroundHeight(x,z,y);}catch(_){return 0;}}
 var SUP={escudo:null,ccAte:0,preceAte:0,atk:0,def:0};window.__sup=function(){return SUP;};window.__alvoSup=function(sk){return alvoSuporte(sk);};/* depuracao dos testes */
 function posDe(id){if(window.Net&&id===Net.id)return {x:S.px,y:supChao(S.px,S.pz,S.py),z:S.pz};var o=window.Net&&Net.alvos().filter(function(q){return q.id===id;})[0];return o?{x:o.x,y:supChao(o.x,o.z),z:o.z}:null;}
 function alvoSuporte(sk){/* aliado na mira: o outro jogador mais alinhado com a frente, dentro do alcance; 0 = o proprio clerigo (o servidor confere) */
-  if(!sk||!sk.suporte||sk.suporte.tipo==='prece'||sk.suporte.tipo==='grito'||sk.suporte.tipo==='modo'||sk.suporte.tipo==='curagrupo'||(sk.suporte.tipo==='buffl2'&&(sk.suporte.alvo==='grupo'||sk.suporte.alvo==='eu'))||!window.Net)return 0;var b=0,bd=.5,rev=sk.suporte.tipo==='revive';
+  if(!sk||!sk.suporte||sk.suporte.tipo==='prece'||sk.suporte.tipo==='grito'||sk.suporte.tipo==='modo'||sk.suporte.tipo==='curagrupo'||(sk.suporte.tipo==='buffl2'&&(sk.suporte.alvo==='grupo'||sk.suporte.alvo==='eu'))||sk.suporte.tipo==='provoca'||sk.suporte.alvo==='eu'||!window.Net)return 0;var b=0,bd=.5,rev=sk.suporte.tipo==='revive';
   Net.alvos().forEach(function(o){var caido=o.morto||o.hp<=0;if(rev?!caido:caido)return;/* Ressurreicao: so quem caiu */var dx=o.x-S.px,dz=o.z-S.pz,d=Math.hypot(dx,dz);if(d>(sk.range||14)+1||d<.3)return;var a=Math.abs(angDiff(S.face,Math.atan2(dx,dz)));if(a<bd){bd=a;b=o.id;}});return b;}
 function suporteRecebe(m){try{
   var eu=window.Net&&m.v===Net.id,now=performance.now()/1000;
@@ -9486,6 +9488,7 @@ function suporteRecebe(m){try{
     else{if(eu&&SUP.escudo){SUP.escudo.hp=m.hp;if(m.hp<=0)SUP.escudo=null;}ClerigoFX.escudoParte(m.v,m.max?m.hp/m.max:0);}
   }else if(m.k==='purifica'){
     if(eu){S.stun=0;SUP.ccAte=now+(m.dur||2);floatText('PURIFICADO','#fff6dc',22,'p');}ClerigoFX.purifica(function(){return posDe(m.v);},m.dur||2);SFX.play('c_s4_hit');
+  }else if(m.k==='provoca'){try{var qp=posDe(m.de);if(qp&&m.fx&&window.L2FX&&L2FX.tem(m.fx))L2FX.toca(m.fx,{x:qp.x,y:(window.fxChao?fxChao(qp.x,qp.z):0)+1,z:qp.z});if(window.Net&&m.de===Net.id)floatText('PROVOCOU','#ff8a5a',20,'p');}catch(_){}/* [classes-l2] Aggression / Aura of Hate */
   }else if(m.k==='buffl2'){/* [classes-l2] buff do L2 (Bishop): soma com os ativos; visual curto de luz em quem recebeu */
     var Lb=m.l||[];if(window.Net&&Lb.indexOf(Net.id)>=0){var on=(SUP.preceAte||0)>now;SUP.atk=Math.max(on?SUP.atk||0:0,m.atk||0);SUP.def=Math.max(on?SUP.def||0:0,m.def||0);SUP.preceAte=Math.max(on?SUP.preceAte:0,now+(m.dur||1200));floatText((m.n||'BUFF').toUpperCase(),'#ffe9a8',22,'p');}
     try{Lb.forEach(function(id){var q=posDe(id);if(!q)return;if(m.fx&&window.L2FX&&L2FX.tem(m.fx))L2FX.toca(m.fx,{x:q.x,y:(window.fxChao?fxChao(q.x,q.z):0)+1,z:q.z});else if(window.ElementalFX)ElementalFX.cura(q.x,q.z,false);});}catch(_){}
@@ -12008,7 +12011,7 @@ function playerTakeHit(h){
 
 
 
-    var gcost=(WPN==='shield'?h.cost*.6:h.cost)*BLOCK_COST;/* Guardiao (escudo) gasta 40% menos estamina ao bloquear */
+    var gcost=(wpnEscudo()?h.cost*.6:h.cost)*BLOCK_COST;/* Guardiao (escudo) gasta 40% menos estamina ao bloquear */
     if(S.st>=gcost){
 
 

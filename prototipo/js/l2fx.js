@@ -143,7 +143,8 @@
         var ob = new T.Mesh(this.mm.geo, mats.length ? mats : new T.MeshBasicMaterial()); ob.frustumCulled = false; ob.renderOrder = 6; cena.add(ob); this.objs.push(ob); }
       for(var m = 0; m < this.objs.length; m++){
         var o = this.objs[m]; if(m >= n){ o.visible = false; continue; } o.visible = true; var q2 = this.P[m], u2 = q2.t / q2.vida, w2 = this.relativo ? this.ef.paraMundo(q2.l) : q2.l, c2 = this.cor(q2, u2), t2 = this.tamM(q2, u2);
-        o.position.set(w2[0], w2[1], w2[2]); o.scale.set(t2[0] * K, t2[2] * K, t2[1] * K);
+        var lim = 6 / Math.max(1e-3, (this.mm.geo.boundingSphere ? this.mm.geo.boundingSphere.radius : 50) * K);      /* teto de 6 m de raio (malha gigante envolvia a camera) */
+        o.position.set(w2[0], w2[1], w2[2]); o.scale.set(Math.min(lim, t2[0]) * K, Math.min(lim, t2[2]) * K, Math.min(lim, t2[1]) * K);
         o.rotation.set(q2.r0[1] + q2.rs[1] * q2.t, (this.ef.yaw || 0) + q2.r0[0] + q2.rs[0] * q2.t, q2.r0[2] + q2.rs[2] * q2.t, 'YXZ');
         var mt = Array.isArray(o.material) ? o.material : [o.material]; mt.forEach(function(mm){ if(mm.color){ var adit = mm.blending === T.AdditiveBlending; mm.color.setRGB(c2[0] * (adit ? c2[3] : 1), c2[1] * (adit ? c2[3] : 1), c2[2] * (adit ? c2[3] : 1)); mm.opacity = adit ? 1 : c2[3]; } });
       }
@@ -173,7 +174,7 @@
     c[3] = a; return c;
   };
   Emissor.prototype.escala = function(u){ var E = this.E; if(!E.UseSizeScale || !E.SizeScale || !E.SizeScale.length) return 1; var rep = E.SizeScaleRepeats || 0, uu = rep ? (u * (rep + 1)) % 1 : u; return curva(E.SizeScale, uu, 'RelativeSize', 1); };
-  Emissor.prototype.tam = function(p, u){ var s = this.escala(u) * (this.ef.escala || 1); return [p.sz[0] * s * K, p.sz[1] * s * K]; };
+  Emissor.prototype.tam = function(p, u){ var s = this.escala(u) * (this.ef.escala || 1); return [Math.min(6, p.sz[0] * s * K), Math.min(6, p.sz[1] * s * K)]; };      /* teto de 6 m: sprite gigante perto da camera clareava a tela inteira */
   Emissor.prototype.tamM = function(p, u){ var s = this.escala(u) * (this.ef.escala || 1); return [p.sz[0] * s, p.sz[1] * s, p.sz[2] * s]; };
   Emissor.prototype.solta = function(){ var self2 = this; if(this.mesh){ cena.remove(this.mesh); this.mesh.geometry.dispose(); this.mesh.material.dispose(); } if(this.objs) this.objs.forEach(function(o){ cena.remove(o); if(o.geometry && o.geometry !== (self2.mm && self2.mm.geo)) o.geometry.dispose(); (Array.isArray(o.material) ? o.material : [o.material]).forEach(function(m){ m.dispose(); }); }); };
   /* ---------- efeito (conjunto de emissores) ---------- */
