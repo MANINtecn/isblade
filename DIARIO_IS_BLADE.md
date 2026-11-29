@@ -11,6 +11,35 @@ Jogo de acao no navegador (Three.js). PC e celular (botoes de toque desde 31/10/
 
 ---
 
+## 0. CLASSES DO L2 - MAPA DAS SKILLS E ONDE MEXER (ler antes de mexer em qualquer skill do L2)
+
+FOCO ATUAL (dono, 29/11/2026): deixar 100% fieis ao L2 as 8 classes principais: os 4 magos (Sorcerer, Spellsinger, Spellhowler e o healer Bishop) e os 4 tanks (Paladin, Dark Avenger, Temple Knight, Shillien Knight). As outras classes vem depois, pelo mesmo caminho.
+
+Regras do dono para skill do L2:
+- Tudo vem do L2: numeros (aCis), nome, texto e icone (cliente), efeito visual (cliente), animacao do corpo (cliente). Nada inventado. A unica mudanca e a mira (o jogo nao tem target).
+- So tem PROJETIL a skill que no L2 tem algo voando (campo `fl` do mapa). Sem `fl`, a skill acontece DIRETO no alvo/ponto da mira (ex.: Ice Bolt congela no pe de onde se mira).
+- Tipo de alvo do L2 -> mira aqui: TARGET_ONE = inimigo da mira; TARGET_AREA = area no ponto da mira; TARGET_AURA = em volta de voce; TARGET_SELF = em voce; cura/buff com alvo = aliado da mira ou voce; PARTY = voce e o grupo.
+- Recarga e conjuracao do L2 dependem da velocidade de ataque/conjuracao (aCis: tempo x 333 / AtkSpd). Ainda nao existe aqui: hoje usamos o numero puro do XML.
+
+O MAPA (consultar primeiro):
+- Pagina de revisao (dono): https://claude.ai/artifact/Tcd7A6qWGtC3nG1oCKVZSX (filtro por raca/classe; cada skill: texto, numeros, efeito, quem aprende, como mira).
+- Dados: `prototipo/tools/classes_l2/mapa_skills_nv20.json` (122 skills ate o Nv 20, todas as racas). Refazer: `python tools/classes_l2/mapear_nv20.py` (na pasta prototipo).
+- Efeitos do cliente por skill: `prototipo/tools/classes_l2/fx_cliente.json` (`ca` = conjuracao em quem usa, `fl` = o que voa, `ta` = no alvo). Refazer: `python tools/classes_l2/mapa_fx_cliente.py`. Fonte: `system/skillgrp.dat` + `animations/skill.usk` do cliente.
+
+ONDE MEXER (pedido do dono -> arquivo):
+| Pedido | Onde |
+|---|---|
+| "A skill X tem (ou nao tem) projetil" | Conferir `fl` de X em `fx_cliente.json`. Kit da classe em `tools/classes_l2/montar_magos.py` (tipo 'proj' / 'area' / 'cone' / 'cura' / 'buff' / 'melee'); Sorcerer direto em `data/armas/elemental.json` (campo `proj`). Depois rodar `python tools/classes_l2/montar_magos.py`. |
+| "O efeito da skill X esta errado" | `fx_cliente.json` (vem do cliente; se o cliente nao liga efeito, a lista a mao `FXL2` em `montar_magos.py`). Efeito novo precisa ser exportado: `python tools/classes_l2/exportar_fx_l2.py <nome_do_efeito>`. Quem toca: `js/l2fx.js` (motor) e `js/elemental_fx.js` (`E.swing` conjuracao, `criarL2` projetil, `E.area` area). |
+| "Dano / recarga / alcance da skill X" | Numeros do aCis (`aCis .../data/xml/skills/*.xml`); trazidos por `montar_magos.py` (classes novas) ou `tools/classes_l2/importar_skills_l2.py` (Sorcerer). Dano nos mobs: cliente (`cidade.html`, `elementalBasicoIni` e skills); PvP: `servidor/server.js` (`fere`, `poderL2`). |
+| "Texto/descricao da skill X" | `tools/classes_l2/descricoes_l2.py` (traducao do texto original + linha "Aqui:" da mira). Sorcerer: `python tools/classes_l2/aplicar_descricoes.py elemental`. |
+| "Animacao do corpo na skill X" | Tanks e Fighter: `clipeSkillL2` em `cidade.html` e `arena.html` (escudada / SpAtk01 / Magicshot / MagicNotarget); clipes nativos extras em `js/guardiao.js` (`NATIVOS_1H`). Magos: conjuracao da propria raca (`Guardiao.anexarCast`). Corrida dos tanks: `Run_1HS` (cidade/arena, `L2ESC`). |
+| "Classe X: quais skills nos atalhos" | `montar_magos.py`, chamada `classe('<id>', ...)` de cada classe (lista do kit em ordem dos atalhos). Gera `data/armas/<id>.json`. |
+
+Pendente nas 8 classes do foco: (1) skills sem `fl` ainda saem como projetil invisivel -> trocar por acerto na hora na mira; (2) skills sem efeito ligado no cliente (Vampiric Claw/Touch, Shadow Flare, Drain Health, Life Leech, Sleeping Cloud, Spirit Barrier) -> dono decide; (3) velocidade de ataque/conjuracao do L2 (recarga e conjuracao).
+
+---
+
 ## 1. Estado atual (resumo)
 
 O combate ja segue o estilo Dragon Nest em PC: mira central com o mouse, camera em 3a ou 1a pessoa, golpes que erram no vazio, guarda do chefe, lancamento e combo aereo, nota no fim da luta. A fluidez do movimento foi mexida na ultima rodada e AINDA NAO foi confirmada pelo dono (ele precisa testar o "vai e volta" da corrida). Cenario e armas dependem do TECX LABS 3D (outro chat).
