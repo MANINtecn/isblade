@@ -146,7 +146,12 @@
       "fx": "golpe",
       "cores": "aura",
       "som": "fg1",
-      "desc": "Power Strike: golpe forte a frente."
+      "desc": "Power Strike: golpe forte a frente.",
+      "fxl2": {
+        "ca": [
+          "at_power_strike_cs"
+        ]
+      }
     },
     {
       "name": "Mortal Blow",
@@ -199,7 +204,13 @@
       "fx": "golpe",
       "cores": "aura",
       "som": "fg2",
-      "desc": "Mortal Blow: golpe certeiro a frente."
+      "desc": "Mortal Blow: golpe certeiro a frente.",
+      "fxl2": {
+        "ca": [
+          "at_mortal_blow_ca",
+          "at_mortal_blow_cs"
+        ]
+      }
     },
     {
       "name": "Iron Punch",

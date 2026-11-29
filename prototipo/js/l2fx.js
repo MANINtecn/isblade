@@ -1,0 +1,200 @@
+/* L2FX: toca os EFEITOS NATIVOS do Lineage 2 (emissores do Unreal 2 lidos do lineageeffect.u do cliente; dono 28/11/2026: visual igual ao L2).
+   Dados: data/fx_l2.json (gerado por tools/classes_l2/exportar_fx_l2.py) = { efeito: [emissor, ...] }, texturas e malhas em assets/fx/l2/.
+   Reproduz as propriedades do Unreal 2 (UT2004/L2): SpriteEmitter e MeshEmitter - quantidade, ritmo, vida, atraso, posicao (caixa/esfera/polar),
+   velocidade (inclusive a partir do centro), gravidade, perda de velocidade, giro, revolucao, cor no tempo, multiplicador de cor, opacidade,
+   fade in/out, tamanho no tempo, quadros da textura, estilo de desenho (aditivo, alfa), direcao (alinhado a velocidade / plano) e sistema de coordenadas.
+   Unidades: 1 unidade do L2 = 0,05 do jogo (humano do L2 ~45 uu = 2,25 m). Eixos: Unreal (X frente, Y direita, Z cima) -> jogo (frente, cima, lado).
+   Uso: L2FX.init(THREE, cena); L2FX.tick(dt) todo quadro;
+        var h = L2FX.toca('el_hydro_blast_ta', {x, y, z, face, escala, segue: object3D, dura: s});  h.para();  h.solta()  */
+(function(){
+  var F = window.L2FX = { pronto: false };
+  var T, cena, DB = null, TEXEXT = {}, TX = {}, MALHA = {}, vivos = [], K = 0.05, GEO = null;
+  function leve(){ return !!(window.QUAL && (QUAL.nivel === 'baixa' || QUAL.touch)); }
+  F.init = function(THREE_, cena_){
+    if(T) return; T = THREE_; cena = cena_;
+    fetch('data/fx_l2.json?v=2').then(function(r){ return r.json(); }).then(function(j){ DB = j; TEXEXT = j._tex || {}; F.pronto = true; }).catch(function(e){ console.warn('L2FX: sem data/fx_l2.json', e); });
+  };
+  F._vivos = function(){ return vivos; };      /* depuracao */
+  F.tem = function(nome){ return !!(DB && DB[nome]); };
+  function tex(n){
+    if(!n) return null; if(TX[n]) return TX[n];
+    var t = new T.TextureLoader().load('assets/fx/l2/' + n + '.' + (TEXEXT[n] || 'png') + '?v=1'); t.wrapS = t.wrapT = T.RepeatWrapping; if(T.SRGBColorSpace) t.colorSpace = T.SRGBColorSpace;
+    return (TX[n] = t);
+  }
+  function malha(n, cb){
+    var m = MALHA[n]; if(m && m.pronta) return cb(m); if(m){ m.esp.push(cb); return; }
+    m = MALHA[n] = { pronta: false, esp: [cb] };
+    fetch('assets/fx/l2/' + n + '.json?v=1').then(function(r){ return r.json(); }).then(function(J){
+      var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(J.p, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(J.uv, 2));
+      var idx = [], ini = 0; m.grupos = [];
+      (J.g || []).forEach(function(q, k){ idx.push.apply(idx, q.i); g.addGroup(ini, q.i.length, k); ini += q.i.length; m.grupos.push(q); });
+      g.setIndex(idx); g.computeBoundingSphere(); m.geo = g; m.pronta = true; m.esp.forEach(function(f){ f(m); }); m.esp = [];
+    }).catch(function(){ m.pronta = true; m.geo = null; m.esp.forEach(function(f){ f(m); }); m.esp = []; });
+  }
+  var VM = {};
+  function vmalha(n, cb){      /* malha animada por vertice (VertMesh .3d -> json {q: quadros, uv, i, tex}) */
+    var m = VM[n]; if(m && m.pronta) return cb(m); if(m){ m.esp.push(cb); return; }
+    m = VM[n] = { pronta: false, esp: [cb] };
+    fetch('assets/fx/l2/vm_' + n + '.json?v=1').then(function(r){ return r.json(); }).then(function(J){ m.J = J; m.pronta = true; m.esp.forEach(function(f){ f(m); }); m.esp = []; })
+      .catch(function(){ m.pronta = true; m.esp.forEach(function(f){ f(m); }); m.esp = []; });
+  }
+  /* ---------- utilidades do Unreal ---------- */
+  function rr(r, d){ if(r == null) return d; if(typeof r === 'number') return r; var a = r.Min != null ? r.Min : d, b = r.Max != null ? r.Max : a; return a + (b - a) * Math.random(); }
+  function rv(r){ r = r || {}; return [rr(r.X, 0), rr(r.Y, 0), rr(r.Z, 0)]; }
+  function curva(L, u, campo, def){                       /* chaves [{RelativeTime, X}] */
+    if(L && !Array.isArray(L)) L = [L];      /* lista com uma chave so vem como objeto */
+    if(!L || !L.length) return def; L = L.filter(function(k){ return k && k[campo] != null; }); if(!L.length) return def; if(u <= (L[0].RelativeTime || 0)) return L[0][campo];
+    for(var i = 1; i < L.length; i++){ var a = L[i - 1], b = L[i], ta = a.RelativeTime || 0, tb = b.RelativeTime || 0; if(u <= tb){ var k = (u - ta) / Math.max(1e-6, tb - ta); var va = a[campo], vb = b[campo];
+      if(Array.isArray(va)) return va.map(function(x, j){ return x + (vb[j] - x) * k; }); return va + (vb - va) * k; } }
+    return L[L.length - 1][campo];
+  }
+  function ue(v){ return [v[0] * K, v[2] * K, v[1] * K]; }            /* Unreal (X,Y,Z) -> jogo (x, y=cima, z) no espaco local do efeito */
+  /* ---------- materiais ---------- */
+  var VS = 'attribute vec3 iP; attribute vec4 iC; attribute vec4 iS; attribute vec3 iD; varying vec2 vUv; varying vec4 vC; varying float vF; uniform vec2 uSub; uniform float uDir; uniform vec3 uN;' +
+    ' void main(){ vUv = uv; vC = iC; vF = iS.w; vec2 c = (uv - 0.5) * iS.xy; float s = sin(iS.z), co = cos(iS.z); c = vec2(c.x * co - c.y * s, c.x * s + c.y * co);' +
+    '  if(uDir > 3.5){ vec3 n = normalize(uN); vec3 a = abs(n.y) < 0.99 ? normalize(cross(n, vec3(0.0, 1.0, 0.0))) : vec3(1.0, 0.0, 0.0); vec3 b = cross(n, a); gl_Position = projectionMatrix * viewMatrix * vec4(iP + a * c.x + b * c.y, 1.0); return; }' +
+    '  vec4 mv = viewMatrix * vec4(iP, 1.0);' +
+    '  if(uDir > 0.5){ vec4 d = viewMatrix * vec4(iD, 0.0); vec2 dir = length(d.xy) > 1e-5 ? normalize(d.xy) : vec2(0.0, 1.0); vec2 lat = vec2(-dir.y, dir.x); mv.xy += lat * c.x + dir * c.y; }' +
+    '  else mv.xy += c;' +
+    '  gl_Position = projectionMatrix * mv; }';
+  var FS = 'uniform sampler2D uTex; uniform vec2 uSub; uniform float uAlfa; uniform float uLum; varying vec2 vUv; varying vec4 vC; varying float vF;' +
+    ' void main(){ vec2 uv = vUv; if(uSub.x * uSub.y > 1.0){ float f = floor(vF + 0.5); uv = vec2((mod(f, uSub.x) + vUv.x) / uSub.x, 1.0 - (floor(f / uSub.x) + (1.0 - vUv.y)) / uSub.y); }' +
+    '  vec4 t = texture2D(uTex, uv); if(uLum > 0.5) t.a = max(t.r, max(t.g, t.b)); if(uAlfa > 0.5){ gl_FragColor = vec4(t.rgb * vC.rgb, t.a * vC.a); if(gl_FragColor.a < 0.01) discard; } else { gl_FragColor = vec4(t.rgb * vC.rgb * vC.a, 1.0); } }';
+  function estilo(ds){ ds = ds == null ? 3 : ds; return (ds === 1 || ds === 4 || ds === 0) ? 'alfa' : (ds === 5 || ds === 2) ? 'escurece' : 'soma'; }
+  function matSprite(E){
+    var st = estilo(E.DrawStyle), m = new T.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, transparent: true, depthWrite: false, side: T.DoubleSide,
+      blending: st === 'alfa' ? T.NormalBlending : st === 'escurece' ? T.CustomBlending : T.AdditiveBlending, blendSrc: T.ZeroFactor, blendDst: T.OneMinusSrcColorFactor,      /* Darken do Unreal: fundo x (1 - cor) */
+      uniforms: { uLum: { value: (E.Texture && TEXEXT[E.Texture.ref] === 'jpg') ? 1 : 0 }, uTex: { value: tex(E.Texture && E.Texture.ref) }, uSub: { value: new T.Vector2(E.TextureUSubdivisions || 1, E.TextureVSubdivisions || 1) }, uAlfa: { value: st === 'alfa' ? 1 : 0 },
+        uDir: { value: E.UseDirectionAs || 0 }, uN: { value: new T.Vector3().fromArray(ue(E.ProjectionNormal || [0, 0, 1])) } } });
+    return m;
+  }
+  /* ---------- emissor ---------- */
+  function Emissor(E, ef){
+    this.E = E; this.ef = ef; this.P = []; this.atraso = rr(E.InitialDelayRange, 0); this.t = 0; this.feitos = 0; this.acc = 0;
+    var max = E.MaxParticles != null ? E.MaxParticles : 10; if(leve()) max = Math.max(1, Math.ceil(max * 0.6)); this.max = Math.max(1, Math.min(120, max));
+    this.repete = E.RespawnDeadParticles !== false; this.vida0 = E.LifetimeRange || { Min: 4, Max: 4 };
+    var vm = (rr(this.vida0, 4) + rr(this.vida0, 4)) / 2 || 1;
+    this.ritmo = E.AutomaticInitialSpawning === false ? (E.InitialParticlesPerSecond || 0) : this.max / vm; if(E.AutomaticInitialSpawning === false && !this.ritmo) this.ritmo = 1e6;
+    this.relativo = E.CoordinateSystem === 1 || E.CoordinateSystem === 4;
+    this.malha = E.classe === 'MeshEmitter';
+    if(this.malha){ var self = this; this.objs = []; if(E.StaticMesh) malha(E.StaticMesh.ref, function(m){ self.mm = m; }); }
+    else if(E.classe === 'VertMeshEmitter'){ var s2 = this; this.vmal = true; this.objs = []; if(E.VertexMesh) vmalha(E.VertexMesh.ref, function(m){ s2.vm = m.J; }); }
+    else if(E.classe === 'SpriteEmitter' || E.classe === 'BeamEmitter'){ this.feixe = E.classe === 'BeamEmitter';
+      var g = new T.InstancedBufferGeometry(); g.copy(GEO); g.instanceCount = 0;
+      this.aP = new T.InstancedBufferAttribute(new Float32Array(this.max * 3), 3); this.aC = new T.InstancedBufferAttribute(new Float32Array(this.max * 4), 4);
+      this.aS = new T.InstancedBufferAttribute(new Float32Array(this.max * 4), 4); this.aD = new T.InstancedBufferAttribute(new Float32Array(this.max * 3), 3);
+      [this.aP, this.aC, this.aS, this.aD].forEach(function(a){ a.setUsage(T.DynamicDrawUsage); });
+      g.setAttribute('iP', this.aP); g.setAttribute('iC', this.aC); g.setAttribute('iS', this.aS); g.setAttribute('iD', this.aD);
+      this.mesh = new T.Mesh(g, matSprite(E)); this.mesh.frustumCulled = false; this.mesh.renderOrder = 6; cena.add(this.mesh);
+      if(this.feixe) this.mesh.material.uniforms.uDir.value = 1;      /* feixe = sprite esticado do inicio ao fim, alinhado a direcao do feixe */
+    } else this.inativo = true;                                 /* BeamEmitter: ainda nao */
+  }
+  Emissor.prototype.nasce = function(){
+    var E = this.E, p = { t: 0, vida: Math.max(0.05, rr(this.vida0, 4)) }, loc;
+    var sh = E.StartLocationShape || 0;
+    if(sh === 2){ var pr = E.StartLocationPolarRange || {}, th = rr(pr.X, 0) * Math.PI / 180, ph = rr(pr.Y, 0) * Math.PI / 180, r = rr(pr.Z, 0);
+      loc = [r * Math.sin(th) * Math.cos(ph), r * Math.sin(th) * Math.sin(ph), r * Math.cos(th)]; }
+    else if(sh === 1){ var R = rr(E.SphereRadiusRange, 0), u = Math.random() * 2 - 1, a = Math.random() * 6.2832, s = Math.sqrt(1 - u * u); loc = [R * s * Math.cos(a), R * s * Math.sin(a), R * u]; }
+    else loc = rv(E.StartLocationRange);
+    var of = E.StartLocationOffset || [0, 0, 0]; var ul = [loc[0] + of[0], loc[1] + of[1], loc[2] + of[2]];
+    var vel = rv(E.StartVelocityRange);
+    if(E.GetVelocityDirectionFrom === 1 || E.GetVelocityDirectionFrom === 2){ var L = Math.hypot(loc[0], loc[1], loc[2]) || 1, mag = Math.hypot(vel[0], vel[1], vel[2]) || rr(E.StartVelocityRadialRange, 0), sg = E.GetVelocityDirectionFrom === 1 ? 1 : -1; vel = [loc[0] / L * mag * sg, loc[1] / L * mag * sg, loc[2] / L * mag * sg]; }
+    p.l = ue(ul); p.v = ue(vel);
+    if(!this.relativo){ var w = this.ef.paraMundo(p.l), wv = this.ef.dirMundo(p.v); p.l = w; p.v = wv; }
+    p.perda = ue(rv(E.VelocityLossRange)).map(Math.abs);
+    var sz = rv(E.StartSizeRange || { X: { Min: 100, Max: 100 } }); if(E.UniformSize || !E.StartSizeRange || !E.StartSizeRange.Y) sz[1] = sz[2] = sz[0]; p.sz = sz;
+    var cw = E.SpinCCWorCW ? E.SpinCCWorCW[0] : 0.5, dir = Math.random() < cw ? -1 : 1;
+    p.r0 = rv(E.StartSpinRange).map(function(x){ return x * 6.2832; }); p.rs = rv(E.SpinsPerSecondRange).map(function(x){ return x * 6.2832 * dir; });
+    p.cm = E.ColorMultiplierRange ? rv(E.ColorMultiplierRange) : [1, 1, 1];
+    p.rev = E.UseRevolution ? rv(E.RevolutionsPerSecondRange) : null;
+    var su = E.TextureUSubdivisions || 1, sv = E.TextureVSubdivisions || 1, s0 = E.SubdivisionStart || 0, s1 = E.SubdivisionEnd != null ? E.SubdivisionEnd : su * sv;
+    p.sub = E.UseRandomSubdivision ? s0 + Math.floor(Math.random() * Math.max(1, s1 - s0)) : -1; p.s0 = s0; p.s1 = Math.max(s0 + 1, s1);
+    if(this.feixe){ var bp = (E.BeamEndPoints && (Array.isArray(E.BeamEndPoints) ? E.BeamEndPoints[0] : E.BeamEndPoints)) || {}; var fo = ue(rv(bp.offset || { Z: { Min: -100, Max: -100 } })); p.fx = this.relativo ? fo : this.ef.dirMundo(fo); }
+    this.P.push(p); this.feitos++;
+  };
+  Emissor.prototype.tick = function(dt, parando){
+    if(this.inativo) return false; var E = this.E; this.t += dt;
+    if(this.t >= this.atraso && !parando){
+      if(this.repete || this.feitos < this.max){ this.acc += this.ritmo * dt; while(this.acc >= 1 && this.P.length < this.max && (this.repete || this.feitos < this.max)){ this.acc -= 1; this.nasce(); } if(this.acc > this.max) this.acc = 0; }
+    }
+    var acel = ue(E.Acceleration || [0, 0, 0]), self = this, vivosN = 0;
+    if(!this.relativo && this.ef.yaw){ acel = this.ef.dirMundo(acel); }
+    for(var i = this.P.length - 1; i >= 0; i--){
+      var p = this.P[i]; p.t += dt; if(p.t >= p.vida){ this.P.splice(i, 1); continue; }
+      p.v[0] += acel[0] * dt; p.v[1] += acel[1] * dt; p.v[2] += acel[2] * dt;
+      if(p.perda){ p.v[0] -= p.v[0] * p.perda[0] * dt; p.v[1] -= p.v[1] * p.perda[1] * dt; p.v[2] -= p.v[2] * p.perda[2] * dt; }
+      if(E.MaxAbsVelocity){ var mx = ue(E.MaxAbsVelocity).map(Math.abs); for(var j = 0; j < 3; j++) if(mx[j] > 0) p.v[j] = Math.max(-mx[j], Math.min(mx[j], p.v[j])); }
+      p.l[0] += p.v[0] * dt; p.l[1] += p.v[1] * dt; p.l[2] += p.v[2] * dt;
+      if(p.rev && p.rev[2]){ var ang = p.rev[2] * 6.2832 * dt, c = Math.cos(ang), s = Math.sin(ang), x = p.l[0], z = p.l[2]; if(this.relativo){ p.l[0] = x * c - z * s; p.l[2] = x * s + z * c; } else { var o = this.ef.origem(); x -= o[0]; z -= o[2]; p.l[0] = o[0] + x * c - z * s; p.l[2] = o[2] + x * s + z * c; } }
+    }
+    var n = this.P.length;
+    if(this.mesh){
+      for(var k = 0; k < n; k++){ var q = this.P[k], u = q.t / q.vida, w = this.relativo ? this.ef.paraMundo(q.l) : q.l, cor = this.cor(q, u), tam = this.tam(q, u);
+        if(this.feixe && q.fx){ var fxw = this.relativo ? this.ef.dirMundo(q.fx) : q.fx; w = [w[0] + fxw[0] / 2, w[1] + fxw[1] / 2, w[2] + fxw[2] / 2]; tam = [tam[0], Math.hypot(fxw[0], fxw[1], fxw[2]) / 2]; }
+        this.aP.setXYZ(k, w[0], w[1], w[2]); this.aC.setXYZW(k, cor[0], cor[1], cor[2], cor[3]);
+        var fr = q.sub >= 0 ? q.sub : (q.s0 + Math.min(q.s1 - q.s0 - 1, Math.floor(u * (q.s1 - q.s0))));
+        this.aS.setXYZW(k, tam[0] * 2, tam[1] * 2, q.r0[0] + q.rs[0] * q.t, fr);
+        var dv = this.feixe && q.fx ? (this.relativo ? this.ef.dirMundo(q.fx) : q.fx) : (this.relativo ? this.ef.dirMundo(q.v) : q.v); this.aD.setXYZ(k, dv[0], dv[1], dv[2]); }
+      this.mesh.geometry.instanceCount = n; [this.aP, this.aC, this.aS, this.aD].forEach(function(a){ a.needsUpdate = true; });
+    } else if(this.malha && this.mm && this.mm.geo){
+      while(this.objs.length < n){ var mats = this.mm.grupos.map(function(gq){ var st = (self.E.UseMeshBlendMode && gq.bl === 0) ? 'alfa' : estilo(self.E.DrawStyle);
+          if(st === 'alfa' && TEXEXT[gq.tex] === 'jpg') st = 'soma';      /* textura sem alfa: soma de luz */
+          return new T.MeshBasicMaterial({ map: tex(gq.tex), transparent: true, depthWrite: false, side: self.E.RenderTwoSided === false ? T.FrontSide : T.DoubleSide, blending: st === 'alfa' ? T.NormalBlending : T.AdditiveBlending, alphaTest: st === 'alfa' && gq.op ? 0.02 : 0 }); });
+        var ob = new T.Mesh(this.mm.geo, mats.length ? mats : new T.MeshBasicMaterial()); ob.frustumCulled = false; ob.renderOrder = 6; cena.add(ob); this.objs.push(ob); }
+      for(var m = 0; m < this.objs.length; m++){
+        var o = this.objs[m]; if(m >= n){ o.visible = false; continue; } o.visible = true; var q2 = this.P[m], u2 = q2.t / q2.vida, w2 = this.relativo ? this.ef.paraMundo(q2.l) : q2.l, c2 = this.cor(q2, u2), t2 = this.tamM(q2, u2);
+        o.position.set(w2[0], w2[1], w2[2]); o.scale.set(t2[0] * K, t2[2] * K, t2[1] * K);
+        o.rotation.set(q2.r0[1] + q2.rs[1] * q2.t, (this.ef.yaw || 0) + q2.r0[0] + q2.rs[0] * q2.t, q2.r0[2] + q2.rs[2] * q2.t, 'YXZ');
+        var mt = Array.isArray(o.material) ? o.material : [o.material]; mt.forEach(function(mm){ if(mm.color){ var adit = mm.blending === T.AdditiveBlending; mm.color.setRGB(c2[0] * (adit ? c2[3] : 1), c2[1] * (adit ? c2[3] : 1), c2[2] * (adit ? c2[3] : 1)); mm.opacity = adit ? 1 : c2[3]; } });
+      }
+    }
+    else if(this.vmal && this.vm){
+      var VMJ = this.vm, nq = VMJ.q.length;
+      while(this.objs.length < n){ var gg = new T.BufferGeometry(); gg.setAttribute('position', new T.Float32BufferAttribute(VMJ.q[0].slice(), 3)); gg.setAttribute('uv', new T.Float32BufferAttribute(VMJ.uv, 2)); gg.setIndex(VMJ.i);
+        var st2 = estilo(self.E.DrawStyle), mt2 = new T.MeshBasicMaterial({ map: tex(VMJ.tex), transparent: true, depthWrite: false, side: self.E.RenderTwoSided === false ? T.FrontSide : T.DoubleSide, blending: (self.E.UseMeshBlendMode !== false) ? T.NormalBlending : (st2 === 'alfa' ? T.NormalBlending : T.AdditiveBlending) });
+        var ob2 = new T.Mesh(gg, mt2); ob2.frustumCulled = false; ob2.renderOrder = 6; ob2.userData.q = -1; cena.add(ob2); this.objs.push(ob2); }
+      for(var v2 = 0; v2 < this.objs.length; v2++){
+        var o2 = this.objs[v2]; if(v2 >= n){ o2.visible = false; continue; } o2.visible = true; var q3 = this.P[v2], u3 = q3.t / q3.vida, w3 = this.relativo ? this.ef.paraMundo(q3.l) : q3.l, c3 = this.cor(q3, u3), t3 = this.tamM(q3, u3);
+        var fq = Math.min(nq - 1, Math.floor(u3 * nq)); if(o2.userData.q !== fq){ o2.userData.q = fq; o2.geometry.attributes.position.array.set(VMJ.q[fq]); o2.geometry.attributes.position.needsUpdate = true; }
+        o2.position.set(w3[0], w3[1], w3[2]); o2.scale.set(t3[0] * K, t3[2] * K, t3[1] * K);
+        o2.rotation.set(q3.r0[1] + q3.rs[1] * q3.t, (this.ef.yaw || 0) + q3.r0[0] + q3.rs[0] * q3.t, q3.r0[2] + q3.rs[2] * q3.t, 'YXZ');
+        o2.material.color.setRGB(c3[0], c3[1], c3[2]); o2.material.opacity = c3[3];
+      }
+    }
+    return n > 0 || (!parando && (this.repete || this.feitos < this.max) && this.t < this.atraso + 30);
+  };
+  Emissor.prototype.cor = function(p, u){
+    var E = this.E, c = [1, 1, 1, 1];
+    if(E.ColorScale && E.ColorScale.length && E.UseColorScale !== false){ var rep = E.ColorScaleRepeats || 0, uu = rep ? (u * (rep + 1)) % 1 : u; var cc = curva(E.ColorScale, uu, 'Color', [1, 1, 1, 1]); if(Array.isArray(cc) && cc.length >= 4) c = [cc[0], cc[1], cc[2], cc[3]]; }
+    c[0] *= p.cm[0]; c[1] *= p.cm[1]; c[2] *= p.cm[2];
+    var op = E.Opacity != null ? E.Opacity : 1, a = c[3] * op;
+    if(E.FadeIn && E.FadeInEndTime > 0 && p.t < E.FadeInEndTime) a *= p.t / E.FadeInEndTime;
+    if(E.FadeOut && p.t > (E.FadeOutStartTime || 0)) a *= Math.max(0, 1 - (p.t - (E.FadeOutStartTime || 0)) / Math.max(1e-3, p.vida - (E.FadeOutStartTime || 0)));
+    c[3] = a; return c;
+  };
+  Emissor.prototype.escala = function(u){ var E = this.E; if(!E.UseSizeScale || !E.SizeScale || !E.SizeScale.length) return 1; var rep = E.SizeScaleRepeats || 0, uu = rep ? (u * (rep + 1)) % 1 : u; return curva(E.SizeScale, uu, 'RelativeSize', 1); };
+  Emissor.prototype.tam = function(p, u){ var s = this.escala(u) * (this.ef.escala || 1); return [p.sz[0] * s * K, p.sz[1] * s * K]; };
+  Emissor.prototype.tamM = function(p, u){ var s = this.escala(u) * (this.ef.escala || 1); return [p.sz[0] * s, p.sz[1] * s, p.sz[2] * s]; };
+  Emissor.prototype.solta = function(){ var self2 = this; if(this.mesh){ cena.remove(this.mesh); this.mesh.geometry.dispose(); this.mesh.material.dispose(); } if(this.objs) this.objs.forEach(function(o){ cena.remove(o); if(o.geometry && o.geometry !== (self2.mm && self2.mm.geo)) o.geometry.dispose(); (Array.isArray(o.material) ? o.material : [o.material]).forEach(function(m){ m.dispose(); }); }); };
+  /* ---------- efeito (conjunto de emissores) ---------- */
+  function Efeito(nome, o){
+    this.o = o; this.yaw = o.face != null ? o.face - Math.PI / 2 : 0; this.escala = o.escala || 1; this.t = 0; this.parando = false; this.dura = o.dura || (o.segue ? 0 : 1.6);      /* solto no mundo: para de soltar particulas em 1,6 s (como o LifeSpan do efeito no L2) */
+    var self = this; this.em = (DB[nome] || []).map(function(E){ return new Emissor(E, self); });
+  }
+  Efeito.prototype.origem = function(){ var s = this.o.segue; if(s){ var v = new T.Vector3(); s.getWorldPosition(v); return [v.x, v.y + (this.o.y0 || 0), v.z]; } return [this.o.x || 0, this.o.y || 0, this.o.z || 0]; };
+  Efeito.prototype.dirMundo = function(v){ var c = Math.cos(this.yaw), s = Math.sin(this.yaw), e = this.escala; return [(v[0] * c + v[2] * s) * e, v[1] * e, (-v[0] * s + v[2] * c) * e]; };
+  Efeito.prototype.paraMundo = function(l){ var o = this.origem(), d = this.dirMundo(l); return [o[0] + d[0], o[1] + d[1], o[2] + d[2]]; };
+  Efeito.prototype.tick = function(dt){
+    this.t += dt; if(this.o.segue && this.o.segue.parent){ var a = this.o.segue.userData; if(a && a.face != null) this.yaw = a.face - Math.PI / 2; }
+    if(this.dura && this.t > this.dura) this.parando = true; if(this.o.segue && !this.o.segue.parent) this.parando = true;
+    var vivo = false, self = this; this.em.forEach(function(e){ if(e.tick(dt, self.parando)) vivo = true; });
+    if(!vivo || this.t > 40){ this.em.forEach(function(e){ e.solta(); }); return true; } return false;
+  };
+  F.toca = function(nome, o){
+    if(!F.pronto || !DB[nome] || !T) return null; o = o || {};
+    if(!GEO){ GEO = new T.PlaneGeometry(1, 1); }
+    var ef = new Efeito(nome, o); vivos.push(ef);
+    return { para: function(){ ef.parando = true; }, ef: ef };
+  };
+  F.tick = function(dt){ dt = Math.min(dt, 0.1); for(var i = vivos.length - 1; i >= 0; i--){ var fim; try { fim = vivos[i].tick(dt); } catch(e){ fim = true; if(!F._avisou){ F._avisou = 1; console.warn('L2FX: efeito com erro, descartado', e); } try { vivos[i].em.forEach(function(x){ x.solta(); }); } catch(_){} } if(fim) vivos.splice(i, 1); } };      /* um efeito com problema nunca trava o jogo */
+})();

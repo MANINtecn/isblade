@@ -72,10 +72,27 @@ def skill(A, sid, nome_pose, kind, extra):
     if 'roubo' in extra: s['roubo'] = extra.pop('roubo')
     if extra.pop('unlockL2', False): s['unlock'] = min(niv.values())      # classe base: libera no nivel real do L2
     s['fx'] = extra.pop('fx', 'conjura'); s['cores'] = extra.pop('cores', None) or 'aura'
-    s['som'] = extra.pop('som'); s['desc'] = extra.pop('desc')
+    s['som'] = extra.pop('som'); s['desc'] = extra.pop('desc'); poeFx(s, sid)
     assert not extra, (sid, extra)
     return s
 
+# efeitos NATIVOS (lineageeffect.u): ca = conjuracao no personagem, fl = o que voa, ta = no alvo. O skillgrp do cliente liga a skill ao efeito
+# (ex.: Frost Bolt usa o efeito do Ice Bolt, Energy Bolt o do Aura Burn). Exportados por tools/classes_l2/exportar_fx_l2.py -> data/fx_l2.json
+FXL2 = {1235: {'ca': ['el_hydro_blast_ca'], 'ta': ['el_hydro_blast_ta']}, 1236: {'ca': ['el_ice_bolt_ca'], 'ta': ['el_ice_bolt_ta']}, 1184: {'ca': ['el_ice_bolt_ca'], 'ta': ['el_ice_bolt_ta']},
+        1175: {'ca': ['el_aqua_swirl_ca'], 'fl': ['el_aqua_swirl_fl', 'el_aqua_swirl_pr'], 'ta': ['el_aqua_swirl_ta']}, 1181: {'ca': ['el_flame_strike_ca'], 'ta': ['el_flame_strike_ta']},
+        1231: {'ta': ['el_aura_flare_ta']}, 1172: {'ca': ['el_aura_burn_ca'], 'ta': ['el_aura_burn_ta']}, 1274: {'ca': ['el_aura_burn_ca'], 'ta': ['el_aura_burn_ta']}, 1069: {'ta': ['su_sleep_ta']},
+        1239: {'fl': ['el_hurricane_fl', 'el_hurricane_pr'], 'ta': ['el_hurricane_ta']}, 1178: {'ca': ['el_twister_ca'], 'fl': ['el_twister_fl', 'el_twister_pr'], 'ta': ['el_twister_ta']},
+        1177: {'ca': ['el_wind_strike_ca'], 'fl': ['el_wind_strike_fl', 'el_wind_strike_pr'], 'ta': ['el_wind_strike_ta']}, 1167: {'ta': ['bl_poison_cloud_ta']},
+        1217: {'ca': ['wh_sec_heal_ca'], 'ta': ['wh_greater_heal_ta']}, 1218: {'ca': ['wh_third_heal_ca'], 'ta': ['wh_greater_heal_ta']}, 1219: {'ca': ['wh_third_heal_ca'], 'ta': ['wh_greater_heal_ta']},
+        1011: {'ca': ['wh_heal_ca'], 'ta': ['wh_heal_ta']}, 1015: {'ca': ['wh_heal_ca'], 'ta': ['wh_heal_ta']}, 1027: {'ca': ['wh_heal_ca'], 'ta': ['wh_heal_ta']},
+        1040: {'ta': ['wh_shield_ta']}, 1068: {'ta': ['su_might_ta']}, 1016: {'ta': ['wh_resurrection_ta']}, 3: {'ca': ['at_power_strike_cs']}, 16: {'ca': ['at_mortal_blow_ca', 'at_mortal_blow_cs']}}
+def poeFx(s, sid):
+    f = FXL2.get(sid)
+    if not f: return
+    s['fxl2'] = {k: v for k, v in f.items()}
+    if s.get('proj') and f.get('fl'): s['proj']['visual'] = 'l2:' + '+'.join(f['fl']) + '|' + '+'.join(f.get('ta', [])) + '|' + s['proj']['visual']
+    elif s.get('proj') and f.get('ta'): s['proj']['visual'] = 'l2:|' + '+'.join(f['ta']) + '|' + s['proj']['visual']      # o L2 nao tem nada voando: fica a esfera de antes e o alvo nativo
+    if s.get('suporte') and f.get('ta'): s['suporte']['fx'] = f['ta'][0]
 def sons(lista):     # som -> { "<som>_swing": [[arquivo, ganho, taxa, atraso]], "_hit": ..., "_boom": ... }
     o = {}
     for som, sw, hit, boom in lista:
@@ -90,9 +107,10 @@ def classe(cid, nome, arq, ramo, basico, kit, desc_classe, lista_sons, real=Fals
     J = {'id': cid, 'name': nome, '_nota': '%s do L2 (classe teste ate o Nv %d, dono 28/11/2026). Gerado por tools/classes_l2/montar_magos.py com os numeros do aCis (%s). %s' % (nome, CAP, ' > '.join(ramo), desc_classe),
          'mastery': {'xpHit': 1, 'xpSkill': 2, 'levels': [0, 30, 90, 180, 320, 520]}, 'variants': [],
          'basico': None if not basico else {'_nota': '%s do L2 vira o ataque padrao (3 golpes do combo).' % b['nome'], 'name': b['nome'], 'tipo': 'proj', 'dmg': 18, 'range': round(val(b, 'castRange') * K, 1), 'css': basico['css'], 'som': basico['som'],
-                    'proj': {'speed': 18, 'width': 0.9, 'pierce': False, 'visual': basico['visual'], 'escala': 1.3}, 'l2': {'id': basico['id'], 'power': tb[-1][1], 'niveis': tb, 'reuse': val(b, 'reuseDelay')},
+                    'proj': {'speed': 18, 'width': 0.9, 'pierce': False, 'visual': basico['visual'], 'escala': 1.3}, 'fxl2': FXL2.get(basico['id']), 'l2': {'id': basico['id'], 'power': tb[-1][1], 'niveis': tb, 'reuse': val(b, 'reuseDelay')},
                     'niveis': {'sweep': {'n': 1, 'mul': 0.8}, 'thrust': {'n': 2, 'mul': 1.0}, 'spin': {'n': 3, 'mul': 1.2}}},
          'sons': sons(lista_sons), 'skills': []}
+    if J['basico'] and basico['id'] in FXL2: poeFx(J['basico'], basico['id'])      # ataque padrao com o efeito nativo
     if not J['basico']: del J['basico']      # fighter: ataque padrao corpo a corpo (combo da espada)
     for k, (sid, kind, extra) in enumerate(kit): J['skills'].append(skill(A, sid, 'e_s%d' % (k + 1), kind, dict(extra, unlockL2=real)))
     txt = json.dumps(J, indent=2, ensure_ascii=False); txt = re.sub(r'\[\s+(-?[\d.]+),\s+(-?[\d.]+)\s+\]', r'[\1, \2]', txt)

@@ -27,8 +27,20 @@
       "speed": 18,
       "width": 0.9,
       "pierce": false,
-      "visual": "wind",
+      "visual": "l2:el_wind_strike_fl+el_wind_strike_pr|el_wind_strike_ta|wind",
       "escala": 1.3
+    },
+    "fxl2": {
+      "ca": [
+        "el_wind_strike_ca"
+      ],
+      "fl": [
+        "el_wind_strike_fl",
+        "el_wind_strike_pr"
+      ],
+      "ta": [
+        "el_wind_strike_ta"
+      ]
     },
     "l2": {
       "id": 1177,
@@ -179,7 +191,7 @@
         "speed": 16,
         "width": 1.4,
         "pierce": false,
-        "visual": "hurricane",
+        "visual": "l2:el_hurricane_fl+el_hurricane_pr|el_hurricane_ta|hurricane",
         "escala": 1.2
       },
       "golpe": {
@@ -188,7 +200,16 @@
       "fx": "conjura",
       "cores": "ventoverde",
       "som": "sh1",
-      "desc": "Furacao girando na mira (ate 27 m)."
+      "desc": "Furacao girando na mira (ate 27 m).",
+      "fxl2": {
+        "fl": [
+          "el_hurricane_fl",
+          "el_hurricane_pr"
+        ],
+        "ta": [
+          "el_hurricane_ta"
+        ]
+      }
     },
     {
       "name": "Vampiric Claw",
@@ -281,13 +302,25 @@
         "speed": 18,
         "width": 1.1,
         "pierce": false,
-        "visual": "twister",
+        "visual": "l2:el_twister_fl+el_twister_pr|el_twister_ta|twister",
         "escala": 0.9
       },
       "fx": "conjura",
       "cores": "ventoverde",
       "som": "sh3",
-      "desc": "Redemoinho de vento rapido na mira (ate 22 m)."
+      "desc": "Redemoinho de vento rapido na mira (ate 22 m).",
+      "fxl2": {
+        "ca": [
+          "el_twister_ca"
+        ],
+        "fl": [
+          "el_twister_fl",
+          "el_twister_pr"
+        ],
+        "ta": [
+          "el_twister_ta"
+        ]
+      }
     },
     {
       "name": "Aura Burn",
@@ -338,7 +371,15 @@
       "fx": "aura_burn",
       "cores": "aura",
       "som": "e_b",
-      "desc": "Queimadura de aura curta a frente (4,5 m)."
+      "desc": "Queimadura de aura curta a frente (4,5 m).",
+      "fxl2": {
+        "ca": [
+          "el_aura_burn_ca"
+        ],
+        "ta": [
+          "el_aura_burn_ta"
+        ]
+      }
     },
     {
       "name": "Poisonous Cloud",
@@ -396,7 +437,12 @@
       "fx": "poison_cloud",
       "cores": "aura",
       "som": "sh5",
-      "desc": "Nuvem de veneno no ponto da mira (ate 15 m, raio 6 m): dano aos poucos."
+      "desc": "Nuvem de veneno no ponto da mira (ate 15 m, raio 6 m): dano aos poucos.",
+      "fxl2": {
+        "ta": [
+          "bl_poison_cloud_ta"
+        ]
+      }
     },
     {
       "name": "Sleep",
@@ -439,7 +485,7 @@
         "speed": 14,
         "width": 1.1,
         "pierce": false,
-        "visual": "sono",
+        "visual": "l2:|su_sleep_ta|sono",
         "escala": 1.2
       },
       "sono": 2,
@@ -450,7 +496,12 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "e_s6",
-      "desc": "Esfera de sono na mira (ate 18 m): o alvo dorme 2 s."
+      "desc": "Esfera de sono na mira (ate 18 m): o alvo dorme 2 s.",
+      "fxl2": {
+        "ta": [
+          "su_sleep_ta"
+        ]
+      }
     },
     {
       "name": "Shadow Flare",

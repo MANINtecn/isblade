@@ -23,11 +23,30 @@
   E.init = function(THREE_, cena_){
     if(T) return; T = THREE_; cena = cena_;
     tex = new T.TextureLoader().load('assets/fx/elemental/chama_l2.jpg?v=1'); tex.wrapS = T.ClampToEdgeWrapping;
+    if(window.MagoFX2 && MagoFX2.cria && window.Proxy && !MagoFX2.cria._orig){ var orig = MagoFX2.cria; MagoFX2.cria = new Proxy(orig, { get: function(o, k){ if(k === '_orig') return o; if(typeof k === 'string' && k.indexOf('l2:') === 0) return function(e){ return criarL2(k, e); }; return o[k]; }, set: function(o, k, v){ o[k] = v; return true; } }); }      /* projeteis 'l2:...' = efeitos nativos */
     if(window.MagoFX2 && MagoFX2.cria){ MagoFX2.cria.aura_bolt = E.criarBolt; MagoFX2.cria.prominence_disco = E.criarDisco; MagoFX2.cria.sono = E.criarSono;
       Object.keys(ORBES).forEach(function(k){ MagoFX2.cria[k] = function(e){ return orbe(e, ORBES[k]); }; });
       Object.keys(DISCOS).forEach(function(k){ MagoFX2.cria[k] = function(e){ var c = P[DISCOS[k]], d = disco(e || 1, c); return { group: d.group, update: function(dt){ d.tick(dt); }, impacto: function(p){ explosao(p.x, 1.0, p.z, 0.8, c); }, dispose: d.dispose }; }; }); }       /* projeteis por proj.visual (data/armas/elemental.json) */
     E.pronto = true;
   };
+  /* ---------- EFEITOS NATIVOS DO L2 (js/l2fx.js): skill com `fxl2` usa o efeito original do cliente ---------- */
+  function chao(x, z){ try { return window.fxChao ? window.fxChao(x, z) || 0 : 0; } catch(e){ return 0; } }
+  function l2(nomes, o){ if(!window.L2FX || !L2FX.pronto || !nomes) return false; var ok = false; (Array.isArray(nomes) ? nomes : [nomes]).forEach(function(n){ if(n && L2FX.tem(n) && L2FX.toca(n, o)) ok = true; }); return ok; }
+  E.l2 = l2;
+  E.l2Conjura = function(sk, x, z, face){ return !!(sk && sk.fxl2 && l2(sk.fxl2.ca, { x: x, y: chao(x, z) + 1.0, z: z, face: face, dura: 1.0 })); };
+  E.l2Alvo = function(sk, x, z, face, y){ return !!(sk && sk.fxl2 && l2(sk.fxl2.ta, { x: x, y: (y != null ? y : chao(x, z) + 1.0), z: z, face: face })); };
+  /* projetil 'l2:<voa>|<alvo>|<reserva>': o que voa e o efeito do L2 preso ao projetil; no acerto toca o do alvo */
+  function criarL2(vis, escala){
+    var pp = vis.slice(3).split('|'), fl = pp[0] ? pp[0].split('+') : [], ta = pp[1] ? pp[1].split('+') : [], res = pp[2] || '';
+    var raiz = new T.Group(), alvo = null, base = null; raiz.userData.face = 0;
+    if(!fl.length || !(window.L2FX && L2FX.pronto)){ var f = res && (ORBES[res] ? function(e){ return orbe(e, ORBES[res]); } : (M2cria(res))); if(f){ base = f(escala); raiz.add(base.group); } }
+    var tocou = false;
+    return { group: raiz,
+      update: function(dt, prog, p){ if(p) raiz.userData.face = Math.atan2(p.dx, p.dz); if(!tocou && fl.length && raiz.parent){ tocou = true; l2(fl, { segue: raiz, face: raiz.userData.face, escala: escala || 1 }); } if(base && base.update) base.update(dt, prog, p); },
+      impacto: function(p){ var y = raiz.position.y + (raiz.parent && raiz.parent.position ? raiz.parent.position.y : 0); if(!(ta.length && l2(ta, { x: p.x, y: y - 0.3, z: p.z, face: raiz.userData.face }))){ if(base && base.impacto) base.impacto(p); } },
+      dispose: function(){ if(base && base.dispose) base.dispose(); if(raiz.parent) raiz.parent.remove(raiz); } };
+  }
+  function M2cria(k){ var c = window.MagoFX2 && MagoFX2.cria && MagoFX2.cria._orig; return c && c[k]; }
   E.tick = function(dt){ for(var i = vivos.length - 1; i >= 0; i--) if(vivos[i](dt)) vivos.splice(i, 1); };
 
   /* ---------- sistema de particulas: cada particula = quadrado virado para a camera ----------
@@ -161,6 +180,7 @@
   }
   E.area = function(fx, x, z, Tt, R, sk, cx, cz){
     if(!T || !cena) return; Tt = Math.max(0.15, Tt || 0.6); R = R || 2;
+    if(sk && sk.fxl2 && sk.fxl2.ta && window.L2FX && L2FX.pronto){ aviso(x, z, R, Tt, sk.cores && P[sk.cores] ? P[sk.cores][1] : null); setTimeout(function(){ E.l2Alvo(sk, x, z, 0, chao(x, z) + 0.1); }, Tt * 1000); return; }      /* efeito nativo no ponto (o aviso fica: da para sair) */
     if(fx === 'blazing_circle'){ blazing(x, z, Tt, R, cx, cz); return; }
     if(fx === 'prominence') prominence(x, z, Tt, R);
     else if(fx === 'rain_fire') rainFire(x, z, Tt, R, sk && sk.area && sk.area.ticks);
@@ -215,6 +235,7 @@
   }
   E.swing = function(fx, x, z, face, sk){
     if(!T || !cena) return; var R = (sk && sk.range) || 6;
+    if(sk && sk.fxl2 && window.L2FX && L2FX.pronto){ var foi = E.l2Conjura(sk, x, z, face); if(!sk.proj && !sk.area && !sk.suporte && sk.fxl2.ta){ var d = Math.min(R, 3) * (sk.half >= 3 ? 0 : 0.8); E.l2Alvo(sk, x + Math.sin(face) * d, z + Math.cos(face) * d, face); foi = true; } if(foi) return; }      /* conjuracao (e golpe a frente) nativos */
     if(fx === 'aura_flare'){ auraFlare(x, z, face, sk); return; }
     if(fx === 'aura_flash'){ auraFlash(x, z, R); return; }
     if(fx === 'aura_burn'){ auraFlare(x, z, face, sk, P.aura); return; }

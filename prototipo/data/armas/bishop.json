@@ -27,8 +27,20 @@
       "speed": 18,
       "width": 0.9,
       "pierce": false,
-      "visual": "wind",
+      "visual": "l2:el_wind_strike_fl+el_wind_strike_pr|el_wind_strike_ta|wind",
       "escala": 1.3
+    },
+    "fxl2": {
+      "ca": [
+        "el_wind_strike_ca"
+      ],
+      "fl": [
+        "el_wind_strike_fl",
+        "el_wind_strike_pr"
+      ],
+      "ta": [
+        "el_wind_strike_ta"
+      ]
     },
     "l2": {
       "id": 1177,
@@ -179,12 +191,21 @@
       "unlock": 1,
       "cura": 398,
       "suporte": {
-        "tipo": "cura"
+        "tipo": "cura",
+        "fx": "wh_greater_heal_ta"
       },
       "fx": "conjura",
       "cores": "cura",
       "som": "bp1",
-      "desc": "Cura rapida no aliado da mira (ate 18 m); sem aliado na mira, cura voce."
+      "desc": "Cura rapida no aliado da mira (ate 18 m); sem aliado na mira, cura voce.",
+      "fxl2": {
+        "ca": [
+          "wh_third_heal_ca"
+        ],
+        "ta": [
+          "wh_greater_heal_ta"
+        ]
+      }
     },
     {
       "name": "Greater Heal",
@@ -221,12 +242,21 @@
       "unlock": 1,
       "cura": 219,
       "suporte": {
-        "tipo": "cura"
+        "tipo": "cura",
+        "fx": "wh_greater_heal_ta"
       },
       "fx": "conjura",
       "cores": "cura",
       "som": "bp2",
-      "desc": "Cura grande no aliado da mira (ate 18 m); sem aliado na mira, cura voce."
+      "desc": "Cura grande no aliado da mira (ate 18 m); sem aliado na mira, cura voce.",
+      "fxl2": {
+        "ca": [
+          "wh_sec_heal_ca"
+        ],
+        "ta": [
+          "wh_greater_heal_ta"
+        ]
+      }
     },
     {
       "name": "Greater Group Heal",
@@ -264,12 +294,21 @@
       "cura": 175,
       "suporte": {
         "tipo": "curagrupo",
-        "raio": 30.0
+        "raio": 30.0,
+        "fx": "wh_greater_heal_ta"
       },
       "fx": "conjura",
       "cores": "cura",
       "som": "bp2",
-      "desc": "Como no L2: cura voce e o seu grupo ate 30 m de voce (sem grupo, so voce)."
+      "desc": "Como no L2: cura voce e o seu grupo ate 30 m de voce (sem grupo, so voce).",
+      "fxl2": {
+        "ca": [
+          "wh_third_heal_ca"
+        ],
+        "ta": [
+          "wh_greater_heal_ta"
+        ]
+      }
     },
     {
       "name": "Vampiric Touch",
@@ -350,12 +389,18 @@
         "raio": 30.0,
         "dur": 1200,
         "atk": 0,
-        "def": 0.15
+        "def": 0.15,
+        "fx": "wh_shield_ta"
       },
       "fx": "conjura",
       "cores": "cura",
       "som": "bp5",
-      "desc": "Shield: +15% de defesa no aliado da mira (ate 12 m) ou em voce, por 20 min."
+      "desc": "Shield: +15% de defesa no aliado da mira (ate 12 m) ou em voce, por 20 min.",
+      "fxl2": {
+        "ta": [
+          "wh_shield_ta"
+        ]
+      }
     },
     {
       "name": "Might",
@@ -392,12 +437,18 @@
         "raio": 30.0,
         "dur": 1200,
         "atk": 0.15,
-        "def": 0
+        "def": 0,
+        "fx": "su_might_ta"
       },
       "fx": "conjura",
       "cores": "cura",
       "som": "bp6",
-      "desc": "Might: +15% de ataque no aliado da mira (ate 12 m) ou em voce, por 20 min."
+      "desc": "Might: +15% de ataque no aliado da mira (ate 12 m) ou em voce, por 20 min.",
+      "fxl2": {
+        "ta": [
+          "su_might_ta"
+        ]
+      }
     },
     {
       "name": "Resurrection",
@@ -431,12 +482,18 @@
         "tipo": "revive",
         "vida": 0.3,
         "canal": 2,
-        "imune": 2
+        "imune": 2,
+        "fx": "wh_resurrection_ta"
       },
       "fx": "conjura",
       "cores": "cura",
       "som": "bp7",
-      "desc": "Ressuscita o aliado caido na mira (canaliza 2 s)."
+      "desc": "Ressuscita o aliado caido na mira (canaliza 2 s).",
+      "fxl2": {
+        "ta": [
+          "wh_resurrection_ta"
+        ]
+      }
     }
   ]
 }

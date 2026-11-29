@@ -27,8 +27,20 @@
       "speed": 18,
       "width": 0.9,
       "pierce": false,
-      "visual": "wind",
+      "visual": "l2:el_wind_strike_fl+el_wind_strike_pr|el_wind_strike_ta|wind",
       "escala": 1.3
+    },
+    "fxl2": {
+      "ca": [
+        "el_wind_strike_ca"
+      ],
+      "fl": [
+        "el_wind_strike_fl",
+        "el_wind_strike_pr"
+      ],
+      "ta": [
+        "el_wind_strike_ta"
+      ]
     },
     "l2": {
       "id": 1177,
@@ -183,7 +195,7 @@
         "speed": 17,
         "width": 1.1,
         "pierce": false,
-        "visual": "gelo",
+        "visual": "l2:|el_ice_bolt_ta|gelo",
         "escala": 1.1
       },
       "golpe": {
@@ -192,7 +204,15 @@
       "fx": "conjura",
       "cores": "gelo",
       "som": "ms1",
-      "desc": "Lasca de gelo na mira (ate 18 m)."
+      "desc": "Lasca de gelo na mira (ate 18 m).",
+      "fxl2": {
+        "ca": [
+          "el_ice_bolt_ca"
+        ],
+        "ta": [
+          "el_ice_bolt_ta"
+        ]
+      }
     },
     {
       "name": "Vampiric Touch",
@@ -273,12 +293,21 @@
       "unlock": 14,
       "cura": 107,
       "suporte": {
-        "tipo": "cura"
+        "tipo": "cura",
+        "fx": "wh_heal_ta"
       },
       "fx": "conjura",
       "cores": "cura",
       "som": "bp1",
-      "desc": "Cura rapida no aliado da mira (ate 18 m); sem aliado na mira, cura voce."
+      "desc": "Cura rapida no aliado da mira (ate 18 m); sem aliado na mira, cura voce.",
+      "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
+        "ta": [
+          "wh_heal_ta"
+        ]
+      }
     },
     {
       "name": "Heal",
@@ -321,12 +350,21 @@
       "unlock": 7,
       "cura": 107,
       "suporte": {
-        "tipo": "cura"
+        "tipo": "cura",
+        "fx": "wh_heal_ta"
       },
       "fx": "conjura",
       "cores": "cura",
       "som": "bp1",
-      "desc": "Cura no aliado da mira (ate 18 m); sem aliado na mira, cura voce."
+      "desc": "Cura no aliado da mira (ate 18 m); sem aliado na mira, cura voce.",
+      "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
+        "ta": [
+          "wh_heal_ta"
+        ]
+      }
     },
     {
       "name": "Group Heal",
@@ -364,12 +402,21 @@
       "cura": 86,
       "suporte": {
         "tipo": "curagrupo",
-        "raio": 30.0
+        "raio": 30.0,
+        "fx": "wh_heal_ta"
       },
       "fx": "conjura",
       "cores": "cura",
       "som": "bp1",
-      "desc": "Como no L2: cura voce e o seu grupo ate 30 m de voce (sem grupo, so voce)."
+      "desc": "Como no L2: cura voce e o seu grupo ate 30 m de voce (sem grupo, so voce).",
+      "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
+        "ta": [
+          "wh_heal_ta"
+        ]
+      }
     },
     {
       "name": "Shield",
@@ -405,12 +452,18 @@
         "raio": 30.0,
         "dur": 1200,
         "atk": 0,
-        "def": 0.08
+        "def": 0.08,
+        "fx": "wh_shield_ta"
       },
       "fx": "conjura",
       "cores": "cura",
       "som": "bp5",
-      "desc": "Shield: mais defesa no aliado da mira (ate 12 m) ou em voce, por 20 min."
+      "desc": "Shield: mais defesa no aliado da mira (ate 12 m) ou em voce, por 20 min.",
+      "fxl2": {
+        "ta": [
+          "wh_shield_ta"
+        ]
+      }
     },
     {
       "name": "Might",
@@ -446,12 +499,18 @@
         "raio": 30.0,
         "dur": 1200,
         "atk": 0.08,
-        "def": 0
+        "def": 0,
+        "fx": "su_might_ta"
       },
       "fx": "conjura",
       "cores": "cura",
       "som": "bp6",
-      "desc": "Might: mais ataque no aliado da mira (ate 12 m) ou em voce, por 20 min."
+      "desc": "Might: mais ataque no aliado da mira (ate 12 m) ou em voce, por 20 min.",
+      "fxl2": {
+        "ta": [
+          "su_might_ta"
+        ]
+      }
     }
   ]
 }

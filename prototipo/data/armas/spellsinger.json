@@ -27,8 +27,16 @@
       "speed": 18,
       "width": 0.9,
       "pierce": false,
-      "visual": "energy_bolt",
+      "visual": "l2:|el_aura_burn_ta|energy_bolt",
       "escala": 1.3
+    },
+    "fxl2": {
+      "ca": [
+        "el_aura_burn_ca"
+      ],
+      "ta": [
+        "el_aura_burn_ta"
+      ]
     },
     "l2": {
       "id": 1274,
@@ -178,7 +186,7 @@
         "speed": 16,
         "width": 1.3,
         "pierce": false,
-        "visual": "hydro",
+        "visual": "l2:|el_hydro_blast_ta|hydro",
         "escala": 1.2
       },
       "golpe": {
@@ -187,7 +195,15 @@
       "fx": "conjura",
       "cores": "agua",
       "som": "sg1",
-      "desc": "Esfera de agua na mira (ate 27 m); no alvo sobe uma coluna de agua."
+      "desc": "Esfera de agua na mira (ate 27 m); no alvo sobe uma coluna de agua.",
+      "fxl2": {
+        "ca": [
+          "el_hydro_blast_ca"
+        ],
+        "ta": [
+          "el_hydro_blast_ta"
+        ]
+      }
     },
     {
       "name": "Frost Bolt",
@@ -224,7 +240,7 @@
         "speed": 20,
         "width": 1.1,
         "pierce": false,
-        "visual": "gelo",
+        "visual": "l2:|el_ice_bolt_ta|gelo",
         "escala": 1.1
       },
       "golpe": {
@@ -233,7 +249,15 @@
       "fx": "conjura",
       "cores": "gelo",
       "som": "sg2",
-      "desc": "Lasca de gelo rapida na mira (ate 27 m)."
+      "desc": "Lasca de gelo rapida na mira (ate 27 m).",
+      "fxl2": {
+        "ca": [
+          "el_ice_bolt_ca"
+        ],
+        "ta": [
+          "el_ice_bolt_ta"
+        ]
+      }
     },
     {
       "name": "Aqua Swirl",
@@ -282,13 +306,25 @@
         "speed": 15,
         "width": 1.4,
         "pierce": false,
-        "visual": "aqua_swirl",
+        "visual": "l2:el_aqua_swirl_fl+el_aqua_swirl_pr|el_aqua_swirl_ta|aqua_swirl",
         "escala": 1.1
       },
       "fx": "conjura",
       "cores": "agua",
       "som": "sg3",
-      "desc": "Redemoinho de agua girando na mira (ate 22 m)."
+      "desc": "Redemoinho de agua girando na mira (ate 22 m).",
+      "fxl2": {
+        "ca": [
+          "el_aqua_swirl_ca"
+        ],
+        "fl": [
+          "el_aqua_swirl_fl",
+          "el_aqua_swirl_pr"
+        ],
+        "ta": [
+          "el_aqua_swirl_ta"
+        ]
+      }
     },
     {
       "name": "Aura Flare",
@@ -327,7 +363,12 @@
       "fx": "aura_flare",
       "cores": "aura",
       "som": "e_s4",
-      "desc": "Rajada curta de aura a frente (4,5 m)."
+      "desc": "Rajada curta de aura a frente (4,5 m).",
+      "fxl2": {
+        "ta": [
+          "el_aura_flare_ta"
+        ]
+      }
     },
     {
       "name": "Flame Strike",
@@ -375,7 +416,15 @@
       "fx": "flame_strike",
       "cores": "aura",
       "som": "sg5",
-      "desc": "Explosao de fogo no ponto da mira (ate 15 m, raio 6 m)."
+      "desc": "Explosao de fogo no ponto da mira (ate 15 m, raio 6 m).",
+      "fxl2": {
+        "ca": [
+          "el_flame_strike_ca"
+        ],
+        "ta": [
+          "el_flame_strike_ta"
+        ]
+      }
     },
     {
       "name": "Sleep",
@@ -418,7 +467,7 @@
         "speed": 14,
         "width": 1.1,
         "pierce": false,
-        "visual": "sono",
+        "visual": "l2:|su_sleep_ta|sono",
         "escala": 1.2
       },
       "sono": 2,
@@ -429,7 +478,12 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "e_s6",
-      "desc": "Esfera de sono na mira (ate 18 m): o alvo dorme 2 s."
+      "desc": "Esfera de sono na mira (ate 18 m): o alvo dorme 2 s.",
+      "fxl2": {
+        "ta": [
+          "su_sleep_ta"
+        ]
+      }
     },
     {
       "name": "Solar Flare",
