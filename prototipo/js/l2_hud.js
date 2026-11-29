@@ -73,6 +73,37 @@ export const L2Hud = {
     }
   },
 
+  /* [classes-l2] 29/11/2026 (dono): como no L2, skill nova aprendida entra no 1o atalho livre (so uma vez: se o jogador tirar, nao volta);
+     atalhos que apontam para skill de outra classe (troca de classe no Nv 20/40) sao refeitos pelo nome ou limpos. */
+  ajustaSkills: function(SK, nivel) {
+    if (!this.initialized || !SK || !SK.length || !SK[0].l2) return;      /* so depois de carregar os atalhos salvos; so classes do L2 */
+    var mudou = false, i, k, nomeIdx = {};
+    SK.forEach(function(s, ix) { if (s && s.name && nomeIdx[s.name] === undefined) nomeIdx[s.name] = ix; });
+    for (i = 0; i < 12; i++) {
+      var d = this.slots[i];
+      if (!d || d.type !== 'skill') continue;
+      var s = SK[d.skillSlot];
+      if (s && s.name === d.name) continue;
+      if (nomeIdx[d.name] !== undefined) { d.skillSlot = nomeIdx[d.name]; d.ico = ''; d.svg = ''; } else this.slots[i] = null;
+      mudou = true;
+    }
+    var chave = 'isblade.skauto.' + (localStorage.getItem('isblade_active_character_id') || 'x'), vistos = {};
+    try { vistos = JSON.parse(localStorage.getItem(chave) || '{}') || {}; } catch (_) {}
+    var naBarra = {};
+    for (i = 0; i < 12; i++) if (this.slots[i] && this.slots[i].type === 'skill') naBarra[this.slots[i].name] = 1;
+    for (k = 0; k < SK.length; k++) {
+      var sk = SK[k];
+      if (!sk || sk.pronta === false || (sk.unlock || 0) > nivel || vistos[sk.name] || naBarra[sk.name]) continue;
+      var livre = -1;
+      for (i = 0; i < 12; i++) if (!this.slots[i]) { livre = i; break; }
+      if (livre < 0) break;
+      this.slots[livre] = { type: 'skill', skillSlot: k, name: sk.name, ico: '' };
+      vistos[sk.name] = 1; naBarra[sk.name] = 1; mudou = true;
+    }
+    try { localStorage.setItem(chave, JSON.stringify(vistos)); } catch (_) {}
+    if (mudou) { this.saveSlots(); this.sync(); }
+  },
+
   saveSlots: function() {
     try {
       localStorage.setItem(perChar(STORAGE_KEY), JSON.stringify(this.slots));

@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
+[hidden]{display:none!important}/* [classes-l2] classes antigas e racas fora do foco escondidas na criacao */
 :root {
   --l2-bg: #05070c;
   --l2-panel-bg: rgba(14, 14, 14, 0.94);
@@ -393,12 +394,12 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--l2-bg); 
 
     <div class="pane on" id="t-classe">
       <div class="cls-grid">
-        <div class="opt-card" id="cls-guerreiro" onclick="selectClasse('guerreiro')"><span class="opt-name">Guerreiro</span><span class="opt-sub">Espada 2M &middot; dano</span></div>
-        <div class="opt-card" id="cls-guardiao" onclick="selectClasse('guardiao')"><span class="opt-name">Guardi&atilde;o</span><span class="opt-sub">Espada & Escudo</span></div>
-        <div class="opt-card" id="cls-mago" onclick="selectClasse('mago')"><span class="opt-name">Mago</span><span class="opt-sub">Cajado &middot; magia</span></div>
-        <div class="opt-card" id="cls-clerico" onclick="selectClasse('clerico')"><span class="opt-name">Cl&eacute;rigo</span><span class="opt-sub">Cajado &middot; cura</span></div>
-        <div class="opt-card" id="cls-l2fighter" onclick="selectClasse('l2fighter')"><span class="opt-name">Fighter</span><span class="opt-sub">L2 &middot; tank no Nv 20</span></div>
-        <div class="opt-card" id="cls-l2mystic" onclick="selectClasse('l2mystic')"><span class="opt-name">Mystic</span><span class="opt-sub">L2 &middot; mago no Nv 20</span></div>
+        <div class="opt-card" id="cls-guerreiro" hidden onclick="selectClasse('guerreiro')"><span class="opt-name">Guerreiro</span><span class="opt-sub">Espada 2M &middot; dano</span></div>
+        <div class="opt-card" id="cls-guardiao" hidden onclick="selectClasse('guardiao')"><span class="opt-name">Guardi&atilde;o</span><span class="opt-sub">Espada & Escudo</span></div>
+        <div class="opt-card" id="cls-mago" hidden onclick="selectClasse('mago')"><span class="opt-name">Mago</span><span class="opt-sub">Cajado &middot; magia</span></div>
+        <div class="opt-card" id="cls-clerico" hidden onclick="selectClasse('clerico')"><span class="opt-name">Cl&eacute;rigo</span><span class="opt-sub">Cajado &middot; cura</span></div>
+        <div class="opt-card" id="cls-l2fighter" onclick="selectClasse('l2fighter')"><span class="opt-name">Fighter</span><span class="opt-sub">L2 &middot; tank no Nv 40</span></div>
+        <div class="opt-card" id="cls-l2mystic" onclick="selectClasse('l2mystic')"><span class="opt-name">Mystic</span><span class="opt-sub">L2 &middot; mago no Nv 40</span></div>
         <div class="opt-card" id="cls-paladin" onclick="selectClasse('paladin')"><span class="opt-name">Paladin</span><span class="opt-sub">L2 tank &middot; teste (admin)</span></div>
         <div class="opt-card" id="cls-darkavenger" onclick="selectClasse('darkavenger')"><span class="opt-name">Dark Avenger</span><span class="opt-sub">L2 tank &middot; teste (admin)</span></div>
         <div class="opt-card" id="cls-templeknight" onclick="selectClasse('templeknight')"><span class="opt-name">Temple Knight</span><span class="opt-sub">L2 tank &middot; teste (admin)</span></div>
@@ -417,8 +418,8 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--l2-bg); 
         <button type="button" class="chip" id="rb-human" onclick="selectBase('human')">Humano</button>
         <button type="button" class="chip" id="rb-magic" onclick="selectBase('magic')">Humano M&iacute;stico</button>
         <button type="button" class="chip" id="rb-elf" onclick="selectBase('elf')">Elfo</button>
-        <button type="button" class="chip" id="rb-orc" onclick="selectBase('orc')">Orc</button>
-        <button type="button" class="chip" id="rb-dwarf" onclick="selectBase('dwarf')">An&atilde;o</button>
+        <button type="button" class="chip" id="rb-orc" hidden onclick="selectBase('orc')">Orc</button>
+        <button type="button" class="chip" id="rb-dwarf" hidden onclick="selectBase('dwarf')">An&atilde;o</button>
         <button type="button" class="chip" id="rb-darkelf" onclick="selectBase('darkelf')">Elfo Negro</button>
       </div>
       <div class="lbl" style="margin-top:8px">Cabelo</div>
@@ -625,7 +626,7 @@ function init(){
 
   // Load initial model & race from localStorage
   var savedRace = 'human_fighter'; try { savedRace = localStorage.getItem('isblade.char_race') || 'human_fighter'; } catch(_){}
-    if(!RACE_DATA[savedRace]) savedRace = 'human_fighter';
+    if(!RACE_DATA[savedRace] || /^(orc|dwarf)/.test(savedRace)) savedRace = 'human_fighter';/* [classes-l2] Orc e Anao fora da criacao por enquanto (nao levam as 8 classes do foco) */
   selectClasse(currentClasse);
   selectRace(savedRace);
   setupAbas();
@@ -1119,14 +1120,14 @@ var CLASSES = {
   spellsinger: { nome: 'Spellsinger', wpn: 'staff', save: 'spellsinger', papel: 'Classe teste: o Spellsinger do L2 (agua) com as skills nativas ate o Nv 40, sem target, na mira. So contas admin.' },
   spellhowler: { nome: 'Spellhowler', wpn: 'staff', save: 'spellhowler', papel: 'Classe teste: o Spellhowler do L2 (vento e sombra) com as skills nativas ate o Nv 40, sem target, na mira. So contas admin.' },
   bishop:      { nome: 'Bishop', wpn: 'staff', save: 'bishop', papel: 'Classe teste: o Bishop do L2 (cura, buffs e ressurreicao) ate o Nv 40. So contas admin.' },
-  l2fighter: { nome: 'Fighter', wpn: 'sword', save: 'l2fighter', papel: 'Lineage 2: comeca como Fighter (skills do L2) e no Nv 20 escolhe o tank (Paladin, Dark Avenger, Temple Knight, Shillien Knight). Qualquer raca.' },
-  l2mystic:  { nome: 'Mystic', wpn: 'staff', save: 'l2mystic', papel: 'Lineage 2: comeca como Mystic (skills do L2) e no Nv 20 escolhe Sorcerer, Spellsinger, Spellhowler ou Bishop. Qualquer raca.' },
+  l2fighter: { nome: 'Fighter', wpn: 'sword', save: 'l2fighter', papel: 'Lineage 2: comeca como o Fighter da sua raca (skills do L2 pelo nivel), no Nv 20 escolhe a 1a profissao (Knight, Elf Knight, Palus Knight) e no Nv 40 vira tank (Paladin, Dark Avenger, Temple Knight, Shillien Knight).' },
+  l2mystic:  { nome: 'Mystic', wpn: 'staff', save: 'l2mystic', papel: 'Lineage 2: comeca como o Mystic da sua raca (skills do L2 pelo nivel), no Nv 20 escolhe a 1a profissao (Wizard, Cleric, Elven Wizard, Dark Wizard) e no Nv 40 vira Sorcerer, Bishop, Spellsinger ou Spellhowler.' },
   paladin: { nome: 'Paladin', wpn: 'shield', save: 'paladin', papel: 'Classe teste: o Paladin do L2 (tank) com as skills nativas ate o Nv 40. So contas admin.' },
   darkavenger: { nome: 'Dark Avenger', wpn: 'shield', save: 'darkavenger', papel: 'Classe teste: o Dark Avenger do L2 (tank) com as skills nativas ate o Nv 40. So contas admin.' },
   templeknight: { nome: 'Temple Knight', wpn: 'shield', save: 'templeknight', papel: 'Classe teste: o Temple Knight do L2 (tank) com as skills nativas ate o Nv 40. So contas admin.' },
   shillienknight: { nome: 'Shillien Knight', wpn: 'shield', save: 'shillienknight', papel: 'Classe teste: o Shillien Knight do L2 (tank) com as skills nativas ate o Nv 40. So contas admin.' }/* [classes-l2] 28/11/2026 */
 };
-var currentClasse = 'guerreiro';
+var currentClasse = 'l2fighter';/* [classes-l2] 29/11/2026 (dono): so as classes do L2 na criacao; Guerreiro, Guardiao, Mago e Clerigo ficam no codigo (escondidos), para voltar quando quiser */
 window.selectClasse = function(id){
   var c = CLASSES[id];
   if(!c) return;
@@ -1140,7 +1141,7 @@ window.selectClasse = function(id){
   attachWeapon();
   playAction('idle');
 };
-window.selectWeapon = function(wpn){ selectClasse(wpn === 'shield' ? 'guardiao' : 'guerreiro'); };
+window.selectWeapon = function(wpn){ selectClasse(wpn === 'staff' ? 'l2mystic' : 'l2fighter'); };
 
 
 window.selectDest = function(dest){

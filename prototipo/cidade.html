@@ -795,7 +795,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/musica.js?v=2"></script>
 <script src="js/alvo_l2.js?v=30"></script>
 <script src="js/loja.js?v=6"></script>
-<script src="js/arma_grau.js?v=44"></script>
+<script src="js/arma_grau.js?v=45"></script>
 <script src="js/expedicao.js?v=6"></script>
 <script src="js/modo_camera.js?v=1"></script>
 <script src="js/inventario_ui.js?v=39"></script>
@@ -1288,8 +1288,8 @@ window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [
 
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 
-import { Guardiao } from './js/guardiao.js?v=45';
-import { Net } from './js/net.js?v=65';
+import { Guardiao } from './js/guardiao.js?v=46';
+import { Net } from './js/net.js?v=66';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -1308,7 +1308,7 @@ function ckSet(k,v){try{localStorage.setItem(ck(k),v);}catch(_){}}
 
 /* <<< CLAUDE [guardiao] */
 
-import { MuHud } from './js/mu_hud.js?v=44';
+import { MuHud } from './js/mu_hud.js?v=46';
 
 
 
@@ -2578,6 +2578,7 @@ function skillCands(slot){var w=(DATA.armas&&DATA.armas[WPN])||DATA.armas.sword;
 
 
 
+function ajustaBarraL2(){(function aj(n){try{if(window.L2Hud&&L2Hud.ajustaSkills&&L2Hud.initialized){L2Hud.ajustaSkills(SK,mastLevel());return;}}catch(_){}if(n<40)setTimeout(function(){aj(n+1);},500);})(0);}/* [classes-l2] 29/11/2026: skill nova aprendida entra no 1o atalho livre (espera o HUD carregar os atalhos salvos) */
 function loadWeaponSkills(){
 
 
@@ -2602,11 +2603,12 @@ function loadWeaponSkills(){
 
 
 
-    s.key=SLOTKEYS[i].toUpperCase();SK.push(s);/* referencia direta: o painel F2 edita o proprio dado */
+    s.key=(SLOTKEYS[i]||'').toUpperCase();SK.push(s);/* [classes-l2] classe do L2 tem mais skills que atalhos: as outras ficam no livro (K) *//* referencia direta: o painel F2 edita o proprio dado */
 
 
 
   });
+  ajustaBarraL2();/* [classes-l2] 29/11/2026: skill nova aprendida entra no 1o atalho livre; atalhos de outra classe sao refeitos pelo nome */
 
 
 
@@ -5936,19 +5938,20 @@ var FORCE_READY=/[?&]ready=1/.test(location.search);
 /* >>> CLAUDE [clerigo] 10/11/2026: Livro Astral (arma do Clerigo) na mao esquerda: desenho de js/clerigo_fx.js; o livro fica em pe e aberto para a frente no osso do escudo */
 function wpnCaster(){return WPN==='staff'||WPN==='book'||!!L2CLS[WPN];}
 function souClerigo(){if(S&&S.classe==='clerico')return true;try{return localStorage.getItem('isblade.weapon')==='book';}catch(_){return false;}}
-var L2CLS={elemental:1,spellsinger:1,spellhowler:1,bishop:1,l2mystic:1},L2LUTA={l2fighter:1},L2ESC={paladin:1,darkavenger:1,templeknight:1,shillienknight:1};/* [classes-l2] L2ESC = tanks do L2 (espada e escudo, animacoes do Guardiao) *//* [classes-l2] L2LUTA = classes do L2 corpo a corpo (espada) *//* [classes-l2] classes do L2 com as skills nativas (id da classe = id das skills em data/armas) */
+var L2CLS={elemental:1,spellsinger:1,spellhowler:1,bishop:1,l2mystic:1,humanmystic:1,elvenmystic:1,darkmystic:1,humanwizard:1,cleric:1,elvenwizard:1,darkwizard:1},L2LUTA={l2fighter:1,humanfighter:1,elvenfighter:1,darkfighter:1},L2ESC={paladin:1,darkavenger:1,templeknight:1,shillienknight:1,knight:1,elfknight:1,palusknight:1};/* [classes-l2] L2ESC = tanks do L2 (espada e escudo, animacoes do Guardiao) *//* [classes-l2] L2LUTA = classes do L2 corpo a corpo (espada) *//* [classes-l2] classes do L2 com as skills nativas (id da classe = id das skills em data/armas) */
 function classeL2(){var c=S&&S.classe;if(c&&L2CLS[c])return c;try{var w=localStorage.getItem('isblade.weapon');if(L2CLS[w])return w;}catch(_){}return null;}
 function souElemental(){return !!classeL2();}
 function classeLuta(){var c=S&&S.classe;if(c&&L2LUTA[c])return c;try{var w=localStorage.getItem('isblade.weapon');if(L2LUTA[w])return w;}catch(_){}return null;}
 function classeEsc(){var c=S&&S.classe;if(c&&L2ESC[c])return c;try{var w=localStorage.getItem('isblade.weapon');if(L2ESC[w])return w;}catch(_){}return null;}
 function wpnEscudo(){return WPN==='shield'||!!L2ESC[WPN];}
 /* [classes-l2] 28/11/2026 (dono): classe base do L2 (Fighter/Mystic, Nv 1-19); no Nv 20 o jogador escolhe a classe final. O servidor valida (t:'classe') e devolve o prog; a pagina recarrega com a classe nova. */
-var RAMOS_L2={l2mystic:[['elemental','Sorcerer','Fogo: Prominence, Blazing Circle, Aura Flare...'],['spellsinger','Spellsinger','Agua: Hydro Blast, Frost Bolt, Aqua Swirl...'],['spellhowler','Spellhowler','Vento e sombra: Hurricane, Vampiric Claw, Twister...'],['bishop','Bishop','Cura: Greater Heal, Group Heal, Shield, Might, Resurrection']],
+var NV_RAMOS_L2={knight:40,elfknight:40,palusknight:40,humanwizard:40,cleric:40,elvenwizard:40,darkwizard:40};/* [classes-l2] 29/11/2026 (dono): igual ao L2, 1a profissao no Nv 20 e classe final no Nv 40 */
+var RAMOS_L2={humanfighter:[['knight','Knight','Cavaleiro humano: Shield Stun, Majesty, Aggression, Ultimate Defense']],elvenfighter:[['elfknight','Elven Knight','Cavaleiro elfo: Defense Aura, Elemental Heal, Aggression']],darkfighter:[['palusknight','Palus Knight','Cavaleiro dark elf: Drain Health, Poison, Aggression']],humanmystic:[['humanwizard','Human Wizard','Magia de ataque: Energy Bolt, Blaze, Flame Strike, Aura Burn'],['cleric','Cleric','Cura e buffs: Heal, Battle Heal, Group Heal, Might, Shield, Resurrection']],elvenmystic:[['elvenwizard','Elven Wizard','Agua: Aqua Swirl, Energy Bolt, Flame Strike']],darkmystic:[['darkwizard','Dark Wizard','Vento e sombra: Twister, Vampiric Touch, Flame Strike']],knight:[['paladin','Paladin','Tank da luz: Holy Blessing, Aura of Hate'],['darkavenger','Dark Avenger','Tank das trevas: Drain Health, Reflect Damage']],elfknight:[['templeknight','Temple Knight','Tank elfo: auras, Spirit Barrier']],palusknight:[['shillienknight','Shillien Knight','Tank dark elf: Sting, Freezing Strike, Life Leech']],humanwizard:[['elemental','Sorcerer','Fogo: Prominence, Blazing Circle, Rain of Fire']],cleric:[['bishop','Bishop','Cura: Greater Heal, Greater Group Heal']],elvenwizard:[['spellsinger','Spellsinger','Agua: Hydro Blast, Frost Bolt, Solar Flare']],darkwizard:[['spellhowler','Spellhowler','Vento e sombra: Hurricane, Vampiric Claw, Shadow Flare']],l2mystic:[['elemental','Sorcerer','Fogo: Prominence, Blazing Circle, Aura Flare...'],['spellsinger','Spellsinger','Agua: Hydro Blast, Frost Bolt, Aqua Swirl...'],['spellhowler','Spellhowler','Vento e sombra: Hurricane, Vampiric Claw, Twister...'],['bishop','Bishop','Cura: Greater Heal, Group Heal, Shield, Might, Resurrection']],
   l2fighter:[['paladin','Paladin','Tank da luz: Shield Stun, Aggression, Aura of Hate, Holy Blessing'],['darkavenger','Dark Avenger','Tank das trevas: Shield Stun, Aggression, Drain Health'],['templeknight','Temple Knight','Tank elfo: Aggression, auras de defesa e ataque, Spirit Barrier'],['shillienknight','Shillien Knight','Tank dark elf: Sting, Freezing Strike, Life Leech, Aggression']]};
 function escolhaClasseL2(){
-  var R0=RAMOS_L2[S.classe];if(!R0||(S.lvl|0)<20||document.getElementById('escClasse'))return;
+  var R0=RAMOS_L2[S.classe];if(!R0||(S.lvl|0)<(NV_RAMOS_L2[S.classe]||20)||document.getElementById('escClasse'))return;
   var d=document.createElement('div');d.id='escClasse';d.style.cssText='position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55)';
-  var h='<div style="background:#14110c;border:1px solid #6b5a3a;padding:16px 18px;max-width:420px;width:92%;font-family:inherit;color:#e8dcc0"><div style="font-weight:700;color:#f5c451;font-size:16px;margin-bottom:4px">Nivel 20: escolha a sua classe</div><div style="font-size:12px;opacity:.8;margin-bottom:10px">Como no Lineage 2. A escolha e definitiva.</div>';
+  var h='<div style="background:#14110c;border:1px solid #6b5a3a;padding:16px 18px;max-width:420px;width:92%;font-family:inherit;color:#e8dcc0"><div style="font-weight:700;color:#f5c451;font-size:16px;margin-bottom:4px">Nivel '+(NV_RAMOS_L2[S.classe]||20)+': escolha a sua classe</div><div style="font-size:12px;opacity:.8;margin-bottom:10px">Como no Lineage 2. A escolha e definitiva.</div>';
   R0.forEach(function(c){h+='<button data-c="'+c[0]+'" '+(c[0]?'':'disabled ')+'style="display:block;width:100%;text-align:left;margin:6px 0;padding:8px 10px;background:'+(c[0]?'#2a2216':'#1a1712')+';border:1px solid #5a4a2e;color:'+(c[0]?'#f0e2c0':'#7a6a50')+';cursor:'+(c[0]?'pointer':'default')+'"><b>'+c[1]+'</b><br><small>'+c[2]+'</small></button>';});
   h+='<button data-c="-" style="margin-top:6px;background:none;border:none;color:#a89a7a;cursor:pointer">Depois</button></div>';d.innerHTML=h;document.body.appendChild(d);
   d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var c=b.getAttribute('data-c');d.remove();if(c==='-'){ESC_ADIADO=performance.now();return;}if(window.Net&&Net.classe)Net.classe(c);});
@@ -13915,8 +13918,8 @@ function skillsNovas(de,ate){/* nomes das skills/variantes da arma atual que lib
 
 /* [servidor] nivel, xp, pontos e atributos do personagem (mensagem prog e boas-vindas) */
 function aplicaProg(p,ini){
-  var antes=S.lvl;S.lvl=p.lvl;S.xp=p.xp;if(p.need)S.need=p.need;if(p.max)S.max=p.max;if(p.classe){var _cA=S.classe;S.classe=p.classe;if(_cA&&_cA!==p.classe&&RAMOS_L2[_cA]&&!RAMOS_L2[p.classe]){try{localStorage.setItem('isblade.weapon',p.classe);}catch(_){}try{banner('NOVA CLASSE',(DATA.armas[p.classe]&&DATA.armas[p.classe].name)||p.classe,'#f5c451');}catch(_){}setTimeout(function(){location.reload();},1800);}}/* [classes-l2] escolheu a classe no Nv 20 */S.pontos=p.pontos|0;if(p.attr)S.attr=p.attr;if(p.st)S.atr=p.st;
-  if(S.lvl!==antes||ini){try{buildSkills();}catch(_){}}
+  var antes=S.lvl;S.lvl=p.lvl;S.xp=p.xp;if(p.need)S.need=p.need;if(p.max)S.max=p.max;if(p.classe){var _cA=S.classe;S.classe=p.classe;if(_cA&&_cA!==p.classe&&RAMOS_L2[_cA]){try{localStorage.setItem('isblade.weapon',p.classe);}catch(_){}try{banner('NOVA CLASSE',(DATA.armas[p.classe]&&DATA.armas[p.classe].name)||p.classe,'#f5c451');}catch(_){}setTimeout(function(){location.reload();},1800);}}/* [classes-l2] escolheu a classe no Nv 20 */S.pontos=p.pontos|0;if(p.attr)S.attr=p.attr;if(p.st)S.atr=p.st;
+  if(S.lvl!==antes||ini){try{buildSkills();}catch(_){}try{ajustaBarraL2();}catch(_){}}
   try{applyStats();}catch(_){}
   if(!ini&&p.subiu){var un=skillsNovas(antes,S.lvl);try{SFX.levelup();}catch(_){}banner('NIVEL '+S.lvl,(p.pontos?p.pontos+' pontos para distribuir (U)':'')+(un.length?'  -  nova skill: '+un.join(', '):''),'#f5c451');}
   else if(!ini&&p.ganhou)floatText('+'+p.ganhou+' XP','#9fc2ff',16,'p');

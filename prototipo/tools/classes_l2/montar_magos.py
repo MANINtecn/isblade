@@ -52,6 +52,7 @@ def skill(A, sid, nome_pose, kind, extra):
         raio = round((rr or 150) * K, 1); s.update({'half': 3.14, 'mira': True, 'mira_min': 3, 'mira_max': s['range'], 'raio': [raio], 'area': {'delay': extra.pop('delay', 0.6), 'raio': raio}})
         if 'ticks' in extra: s['area']['ticks'] = extra.pop('ticks'); s['area']['peso'] = [1] * len(s['area']['ticks'])
     elif kind == 'cone': s['half'] = 0.7
+    elif kind == 'travada': s['pronta'] = False; s['motivo'] = extra.pop('motivo', '')      # skill do L2 cuja mecanica ainda nao existe aqui: aparece no livro, travada (dono 29/11/2026)
     elif kind == 'melee': s['range'] = extra.pop('alcance', 3.2); s['half'] = extra.pop('abertura', 0.9); s['dur'] = 0.3
     elif kind == 'aura': s['half'] = 3.14; s['range'] = round((rr or 200) * K, 1)
     elif kind == 'cura': s['cura'] = tabela[-1][1]; s['suporte'] = {'tipo': 'cura'}; s['l2']['curaNiveis'] = tabela
@@ -119,8 +120,37 @@ def sons(lista):     # som -> { "<som>_swing": [[arquivo, ganho, taxa, atraso]],
         if boom: o[som + '_boom'] = [[boom, .8, 1]]
     return o
 
-def classe(cid, nome, arq, ramo, basico, kit, desc_classe, lista_sons, real=False):
+# ---- conversao AUTOMATICA de uma skill do L2 pelo tipo e alvo do aCis (dono 29/11/2026: todas as skills, igual ao L2; o que ainda nao existe aqui fica travado) ----
+SOM_AUTO = [('au_mag', 'wind_strike_cast', 'wind_strike_explotion', None), ('au_cura', 'heal_cast', 'heal_shot', None), ('au_buff', 'shield_cast', 'shield_shot', None),
+            ('au_golpe', 'power_strike_cast', 'power_strike_shot', None), ('au_dreno', 'drain_energy_cast', 'drain_energy_shot', None)]
+FINAIS = {'spellsinger', 'spellhowler', 'bishop', 'paladin', 'darkavenger', 'templeknight', 'shillienknight'}
+FORA = {1320, 1321, 1322}      # craft (Dwarven/Common Craft): sem sentido aqui
+def ativa(sid):
+    sk = SK.get(sid); return bool(sk) and sid not in FORA and sk['set'].get('operateType') == 'OP_ACTIVE'
+def auto(sid):
+    sk = SK[sid]; st = sk['set']; tp = st.get('skillType'); alvo = st.get('target'); cr = val(sk, 'castRange', 1) or 0; f = FXL2.get(sid) or {}
+    voa = bool(f.get('fl')); desc = DESC_L2.get(sid) or sk['nome']
+    def trava(m): return 'travada', {'som': 'au_mag', 'desc': desc, 'motivo': m}
+    if 'BOW' in (st.get('weaponsAllowed') or '') and 'SWORD' not in (st.get('weaponsAllowed') or ''): return trava('arco')
+    if tp in ('PDAM', 'BLOW', 'CHARGEDAM', 'FATAL') and alvo == 'TARGET_ONE' and 0 < cr <= 200: return 'melee', {'fx': 'golpe', 'golpe': {'e': 'leve'}, 'som': 'au_golpe', 'desc': desc}
+    if tp == 'STUN' and alvo == 'TARGET_ONE' and 0 < cr <= 200: return 'melee', {'fx': 'golpe', 'sono': 2, 'som': 'au_golpe', 'desc': desc}
+    if tp in ('MDAM', 'DRAIN', 'PDAM') and alvo == 'TARGET_ONE':
+        ex = {'visual': 'sangue' if tp == 'DRAIN' else 'energy_bolt', 'speed': 16 if voa else 120, 'golpe': {'e': 'leve'}, 'som': 'au_dreno' if tp == 'DRAIN' else 'au_mag', 'desc': desc}      # sem nada voando no L2: acerto na hora (120 m/s)
+        if tp == 'DRAIN': ex['roubo'] = float(st.get('absorbPart', 0.4)); ex['cores'] = 'sangue'
+        return 'proj', ex
+    if tp == 'MDAM' and alvo == 'TARGET_AREA': return 'area', {'som': 'au_mag', 'desc': desc}
+    if tp == 'MDAM' and alvo == 'TARGET_AURA': return 'aura', {'som': 'au_mag', 'desc': desc}
+    if tp == 'SLEEP' and alvo == 'TARGET_ONE': return 'proj', {'visual': 'sono', 'speed': 16 if voa else 120, 'sono': 2, 'cores': 'aura', 'som': 'au_mag', 'desc': desc}
+    if tp == 'HEAL' and alvo in ('TARGET_ONE', 'TARGET_SELF', 'TARGET_PARTY'): return 'cura', {'fx': 'conjura', 'cores': 'cura', 'som': 'au_cura', 'desc': desc}
+    if tp == 'BUFF' and (any(bonus(sk, x, 1) for x in ('pAtk', 'mAtk', 'pDef', 'mDef')) or '<add stat="pDef"' in sk['corpo']): return 'buff', {'fx': 'conjura', 'cores': 'cura', 'som': 'au_buff', 'desc': desc}
+    if tp == 'AGGDAMAGE': return 'provoca', {'fx': 'conjura', 'cores': 'fogo', 'som': 'au_mag', 'desc': desc}
+    if tp == 'RESURRECT': return 'revive', {'fx': 'conjura', 'cores': 'cura', 'som': 'au_cura', 'desc': desc}
+    return trava(tp or '?')
+
+def classe(cid, nome, arq, ramo, basico, kit, desc_classe, lista_sons, real=False, completar=False):
     A = arvore(arq, ramo)
+    completar = completar or cid in FINAIS      # classes finais: kit escolhido + o resto da arvore do L2
+    if completar: lista_sons = list(lista_sons) + SOM_AUTO
     if basico: b = SK[basico['id']]; niv = A.get(basico['id']) or {1: 1}; tb = [[niv[l], round(val(b, 'power', l) or 0)] for l in sorted(niv)]
     J = {'id': cid, 'name': nome, '_nota': '%s do L2 (classe teste ate o Nv %d, dono 28/11/2026). Gerado por tools/classes_l2/montar_magos.py com os numeros do aCis (%s). %s' % (nome, CAP, ' > '.join(ramo), desc_classe),
          'mastery': {'xpHit': 1, 'xpSkill': 2, 'levels': [0, 30, 90, 180, 320, 520]}, 'variants': [],
@@ -131,6 +161,10 @@ def classe(cid, nome, arq, ramo, basico, kit, desc_classe, lista_sons, real=Fals
     if J['basico'] and basico['id'] in FXL2: poeFx(J['basico'], basico['id'])      # ataque padrao com o efeito nativo
     if not J['basico']: del J['basico']      # fighter: ataque padrao corpo a corpo (combo da espada)
     for k, (sid, kind, extra) in enumerate(kit): J['skills'].append(skill(A, sid, 'e_s%d' % (k + 1), kind, dict(extra, unlockL2=real)))
+    if completar:      # [29/11/2026 dono] TODAS as skills ativas da arvore do L2, liberando no nivel real (livro de skills; o jogador arrasta para a barra)
+        ja = {s['l2']['id'] for s in J['skills']} | ({basico['id']} if basico else set())
+        for sid in sorted((i for i in A if i not in ja and ativa(i)), key=lambda i: (min(A[i].values()), i)):
+            kind, extra = auto(sid); k = len(J['skills']); J['skills'].append(skill(A, sid, 'e_s%d' % (k % 7 + 1), kind, dict(extra, unlockL2=True)))
     txt = json.dumps(J, indent=2, ensure_ascii=False); txt = re.sub(r'\[\s+(-?[\d.]+),\s+(-?[\d.]+)\s+\]', r'[\1, \2]', txt)
     open(os.path.join(PROTO, 'data', 'armas', cid + '.json'), 'w', encoding='utf8', newline='\n').write(txt + '\n')
     print(nome, [(s['name'], s['cd'], s['dmg'] or s.get('cura') or s.get('suporte', {}).get('atk') or s.get('suporte', {}).get('def'), s['range'], s['unlock']) for s in J['skills']])
@@ -227,3 +261,35 @@ classe('shillienknight', 'Shillien Knight', 'darkFighter', ['Dark Fighter', 'Pal
    (289, 'proj', {'visual': 'sangue', 'speed': 17, 'css': '#ff5a8a', 'roubo': 0.4, 'cores': 'sangue', 'som': 'tk_ll', 'desc': 'Life Leech: rouba vida do alvo na mira (ate 18 m).'}),
    DRAIN, AGR, HATE, UD],
   'Tank dark elf: rouba vida, gela e segura o aggro.', SONS_TANK)
+
+# ---- PROGRESSAO DO L2 (dono 29/11/2026): classe base da RACA (Nv 1-19) -> 1a profissao no Nv 20 (ate o 39) -> classe final no Nv 40 ----
+# Todas as skills ativas da arvore, liberando no nivel real; o jogador as arrasta do livro (K) para a barra.
+WS = {'id': 1177, 'visual': 'wind', 'css': '#e8ffe0', 'som': 'bp_b'}; SOM_WS = [('bp_b', 'wind_strike_cast', 'wind_strike_explotion', None)]
+for cid, nome, arq, ramo, mago, desc_c in [
+    ('humanfighter', 'Human Fighter', 'humanFighter', ['Human Fighter'], False, 'Classe base humana de luta (Nv 1-19). No Nv 20: Knight.'),
+    ('elvenfighter', 'Elven Fighter', 'elvenFighter', ['Elf Fighter'], False, 'Classe base elfa de luta (Nv 1-19). No Nv 20: Elf Knight.'),
+    ('darkfighter', 'Dark Fighter', 'darkFighter', ['Dark Fighter'], False, 'Classe base dark elf de luta (Nv 1-19). No Nv 20: Palus Knight.'),
+    ('humanmystic', 'Human Mystic', 'humanMystic', ['Human Mystic'], True, 'Classe base humana de magia (Nv 1-19). No Nv 20: Human Wizard ou Cleric.'),
+    ('elvenmystic', 'Elven Mystic', 'elvenMystic', ['Elven Mystic'], True, 'Classe base elfa de magia (Nv 1-19). No Nv 20: Elven Wizard.'),
+    ('darkmystic', 'Dark Mystic', 'darkMystic', ['Dark Mystic'], True, 'Classe base dark elf de magia (Nv 1-19). No Nv 20: Dark Wizard.'),
+    ('knight', 'Knight', 'humanFighter', ['Human Fighter', 'Knight'], False, '1a profissao (Nv 20-39). No Nv 40: Paladin ou Dark Avenger.'),
+    ('elfknight', 'Elven Knight', 'elvenFighter', ['Elf Fighter', 'Elf Knight'], False, '1a profissao (Nv 20-39). No Nv 40: Temple Knight.'),
+    ('palusknight', 'Palus Knight', 'darkFighter', ['Dark Fighter', 'Palus Knight'], False, '1a profissao (Nv 20-39). No Nv 40: Shillien Knight.'),
+    ('humanwizard', 'Human Wizard', 'humanMystic', ['Human Mystic', 'Human Wizard'], True, '1a profissao (Nv 20-39). No Nv 40: Sorcerer.'),
+    ('cleric', 'Cleric', 'humanMystic', ['Human Mystic', 'Cleric'], True, '1a profissao (Nv 20-39). No Nv 40: Bishop.'),
+    ('elvenwizard', 'Elven Wizard', 'elvenMystic', ['Elven Mystic', 'Elven Wizard'], True, '1a profissao (Nv 20-39). No Nv 40: Spellsinger.'),
+    ('darkwizard', 'Dark Wizard', 'darkMystic', ['Dark Mystic', 'Dark Wizard'], True, '1a profissao (Nv 20-39). No Nv 40: Spellhowler.')]:
+    classe(cid, nome, arq, ramo, WS if mago else None, [], desc_c, SOM_WS if mago else [], real=True, completar=True)
+
+# ---- Sorcerer (data/armas/elemental.json, feito a mao): acrescenta o resto da arvore do L2 (Human Mystic > Human Wizard > Sorcerer) ----
+def completa_json(cid, arq, ramo):
+    p = os.path.join(PROTO, 'data', 'armas', cid + '.json'); J = json.load(open(p, encoding='utf8')); A = arvore(arq, ramo)
+    ja = {s['l2']['id'] for s in J['skills'] if s.get('l2')} | ({J['basico']['l2']['id']} if J.get('basico') and J['basico'].get('l2') else set())
+    J['skills'] = [s for s in J['skills'] if not s.get('auto')]      # refaz so as automaticas
+    ja = {s['l2']['id'] for s in J['skills'] if s.get('l2')} | ({J['basico']['l2']['id']} if J.get('basico') and J['basico'].get('l2') else set())
+    for sid in sorted((i for i in A if i not in ja and ativa(i)), key=lambda i: (min(A[i].values()), i)):
+        kind, extra = auto(sid); k = len(J['skills']); s = skill(A, sid, 'e_s%d' % (k % 7 + 1), kind, dict(extra, unlockL2=True)); s['auto'] = True; J['skills'].append(s)
+    J.setdefault('sons', {}).update(sons(SOM_AUTO))
+    txt = json.dumps(J, indent=2, ensure_ascii=False); txt = re.sub(r'\[\s+(-?[\d.]+),\s+(-?[\d.]+)\s+\]', r'[\1, \2]', txt)
+    open(p, 'w', encoding='utf8', newline='\n').write(txt + '\n'); print(cid, '+', sum(1 for s in J['skills'] if s.get('auto')), 'skills do L2')
+completa_json('elemental', 'humanMystic', ['Human Mystic', 'Human Wizard', 'Sorcerer'])

@@ -335,6 +335,279 @@
       },
       "principal": "vit",
       "danoAttr": "for"
+    },
+    "humanfighter": {
+      "nome": "Human Fighter",
+      "arma": "humanfighter",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe base humana do L2 (Nv 1-19). No Nv 20: Knight.",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
+    },
+    "elvenfighter": {
+      "nome": "Elven Fighter",
+      "arma": "elvenfighter",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe base elfa do L2 (Nv 1-19). No Nv 20: Elven Knight.",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
+    },
+    "darkfighter": {
+      "nome": "Dark Fighter",
+      "arma": "darkfighter",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe base dark elf do L2 (Nv 1-19). No Nv 20: Palus Knight.",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
+    },
+    "humanmystic": {
+      "nome": "Human Mystic",
+      "arma": "humanmystic",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "papel": "Classe base humana de magia do L2 (Nv 1-19). No Nv 20: Human Wizard ou Cleric.",
+      "inicial": {
+        "for": 4,
+        "int": 20,
+        "agi": 8,
+        "vit": 8
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
+    "elvenmystic": {
+      "nome": "Elven Mystic",
+      "arma": "elvenmystic",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "papel": "Classe base elfa de magia do L2 (Nv 1-19). No Nv 20: Elven Wizard.",
+      "inicial": {
+        "for": 4,
+        "int": 20,
+        "agi": 8,
+        "vit": 8
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
+    "darkmystic": {
+      "nome": "Dark Mystic",
+      "arma": "darkmystic",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "papel": "Classe base dark elf de magia do L2 (Nv 1-19). No Nv 20: Dark Wizard.",
+      "inicial": {
+        "for": 4,
+        "int": 20,
+        "agi": 8,
+        "vit": 8
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
+    "knight": {
+      "nome": "Knight",
+      "arma": "knight",
+      "armaNome": "Espada e escudo",
+      "disponivel": true,
+      "papel": "1a profissao do L2 (Nv 20-39). No Nv 40: Paladin ou Dark Avenger.",
+      "inicial": {
+        "for": 16,
+        "int": 4,
+        "agi": 8,
+        "vit": 18
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "vit",
+      "danoAttr": "for"
+    },
+    "elfknight": {
+      "nome": "Elven Knight",
+      "arma": "elfknight",
+      "armaNome": "Espada e escudo",
+      "disponivel": true,
+      "papel": "1a profissao do L2 (Nv 20-39). No Nv 40: Temple Knight.",
+      "inicial": {
+        "for": 15,
+        "int": 5,
+        "agi": 10,
+        "vit": 16
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "vit",
+      "danoAttr": "for"
+    },
+    "palusknight": {
+      "nome": "Palus Knight",
+      "arma": "palusknight",
+      "armaNome": "Espada e escudo",
+      "disponivel": true,
+      "papel": "1a profissao do L2 (Nv 20-39). No Nv 40: Shillien Knight.",
+      "inicial": {
+        "for": 16,
+        "int": 5,
+        "agi": 11,
+        "vit": 15
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "vit",
+      "danoAttr": "for"
+    },
+    "humanwizard": {
+      "nome": "Human Wizard",
+      "arma": "humanwizard",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "papel": "1a profissao do L2 (Nv 20-39). No Nv 40: Sorcerer.",
+      "inicial": {
+        "for": 4,
+        "int": 21,
+        "agi": 7,
+        "vit": 8
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
+    "cleric": {
+      "nome": "Cleric",
+      "arma": "cleric",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "papel": "1a profissao do L2 (Nv 20-39). No Nv 40: Bishop.",
+      "inicial": {
+        "for": 4,
+        "int": 20,
+        "agi": 7,
+        "vit": 9
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
+    "elvenwizard": {
+      "nome": "Elven Wizard",
+      "arma": "elvenwizard",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "papel": "1a profissao do L2 (Nv 20-39). No Nv 40: Spellsinger.",
+      "inicial": {
+        "for": 3,
+        "int": 20,
+        "agi": 9,
+        "vit": 8
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
+    "darkwizard": {
+      "nome": "Dark Wizard",
+      "arma": "darkwizard",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "papel": "1a profissao do L2 (Nv 20-39). No Nv 40: Spellhowler.",
+      "inicial": {
+        "for": 3,
+        "int": 22,
+        "agi": 8,
+        "vit": 7
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
     }
   },
   "skillsNivel": {

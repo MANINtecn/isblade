@@ -13,7 +13,7 @@ export const Guardiao = (function(){
   var G = {};
 
   /* ---------- classes por arma ---------- */
-  G.CLASSES = { sword: 'Guerreiro', shield: 'Guardiao', staff: 'Mago', book: 'Clerigo', elemental: 'Sorcerer', spellsinger: 'Spellsinger', spellhowler: 'Spellhowler', bishop: 'Bishop', l2mystic: 'Mystic', l2fighter: 'Fighter', paladin: 'Paladin', darkavenger: 'Dark Avenger', templeknight: 'Temple Knight', shillienknight: 'Shillien Knight', none: 'Desarmado' };
+  G.CLASSES = { sword: 'Guerreiro', shield: 'Guardiao', staff: 'Mago', book: 'Clerigo', elemental: 'Sorcerer', spellsinger: 'Spellsinger', spellhowler: 'Spellhowler', bishop: 'Bishop', l2mystic: 'Mystic', l2fighter: 'Fighter', humanfighter: 'Human Fighter', elvenfighter: 'Elven Fighter', darkfighter: 'Dark Fighter', humanmystic: 'Human Mystic', elvenmystic: 'Elven Mystic', darkmystic: 'Dark Mystic', knight: 'Knight', elfknight: 'Elven Knight', palusknight: 'Palus Knight', humanwizard: 'Human Wizard', cleric: 'Cleric', elvenwizard: 'Elven Wizard', darkwizard: 'Dark Wizard', paladin: 'Paladin', darkavenger: 'Dark Avenger', templeknight: 'Temple Knight', shillienknight: 'Shillien Knight', none: 'Desarmado' };
   G.className = function(wpn){ return G.CLASSES[wpn] || 'Aventureiro'; };
 
   /* ---------- estado de combate ---------- */
