@@ -53,3 +53,6 @@ analise_concorrente/
 *_antes_*
 *.copia_disco_*
 prototipo/tools/dion/raw_dion/
+
+# --- mapa completo dos itens do L2 (5,8 MB, gerado por prototipo/tools/l2_dados/mapear_itens.py) ---
+prototipo/tools/l2_dados/mapa_itens.json
