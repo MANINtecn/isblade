@@ -219,10 +219,10 @@ function categoria(tipo){
   if(tipo === 'boss') return 'boss'; const T = DG && DG.mobs && DG.mobs[tipo];
   return T ? (T.chefeCampo ? 'chefeCampo' : (T.isMiniBoss ? 'miniChefe' : 'comum')) : 'comum';
 }
-function abate(pers, tipo, dif, xpDoAbate){
+function abate(pers, tipo, dif, xpDoAbate, adenaL2){
   const inv = garante(pers); if(!inv) return null;
   const Q = Object.assign({}, DROPS0, (DG && DG.drops) || {}), cat = categoria(tipo), C = cat === 'comum' ? null : (Q[cat] || DROPS0[cat]);
-  const v = Q.adenaVar || [.8, 1.25], adena = Math.max(1, Math.round((xpDoAbate || 10) * Q.adenaPorXp * (C ? C.adena || 1 : 1) * (v[0] + Math.random() * (v[1] - v[0]))));
+  const v = Q.adenaVar || [.8, 1.25], adena = (typeof adenaL2 === 'number') ? adenaL2 : Math.max(1, Math.round((xpDoAbate || 10) * Q.adenaPorXp * (C ? C.adena || 1 : 1) * (v[0] + Math.random() * (v[1] - v[0]))));
   inv.adena += adena; const itens = [];
   const n = C ? (C.itens | 0) + (Math.random() < (C.extra || 0) ? 1 : 0) : (Math.random() < Q.comum ? 1 : 0);
   if(n > 0){

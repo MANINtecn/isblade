@@ -22,6 +22,7 @@ const SERVE_STATIC = process.env.STATIC !== '0', ORIGINS = (process.env.ORIGINS 
 if(ORIGINS.length) for(const o of ['https://jogar.l2ikarus.com']) if(!ORIGINS.includes(o)) ORIGINS.push(o);      /* [dominio] 17/11/2026: endereco novo do jogo sempre liberado (a lista do .bat da VPS nao precisa mudar) */
 const casa = (p, o) => { if(!p.includes('*')) return p === o; const [a, b] = p.split('*'); return !!o && o.startsWith(a) && o.endsWith(b) && o.length > a.length + b.length && !o.slice(a.length, o.length - b.length).includes('.'); };   /* um '*' vale um trecho sem ponto (um nivel de subdominio) */
 const origemOk = o => !ORIGINS.length || ORIGINS.some(p => casa(p, o));
+require('./rates').init(process.env.DATA_DIR || path.join(__dirname, 'dados'));      /* [rates] rates do L2 (padrao em rates_padrao.json, painel grava em DATA_DIR/rates.json) */
 const Contas = require('./contas')({ dir: process.env.DATA_DIR || path.join(__dirname, 'dados'), origemOk, ehAdminConta: c => Admins.ehAdmin(Admins.chaveDaConta(c)) });      /* [elemental] ehAdminConta: classe em teste so para admin */      /* cadastro rapido + salvamento na nuvem (contas.js) */
 const SiteDB = require('./site_db')({ dir: process.env.DATA_DIR || path.join(__dirname, 'dados'), jogadores: () => { try { return todosCanais().reduce((a, c) => a + c.jog.size, 0); } catch(e){ return 0; } } });      /* [site-db] substitui a API da VPS antiga do L2 */
 const AUTH = process.env.AUTH !== '0';                              /* MMO: so entra no mundo quem tem conta e personagem dela (AUTH=0 so para teste local sem conta) */
@@ -61,7 +62,7 @@ function ganhaXp(J, v){
 }
 function premia(J, tipo, dif, xp){                                   /* adena (e itens do chefe) no abate: o servidor sorteia, guarda e avisa */
   if(tipo === 'boss' || /^chefe_/.test(tipo)) J.pers.chefes = (J.pers.chefes | 0) + 1;      /* [ranking] chefes derrotados (Baium, chefes de DG e de campo) */
-  const r = Inv.abate(J.pers, tipo, dif, xp); if(!r) return; Contas.grava();
+  const r = Inv.abate(J.pers, tipo, dif, xp, Prog.adenaAbate(dif, tipo)); if(!r) return; Contas.grava();      /* [l2-xp] adena do L2 (faixa e chance do mob) x RateDropAdena */
   envia(J, { t: 'drop', adena: r.adena, itens: r.itens, cheia: r.cheia ? 1 : 0 }); envia(J, { t: 'inv', inv: J.pers.inv });
 }
 function avisaEnc(c, J){ const e = Inv.encArma(J.pers); if(e !== (J.enV | 0)){ J.enV = e; difunde(c, { t: 'en', v: J.id, en: e }, J); }
@@ -199,7 +200,7 @@ function abateMundo(c, W, m){
   const K = c.jog.get(W.dono(m)); if(!K || !K.pers) return;
   const quem = [...c.jog.values()].filter(P => P.pers && !P.morto && (P === K || (K.party && P.party === K.party)) && Math.hypot(P.x - m.x, P.z - m.z) <= 40);
   const n = Math.max(1, quem.length), classes = new Set(quem.map(P => Prog.classeDe(P.pers))).size, bc = 1 + .1 * Math.max(0, classes - 1);      /* [party] +10% por classe diferente (Guardiao + Mago + Guerreiro = +20%) */
-  const f = (n > 1 ? (Mobs.BONUS_PT[Math.min(n, Mobs.BONUS_PT.length - 1)] / n) : 1) * bc, dif = m.dif || Mobs.dif(W.mapa);      /* [campo] pelo mapa do mundo de mobs (no canal da cidade e o 'campo') */
+  const f = (n > 1 ? (Mobs.BONUS_PT[Math.min(n, Mobs.BONUS_PT.length - 1)] / n) * Prog.Rates.get().RatePartyXp : 1) * bc, dif = m.dif || Mobs.dif(W.mapa);      /* [campo] pelo mapa do mundo de mobs (no canal da cidade e o 'campo') */
   for(const P of quem){ const v = Math.max(1, Math.round(Prog.xpAbate(dif, m.tipo, P.pers.level) * f)); ganhaXp(P, v); karmaMob(P, v); }
   premia(K, m.tipo, dif, Prog.xpAbate(dif, m.tipo, K.pers.level));
 }

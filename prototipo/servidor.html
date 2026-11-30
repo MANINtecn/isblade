@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Painel do Servidor — L2 Ikarus</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Sora:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Painel do servidor (so admin): secoes como os .properties do aCis. Primeira secao: Rates. */
+:root{--bg:#06070d;--painel:#0f1119;--linha:#262a3a;--txt:#e8e2d2;--fraco:#8f8a7c;--ouro:#d9a84e;--ouro2:#f5c451;--ok:#7bc489;--aviso:#e0a54c;--erro:#e58576;
+  --f-tit:"Cinzel",Georgia,serif;--f-txt:"Sora",system-ui,sans-serif;--f-num:"JetBrains Mono",ui-monospace,Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--f-txt);font-size:14px;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding-block:28px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:baseline;justify-content:space-between}
+h1{font-family:var(--f-tit);color:var(--ouro2);font-size:clamp(22px,4vw,30px);margin:0;letter-spacing:.03em}
+.quem{color:var(--fraco);font-size:13px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{font:inherit;background:var(--painel);color:var(--fraco);border:1px solid var(--linha);border-radius:6px;padding:6px 12px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--bg);background:var(--ouro);border-color:var(--ouro)}
+nav button:disabled{opacity:.5;cursor:default}
+.caixa{background:var(--painel);border:1px solid var(--linha);border-radius:10px;padding:16px}
+.grupo{display:flex;flex-direction:column;gap:8px}
+.grupo h2{font-family:var(--f-tit);font-size:15px;color:var(--ouro);margin:6px 0 2px;letter-spacing:.04em}
+.lin{display:grid;grid-template-columns:minmax(0,1.4fr) 120px minmax(0,1.6fr);gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--linha)}
+.lin:last-child{border-bottom:0}
+.nome b{font-family:var(--f-num);font-weight:500;font-size:13px}
+.nome small{display:block;color:var(--fraco);font-size:12px}
+input[type=number]{width:100%;font-family:var(--f-num);font-size:14px;background:var(--bg);color:var(--txt);border:1px solid var(--linha);border-radius:6px;padding:6px 8px}
+input[type=number].mudou{border-color:var(--ouro2)}
+input:focus-visible,button:focus-visible{outline:2px solid var(--ouro2);outline-offset:2px}
+.est{font-size:12px;color:var(--fraco)}
+.tag{display:inline-block;font-size:11px;border-radius:4px;padding:1px 7px;margin-right:6px}
+.t-on{background:#1f3323;color:var(--ok)} .t-off{background:#3a2c14;color:var(--aviso)}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:inherit;font-weight:600;border-radius:6px;padding:8px 16px;cursor:pointer;border:1px solid var(--ouro);background:var(--ouro);color:var(--bg)}
+.btn.sec{background:transparent;color:var(--ouro)}
+.btn:disabled{opacity:.45;cursor:default}
+.msg{font-size:13px} .msg.ok{color:var(--ok)} .msg.erro{color:var(--erro)}
+.hist{font-family:var(--f-num);font-size:12px;color:var(--fraco);display:flex;flex-direction:column;gap:4px;max-height:260px;overflow:auto}
+.aviso{color:var(--aviso)}
+@media (max-width:640px){.lin{grid-template-columns:minmax(0,1fr) 110px}.lin .est{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Painel do Servidor</h1>
+    <span class="quem" id="quem">Conferindo o acesso…</span>
+  </header>
+  <nav aria-label="Seções">
+    <button type="button" aria-current="true">Rates</button>
+    <button type="button" disabled title="Em breve">Regras</button>
+    <button type="button" disabled title="Em breve">Eventos e avisos</button>
+    <button type="button" disabled title="Em breve">Jogadores</button>
+    <button type="button" disabled title="Em breve">Estado</button>
+  </nav>
+  <div class="caixa" id="corpo"><p class="est">Carregando…</p></div>
+  <div class="caixa">
+    <div class="grupo"><h2>Histórico de mudanças</h2><div class="hist" id="hist">—</div></div>
+  </div>
+</div>
+<script>
+(function(){
+  var DESC = {
+    RateXp: ['XP dos mobs', 'XP do mob (aCis) x este valor.', 1],
+    RateSp: ['SP dos mobs', 'O jogo ainda não usa SP.', 0],
+    RatePartyXp: ['XP em grupo', 'Multiplica o XP dividido no grupo.', 1],
+    RatePartySp: ['SP em grupo', 'O jogo ainda não usa SP.', 0],
+    MaxLevel: ['Nível máximo', 'L2 Interlude: 80.', 1],
+    RateDropAdena: ['Adena', 'Adena que o mob deixa x este valor.', 1],
+    RateDropItems: ['Drop de itens', 'Entra junto com os itens do L2.', 0],
+    RateRaidDropItems: ['Drop de raid boss', 'Entra junto com os itens do L2.', 0],
+    RateDropSpoil: ['Spoil', 'Ainda não existe no jogo.', 0],
+    RateQuestDrop: ['Drop de quest', 'Ainda não existe no jogo.', 0],
+    RateQuestReward: ['Recompensa de quest', 'Ainda não existe no jogo.', 0],
+    RateQuestRewardXP: ['XP de quest', 'Ainda não existe no jogo.', 0],
+    RateQuestRewardSP: ['SP de quest', 'Ainda não existe no jogo.', 0],
+    RateQuestRewardAdena: ['Adena de quest', 'Ainda não existe no jogo.', 0],
+    RateKarmaExpLost: ['XP perdido com karma', 'Ainda não existe no jogo.', 0]
+  };
+  var GRUPOS = [['Experiência', ['RateXp', 'RatePartyXp', 'MaxLevel', 'RateSp', 'RatePartySp']], ['Drop', ['RateDropAdena', 'RateDropItems', 'RateRaidDropItems', 'RateDropSpoil']],
+    ['Quest', ['RateQuestDrop', 'RateQuestReward', 'RateQuestRewardXP', 'RateQuestRewardSP', 'RateQuestRewardAdena']], ['Karma', ['RateKarmaExpLost']]];
+  function ls(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function base(){
+    var v = ls('isblade.srv'); if(v){ var m = /^wss?:\/\/([^\/]+)/.exec(v); if(m) return (v.indexOf('wss') === 0 ? 'https://' : 'http://') + m[1]; }
+    if(/^(localhost|127\.0\.0\.1|192\.168\.)/.test(location.hostname)) return location.origin;
+    return 'https://play.isblade.tecx.pro';
+  }
+  var tk = ls('isblade.conta_token'), user = ls('isblade.conta_user'), atual = {}, padrao = {};
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pede(met, corpo){
+    return fetch(base() + '/api/admin/rates', { method: met, headers: Object.assign({ authorization: 'Bearer ' + tk }, corpo ? { 'content-type': 'application/json' } : {}), body: corpo ? JSON.stringify(corpo) : undefined, cache: 'no-store' })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j._st = r.status; return j; }); });
+  }
+  function hist(L){ $('hist').innerHTML = (L && L.length) ? L.map(function(l){ return '<div>' + esc(l) + '</div>'; }).join('') : 'Nenhuma mudança ainda.'; }
+  function desenha(){
+    var h = '';
+    GRUPOS.forEach(function(g){
+      h += '<div class="grupo"><h2>' + g[0] + '</h2>';
+      g[1].forEach(function(k){
+        if(!(k in atual)) return; var d = DESC[k] || [k, '', 0];
+        h += '<div class="lin"><label class="nome" for="r-' + k + '"><b>' + k + '</b><small>' + esc(d[0]) + '</small></label>' +
+          '<input type="number" id="r-' + k + '" data-k="' + k + '" min="0" step="' + (k === 'MaxLevel' ? '1' : 'any') + '" value="' + esc(atual[k]) + '">' +
+          '<span class="est"><span class="tag ' + (d[2] ? 't-on">no jogo' : 't-off">ainda sem efeito') + '</span>' + esc(d[1]) + ' Padrão: ' + esc(padrao[k]) + '</span></div>';
+      });
+      h += '</div>';
+    });
+    h += '<div class="acoes" style="margin-top:14px"><button type="button" class="btn" id="salvar" disabled>Salvar</button><button type="button" class="btn sec" id="padrao">Voltar ao padrão</button><span class="msg" id="msg" role="status"></span></div>';
+    $('corpo').innerHTML = h;
+    var ins = $('corpo').querySelectorAll('input[data-k]');
+    function confere(){ var n = 0; ins.forEach(function(i){ var m = String(+i.value) !== String(atual[i.dataset.k]); i.classList.toggle('mudou', m); if(m) n++; }); $('salvar').disabled = !n; $('salvar').textContent = n ? 'Salvar (' + n + ')' : 'Salvar'; }
+    ins.forEach(function(i){ i.addEventListener('input', confere); });
+    $('padrao').onclick = function(){ ins.forEach(function(i){ i.value = padrao[i.dataset.k]; }); confere(); };
+    $('salvar').onclick = function(){
+      var mud = {}; ins.forEach(function(i){ if(String(+i.value) !== String(atual[i.dataset.k])) mud[i.dataset.k] = +i.value; });
+      $('salvar').disabled = true; $('msg').className = 'msg'; $('msg').textContent = 'Salvando…';
+      pede('POST', { rates: mud }).then(function(j){
+        if(j._st !== 200){ $('msg').className = 'msg erro'; $('msg').textContent = j.erro || 'Não salvou (erro ' + j._st + ').'; confere(); return; }
+        atual = j.rates; hist(j.historico); desenha(); $('msg').className = 'msg ok'; $('msg').textContent = 'Salvo. Já vale no jogo.';
+      }).catch(function(){ $('msg').className = 'msg erro'; $('msg').textContent = 'Sem resposta do servidor.'; confere(); });
+    };
+  }
+  if(!tk){ $('quem').textContent = 'Sem login.'; $('corpo').innerHTML = '<p>Entre com uma conta admin pelo <a href="login.html" style="color:var(--ouro2)">login do jogo</a> e volte a esta página.</p>'; return; }
+  pede('GET').then(function(j){
+    if(j._st === 401){ $('quem').textContent = 'Sessão expirada.'; $('corpo').innerHTML = '<p>Entre de novo pelo <a href="login.html" style="color:var(--ouro2)">login do jogo</a>.</p>'; return; }
+    if(j._st === 403){ $('quem').textContent = (user || '') + ' · sem acesso'; $('corpo').innerHTML = '<p class="aviso">Esta conta não é admin.</p>'; return; }
+    if(j._st !== 200){ $('corpo').innerHTML = '<p class="aviso">Erro ' + j._st + ' ao ler os rates.</p>'; return; }
+    $('quem').textContent = (user || '') + ' · admin'; atual = j.rates; padrao = j.padrao; hist(j.historico); desenha();
+  }).catch(function(){ $('corpo').innerHTML = '<p class="aviso">Não consegui falar com o servidor (' + esc(base()) + ').</p>'; });
+})();
+</script>
+</body>
+</html>
