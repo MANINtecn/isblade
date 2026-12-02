@@ -14,8 +14,8 @@ for m in man:
             bsdf = next(n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
             tex = mat.node_tree.nodes.new('ShaderNodeTexImage'); tex.image = bpy.data.images.load(m['png'])
             mat.node_tree.links.new(bsdf.inputs['Base Color'], tex.outputs['Color'])
-            if 'Metallic' in bsdf.inputs: bsdf.inputs['Metallic'].default_value = 0.75
-            if 'Roughness' in bsdf.inputs: bsdf.inputs['Roughness'].default_value = 0.35
+            if 'Metallic' in bsdf.inputs: bsdf.inputs['Metallic'].default_value = m.get('metal', 0.75)
+            if 'Roughness' in bsdf.inputs: bsdf.inputs['Roughness'].default_value = m.get('rough', 0.35)
             for o in meshes: o.data.materials.clear(); o.data.materials.append(mat)
         bpy.ops.export_scene.gltf(filepath=os.path.join(saida, m['nome'] + '.glb'), export_format='GLB'); ok += 1
     except Exception as e:

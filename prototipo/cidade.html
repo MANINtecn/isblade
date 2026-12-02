@@ -795,7 +795,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/musica.js?v=2"></script>
 <script src="js/alvo_l2.js?v=30"></script>
 <script src="js/loja.js?v=6"></script>
-<script src="js/arma_grau.js?v=46"></script>
+<script src="js/arma_grau.js?v=47"></script><script src="js/armadura_l2.js?v=2"></script>
 <script src="js/expedicao.js?v=6"></script>
 <script src="js/modo_camera.js?v=1"></script>
 <script src="js/inventario_ui.js?v=39"></script>
@@ -13023,7 +13023,7 @@ window.INV = INV;
 
 
 
-function baseOf(id){var b=ITM.bases.filter(function(x){return x.id===id;})[0];if(!b&&ITM.migra&&ITM.migra[id])b=ITM.bases.filter(function(x){return x.id===ITM.migra[id];})[0];return b;}/* [itens-l2] id antigo -> item do L2 */
+function baseOf(id){var b=ITM.bases.filter(function(x){return x.id===id;})[0],direto=!!b;if(!b&&ITM.migra&&ITM.migra[id])b=ITM.bases.filter(function(x){return x.id===ITM.migra[id];})[0];if(b&&!direto&&b.tipo&&ITM.migraTipo&&ITM.migraTipo[id]&&ITM.armaduraClasse&&window.S&&S.classe){var tp=ITM.armaduraClasse[S.classe];if(tp&&tp.indexOf(b.tipo)<0&&ITM.migraTipo[id][tp[0]]){var al=ITM.bases.filter(function(x){return x.id===ITM.migraTipo[id][tp[0]];})[0];if(al)b=al;}}return b;}/* [armadura por classe] id antigo da loja vira o tipo que a classe usa (mago = robe) *//* [itens-l2] id antigo -> item do L2 */
 function armaServe(b){if(!b||b.slot!=='weapon'||!b.weapon)return true;var t=itemDaArma(WPN),m=(t==='staff'||t==='book');if(!b.l2)return b.weapon===t;return b.weapon==='staff'?m:!m;}/* [itens-l2] arma de mago so para mago, arma de luta (1 mao do L2) para lutador e tank */
 window.baseOf = baseOf;
 
@@ -18066,6 +18066,7 @@ window.atualizaModeloArmadura3D = function(onFinish){
     });
   }
 
+  if(window.ArmaduraL2 && ArmaduraL2.cobre(charType, inv && inv.equip, baseOf, findItem)) grau = 'naked';/* [itens-l2] pecas do L2 por cima do corpo sem armadura */
   var targetUrl = (window.ArmaGrau && ArmaGrau.obterModelo3D && ArmaGrau.obterModelo3D(charType, grau, hasChest)) || null;
   if(!targetUrl) return;
   if(vrm._currentGlbUrl === targetUrl) return;

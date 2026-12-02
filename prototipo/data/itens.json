@@ -467,7 +467,18 @@
    },
    "preco": 147,
    "icone": "icon.armor_t02_u_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "light",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_u__MFighter_m001_t02_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_u__FFighter_m001_t02_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_u__MMagic_m005_t02_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m003_u__FMagic_m003_t02_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_u__MElf_m001_t02_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t02_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_u__MElf_m001_t02_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t02_u.glb?v=1"
+   }
   },
   {
    "id": "l2_22",
@@ -485,7 +496,18 @@
    },
    "preco": 2430,
    "icone": "icon.armor_t04_u_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "light",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_u__MFighter_m001_t04_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_u__FFighter_m001_t04_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_u__MMagic_m005_t04_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m003_u__FMagic_m003_t04_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_u__MElf_m001_t04_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t04_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_u__MElf_m001_t04_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t04_u.glb?v=1"
+   }
   },
   {
    "id": "l2_23",
@@ -504,9 +526,20 @@
    "preco": 7960,
    "icone": "icon.armor_t06_u_i00",
    "desc": "",
+   "tipo": "light",
    "setL2": [
     "Wooden Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_u__mfighter_m001_t06_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_u__FFighter_m001_t06_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_u__MMagic_m005_t06_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_u__FMagic_m002_t06_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_u__MElf_m001_t06_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t06_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_u__MElf_m001_t06_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t06_u.glb?v=1"
+   }
   },
   {
    "id": "l2_24",
@@ -524,7 +557,18 @@
    },
    "preco": 20300,
    "icone": "icon.armor_t32_u_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "light",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_u__mfighter_m002_t32_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m002_u__FFighter_m002_t32_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_u__MMagic_m005_t32_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_u__FMagic_m004_t32_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_u__MElf_m005_t32_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t32_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_u__MElf_m005_t32_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t32_u.glb?v=1"
+   }
   },
   {
    "id": "l2_25",
@@ -542,7 +586,18 @@
    },
    "preco": 31800,
    "icone": "icon.armor_t33_u_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "heavy",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_u__mfighter_m001_t33_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_u__FFighter_m001_t33_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_u__MMagic_m005_t33_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_u__FMagic_m002_t33_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_u__MElf_m005_t33_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_u__FElf_m005_t33_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_u__MElf_m005_t33_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_u__FElf_m005_t33_u.glb?v=1"
+   }
   },
   {
    "id": "l2_26",
@@ -560,7 +615,18 @@
    },
    "preco": 49200,
    "icone": "icon.armor_t34_u_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "heavy",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_u__mfighter_m002_t34_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m002_u__FFighter_m002_t34_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_u__MMagic_m005_t34_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_u__FMagic_m002_t34_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_u__MElf_m002_t34_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m002_u__FElf_m002_t34_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_u__MElf_m002_t34_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m002_u__FElf_m002_t34_u.glb?v=1"
+   }
   },
   {
    "id": "l2_27",
@@ -578,7 +644,18 @@
    },
    "preco": 36900,
    "icone": "icon.armor_t30_u_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "light",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_u__mfighter_m001_t30_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_u__FFighter_m001_t30_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_u__MMagic_m005_t30_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_u__FMagic_m002_t30_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_u__MElf_m001_t30_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t30_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_u__MElf_m001_t30_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t30_u.glb?v=1"
+   }
   },
   {
    "id": "l2_28",
@@ -596,7 +673,18 @@
    },
    "preco": 92,
    "icone": "icon.armor_t02_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "light",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__MFighter_m001_t02_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t02_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m003_l__MMagic_m003_t02_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_l__FMagic_m002_t02_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_l__MElf_m001_t02_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t02_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_l__MElf_m001_t02_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t02_l.glb?v=1"
+   }
   },
   {
    "id": "l2_29",
@@ -614,7 +702,18 @@
    },
    "preco": 1520,
    "icone": "icon.armor_t04_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "light",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__MFighter_m001_t04_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t04_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m003_l__MMagic_m003_t04_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_l__FMagic_m002_t04_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_l__MElf_m001_t04_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t04_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_l__MElf_m001_t04_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t04_l.glb?v=1"
+   }
   },
   {
    "id": "l2_30",
@@ -632,7 +731,18 @@
    },
    "preco": 4970,
    "icone": "icon.armor_t06_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "light",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__mfighter_m001_t06_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t06_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_l__MMagic_m005_t06_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_l__FMagic_m002_t06_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_l__MElf_m001_t06_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t06_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_l__MElf_m001_t06_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t06_l.glb?v=1"
+   }
   },
   {
    "id": "l2_31",
@@ -650,7 +760,18 @@
    },
    "preco": 12700,
    "icone": "icon.armor_t32_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "light",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__mfighter_m001_t32_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t32_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_l__MMagic_m005_t32_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_l__FMagic_m004_t32_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t32_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t32_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t32_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t32_l.glb?v=1"
+   }
   },
   {
    "id": "l2_32",
@@ -668,7 +789,18 @@
    },
    "preco": 19900,
    "icone": "icon.armor_t33_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "heavy",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__mfighter_m001_t33_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t33_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_l__MMagic_m005_t33_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m003_l__FMagic_m003_t33_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t33_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_l__FElf_m005_t33_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t33_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_l__FElf_m005_t33_l.glb?v=1"
+   }
   },
   {
    "id": "l2_33",
@@ -686,7 +818,18 @@
    },
    "preco": 23000,
    "icone": "icon.armor_t30_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "light",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__mfighter_m001_t30_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t30_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_l__MMagic_m005_t30_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_l__FMagic_m002_t30_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t30_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t30_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t30_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t30_l.glb?v=1"
+   }
   },
   {
    "id": "l2_34",
@@ -704,7 +847,18 @@
    },
    "preco": 30700,
    "icone": "icon.armor_t34_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "heavy",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_l__mfighter_m002_t34_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m002_l__FFighter_m002_t34_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_l__MMagic_m005_t34_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_l__FMagic_m002_t34_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t34_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m002_l__FElf_m002_t34_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t34_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m002_l__FElf_m002_t34_l.glb?v=1"
+   }
   },
   {
    "id": "l2_35",
@@ -722,7 +876,17 @@
    },
    "preco": 37,
    "icone": "icon.armor_t02_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_b__MFighter_m001_t02_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t02_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m003_b__MMagic_m003_t02_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_b__FMagic_m002_t02_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_b__MElf_m001_t02_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_b__FElf_m001_t02_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_b__MElf_m001_t02_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_b__FElf_m001_t02_b.glb?v=1"
+   }
   },
   {
    "id": "l2_36",
@@ -740,7 +904,17 @@
    },
    "preco": 37,
    "icone": "icon.armor_t03_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_b__mfighter_m001_t03_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t03_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m003_b__MMagic_m003_t03_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_b__FMagic_m001_t03_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_b__MElf_m005_t03_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_b__FElf_m001_t03_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_b__MElf_m005_t03_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_b__FElf_m001_t03_b.glb?v=1"
+   }
   },
   {
    "id": "l2_37",
@@ -758,7 +932,17 @@
    },
    "preco": 2650,
    "icone": "icon.armor_t05_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_b__mfighter_m001_t05_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t05_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_b__MMagic_m001_t05_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_b__FMagic_m004_t05_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_b__MElf_m005_t05_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t05_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_b__MElf_m005_t05_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t05_b.glb?v=1"
+   }
   },
   {
    "id": "l2_38",
@@ -776,7 +960,17 @@
    },
    "preco": 6770,
    "icone": "icon.armor_t32_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_b__mfighter_m001_t32_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t32_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_b__MMagic_m005_t32_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_b__FMagic_m004_t32_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_b__MElf_m005_t32_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_b__FElf_m001_t32_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_b__MElf_m005_t32_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_b__FElf_m001_t32_b.glb?v=1"
+   }
   },
   {
    "id": "l2_39",
@@ -794,7 +988,17 @@
    },
    "preco": 12300,
    "icone": "icon.armor_t30_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_b__mfighter_m001_t30_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t30_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_b__MMagic_m005_t30_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_b__FMagic_m002_t30_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t30_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_b__FElf_m001_t30_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t30_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_b__FElf_m001_t30_b.glb?v=1"
+   }
   },
   {
    "id": "l2_41",
@@ -890,7 +1094,17 @@
    },
    "preco": 37,
    "icone": "icon.armor_t02_g_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_g__MFighter_m001_t02_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_g__FFighter_m001_t02_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_g__MMagic_m005_t02_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m003_g__FMagic_m003_t02_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_g__MElf_m001_t02_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_g__FElf_m001_t02_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_g__MElf_m001_t02_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_g__FElf_m001_t02_g.glb?v=1"
+   }
   },
   {
    "id": "l2_49",
@@ -908,7 +1122,17 @@
    },
    "preco": 2650,
    "icone": "icon.armor_t06_g_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_g__mfighter_m001_t06_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_g__FFighter_m001_t06_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_g__MMagic_m005_t06_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_g__FMagic_m002_t06_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_g__MElf_m001_t06_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_g__FElf_m001_t06_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_g__MElf_m001_t06_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_g__FElf_m001_t06_g.glb?v=1"
+   }
   },
   {
    "id": "l2_50",
@@ -926,7 +1150,17 @@
    },
    "preco": 6770,
    "icone": "icon.armor_t32_g_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_g__mfighter_m002_t32_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m002_g__FFighter_m002_t32_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_g__MMagic_m005_t32_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_g__FMagic_m004_t32_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_g__MElf_m005_t32_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_g__FElf_m001_t32_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_g__MElf_m005_t32_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_g__FElf_m001_t32_g.glb?v=1"
+   }
   },
   {
    "id": "l2_51",
@@ -944,7 +1178,17 @@
    },
    "preco": 12300,
    "icone": "icon.armor_t30_g_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_g__mfighter_m001_t30_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_g__FFighter_m001_t30_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_g__MMagic_m005_t30_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_g__FMagic_m002_t30_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_g__MElf_m001_t30_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_g__FElf_m001_t30_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_g__MElf_m001_t30_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_g__FElf_m001_t30_g.glb?v=1"
+   }
   },
   {
    "id": "l2_66",
@@ -1375,7 +1619,18 @@
    },
    "preco": 20300,
    "icone": "icon.armor_t07_u_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "light",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_u__mfighter_m001_t07_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_u__FFighter_m001_t07_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_u__MMagic_m005_t07_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_u__FMagic_m002_t07_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_u__MElf_m002_t07_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t07_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_u__MElf_m002_t07_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t07_u.glb?v=1"
+   }
   },
   {
    "id": "l2_412",
@@ -1393,7 +1648,18 @@
    },
    "preco": 12700,
    "icone": "icon.armor_t07_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "light",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__mfighter_m001_t07_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t07_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m003_l__MMagic_m003_t07_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_l__FMagic_m002_t07_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t07_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m002_l__FElf_m002_t07_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t07_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m002_l__FElf_m002_t07_l.glb?v=1"
+   }
   },
   {
    "id": "l2_425",
@@ -1412,7 +1678,18 @@
    },
    "preco": 26,
    "icone": "icon.armor_t01_u_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "robe",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_u__MFighter_m001_t01_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_u__FFighter_m001_t01_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_u__MMagic_m005_t01_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_u__FMagic_m002_t01_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_u__MElf_m001_t01_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t01_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_u__MElf_m001_t01_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t01_u.glb?v=1"
+   }
   },
   {
    "id": "l2_426",
@@ -1431,7 +1708,18 @@
    },
    "preco": 147,
    "icone": "icon.armor_t03_u_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "robe",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_u__mfighter_m001_t03_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_u__FFighter_m001_t03_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_u__MMagic_m005_t03_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m003_u__FMagic_m003_t03_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_u__MElf_m001_t03_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t03_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_u__MElf_m001_t03_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t03_u.glb?v=1"
+   }
   },
   {
    "id": "l2_427",
@@ -1439,8 +1727,8 @@
    "slot": "chest",
    "grau": "sem",
    "stats": {
-    "defesa": 5.0,
-    "vida": 46.4
+    "vida": 46.4,
+    "defesa": 5.0
    },
    "l2": {
     "id": 427,
@@ -1451,7 +1739,8 @@
    "preco": 3550,
    "icone": "icon.armor_cotton_robe_i02",
    "desc": "One-piece upper and lower body armor. Additional lower body armor cannot be worn while wearing this.",
-   "full": true
+   "full": true,
+   "tipo": "robe"
   },
   {
    "id": "l2_428",
@@ -1470,7 +1759,18 @@
    },
    "preco": 2430,
    "icone": "icon.armor_t52_u_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "robe",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_u__mfighter_m001_t52_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_u__FFighter_m001_t52_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_u__MMagic_m001_t52_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_u__FMagic_m004_t52_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_u__MElf_m001_t52_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t52_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_u__MElf_m001_t52_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t52_u.glb?v=1"
+   }
   },
   {
    "id": "l2_429",
@@ -1489,7 +1789,18 @@
    },
    "preco": 7960,
    "icone": "icon.armor_t05_u_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "robe",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_u__mfighter_m001_t05_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_u__FFighter_m001_t05_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_u__MMagic_m001_t05_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_u__FMagic_m001_t05_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_u__MElf_m005_t05_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_u__FElf_m005_t05_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_u__MElf_m005_t05_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_u__FElf_m005_t05_u.glb?v=1"
+   }
   },
   {
    "id": "l2_430",
@@ -1497,8 +1808,8 @@
    "slot": "chest",
    "grau": "sem",
    "stats": {
-    "defesa": 7.0,
-    "vida": 65.0
+    "vida": 65.0,
+    "defesa": 7.0
    },
    "l2": {
     "id": 430,
@@ -1509,7 +1820,8 @@
    "preco": 29700,
    "icone": "icon.armor_cotton_robe_i02",
    "desc": "One-piece upper and lower body armor. Additional lower body armor cannot be worn while wearing this.",
-   "full": true
+   "full": true,
+   "tipo": "robe"
   },
   {
    "id": "l2_431",
@@ -1517,8 +1829,8 @@
    "slot": "chest",
    "grau": "sem",
    "stats": {
-    "defesa": 8.0,
-    "vida": 74.3
+    "vida": 74.3,
+    "defesa": 8.0
    },
    "l2": {
     "id": 431,
@@ -1529,7 +1841,8 @@
    "preco": 53900,
    "icone": "icon.armor_cotton_robe_i02",
    "desc": "One-piece upper and lower body armor. Additional lower body armor cannot be worn while wearing this.",
-   "full": true
+   "full": true,
+   "tipo": "robe"
   },
   {
    "id": "l2_461",
@@ -1548,7 +1861,18 @@
    },
    "preco": 6,
    "icone": "icon.armor_t01_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "robe",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__MFighter_m001_t01_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t01_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_l__MMagic_m005_t01_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_l__FMagic_m002_t01_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_l__MElf_m001_t01_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t01_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_l__MElf_m001_t01_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t01_l.glb?v=1"
+   }
   },
   {
    "id": "l2_462",
@@ -1567,7 +1891,18 @@
    },
    "preco": 92,
    "icone": "icon.armor_t03_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "robe",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__mfighter_m001_t03_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t03_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m003_l__MMagic_m003_t03_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_l__FMagic_m001_t03_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t03_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t03_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t03_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t03_l.glb?v=1"
+   }
   },
   {
    "id": "l2_463",
@@ -1586,7 +1921,18 @@
    },
    "preco": 1520,
    "icone": "icon.armor_t52_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "robe",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__mfighter_m001_t52_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t52_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m003_l__MMagic_m003_t52_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_l__FMagic_m002_t52_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t52_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t52_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t52_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t52_l.glb?v=1"
+   }
   },
   {
    "id": "l2_464",
@@ -1605,7 +1951,18 @@
    },
    "preco": 4970,
    "icone": "icon.armor_t05_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "robe",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__mfighter_m001_t05_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t05_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_l__MMagic_m001_t05_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_l__FMagic_m004_t05_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t05_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_l__FElf_m005_t05_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t05_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_l__FElf_m005_t05_l.glb?v=1"
+   }
   },
   {
    "id": "l2_625",
@@ -2163,7 +2520,18 @@
    },
    "preco": 2430,
    "icone": "icon.armor_t50_u_i00",
-   "desc": "A tunic made of tough cotton."
+   "desc": "A tunic made of tough cotton.",
+   "tipo": "robe",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_u__mfighter_m001_t50_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_u__FFighter_m001_t50_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_u__MMagic_m001_t50_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_u__FMagic_m004_t50_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_u__MElf_m001_t50_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t50_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_u__MElf_m001_t50_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t50_u.glb?v=1"
+   }
   },
   {
    "id": "l2_1101",
@@ -2183,9 +2551,20 @@
    "preco": 20300,
    "icone": "icon.armor_t55_u_i00",
    "desc": "",
+   "tipo": "robe",
    "setL2": [
     "Devotion Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_u__mfighter_m001_t55_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_u__FFighter_m001_t55_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_u__MMagic_m001_t55_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_u__FMagic_m001_t55_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_u__MElf_m005_t55_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t55_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_u__MElf_m005_t55_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t55_u.glb?v=1"
+   }
   },
   {
    "id": "l2_1102",
@@ -2204,7 +2583,18 @@
    },
    "preco": 36900,
    "icone": "icon.armor_t58_u_i00",
-   "desc": "A tunic, comfortably designed for mages."
+   "desc": "A tunic, comfortably designed for mages.",
+   "tipo": "robe",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_u__mfighter_m001_t58_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_u__FFighter_m001_t58_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_u__MMagic_m001_t58_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m003_u__FMagic_m003_t58_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_u__MElf_m001_t58_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t58_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_u__MElf_m001_t58_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t58_u.glb?v=1"
+   }
   },
   {
    "id": "l2_1103",
@@ -2223,7 +2613,18 @@
    },
    "preco": 1520,
    "icone": "icon.armor_t50_l_i00",
-   "desc": "A pair of pants made of tough cotton."
+   "desc": "A pair of pants made of tough cotton.",
+   "tipo": "robe",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__mfighter_m001_t50_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t50_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_l__MMagic_m001_t50_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_l__FMagic_m004_t50_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_l__MElf_m001_t50_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m002_l__FElf_m002_t50_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_l__MElf_m001_t50_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m002_l__FElf_m002_t50_l.glb?v=1"
+   }
   },
   {
    "id": "l2_1104",
@@ -2243,9 +2644,20 @@
    "preco": 12700,
    "icone": "icon.armor_t55_l_i00",
    "desc": "Part of the devotion set.",
+   "tipo": "robe",
    "setL2": [
     "Devotion Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__mfighter_m001_t55_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t55_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m002_l__MMagic_m002_t55_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_l__FMagic_m001_t55_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t55_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t55_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t55_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t55_l.glb?v=1"
+   }
   },
   {
    "id": "l2_1105",
@@ -2264,7 +2676,18 @@
    },
    "preco": 23000,
    "icone": "icon.armor_t58_l_i00",
-   "desc": "A pair of pants, comfortably designed for mages."
+   "desc": "A pair of pants, comfortably designed for mages.",
+   "tipo": "robe",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__mfighter_m001_t58_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t58_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m003_l__MMagic_m003_t58_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m003_l__FMagic_m003_t58_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t58_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m002_l__FElf_m002_t58_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t58_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m002_l__FElf_m002_t58_l.glb?v=1"
+   }
   },
   {
    "id": "l2_1119",
@@ -2282,7 +2705,17 @@
    },
    "preco": 607,
    "icone": "icon.armor_t04_g_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_g__MFighter_m001_t04_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_g__FFighter_m001_t04_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_g__MMagic_m005_t04_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m003_g__FMagic_m003_t04_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_g__MElf_m001_t04_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_g__FElf_m001_t04_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_g__MElf_m001_t04_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_g__FElf_m001_t04_g.glb?v=1"
+   }
   },
   {
    "id": "l2_1121",
@@ -2300,7 +2733,17 @@
    },
    "preco": 7,
    "icone": "icon.armor_t01_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_b__MFighter_m001_t01_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t01_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_b__MMagic_m005_t01_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_b__FMagic_m002_t01_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_b__MElf_m001_t01_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_b__FElf_m001_t01_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_b__MElf_m001_t01_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_b__FElf_m001_t01_b.glb?v=1"
+   }
   },
   {
    "id": "l2_1122",
@@ -2318,7 +2761,17 @@
    },
    "preco": 607,
    "icone": "icon.armor_t50_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_b__mfighter_m001_t50_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t50_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_b__MMagic_m001_t50_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_b__FMagic_m004_t50_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_b__MElf_m001_t50_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m002_b__FElf_m002_t50_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_b__MElf_m001_t50_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m002_b__FElf_m002_t50_b.glb?v=1"
+   }
   },
   {
    "id": "l2_1129",
@@ -2336,7 +2789,17 @@
    },
    "preco": 607,
    "icone": "icon.armor_t04_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_b__MFighter_m001_t04_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t04_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m003_b__MMagic_m003_t04_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_b__FMagic_m002_t04_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_b__MElf_m001_t04_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_b__FElf_m001_t04_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_b__MElf_m001_t04_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_b__FElf_m001_t04_b.glb?v=1"
+   }
   },
   {
    "id": "l2_1146",
@@ -2354,7 +2817,18 @@
    },
    "preco": 26,
    "icone": "icon.armor_t01_u_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "light",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_u__MFighter_m001_t01_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_u__FFighter_m001_t01_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_u__MMagic_m005_t01_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_u__FMagic_m002_t01_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_u__MElf_m001_t01_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t01_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_u__MElf_m001_t01_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t01_u.glb?v=1"
+   }
   },
   {
    "id": "l2_1147",
@@ -2372,7 +2846,18 @@
    },
    "preco": 6,
    "icone": "icon.armor_t01_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "light",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__MFighter_m001_t01_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t01_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_l__MMagic_m005_t01_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_l__FMagic_m002_t01_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_l__MElf_m001_t01_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t01_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_l__MElf_m001_t01_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t01_l.glb?v=1"
+   }
   },
   {
    "id": "l2_1148",
@@ -2565,7 +3050,8 @@
    },
    "preco": 247000,
    "icone": "icon.weapon_voodoo_doll_i00",
-   "desc": "A temporary item for Kamex"
+   "desc": "A temporary item for Kamex",
+   "tipo": "heavy"
   },
   {
    "id": "l2_1309",
@@ -2583,7 +3069,8 @@
    },
    "preco": 247000,
    "icone": "icon.weapon_voodoo_doll_i00",
-   "desc": "A temporary item for Kamex"
+   "desc": "A temporary item for Kamex",
+   "tipo": "heavy"
   },
   {
    "id": "l2_1310",
@@ -2602,7 +3089,8 @@
    },
    "preco": 48500,
    "icone": "icon.weapon_voodoo_doll_i00",
-   "desc": "A temporary item for Kamex"
+   "desc": "A temporary item for Kamex",
+   "tipo": "robe"
   },
   {
    "id": "l2_1311",
@@ -2620,7 +3108,8 @@
    },
    "preco": 99900,
    "icone": "icon.weapon_voodoo_doll_i00",
-   "desc": "A temporary item for Kamex"
+   "desc": "A temporary item for Kamex",
+   "tipo": "light"
   },
   {
    "id": "l2_1312",
@@ -2639,7 +3128,8 @@
    },
    "preco": 138000,
    "icone": "icon.weapon_voodoo_doll_i00",
-   "desc": "A temporary item for Kamex"
+   "desc": "A temporary item for Kamex",
+   "tipo": "robe"
   },
   {
    "id": "l2_1313",
@@ -2657,7 +3147,8 @@
    },
    "preco": 170000,
    "icone": "icon.weapon_voodoo_doll_i00",
-   "desc": "A temporary item for Kamex"
+   "desc": "A temporary item for Kamex",
+   "tipo": "heavy"
   },
   {
    "id": "l2_1314",
@@ -2675,7 +3166,8 @@
    },
    "preco": 170000,
    "icone": "icon.weapon_voodoo_doll_i00",
-   "desc": "A temporary item for Kamex"
+   "desc": "A temporary item for Kamex",
+   "tipo": "heavy"
   },
   {
    "id": "l2_1315",
@@ -2694,7 +3186,8 @@
    },
    "preco": 30300,
    "icone": "icon.weapon_voodoo_doll_i00",
-   "desc": "A temporary item for Kamex"
+   "desc": "A temporary item for Kamex",
+   "tipo": "robe"
   },
   {
    "id": "l2_1316",
@@ -2712,7 +3205,8 @@
    },
    "preco": 55800,
    "icone": "icon.weapon_voodoo_doll_i00",
-   "desc": "A temporary item for Kamex"
+   "desc": "A temporary item for Kamex",
+   "tipo": "light"
   },
   {
    "id": "l2_1317",
@@ -2731,7 +3225,8 @@
    },
    "preco": 62500,
    "icone": "icon.weapon_voodoo_doll_i00",
-   "desc": "A temporary item for Kamex"
+   "desc": "A temporary item for Kamex",
+   "tipo": "robe"
   },
   {
    "id": "l2_1318",
@@ -2749,7 +3244,17 @@
    },
    "preco": 3270,
    "icone": "icon.armor_gauntlet_i00",
-   "desc": "A temporary item for Kamex"
+   "desc": "A temporary item for Kamex",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_g__MFighter_m002_t13_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m005_g__FFighter_m005_t13_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_g__MMagic_m001_t13_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_g__FMagic_m001_t13_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_g__MElf_m002_t13_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_g__FElf_m005_t13_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_g__MElf_m002_t13_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_g__FElf_m005_t13_g.glb?v=1"
+   }
   },
   {
    "id": "l2_1319",
@@ -2767,7 +3272,17 @@
    },
    "preco": 7950,
    "icone": "icon.armor_gauntlet_i00",
-   "desc": "A temporary item for Kamex"
+   "desc": "A temporary item for Kamex",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_g__MFighter_m002_t13_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m005_g__FFighter_m005_t13_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_g__MMagic_m001_t13_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_g__FMagic_m001_t13_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_g__MElf_m002_t13_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_g__FElf_m005_t13_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_g__MElf_m002_t13_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_g__FElf_m005_t13_g.glb?v=1"
+   }
   },
   {
    "id": "l2_1320",
@@ -2785,7 +3300,17 @@
    },
    "preco": 29800,
    "icone": "icon.armor_gauntlet_i00",
-   "desc": "A temporary item for Kamex"
+   "desc": "A temporary item for Kamex",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_g__MFighter_m002_t13_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m005_g__FFighter_m005_t13_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_g__MMagic_m001_t13_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_g__FMagic_m001_t13_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_g__MElf_m002_t13_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_g__FElf_m005_t13_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_g__MElf_m002_t13_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_g__FElf_m005_t13_g.glb?v=1"
+   }
   },
   {
    "id": "l2_1321",
@@ -2803,7 +3328,17 @@
    },
    "preco": 97800,
    "icone": "icon.armor_gauntlet_i00",
-   "desc": "A temporary item for Kamex"
+   "desc": "A temporary item for Kamex",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_g__MFighter_m002_t13_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m005_g__FFighter_m005_t13_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_g__MMagic_m001_t13_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_g__FMagic_m001_t13_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_g__MElf_m002_t13_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_g__FElf_m005_t13_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_g__MElf_m002_t13_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_g__FElf_m005_t13_g.glb?v=1"
+   }
   },
   {
    "id": "l2_1322",
@@ -2821,7 +3356,17 @@
    },
    "preco": 16200,
    "icone": "icon.armor_gauntlet_i00",
-   "desc": "A temporary item for Kamex"
+   "desc": "A temporary item for Kamex",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_g__MFighter_m002_t13_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m005_g__FFighter_m005_t13_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_g__MMagic_m001_t13_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_g__FMagic_m001_t13_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_g__MElf_m002_t13_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_g__FElf_m005_t13_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_g__MElf_m002_t13_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_g__FElf_m005_t13_g.glb?v=1"
+   }
   },
   {
    "id": "l2_1323",
@@ -2839,7 +3384,17 @@
    },
    "preco": 3270,
    "icone": "icon.armor_iron_boots_i00",
-   "desc": "A temporary item for Kamex"
+   "desc": "A temporary item for Kamex",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m003_b__MFighter_m003_t40_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t13_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m003_b__MMagic_m003_t13_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_b__FMagic_m001_t13_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t13_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t13_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t13_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t13_b.glb?v=1"
+   }
   },
   {
    "id": "l2_1324",
@@ -2857,7 +3412,17 @@
    },
    "preco": 7950,
    "icone": "icon.armor_iron_boots_i00",
-   "desc": "A temporary item for Kamex"
+   "desc": "A temporary item for Kamex",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m003_b__MFighter_m003_t40_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t13_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m003_b__MMagic_m003_t13_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_b__FMagic_m001_t13_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t13_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t13_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t13_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t13_b.glb?v=1"
+   }
   },
   {
    "id": "l2_1325",
@@ -2875,7 +3440,17 @@
    },
    "preco": 29800,
    "icone": "icon.armor_iron_boots_i00",
-   "desc": "A temporary item for Kamex"
+   "desc": "A temporary item for Kamex",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m003_b__MFighter_m003_t40_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t13_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m003_b__MMagic_m003_t13_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_b__FMagic_m001_t13_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t13_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t13_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t13_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t13_b.glb?v=1"
+   }
   },
   {
    "id": "l2_1326",
@@ -2893,7 +3468,17 @@
    },
    "preco": 74700,
    "icone": "icon.armor_iron_boots_i00",
-   "desc": "A temporary item for Kamex"
+   "desc": "A temporary item for Kamex",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m003_b__MFighter_m003_t40_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t13_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m003_b__MMagic_m003_t13_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_b__FMagic_m001_t13_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t13_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t13_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t13_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t13_b.glb?v=1"
+   }
   },
   {
    "id": "l2_1327",
@@ -2911,7 +3496,17 @@
    },
    "preco": 16200,
    "icone": "icon.armor_iron_boots_i00",
-   "desc": "A temporary item for Kamex"
+   "desc": "A temporary item for Kamex",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m003_b__MFighter_m003_t40_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t13_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m003_b__MMagic_m003_t13_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_b__FMagic_m001_t13_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t13_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t13_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t13_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t13_b.glb?v=1"
+   }
   },
   {
    "id": "l2_1328",
@@ -3201,9 +3796,20 @@
    "preco": 4970,
    "icone": "icon.armor_t06_l_i00",
    "desc": "",
+   "tipo": "light",
    "setL2": [
     "Wooden Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__mfighter_m001_t06_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t06_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_l__MMagic_m005_t06_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_l__FMagic_m002_t06_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_l__MElf_m001_t06_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t06_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_l__MElf_m001_t06_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t06_l.glb?v=1"
+   }
   },
   {
    "id": "l2_2501",
@@ -3347,7 +3953,18 @@
    },
    "preco": 49200,
    "icone": "icon.armor_blast_plate_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "heavy",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m003_u__MFighter_m003_t40_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m003_u__FFighter_m003_t40_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m004_u__MMagic_m004_t40_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_u__FMagic_m004_t40_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m003_u__MElf_m003_t40_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m003_u__FElf_m003_t40_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m003_u__MElf_m003_t40_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m003_u__FElf_m003_t40_u.glb?v=1"
+   }
   },
   {
    "id": "l2_4225",
@@ -3365,7 +3982,18 @@
    },
    "preco": 30700,
    "icone": "icon.armor_mithril_gaiters_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "heavy",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m003_l__MFighter_m003_t40_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m004_l__FFighter_m004_t40_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m002_l__MMagic_m002_t40_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_l__FMagic_m004_t40_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m003_l__MElf_m003_t40_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m004_l__FElf_m004_t40_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m003_l__MElf_m003_t40_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m004_l__FElf_m004_t40_l.glb?v=1"
+   }
   },
   {
    "id": "l2_4226",
@@ -3383,7 +4011,17 @@
    },
    "preco": 12300,
    "icone": "icon.armor_gauntlet_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_g__MFighter_m002_t13_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m005_g__FFighter_m005_t13_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_g__MMagic_m001_t13_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_g__FMagic_m001_t13_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_g__MElf_m002_t13_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_g__FElf_m005_t13_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_g__MElf_m002_t13_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_g__FElf_m005_t13_g.glb?v=1"
+   }
   },
   {
    "id": "l2_4227",
@@ -3401,7 +4039,17 @@
    },
    "preco": 12300,
    "icone": "icon.armor_chain_boots_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_b__mfighter_m002_t48_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m003_b__FFighter_m003_t48_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_b__MMagic_m005_t10_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_b__FMagic_m002_t10_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m008_b__MElf_m008_t48_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m008_b__FElf_m008_t48_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m008_b__MElf_m008_t48_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m008_b__FElf_m008_t48_b.glb?v=1"
+   }
   },
   {
    "id": "l2_4228",
@@ -3419,7 +4067,18 @@
    },
    "preco": 49200,
    "icone": "icon.armor_compound_scale_mail_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "heavy",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_u__mfighter_m002_t20_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m003_u__FFighter_m003_t20_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_u__MMagic_m005_t20_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_u__FMagic_m002_t20_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_u__MElf_m002_t20_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m002_u__FElf_m002_t20_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_u__MElf_m002_t20_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m002_u__FElf_m002_t20_u.glb?v=1"
+   }
   },
   {
    "id": "l2_4229",
@@ -3437,7 +4096,18 @@
    },
    "preco": 30700,
    "icone": "icon.armor_compound_scale_gaiters_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "heavy",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__mfighter_m001_t20_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t20_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_l__MMagic_m005_t20_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_l__FMagic_m002_t20_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t20_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m002_l__FElf_m002_t20_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t20_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m002_l__FElf_m002_t20_l.glb?v=1"
+   }
   },
   {
    "id": "l2_4230",
@@ -3455,7 +4125,17 @@
    },
    "preco": 12300,
    "icone": "icon.armor_manticor_skin_gloves_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_g__mfighter_m002_t42_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_g__FFighter_m001_t42_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_g__MMagic_m005_t42_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_g__FMagic_m002_t42_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_g__MElf_m005_t42_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_g__FElf_m001_t42_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_g__MElf_m005_t42_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_g__FElf_m001_t42_g.glb?v=1"
+   }
   },
   {
    "id": "l2_4231",
@@ -3473,7 +4153,17 @@
    },
    "preco": 12300,
    "icone": "icon.armor_iron_boots_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m003_b__MFighter_m003_t40_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t13_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m003_b__MMagic_m003_t13_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_b__FMagic_m001_t13_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t13_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t13_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t13_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t13_b.glb?v=1"
+   }
   },
   {
    "id": "l2_4236",
@@ -3492,7 +4182,8 @@
    },
    "preco": 19073000,
    "icone": "icon.etc_pet_armor_i07",
-   "desc": ""
+   "desc": "",
+   "tipo": "light"
   },
   {
    "id": "l2_5590",
@@ -3509,7 +4200,17 @@
    },
    "preco": 350000,
    "icone": "icon.armor_t02_b_i00",
-   "desc": "Makes a unique sound when walking in them."
+   "desc": "Makes a unique sound when walking in them.",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_b__MFighter_m001_t02_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t02_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m003_b__MMagic_m003_t02_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_b__FMagic_m002_t02_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_b__MElf_m001_t02_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_b__FElf_m001_t02_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_b__MElf_m001_t02_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_b__FElf_m001_t02_b.glb?v=1"
+   }
   },
   {
    "id": "l2_6716",
@@ -3680,7 +4381,17 @@
    },
    "preco": 20900,
    "icone": "icon.armor_t09_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_b__mfighter_m001_t09_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t09_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_b__MMagic_m005_t09_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m003_b__FMagic_m003_t09_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_b__MElf_m005_t09_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_b__FElf_m001_t09_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_b__MElf_m005_t09_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_b__FElf_m001_t09_b.glb?v=1"
+   }
   },
   {
    "id": "l2_45",
@@ -3756,9 +4467,20 @@
    "preco": 183000,
    "icone": "icon.armor_t19_u_i00",
    "desc": "",
+   "tipo": "heavy",
    "setL2": [
     "Mithril Robe Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m003_u__mfighter_m003_t19_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m003_u__FFighter_m003_t19_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m002_u__MMagic_m002_t19_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_u__FMagic_m002_t19_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_u__MElf_m002_t19_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m002_u__FElf_m002_t19_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_u__MElf_m002_t19_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m002_u__FElf_m002_t19_u.glb?v=1"
+   }
   },
   {
    "id": "l2_59",
@@ -3777,9 +4499,20 @@
    "preco": 127000,
    "icone": "icon.armor_t19_l_i00",
    "desc": "",
+   "tipo": "heavy",
    "setL2": [
     "Mithril Robe Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m003_l__mfighter_m003_t19_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t19_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_l__MMagic_m005_t19_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_l__FMagic_m002_t19_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t19_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m004_l__FElf_m004_t19_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t19_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m004_l__FElf_m004_t19_l.glb?v=1"
+   }
   },
   {
    "id": "l2_61",
@@ -3797,7 +4530,17 @@
    },
    "preco": 97800,
    "icone": "icon.armor_t46_g_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m006_g__mfighter_m006_t46_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m006_g__FFighter_m006_t46_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m008_g__MMagic_m008_t46_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m008_g__FMagic_m008_t46_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m007_g__MElf_m007_t46_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m007_g__FElf_m007_t46_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m007_g__MElf_m007_t46_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m007_g__FElf_m007_t46_g.glb?v=1"
+   }
   },
   {
    "id": "l2_63",
@@ -3815,7 +4558,17 @@
    },
    "preco": 50800,
    "icone": "icon.armor_t10_g_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_g__MFighter_m002_t10_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_g__FFighter_m001_t10_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_g__MMagic_m005_t10_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_g__FMagic_m002_t10_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_g__MElf_m002_t10_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_g__FElf_m001_t10_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_g__MElf_m002_t10_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_g__FElf_m001_t10_g.glb?v=1"
+   }
   },
   {
    "id": "l2_69",
@@ -3913,7 +4666,7 @@
    "slot": "weapon",
    "grau": "D",
    "stats": {
-    "dano": 26.5
+    "dano": 24.2
    },
    "l2": {
     "id": 90,
@@ -4341,7 +5094,7 @@
    "slot": "weapon",
    "grau": "D",
    "stats": {
-    "dano": 14.7
+    "dano": 13.5
    },
    "l2": {
     "id": 178,
@@ -4456,7 +5209,7 @@
    "slot": "weapon",
    "grau": "D",
    "stats": {
-    "dano": 18.1
+    "dano": 16.5
    },
    "l2": {
     "id": 183,
@@ -4479,7 +5232,7 @@
    "slot": "weapon",
    "grau": "D",
    "stats": {
-    "dano": 18.1
+    "dano": 16.5
    },
    "l2": {
     "id": 184,
@@ -4502,7 +5255,7 @@
    "slot": "weapon",
    "grau": "D",
    "stats": {
-    "dano": 18.1
+    "dano": 16.5
    },
    "l2": {
     "id": 185,
@@ -4525,7 +5278,7 @@
    "slot": "weapon",
    "grau": "D",
    "stats": {
-    "dano": 21.9
+    "dano": 20.0
    },
    "l2": {
     "id": 186,
@@ -4548,7 +5301,7 @@
    "slot": "weapon",
    "grau": "D",
    "stats": {
-    "dano": 28.0
+    "dano": 27.7
    },
    "l2": {
     "id": 187,
@@ -4571,7 +5324,7 @@
    "slot": "weapon",
    "grau": "D",
    "stats": {
-    "dano": 28.0
+    "dano": 27.7
    },
    "l2": {
     "id": 188,
@@ -4617,7 +5370,7 @@
    "slot": "weapon",
    "grau": "D",
    "stats": {
-    "dano": 28.0
+    "dano": 27.7
    },
    "l2": {
     "id": 190,
@@ -4650,7 +5403,18 @@
    },
    "preco": 83500,
    "icone": "icon.armor_t12_u_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "heavy",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_u__mfighter_m001_t12_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_u__FFighter_m001_t12_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_u__MMagic_m005_t12_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_u__FMagic_m002_t12_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_u__MElf_m005_t12_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t12_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_u__MElf_m005_t12_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t12_u.glb?v=1"
+   }
   },
   {
    "id": "l2_348",
@@ -4668,7 +5432,18 @@
    },
    "preco": 133000,
    "icone": "icon.armor_t08_u_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "heavy",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_u__mfighter_m002_t08_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m002_u__FFighter_m002_t08_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_u__MMagic_m005_t08_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_u__FMagic_m002_t08_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_u__MElf_m001_t08_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t08_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_u__MElf_m001_t08_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t08_u.glb?v=1"
+   }
   },
   {
    "id": "l2_349",
@@ -4686,7 +5461,18 @@
    },
    "preco": 183000,
    "icone": "icon.armor_t20_u_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "heavy",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_u__mfighter_m002_t20_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m003_u__FFighter_m003_t20_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_u__MMagic_m005_t20_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_u__FMagic_m002_t20_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_u__MElf_m002_t20_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m002_u__FElf_m002_t20_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_u__MElf_m002_t20_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m002_u__FElf_m002_t20_u.glb?v=1"
+   }
   },
   {
    "id": "l2_350",
@@ -4704,7 +5490,18 @@
    },
    "preco": 183000,
    "icone": "icon.armor_t15_u_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "heavy",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_u__mfighter_m002_t15_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_u__FFighter_m001_t15_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m002_u__MMagic_m002_t15_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_u__FMagic_m004_t15_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_u__MElf_m002_t15_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m003_u__FElf_m003_t15_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_u__MElf_m002_t15_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m003_u__FElf_m003_t15_u.glb?v=1"
+   }
   },
   {
    "id": "l2_351",
@@ -4722,7 +5519,18 @@
    },
    "preco": 203000,
    "icone": "icon.armor_t40_u_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "heavy",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m003_u__MFighter_m003_t40_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m003_u__FFighter_m003_t40_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m004_u__MMagic_m004_t40_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_u__FMagic_m004_t40_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m003_u__MElf_m003_t40_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m003_u__FElf_m003_t40_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m003_u__MElf_m003_t40_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m003_u__FElf_m003_t40_u.glb?v=1"
+   }
   },
   {
    "id": "l2_352",
@@ -4741,9 +5549,20 @@
    "preco": 299000,
    "icone": "icon.armor_t43_u_i00",
    "desc": "",
+   "tipo": "heavy",
    "setL2": [
     "Brigandine Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m006_u__mfighter_m006_t43_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m006_u__FFighter_m006_t43_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m008_u__MMagic_m008_t43_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m008_u__FMagic_m008_t43_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m007_u__MElf_m007_t43_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m007_u__FElf_m007_t43_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m007_u__MElf_m007_t43_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m007_u__FElf_m007_t43_u.glb?v=1"
+   }
   },
   {
    "id": "l2_353",
@@ -4761,7 +5580,18 @@
    },
    "preco": 391000,
    "icone": "icon.armor_t46_u_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "heavy",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m006_u__mfighter_m006_t46_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m006_u__FFighter_m006_t46_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m008_u__MMagic_m008_t46_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m008_u__FMagic_m008_t46_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m007_u__MElf_m007_t46_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m007_u__FElf_m007_t46_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m007_u__MElf_m007_t46_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m007_u__FElf_m007_t46_u.glb?v=1"
+   }
   },
   {
    "id": "l2_376",
@@ -4779,7 +5609,18 @@
    },
    "preco": 52200,
    "icone": "icon.armor_t12_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "heavy",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__mfighter_m001_t12_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t12_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_l__MMagic_m005_t12_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_l__FMagic_m002_t12_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t12_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t12_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t12_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t12_l.glb?v=1"
+   }
   },
   {
    "id": "l2_377",
@@ -4797,7 +5638,18 @@
    },
    "preco": 83300,
    "icone": "icon.armor_t08_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "heavy",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_l__mfighter_m002_t08_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m003_l__FFighter_m003_t08_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_l__MMagic_m005_t08_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_l__FMagic_m002_t08_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m003_l__MElf_m003_t08_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t08_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m003_l__MElf_m003_t08_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t08_l.glb?v=1"
+   }
   },
   {
    "id": "l2_378",
@@ -4815,7 +5667,18 @@
    },
    "preco": 127000,
    "icone": "icon.armor_t20_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "heavy",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__mfighter_m001_t20_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t20_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_l__MMagic_m005_t20_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_l__FMagic_m002_t20_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t20_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m002_l__FElf_m002_t20_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t20_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m002_l__FElf_m002_t20_l.glb?v=1"
+   }
   },
   {
    "id": "l2_379",
@@ -4833,7 +5696,18 @@
    },
    "preco": 127000,
    "icone": "icon.armor_t15_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "heavy",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__mfighter_m001_t15_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t15_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_l__MMagic_m005_t15_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m003_l__FMagic_m003_t15_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t15_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m003_l__FElf_m003_t15_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t15_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m003_l__FElf_m003_t15_l.glb?v=1"
+   }
   },
   {
    "id": "l2_380",
@@ -4851,7 +5725,18 @@
    },
    "preco": 244000,
    "icone": "icon.armor_t46_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "heavy",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m003_l__mfighter_m003_t46_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m003_l__FFighter_m003_t46_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m008_l__MMagic_m008_t46_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m008_l__FMagic_m008_t46_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m007_l__MElf_m007_t46_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m008_l__FElf_m008_t46_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m007_l__MElf_m007_t46_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m008_l__FElf_m008_t46_l.glb?v=1"
+   }
   },
   {
    "id": "l2_391",
@@ -4869,7 +5754,18 @@
    },
    "preco": 62600,
    "icone": "icon.armor_t09_u_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "light",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_u__mfighter_m001_t09_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_u__FFighter_m001_t09_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_u__MMagic_m005_t09_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m003_u__FMagic_m003_t09_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_u__MElf_m005_t09_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t09_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_u__MElf_m005_t09_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t09_u.glb?v=1"
+   }
   },
   {
    "id": "l2_392",
@@ -4887,7 +5783,18 @@
    },
    "preco": 99900,
    "icone": "icon.armor_t18_u_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "light",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_u__mfighter_m002_t18_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m002_u__FFighter_m002_t18_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m003_u__MMagic_m003_t18_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_u__FMagic_m004_t18_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_u__MElf_m005_t18_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t18_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_u__MElf_m005_t18_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t18_u.glb?v=1"
+   }
   },
   {
    "id": "l2_393",
@@ -4905,7 +5812,18 @@
    },
    "preco": 152000,
    "icone": "icon.armor_t10_u_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "light",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_u__MFighter_m002_t10_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_u__FFighter_m001_t10_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_u__MMagic_m005_t10_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_u__FMagic_m002_t10_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_u__MElf_m002_t10_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t10_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_u__MElf_m002_t10_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t10_u.glb?v=1"
+   }
   },
   {
    "id": "l2_394",
@@ -4924,9 +5842,20 @@
    "preco": 152000,
    "icone": "icon.armor_t13_u_i00",
    "desc": "",
+   "tipo": "light",
    "setL2": [
     "Reinforced Leather Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_u__mfighter_m002_t13_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m005_u__FFighter_m005_t13_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_u__MMagic_m001_t13_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_u__FMagic_m001_t13_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_u__MElf_m002_t13_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_u__FElf_m005_t13_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_u__MElf_m002_t13_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_u__FElf_m005_t13_u.glb?v=1"
+   }
   },
   {
    "id": "l2_395",
@@ -4945,9 +5874,20 @@
    "preco": 224000,
    "icone": "icon.armor_t42_u_i00",
    "desc": "",
+   "tipo": "light",
    "setL2": [
     "Manticore Skin Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_u__mfighter_m002_t42_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_u__FFighter_m001_t42_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_u__MMagic_m005_t42_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_u__FMagic_m002_t42_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_u__MElf_m005_t42_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t42_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_u__MElf_m005_t42_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t42_u.glb?v=1"
+   }
   },
   {
    "id": "l2_396",
@@ -4955,8 +5895,8 @@
    "slot": "chest",
    "grau": "D",
    "stats": {
-    "defesa": 15.6,
-    "vida": 138.4
+    "vida": 138.4,
+    "defesa": 15.6
    },
    "l2": {
     "id": 396,
@@ -4966,7 +5906,8 @@
    "preco": 429000,
    "icone": "icon.armor_t45_ul_i00",
    "desc": "One-piece upper and lower body armor. Additional lower body armor cannot be worn while wearing this.",
-   "full": true
+   "full": true,
+   "tipo": "light"
   },
   {
    "id": "l2_413",
@@ -4984,7 +5925,18 @@
    },
    "preco": 39100,
    "icone": "icon.armor_t09_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "light",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__mfighter_m001_t09_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t09_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_l__MMagic_m005_t09_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m003_l__FMagic_m003_t09_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t09_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t09_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t09_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t09_l.glb?v=1"
+   }
   },
   {
    "id": "l2_414",
@@ -5002,7 +5954,18 @@
    },
    "preco": 62500,
    "icone": "icon.armor_t18_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "light",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_l__mfighter_m002_t18_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m002_l__FFighter_m002_t18_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_l__MMagic_m005_t18_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m003_l__FMagic_m003_t18_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t18_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t18_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t18_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t18_l.glb?v=1"
+   }
   },
   {
    "id": "l2_415",
@@ -5020,7 +5983,18 @@
    },
    "preco": 95200,
    "icone": "icon.armor_t10_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "light",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__MFighter_m001_t10_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m003_l__FFighter_m003_t10_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_l__MMagic_m005_t10_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_l__FMagic_m002_t10_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t10_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_l__FElf_m005_t10_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t10_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_l__FElf_m005_t10_l.glb?v=1"
+   }
   },
   {
    "id": "l2_416",
@@ -5039,9 +6013,20 @@
    "preco": 95200,
    "icone": "icon.armor_t13_l_i00",
    "desc": "",
+   "tipo": "light",
    "setL2": [
     "Reinforced Leather Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__mfighter_m001_t13_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t13_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m003_l__MMagic_m003_t13_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_l__FMagic_m001_t13_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t13_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_l__FElf_m005_t13_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t13_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_l__FElf_m005_t13_l.glb?v=1"
+   }
   },
   {
    "id": "l2_417",
@@ -5060,9 +6045,20 @@
    "preco": 140000,
    "icone": "icon.armor_t42_l_i00",
    "desc": "",
+   "tipo": "light",
    "setL2": [
     "Manticore Skin Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m007_l__mfighter_m007_t42_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m007_l__FFighter_m007_t42_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m009_l__MMagic_m009_t42_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_l__FMagic_m002_t42_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t42_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t42_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t42_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t42_l.glb?v=1"
+   }
   },
   {
    "id": "l2_432",
@@ -5081,7 +6077,18 @@
    },
    "preco": 62600,
    "icone": "icon.armor_t14_u_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "robe",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_u__mfighter_m001_t14_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m005_u__FFighter_m005_t14_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_u__MMagic_m005_t14_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_u__FMagic_m001_t14_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_u__MElf_m005_t14_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_u__FElf_m005_t14_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_u__MElf_m005_t14_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_u__FElf_m005_t14_u.glb?v=1"
+   }
   },
   {
    "id": "l2_433",
@@ -5100,7 +6107,18 @@
    },
    "preco": 99900,
    "icone": "icon.armor_t11_u_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "robe",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_u__mfighter_m002_t11_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m002_u__FFighter_m002_t11_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m002_u__MMagic_m002_t11_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m005_u__FMagic_m005_t11_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_u__MElf_m002_t11_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m002_u__FElf_m002_t11_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_u__MElf_m002_t11_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m002_u__FElf_m002_t11_u.glb?v=1"
+   }
   },
   {
    "id": "l2_434",
@@ -5119,7 +6137,18 @@
    },
    "preco": 99900,
    "icone": "icon.armor_t16_u_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "robe",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_u__mfighter_m001_t16_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m005_u__FFighter_m005_t16_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m002_u__MMagic_m002_t16_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_u__FMagic_m004_t16_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_u__MElf_m001_t16_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t16_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_u__MElf_m001_t16_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t16_u.glb?v=1"
+   }
   },
   {
    "id": "l2_435",
@@ -5138,7 +6167,18 @@
    },
    "preco": 99900,
    "icone": "icon.armor_t17_u_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "robe",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_u__mfighter_m001_t17_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m005_u__FFighter_m005_t17_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_u__MMagic_m001_t17_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_u__FMagic_m004_t17_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_u__MElf_m001_t17_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t17_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_u__MElf_m001_t17_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t17_u.glb?v=1"
+   }
   },
   {
    "id": "l2_436",
@@ -5158,9 +6198,20 @@
    "preco": 152000,
    "icone": "icon.armor_t41_u_i00",
    "desc": "",
+   "tipo": "robe",
    "setL2": [
     "Knowledge Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_u__mfighter_m001_t41_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_u__FFighter_m001_t41_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_u__MMagic_m001_t41_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_u__FMagic_m001_t41_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_u__MElf_m005_t41_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t41_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_u__MElf_m005_t41_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_u__FElf_m001_t41_u.glb?v=1"
+   }
   },
   {
    "id": "l2_437",
@@ -5180,9 +6231,20 @@
    "preco": 224000,
    "icone": "icon.armor_t51_u_i00",
    "desc": "",
+   "tipo": "robe",
    "setL2": [
     "Mithril Robe Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m005_u__mfighter_m005_t51_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m005_u__FFighter_m005_t51_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m009_u__MMagic_m009_t51_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_u__FMagic_m004_t51_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m009_u__MElf_m009_t51_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m009_u__FElf_m009_t51_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m009_u__MElf_m009_t51_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m009_u__FElf_m009_t51_u.glb?v=1"
+   }
   },
   {
    "id": "l2_438",
@@ -5190,8 +6252,8 @@
    "slot": "chest",
    "grau": "D",
    "stats": {
-    "defesa": 10.4,
-    "vida": 91.6
+    "vida": 91.6,
+    "defesa": 10.4
    },
    "l2": {
     "id": 438,
@@ -5202,7 +6264,8 @@
    "preco": 429000,
    "icone": "icon.armor_t44_ul_i00",
    "desc": "One-piece upper and lower body armor. Additional lower body armor cannot be worn while wearing this.",
-   "full": true
+   "full": true,
+   "tipo": "robe"
   },
   {
    "id": "l2_465",
@@ -5221,7 +6284,18 @@
    },
    "preco": 39100,
    "icone": "icon.armor_t14_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "robe",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__mfighter_m001_t14_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t14_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_l__MMagic_m005_t14_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m003_l__FMagic_m003_t14_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t14_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_l__FElf_m005_t14_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t14_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_l__FElf_m005_t14_l.glb?v=1"
+   }
   },
   {
    "id": "l2_466",
@@ -5240,7 +6314,18 @@
    },
    "preco": 62500,
    "icone": "icon.armor_t11_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "robe",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__mfighter_m001_t11_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t11_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_l__MMagic_m005_t11_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_l__FMagic_m004_t11_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t11_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m002_l__FElf_m002_t11_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t11_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m002_l__FElf_m002_t11_l.glb?v=1"
+   }
   },
   {
    "id": "l2_467",
@@ -5259,7 +6344,18 @@
    },
    "preco": 62500,
    "icone": "icon.armor_t16_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "robe",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__mfighter_m001_t16_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t16_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m002_l__MMagic_m002_t16_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_l__FMagic_m004_t16_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t16_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t16_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t16_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t16_l.glb?v=1"
+   }
   },
   {
    "id": "l2_468",
@@ -5278,7 +6374,18 @@
    },
    "preco": 62500,
    "icone": "icon.armor_t17_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "robe",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__mfighter_m001_t17_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t17_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_l__MMagic_m001_t17_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_l__FMagic_m004_t17_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t17_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t17_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t17_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t17_l.glb?v=1"
+   }
   },
   {
    "id": "l2_469",
@@ -5298,9 +6405,20 @@
    "preco": 95200,
    "icone": "icon.armor_t41_l_i00",
    "desc": "",
+   "tipo": "robe",
    "setL2": [
     "Knowledge Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__mfighter_m001_t41_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t41_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_l__MMagic_m001_t41_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_l__FMagic_m001_t41_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t41_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t41_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t41_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_l__FElf_m001_t41_l.glb?v=1"
+   }
   },
   {
    "id": "l2_470",
@@ -5320,9 +6438,20 @@
    "preco": 140000,
    "icone": "icon.armor_t51_l_i00",
    "desc": "",
+   "tipo": "robe",
    "setL2": [
     "Mithril Robe Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m005_l__mfighter_m005_t51_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t51_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m009_l__MMagic_m009_t51_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m009_l__FMagic_m009_t51_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t51_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_l__FElf_m005_t51_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t51_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_l__FElf_m005_t51_l.glb?v=1"
+   }
   },
   {
    "id": "l2_553",
@@ -5340,7 +6469,17 @@
    },
    "preco": 50800,
    "icone": "icon.armor_t10_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_b__MFighter_m001_t10_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m003_b__FFighter_m003_t10_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_b__MMagic_m005_t10_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_b__FMagic_m002_t10_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t10_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t10_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t10_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t10_b.glb?v=1"
+   }
   },
   {
    "id": "l2_604",
@@ -5358,7 +6497,17 @@
    },
    "preco": 20900,
    "icone": "icon.armor_t09_g_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_g__mfighter_m001_t09_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_g__FFighter_m001_t09_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_g__MMagic_m005_t09_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m003_g__FMagic_m003_t09_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_g__MElf_m005_t09_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_g__FElf_m001_t09_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_g__MElf_m005_t09_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_g__FElf_m001_t09_g.glb?v=1"
+   }
   },
   {
    "id": "l2_605",
@@ -5376,7 +6525,17 @@
    },
    "preco": 33300,
    "icone": "icon.armor_t18_g_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_g__mfighter_m002_t18_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m002_g__FFighter_m002_t18_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m003_g__MMagic_m003_t18_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_g__FMagic_m004_t18_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_g__MElf_m005_t18_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_g__FElf_m001_t18_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_g__MElf_m005_t18_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_g__FElf_m001_t18_g.glb?v=1"
+   }
   },
   {
    "id": "l2_606",
@@ -5394,7 +6553,17 @@
    },
    "preco": 74700,
    "icone": "icon.armor_t40_g_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_g__MFighter_m002_t10_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_g__FFighter_m001_t10_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_g__MMagic_m005_t10_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_g__FMagic_m002_t10_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_g__MElf_m002_t10_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_g__FElf_m001_t10_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_g__MElf_m002_t10_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_g__FElf_m001_t10_g.glb?v=1"
+   }
   },
   {
    "id": "l2_607",
@@ -5412,7 +6581,17 @@
    },
    "preco": 97800,
    "icone": "icon.armor_t45_g_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_g__mfighter_m002_t45_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m002_g__FFighter_m002_t45_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m006_g__MMagic_m006_t45_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m009_g__FMagic_m009_t45_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m008_g__MElf_m008_t45_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m008_g__FElf_m008_t45_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m008_g__MElf_m008_t45_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m008_g__FElf_m008_t45_g.glb?v=1"
+   }
   },
   {
    "id": "l2_626",
@@ -5506,29 +6685,6 @@
    "icone": "icon.shield_square_shield_i00",
    "desc": "",
    "modelo": "assets/armas/l2/square_shield_m00_sh.glb?v=1"
-  },
-  {
-   "id": "l2_749",
-   "name": "0",
-   "slot": "weapon",
-   "grau": "D",
-   "stats": {
-    "dano": 13.5
-   },
-   "l2": {
-    "id": 749,
-    "tipo": "cajado (mago)",
-    "pAtk": 21,
-    "mAtk": 32,
-    "rCrit": 4,
-    "accCombat": 4,
-    "pAtkSpd": 325
-   },
-   "preco": 35800,
-   "icone": "icon.weapon_apprentices_staff_i00",
-   "desc": "",
-   "weapon": "staff",
-   "modelo": "assets/armas/l2/apprentices_staff_m00_wp.glb?v=1"
   },
   {
    "id": "l2_847",
@@ -5801,7 +6957,17 @@
    },
    "preco": 33300,
    "icone": "icon.armor_t18_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_b__mfighter_m002_t18_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m002_b__FFighter_m002_t18_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_b__MMagic_m005_t18_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m003_b__FMagic_m003_t18_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t18_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_b__FElf_m001_t18_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t18_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_b__FElf_m001_t18_b.glb?v=1"
+   }
   },
   {
    "id": "l2_1124",
@@ -5819,7 +6985,17 @@
    },
    "preco": 74700,
    "icone": "icon.armor_t40_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m003_b__MFighter_m003_t40_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m004_b__FFighter_m004_t40_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m002_b__MMagic_m002_t40_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_b__FMagic_m004_t40_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m003_b__MElf_m003_t40_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m004_b__FElf_m004_t40_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m003_b__MElf_m003_t40_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m004_b__FElf_m004_t40_b.glb?v=1"
+   }
   },
   {
    "id": "l2_1125",
@@ -5837,7 +7013,17 @@
    },
    "preco": 97800,
    "icone": "icon.armor_t44_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_b__mfighter_m001_t44_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t44_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m010_b__MMagic_m010_t44_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m010_b__FMagic_m010_t44_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m006_b__MElf_m006_t44_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m006_b__FElf_m006_t44_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m006_b__MElf_m006_t44_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m006_b__FElf_m006_t44_b.glb?v=1"
+   }
   },
   {
    "id": "l2_2377",
@@ -5855,7 +7041,18 @@
    },
    "preco": 187000,
    "icone": "icon.armor_t40_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "heavy",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m003_l__MFighter_m003_t40_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m004_l__FFighter_m004_t40_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m002_l__MMagic_m002_t40_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_l__FMagic_m004_t40_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m003_l__MElf_m003_t40_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m004_l__FElf_m004_t40_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m003_l__MElf_m003_t40_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m004_l__FElf_m004_t40_l.glb?v=1"
+   }
   },
   {
    "id": "l2_2378",
@@ -5874,9 +7071,20 @@
    "preco": 187000,
    "icone": "icon.armor_t43_l_i00",
    "desc": "",
+   "tipo": "heavy",
    "setL2": [
     "Brigandine Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m006_l__mfighter_m006_t43_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m006_l__FFighter_m006_t43_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_l__MMagic_m005_t43_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m008_l__FMagic_m008_t43_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m007_l__MElf_m007_t43_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m003_l__FElf_m003_t43_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m007_l__MElf_m007_t43_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m003_l__FElf_m003_t43_l.glb?v=1"
+   }
   },
   {
    "id": "l2_2396",
@@ -5895,7 +7103,18 @@
    },
    "preco": 224000,
    "icone": "icon.armor_elven_tunic_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "robe",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_u__mfighter_m002_t11_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m002_u__FFighter_m002_t11_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m002_u__MMagic_m002_t11_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m005_u__FMagic_m005_t11_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_u__MElf_m002_t11_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m002_u__FElf_m002_t11_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_u__MElf_m002_t11_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m002_u__FElf_m002_t11_u.glb?v=1"
+   }
   },
   {
    "id": "l2_2401",
@@ -5914,7 +7133,18 @@
    },
    "preco": 140000,
    "icone": "icon.armor_elven_hose_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "robe",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_l__mfighter_m001_t11_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t11_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_l__MMagic_m005_t11_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_l__FMagic_m004_t11_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t11_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m002_l__FElf_m002_t11_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t11_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m002_l__FElf_m002_t11_l.glb?v=1"
+   }
   },
   {
    "id": "l2_2411",
@@ -5974,7 +7204,17 @@
    "desc": "",
    "setL2": [
     "Reinforced Leather Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_b__MFighter_m001_t13_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t13_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m003_b__MMagic_m003_t13_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_b__FMagic_m001_t13_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t13_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t13_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t13_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t13_b.glb?v=1"
+   }
   },
   {
    "id": "l2_2423",
@@ -5992,7 +7232,17 @@
    },
    "preco": 50800,
    "icone": "icon.armor_t41_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_b__mfighter_m001_t41_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t41_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_b__MMagic_m001_t41_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_b__FMagic_m001_t41_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_b__MElf_m005_t41_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_b__FElf_m001_t41_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_b__MElf_m005_t41_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_b__FElf_m001_t41_b.glb?v=1"
+   }
   },
   {
    "id": "l2_2424",
@@ -6013,7 +7263,17 @@
    "desc": "",
    "setL2": [
     "Manticore Skin Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m007_b__mfighter_m007_t42_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m007_b__FFighter_m007_t42_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m009_b__MMagic_m009_t42_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_b__FMagic_m002_t42_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_b__MElf_m005_t42_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_b__FElf_m001_t42_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_b__MElf_m005_t42_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_b__FElf_m001_t42_b.glb?v=1"
+   }
   },
   {
    "id": "l2_2425",
@@ -6031,7 +7291,17 @@
    },
    "preco": 74700,
    "icone": "icon.armor_t43_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m006_b__mfighter_m006_t43_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m006_b__FFighter_m006_t43_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_b__MMagic_m005_t43_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m008_b__FMagic_m008_t43_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m007_b__MElf_m007_t43_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m003_b__FElf_m003_t43_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m007_b__MElf_m007_t43_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m003_b__FElf_m003_t43_b.glb?v=1"
+   }
   },
   {
    "id": "l2_2426",
@@ -6049,7 +7319,17 @@
    },
    "preco": 74700,
    "icone": "icon.armor_t51_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m005_b__mfighter_m005_t51_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t51_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m009_b__MMagic_m009_t51_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m009_b__FMagic_m009_t51_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_b__MElf_m005_t51_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t51_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_b__MElf_m005_t51_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t51_b.glb?v=1"
+   }
   },
   {
    "id": "l2_2427",
@@ -6067,7 +7347,17 @@
    },
    "preco": 97800,
    "icone": "icon.armor_t45_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m006_b__mfighter_m006_t45_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m006_b__FFighter_m006_t45_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m006_b__MMagic_m006_t45_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m009_b__FMagic_m009_t45_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m008_b__MElf_m008_t45_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m007_b__FElf_m007_t45_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m008_b__MElf_m008_t45_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m007_b__FElf_m007_t45_b.glb?v=1"
+   }
   },
   {
    "id": "l2_2428",
@@ -6085,7 +7375,17 @@
    },
    "preco": 97800,
    "icone": "icon.armor_t46_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m003_b__mfighter_m003_t46_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m003_b__FFighter_m003_t46_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m008_b__MMagic_m008_t46_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m008_b__FMagic_m008_t46_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m007_b__MElf_m007_t46_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m008_b__FElf_m008_t46_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m007_b__MElf_m007_t46_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m008_b__FElf_m008_t46_b.glb?v=1"
+   }
   },
   {
    "id": "l2_2446",
@@ -6103,7 +7403,17 @@
    },
    "preco": 50800,
    "icone": "icon.armor_t13_g_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_g__MFighter_m002_t13_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m005_g__FFighter_m005_t13_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_g__MMagic_m001_t13_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_g__FMagic_m001_t13_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_g__MElf_m002_t13_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_g__FElf_m005_t13_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_g__MElf_m002_t13_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_g__FElf_m005_t13_g.glb?v=1"
+   }
   },
   {
    "id": "l2_2447",
@@ -6124,7 +7434,17 @@
    "desc": "",
    "setL2": [
     "Knowledge Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_g__mfighter_m001_t41_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_g__FFighter_m001_t41_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_g__MMagic_m001_t41_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_g__FMagic_m001_t41_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_g__MElf_m005_t41_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_g__FElf_m001_t41_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_g__MElf_m005_t41_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_g__FElf_m001_t41_g.glb?v=1"
+   }
   },
   {
    "id": "l2_2448",
@@ -6142,7 +7462,17 @@
    },
    "preco": 74700,
    "icone": "icon.armor_t42_g_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_g__mfighter_m002_t42_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_g__FFighter_m001_t42_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_g__MMagic_m005_t42_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_g__FMagic_m002_t42_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_g__MElf_m005_t42_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_g__FElf_m001_t42_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_g__MElf_m005_t42_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_g__FElf_m001_t42_g.glb?v=1"
+   }
   },
   {
    "id": "l2_2449",
@@ -6160,7 +7490,17 @@
    },
    "preco": 74700,
    "icone": "icon.armor_t43_g_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m006_g__mfighter_m006_t43_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m006_g__FFighter_m006_t43_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m008_g__MMagic_m008_t43_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m008_g__FMagic_m008_t43_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m007_g__MElf_m007_t43_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m007_g__FElf_m007_t43_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m007_g__MElf_m007_t43_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m007_g__FElf_m007_t43_g.glb?v=1"
+   }
   },
   {
    "id": "l2_2450",
@@ -6181,7 +7521,17 @@
    "desc": "",
    "setL2": [
     "Mithril Robe Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m005_g__mfighter_m005_t51_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m005_g__FFighter_m005_t51_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m009_g__MMagic_m009_t51_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_g__FMagic_m004_t51_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m009_g__MElf_m009_t51_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m009_g__FElf_m009_t51_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m009_g__MElf_m009_t51_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m009_g__FElf_m009_t51_g.glb?v=1"
+   }
   },
   {
    "id": "l2_2451",
@@ -6199,7 +7549,17 @@
    },
    "preco": 97800,
    "icone": "icon.armor_t44_g_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m007_g__mfighter_m007_t44_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m007_g__FFighter_m007_t44_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m010_g__MMagic_m010_t44_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m010_g__FMagic_m010_t44_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m009_g__MElf_m009_t44_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m006_g__FElf_m006_t44_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m009_g__MElf_m009_t44_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m006_g__FElf_m006_t44_g.glb?v=1"
+   }
   },
   {
    "id": "l2_2493",
@@ -6353,8 +7713,8 @@
    "slot": "chest",
    "grau": "C",
    "stats": {
-    "defesa": 21.1,
-    "vida": 194.5
+    "vida": 194.5,
+    "defesa": 21.1
    },
    "l2": {
     "id": 60,
@@ -6365,6 +7725,7 @@
    "icone": "icon.armor_t61_ul_i00",
    "desc": "Full body armor.",
    "full": true,
+   "tipo": "heavy",
    "setL2": [
     "Composite Set"
    ]
@@ -6388,7 +7749,17 @@
    "desc": "",
    "setL2": [
     "Mithril Light Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m007_b__mfighter_m007_t47_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m007_b__FFighter_m007_t47_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m008_b__mmagic_m008_t53_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m008_b__FMagic_m008_t53_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m010_b__MElf_m010_t47_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m010_b__FElf_m010_t47_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m010_b__MElf_m010_t47_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m010_b__FElf_m010_t47_b.glb?v=1"
+   }
   },
   {
    "id": "l2_64",
@@ -6406,7 +7777,17 @@
    },
    "preco": 245000,
    "icone": "icon.armor_t61_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m003_b__mfighter_m003_t61_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m008_b__FFighter_m008_t61_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m006_b__MMagic_m006_t45_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m009_b__FMagic_m009_t45_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m003_b__MElf_m003_t61_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m008_b__FElf_m008_t61_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m003_b__MElf_m003_t61_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m008_b__FElf_m008_t61_b.glb?v=1"
+   }
   },
   {
    "id": "l2_72",
@@ -7089,9 +8470,20 @@
    "preco": 505000,
    "icone": "icon.armor_t48_u_i00",
    "desc": "",
+   "tipo": "heavy",
    "setL2": [
     "Chain Mail Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m006_u__mfighter_m006_t48_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m006_u__FFighter_m006_t48_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m008_u__MMagic_m008_t46_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m008_u__FMagic_m008_t46_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m008_u__MElf_m008_t48_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m008_u__FElf_m008_t48_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m008_u__MElf_m008_t48_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m008_u__FElf_m008_t48_u.glb?v=1"
+   }
   },
   {
    "id": "l2_355",
@@ -7109,7 +8501,18 @@
    },
    "preco": 644000,
    "icone": "icon.armor_t60_u_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "heavy",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m007_u__mfighter_m007_t60_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m007_u__FFighter_m007_t60_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m008_u__MMagic_m008_t46_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m008_u__FMagic_m008_t46_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m006_u__MElf_m006_t60_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m009_u__FElf_m009_t60_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m006_u__MElf_m006_t60_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m009_u__FElf_m009_t60_u.glb?v=1"
+   }
   },
   {
    "id": "l2_356",
@@ -7117,8 +8520,8 @@
    "slot": "chest",
    "grau": "C",
    "stats": {
-    "defesa": 22.5,
-    "vida": 207.6
+    "vida": 207.6,
+    "defesa": 22.5
    },
    "l2": {
     "id": 356,
@@ -7129,6 +8532,7 @@
    "icone": "icon.armor_t62_ul_i00",
    "desc": "Full body armor.",
    "full": true,
+   "tipo": "heavy",
    "setL2": [
     "Full Plate Set"
    ]
@@ -7150,9 +8554,20 @@
    "preco": 316000,
    "icone": "icon.armor_t48_l_i00",
    "desc": "",
+   "tipo": "heavy",
    "setL2": [
     "Chain Mail Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_l__mfighter_m002_t48_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m003_l__FFighter_m003_t48_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m008_l__MMagic_m008_t46_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m008_l__FMagic_m008_t46_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m008_l__MElf_m008_t48_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m008_l__FElf_m008_t48_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m008_l__MElf_m008_t48_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m008_l__FElf_m008_t48_l.glb?v=1"
+   }
   },
   {
    "id": "l2_382",
@@ -7170,7 +8585,18 @@
    },
    "preco": 403000,
    "icone": "icon.armor_t60_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "heavy",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m007_l__mfighter_m007_t60_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m007_l__FFighter_m007_t60_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m008_l__MMagic_m008_t46_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m008_l__FMagic_m008_t46_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m006_l__MElf_m006_t60_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m010_l__FElf_m010_t60_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m006_l__MElf_m006_t60_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m010_l__FElf_m010_t60_l.glb?v=1"
+   }
   },
   {
    "id": "l2_397",
@@ -7189,9 +8615,20 @@
    "preco": 379000,
    "icone": "icon.armor_t47_u_i00",
    "desc": "",
+   "tipo": "light",
    "setL2": [
     "Mithril Light Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m005_u__mfighter_m005_t47_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m005_u__FFighter_m005_t47_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_u__MMagic_m001_t53_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_u__FMagic_m001_t53_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m010_u__MElf_m010_t47_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m010_u__FElf_m010_t47_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m010_u__MElf_m010_t47_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m010_u__FElf_m010_t47_u.glb?v=1"
+   }
   },
   {
    "id": "l2_398",
@@ -7210,9 +8647,20 @@
    "preco": 446000,
    "icone": "icon.armor_t47_u_i00",
    "desc": "",
+   "tipo": "light",
    "setL2": [
     "Plated Leather Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m005_u__mfighter_m005_t47_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m005_u__FFighter_m005_t47_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_u__MMagic_m001_t53_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_u__FMagic_m001_t53_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m010_u__MElf_m010_t47_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m010_u__FElf_m010_t47_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m010_u__MElf_m010_t47_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m010_u__FElf_m010_t47_u.glb?v=1"
+   }
   },
   {
    "id": "l2_399",
@@ -7230,7 +8678,18 @@
    },
    "preco": 483000,
    "icone": "icon.armor_t49_u_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "light",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_u__mfighter_m002_t49_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m006_u__FFighter_m006_t49_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_u__MMagic_m001_t53_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_u__FMagic_m001_t53_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m007_u__MElf_m007_t49_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m007_u__FElf_m007_t49_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m007_u__MElf_m007_t49_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m007_u__FElf_m007_t49_u.glb?v=1"
+   }
   },
   {
    "id": "l2_400",
@@ -7249,9 +8708,20 @@
    "preco": 825000,
    "icone": "icon.armor_t63_u_i00",
    "desc": "",
+   "tipo": "light",
    "setL2": [
     "Theca Leather Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m007_u__mfighter_m007_t63_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m007_u__FFighter_m007_t63_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m009_u__MMagic_m009_t63_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m009_u__FMagic_m009_t63_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m006_u__MElf_m006_t63_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m009_u__FElf_m009_t63_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m006_u__MElf_m006_t63_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m009_u__FElf_m009_t63_u.glb?v=1"
+   }
   },
   {
    "id": "l2_401",
@@ -7259,8 +8729,8 @@
    "slot": "chest",
    "grau": "C",
    "stats": {
-    "defesa": 16.9,
-    "vida": 155.5
+    "vida": 155.5,
+    "defesa": 16.9
    },
    "l2": {
     "id": 401,
@@ -7271,6 +8741,7 @@
    "icone": "icon.armor_t21_ul_i00",
    "desc": "Full body armor.",
    "full": true,
+   "tipo": "light",
    "setL2": [
     "Drake Leather Set"
    ]
@@ -7292,9 +8763,20 @@
    "preco": 279000,
    "icone": "icon.armor_t47_l_i00",
    "desc": "",
+   "tipo": "light",
    "setL2": [
     "Plated Leather Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m007_l__mfighter_m007_t47_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m007_l__FFighter_m007_t47_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m009_l__MMagic_m009_t42_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_l__FMagic_m002_t42_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m010_l__MElf_m010_t47_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m010_l__FElf_m010_t47_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m010_l__MElf_m010_t47_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m010_l__FElf_m010_t47_l.glb?v=1"
+   }
   },
   {
    "id": "l2_419",
@@ -7312,7 +8794,18 @@
    },
    "preco": 302000,
    "icone": "icon.armor_t49_l_i00",
-   "desc": ""
+   "desc": "",
+   "tipo": "light",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m007_l__mfighter_m007_t49_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m010_l__FFighter_m010_t49_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m008_l__MMagic_m008_t53_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m008_l__FMagic_m008_t53_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m007_l__MElf_m007_t49_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m007_l__FElf_m007_t49_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m007_l__MElf_m007_t49_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m007_l__FElf_m007_t49_l.glb?v=1"
+   }
   },
   {
    "id": "l2_420",
@@ -7331,9 +8824,20 @@
    "preco": 516000,
    "icone": "icon.armor_t63_l_i00",
    "desc": "",
+   "tipo": "light",
    "setL2": [
     "Theca Leather Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m006_l__mfighter_m006_t63_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m006_l__FFighter_m006_t63_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_l__MMagic_m005_t63_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m009_l__FMagic_m009_t63_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m006_l__MElf_m006_t63_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m003_l__FElf_m003_t63_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m006_l__MElf_m006_t63_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m003_l__FElf_m003_t63_l.glb?v=1"
+   }
   },
   {
    "id": "l2_439",
@@ -7353,9 +8857,20 @@
    "preco": 379000,
    "icone": "icon.armor_t53_u_i00",
    "desc": "",
+   "tipo": "robe",
    "setL2": [
     "Karmian Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m005_u__MFighter_m005_t53_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m005_u__FFighter_m005_t53_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_u__MMagic_m001_t53_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_u__FMagic_m001_t53_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m006_u__MElf_m006_t53_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_u__FElf_m005_t53_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m006_u__MElf_m006_t53_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_u__FElf_m005_t53_u.glb?v=1"
+   }
   },
   {
    "id": "l2_440",
@@ -7363,8 +8878,8 @@
    "slot": "chest",
    "grau": "C",
    "stats": {
-    "defesa": 11.4,
-    "vida": 105.0
+    "vida": 105.0,
+    "defesa": 11.4
    },
    "l2": {
     "id": 440,
@@ -7375,7 +8890,8 @@
    "preco": 707000,
    "icone": "icon.armor_t44_ul_i00",
    "desc": "One-piece upper and lower body armor. Additional lower body armor cannot be worn while wearing this.",
-   "full": true
+   "full": true,
+   "tipo": "robe"
   },
   {
    "id": "l2_441",
@@ -7395,9 +8911,20 @@
    "preco": 736000,
    "icone": "icon.armor_t54_u_i00",
    "desc": "",
+   "tipo": "robe",
    "setL2": [
     "Demon Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m005_u__MFighter_m005_t54_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m005_u__FFighter_m005_t54_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_u__mmagic_m001_t54_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_u__FMagic_m004_t54_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m006_u__MElf_m006_t54_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_u__FElf_m005_t54_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m006_u__MElf_m006_t54_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_u__FElf_m005_t54_u.glb?v=1"
+   }
   },
   {
    "id": "l2_442",
@@ -7417,9 +8944,20 @@
    "preco": 1070000,
    "icone": "icon.armor_t57_u_i00",
    "desc": "",
+   "tipo": "robe",
    "setL2": [
     "Divine Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m005_u__MFighter_m005_t57_u.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m005_u__FFighter_m005_t57_u.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m002_u__mmagic_m002_t57_u.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_u__FMagic_m004_t57_u.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m006_u__MElf_m006_t57_u.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m009_u__FElf_m009_t57_u.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m006_u__MElf_m006_t57_u.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m009_u__FElf_m009_t57_u.glb?v=1"
+   }
   },
   {
    "id": "l2_471",
@@ -7439,9 +8977,20 @@
    "preco": 237000,
    "icone": "icon.armor_t53_l_i00",
    "desc": "",
+   "tipo": "robe",
    "setL2": [
     "Karmian Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m005_l__MFighter_m005_t53_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t53_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m008_l__MMagic_m008_t53_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m008_l__FMagic_m008_t53_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t53_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_l__FElf_m005_t53_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t53_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_l__FElf_m005_t53_l.glb?v=1"
+   }
   },
   {
    "id": "l2_472",
@@ -7461,9 +9010,20 @@
    "preco": 460000,
    "icone": "icon.armor_t54_l_i00",
    "desc": "",
+   "tipo": "robe",
    "setL2": [
     "Demon Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m005_l__MFighter_m005_t54_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m010_l__FFighter_m010_t54_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m009_l__mmagic_m009_t54_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m003_l__FMagic_m003_t54_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m006_l__MElf_m006_t54_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_l__FElf_m005_t54_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m006_l__MElf_m006_t54_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_l__FElf_m005_t54_l.glb?v=1"
+   }
   },
   {
    "id": "l2_473",
@@ -7483,9 +9043,20 @@
    "preco": 671000,
    "icone": "icon.armor_t57_l_i00",
    "desc": "",
+   "tipo": "robe",
    "setL2": [
     "Divine Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m005_l__MFighter_m005_t57_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t57_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_l__mmagic_m005_t57_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m009_l__FMagic_m009_t57_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t57_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_l__FElf_m005_t57_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t57_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_l__FElf_m005_t57_l.glb?v=1"
+   }
   },
   {
    "id": "l2_497",
@@ -7794,7 +9365,17 @@
    },
    "preco": 358000,
    "icone": "icon.armor_t67_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m007_b__MFighter_m007_t67_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m007_b__FFighter_m007_t67_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m008_b__MMagic_m008_t66_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m008_b__FMagic_m008_t66_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t67_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m003_b__FElf_m003_t67_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t67_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m003_b__FElf_m003_t67_b.glb?v=1"
+   }
   },
   {
    "id": "l2_608",
@@ -7812,7 +9393,17 @@
    },
    "preco": 245000,
    "icone": "icon.armor_t61_g_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m003_g__mfighter_m003_t61_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m008_g__FFighter_m008_t61_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m006_g__MMagic_m006_t45_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m009_g__FMagic_m009_t45_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m007_g__MElf_m007_t61_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m007_g__FElf_m007_t61_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m007_g__MElf_m007_t61_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m007_g__FElf_m007_t61_g.glb?v=1"
+   }
   },
   {
    "id": "l2_609",
@@ -7830,7 +9421,17 @@
    },
    "preco": 358000,
    "icone": "icon.armor_gauntlet_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_g__MFighter_m002_t13_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m005_g__FFighter_m005_t13_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_g__MMagic_m001_t13_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_g__FMagic_m001_t13_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_g__MElf_m002_t13_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_g__FElf_m005_t13_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_g__MElf_m002_t13_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_g__FElf_m005_t13_g.glb?v=1"
+   }
   },
   {
    "id": "l2_631",
@@ -8122,7 +9723,17 @@
    },
    "preco": 161000,
    "icone": "icon.armor_short_leather_gloves_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_g__MFighter_m001_t04_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_g__FFighter_m001_t04_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_g__MMagic_m005_t04_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m003_g__FMagic_m003_t04_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m001_g__MElf_m001_t04_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m001_g__FElf_m001_t04_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m001_g__MElf_m001_t04_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m001_g__FElf_m001_t04_g.glb?v=1"
+   }
   },
   {
    "id": "l2_1126",
@@ -8140,7 +9751,17 @@
    },
    "preco": 161000,
    "icone": "icon.armor_t57_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m005_b__MFighter_m005_t57_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t57_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m005_b__mmagic_m005_t57_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m009_b__FMagic_m009_t57_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_b__MElf_m005_t57_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t57_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_b__MElf_m005_t57_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t57_b.glb?v=1"
+   }
   },
   {
    "id": "l2_1127",
@@ -8158,7 +9779,17 @@
    },
    "preco": 245000,
    "icone": "icon.armor_iron_boots_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m003_b__MFighter_m003_t40_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t13_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m003_b__MMagic_m003_t13_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_b__FMagic_m001_t13_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t13_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t13_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t13_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t13_b.glb?v=1"
+   }
   },
   {
    "id": "l2_1128",
@@ -8176,7 +9807,17 @@
    },
    "preco": 358000,
    "icone": "icon.armor_iron_boots_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m003_b__MFighter_m003_t40_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t13_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m003_b__MMagic_m003_t13_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_b__FMagic_m001_t13_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t13_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t13_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t13_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t13_b.glb?v=1"
+   }
   },
   {
    "id": "l2_1149",
@@ -8213,9 +9854,20 @@
    "preco": 237000,
    "icone": "icon.armor_t47_l_i00",
    "desc": "",
+   "tipo": "light",
    "setL2": [
     "Mithril Light Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m007_l__mfighter_m007_t47_l.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m007_l__FFighter_m007_t47_l.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m009_l__MMagic_m009_t42_l.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m002_l__FMagic_m002_t42_l.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m010_l__MElf_m010_t47_l.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m010_l__FElf_m010_t47_l.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m010_l__MElf_m010_t47_l.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m010_l__FElf_m010_t47_l.glb?v=1"
+   }
   },
   {
    "id": "l2_2413",
@@ -8275,7 +9927,17 @@
    },
    "preco": 126000,
    "icone": "icon.armor_t48_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_b__mfighter_m002_t48_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m003_b__FFighter_m003_t48_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m008_b__MMagic_m008_t46_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m008_b__FMagic_m008_t46_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m008_b__MElf_m008_t48_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m008_b__FElf_m008_t48_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m008_b__MElf_m008_t48_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m008_b__FElf_m008_t48_b.glb?v=1"
+   }
   },
   {
    "id": "l2_2430",
@@ -8293,7 +9955,17 @@
    },
    "preco": 126000,
    "icone": "icon.armor_t53_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m005_b__MFighter_m005_t53_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t53_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m008_b__mmagic_m008_t53_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m008_b__FMagic_m008_t53_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m005_b__MElf_m005_t53_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t53_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m005_b__MElf_m005_t53_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t53_b.glb?v=1"
+   }
   },
   {
    "id": "l2_2431",
@@ -8314,7 +9986,17 @@
    "desc": "",
    "setL2": [
     "Plated Leather Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m007_b__mfighter_m007_t47_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m007_b__FFighter_m007_t47_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m008_b__mmagic_m008_t53_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m008_b__FMagic_m008_t53_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m010_b__MElf_m010_t47_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m010_b__FElf_m010_t47_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m010_b__MElf_m010_t47_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m010_b__FElf_m010_t47_b.glb?v=1"
+   }
   },
   {
    "id": "l2_2432",
@@ -8332,7 +10014,17 @@
    },
    "preco": 126000,
    "icone": "icon.armor_t60_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m007_b__mfighter_m007_t60_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m007_b__FFighter_m007_t60_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m008_b__MMagic_m008_t46_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m008_b__FMagic_m008_t46_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m006_b__MElf_m006_t60_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m010_b__FElf_m010_t60_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m006_b__MElf_m006_t60_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m010_b__FElf_m010_t60_b.glb?v=1"
+   }
   },
   {
    "id": "l2_2433",
@@ -8350,7 +10042,17 @@
    },
    "preco": 126000,
    "icone": "icon.armor_t44_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m001_b__mfighter_m001_t44_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t44_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m010_b__MMagic_m010_t44_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m010_b__FMagic_m010_t44_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m006_b__MElf_m006_t44_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m006_b__FElf_m006_t44_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m006_b__MElf_m006_t44_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m006_b__FElf_m006_t44_b.glb?v=1"
+   }
   },
   {
    "id": "l2_2434",
@@ -8368,7 +10070,17 @@
    },
    "preco": 161000,
    "icone": "icon.armor_t49_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m007_b__mfighter_m007_t49_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m007_b__FFighter_m007_t49_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m008_b__mmagic_m008_t53_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m008_b__FMagic_m008_t53_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m007_b__MElf_m007_t49_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m007_b__FElf_m007_t49_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m007_b__MElf_m007_t49_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m007_b__FElf_m007_t49_b.glb?v=1"
+   }
   },
   {
    "id": "l2_2435",
@@ -8386,7 +10098,17 @@
    },
    "preco": 245000,
    "icone": "icon.armor_t54_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m005_b__MFighter_m005_t54_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m002_b__FFighter_m002_t54_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m009_b__mmagic_m009_t54_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m003_b__FMagic_m003_t54_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m006_b__MElf_m006_t54_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t54_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m006_b__MElf_m006_t54_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t54_b.glb?v=1"
+   }
   },
   {
    "id": "l2_2436",
@@ -8407,7 +10129,17 @@
    "desc": "",
    "setL2": [
     "Theca Leather Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m006_b__mfighter_m006_t63_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m006_b__FFighter_m006_t63_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m006_b__MMagic_m006_t63_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m009_b__FMagic_m009_t63_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m006_b__MElf_m006_t63_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m003_b__FElf_m003_t63_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m006_b__MElf_m006_t63_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m003_b__FElf_m003_t63_b.glb?v=1"
+   }
   },
   {
    "id": "l2_2437",
@@ -8428,7 +10160,17 @@
    "desc": "",
    "setL2": [
     "Drake Leather Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m007_b__mfighter_m007_t21_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m007_b__FFighter_m007_t21_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m010_b__MMagic_m010_t44_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m010_b__FMagic_m010_t44_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m010_b__MElf_m010_t21_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m010_b__FElf_m010_t21_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m010_b__MElf_m010_t21_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m010_b__FElf_m010_t21_b.glb?v=1"
+   }
   },
   {
    "id": "l2_2438",
@@ -8446,7 +10188,17 @@
    },
    "preco": 358000,
    "icone": "icon.armor_t62_b_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m008_b__mfighter_m008_t62_b.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m008_b__FFighter_m008_t62_b.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m008_b__MMagic_m008_t62_b.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m008_b__FMagic_m008_t62_b.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m007_b__MElf_m007_t62_b.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m007_b__FElf_m007_t62_b.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m007_b__MElf_m007_t62_b.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m007_b__FElf_m007_t62_b.glb?v=1"
+   }
   },
   {
    "id": "l2_2452",
@@ -8464,7 +10216,17 @@
    },
    "preco": 126000,
    "icone": "icon.armor_t47_g_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m005_g__mfighter_m005_t47_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m005_g__FFighter_m005_t47_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_g__mmagic_m001_t53_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_g__FMagic_m001_t53_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m010_g__MElf_m010_t47_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m010_g__FElf_m010_t47_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m010_g__MElf_m010_t47_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m010_g__FElf_m010_t47_g.glb?v=1"
+   }
   },
   {
    "id": "l2_2453",
@@ -8482,7 +10244,17 @@
    },
    "preco": 126000,
    "icone": "icon.armor_t48_g_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m006_g__mfighter_m006_t48_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m006_g__FFighter_m006_t48_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m008_g__MMagic_m008_t46_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m008_g__FMagic_m008_t46_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m008_g__MElf_m008_t48_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m008_g__FElf_m008_t48_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m008_g__MElf_m008_t48_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m008_g__FElf_m008_t48_g.glb?v=1"
+   }
   },
   {
    "id": "l2_2454",
@@ -8503,7 +10275,17 @@
    "desc": "",
    "setL2": [
     "Karmian Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m005_g__MFighter_m005_t53_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m005_g__FFighter_m005_t53_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_g__mmagic_m001_t53_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_g__FMagic_m001_t53_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m006_g__MElf_m006_t53_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_g__FElf_m005_t53_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m006_g__MElf_m006_t53_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_g__FElf_m005_t53_g.glb?v=1"
+   }
   },
   {
    "id": "l2_2455",
@@ -8521,7 +10303,17 @@
    },
    "preco": 149000,
    "icone": "icon.armor_t47_g_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m005_g__mfighter_m005_t47_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m005_g__FFighter_m005_t47_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_g__mmagic_m001_t53_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_g__FMagic_m001_t53_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m010_g__MElf_m010_t47_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m010_g__FElf_m010_t47_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m010_g__MElf_m010_t47_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m010_g__FElf_m010_t47_g.glb?v=1"
+   }
   },
   {
    "id": "l2_2456",
@@ -8539,7 +10331,17 @@
    },
    "preco": 161000,
    "icone": "icon.armor_t60_g_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m007_g__mfighter_m007_t60_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m007_g__FFighter_m007_t60_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m008_g__MMagic_m008_t46_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m008_g__FMagic_m008_t46_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m006_g__MElf_m006_t60_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m009_g__FElf_m009_t60_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m006_g__MElf_m006_t60_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m009_g__FElf_m009_t60_g.glb?v=1"
+   }
   },
   {
    "id": "l2_2457",
@@ -8557,7 +10359,17 @@
    },
    "preco": 161000,
    "icone": "icon.armor_t44_g_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m007_g__mfighter_m007_t44_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m007_g__FFighter_m007_t44_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m010_g__MMagic_m010_t44_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m010_g__FMagic_m010_t44_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m009_g__MElf_m009_t44_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m006_g__FElf_m006_t44_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m009_g__MElf_m009_t44_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m006_g__FElf_m006_t44_g.glb?v=1"
+   }
   },
   {
    "id": "l2_2458",
@@ -8575,7 +10387,17 @@
    },
    "preco": 161000,
    "icone": "icon.armor_t49_g_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m002_g__mfighter_m002_t49_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m006_g__FFighter_m006_t49_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_g__mmagic_m001_t53_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m001_g__FMagic_m001_t53_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m007_g__MElf_m007_t49_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m007_g__FElf_m007_t49_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m007_g__MElf_m007_t49_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m007_g__FElf_m007_t49_g.glb?v=1"
+   }
   },
   {
    "id": "l2_2459",
@@ -8596,7 +10418,17 @@
    "desc": "",
    "setL2": [
     "Demon Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m005_g__MFighter_m005_t54_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m005_g__FFighter_m005_t54_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m001_g__mmagic_m001_t54_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_g__FMagic_m004_t54_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m006_g__MElf_m006_t54_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m005_g__FElf_m005_t54_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m006_g__MElf_m006_t54_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m005_g__FElf_m005_t54_g.glb?v=1"
+   }
   },
   {
    "id": "l2_2460",
@@ -8614,7 +10446,17 @@
    },
    "preco": 275000,
    "icone": "icon.armor_t63_g_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m007_g__mfighter_m007_t63_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m007_g__FFighter_m007_t63_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m006_g__MMagic_m006_t63_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m009_g__FMagic_m009_t63_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m006_g__MElf_m006_t63_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m009_g__FElf_m009_t63_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m006_g__MElf_m006_t63_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m009_g__FElf_m009_t63_g.glb?v=1"
+   }
   },
   {
    "id": "l2_2461",
@@ -8632,7 +10474,17 @@
    },
    "preco": 358000,
    "icone": "icon.armor_t21_g_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m007_g__mfighter_m007_t21_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m007_g__FFighter_m007_t21_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m010_g__MMagic_m010_t44_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m010_g__FMagic_m010_t44_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m010_g__MElf_m010_t21_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m010_g__FElf_m010_t21_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m010_g__MElf_m010_t21_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m010_g__FElf_m010_t21_g.glb?v=1"
+   }
   },
   {
    "id": "l2_2462",
@@ -8650,7 +10502,17 @@
    },
    "preco": 358000,
    "icone": "icon.armor_t62_g_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m008_g__mfighter_m008_t62_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m008_g__FFighter_m008_t62_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m008_g__MMagic_m008_t62_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m008_g__FMagic_m008_t62_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m007_g__MElf_m007_t62_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m007_g__FElf_m007_t62_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m007_g__MElf_m007_t62_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m007_g__FElf_m007_t62_g.glb?v=1"
+   }
   },
   {
    "id": "l2_2463",
@@ -8671,7 +10533,17 @@
    "desc": "",
    "setL2": [
     "Divine Set"
-   ]
+   ],
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m005_g__MFighter_m005_t57_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m005_g__FFighter_m005_t57_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m002_g__mmagic_m002_t57_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m004_g__FMagic_m004_t57_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m006_g__MElf_m006_t57_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m009_g__FElf_m009_t57_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m006_g__MElf_m006_t57_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m009_g__FElf_m009_t57_g.glb?v=1"
+   }
   },
   {
    "id": "l2_2468",
@@ -8689,7 +10561,17 @@
    },
    "preco": 358000,
    "icone": "icon.armor_t67_g_i00",
-   "desc": ""
+   "desc": "",
+   "vest": {
+    "human_fighter": "assets/armaduras/l2/human_fighter__MFighter_m007_g__mfighter_m007_t67_g.glb?v=1",
+    "human_fighter_female": "assets/armaduras/l2/human_fighter_female__FFighter_m007_g__FFighter_m007_t67_g.glb?v=1",
+    "magic_m": "assets/armaduras/l2/magic_m__MMagic_m008_g__MMagic_m008_t66_g.glb?v=1",
+    "magic_f": "assets/armaduras/l2/magic_f__FMagic_m008_g__FMagic_m008_t66_g.glb?v=1",
+    "elf_m": "assets/armaduras/l2/elf_m__MElf_m003_g__MElf_m003_t67_g.glb?v=1",
+    "elf_f": "assets/armaduras/l2/elf_f__FElf_m003_g__FElf_m003_t67_g.glb?v=1",
+    "darkelf_m": "assets/armaduras/l2/elf_m__MElf_m003_g__MElf_m003_t67_g.glb?v=1",
+    "darkelf_f": "assets/armaduras/l2/elf_f__FElf_m003_g__FElf_m003_t67_g.glb?v=1"
+   }
   },
   {
    "id": "l2_2495",
@@ -11234,7 +13116,7 @@
   "composite_shield": "l2_107",
   "shield_guardian_d": "l2_626",
   "ghost_staff": "l2_188",
-  "staff_arcane_d": "l2_749",
+  "staff_arcane_d": "l2_178",
   "brigandine_helmet": "l2_2411",
   "helmet_iron_d": "l2_2411",
   "brigandine_tunic": "l2_352",
@@ -11276,6 +13158,164 @@
   "tallum_armor": "l2_397",
   "tallum_gauntlets": "l2_2452",
   "tallum_boots": "l2_62"
+ },
+ "migraTipo": {
+  "chest_plate": {
+   "heavy": "l2_25",
+   "light": "l2_1146",
+   "robe": "l2_425"
+  },
+  "legs_plate": {
+   "heavy": "l2_32",
+   "light": "l2_1147",
+   "robe": "l2_461"
+  },
+  "brigandine_tunic": {
+   "heavy": "l2_347",
+   "light": "l2_391",
+   "robe": "l2_432"
+  },
+  "chest_plate_d": {
+   "heavy": "l2_347",
+   "light": "l2_391",
+   "robe": "l2_432"
+  },
+  "brigandine_gaiters": {
+   "heavy": "l2_376",
+   "light": "l2_413",
+   "robe": "l2_465"
+  },
+  "legs_plate_d": {
+   "heavy": "l2_376",
+   "light": "l2_413",
+   "robe": "l2_465"
+  },
+  "fullplate_armor": {
+   "heavy": "l2_354",
+   "light": "l2_397",
+   "robe": "l2_439"
+  },
+  "chest_plate_c": {
+   "heavy": "l2_354",
+   "light": "l2_397",
+   "robe": "l2_439"
+  },
+  "fullplate_gaiters": {
+   "heavy": "l2_381",
+   "light": "l2_2387",
+   "robe": "l2_471"
+  },
+  "legs_plate_c": {
+   "heavy": "l2_381",
+   "light": "l2_2387",
+   "robe": "l2_471"
+  },
+  "doom_armor": {
+   "heavy": "l2_354",
+   "light": "l2_397",
+   "robe": "l2_439"
+  },
+  "tallum_armor": {
+   "heavy": "l2_354",
+   "light": "l2_397",
+   "robe": "l2_439"
+  }
+ },
+ "armaduraClasse": {
+  "humanfighter": [
+   "heavy",
+   "light"
+  ],
+  "elvenfighter": [
+   "heavy",
+   "light"
+  ],
+  "darkfighter": [
+   "heavy",
+   "light"
+  ],
+  "l2fighter": [
+   "heavy",
+   "light"
+  ],
+  "guerreiro": [
+   "heavy",
+   "light"
+  ],
+  "guardiao": [
+   "heavy",
+   "light"
+  ],
+  "knight": [
+   "heavy"
+  ],
+  "elfknight": [
+   "heavy"
+  ],
+  "palusknight": [
+   "heavy"
+  ],
+  "paladin": [
+   "heavy"
+  ],
+  "darkavenger": [
+   "heavy"
+  ],
+  "templeknight": [
+   "heavy"
+  ],
+  "shillienknight": [
+   "heavy"
+  ],
+  "humanmystic": [
+   "robe",
+   "light"
+  ],
+  "elvenmystic": [
+   "robe",
+   "light"
+  ],
+  "darkmystic": [
+   "robe",
+   "light"
+  ],
+  "l2mystic": [
+   "robe",
+   "light"
+  ],
+  "humanwizard": [
+   "robe"
+  ],
+  "elvenwizard": [
+   "robe"
+  ],
+  "darkwizard": [
+   "robe"
+  ],
+  "elemental": [
+   "robe"
+  ],
+  "spellsinger": [
+   "robe"
+  ],
+  "spellhowler": [
+   "robe"
+  ],
+  "mago": [
+   "robe"
+  ],
+  "cleric": [
+   "robe",
+   "light"
+  ],
+  "bishop": [
+   "robe",
+   "light"
+  ],
+  "clerico": [
+   "robe",
+   "light"
+  ]
  },
  "bagMax": 80
 }

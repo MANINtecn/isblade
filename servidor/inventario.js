@@ -15,7 +15,16 @@ function carrega(){
 }
 carrega();
 const r1 = n => Math.round(n * 10) / 10;
-const baseDe = id => D && (D.bases.find(b => b.id === id) || (D.migra && D.migra[id] && D.bases.find(b => b.id === D.migra[id])));      /* [itens-l2] id antigo -> item do L2 (itens.json -> migra) */
+/* [armadura por classe] 29/11/2026 (dono): mago usa Robe, tank usa Heavy (Light: Cleric/Bishop e os lutadores base), como as maestrias do aCis (itens.json -> armaduraClasse). So peitoral e calca tem tipo. */
+const tiposDe = pers => { const c = pers && pers.classe, a = D && D.armaduraClasse && D.armaduraClasse[c]; return a || (armaDaClasse(pers) === 'staff' || armaDaClasse(pers) === 'book' ? ['robe', 'light'] : ['heavy', 'light']); };
+const armaduraOk = (b, pers) => !b || !b.tipo || !pers || tiposDe(pers).includes(b.tipo);
+/* id (do L2 ou antigo) -> item; com a classe, um id antigo (peitoral/calca de loja, kit, migracao) vira o tipo que a classe usa */
+const baseDe = (id, pers) => {
+  if(!D) return undefined;
+  let b = D.bases.find(x => x.id === id) || (D.migra && D.migra[id] && D.bases.find(x => x.id === D.migra[id]));      /* [itens-l2] id antigo -> item do L2 (itens.json -> migra) */
+  if(pers && D.migraTipo && D.migraTipo[id] && !D.bases.some(x => x.id === id) && b && !armaduraOk(b, pers)){ const alt = D.migraTipo[id][tiposDe(pers)[0]]; if(alt) b = D.bases.find(x => x.id === alt) || b; }
+  return b;
+};
 /* [itens-l2] 29/11/2026: arma de mago ('staff') so para mago; arma de luta ('sword', 1 mao do L2) para lutador e tank; escudo e o resto para todos (como no L2) */
 const serve = (b, pers) => { if(!b || b.slot !== 'weapon' || !b.weapon || !b.l2) return !b || !b.weapon || b.weapon === armaItem(pers); const m = ['staff', 'book'].includes(armaItem(pers)); return b.weapon === 'staff' ? m : !m; };
 const grauDe = b => (b && b.grau) || 'sem';
@@ -81,8 +90,8 @@ function garante(pers){
     inv.consum.pergaminho_volta = 2;
     pers.inv = inv;
   }
-  for(const i of inv.items){ const b = i && baseDe(i.base); if(b && (b.id !== i.base || !D.rarities[i.rar])){ i.base = b.id; i.rar = 'normal'; i.stats = Object.assign({}, b.stats); } }      /* [itens-l2] item antigo vira o item do L2 (sem raridade) */
-  inv.items = inv.items.filter(i => i && baseDe(i.base) && D.rarities[i.rar]);
+  for(const i of inv.items){ const b = i && baseDe(i.base, pers); if(b && (b.id !== i.base || !D.rarities[i.rar])){ i.base = b.id; i.rar = 'normal'; i.stats = Object.assign({}, b.stats); } }      /* [itens-l2] item antigo vira o item do L2 (sem raridade) */
+  inv.items = inv.items.filter(i => i && baseDe(i.base, pers) && D.rarities[i.rar]);
   const mx = (LJ && LJ.encantar && LJ.encantar.max) || 16; for(const i of inv.items){ const e = Math.floor(+i.en || 0); if(e > 0) i.en = Math.min(mx, e); else delete i.en; }
   for(const s of Object.keys(inv.equip)) if(!inv.items.some(i => i.uid === inv.equip[s])) delete inv.equip[s];
   inv.adena = Math.max(0, Math.floor(+inv.adena || 0));
@@ -119,11 +128,13 @@ const MAX_PILHA = 999;
 function comprar(pers, loja, id, qtd){
   const inv = garante(pers); if(!inv || !LJ) return 'Loja indisponivel.';
   const lista = LJ.lojas[loja]; if(!lista || lista.indexOf(id) < 0) return 'Esse comerciante nao vende isso.';
-  const eb = !LJ.consumiveis[id] && baseDe(id);
-  if(eb){                                                            /* equipamento (Sem grau / D): sai Normal, 1 por vez */
+  const eb = !LJ.consumiveis[id] && baseDe(id, pers);
+  if(eb){
+    if(!armaduraOk(eb, pers)) return 'Sua classe nao usa armadura ' + eb.tipo + '.';
+    if(!serve(eb, pers)) return eb.weapon === 'staff' ? 'Essa arma e de mago.' : 'Essa arma e de lutador.';                                                            /* equipamento (Sem grau / D): sai Normal, 1 por vez */
     const P = LJ.equip && LJ.equip[grauDe(eb)], preco = P && (eb.slot === 'weapon' ? P.arma : P.armadura); if(!preco) return 'Esse comerciante nao vende isso.';
     if(inv.items.length >= D.bagMax) return 'Sua mochila esta cheia.'; if(inv.adena < preco) return 'Adena insuficiente (precisa de ' + preco + ').';
-    inv.adena -= preco; inv.items.push(mkItem(id, 'normal')); return '';
+    inv.adena -= preco; inv.items.push(mkItem(eb.id, 'normal')); return '';
   }
   const c = LJ.consumiveis[id]; qtd = Math.floor(+qtd || 0); if(!c || qtd < 1 || qtd > 100) return 'Quantidade invalida.';
   if((inv.consum[id] || 0) + qtd > MAX_PILHA) return 'Voce ja carrega o maximo desse item.';
@@ -207,6 +218,7 @@ function pedido(pers, m){
     if(!b) return 'Base de item invalida.';
     if(b.l2){      /* [itens-l2] item do L2: nao muda a classe; arma certa para a classe; peca inteira tira a calca; brinco/anel vao para o 2o lugar livre */
       if(!serve(b, pers)) return b.weapon === 'staff' ? 'Essa arma e de mago.' : 'Essa arma e de lutador.';
+      if(!armaduraOk(b, pers)) return 'Sua classe nao usa armadura ' + ({ heavy: 'pesada (heavy)', light: 'leve (light)', robe: 'de mago (robe)' }[b.tipo] || b.tipo) + '.';
       let slot = b.slot;
       if(slot === 'rear' && inv.equip.rear && !inv.equip.lear) slot = 'lear';
       if(slot === 'rfinger' && inv.equip.rfinger && !inv.equip.lfinger) slot = 'lfinger';
@@ -245,7 +257,7 @@ function abate(pers, tipo, dif, xpDoAbate, adenaL2){
     const peso = k => R[k].weight * (k === 'normal' ? 1 : boost);
     const GT = (C ? Q.grausChefe : Q.graus) || {}, pg = GT[dif] || (Q.graus || {})[dif] || { sem: 1 };      /* grau pelo mapa / dificuldade (chefe: tabela propria) */
     const grau = () => { let tot = 0; for(const g in pg) tot += pg[g]; let r = Math.random() * tot; for(const g in pg){ r -= pg[g]; if(r <= 0) return g; } return 'sem'; };
-    const daClasse = D.bases.filter(b => b.slot !== 'weapon' || serve(b, pers));
+    const daClasse = D.bases.filter(b => (b.slot !== 'weapon' || serve(b, pers)) && armaduraOk(b, pers));
     for(let i = 0; i < n; i++){
       if(inv.items.length >= D.bagMax) break;
       let tot = 0; ks.forEach(k => { tot += peso(k); }); let roll = Math.random() * tot, rar = ks[0];

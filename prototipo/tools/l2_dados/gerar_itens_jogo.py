@@ -63,6 +63,8 @@ for x in sorted(itens, key=lambda x: (['NG', 'D', 'C'].index(x['grau']), x['id']
          'preco': x['preco'], 'icone': x['icone'], 'desc': x.get('texto') or ''}
     if tipo: b['weapon'] = tipo
     if x['parte'] == 'fullarmor': b['full'] = True      # peca inteira (tira a calca)
+    tp = {'HEAVY': 'heavy', 'LIGHT': 'light', 'MAGIC': 'robe'}.get(x.get('armadura'))
+    if tp and slot in ('chest', 'legs'): b['tipo'] = tp      # heavy / light / robe (elmo, luvas e botas nao tem tipo no L2: servem em todos)
     if x.get('sets'): b['setL2'] = x['sets']
     if slot in ('weapon', 'shield'):
         mod = (x.get('modelo') or '').split('.')[-1]      # fase 3: o modelo do proprio item (assets/armas/l2/<modelo>.glb, tools/l2_dados/exportar_modelos_armas.py); sem ele, o glb que o jogo ja tinha
@@ -88,11 +90,27 @@ for v in VELHO['bases']:
     cand = [b for b in bases if chave(b) == (v['slot'], g, 'staff' if v.get('weapon') == 'staff' else ('sword' if v['slot'] == 'weapon' else None))]
     if cand: MIGRA[v['id']] = min(cand, key=lambda b: b['preco'])['id']
 
+# [armadura por classe] migracao por tipo: item antigo (peitoral/calca) -> o item do L2 do mesmo grau e tipo (o servidor/cliente escolhem pelo tipo que a classe usa)
+MIGRA_TIPO = {}
+for v in VELHO['bases']:
+    if v['slot'] not in ('chest', 'legs'): continue
+    g = v.get('grau', 'sem'); g = g if g in ('sem', 'D', 'C') else 'C'
+    for tp in ('heavy', 'light', 'robe'):
+        cand = [b for b in bases if b['slot'] == v['slot'] and b['grau'] == g and b.get('tipo') == tp and not b.get('full')]
+        if cand: MIGRA_TIPO.setdefault(v['id'], {})[tp] = min(cand, key=lambda b: b['preco'] or 1e9)['id']
+# tipos de armadura por classe (aCis: maestria de cada classe - Heavy Armor Mastery, Light Armor Mastery, Robe Mastery; base = Armor Mastery)
+LUTA, TANK, MAGO, MAGO_BASE, CURA = ['heavy', 'light'], ['heavy'], ['robe'], ['robe', 'light'], ['robe', 'light']
+ARM_CLASSE = {}
+for c in ('humanfighter', 'elvenfighter', 'darkfighter', 'l2fighter', 'guerreiro', 'guardiao'): ARM_CLASSE[c] = LUTA
+for c in ('knight', 'elfknight', 'palusknight', 'paladin', 'darkavenger', 'templeknight', 'shillienknight'): ARM_CLASSE[c] = TANK
+for c in ('humanmystic', 'elvenmystic', 'darkmystic', 'l2mystic'): ARM_CLASSE[c] = MAGO_BASE
+for c in ('humanwizard', 'elvenwizard', 'darkwizard', 'elemental', 'spellsinger', 'spellhowler', 'mago'): ARM_CLASSE[c] = MAGO
+for c in ('cleric', 'bishop', 'clerico'): ARM_CLASSE[c] = CURA
 J = {'_nota': 'Itens do L2 (gerado por tools/l2_dados/gerar_itens_jogo.py a partir de tools/l2_dados/mapa_itens_foco.json; dono 29/11/2026: sem raridade, igual ao L2). '
               'stats = escala do jogo ate a fase 5 (combate pelos numeros do L2, que ja estao em l2); start = kit inicial do L2 por classe; migra = item antigo -> item do L2.',
      'rarities': {'normal': {'name': 'Normal', 'css': '#e8e2d2', 'mult': 1.0, 'affixes': 0, 'weight': 1}},
      'stats': VELHO['stats'], 'affixes': VELHO['affixes'], 'slots': VELHO['slots'], 'graus': VELHO['graus'], 'conjunto': VELHO['conjunto'],
-     'bases': bases, 'start': {'equip': {}, 'bag': []}, 'startL2': START, 'migra': MIGRA, 'bagMax': VELHO['bagMax']}
+     'bases': bases, 'start': {'equip': {}, 'bag': []}, 'startL2': START, 'migra': MIGRA, 'migraTipo': MIGRA_TIPO, 'armaduraClasse': ARM_CLASSE, 'bagMax': VELHO['bagMax']}
 txt = json.dumps(J, ensure_ascii=False, indent=1)
 open(os.path.join(PROTO, 'data', 'itens.json'), 'w', encoding='utf8', newline='\n').write(txt + '\n')
 from collections import Counter

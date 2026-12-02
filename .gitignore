@@ -56,3 +56,6 @@ prototipo/tools/dion/raw_dion/
 
 # --- mapa completo dos itens do L2 (5,8 MB, gerado por prototipo/tools/l2_dados/mapear_itens.py) ---
 prototipo/tools/l2_dados/mapa_itens.json
+
+# --- origem das pecas de armadura do L2 (196 MB; regenerada por prototipo/tools/l2_dados/exportar_pecas_armadura.py; vai so a entrega em assets_web) ---
+prototipo/assets/armaduras/l2/

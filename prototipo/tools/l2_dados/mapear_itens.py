@@ -71,8 +71,9 @@ while i < len(S):
         ic = S[i].lower(); j = i + 1; R = {}
         while j < len(S) and not S[j].startswith('dropitems.') and not (S[j].startswith('icon.')):
             x = S[j]; pk = x.split('.')[0]
-            if j + 1 < len(S) and pk in ('Fighter', 'DarkElf', 'Dwarf', 'Elf', 'Magic', 'Orc', 'Shaman') and S[j + 1].split('.')[0] in RACAS:
-                R[S[j + 1].split('.')[0]] = [x, S[j + 1]]; j += 2; continue
+            rc = next((r for r in RACAS if j + 1 < len(S) and r.lower() == S[j + 1].split('.')[0].lower()), None)      # o cliente escreve alguns nomes em minusculas (mfighter.mfighter_m001_t06_u)
+            if rc and pk.lower() in ('fighter', 'darkelf', 'dwarf', 'elf', 'magic', 'orc', 'shaman'):
+                R[rc] = [x, S[j + 1]]; j += 2; continue
             j += 1
         MOD.setdefault(ic, {})['racas'] = R; i = j; continue
     i += 1
@@ -112,7 +113,7 @@ for iid, it in sorted(IT.items()):
                'sets': DO_SET.get(iid), 'modelo': m.get('modelo'), 'textura': m.get('textura'), 'racas': m.get('racas') or None, 'categoria': categoria(it)})
     if it['modelo'] and 'rangesample' not in it['modelo']: MOD_NOME.setdefault(it['nome'], (it['modelo'], it['textura']))
     elif it['nome'] in MOD_NOME: it['modelo'], it['textura'] = MOD_NOME[it['nome']]
-    especial = it['classe'] in ('Weapon', 'Armor') and (it['preco'] == 0 or it['nome'].startswith(('Shadow Item', "Traveler's")))      # item com tempo, premio de quest/iniciante: fora do equipamento normal
+    especial = it['classe'] in ('Weapon', 'Armor') and (it['preco'] == 0 or it['nome'].startswith(('Shadow Item', "Traveler's")) or it['nome'].strip() in ('', '0'))      # item com tempo, premio de quest/iniciante: fora do equipamento normal
     it['especial'] = especial or None
     it['foco'] = it['categoria'] in FOCO_CAT and not especial and (it['grau'] in GRAUS_FOCO or it['categoria'] in ('pocao', 'pergaminho', 'erva'))
     it['no_jogo'] = NO_JOGO.get(re.sub(r'[^a-z]', '', it['nome'].lower()))

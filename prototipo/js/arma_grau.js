@@ -549,6 +549,7 @@
 
   A.aplicaArmadura = function(rig, equip, baseOf, findItem){
     if(!rig || !rig.root) return;
+    try { if(window.ArmaduraL2) ArmaduraL2.aplica(rig, equip, baseOf, findItem); } catch(e){ console.warn('[armadura-l2]', e); }      /* [itens-l2] pecas do L2 por cima do corpo */
 
     // Se o modelo 3D carregado já for uma armadura 3D completa nativa (GLB dedicado com armadura embutida),
     // NÃO sobrescrever com texturas 2D planas, pois as malhas e materiais originais do L2 já estão aplicados perfeitamente.
