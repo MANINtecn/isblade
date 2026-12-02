@@ -23,6 +23,6 @@ for f in glob.glob(os.path.join(ACIS, 'skills', '*.xml')):
             v = r.group(1)
             if v.startswith('#'): L = tab.get(v[1:], ['0']); return float(L[min(i, len(L) - 1)])
             return float(v)
-        out[sid] = { 'mp': [int(round(val('mpConsume', i) + val('mpInitialConsume', i))) for i in range(n)], 'hit': int(val('hitTime', 0)), 'reuse': int(val('reuseDelay', 0)) }
+        out[sid] = { 'mp': [int(round(val('mpConsume', i) + val('mpInitialConsume', i))) for i in range(n)], 'mpc': [int(round(val('mpConsume', i))) for i in range(n)], 'hit': int(val('hitTime', 0)), 'reuse': int(val('reuseDelay', 0)) }
 open(os.path.join(RAIZ, 'data', 'l2_skills.json'), 'w', encoding='utf8', newline='\n').write(json.dumps({'_nota': 'Gerado por tools/l2_dados/extrair_skills_l2.py (aCis): mp = MP gasto em cada nivel da skill (inicial + consumo); hit = tempo de conjuracao (ms); reuse = recarga base (ms).', 'skills': out}, separators=(',', ':')))
 print('skills do jogo', len(ids), '| achadas no aCis', len(out), '| faltam', sorted(ids - set(out))[:20])

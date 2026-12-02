@@ -5,7 +5,7 @@
    - LOGICA: interface.u (DetailStatusWnd.uc): barras de 85 px (largura = 85 x valor / maximo), "HP/MaxHP", Exp em %, peso em % com 4 cores (ate 50 / 66,66 / 80 / acima), "PvP / PK".
    - TEXTOS: sysstring-e.dat do cliente (88 Lv, 93 Combat, 94 P. Atk. ... 1432 Status). Cores do xdat (rotulo 163,163,163; valor 176,155,121).
    - NUMEROS: os status nativos do L2 que o servidor calcula (servidor/status_l2.js -> prog.nat): P.Atk, M.Atk, P.Def, M.Def, Accuracy, Evasion, Crit, Atk. Spd, Casting, Speed, CP, STR..MEN.
-   Os pontos antigos (for/int/agi/vit) continuam no painel "Pontos" (botao na barra de titulo so quando ha ponto livre). */
+   Atributos SO do L2 (dono 02/12/2026): STR..MEN do molde da classe; o sistema antigo de pontos (for/int/agi/vit) saiu. */
 (function(){
   if(window.Status) return;
   var T = 'assets/ui/exported/L2UI_CH3/Texture/';
@@ -22,7 +22,6 @@
     '#stp .tb b{position:absolute;left:12px;top:4px;font:bold 11px Tahoma,Arial,sans-serif;color:#e2d6b5;text-shadow:0 1px 1px #000;pointer-events:none;}',
     '#stp .tb .x{position:absolute;right:5px;top:3px;width:16px;height:16px;border:0;padding:0;background:url("' + T + 'FrameCloseBtn.png") no-repeat;cursor:pointer;}',
     '#stp .tb .x:hover{background-image:url("' + T + 'frameclosebtn_over.png");}',
-    '#stp .tb .pts{position:absolute;right:26px;top:3px;height:14px;padding:0 5px;border:1px solid #8a7038;background:#2a2418;color:#ffd166;font:bold 9px Tahoma,sans-serif;cursor:pointer;line-height:12px;}',
     '#stp .abas{position:absolute;left:0;top:20px;width:256px;height:46px;background:url("' + T + 'MainWndTabBack.png") no-repeat 0 0 / 256px 64px;}',
     '#stp .aba{position:absolute;top:5px;width:45px;height:41px;border:0;padding:0;cursor:pointer;background-repeat:no-repeat;background-position:0 0;background-size:64px 64px;}',
     '#stp .ds{position:absolute;left:0;top:65px;width:256px;height:335px;overflow:hidden;background:url("' + T + 'myinfo_back.png") no-repeat 0 0 / 256px 512px,rgba(8,8,10,.55);}',
@@ -63,7 +62,6 @@
       var b = ev.target.closest && ev.target.closest('[data-a]'); if(!b) return; ev.stopPropagation();
       var a = b.getAttribute('data-a');
       if(a === 'x') return Status.toggle(false);
-      if(a === 'pts') return Pontos.toggle();
       if(a === 'aba'){ var f = ABAS[+b.getAttribute('data-i')][1]; if(f) f(); }
     });
     el.addEventListener('mouseover', function(ev){ var b = ev.target.closest && ev.target.closest('.aba'); if(b && !b.classList.contains('on')) b.style.backgroundImage = 'url("' + T + 'mainwndtabbtn' + (+b.getAttribute('data-i') + 1) + '_over.png")'; });
@@ -88,7 +86,7 @@
     var wTex = pp <= 50 ? 'ps_weightbar1.png' : pp <= 66.66 ? 'ps_weightbar2.png' : pp <= 80 ? 'ps_weightbar3.png' : 'ps_weightbar4.png';
     var cla = s.cla || '', num = function(v){ return v === undefined || v === null ? '-' : String(Math.round(v)); };
     var h = [
-      '<div class="tb"><b>' + esc('Status') + '</b>' + ((s.pontos | 0) > 0 ? '<button type="button" class="pts" data-a="pts" title="Pontos de atributo (sistema antigo do IS BLADE)">Pontos ' + (s.pontos | 0) + '</button>' : '') + '<button type="button" class="x" data-a="x" title="Fechar (Esc)"></button></div>',
+      '<div class="tb"><b>' + esc('Status') + '</b><button type="button" class="x" data-a="x" title="Fechar (Esc)"></button></div>',
       '<div class="abas">'
     ];
     ABAS.forEach(function(a, i){ h.push('<button type="button" class="aba' + (i === 0 ? ' on' : '') + '" data-a="aba" data-i="' + i + '" title="' + esc(a[0]) + '" style="left:' + (12 + i * 45) + 'px;background-image:url(\'' + T + 'MainWndTabBtn' + (i + 1) + (i === 0 ? 'On' : '') + '.png\');' + (a[1] || i === 0 ? '' : 'cursor:default;') + '"></button>'); });
@@ -138,63 +136,13 @@
           try { document.exitPointerLock && document.exitPointerLock(); } catch(e){}
           render(); timer = setInterval(render, 500);       /* HP/MP/CP mudam em combate: a janela acompanha (o L2 atualiza a cada UserInfo) */
           if(window.L2Drag && L2Drag.bringToFront) L2Drag.bringToFront(el);
-        } else Pontos.toggle(false);
+        }
         if(window.UIJanelas) UIJanelas.notificar('stp', aberto);
       });
     },
     abrir: function(){ Status.toggle(true); },
     fechar: function(){ Status.toggle(false); },
-    refresh: function(){ if(aberto) render(); Pontos.refresh(); },
+    refresh: function(){ if(aberto) render(); },
     isOpen: function(){ return aberto; }
   };
-
-  /* ---------------- painel antigo de pontos (for/int/agi/vit) ---------------- */
-  var Pontos = (function(){
-    var pel = null, pab = false, pend = { for: 0, int: 0, agi: 0, vit: 0 }, ATTRS = ['for', 'int', 'agi', 'vit'];
-    var PCSS = [
-      '#stpPts{position:fixed;z-index:9600;width:300px;background:#0c101a url("assets/ui/statusback.png") repeat;border:2px solid #3c301c;box-shadow:inset 0 0 0 1px #8a7038,0 12px 36px rgba(0,0,0,.85);color:#eaf2ff;font:12px Tahoma,Arial,sans-serif;padding:10px 12px;display:none;}',
-      '#stpPts.on{display:block}',
-      '#stpPts .hd{display:flex;justify-content:space-between;align-items:center;color:#ffd166;font-weight:bold;margin-bottom:6px}',
-      '#stpPts .row{display:flex;align-items:center;gap:4px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.06)}',
-      '#stpPts .row .nm{flex:1}', '#stpPts .row .val{min-width:40px;text-align:right;color:#ffd166;font-weight:bold}',
-      '#stpPts button{background:url("assets/ui/SystemWindowButton.png") no-repeat center / 100% 100%;border:1px solid #3c301c;color:#f0e6c8;font:bold 10px Tahoma,sans-serif;min-width:26px;min-height:22px;cursor:pointer;padding:0 5px}',
-      '#stpPts button:disabled{opacity:.35;cursor:default}', '#stpPts .foot{display:flex;gap:6px;margin-top:8px}', '#stpPts .foot button{flex:1}'
-    ].join('\n');
-    function livres(){ return Math.max(0, (S().pontos | 0) - gastos()); }
-    function gastos(){ return pend.for + pend.int + pend.agi + pend.vit; }
-    function build(){
-      var st = document.createElement('style'); st.textContent = PCSS; document.head.appendChild(st);
-      pel = document.createElement('div'); pel.id = 'stpPts'; document.body.appendChild(pel);
-      pel.addEventListener('pointerdown', function(ev){ ev.stopPropagation(); });
-      pel.addEventListener('click', function(ev){
-        var b = ev.target.closest && ev.target.closest('button'); if(!b) return; ev.stopPropagation();
-        var a = b.getAttribute('data-a'), k = b.getAttribute('data-k');
-        if(a === 'x') return toggle(false);
-        if(a === 'mais') pend[k] += Math.min(+b.getAttribute('data-n'), livres());
-        else if(a === 'menos') pend[k] = Math.max(0, pend[k] - 1);
-        else if(a === 'max') pend[k] += livres();
-        else if(a === 'ok'){ if(gastos() > 0 && window.Net && Net.attr(pend)) pend = { for: 0, int: 0, agi: 0, vit: 0 }; }
-        else if(a === 'reset'){ if(window.Net && Net.attrReset()) pend = { for: 0, int: 0, agi: 0, vit: 0 }; }
-        render();
-      });
-    }
-    function render(){
-      if(!pel || !pab) return;
-      var s = S(), st = s.atr || s.attr || {}, on = !!(window.Net && Net.on), h = ['<div class="hd"><span>Pontos livres: ' + livres() + '</span><button data-a="x">X</button></div>'];
-      ATTRS.forEach(function(k){
-        var meta = ((P && P.atributos) || {})[k] || { nome: k }, v = (st[k] | 0) + pend[k];
-        h.push('<div class="row"><div class="nm">' + esc(meta.nome) + '</div><div class="val">' + v + (pend[k] ? ' +' + pend[k] : '') + '</div>' +
-          '<button data-a="menos" data-k="' + k + '"' + (pend[k] ? '' : ' disabled') + '>-</button><button data-a="mais" data-n="1" data-k="' + k + '"' + (livres() && on ? '' : ' disabled') + '>+</button>' +
-          '<button data-a="mais" data-n="10" data-k="' + k + '"' + (livres() > 1 && on ? '' : ' disabled') + '>+10</button><button data-a="max" data-k="' + k + '"' + (livres() && on ? '' : ' disabled') + '>Max</button></div>');
-      });
-      h.push('<div class="foot"><button data-a="ok"' + (gastos() && on ? '' : ' disabled') + '>Confirmar</button><button data-a="reset"' + (on ? '' : ' disabled') + '>Resetar</button></div>');
-      pel.innerHTML = h.join('');
-    }
-    function toggle(f){
-      if(!pel){ if(f === false) return; build(); }
-      pab = (f === undefined) ? !pab : !!f; pel.classList.toggle('on', pab);
-      if(pab){ pend = { for: 0, int: 0, agi: 0, vit: 0 }; var r = el && el.getBoundingClientRect(); pel.style.left = Math.min(window.innerWidth - 310, (r ? r.right : 280) + 6) + 'px'; pel.style.top = (r ? r.top + 20 : 100) + 'px'; render(); }
-    }
-    return { toggle: toggle, refresh: function(){ if(pab){ if(gastos() > (S().pontos | 0)) pend = { for: 0, int: 0, agi: 0, vit: 0 }; render(); } } };
-  })();
 })();

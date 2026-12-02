@@ -37,10 +37,10 @@ const gasto = a => ATTRS.reduce((s, k) => s + ((a && a[k]) | 0), 0);
 /* atributo total = inicial da classe + crescimento por nivel + pontos distribuidos */
 function statsDe(p){
   const c = P.classes[classeDe(p)] || { inicial: {}, porNivel: {} }, L = Math.max(1, p.level | 0), out = {};
-  for(const k of ATTRS) out[k] = (c.inicial[k] | 0) + (c.porNivel[k] | 0) * (L - 1) + ((p.attr && p.attr[k]) | 0);
+  for(const k of ATTRS) out[k] = (c.inicial[k] | 0) + (c.porNivel[k] | 0) * (L - 1) + (NAT ? 0 : ((p.attr && p.attr[k]) | 0));      /* [L2] dono 02/12/2026: atributos so do L2 - pontos distribuidos nao contam mais */
   return out;
 }
-const pontosLivres = p => Math.max(0, pontosTotais(Math.max(1, p.level | 0)) - gasto(p.attr));
+const pontosLivres = p => NAT ? 0 : Math.max(0, pontosTotais(Math.max(1, p.level | 0)) - gasto(p.attr));
 
 /* XP de um abate: nivel/peso do mob na dificuldade da dungeon x fator pela diferenca de nivel */
 function xpAbate(dif, tipo, lvJog){
@@ -74,7 +74,7 @@ function perde(p){
 
 /* distribui pontos: gasta = {for:n,...}; valida inteiros >= 0 e dentro dos pontos livres. Retorna true/false */
 function distribui(p, gastar){
-  if(!gastar || typeof gastar !== 'object') return false; let total = 0; const add = {};
+  if(NAT || !gastar || typeof gastar !== 'object') return false; let total = 0;      /* [L2] sem pontos de atributo */ const add = {};
   for(const k of ATTRS){ const n = gastar[k] === undefined ? 0 : Number(gastar[k]); if(!Number.isInteger(n) || n < 0 || n > 100000) return false; add[k] = n; total += n; }
   if(total <= 0 || total > pontosLivres(p)) return false;
   p.attr = p.attr || { for: 0, int: 0, agi: 0, vit: 0 }; for(const k of ATTRS) p.attr[k] = (p.attr[k] | 0) + add[k];

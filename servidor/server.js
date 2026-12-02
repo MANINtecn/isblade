@@ -40,7 +40,7 @@ const DUELO_CONTAGEM = 3, DUELO_FUGA = 45, DUELO_PEDIDO_S = 15;
 
 /* ---- dados de combate (os mesmos do jogo) ---- */
 const SKILLS = {};                                                 /* arma -> [{cd, dmg (por golpe), range, half}] */
-try { fs.readdirSync(path.join(RAIZ, 'data', 'armas')).filter(f => f.endsWith('.json')).forEach(f => { const j = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data', 'armas', f), 'utf8')); if(j.id && j.skills) SKILLS[j.id] = j.skills.map(s => ({ nome: s.name, cd: s.cd, dmg: s.dmg, range: s.range, half: s.half, proj: s.proj || null, area: s.area || null, zona: s.zona || null, cura: s.cura || 0, suporte: s.suporte || null, dur: s.dur || 0, carga: Array.isArray(s.carga) ? s.carga : null, caminho: !!s.caminho, linha: s.linha || null, lg: s.lg || 0, nh: Array.isArray(s.hits) ? s.hits.length : 1, niveis: Array.isArray(s.niveis) && s.niveis.length ? s.niveis : null, l2: !!s.l2, l2tipo: (s.l2 && s.l2.tipo) || null, l2id: (s.l2 && s.l2.id) || 0 })); }); } catch (e) { console.warn('sem data/armas:', e.message); }
+try { fs.readdirSync(path.join(RAIZ, 'data', 'armas')).filter(f => f.endsWith('.json')).forEach(f => { const j = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data', 'armas', f), 'utf8')); if(j.id && j.skills) SKILLS[j.id] = j.skills.map(s => ({ nome: s.name, cd: s.cd, dmg: s.dmg, range: s.range, half: s.half, proj: s.proj || null, area: s.area || null, zona: s.zona || null, cura: s.cura || 0, suporte: s.suporte || null, dur: s.dur || 0, carga: Array.isArray(s.carga) ? s.carga : null, caminho: !!s.caminho, linha: s.linha || null, lg: s.lg || 0, nh: Array.isArray(s.hits) ? s.hits.length : 1, niveis: Array.isArray(s.niveis) && s.niveis.length ? s.niveis : null, l2niv: (s.l2 && Array.isArray(s.l2.niveis) && s.l2.niveis.length) ? s.l2.niveis : null, l2: !!s.l2, l2tipo: (s.l2 && s.l2.tipo) || null, l2id: (s.l2 && s.l2.id) || 0 })); }); } catch (e) { console.warn('sem data/armas:', e.message); }
 const BASICO = {};                                              /* arma -> ataque padrao em ponto mirado (data/armas/<arma>.json -> basico), ex.: cajado/mago */
 try { fs.readdirSync(path.join(RAIZ, 'data', 'armas')).filter(f => f.endsWith('.json')).forEach(f => { const j = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data', 'armas', f), 'utf8')); if(j.id && j.basico && j.basico.niveis) BASICO[j.id] = j.basico; }); } catch(e){ console.log('basico:', e.message); }
 const BASIC = { sweep: { dmg: 18, range: 3.6, half: 1.6 }, thrust: { dmg: 27, range: 4.2, half: .5 }, spin: { dmg: 33, range: 3.6, half: Math.PI }, up: { dmg: 21, range: 3.4, half: 1 }, down: { dmg: 24, range: 3.4, half: 1 }, wedge: { dmg: 30, range: 3.6, half: 1 } };
@@ -360,15 +360,23 @@ function areaSkill(c, A, d, m){
     for(const V of c.jog.values()){ if(V === A || V.morto || t2 < V.imune || !podeFerir(c, A, V, t2)) continue; if(Math.hypot(V.x - x, V.z - z) <= (d.area.raio || 2) + .45) fere(c, A, V, dm, t2, 0, d.nat ? { nat: d.nat, frac: (+ps[i] > 0 ? +ps[i] : 1) / soma } : undefined); }
   }, (dl + Math.max(0, Math.min(2, +off || 0))) * 1000));
 }
-/* [clerigo] cura de jogador: +1% por ponto de INT acima de 18; curar quem esta em PvP (flag/karma) deixa o curador com flag, como no L2 */
+/* [clerigo] cura de jogador (curar quem esta em PvP - flag/karma - deixa o curador com flag, como no L2). Modo nativo: o valor ja vem pronto (curaL2); antigo: +1% por ponto de INT acima de 18 */
 function curaJog(c, A, V, base, t, fx){
-  if(!V || V.morto || !(base > 0)) return; const it = A.pers ? (Prog.statsDe(A.pers).int | 0) : 18, q = Math.max(1, Math.round(base * (1 + Math.max(0, it - 18) / 100)));
+  if(!V || V.morto || !(base > 0)) return; const it = !NATIVO && A.pers ? (Prog.statsDe(A.pers).int | 0) : 18, q = Math.max(1, Math.round(base * (1 + Math.max(0, it - 18) / 100)));
   const antes = V.hp; V.hp = Math.min(V.pmax, V.hp + q);
   if(V !== A && abertoAqui(c, V) && (temFlag(V, t) || temKarma(V)) && !temKarma(A)) A.flagAte = Math.max(A.flagAte || 0, t + FLAG_S);
   difunde(c, { t: 'cura', v: V.id, hp: V.hp, q: V.hp - antes, de: A.id, fx: fx || (A.arma === 'bishop' ? 'l2' : undefined) });      /* [classes-l2] visual da cura do L2 */
 }
 /* [clerigo] fase 2: skills de suporte. Alvo = aliado que o jogo mirou (m.al), se estiver perto; senao o proprio Clerigo. Ajudar quem esta em PvP flaga o Clerigo. */
-const fatorInt = A => 1 + Math.max(0, (A.pers ? (Prog.statsDe(A.pers).int | 0) : 18) - 18) / 100;
+const fatorInt = A => NATIVO ? 1 : 1 + Math.max(0, (A.pers ? (Prog.statsDe(A.pers).int | 0) : 18) - 18) / 100;      /* [L2] buff/escudo nao cresce com INT antigo */
+/* [L2] cura igual ao aCis (handler Heal, tipo HEAL): poder da skill no nivel + raiz(mAtkMul x M.Atk); mAtkMul = 2 (4 com Blessed Spiritshot, que o jogo ainda nao tem);
+   mago com Spiritshot ganha + o MP de consumo da skill (mpConsume, sem o inicial). Skill antiga (sem L2) segue o campo cura do JSON. */
+function curaL2(A, d, t){
+  const nv = d.niveis || d.l2niv; if(!NATIVO || !d.l2 || !nv) return d.cura || 0;
+  const L = (A.pers && A.pers.level) || A.lv || 1; let i = 0; nv.forEach((n, j) => { if(L >= n[0]) i = j; });      /* nivel da skill = o maior que o personagem ja alcancou (niveis = [nivel minimo, poder]) */
+  const s = statusDe(A, t), ss = (A.ssUlt || 0) > 0, k = SKL2[d.l2id], mpc = k && k.mpc && k.mpc.length ? k.mpc[Math.min(i, k.mpc.length - 1)] | 0 : 0;
+  return Math.round(nv[i][1] + (ss && s.mago ? mpc : 0) + Math.sqrt(2 * s.mAtk));
+}
 function ajudaFlag(c, A, V, t){ if(V !== A && abertoAqui(c, V) && (temFlag(V, t) || temKarma(V)) && !temKarma(A)) A.flagAte = Math.max(A.flagAte || 0, t + FLAG_S); }
 function suporteSkill(c, A, d, m, t){
   const S = d.suporte, aliado = V => V && !V.morto && aliadoDe(c, A, V, t);
@@ -399,9 +407,9 @@ function suporteSkill(c, A, d, m, t){
     for(const W of c.jog.values()){ if(S.alvo === 'grupo' ? (!aliado(W) || (W !== A && !(A.party && W.party === A.party)) || Math.hypot(W.x - A.x, W.z - A.z) > R) : (S.alvo === 'eu' ? W !== A : W !== V)) continue; const on = (W.preceAte || 0) > t;      /* alvo 'um' (TARGET_ONE do L2) = o aliado da mira ou o proprio; 'grupo' (TARGET_PARTY) = grupo perto */ W.preceAtk = Math.max(on ? W.preceAtk || 0 : 0, +S.atk || 0); W.preceDef = Math.max(on ? W.preceDef || 0 : 0, +S.def || 0); W.preceAte = Math.max(on ? W.preceAte : 0, t + (S.dur || 1200)); ajudaFlag(c, A, W, t); L.push(W.id); }
     difunde(c, { t: 'sup', k: 'buffl2', de: A.id, x: r2(A.x), z: r2(A.z), l: L, dur: S.dur || 1200, atk: +S.atk || 0, def: +S.def || 0, n: S.nome || '', fx: S.fx || undefined });
   } else if(S.tipo === 'cura'){                                                /* [classes-l2] Heal do L2: cura o aliado da mira (ou o proprio) */
-    curaJog(c, A, S.alvo === 'eu' ? A : V, d.cura || 0, t, S.fx);
+    curaJog(c, A, S.alvo === 'eu' ? A : V, curaL2(A, d, t), t, S.fx);
   } else if(S.tipo === 'curagrupo'){                                           /* [classes-l2] TARGET_PARTY do L2 (Group Heal): cura quem lanca + os membros do GRUPO ate o raio (skillRadius) em volta dele; sem grupo, so ele */
-    const R = (S.raio || 30) + .45; for(const W of c.jog.values()){ if(!aliado(W) || (W !== A && !(A.party && W.party === A.party)) || Math.hypot(W.x - A.x, W.z - A.z) > R) continue; curaJog(c, A, W, d.cura || 0, t, S.fx); }
+    const R = (S.raio || 30) + .45; for(const W of c.jog.values()){ if(!aliado(W) || (W !== A && !(A.party && W.party === A.party)) || Math.hypot(W.x - A.x, W.z - A.z) > R) continue; curaJog(c, A, W, curaL2(A, d, t), t, S.fx); }
   } else if(S.tipo === 'purifica'){
     V.ccAte = t + (S.imune || 2); ajudaFlag(c, A, V, t);
     difunde(c, { t: 'sup', k: 'purifica', v: V.id, de: A.id, dur: S.imune || 2 });
@@ -446,7 +454,7 @@ function ataque(c, A, m){
     const i = m.i | 0, lista = SKILLS[A.arma], s = lista && lista[i]; if(!s) return; sk = s;
     if((m.p | 0) > 1){ if(A.ultSk !== A.arma + i || t - A.ultSkT > Math.max(3, (s.dur || 0) + 1)) return; if((A.skPartes = (A.skPartes || 0) + 1) >= (s.nh || 1)) return; parte2 = true; }      /* [hits-cabal] no maximo nh-1 golpes extras por lancamento (antes: ilimitado dentro da janela) */   /* [guerreiro] janela = duracao da skill (Tufao ~4,2 s) */            /* 2o golpe da mesma skill: sem nova recarga */
     else { if((A.cd[A.arma + i] || 0) > t + .9) return; if(NATIVO && s.l2 && !gastaMp(A, mpSkill(s, A, s.l2id))) return; A.cd[A.arma + i] = t + s.cd; A.ultSk = A.arma + i; A.ultSkT = t; A.skPartes = 0; }
-    d = { dmg: poderL2(s, A), range: s.range, half: s.half, linha: s.linha, proj: s.proj, area: s.area, zona: s.zona, cura: s.cura, suporte: s.suporte };
+    d = { dmg: poderL2(s, A), range: s.range, half: s.half, linha: s.linha, proj: s.proj, area: s.area, zona: s.zona, cura: s.cura, suporte: s.suporte, l2: s.l2, l2id: s.l2id, niveis: s.niveis, l2niv: s.l2niv };      /* [L2] a cura do L2 (curaL2) precisa do id e dos niveis da skill */
     if(s.caminho && isFinite(m.x0) && isFinite(m.z0) && Math.hypot(m.x0 - A.x, m.z0 - A.z) <= (s.lg || 8) + 2) d.p0 = { x: +m.x0, z: +m.z0 };   /* [caminho] Investida: corredor do ponto de partida ate onde o golpe sai (limitado ao avanco da skill) */
     if(s.carga){ const mc = typeof m.mc === 'number' && isFinite(m.mc) ? Math.max(s.carga[0], Math.min(s.carga[1], m.mc)) : s.carga[0]; d.dmg = Math.round(d.dmg * mc); d.cargaMc = mc; }   /* [feixe-escudo] skill carregada: o cliente manda o multiplicador da carga, o servidor limita (sem carga informada = o minimo) */
   } else return;

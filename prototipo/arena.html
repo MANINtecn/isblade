@@ -495,7 +495,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/brilho_encanto.js?v=2"></script>
 <script src="js/sons_l2.js?v=2"></script>
 <script src="js/ceu_l2.js?v=6"></script>
-<script src="js/status.js?v=32"></script>
+<script src="js/status.js?v=33"></script>
 <script src="js/l2_teleport.js"></script>
 <script src="js/painel_bots.js?v=7"></script>
 <script src="js/painel_admin.js?v=12"></script>
@@ -7122,7 +7122,7 @@ function applyStats(){
 
   Object.keys(INV.equip).forEach(function(slot){var it=findItem(INV.equip[slot]);if(it){var _st=statsDe(it);Object.keys(_st).forEach(function(k){ST[k]=(ST[k]||0)+_st[k];});}/* [ferreiro] com o bonus do encantamento */});
 
-  var AT=(function(){var PR=DATA.prog,c=PR&&PR.classes&&PR.classes[S.classe],e=PR&&PR.efeitos;if(!c||!e||!S.atr)return null;var b=c.inicial,d=function(k){return Math.max(0,(S.atr[k]|0)-(b[k]|0));};return {dano:d(c.danoAttr)*e.danoPct,vida:d('vit')*e.vidaPorVit+((S.lvl||1)-1)*(e.vidaPorNivel||0),defesa:d('vit')*e.defesaPorVit,estamina:d('vit')*e.estaminaPorVit,run:Math.min(e.corridaMax,d('agi')*e.corridaPorAgi)};})();/* [atributos] pontos do status (U) */
+  var AT=(function(){if(S.nat)return null;/* [L2] dono 02/12/2026: atributos so do L2 - pontos antigos nao mexem em dano/defesa/estamina/corrida */var PR=DATA.prog,c=PR&&PR.classes&&PR.classes[S.classe],e=PR&&PR.efeitos;if(!c||!e||!S.atr)return null;var b=c.inicial,d=function(k){return Math.max(0,(S.atr[k]|0)-(b[k]|0));};return {dano:d(c.danoAttr)*e.danoPct,vida:d('vit')*e.vidaPorVit+((S.lvl||1)-1)*(e.vidaPorNivel||0),defesa:d('vit')*e.defesaPorVit,estamina:d('vit')*e.estaminaPorVit,run:Math.min(e.corridaMax,d('agi')*e.corridaPorAgi)};})();/* [atributos] pontos do status (U) */
   if(AT){ST.dano+=AT.dano;ST.vida+=AT.vida;ST.defesa+=AT.defesa;ST.estamina+=AT.estamina;}
   var CJ=null;try{CJ=ArmaGrau.conjunto(ITM,INV.equip,baseOf,findItem);}catch(_){}S.conj=CJ;
   if(CJ){
