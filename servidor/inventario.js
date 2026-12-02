@@ -15,7 +15,9 @@ function carrega(){
 }
 carrega();
 const r1 = n => Math.round(n * 10) / 10;
-const baseDe = id => D && D.bases.find(b => b.id === id);
+const baseDe = id => D && (D.bases.find(b => b.id === id) || (D.migra && D.migra[id] && D.bases.find(b => b.id === D.migra[id])));      /* [itens-l2] id antigo -> item do L2 (itens.json -> migra) */
+/* [itens-l2] 29/11/2026: arma de mago ('staff') so para mago; arma de luta ('sword', 1 mao do L2) para lutador e tank; escudo e o resto para todos (como no L2) */
+const serve = (b, pers) => { if(!b || b.slot !== 'weapon' || !b.weapon || !b.l2) return !b || !b.weapon || b.weapon === armaItem(pers); const m = ['staff', 'book'].includes(armaItem(pers)); return b.weapon === 'staff' ? m : !m; };
 const grauDe = b => (b && b.grau) || 'sem';
 const nivelGrau = b => ((D && D.graus && D.graus[grauDe(b)]) || { nivel: 1 }).nivel | 0;
 const novoUid = () => 'i' + crypto.randomBytes(6).toString('hex');
@@ -25,7 +27,7 @@ function mkItem(baseId, rar){
   const stats = {}; for(const k of Object.keys(b.stats)) stats[k] = r1(b.stats[k] * R.mult);
   const pool = Object.keys(D.affixes).filter(k => !(k in stats));
   for(let i = 0; i < R.affixes && pool.length; i++){ const k = pool.splice(Math.floor(Math.random() * pool.length), 1)[0]; stats[k] = r1(D.affixes[k] * R.mult * (.8 + Math.random() * .4)); }
-  return { uid: novoUid(), base: baseId, rar, stats };
+  return { uid: novoUid(), base: b.id, rar, stats };
 }
 const armaDaClasse = pers => (pers && pers.weapon === 'swordshield') ? 'shield' : ((pers && pers.weapon) || 'sword');
 const armaItem = pers => armaDaClasse(pers) === 'book' ? 'staff' : armaDaClasse(pers);      /* [clerigo] o Clerigo usa os mesmos cajados do mago (as skills dele seguem separadas: arma 'book') */
@@ -38,15 +40,18 @@ function garante(pers){
   const classe = armaDaClasse(pers);
   if(!inv || !Array.isArray(inv.items) || !inv.equip || typeof inv.equip !== 'object'){
     inv = { items: [], equip: {}, adena: 1000 };
-    if(classe === 'shield'){
+    const kitL2 = D.startL2 && (D.startL2[pers.classe] || (pers.classe && /^(knight|elfknight|palusknight|paladin|darkavenger|templeknight|shillienknight|humanwizard|cleric|elvenwizard|darkwizard|elemental|spellsinger|spellhowler|bishop)$/.test(pers.classe) ? D.startL2[(classe === 'staff' || classe === 'book') ? 'humanmystic' : 'humanfighter'] : null));
+    if(kitL2){      /* [itens-l2] kit inicial do L2 da classe (aCis: <items> da classe base) */
+      for(const id of kitL2){ const b = baseDe(id); if(!b) continue; const it = mkItem(b.id, 'normal'); inv.items.push(it); if(!inv.equip[b.slot]) inv.equip[b.slot] = it.uid; }
+    } else if(classe === 'shield'){
       /* Guardiao: Espada de 1 Mão (Gladius) + Escudo (Round Shield) iniciais */
-      const swdBase = D.bases.find(b => b.id === 'gladius') || D.bases.find(b => b.id === 'sword_long');
+      const swdBase = baseDe('gladius') || baseDe('sword_long');
       if(swdBase){
         const swdItem = mkItem(swdBase.id, 'normal');
         inv.items.push(swdItem);
         inv.equip.weapon = swdItem.uid;
       }
-      const shdBase = D.bases.find(b => b.id === 'shield_guardian');
+      const shdBase = baseDe('shield_guardian');
       if(shdBase){
         const shdItem = mkItem(shdBase.id, 'normal');
         inv.items.push(shdItem);
@@ -54,14 +59,14 @@ function garante(pers){
       }
     } else {
       const armaBaseId = (classe === 'staff' || classe === 'book') ? 'staff_arcane' : 'sword_long';
-      const arma = D.bases.find(b => b.id === armaBaseId) || D.bases[0];
+      const arma = baseDe(armaBaseId) || D.bases[0];
       const it = mkItem(arma.id, 'normal');
       inv.items.push(it); inv.equip.weapon = it.uid;
     }
 
-    const armadurasNoGrade = ['helmet_iron', 'chest_plate', 'legs_plate', 'gloves_hide', 'boots_swift'];
+    const armadurasNoGrade = kitL2 ? [] : ['helmet_iron', 'chest_plate', 'legs_plate', 'gloves_hide', 'boots_swift'];      /* [itens-l2] com o kit do L2, so ele (como no L2) */
     armadurasNoGrade.forEach(id => {
-      const b = D.bases.find(x => x.id === id);
+      const b = baseDe(id);
       if(b){
         const peca = mkItem(b.id, 'normal');
         inv.items.push(peca);
@@ -76,6 +81,7 @@ function garante(pers){
     inv.consum.pergaminho_volta = 2;
     pers.inv = inv;
   }
+  for(const i of inv.items){ const b = i && baseDe(i.base); if(b && (b.id !== i.base || !D.rarities[i.rar])){ i.base = b.id; i.rar = 'normal'; i.stats = Object.assign({}, b.stats); } }      /* [itens-l2] item antigo vira o item do L2 (sem raridade) */
   inv.items = inv.items.filter(i => i && baseDe(i.base) && D.rarities[i.rar]);
   const mx = (LJ && LJ.encantar && LJ.encantar.max) || 16; for(const i of inv.items){ const e = Math.floor(+i.en || 0); if(e > 0) i.en = Math.min(mx, e); else delete i.en; }
   for(const s of Object.keys(inv.equip)) if(!inv.items.some(i => i.uid === inv.equip[s])) delete inv.equip[s];
@@ -92,7 +98,7 @@ function garante(pers){
       const existingSwd = inv.items.find(i => { const b = baseDe(i.base); return b && b.slot === 'weapon'; });
       if(existingSwd){ inv.equip.weapon = existingSwd.uid; }
       else {
-        const swdBase = D.bases.find(b => b.id === 'gladius') || D.bases.find(b => b.id === 'sword_long');
+        const swdBase = baseDe('gladius') || baseDe('sword_long');
         if(swdBase){ const swdItem = mkItem(swdBase.id, 'normal'); inv.items.push(swdItem); inv.equip.weapon = swdItem.uid; }
       }
     }
@@ -100,7 +106,7 @@ function garante(pers){
       const existingShd = inv.items.find(i => { const b = baseDe(i.base); return b && b.slot === 'shield'; });
       if(existingShd){ inv.equip.shield = existingShd.uid; }
       else {
-        const shdBase = D.bases.find(b => b.id === 'shield_guardian');
+        const shdBase = baseDe('shield_guardian');
         if(shdBase){ const shdItem = mkItem(shdBase.id, 'normal'); inv.items.push(shdItem); inv.equip.shield = shdItem.uid; }
       }
     }
@@ -199,6 +205,15 @@ function pedido(pers, m){
     const it = inv.items.find(i => i.uid === m.uid); if(!it) return 'Item nao encontrado.';
     const b = baseDe(it.base);
     if(!b) return 'Base de item invalida.';
+    if(b.l2){      /* [itens-l2] item do L2: nao muda a classe; arma certa para a classe; peca inteira tira a calca; brinco/anel vao para o 2o lugar livre */
+      if(!serve(b, pers)) return b.weapon === 'staff' ? 'Essa arma e de mago.' : 'Essa arma e de lutador.';
+      let slot = b.slot;
+      if(slot === 'rear' && inv.equip.rear && !inv.equip.lear) slot = 'lear';
+      if(slot === 'rfinger' && inv.equip.rfinger && !inv.equip.lfinger) slot = 'lfinger';
+      if(slot === 'legs'){ const ch = inv.items.find(i => i.uid === inv.equip.chest), bc = ch && baseDe(ch.base); if(bc && bc.full) return 'O peitoral que voce veste ja cobre as pernas.'; }
+      if(b.full) delete inv.equip.legs;
+      inv.equip[slot] = it.uid; return '';
+    }
     if(b.slot === 'weapon' && b.weapon){
       pers.weapon = b.weapon;
     }
@@ -230,7 +245,7 @@ function abate(pers, tipo, dif, xpDoAbate, adenaL2){
     const peso = k => R[k].weight * (k === 'normal' ? 1 : boost);
     const GT = (C ? Q.grausChefe : Q.graus) || {}, pg = GT[dif] || (Q.graus || {})[dif] || { sem: 1 };      /* grau pelo mapa / dificuldade (chefe: tabela propria) */
     const grau = () => { let tot = 0; for(const g in pg) tot += pg[g]; let r = Math.random() * tot; for(const g in pg){ r -= pg[g]; if(r <= 0) return g; } return 'sem'; };
-    const daClasse = D.bases.filter(b => b.slot !== 'weapon' || b.weapon === armaItem(pers));
+    const daClasse = D.bases.filter(b => b.slot !== 'weapon' || serve(b, pers));
     for(let i = 0; i < n; i++){
       if(inv.items.length >= D.bagMax) break;
       let tot = 0; ks.forEach(k => { tot += peso(k); }); let roll = Math.random() * tot, rar = ks[0];

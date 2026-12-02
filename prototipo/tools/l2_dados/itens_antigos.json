@@ -1,0 +1,142 @@
+{
+  "_nota": "Itens Oficiais do Lineage 2 Interlude no IS BLADE. Armas e armaduras dao STATUS multiplicados pela RARIDADE (normal, raro, epico, lendario). Possui conjuntos de Grau Sem, D, C, B e A com bonus de set completos e trocas no corpo 3D.",
+
+  "rarities": {
+    "normal":   { "name": "Normal",   "css": "#c9d1e6", "mult": 1.0, "affixes": 0, "weight": 60 },
+    "raro":     { "name": "Raro",     "css": "#5aa9ff", "mult": 1.3, "affixes": 1, "weight": 28 },
+    "epico":    { "name": "Épico",    "css": "#b45aff", "mult": 1.7, "affixes": 2, "weight": 10 },
+    "lendario": { "name": "Lendário", "css": "#ffb02e", "mult": 2.3, "affixes": 3, "weight": 2 }
+  },
+
+  "stats": {
+    "dano":     { "name": "P.Atk / Dano",      "unit": "%" },
+    "vida":     { "name": "HP / Vida Máxima",  "unit": ""  },
+    "defesa":   { "name": "P.Def / Defesa",    "unit": "%" },
+    "estamina": { "name": "Regen. Estamina",   "unit": "%" }
+  },
+
+  "affixes": { "dano": 4, "vida": 15, "defesa": 2, "estamina": 6 },
+
+  "slots": {
+    "weapon": "Arma",
+    "shield": "Escudo",
+    "helmet": "Elmo",
+    "chest": "Peitoral",
+    "legs": "Calça",
+    "gloves": "Luvas",
+    "boots": "Botas",
+    "neck": "Colar",
+    "rear": "Brinco",
+    "lear": "Brinco",
+    "rfinger": "Anel",
+    "lfinger": "Anel",
+    "underwear": "Camisa",
+    "hair": "Cabelo",
+    "hair2": "Acessório"
+  },
+
+  "graus": {
+    "_nota": "Graus oficiais do Lineage 2: nivel = requisito minimo para equipar.",
+    "sem": { "name": "Sem grau", "css": "#9aa4b8", "nivel": 1,  "venda": 1 },
+    "D":   { "name": "Grau D",   "css": "#7fd6a0", "nivel": 20, "venda": 4 },
+    "C":   { "name": "Grau C",   "css": "#ffd36a", "nivel": 40, "venda": 10 },
+    "B":   { "name": "Grau B",   "css": "#5aa9ff", "nivel": 52, "venda": 25 },
+    "A":   { "name": "Grau A",   "css": "#b45aff", "nivel": 61, "venda": 50 },
+    "S":   { "name": "Grau S",   "css": "#f5c451", "nivel": 76, "venda": 100 }
+  },
+
+  "conjunto": {
+    "_nota": "Bonus de Set completo oficial do Lineage 2 Interlude.",
+    "pecas": ["helmet", "chest", "gloves", "boots"],
+    "D": { "vida": 10, "defesa": 5, "name": "Conjunto Grau D (+10% HP, +5% Def)" },
+    "C": { "vida": 15, "dano": 5, "defesa": 7, "name": "Conjunto Grau C (+15% HP, +5% Dano, +7% Def)" },
+    "B": { "vida": 20, "dano": 8, "defesa": 10, "name": "Conjunto Grau B (+20% HP, +8% Dano, +10% Def)" },
+    "A": { "vida": 25, "dano": 12, "defesa": 14, "name": "Conjunto Grau A (+25% HP, +12% Dano, +14% Def)" },
+    "S": { "vida": 35, "dano": 18, "defesa": 20, "name": "Conjunto Grau S (+35% HP, +18% Dano, +20% Def)" },
+    "sets": {
+      "brigandine": { "nome": "Brigandine Heavy Set (D)", "grau": "D", "pecas": ["helmet", "chest", "legs", "gloves", "boots"], "vida": 15, "defesa": 8 },
+      "fullplate":  { "nome": "Full Plate Heavy Set (C)",  "grau": "C", "pecas": ["helmet", "chest", "gloves", "boots"], "vida": 20, "defesa": 10 },
+      "doom":       { "nome": "Doom Plate Heavy Set (B)",  "grau": "B", "pecas": ["helmet", "chest", "gloves", "boots"], "vida": 25, "defesa": 12 },
+      "tallum":     { "nome": "Tallum Heavy Set (A)",      "grau": "A", "pecas": ["helmet", "chest", "gloves", "boots"], "vida": 28, "dano": 15, "defesa": 14 },
+      "imperial":   { "nome": "Imperial Crusader Set (S)", "grau": "S", "pecas": ["helmet", "chest", "gloves", "boots"], "vida": 35, "dano": 20, "defesa": 22 }
+    }
+  },
+
+  "bases": [
+    { "id": "sword_long", "name": "Espada de Duas Mãos", "slot": "weapon", "grau": "sem", "weapon": "sword", "modelo": "assets/armas/twohanded_sword.glb", "stats": { "dano": 10 } },
+    { "id": "gladius", "name": "Gladius", "slot": "weapon", "grau": "sem", "weapon": "shield", "modelo": "assets/personagens/gladius.glb", "stats": { "dano": 8 } },
+    { "id": "shield_guardian", "name": "Round Shield", "slot": "shield", "grau": "sem", "weapon": "shield", "modelo": "assets/personagens/round_shield.glb", "stats": { "dano": 3, "defesa": 5 } },
+    { "id": "staff_arcane", "name": "Cajado de Cedro", "slot": "weapon", "grau": "sem", "weapon": "staff", "modelo": "assets/armas/cedar_staff.glb", "stats": { "dano": 12 } },
+    { "id": "helmet_iron", "name": "Elmo de Ferro", "slot": "helmet", "grau": "sem", "stats": { "vida": 20, "defesa": 2 } },
+    { "id": "chest_plate", "name": "Peitoral de Placas", "slot": "chest", "grau": "sem", "stats": { "vida": 40, "defesa": 4 } },
+    { "id": "legs_plate", "name": "Calça de Placas", "slot": "legs", "grau": "sem", "stats": { "vida": 25, "defesa": 3 } },
+    { "id": "gloves_hide", "name": "Luvas de Couro", "slot": "gloves", "grau": "sem", "stats": { "dano": 3, "estamina": 4 } },
+    { "id": "boots_swift", "name": "Botas Ligeiras", "slot": "boots", "grau": "sem", "stats": { "estamina": 8, "vida": 10 } },
+
+    { "id": "bastard_sword", "name": "Bastard Sword", "slot": "weapon", "grau": "D", "weapon": "sword", "modelo": "assets/armas/bastard_sword.glb", "stats": { "dano": 18 } },
+    { "id": "claymore", "name": "Claymore", "slot": "weapon", "grau": "D", "weapon": "sword", "modelo": "assets/armas/claymore.glb", "stats": { "dano": 20 } },
+    { "id": "sword_long_d", "name": "Claymore D", "slot": "weapon", "grau": "D", "weapon": "sword", "modelo": "assets/armas/claymore.glb", "stats": { "dano": 20 } },
+    { "id": "composite_shield", "name": "Composite Shield", "slot": "shield", "grau": "D", "weapon": "shield", "modelo": "assets/armas/composite_shield.glb", "stats": { "dano": 6, "defesa": 5 } },
+    { "id": "shield_guardian_d", "name": "Escudo Composto", "slot": "shield", "grau": "D", "weapon": "shield", "modelo": "assets/armas/composite_shield.glb", "stats": { "dano": 6, "defesa": 5 } },
+    { "id": "ghost_staff", "name": "Ghost Staff", "slot": "weapon", "grau": "D", "weapon": "staff", "modelo": "assets/armas/ghost_staff.glb", "stats": { "dano": 22 } },
+    { "id": "staff_arcane_d", "name": "Cajado Fantasma", "slot": "weapon", "grau": "D", "weapon": "staff", "modelo": "assets/armas/ghost_staff.glb", "stats": { "dano": 22 } },
+    { "id": "brigandine_helmet", "name": "Brigandine Helmet", "slot": "helmet", "grau": "D", "set": "brigandine", "stats": { "vida": 35, "defesa": 4 } },
+    { "id": "helmet_iron_d", "name": "Brigandine Helmet", "slot": "helmet", "grau": "D", "set": "brigandine", "stats": { "vida": 35, "defesa": 4 } },
+    { "id": "brigandine_tunic", "name": "Brigandine Tunic", "slot": "chest", "grau": "D", "set": "brigandine", "stats": { "vida": 70, "defesa": 8 } },
+    { "id": "chest_plate_d", "name": "Brigandine Tunic", "slot": "chest", "grau": "D", "set": "brigandine", "stats": { "vida": 70, "defesa": 8 } },
+    { "id": "brigandine_gaiters", "name": "Brigandine Gaiters", "slot": "legs", "grau": "D", "set": "brigandine", "stats": { "vida": 45, "defesa": 5 } },
+    { "id": "legs_plate_d", "name": "Brigandine Gaiters", "slot": "legs", "grau": "D", "set": "brigandine", "stats": { "vida": 45, "defesa": 5 } },
+    { "id": "brigandine_gauntlets", "name": "Brigandine Gauntlets", "slot": "gloves", "grau": "D", "set": "brigandine", "stats": { "dano": 5, "estamina": 7 } },
+    { "id": "gloves_hide_d", "name": "Brigandine Gauntlets", "slot": "gloves", "grau": "D", "set": "brigandine", "stats": { "dano": 5, "estamina": 7 } },
+    { "id": "brigandine_boots", "name": "Brigandine Boots", "slot": "boots", "grau": "D", "set": "brigandine", "stats": { "estamina": 14, "vida": 18 } },
+    { "id": "boots_swift_d", "name": "Brigandine Boots", "slot": "boots", "grau": "D", "set": "brigandine", "stats": { "estamina": 14, "vida": 18 } },
+
+    { "id": "berserker_blade", "name": "Berserker Blade", "slot": "weapon", "grau": "C", "weapon": "sword", "modelo": "assets/armas/berserker_blade.glb", "stats": { "dano": 26 } },
+    { "id": "sword_long_c", "name": "Lâmina Berserker", "slot": "weapon", "grau": "C", "weapon": "sword", "modelo": "assets/armas/berserker_blade.glb", "stats": { "dano": 26 } },
+    { "id": "samurai_longsword", "name": "Samurai Longsword", "slot": "weapon", "grau": "C", "weapon": "sword", "modelo": "assets/armas/samurai_longsword.glb", "stats": { "dano": 28 } },
+    { "id": "full_plate_shield", "name": "Full Plate Shield", "slot": "shield", "grau": "C", "weapon": "shield", "modelo": "assets/armas/full_plate_shield.glb", "stats": { "dano": 8, "defesa": 8 } },
+    { "id": "shield_guardian_c", "name": "Escudo Full Plate", "slot": "shield", "grau": "C", "weapon": "shield", "modelo": "assets/armas/full_plate_shield.glb", "stats": { "dano": 8, "defesa": 8 } },
+    { "id": "ghouls_staff", "name": "Ghoul's Staff", "slot": "weapon", "grau": "C", "weapon": "staff", "modelo": "assets/armas/ghouls_staff.glb", "stats": { "dano": 30 } },
+    { "id": "staff_arcane_c", "name": "Cajado Carniçal", "slot": "weapon", "grau": "C", "weapon": "staff", "modelo": "assets/armas/ghouls_staff.glb", "stats": { "dano": 30 } },
+    { "id": "fullplate_helmet", "name": "Full Plate Helmet", "slot": "helmet", "grau": "C", "set": "fullplate", "stats": { "vida": 55, "defesa": 6 } },
+    { "id": "helmet_iron_c", "name": "Full Plate Helmet", "slot": "helmet", "grau": "C", "set": "fullplate", "stats": { "vida": 55, "defesa": 6 } },
+    { "id": "fullplate_armor", "name": "Full Plate Armor", "slot": "chest", "grau": "C", "set": "fullplate", "stats": { "vida": 110, "defesa": 12 } },
+    { "id": "chest_plate_c", "name": "Full Plate Armor", "slot": "chest", "grau": "C", "set": "fullplate", "stats": { "vida": 110, "defesa": 12 } },
+    { "id": "fullplate_gaiters", "name": "Full Plate Gaiters", "slot": "legs", "grau": "C", "set": "fullplate", "stats": { "vida": 65, "defesa": 7 } },
+    { "id": "legs_plate_c", "name": "Full Plate Gaiters", "slot": "legs", "grau": "C", "set": "fullplate", "stats": { "vida": 65, "defesa": 7 } },
+    { "id": "fullplate_gauntlets", "name": "Full Plate Gauntlets", "slot": "gloves", "grau": "C", "set": "fullplate", "stats": { "dano": 8, "estamina": 10 } },
+    { "id": "gloves_hide_c", "name": "Full Plate Gauntlets", "slot": "gloves", "grau": "C", "set": "fullplate", "stats": { "dano": 8, "estamina": 10 } },
+    { "id": "fullplate_boots", "name": "Full Plate Boots", "slot": "boots", "grau": "C", "set": "fullplate", "stats": { "estamina": 20, "vida": 28 } },
+    { "id": "boots_swift_c", "name": "Full Plate Boots", "slot": "boots", "grau": "C", "set": "fullplate", "stats": { "estamina": 20, "vida": 28 } },
+
+    { "id": "great_sword", "name": "Great Sword", "slot": "weapon", "grau": "B", "weapon": "sword", "modelo": "assets/armas/twohanded_sword.glb", "stats": { "dano": 36 } },
+    { "id": "valhalla", "name": "Sword of Valhalla", "slot": "weapon", "grau": "B", "weapon": "staff", "modelo": "assets/armas/cedar_staff.glb", "stats": { "dano": 40 } },
+    { "id": "doom_shield", "name": "Doom Shield", "slot": "shield", "grau": "B", "weapon": "shield", "modelo": "assets/armas/round_shield.glb", "stats": { "dano": 10, "defesa": 12 } },
+    { "id": "doom_helmet", "name": "Doom Helmet", "slot": "helmet", "grau": "B", "set": "doom", "stats": { "vida": 80, "defesa": 9 } },
+    { "id": "doom_armor", "name": "Doom Plate Armor", "slot": "chest", "grau": "B", "set": "doom", "stats": { "vida": 160, "defesa": 18 } },
+    { "id": "doom_gauntlets", "name": "Doom Gauntlets", "slot": "gloves", "grau": "B", "set": "doom", "stats": { "dano": 12, "estamina": 14 } },
+    { "id": "doom_boots", "name": "Doom Boots", "slot": "boots", "grau": "B", "set": "doom", "stats": { "estamina": 28, "vida": 40 } },
+
+    { "id": "dragon_slayer", "name": "Dragon Slayer", "slot": "weapon", "grau": "A", "weapon": "sword", "modelo": "assets/personagens/dragon_slayer.glb", "stats": { "dano": 50 } },
+    { "id": "sword_of_miracles", "name": "Sword of Miracles", "slot": "weapon", "grau": "A", "weapon": "staff", "modelo": "assets/armas/ghost_staff.glb", "stats": { "dano": 52 } },
+    { "id": "shield_imperial", "name": "Shield of Imperial", "slot": "shield", "grau": "A", "weapon": "shield", "modelo": "assets/armas/shield_is.glb", "stats": { "dano": 14, "defesa": 16 } },
+    { "id": "tallum_helmet", "name": "Tallum Helm", "slot": "helmet", "grau": "A", "set": "tallum", "stats": { "vida": 110, "defesa": 12 } },
+    { "id": "tallum_armor", "name": "Tallum Plate Armor", "slot": "chest", "grau": "A", "set": "tallum", "stats": { "vida": 220, "defesa": 24 } },
+    { "id": "tallum_gauntlets", "name": "Tallum Gauntlets", "slot": "gloves", "grau": "A", "set": "tallum", "stats": { "dano": 16, "estamina": 18 } },
+    { "id": "tallum_boots", "name": "Tallum Boots", "slot": "boots", "grau": "A", "set": "tallum", "stats": { "estamina": 38, "vida": 55 } }
+  ],
+
+  "start": {
+    "equip": {
+      "weapon": ["sword_long", "normal"],
+      "chest": ["chest_plate", "normal"],
+      "legs": ["legs_plate", "normal"],
+      "gloves": ["gloves_hide", "normal"],
+      "boots": ["boots_swift", "normal"],
+      "helmet": ["helmet_iron", "normal"]
+    },
+    "bag": []
+  },
+
+  "bagMax": 80
+}

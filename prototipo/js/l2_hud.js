@@ -84,7 +84,7 @@ export const L2Hud = {
       if (!d || d.type !== 'skill') continue;
       var s = SK[d.skillSlot];
       if (s && s.name === d.name) continue;
-      if (nomeIdx[d.name] !== undefined) { d.skillSlot = nomeIdx[d.name]; d.ico = ''; d.svg = ''; } else this.slots[i] = null;
+      if (nomeIdx[d.name] !== undefined) { d.skillSlot = nomeIdx[d.name]; var s2 = SK[d.skillSlot]; d.ico = s2 && s2.iconPng ? 'assets/icones/skills/' + s2.iconPng + '.png?v=1' : ''; d.svg = ''; } else this.slots[i] = null;
       mudou = true;
     }
     var chave = 'isblade.skauto.' + (localStorage.getItem('isblade_active_character_id') || 'x'), vistos = {};
@@ -97,7 +97,7 @@ export const L2Hud = {
       var livre = -1;
       for (i = 0; i < 12; i++) if (!this.slots[i]) { livre = i; break; }
       if (livre < 0) break;
-      this.slots[livre] = { type: 'skill', skillSlot: k, name: sk.name, ico: '' };
+      this.slots[livre] = { type: 'skill', skillSlot: k, name: sk.name, ico: sk.iconPng ? 'assets/icones/skills/' + sk.iconPng + '.png?v=1' : '' };
       vistos[sk.name] = 1; naBarra[sk.name] = 1; mudou = true;
     }
     try { localStorage.setItem(chave, JSON.stringify(vistos)); } catch (_) {}

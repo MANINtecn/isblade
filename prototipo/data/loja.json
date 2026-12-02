@@ -1,11 +1,11 @@
 {
   "_nota": "Loja dos NPCs (servidor/inventario.js le daqui; js/loja.js mostra). consumiveis: o que se compra e se usa (cura = fracao da vida maxima; volta = pergaminho que leva para a cidade; recarga em segundos). venda: adena que o comerciante paga por item de equipamento, pela raridade. lojas: o que cada NPC vende. soulshot/spiritshot: automaticos (ss), gastam 1 por ataque (o servidor desconta) e somam bonus no dano.",
   "consumiveis": {
-    "pocao_vida": { "nome": "Poção de Vida", "preco": 40, "cura": 0.3, "recarga": 10, "desc": "Recupera 30% da vida. Tecla H." },
-    "pergaminho_volta": { "nome": "Pergaminho de Volta", "preco": 150, "volta": true, "recarga": 5, "desc": "Leva você de volta para Talking Island." },
-    "pergaminho_res": { "nome": "Pergaminho de Ressurreição", "preco": 300, "revive": 0.3, "recarga": 5, "desc": "Só vale caído: você levanta onde está com 30% da vida e 2 s de proteção." },
-    "soulshot": { "nome": "Soulshot", "preco": 3, "ss": "fighter", "bonus": 0.25, "desc": "Automático: gasta 1 por ataque e dá +25% de dano (guerreiro e guardião)." },
-    "spiritshot": { "nome": "Spiritshot", "preco": 3, "ss": "magic", "bonus": 0.25, "desc": "Automático: gasta 1 por ataque e dá +25% de dano (mago)." }
+    "pocao_vida": { "l2": 1061, "nome": "Healing Potion", "preco": 40, "cura": 0.3, "recarga": 10, "desc": "Recupera 30% da vida. Tecla H." },
+    "pergaminho_volta": { "l2": 736, "nome": "Scroll of Escape", "preco": 150, "volta": true, "recarga": 5, "desc": "Leva você de volta para Talking Island." },
+    "pergaminho_res": { "l2": 737, "nome": "Scroll of Resurrection", "preco": 300, "revive": 0.3, "recarga": 5, "desc": "Só vale caído: você levanta onde está com 30% da vida e 2 s de proteção." },
+    "soulshot": { "l2": 1835, "nome": "Soulshot: No Grade", "preco": 3, "ss": "fighter", "bonus": 0.25, "desc": "Automático: gasta 1 por ataque e dá +25% de dano (guerreiro e guardião)." },
+    "spiritshot": { "l2": 2509, "nome": "Spiritshot: No Grade", "preco": 3, "ss": "magic", "bonus": 0.25, "desc": "Automático: gasta 1 por ataque e dá +25% de dano (mago)." }
   },
   "equip": { "_nota": "Equipamento a venda (sai Normal). Galladucci = Sem grau, Mammon = Grau D. Grau C so cai de monstro. A venda ao comerciante vale venda[raridade] x graus[grau].venda (itens.json).", "sem": { "arma": 300, "armadura": 150 }, "D": { "arma": 4000, "armadura": 2000 } },
   "venda": { "normal": 25, "raro": 90, "epico": 350, "lendario": 1500 },

@@ -81,7 +81,7 @@ while i < len(S):
 def categoria(it):
     n = (it['nome_acis'] or '').lower(); c, a, p = it['classe'], it['arma'], it['parte']
     if c == 'Weapon':
-        at = it['atributos']; mag = at.get('pAtk', 0) > 0 and at.get('mAtk', 0) / at['pAtk'] >= 0.75      # arma de mago no L2: M. Atk perto ou acima do P. Atk
+        at = it['atributos']; mag = at.get('pAtk', 0) > 0 and at.get('mAtk', 0) / at['pAtk'] >= (0.9 if it['grau'] == 'NG' else 0.75)      # arma de mago no L2: M. Atk/P. Atk >= 0,9 (sem grau) ou 0,75 (D/C); as de luta ficam em ate 0,83 (sem grau) e 0,65 (D/C)
         if a in ('SWORD', 'BLUNT') and p == 'rhand': return 'arma 1 mao (mago)' if mag else 'arma 1 mao'
         if a in ('BLUNT', 'BIGBLUNT') and p == 'lrhand' and mag: return 'cajado (mago)'
         return {'BIGSWORD': 'espada 2 maos', 'BIGBLUNT': 'maca 2 maos', 'DAGGER': 'adaga', 'DUAL': 'espadas duplas', 'BOW': 'arco', 'POLE': 'lanca', 'DUALFIST': 'luvas de luta', 'FIST': 'luvas de luta'}.get(a, 'outra arma')
@@ -90,13 +90,14 @@ def categoria(it):
         if p in ('neck', 'rear;lear', 'rfinger;lfinger'): return 'joia'
         if p in ('hair', 'hairall', 'face', 'alldress'): return 'acessorio'
         if it['armadura'] == 'PET' or p in ('wolf', 'hatchling', 'strider', 'babypet'): return 'pet'
+        if p in ('head', 'gloves', 'feet') and it['armadura'] in (None, 'NONE'): return 'elmo / luvas / botas'      # no L2 essas pecas nao tem tipo (heavy/light/robe)
         return {'HEAVY': 'armadura heavy', 'LIGHT': 'armadura light', 'MAGIC': 'robe (mago)'}.get(it['armadura'], 'roupa')
     if 'soulshot' in n: return 'soulshot'
     if 'spiritshot' in n: return 'spiritshot'
     e = it['etc']
     if e in ('SCRL_ENCHANT_WP', 'SCRL_ENCHANT_AM', 'BLESS_SCRL_ENCHANT_WP', 'BLESS_SCRL_ENCHANT_AM'): return 'encantamento'
     return {'POTION': 'pocao', 'SCROLL': 'pergaminho', 'ELIXIR': 'elixir', 'HERB': 'erva', 'ARROW': 'flecha', 'MATERIAL': 'material', 'RECIPE': 'receita', 'QUEST': 'quest'}.get(e, 'outro')
-FOCO_CAT = {'arma 1 mao', 'arma 1 mao (mago)', 'cajado (mago)', 'escudo', 'armadura heavy', 'armadura light', 'robe (mago)', 'joia', 'soulshot', 'spiritshot', 'encantamento', 'pocao', 'pergaminho', 'elixir', 'erva'}
+FOCO_CAT = {'elmo / luvas / botas', 'arma 1 mao', 'arma 1 mao (mago)', 'cajado (mago)', 'escudo', 'armadura heavy', 'armadura light', 'robe (mago)', 'joia', 'soulshot', 'spiritshot', 'encantamento', 'pocao', 'pergaminho', 'elixir', 'erva'}
 GRAUS_FOCO = {'NG', 'D', 'C'}
 NO_JOGO = {}
 try:
@@ -111,7 +112,9 @@ for iid, it in sorted(IT.items()):
                'sets': DO_SET.get(iid), 'modelo': m.get('modelo'), 'textura': m.get('textura'), 'racas': m.get('racas') or None, 'categoria': categoria(it)})
     if it['modelo'] and 'rangesample' not in it['modelo']: MOD_NOME.setdefault(it['nome'], (it['modelo'], it['textura']))
     elif it['nome'] in MOD_NOME: it['modelo'], it['textura'] = MOD_NOME[it['nome']]
-    it['foco'] = it['categoria'] in FOCO_CAT and (it['grau'] in GRAUS_FOCO or it['categoria'] in ('pocao', 'pergaminho', 'erva'))
+    especial = it['classe'] in ('Weapon', 'Armor') and (it['preco'] == 0 or it['nome'].startswith(('Shadow Item', "Traveler's")))      # item com tempo, premio de quest/iniciante: fora do equipamento normal
+    it['especial'] = especial or None
+    it['foco'] = it['categoria'] in FOCO_CAT and not especial and (it['grau'] in GRAUS_FOCO or it['categoria'] in ('pocao', 'pergaminho', 'erva'))
     it['no_jogo'] = NO_JOGO.get(re.sub(r'[^a-z]', '', it['nome'].lower()))
     SAI.append(it)
 json.dump({'sets': SETS, 'itens': SAI}, open(os.path.join(AQUI, 'mapa_itens.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))

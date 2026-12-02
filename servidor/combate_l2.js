@@ -7,7 +7,7 @@ let C = null, ITENS = null, PROG = null, BASES = {};
 function carrega(raiz){
   const ler = f => JSON.parse(fs.readFileSync(path.join(raiz, 'data', f), 'utf8'));
   C = ler('status_l2.json'); ITENS = ler('itens.json'); PROG = ler('progressao.json');
-  BASES = {}; (ITENS.bases || []).forEach(b => { BASES[b.id] = b; });
+  BASES = {}; (ITENS.bases || []).forEach(b => { BASES[b.id] = b; }); for(const k in (ITENS.migra || {})) if(!BASES[k] && BASES[ITENS.migra[k]]) BASES[k] = BASES[ITENS.migra[k]];      /* [itens-l2] id antigo -> item do L2 */
   return C;
 }
 const nivelMod = lv => ((lv | 0) + 89) / 100;

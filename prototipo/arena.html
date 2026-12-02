@@ -748,7 +748,7 @@ function ckSet(k,v){try{localStorage.setItem(ck(k),v);}catch(_){}}
 import { Torre } from './js/torre.js?v=10';
 var TORRE_MODE=/[?&]mapa=torre/.test(location.search);var MAPA_ABERTO=(location.search.match(/[?&]mapa=(fortress|blazing_swamp|curuma|dion)/)||[])[1]||null;/* [mapas-abertos] */var TORRE_DG=!/[?&]dg=classica/.test(location.search);/* DG da torre: portal -> dificuldade -> torre (?dg=classica volta as salas antigas) */window.Torre=Torre;/* >>> CLAUDE [torre] mapa da torre do Baium (3 andares); ?mapa=torre&cenario=0 */
 /* <<< CLAUDE [guardiao] */
-import { MuHud } from './js/mu_hud.js?v=46';
+import { MuHud } from './js/mu_hud.js?v=47';
 
 window.THREE = THREE;
 
@@ -7031,7 +7031,8 @@ var ITM=DATA.itens,BASE_HP=100;
 
 var INV={items:[],equip:{}},ST={dano:0,vida:0,defesa:0,estamina:0},uidN=Date.now();
 
-function baseOf(id){return ITM.bases.filter(function(b){return b.id===id;})[0];}
+function baseOf(id){var b=ITM.bases.filter(function(x){return x.id===id;})[0];if(!b&&ITM.migra&&ITM.migra[id])b=ITM.bases.filter(function(x){return x.id===ITM.migra[id];})[0];return b;}/* [itens-l2] id antigo -> item do L2 */
+function armaServe(b){if(!b||b.slot!=='weapon'||!b.weapon)return true;var t=itemDaArma(WPN),m=(t==='staff'||t==='book');if(!b.l2)return b.weapon===t;return b.weapon==='staff'?m:!m;}/* [itens-l2] arma de mago so para mago, arma de luta (1 mao do L2) para lutador e tank */
 
 function findItem(uid){return INV.items.filter(function(i){return i.uid===uid;})[0];}
 
@@ -7437,7 +7438,7 @@ function initInv(){
         if(_swd){INV.equip.weapon=_swd.uid;saveInv();}
       } else {
         var _alvo=INV.items.filter(function(i){return baseOf(i.base).weapon===itemDaArma(WPN);})[0];
-        if(!_alvo){var _b=ITM.bases.filter(function(b){return b.weapon===itemDaArma(WPN);})[0];if(_b){_alvo=mkItem(_b.id,'normal');INV.items.push(_alvo);}}
+        if(!_alvo){var _b=ITM.bases.filter(function(b){return b.slot==='weapon' && armaServe(b);})[0];if(_b){_alvo=mkItem(_b.id,'normal');INV.items.push(_alvo);}}
         if(_alvo){INV.equip.weapon=_alvo.uid;saveInv();}
       }
     }
@@ -9806,7 +9807,7 @@ try{MagoFX.init(THREE,scene);}catch(_){}/* [mago] efeitos da Shuriken de Vento *
 try{MagoFX2.init(THREE,scene);}catch(_){}try{ClerigoFX.init(THREE,scene);}catch(_){}try{Object.keys(DATA.armas||{}).forEach(function(k){var w=DATA.armas[k];if(w&&w.sons)SFX.addSons(w.sons,k===WPN);});}catch(_){}/* [classes-l2] sons nativos de cada classe (so baixa os da sua) */try{L2FX.init(THREE,scene);}catch(_){}/* [l2fx] efeitos nativos do L2 (posicao absoluta) */try{ElementalFX.init(THREE,scene);}catch(_){}/* [elemental] */try{GuerreiroFX.init(THREE,scene);}catch(_){}try{RemoteVis.init(THREE,scene);}catch(_){}try{GuerreiroFX.preparar({renderer:renderer,camera:camera,scene:scene,rt:function(){if(BLOOM.on){bloomInit();return BLOOM.rt;}return null;},rig:function(){return WPN==='sword'?vrm:null;}});}catch(_){}/* [guerreiro] sobe texturas e compila os shaders dos efeitos antes da 1a skill *//* [guerreiro] *//* [clerigo] *//* [mago] skills 2 a 5 (js/mago_fx2.js) */
 try{PerfLog.init(renderer,scene,function(){var o={pg:'arena'};try{var st=Net.status();o.mapa=st.mapa;o.canal=st.canal;o.rem=st.remotos;}catch(e){}try{o.mobs=MOBS.length;}catch(e){}try{o.dg=!!DG.on;}catch(e){}try{o.boss=!!BOSS_ON;}catch(e){}return o;});}catch(_){}/* [perf] log de desempenho (so no aparelho; Config > LOG DE DESEMPENHO) */
 try{Chat.init({enviar:function(t,c){if(!Net.chat(t,c))Chat.sistema('Sem conexao com o servidor: a mensagem nao foi enviada.');}});}catch(_){}/* [chat] Enter abre; # = grupo */
-try{Loja.init({estado:lojaEstado,comprar:function(l,id,q){Net.loja('comprar',{loja:l,id:id,qtd:q});},vender:function(uid){Net.loja('vender',{uid:uid});},encantar:function(uid){Net.loja('encantar',{uid:uid});},arm:function(k,o){Net.arm(k,o);},desc:function(i){var b=baseOf(i.base),r=ITM.rarities[i.rar]||{};return {nome:b?b.name:i.base,cor:r.css,raridade:r.name};},usar:usarConsumivel,equip:function(id){var b=baseOf(id);if(!b||(b.weapon&&b.weapon!==WPN))return null;return {nome:b.name,slot:b.slot,grau:b.grau||'sem',tag:grauTag(b),stats:statTxt(b.stats),tipo:ITM.slots[b.slot],ico:window.InvUI?InvUI.icone(b,{tam:30}):''};}});}catch(_){}/* [loja] tecla H = pocao; [graus] equipamento a venda */
+try{Loja.init({estado:lojaEstado,comprar:function(l,id,q){Net.loja('comprar',{loja:l,id:id,qtd:q});},vender:function(uid){Net.loja('vender',{uid:uid});},encantar:function(uid){Net.loja('encantar',{uid:uid});},arm:function(k,o){Net.arm(k,o);},desc:function(i){var b=baseOf(i.base),r=ITM.rarities[i.rar]||{};return {nome:b?b.name:i.base,cor:r.css,raridade:r.name};},usar:usarConsumivel,equip:function(id){var b=baseOf(id);if(!b||(b.weapon&&!armaServe(b)))return null;return {nome:b.name,slot:b.slot,grau:b.grau||'sem',tag:grauTag(b),stats:statTxt(b.stats),tipo:ITM.slots[b.slot],ico:window.InvUI?InvUI.icone(b,{tam:30}):''};}});}catch(_){}/* [loja] tecla H = pocao; [graus] equipamento a venda */
 try{Expedicao.init({pagina:'arena',mapa:MAPA_ABERTO,S:function(){return S;}});}catch(_){}/* [expedicao] tutorial ate o Nv 20 (js/expedicao.js) */
 setTimeout(function(){try{Chat.sistema('Você entrou em: '+((function(){var q=location.search;if(/[?&]go=pvp/.test(q))return 'Arena PvP - Casa do Baium';if(/[?&]mode=duel/.test(q))return 'Casa do Baium';var m=/[?&]mapa=(fortress|blazing_swamp|curuma|dion)/.exec(q);if(m)return {fortress:'Fortaleza',blazing_swamp:'Pântano Flamejante',curuma:'Torre de Cruma'}[m[1]];if(/[?&]go=/.test(q))return 'Torre do Baium';return 'Santuário';})())+'.');}catch(_){}},2500);/* [chat] aviso de zona */
 try{Musica.init({lugar:function(){var q=location.search;if(/[?&]go=pvp/.test(q))return 'pvp';var m=/[?&]mapa=(fortress|blazing_swamp|curuma|dion)/.exec(q);if(m)return m[1];if(BOSS_ON&&!S.dead)return 'chefe';return 'torre';},mudo:function(){return SFX.isMuted();}});}catch(_){}/* [musica] faixas do L2 por lugar (data/musica.json) */
