@@ -51,7 +51,8 @@ function status(classe, lv, eqBases){
   const iT = bonus('int', t.int), mT = bonus('men', t.men);
   return { lv: L, classe, mago, rCrit: v.arma ? (v.arma.rCrit || 8) : 4, atkSpd: v.arma ? (v.arma.pAtkSpd || 300) : 300,
     pAtk: (wP + (mago ? 0 : enc)) * bonus('str', t.str) * lm, mAtk: (wM + (mago ? enc : 0)) * lm * lm * iT * iT, pDef: pd * lm, mDef: md * mT * lm,
-    hpMax: Math.round(t.hp[Math.min(L, t.hp.length) - 1] * bonus('con', t.con)), mpMax: Math.round(t.mp[Math.min(L, t.mp.length) - 1] * mT), dexB: bonus('dex', t.dex) };
+    hpMax: Math.round(t.hp[Math.min(L, t.hp.length) - 1] * bonus('con', t.con)), mpMax: Math.round(t.mp[Math.min(L, t.mp.length) - 1] * mT), dexB: bonus('dex', t.dex),
+    mpReg: Math.max(1, (0.9 + 0.3 * ((L - 1) / 10)) * lm * mT) };      /* MP a cada 3 s (aCis calcMpRegen; parado x1,1, correndo x0,7) */
 }
 const statusPers = pers => status(pers.classe, pers.level, basesDoPers(pers));
 

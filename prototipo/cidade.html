@@ -1289,7 +1289,7 @@ window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 
 import { Guardiao } from './js/guardiao.js?v=46';
-import { Net } from './js/net.js?v=67';
+import { Net } from './js/net.js?v=68';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -1308,7 +1308,7 @@ function ckSet(k,v){try{localStorage.setItem(ck(k),v);}catch(_){}}
 
 /* <<< CLAUDE [guardiao] */
 
-import { MuHud } from './js/mu_hud.js?v=47';
+import { MuHud } from './js/mu_hud.js?v=48';
 
 
 
@@ -9406,7 +9406,7 @@ function castSkill(i){
 
 
 
-  var sk=SK[i];
+  var sk=SK[i];if(S.nat&&S.nat.mpc&&S.mp!==undefined&&S.nat.mpc[i]>0&&S.mp<S.nat.mpc[i]){floatText('MP insuficiente','#6fa8ff',16,'p');return 'no';}/* [fase5] MP do L2: sem MP a skill nao sai (o servidor tambem confere) */
   if(sk&&sk.suporte&&sk.suporte.tipo==='revive'&&!alvoSuporte(sk)){floatText('Nenhum aliado caído na mira','#ffe9a8',18,'p');return 'no';}/* [clerigo] Ressurreicao precisa de um caido na frente */
 
 
@@ -18495,7 +18495,7 @@ Net.init({
   nome:function(){return localStorage.getItem('isblade.player_name')||'Heroi';},tipo:function(){return localStorage.getItem('isblade.char_type')||'fighter';},
   loadL2:function(url,cb){loadL2Player(url,{blade:0xdfe8ff,emis:0x3a5fb0,glow:0x5aa9ff,guard:0x8b7bff},cb);},
   playClip:playClip,anexar:function(r,T){Guardiao.anexarClipes(r,T);},clipDaPose:function(pose,e){var oW=WPN,oV=vrm;try{WPN=e.arma;vrm=e.rig;var c=getClipConfig(pose);return c&&c.c?{c:c.c,sp:c.sp}:null;}catch(_){return null;}finally{WPN=oW;vrm=oV;}},ajusteRemoto:function(r,a,c,t,dt){Guardiao.ajusteRemoto(r,a,c,t,dt);},
-  skills:function(){return SK;},prog:aplicaProg,mdan:function(m){var mo=null;for(var q=0;q<MOBS.length;q++)if(MOBS[q].nid===m.id){mo=MOBS[q];break;}if(!mo)return;try{DanoTela.num(m.d,{x:mo.x,y:numY(mo,2.2),z:mo.z},m.c?'c':'n','m'+m.id,mo.stun>0?'FRAQUEZA':'',camera);}catch(_){}},irDg:function(k){location.href='arena.html?mode=dungeon&go='+k;},fxSkill:skillFxRemoto,cc:ccRecebe,projRemoto:projRemoto,projFim:projFim,fxBasico:fxBasicoRemoto,hitFx:hitFxRemoto,floatText:floatText,banner:banner,sysMsg:sysMsg,
+  skills:function(){return SK;},mp:function(m){S.mp=m.v;S.mpMax=m.max;if(m.falta){try{floatText('MP insuficiente','#6fa8ff',16,'p');}catch(_){}}},prog:aplicaProg,mdan:function(m){var mo=null;for(var q=0;q<MOBS.length;q++)if(MOBS[q].nid===m.id){mo=MOBS[q];break;}if(!mo)return;try{DanoTela.num(m.d,{x:mo.x,y:numY(mo,2.2),z:mo.z},m.c?'c':'n','m'+m.id,mo.stun>0?'FRAQUEZA':'',camera);}catch(_){}},irDg:function(k){location.href='arena.html?mode=dungeon&go='+k;},fxSkill:skillFxRemoto,cc:ccRecebe,projRemoto:projRemoto,projFim:projFim,fxBasico:fxBasicoRemoto,hitFx:hitFxRemoto,floatText:floatText,banner:banner,sysMsg:sysMsg,
   iHit:function(d){S.shake=Math.max(S.shake,.08);},
   meHit:function(d,ratio,b){
     S.php=Math.max(0,Math.round(S.pmax*ratio));DanoTela.num(d,{x:S.px,y:(S.py||0)+3.2,z:S.pz},'r','p',b?'BLOQUEOU':'',camera);/* [dano-tela] */SFX.play(b?'block':'hurt');hurtFlash();S.shake=Math.max(S.shake,b?.1:.25);

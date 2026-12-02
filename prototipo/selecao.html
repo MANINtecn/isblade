@@ -826,6 +826,7 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--l2-bg); 
 <script src="lib/meshopt_decoder.js"></script>
 <script src="js/assets_manifesto.js"></script>
 <script src="js/assets_web.js?v=1"></script>
+<script src="js/armadura_l2.js?v=3"></script>
 
 <script>
 // Sons Oficiais Lineage 2 Interlude
@@ -1221,6 +1222,9 @@ function updateHeroCard(){
   var maxCp = Math.round(160 + L * 24);
   var maxHp = Math.round(290 + L * 42);
   var maxMp = Math.round(150 + L * 28);
+  var tplL2 = moldeL2(c);      /* [fase5] CP/HP/MP do L2: tabela da classe no nivel x bonus CON (CP/HP) e MEN (MP) */
+  if(tplL2){ var ix = Math.min(L, tplL2.hp.length) - 1, bCon = Math.floor(Math.pow(1.030, tplL2.con - 27.632) * 100 + .5) / 100, bMen = Math.floor(Math.pow(1.010, tplL2.men + 0.06) * 100 + .5) / 100;
+    maxHp = Math.round(tplL2.hp[ix] * bCon); maxMp = Math.round(tplL2.mp[ix] * bMen); if(tplL2.cp) maxCp = Math.round(tplL2.cp[ix] * bCon); }
   var expVal = ((L * 18.4) % 100).toFixed(1);
 
   var elCpVal = document.getElementById('val-cp'); if(elCpVal) elCpVal.textContent = maxCp + ' / ' + maxCp;
@@ -1233,7 +1237,7 @@ function updateHeroCard(){
   var elExpBar = document.getElementById('bar-exp'); if(elExpBar) elExpBar.style.width = expVal + '%';
 
   // 6 Atributos Clássicos L2 (STR, DEX, CON, INT, WIT, MEN)
-  var st = cfg.stats || { str:40, dex:30, con:43, int:21, wit:11, men:25 };
+  var st = tplL2 || cfg.stats || { str:40, dex:30, con:43, int:21, wit:11, men:25 };
   ['str', 'dex', 'con', 'int', 'wit', 'men'].forEach(function(k){
     var el = document.getElementById('l2-stat-' + k);
     if(el) el.textContent = st[k];
@@ -1262,8 +1266,17 @@ function updateHeroCard(){
   var elW = document.getElementById('gearWeapon'); if(elW) elW.textContent = wLabel;
 
   var sLabel = (c.charType === 'imperial' || c.set === 'imperial') ? '👑 Imperial Crusader S-Grade' : '🛡️ Traje Trainee de Iniciante';
+  var eqL = equipL2(c);      /* [itens-l2] o que o personagem veste de verdade */
+  if(eqL){ var nm = function(s){ var it = eqL.equip[s] && eqL.achar(eqL.equip[s]), bb = it && baseL2(it.base); return bb ? bb.name : ''; };
+    var wn = nm('weapon'), sn = nm('shield'); if(wn) wLabel = '⚔️ ' + wn + (sn ? ' + ' + sn : '');
+    var pn = ['helmet', 'chest', 'legs', 'gloves', 'boots'].map(nm).filter(Boolean); if(pn.length) sLabel = '🛡️ ' + pn.join(' · '); }
+  if(elW) elW.textContent = wLabel;
   var elS = document.getElementById('gearSet'); if(elS) elS.textContent = sLabel;
 }
+/* molde do aCis da classe do personagem (raca + Fighter/Mystic), de data/l2_status.json */
+function moldeL2(c){ if(!STATUS_L2) return null; var k = c.classe || '', mago = /mystic|wizard|cleric|elemental|spellsinger|spellhowler|bishop|mago|clerico/.test(k) || c.weapon === 'staff' || c.weapon === 'book';
+  var r = /^(elven|elf|templeknight|spellsinger)/.test(k) ? 'elven' : (/^(dark|palus|shillien|spellhowler)/.test(k) && k !== 'darkavenger') ? 'dark' : (/elf_/.test(c.charType || '') && !/darkelf/.test(c.charType || '')) ? 'elven' : /darkelf/.test(c.charType || '') ? 'dark' : 'human';
+  return STATUS_L2.classes[r + (mago ? 'Mystic' : 'Fighter')] || null; }
 
 function updateAccountInfo(){
   try {
@@ -1565,6 +1578,31 @@ function buildParticles(){
 var L2_WPN_AXIS_FIX = Math.PI / 2;
 
 /* CLAUDE [lobby-arma]: previa da arma pela classe (mago e clerigo usam o cajado, como no jogo; resto = espada de 2 maos) */
+/* [itens-l2] 02/12/2026 (dono: no lobby ainda estava feio): o lobby veste o personagem IGUAL ao jogo - corpo da raca + pecas do L2 vestidas (js/armadura_l2.js) + arma/escudo do L2 (modelo do item). Sem item do L2: o modelo antigo. */
+var ITENS_L2 = null, STATUS_L2 = null, PERS_SRV = {}, lobbyL2Pedido = false, lobbyL2Pronto = false;
+if(!window.ArmaGrau) window.ArmaGrau = { detectRace: function(rig){ return (rig && rig.charType) || ''; } };
+function baseL2(id){ if(!ITENS_L2) return null; var b = null, i; for(i = 0; i < ITENS_L2.bases.length; i++) if(ITENS_L2.bases[i].id === id){ b = ITENS_L2.bases[i]; break; }
+  if(!b && ITENS_L2.migra && ITENS_L2.migra[id]) return baseL2(ITENS_L2.migra[id]); return b; }
+function equipL2(c){ var p = PERS_SRV[c.id] || c, inv = p && p.inv; if(!ITENS_L2) return null;
+  if(!inv || !inv.equip){ try { inv = JSON.parse(localStorage.getItem('isblade.inv.' + c.id) || 'null'); } catch(_){ inv = null; } }      /* copia local do inventario */
+  if((!inv || !inv.equip) && ITENS_L2.startL2 && ITENS_L2.startL2[c.classe]){ inv = { items: [], equip: {} }; ITENS_L2.startL2[c.classe].forEach(function(id, i){ var bb = baseL2(id); if(!bb || inv.equip[bb.slot]) return; inv.items.push({ uid: 'kit' + i, base: id }); inv.equip[bb.slot] = 'kit' + i; }); }      /* ainda sem inventario: o kit inicial do L2 da classe (o mesmo que o jogo entrega) */
+  if(!inv || !inv.equip) return null; var it = inv.items || [];
+  return { equip: inv.equip, achar: function(uid){ for(var i = 0; i < it.length; i++) if(it[i].uid === uid) return it[i]; return null; } }; }
+function vesteL2(c){ var e = equipL2(c); return !!(e && window.ArmaduraL2 && ArmaduraL2.cobre(c.charType || c.race, e.equip, baseL2, e.achar)); }
+function modeloLobby(c, cfg){ return vesteL2(c) ? 'assets/personagens/' + (c.charType || c.race) + '.glb?v=9' : cfg.model; }
+function armaL2Lobby(c, root, fundo){      /* arma e escudo do L2 equipados: o modelo do proprio item; devolve false se nao ha arma do L2 */
+  var e = equipL2(c); if(!e) return false; var w = e.equip.weapon && e.achar(e.equip.weapon), bw = w && baseL2(w.base); if(!bw || !bw.modelo) return false;
+  var wo = attachL2Item(root, 'Weapon_R_Bone', bw.modelo, { visible: true }); if(!fundo) weaponObj = wo;
+  var s = e.equip.shield && e.achar(e.equip.shield), bs = s && baseL2(s.base); if(bs && bs.modelo){ var so = attachL2Item(root, 'Shield_L_Bone', bs.modelo, { visible: true }); if(!fundo) shieldObj = so; }
+  return true; }
+function vesteLobby(c, root){ var e = equipL2(c); if(e && vesteL2(c)) ArmaduraL2.aplica({ root: root, charType: c.charType || c.race }, e.equip, baseL2, e.achar); }
+function pedeLobbyL2(){
+  if(lobbyL2Pedido) return; lobbyL2Pedido = true; var n = 0, pronto = function(){ if(++n === 3 && !lobbyL2Pronto){ lobbyL2Pronto = true; try { loadCharacter3D(); } catch(_){} try { updateHeroCard(); } catch(_){} } };      /* desenha so depois dos dados (ou 4 s) */
+  setTimeout(function(){ n = 2; pronto(); }, 4000);
+  try { fetch('data/l2_status.json').then(function(r){ return r.json(); }).then(function(j){ STATUS_L2 = j; pronto(); }).catch(pronto); } catch(_){ pronto(); }
+  try { fetch('data/itens.json').then(function(r){ return r.json(); }).then(function(j){ ITENS_L2 = j; pronto(); }).catch(pronto); } catch(_){ pronto(); }
+  try { Conta.api('GET', '/api/personagens', null, function(cod, j){ if(cod === 200 && j && j.pers) j.pers.forEach(function(p){ PERS_SRV[p.id] = p; }); pronto(); }); } catch(_){ pronto(); }
+}
 function modeloArmaLobby(c){
   var cls = c.classe || (c.weapon === 'staff' ? 'mago' : c.weapon === 'book' ? 'clerico' : (c.weapon === 'shield' || c.weapon === 'swordshield') ? 'guardiao' : '');
   if(c.weapon === 'staff' || c.weapon === 'book' || cls === 'mago' || cls === 'clerico' || /^(elemental|spellsinger|spellhowler|bishop|l2mystic)$/.test(cls)) return 'assets/personagens/cedar_staff.glb';
@@ -1675,6 +1713,7 @@ function createNameplateSprite(name, level, className){
 function loadCharacter3D(){
   var c = getActiveChar();
   if(!c) return;
+  if(!lobbyL2Pronto){ pedeLobbyL2(); return; }      /* [itens-l2] espera itens.json + equipamento do servidor */
 
   var cfg = RACE_CONFIG[c.charType] || RACE_CONFIG[c.race] || RACE_CONFIG.human_fighter;
 
@@ -1686,7 +1725,7 @@ function loadCharacter3D(){
   shieldObj = null;
   mixer = null;
 
-  gltfLoader.load(cfg.model + '?v=' + Date.now(), function(gltf){
+  gltfLoader.load(modeloLobby(c, cfg), function(gltf){
     var root = gltf.scene;
     var targetH = (c.charType === 'dwarf_f' || c.race === 'dwarf_f') ? 1.65 : ((c.charType === 'orc_m' || c.race === 'orc_m') ? 2.5 : 2.25);
     root.scale.setScalar(targetH / 42.78);
@@ -1704,9 +1743,11 @@ function loadCharacter3D(){
     });
 
     applyHair(root, c.hairStyle || 'both', c.hairColor || '#ffffff');
+    vesteLobby(c, root);
 
     // Equipar Armas
-    if(c.weapon === 'swordshield' || c.weapon === 'shield' || c.classe === 'guardiao'){/* Guardião clássico L2: Espada de 1 Mão + Escudo */
+    if(armaL2Lobby(c, root)){ /* arma do L2 equipada */ }
+    else if(c.weapon === 'swordshield' || c.weapon === 'shield' || c.classe === 'guardiao'){/* Guardião clássico L2: Espada de 1 Mão + Escudo */
       shieldObj = attachL2Item(root, 'Shield_L_Bone', 'assets/personagens/round_shield.glb', {
         visible: true
       });
@@ -1772,7 +1813,7 @@ function loadBackgroundCharacters3D(){
     var offset = BG_OFFSETS[idx];
     var cfg = RACE_CONFIG[c.charType] || RACE_CONFIG[c.race] || RACE_CONFIG.human_fighter;
 
-    gltfLoader.load(cfg.model + '?v=' + Date.now(), function(gltf){
+    gltfLoader.load(modeloLobby(c, cfg), function(gltf){
       var root = gltf.scene;
       var targetH = (c.charType === 'dwarf_f' || c.race === 'dwarf_f') ? 1.65 : ((c.charType === 'orc_m' || c.race === 'orc_m') ? 2.5 : 2.25);
       root.scale.setScalar(targetH / 42.78);
@@ -1793,9 +1834,11 @@ function loadBackgroundCharacters3D(){
       });
 
       applyHair(root, c.hairStyle || 'both', c.hairColor || '#ffffff');
+      vesteLobby(c, root);
 
       // Equipar Armas do personagem do fundo
-      if(c.weapon === 'swordshield' || c.weapon === 'shield' || c.classe === 'guardiao'){/* Guardião clássico L2: Espada de 1 Mão + Escudo */
+      if(armaL2Lobby(c, root, true)){ /* arma do L2 equipada */ }
+      else if(c.weapon === 'swordshield' || c.weapon === 'shield' || c.classe === 'guardiao'){/* Guardião clássico L2: Espada de 1 Mão + Escudo */
         attachL2Item(root, 'Shield_L_Bone', 'assets/personagens/round_shield.glb', {
           visible: true
         });

@@ -12,6 +12,7 @@ for f in glob.glob(os.path.join(ACIS, 'classes', '*.xml')):
     cls[n] = {k: g(k) for k in ('str', 'con', 'dex', 'int', 'wit', 'men', 'pAtk', 'pDef', 'mAtk', 'mDef')}
     cls[n]['hp'] = [round(float(x), 2) for x in re.search(r'hpTable="([^"]+)"', t).group(1).split(';')]
     cls[n]['mp'] = [round(float(x), 2) for x in re.search(r'mpTable="([^"]+)"', t).group(1).split(';')]
+    cls[n]['cp'] = [round(float(x), 2) for x in re.search(r'cpTable="([^"]+)"', t).group(1).split(';')]
     cls[n]['atkSpdBase'] = 300
 D = json.load(open(os.path.join(RAIZ, 'data', 'dungeon.json'), encoding='utf8'))['mobs']
 ids = {m['l2']['id']: k for k, m in D.items() if m.get('l2')}

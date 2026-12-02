@@ -412,6 +412,7 @@ export const Net = (function(){
     } else if(m.t === 'dg'){ if(ctx.dg) ctx.dg(m);
     } else if(m.t === 'dgconvite'){ puxar(m.key, m.id);
     } else if(m.t === 'recanal'){ if(N.mapa === 'masmorra') N.entrar('masmorra', 0);
+    } else if(m.t === 'mp'){ if(ctx.mp) ctx.mp(m);      /* [fase5] MP do L2 (o servidor gasta e regenera) */
     } else if(m.t === 'mdan'){ if(ctx.mdan) ctx.mdan(m);      /* [fase5] dano que o servidor calculou no mob (numero na tela) */
     } else if(m.t === 'prog'){ if(ctx.prog) ctx.prog(m);
     } else if(m.t === 'proj'){ if(ctx.projRemoto) ctx.projRemoto(m);

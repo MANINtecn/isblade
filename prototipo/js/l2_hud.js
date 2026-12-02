@@ -512,8 +512,17 @@ export const L2Hud = {
       var st = Math.max(0, Math.round(S.st !== undefined ? S.st : stMx));
       var mpFill = document.getElementById('l2MpFill');
       var mpVal = document.getElementById('l2MpVal');
+      if (S.mpMax) {      /* [fase5] MP do L2 (servidor); a estamina da esquiva vira a linha dourada fina embaixo */
+        var mp = Math.max(0, Math.round(S.mp !== undefined ? S.mp : S.mpMax));
+        if (mpFill) mpFill.style.width = Math.min(100, mp / S.mpMax * 100).toFixed(1) + '%';
+        if (mpVal) mpVal.textContent = mp + ' / ' + S.mpMax;
+        var stL = document.getElementById('l2StLinha');
+        if (!stL && mpFill && mpFill.parentNode) { stL = document.createElement('div'); stL.id = 'l2StLinha'; stL.title = 'Estamina (esquiva)'; stL.style.cssText = 'position:absolute;left:0;bottom:-4px;height:2px;background:linear-gradient(90deg,#b8860b,#f5c451);box-shadow:0 0 4px #f5c45188;pointer-events:none;transition:width .1s'; var pai = mpFill.parentNode; if (getComputedStyle(pai).position === 'static') pai.style.position = 'relative'; pai.appendChild(stL); }
+        if (stL) stL.style.width = Math.min(100, st / stMx * 100).toFixed(1) + '%';
+      } else {
       if (mpFill) mpFill.style.width = Math.min(100, st / stMx * 100).toFixed(1) + '%';
       if (mpVal) mpVal.textContent = st + ' / ' + stMx;
+      }
 
       // EXP
       var xpNeed = (typeof window.xpNeed === 'function' ? window.xpNeed(S.lvl) : 1000);
