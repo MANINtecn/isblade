@@ -1,0 +1,35 @@
+"""Status nativos do L2 tirados do aCis (fase 5, dono 02/12/2026: tudo igual ao L2 nativo).
+  - classes/<raca><Fighter|Mystic>.xml: STR/CON/DEX/INT/WIT/MEN, P.Atk/P.Def/M.Atk/M.Def base, tabela de HP e MP por nivel.
+  - npcs/*.xml: HP, P.Atk, P.Def, M.Atk, M.Def, atributos, vel. de ataque, critico, nivel dos mobs do jogo (ids em data/dungeon.json -> l2.id) e a mediana por nivel (mobs que nao sao do L2).
+Saida: prototipo/data/l2_status.json. Uso: python tools/l2_dados/extrair_status_l2.py"""
+import re, os, glob, json, statistics
+ACIS = r"C:\TECX SOFTHOUSE\L2 IKARUS INTERCROW\L2 IKARUS PVP 300x\aCis 384 Dev V4\aCis 384 Dev V4\gameserver\data\xml"
+RAIZ = os.path.join(os.path.dirname(__file__), '..', '..')
+cls = {}
+for f in glob.glob(os.path.join(ACIS, 'classes', '*.xml')):
+    t = open(f, encoding='utf8').read(); n = os.path.basename(f)[:-4]
+    g = lambda k: float(re.search(r'\b%s="([\d.]+)"' % k, t).group(1))
+    cls[n] = {k: g(k) for k in ('str', 'con', 'dex', 'int', 'wit', 'men', 'pAtk', 'pDef', 'mAtk', 'mDef')}
+    cls[n]['hp'] = [round(float(x), 2) for x in re.search(r'hpTable="([^"]+)"', t).group(1).split(';')]
+    cls[n]['mp'] = [round(float(x), 2) for x in re.search(r'mpTable="([^"]+)"', t).group(1).split(';')]
+    cls[n]['atkSpdBase'] = 300
+D = json.load(open(os.path.join(RAIZ, 'data', 'dungeon.json'), encoding='utf8'))['mobs']
+ids = {m['l2']['id']: k for k, m in D.items() if m.get('l2')}
+mobs, porNivel = {}, {}
+for f in glob.glob(os.path.join(ACIS, 'npcs', '*.xml')):
+    t = open(f, encoding='utf8').read()
+    for m in re.finditer(r'<npc id="(\d+)" name="([^"]+)"[^>]*>(.*?)</npc>', t, re.S):
+        b = m.group(3)
+        if 'name="type" val="Monster"' not in b: continue
+        def g(k):
+            r = re.search(r'name="%s" val="([\d.]+)"' % k, b); return float(r.group(1)) if r else None
+        if g('hp') is None or g('level') is None: continue
+        s = {k: round(g(k) or 0, 2) for k in ('hp', 'mp', 'pAtk', 'pDef', 'mAtk', 'mDef', 'atkSpd', 'crit', 'str', 'con', 'dex', 'int', 'wit', 'men')}; s['nivel'] = int(g('level'))
+        if int(m.group(1)) in ids: mobs[ids[int(m.group(1))]] = s
+        porNivel.setdefault(s['nivel'], []).append(s)
+med = {}
+for lv, L in sorted(porNivel.items()):
+    med[lv] = {k: round(statistics.median(x[k] for x in L), 2) for k in ('hp', 'mp', 'pAtk', 'pDef', 'mAtk', 'mDef', 'atkSpd', 'crit', 'str', 'con', 'dex', 'int', 'wit', 'men')}
+out = {'_nota': 'Gerado por tools/l2_dados/extrair_status_l2.py a partir do aCis. classes = template por raca/base; mobs = mobs do jogo (tipo l2_*); porNivel = mediana dos monstros do L2 do nivel (mobs que nao sao do L2).', 'classes': cls, 'mobs': mobs, 'porNivel': med}
+open(os.path.join(RAIZ, 'data', 'l2_status.json'), 'w', encoding='utf8', newline='\n').write(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
+print('classes', len(cls), 'mobs do jogo', len(mobs), 'niveis', len(med))

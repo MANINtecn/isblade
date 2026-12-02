@@ -1,0 +1,94 @@
+'use strict';
+/* Status e dano NATIVOS do L2 (fase 5, dono 02/12/2026: "tudo igual ao L2 nativo"). Formulas do aCis (Formulas.java + skills/funcs/Func*Mod.java):
+     P.Atk = (P.Atk da arma, ou o base da classe sem arma) x bonus STR x (nivel+89)/100
+     M.Atk = (M.Atk da arma, ou o base) x nivelMod^2 x bonus INT^2
+     P.Def = (base da classe - valor "nu" de cada peca vestida + P.Def das pecas) x nivelMod       (nu: elmo 12, peitoral 31 | 15 mago, calca 18 | 8 mago, luvas 8, botas 7)
+     M.Def = (base - joias nuas (colar 13, brincos 9+9, aneis 5+5) + M.Def das joias) x bonus MEN x nivelMod
+     HP max = tabela da classe no nivel x bonus CON;  MP max = tabela x bonus MEN
+   Golpe fisico = 70 x P.Atk / P.Def (critico x2; soulshot dobra o P.Atk); skill fisica = 70 x (P.Atk + poder) / P.Def; magia = 91 x raiz(M.Atk) / M.Def x poder (spiritshot x2 no M.Atk; critico magico x4).
+   Dados: prototipo/data/l2_status.json (tools/l2_dados/extrair_status_l2.py) e as pecas em prototipo/data/itens.json (campo l2). */
+const fs = require('fs'), path = require('path');
+let N = null, ITENS = null, BASES = {};
+function carrega(raiz){
+  const ler = f => JSON.parse(fs.readFileSync(path.join(raiz, 'data', f), 'utf8'));
+  N = ler('l2_status.json'); ITENS = ler('itens.json'); BASES = {}; (ITENS.bases || []).forEach(b => { BASES[b.id] = b; });
+  for(const k in (ITENS.migra || {})) if(!BASES[k] && BASES[ITENS.migra[k]]) BASES[k] = BASES[ITENS.migra[k]];
+  return N;
+}
+const BON = { str: [1.036, 34.845], int: [1.020, 31.375], dex: [1.009, 19.360], wit: [1.050, 20.000], con: [1.030, 27.632], men: [1.010, -0.060] };
+const bonus = (k, v) => Math.floor(Math.pow(BON[k][0], Math.min(99, Math.max(0, Math.round(v))) - BON[k][1]) * 100 + .5) / 100;
+const lvMod = lv => (100 - 11 + (lv | 0)) / 100;
+
+/* classe do jogo -> molde do aCis (raca + Fighter|Mystic) */
+const MAGOS = new Set(['humanmystic', 'elvenmystic', 'darkmystic', 'humanwizard', 'elvenwizard', 'darkwizard', 'cleric', 'elemental', 'spellsinger', 'spellhowler', 'bishop', 'l2mystic', 'mago', 'clerico']);
+const RACA = { elvenfighter: 'elven', elfknight: 'elven', templeknight: 'elven', elvenmystic: 'elven', elvenwizard: 'elven', spellsinger: 'elven', darkfighter: 'dark', palusknight: 'dark', shillienknight: 'dark', darkmystic: 'dark', darkwizard: 'dark', spellhowler: 'dark' };
+const ehMago = classe => MAGOS.has(classe);
+const molde = classe => (RACA[classe] || 'human') + (ehMago(classe) ? 'Mystic' : 'Fighter');
+const NU = { helmet: 12, chest: [31, 15], legs: [18, 8], gloves: 8, boots: 7 };
+const NU_JOIA = { neck: 13, rear: 9, lear: 9, rfinger: 5, lfinger: 5 };
+const nuDe = (slot, mago) => { const v = NU[slot]; return Array.isArray(v) ? v[mago ? 1 : 0] : v; };
+
+/* itens vestidos -> { arma, pecas:{slot:l2}, joias:{slot:l2} } (a partir do inventario salvo ou de uma lista de bases) */
+function vestido(eqBases){
+  const o = { arma: null, pecas: {}, joias: {} };
+  for(const s in eqBases){ const b = eqBases[s]; if(!b || !b.l2) continue;
+    if(s === 'weapon') o.arma = b.l2; else if(NU[s] !== undefined) o.pecas[s] = b.l2; else if(NU_JOIA[s] !== undefined) o.joias[s] = b.l2; }
+  return o;
+}
+function basesDoPers(pers){
+  const inv = pers.inv || {}, itens = inv.items || [], eq = inv.equip || {}, out = {};
+  for(const s in eq){ const it = itens.find(i => i.uid === eq[s]); if(it) out[s] = BASES[it.base] || null; if(it && out[s]) out[s] = Object.assign({}, out[s], { _en: it.en | 0 }); }
+  return out;
+}
+
+/* status completos de quem tem nivel, classe e itens (classe -> molde; bots usam o conjunto do grau) */
+function status(classe, lv, eqBases){
+  const t = N.classes[molde(classe)], mago = ehMago(classe), v = vestido(eqBases || {}), L = Math.max(1, lv | 0), lm = lvMod(L);
+  const en = (eqBases && eqBases.weapon && eqBases.weapon._en) | 0;
+  let pd = t.pDef; for(const s in v.pecas){ pd += (v.pecas[s].pDef || 0) - nuDe(s, mago); }
+  let md = t.mDef; for(const s in v.joias){ md += (v.joias[s].mDef || 0) - NU_JOIA[s]; }
+  const wP = v.arma ? (v.arma.pAtk || 0) : t.pAtk, wM = v.arma ? (v.arma.mAtk || 0) : t.mAtk, enc = en ? (mago ? en * 4 : en * 3) : 0;      /* enchant: +P.Atk/+M.Atk (aCis FuncEnchant: +2 por nivel nas armas comuns; aqui valor medio) */
+  const iT = bonus('int', t.int), mT = bonus('men', t.men);
+  return { lv: L, classe, mago, rCrit: v.arma ? (v.arma.rCrit || 8) : 4, atkSpd: v.arma ? (v.arma.pAtkSpd || 300) : 300,
+    pAtk: (wP + (mago ? 0 : enc)) * bonus('str', t.str) * lm, mAtk: (wM + (mago ? enc : 0)) * lm * lm * iT * iT, pDef: pd * lm, mDef: md * mT * lm,
+    hpMax: Math.round(t.hp[Math.min(L, t.hp.length) - 1] * bonus('con', t.con)), mpMax: Math.round(t.mp[Math.min(L, t.mp.length) - 1] * mT), dexB: bonus('dex', t.dex) };
+}
+const statusPers = pers => status(pers.classe, pers.level, basesDoPers(pers));
+
+/* conjunto de um bot: o melhor item de cada lugar do grau (armadura do tipo da classe) */
+const SEM_GRAU = ['sem', 'D', 'C'];
+function melhor(slot, grau, tipoArm, ehArma, mago){
+  const c = (ITENS.bases || []).filter(b => b.slot === slot && b.grau === grau && b.l2 && (!tipoArm || b.tipo === tipoArm) && (!ehArma || (mago ? b.l2.tipo && /mago|cajado/.test(b.l2.tipo) : b.l2.tipo === 'arma 1 mao')));
+  const k = slot === 'weapon' ? (mago ? 'mAtk' : 'pAtk') : (slot === 'neck' || slot === 'rear' || slot === 'lear' || slot === 'rfinger' || slot === 'lfinger') ? 'mDef' : 'pDef';
+  return c.sort((a, b) => (b.l2[k] || 0) - (a.l2[k] || 0))[0] || null;
+}
+function statusBot(classe, lv, grau){
+  grau = grau || (lv >= 40 ? 'C' : lv >= 20 ? 'D' : 'sem'); const mago = ehMago(classe), tipo = mago ? 'robe' : 'heavy', eq = {};
+  eq.weapon = melhor('weapon', grau, null, true, mago);
+  for(const s of ['chest', 'legs']) eq[s] = melhor(s, grau, tipo);
+  for(const s of ['helmet', 'gloves', 'boots']) eq[s] = melhor(s, grau);
+  for(const s of ['neck', 'rear', 'lear', 'rfinger', 'lfinger']) eq[s] = melhor(s, grau);
+  return status(classe, lv, eq);
+}
+
+/* mob: base do aCis x os mesmos modificadores do jogador (nivel, STR/INT/MEN/CON) */
+function statusMob(tipo, nivelPadrao){
+  let m = N.mobs[tipo], lv = m && m.nivel; if(!m){ lv = nivelPadrao || 1; m = N.porNivel[Math.min(85, Math.max(1, lv))] || N.porNivel[20]; }
+  const lm = lvMod(lv), i = bonus('int', m.int);
+  return { lv, mob: true, hpMax: Math.round(m.hp * bonus('con', m.con)), pAtk: m.pAtk * bonus('str', m.str) * lm, mAtk: m.mAtk * lm * lm * i * i, pDef: m.pDef * lm, mDef: m.mDef * bonus('men', m.men) * lm, atkSpd: m.atkSpd, rCrit: m.crit || 4, dexB: bonus('dex', m.dex) };
+}
+
+/* dano */
+const aleat = (p) => 1 - (p || .1) + Math.random() * 2 * (p || .1);                     /* arma: random_damage 5-10% no aCis */
+function fisico(A, V, o){ o = o || {};
+  const crit = o.crit !== undefined ? o.crit : Math.random() * 100 < A.rCrit * (A.dexB || 1);      /* chance em % = rCrit x bonus DEX (aCis: FuncAtkCritical x10, calcCrit: taxa > rnd(1000)) */
+  let atk = A.pAtk * (o.ss ? 2 : 1) + (o.poder || 0), d = 70 * atk / Math.max(1, V.pDef) * (crit ? 2 : 1);
+  d *= o.semVar ? 1 : aleat(.1); return { dano: Math.max(1, Math.round(d)), crit };
+}
+function magico(A, V, poder, o){ o = o || {};
+  const crit = o.crit !== undefined ? o.crit : Math.random() * 100 < 5, m = A.mAtk * (o.ss ? 2 : 1);      /* critico magico base: 5% (aCis calcMCrit) */
+  let d = 91 * Math.sqrt(m) / Math.max(1, V.mDef) * poder * (crit ? 4 : 1); d *= o.semVar ? 1 : aleat(.05); return { dano: Math.max(1, Math.round(d)), crit };
+}
+const intervaloGolpe = A => 500000 / Math.max(50, A.atkSpd * (A.dexB || 1)) / 1000;           /* segundos entre golpes: 500000 / vel. de ataque (aCis) */
+
+module.exports = { carrega, status, statusPers, statusBot, statusMob, fisico, magico, intervaloGolpe, bonus, lvMod, ehMago, molde, dados: () => N };

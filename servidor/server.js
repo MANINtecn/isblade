@@ -40,7 +40,7 @@ const DUELO_CONTAGEM = 3, DUELO_FUGA = 45, DUELO_PEDIDO_S = 15;
 
 /* ---- dados de combate (os mesmos do jogo) ---- */
 const SKILLS = {};                                                 /* arma -> [{cd, dmg (por golpe), range, half}] */
-try { fs.readdirSync(path.join(RAIZ, 'data', 'armas')).filter(f => f.endsWith('.json')).forEach(f => { const j = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data', 'armas', f), 'utf8')); if(j.id && j.skills) SKILLS[j.id] = j.skills.map(s => ({ nome: s.name, cd: s.cd, dmg: s.dmg, range: s.range, half: s.half, proj: s.proj || null, area: s.area || null, zona: s.zona || null, cura: s.cura || 0, suporte: s.suporte || null, dur: s.dur || 0, carga: Array.isArray(s.carga) ? s.carga : null, caminho: !!s.caminho, linha: s.linha || null, lg: s.lg || 0, nh: Array.isArray(s.hits) ? s.hits.length : 1, niveis: Array.isArray(s.niveis) && s.niveis.length ? s.niveis : null })); }); } catch (e) { console.warn('sem data/armas:', e.message); }
+try { fs.readdirSync(path.join(RAIZ, 'data', 'armas')).filter(f => f.endsWith('.json')).forEach(f => { const j = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data', 'armas', f), 'utf8')); if(j.id && j.skills) SKILLS[j.id] = j.skills.map(s => ({ nome: s.name, cd: s.cd, dmg: s.dmg, range: s.range, half: s.half, proj: s.proj || null, area: s.area || null, zona: s.zona || null, cura: s.cura || 0, suporte: s.suporte || null, dur: s.dur || 0, carga: Array.isArray(s.carga) ? s.carga : null, caminho: !!s.caminho, linha: s.linha || null, lg: s.lg || 0, nh: Array.isArray(s.hits) ? s.hits.length : 1, niveis: Array.isArray(s.niveis) && s.niveis.length ? s.niveis : null, l2: !!s.l2, l2tipo: (s.l2 && s.l2.tipo) || null })); }); } catch (e) { console.warn('sem data/armas:', e.message); }
 const BASICO = {};                                              /* arma -> ataque padrao em ponto mirado (data/armas/<arma>.json -> basico), ex.: cajado/mago */
 try { fs.readdirSync(path.join(RAIZ, 'data', 'armas')).filter(f => f.endsWith('.json')).forEach(f => { const j = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data', 'armas', f), 'utf8')); if(j.id && j.basico && j.basico.niveis) BASICO[j.id] = j.basico; }); } catch(e){ console.log('basico:', e.message); }
 const BASIC = { sweep: { dmg: 18, range: 3.6, half: 1.6 }, thrust: { dmg: 27, range: 4.2, half: .5 }, spin: { dmg: 33, range: 3.6, half: Math.PI }, up: { dmg: 21, range: 3.4, half: 1 }, down: { dmg: 24, range: 3.4, half: 1 }, wedge: { dmg: 30, range: 3.6, half: 1 } };
@@ -62,8 +62,8 @@ function ganhaXp(J, v){
 }
 function premia(J, tipo, dif, xp){                                   /* adena (e itens do chefe) no abate: o servidor sorteia, guarda e avisa */
   if(tipo === 'boss' || /^chefe_/.test(tipo)) J.pers.chefes = (J.pers.chefes | 0) + 1;      /* [ranking] chefes derrotados (Baium, chefes de DG e de campo) */
-  const r = Inv.abate(J.pers, tipo, dif, xp, Prog.adenaAbate(dif, tipo)); if(!r) return; Contas.grava();      /* [l2-xp] adena do L2 (faixa e chance do mob) x RateDropAdena */
-  envia(J, { t: 'drop', adena: r.adena, itens: r.itens, cheia: r.cheia ? 1 : 0 }); envia(J, { t: 'inv', inv: J.pers.inv });
+  const r = Inv.abate(J.pers, tipo, dif, xp, Prog.adenaAbate(dif, tipo), NATIVO ? (+Prog.Rates.get().RateDropItems || 0) : undefined); if(!r) return; Contas.grava();      /* [l2-xp] adena do L2 (faixa e chance do mob) x RateDropAdena */
+  envia(J, { t: 'drop', adena: r.adena, itens: r.itens, cons: r.cons || [], cheia: r.cheia ? 1 : 0 }); envia(J, { t: 'inv', inv: J.pers.inv });
 }
 function avisaEnc(c, J){ const e = Inv.encArma(J.pers); if(e !== (J.enV | 0)){ J.enV = e; difunde(c, { t: 'en', v: J.id, en: e }, J); }
   const wb = Inv.armaBase(J.pers); if(wb !== (J.wbV || '')){ J.wbV = wb; difunde(c, { t: 'wb', v: J.id, b: wb }, J); } }       /* [graus] modelo da arma pelo grau: os outros veem */       /* brilho da arma: os outros veem */
@@ -175,7 +175,7 @@ function mundoDe(c){
   if(!MAPAS[c.mapa].aberto && c.mapa !== 'cidade') return null;      /* [campo] a cidade tem o Campo de Talking Island (mobs do mundo aberto) */
   if(!c.mundo){
     const W = c.mundo = c.mapa === 'cidade' ? Mobs.mundoAberto() : new Mobs.Mundo(c.mapa);      /* [pagina-unica] cidade = Campo + Cruma + Fortaleza + Pantano no mundo */
-    W.fere = (Q, ev) => { if(c.jog.get(Q.id) === Q && !Q.morto && !Q.godMode) envia(Q, ev); };
+    W.fere = (Q, ev) => { if(c.jog.get(Q.id) === Q && !Q.morto && !Q.godMode) envia(Q, mdmgNativo(W, Q, ev)); };
     W.tiro = (m, Q, s) => difunde(c, { t: 'mtiro', id: m.id, a: Q.id, s: Math.round(s * 100) / 100 });
     W.aviso = txt => difunde(c, { t: 'pkmsg', m: txt });
     W.tele = o => difunde(c, o);                                        /* [chefes-marcados] marcas no chao dos golpes do chefe */
@@ -215,7 +215,38 @@ function fimDuelo(c, perdedor, vencedor, motivo){
    DANO_L2=0 volta a formula antiga (dano fixo do JSON x PVP_MULT). */
 const Combate = require('./combate_l2.js'); Combate.carrega(RAIZ);
 const DANO_L2 = process.env.DANO_L2 !== '0';
+/* [fase5 02/12/2026] dano e status NATIVOS do L2 (servidor/status_l2.js: formulas do aCis). DANO_L2N=0 volta a escala antiga. */
+const SL2 = require('./status_l2.js'); SL2.carrega(RAIZ); const NATIVO = process.env.DANO_L2N !== '0';
+if(NATIVO) Prog.setNat(p => { const s = SL2.statusPers(Object.assign({}, p, { classe: p.classe || 'humanfighter' })); return { hp: s.hpMax, mp: s.mpMax, pa: Math.round(s.pAtk), pd: Math.round(s.pDef), ma: Math.round(s.mAtk), md: Math.round(s.mDef), spd: Math.round(s.atkSpd * s.dexB), cr: Math.round(s.rCrit * s.dexB * 10) / 10 }; });      /* o cliente mostra e usa a vida maxima do L2 */
 const CLASSE_DA_ARMA = { humanfighter: 'humanfighter', elvenfighter: 'elvenfighter', darkfighter: 'darkfighter', humanmystic: 'humanmystic', elvenmystic: 'elvenmystic', darkmystic: 'darkmystic', knight: 'knight', elfknight: 'elfknight', palusknight: 'palusknight', humanwizard: 'humanwizard', cleric: 'cleric', elvenwizard: 'elvenwizard', darkwizard: 'darkwizard', sword: 'guerreiro', shield: 'guardiao', staff: 'mago', book: 'clerico', elemental: 'elemental', spellsinger: 'spellsinger', spellhowler: 'spellhowler', bishop: 'bishop', l2mystic: 'l2mystic', l2fighter: 'l2fighter', paladin: 'paladin', darkavenger: 'darkavenger', templeknight: 'templeknight', shillienknight: 'shillienknight' };      /* [elemental] Mago Elemental: skills nativas do Sorcerer (data/armas/elemental.json) */
+/* status nativos de um jogador/bot: P.Atk, M.Atk, P.Def, M.Def, HP/MP max (L2). Guardado 4 s. */
+function statusDe(J, t){
+  if(J._st && t - J._stT < 4) return J._st; let s;
+  try { if(J.pers && !J.isBot) s = SL2.statusPers(Object.assign({}, J.pers, { classe: J.pers.classe || CLASSE_DA_ARMA[J.arma] || 'humanfighter' })); } catch(e){ s = null; }
+  if(!s) s = SL2.statusBot(CLASSE_DA_ARMA[J.arma] || 'humanfighter', J.lv || (J.pers && J.pers.level) || 1, J.grau);
+  J._st = s; J._stT = t; return s;
+}
+/* [fase5] golpe de mob do L2 em jogador: formula nativa (P.Atk do mob / P.Def do jogador); marcas de chefe/skills do mob mantem o multiplicador do JSON */
+function statusMob(mo){ if(!mo._st) mo._st = SL2.statusMob(mo.tipo, mo.T.l2 && mo.T.l2.nivel); return mo._st; }
+function mdmgNativo(W, Q, ev){
+  if(!NATIVO || !W.mobDe) return ev; const mo = W.mobDe(ev.de); if(!mo || !mo.T || !mo.T.l2) return ev;
+  const base = mo.T.dmg || 1, mul = Math.max(.2, Math.min(4, (ev.dmg || base) / base)), r = SL2.fisico(statusMob(mo), statusDe(Q, agora()));
+  return Object.assign({}, ev, { dmg: Math.max(1, Math.round(r.dano * mul)), crit: r.crit ? 1 : 0 });
+}
+/* dano do jogador J no mob mo, a partir de qual golpe o cliente diz que acertou: { k:'s', i } skill da classe, { k:'b' } ataque padrao */
+function danoMob(J, mo, m, t){
+  const sA = statusDe(J, t), sM = statusMob(mo), ss = (J.ssUlt || 0) > 0 && t - (J.ssT || 0) < 4;
+  if(m.k === 's'){
+    const s = (SKILLS[J.arma] || [])[m.i | 0]; if(!s || !s.niveis || !s.l2) return null;
+    let poder = poderL2(s, J); if(s.carga && typeof m.mc === 'number' && isFinite(m.mc)) poder *= Math.max(s.carga[0], Math.min(s.carga[1], m.mc));
+    const mag = s.l2tipo ? /MDAM|DRAIN/.test(s.l2tipo) : SL2.ehMago(CLASSE_DA_ARMA[J.arma] || ''), r = mag ? SL2.magico(sA, sM, poder, { ss }) : SL2.fisico(sA, sM, { poder, ss });
+    return { dano: Math.max(1, Math.round(r.dano / Math.max(1, s.nh || 1))), crit: r.crit };      /* o dano da skill e repartido entre os golpes dela */
+  }
+  const mb = BASICO[J.arma];
+  if(mb && mb.l2 && mb.l2.niveis){ const r = SL2.magico(sA, sM, poderL2(mb.l2, J), { ss }); return { dano: r.dano, crit: r.crit }; }      /* ataque padrao de mago do L2 = magia */
+  if(mb) return null;                                                                                                             /* mago antigo: segue o dano do cliente */
+  const r = SL2.fisico(sA, sM, { ss }); return { dano: r.dano, crit: r.crit };
+}
 function fichaDe(J, t){
   if(J._ficha && t - J._fichaT < 4) return J._ficha;
   let f; try {
@@ -230,7 +261,9 @@ function fichaDe(J, t){
 function fere(c, A, V, base, t, pid, tipo){
   if(V.godMode) return;                                                                           /* [admin] God Mode: imortal a qualquer dano */
   let dano, bloqueio = false;
-  if(DANO_L2){ const fA = fichaDe(A, t), fV = fichaDe(V, t); dano = Math.max(1, tipo && tipo.b ? Math.round(Combate.danoBasico(fA, fV, 'sweep') * tipo.b) : Combate.danoSkill(fA, fV, base)); }
+  let critico = false;
+  if(DANO_L2 && NATIVO && tipo && tipo.nat){ const nt = tipo.nat, sA = statusDe(A, t), sV = statusDe(V, t), r = nt.mag ? SL2.magico(sA, sV, nt.poder, { ss: nt.ss }) : SL2.fisico(sA, sV, { poder: nt.poder, ss: nt.ss }); dano = Math.max(1, Math.round(r.dano * (tipo.frac || 1))); critico = r.crit; }
+  else if(DANO_L2){ const fA = fichaDe(A, t), fV = fichaDe(V, t); dano = Math.max(1, tipo && tipo.b ? Math.round(Combate.danoBasico(fA, fV, 'sweep') * tipo.b) : Combate.danoSkill(fA, fV, base)); }
   else dano = Math.max(1, Math.round(base * (.92 + Math.random() * .16) * PVP_MULT));
   if(V.guarda && Math.abs(angDif(Math.atan2(A.x - V.x, A.z - V.z), V.f)) < 1.1){ dano = Math.max(1, Math.round(dano * .2)); bloqueio = true; }   /* guarda de frente */
   if((A.preceAte || 0) > t) dano = Math.round(dano * (1 + (A.preceAtk || 0)));                  /* [clerigo] Prece: +ataque */
@@ -240,7 +273,7 @@ function fere(c, A, V, base, t, pid, tipo){
   if(aberto && !temKarma(V)) A.flagAte = t + FLAG_S;                 /* [pk] bateu em quem nao e PK: fica roxo */
   V.hp = Math.max(duelo ? 1 : 0, V.hp - dano); V.pvpHitT = t;                    /* duelo nao mata: o ultimo golpe so decide o vencedor */
   if(V.isBot) V.atacante = A.id;                                                  /* [fakes] bot revida quem o atacou */
-  difunde(c, { t: 'hit', v: V.id, a: A.id, d: dano, hp: V.hp, b: bloqueio ? 1 : 0, p: pid || 0 });
+  difunde(c, { t: 'hit', v: V.id, a: A.id, d: dano, hp: V.hp, b: bloqueio ? 1 : 0, p: pid || 0, c: critico ? 1 : 0 });
   if(duelo && V.hp <= 1){ fimDuelo(c, V, A); }
   else if(V.hp <= 0){ V.morto = true; V.tMorte = t; A.abates = (A.abates || 0) + 1; V.mortes = (V.mortes || 0) + 1; V.mortoPorJog = t;
     if(aberto && !A.isBot && !V.isBot) fimPk(c, A, V, inocente);                                 /* [pk] karma / vitoria / item do PK */
@@ -255,7 +288,7 @@ function fere(c, A, V, base, t, pid, tipo){
 let proxProj = 1;
 function criaProj(c, A, d, idx){
   const p = d.proj, dx = Math.sin(A.f), dz = Math.cos(A.f);
-  const pr = { basico: idx < 0 && !d.magia, id: proxProj++, A, x: A.x + dx * 1.2, z: A.z + dz * 1.2, dx, dz, v: Math.max(4, Math.min(40, +p.speed || 12)), w: Math.max(.3, Math.min(4, +p.width || 1)), range: Math.max(2, Math.min(40, d.range || 12)), d: 0, dmg: d.dmg, pierce: !!p.pierce, hit: new Set(), tl: agora(), par: +p.paralisa || 0, zona: d.zona || null, cura: +d.cura || 0, passaAliado: !!p.passaAliado };
+  const pr = { basico: idx < 0 && !d.magia, id: proxProj++, A, x: A.x + dx * 1.2, z: A.z + dz * 1.2, dx, dz, v: Math.max(4, Math.min(40, +p.speed || 12)), w: Math.max(.3, Math.min(4, +p.width || 1)), range: Math.max(2, Math.min(40, d.range || 12)), d: 0, dmg: d.dmg, pierce: !!p.pierce, hit: new Set(), tl: agora(), par: +p.paralisa || 0, zona: d.zona || null, nat: d.nat || null, natFrac: d.natFrac || 1, cura: +d.cura || 0, passaAliado: !!p.passaAliado };
   (c.proj = c.proj || []).push(pr); if(c.proj.length > 200) c.proj.shift();
   difunde(c, { t: 'proj', pid: pr.id, a: A.id, ar: A.arma, i: idx, x: r2(pr.x), z: r2(pr.z), dx: r2(dx), dz: r2(dz), v: pr.v, r: pr.range }, A);
 }
@@ -269,7 +302,7 @@ function passaProj(c, t){
       if(!aliado && (t < V.imune || !podeFerir(c, p.A, V, t))) continue;      /* inimigo: so quem pode ferir (e sem esquiva) */
       const sx = nx - p.x, sz = nz - p.z, l2 = sx * sx + sz * sz || 1e-6, u = Math.max(0, Math.min(1, ((V.x - p.x) * sx + (V.z - p.z) * sz) / l2)), qx = p.x + sx * u, qz = p.z + sz * u;      /* trecho percorrido neste quadro: nao atravessa ninguem em alta velocidade */
       if(aliado && Math.hypot(V.x - qx, V.z - qz) <= p.w * .5 + .55){ p.hit.add(V.id); curaJog(c, p.A, V, p.cura, t); if(!p.passaAliado){ p.d = p.range + 1; break; } continue; }
-      if(Math.hypot(V.x - qx, V.z - qz) <= p.w * .5 + .55){ p.hit.add(V.id); fere(c, p.A, V, p.dmg, t, p.id, p.basico ? { b: p.dmg / 18 } : null); if(p.par) paralisa(c, p.A, V, p.par, p.zona); if(!p.pierce){ p.d = p.range + 1; break; } }
+      if(Math.hypot(V.x - qx, V.z - qz) <= p.w * .5 + .55){ p.hit.add(V.id); fere(c, p.A, V, p.dmg, t, p.id, p.nat ? { nat: p.nat, frac: p.natFrac } : p.basico ? { b: p.dmg / 18 } : null); if(p.par) paralisa(c, p.A, V, p.par, p.zona); if(!p.pierce){ p.d = p.range + 1; break; } }
     }
     p.x = nx; p.z = nz; p.d += passo; if(p.d >= p.range) L.splice(i, 1);
   }
@@ -303,7 +336,7 @@ function areaSkill(c, A, d, m){
   const tk = Array.isArray(d.area.ticks) && d.area.ticks.length ? d.area.ticks.slice(0, 8) : [0], ps = Array.isArray(d.area.peso) ? d.area.peso : [], soma = tk.reduce((s, _, i) => s + (+ps[i] > 0 ? +ps[i] : 1), 0) || 1;
   tk.forEach((off, i) => setTimeout(() => {
     if(A.morto) return; const t2 = agora(), dm = Math.max(1, Math.round(d.dmg * ((+ps[i] > 0 ? +ps[i] : 1) / soma)));
-    for(const V of c.jog.values()){ if(V === A || V.morto || t2 < V.imune || !podeFerir(c, A, V, t2)) continue; if(Math.hypot(V.x - x, V.z - z) <= (d.area.raio || 2) + .45) fere(c, A, V, dm, t2, 0); }
+    for(const V of c.jog.values()){ if(V === A || V.morto || t2 < V.imune || !podeFerir(c, A, V, t2)) continue; if(Math.hypot(V.x - x, V.z - z) <= (d.area.raio || 2) + .45) fere(c, A, V, dm, t2, 0, d.nat ? { nat: d.nat, frac: (+ps[i] > 0 ? +ps[i] : 1) / soma } : undefined); }
   }, (dl + Math.max(0, Math.min(2, +off || 0))) * 1000));
 }
 /* [clerigo] cura de jogador: +1% por ponto de INT acima de 18; curar quem esta em PvP (flag/karma) deixa o curador com flag, como no L2 */
@@ -379,33 +412,35 @@ function ataqueMira(c, A, m, t){
 
 /* ---- ataque: o servidor resolve ---- */
 function ataque(c, A, m){
-  if(A.morto) return; const t = agora(); let d, parte2 = false;
+  if(A.morto) return; const t = agora(); let d, parte2 = false, sk = null;
   if(!A.cd) A.cd = {};
   if(m.k === 'b' && BASICO[A.arma] && BASICO[A.arma].proj){                  /* [clerigo] ataque basico de projetil (Lamina de Luz): voa de verdade, cura aliado e fere inimigo */
     const mb = BASICO[A.arma]; if(!mb.niveis[m.id] || t - A.ultB < .22) return; A.ultB = t; if(typeof m.f === 'number') A.f = m.f;
-    if(mb.l2 && mb.l2.niveis){ criaProj(c, A, { dmg: Math.round(poderL2(mb.l2, A) * (1 + tiro(A))), range: mb.range, proj: mb.proj, magia: true }, -1); return; }      /* [classes-l2] ataque padrao = magia do L2 (Wind Strike, Aura Bolt...): dano pela formula da skill com o poder do nivel, nao pelo golpe da arma */
+    if(mb.l2 && mb.l2.niveis){ const sb = tiro(A); criaProj(c, A, { dmg: Math.round(poderL2(mb.l2, A) * (1 + sb)), range: mb.range, proj: mb.proj, magia: true, nat: NATIVO ? { mag: true, ss: sb > 0, poder: poderL2(mb.l2, A) } : null }, -1); return; }      /* [classes-l2] ataque padrao = magia do L2 (Wind Strike, Aura Bolt...): dano pela formula da skill com o poder do nivel, nao pelo golpe da arma */
     criaProj(c, A, { dmg: Math.round(mb.dmg * (1 + tiro(A))), range: mb.range, proj: mb.proj, cura: mb.cura }, -1); return;
   }
   if(m.k === 'b' && BASICO[A.arma]){ ataqueMira(c, A, m, t); return; }
   if(m.k === 'b'){ d = BASIC[m.id]; if(!d || t - A.ultB < .22) return; A.ultB = t; d = Object.assign({ golpe: m.id }, d); }
   else if(m.k === 's'){
-    const i = m.i | 0, lista = SKILLS[A.arma], s = lista && lista[i]; if(!s) return;
+    const i = m.i | 0, lista = SKILLS[A.arma], s = lista && lista[i]; if(!s) return; sk = s;
     if((m.p | 0) > 1){ if(A.ultSk !== A.arma + i || t - A.ultSkT > Math.max(3, (s.dur || 0) + 1)) return; if((A.skPartes = (A.skPartes || 0) + 1) >= (s.nh || 1)) return; parte2 = true; }      /* [hits-cabal] no maximo nh-1 golpes extras por lancamento (antes: ilimitado dentro da janela) */   /* [guerreiro] janela = duracao da skill (Tufao ~4,2 s) */            /* 2o golpe da mesma skill: sem nova recarga */
     else { if((A.cd[A.arma + i] || 0) > t + .9) return; A.cd[A.arma + i] = t + s.cd; A.ultSk = A.arma + i; A.ultSkT = t; A.skPartes = 0; }
     d = { dmg: poderL2(s, A), range: s.range, half: s.half, linha: s.linha, proj: s.proj, area: s.area, zona: s.zona, cura: s.cura, suporte: s.suporte };
     if(s.caminho && isFinite(m.x0) && isFinite(m.z0) && Math.hypot(m.x0 - A.x, m.z0 - A.z) <= (s.lg || 8) + 2) d.p0 = { x: +m.x0, z: +m.z0 };   /* [caminho] Investida: corredor do ponto de partida ate onde o golpe sai (limitado ao avanco da skill) */
-    if(s.carga){ const mc = typeof m.mc === 'number' && isFinite(m.mc) ? Math.max(s.carga[0], Math.min(s.carga[1], m.mc)) : s.carga[0]; d.dmg = Math.round(d.dmg * mc); }   /* [feixe-escudo] skill carregada: o cliente manda o multiplicador da carga, o servidor limita (sem carga informada = o minimo) */
+    if(s.carga){ const mc = typeof m.mc === 'number' && isFinite(m.mc) ? Math.max(s.carga[0], Math.min(s.carga[1], m.mc)) : s.carga[0]; d.dmg = Math.round(d.dmg * mc); d.cargaMc = mc; }   /* [feixe-escudo] skill carregada: o cliente manda o multiplicador da carga, o servidor limita (sem carga informada = o minimo) */
   } else return;
   A.f = typeof m.f === 'number' ? m.f : A.f;
-  const ss = parte2 ? (A.ssUlt || 0) : (A.ssUlt = tiro(A)); if(ss) d = Object.assign({}, d, { dmg: Math.round(d.dmg * (1 + ss)) });      /* soulshot: o 2o golpe da skill usa o mesmo tiro */
+  const ss = parte2 ? (A.ssUlt || 0) : (A.ssUlt = tiro(A)); if(!parte2) A.ssT = t; if(ss) d = Object.assign({}, d, { dmg: Math.round(d.dmg * (1 + ss)) });
+  if(NATIVO && sk && sk.niveis && sk.l2){ const tp = sk.l2tipo; d = Object.assign({}, d, { nat: { mag: tp ? /MDAM|DRAIN/.test(tp) : SL2.ehMago(CLASSE_DA_ARMA[A.arma] || ''), ss: ss > 0, poder: poderL2(sk, A) * (d.cargaMc || 1) } }); }      /* [fase5] skill do L2: poder do nivel + formula nativa */
+  else if(NATIVO && m.k === 'b' && !BASICO[A.arma]) d = Object.assign({}, d, { nat: { mag: false, ss: ss > 0, poder: 0 } });      /* soulshot: o 2o golpe da skill usa o mesmo tiro */
   if(d.suporte){ if(!parte2) suporteSkill(c, A, d, m, t); return; }                                          /* [clerigo] escudo / purificacao / prece */
   if(d.area){ if(!parte2) areaSkill(c, A, d, m); return; }                                                    /* [mago] skill de area: aviso e dano no ponto mirado */
   if(!parte2) difunde(c, { t: 'atk', id: A.id, k: m.k, v: m.k === 'b' ? m.id : (m.i | 0), f: r2(A.f) });       /* so para o visual dos outros */
   if(d.proj){ if(!parte2){      /* [hits-cabal 23/11/2026] proj.salva = instantes (s) de cada projetil da salva (ex.: Shuriken de Vento = 3); o dano da skill e repartido entre eles */
       const sv = Array.isArray(d.proj.salva) && d.proj.salva.length ? d.proj.salva.slice(0, 6) : [0];
-      sv.forEach((off, i) => setTimeout(() => { if(A.morto) return; criaProj(c, A, Object.assign({}, d, { dmg: Math.max(1, Math.round(d.dmg / sv.length)) }), m.i | 0); }, Math.max(0, Math.min(1, +off || 0)) * 1000));
+      sv.forEach((off, i) => setTimeout(() => { if(A.morto) return; criaProj(c, A, Object.assign({}, d, { dmg: Math.max(1, Math.round(d.dmg / sv.length)), natFrac: 1 / sv.length }), m.i | 0); }, Math.max(0, Math.min(1, +off || 0)) * 1000));
     } return; }
-  const tipoB = d.golpe ? { b: ((Combate.dados().golpeBasico || {})[d.golpe] || 1) * (1 + (ss || 0)) } : null;      /* [dano-l2] ataque padrao: golpe do combo x soulshot */                                                /* skill de projetil: voa de verdade (da para ver e desviar) */
+  const tipoB = d.nat ? { nat: d.nat, frac: 1 } : d.golpe ? { b: ((Combate.dados().golpeBasico || {})[d.golpe] || 1) * (1 + (ss || 0)) } : null;      /* [dano-l2] ataque padrao: golpe do combo x soulshot */                                                /* skill de projetil: voa de verdade (da para ver e desviar) */
   /* [reacao] golpe corpo a corpo de BOT: o dano cai no quadro do golpe (m.atraso s depois do aviso), reconferindo posicao/esquiva/guarda NESSE instante.
      Antes o dano era instantaneo no aviso: nao dava para esquivar nem bloquear. Humanos nao mudam (m.atraso so vem do fakes.js). */
   const aplica = (t) => {
@@ -472,7 +507,7 @@ wss.on('connection', ws => {
       const mapa = MAPAS[m.mapa] ? m.mapa : 'cidade', sid = pers ? pers.id : String(m.sid || ('s' + proxId)).slice(0, 24), mate = colega(mapa, sid); const gJoin = [...grupos.values()].find(x => x.membros.has(sid));
       c = mapa === 'masmorra' ? canalMasmorra(gJoin ? gJoin.id : 0) : (mate && mate.canalRef && mate.canalRef.jog.size < (mapa === 'pvp' ? CAP_PVP : CAP)) ? mate.canalRef : canalLivre(mapa, m.canal | 0);
       J = { contaChave: Admins.chaveDaConta(conta), id: proxId++, ws, nome: String(m.nome || 'Heroi').slice(0, 16), raca: String(m.raca || 'fighter').slice(0, 20), cls: String(m.cls || 'fighter').slice(0, 12), arma: SKILLS[m.arma] ? m.arma : 'sword',
-            sid, pers, lv: pers ? pers.level : 1, cid: pers ? pers.id : '', party: 0, canalRef: null, mapa, x: 0, z: 0, f: Math.PI, a: 'idle', ts: 1, guarda: false, pmax: Math.max(50, Math.min(pers ? pmaxMax(pers) : 5000, m.pmax | 0 || 100)), hp: 0, morto: false, tMorte: 0, imune: 0, ultB: 0, cd: {}, abates: 0, mortes: 0, ultSt: agora(), ultChat: 0, team: '', duelo: null, pedidoDe: 0, pedidoT: 0 };
+            sid, pers, lv: pers ? pers.level : 1, cid: pers ? pers.id : '', party: 0, canalRef: null, mapa, x: 0, z: 0, f: Math.PI, a: 'idle', ts: 1, guarda: false, pmax: pers && NATIVO ? pmaxMax(pers) : Math.max(50, Math.min(pers ? pmaxMax(pers) : 5000, m.pmax | 0 || 100)), hp: 0, morto: false, tMorte: 0, imune: 0, ultB: 0, cd: {}, abates: 0, mortes: 0, ultSt: agora(), ultChat: 0, team: '', duelo: null, pedidoDe: 0, pedidoT: 0 };
       const sp = posSpawn(c, J); J.x = sp.x; J.z = sp.z; J.f = Math.PI;
       if((mapa === 'cidade' || MAPAS[mapa].aberto) && typeof m.x === 'number' && typeof m.z === 'number' && Math.abs(m.x) < 3000 && Math.abs(m.z) < 3000){ J.x = m.x; J.z = m.z; }      /* na cidade o jogador ja esta no mundo: a posicao inicial e a dele */
       J.hp = J.pmax; J.canalRef = c; J.canal = c.n; c.jog.set(J.id, J); J.enV = Inv.encArma(pers);
@@ -493,7 +528,7 @@ wss.on('connection', ws => {
         const dx = m.x - J.x, dz = m.z - J.z, d = Math.hypot(dx, dz), mult = J.adminSpeed || 1, max = VMAX * mult * dt + .5;
         if(d > max){ J.x += dx / d * max; J.z += dz / d * max; } else { J.x = m.x; J.z = m.z; }          /* limita a velocidade; se andou demais, so chega mais devagar */
       }
-      if(typeof m.pm === 'number' && isFinite(m.pm)){ const pm = Math.max(50, Math.min(J.pers ? pmaxMax(J.pers) : 5000, m.pm | 0)); if(pm !== J.pmax){ const cheio = J.hp >= J.pmax; J.pmax = pm; J.hp = cheio && !J.morto ? pm : Math.min(J.hp, pm); } }      /* vida maxima atual do jogo (nivel/equipamento carregam depois de entrar); limitada pelo que o personagem pode ter */
+      if(typeof m.pm === 'number' && isFinite(m.pm)){ const pm = J.pers && NATIVO ? pmaxMax(J.pers) : Math.max(50, Math.min(J.pers ? pmaxMax(J.pers) : 5000, m.pm | 0)); if(pm !== J.pmax){ const cheio = J.hp >= J.pmax; J.pmax = pm; J.hp = cheio && !J.morto ? pm : Math.min(J.hp, pm); } }      /* vida maxima atual do jogo (nivel/equipamento carregam depois de entrar); limitada pelo que o personagem pode ter */
       if(typeof m.y === 'number' && isFinite(m.y)) J.y = Math.max(-5000, Math.min(5000, m.y));      /* [mapas-multi] altura no relevo (so para desenhar) */
       if((c.mapa === 'masmorra' || abertoAqui(c, J)) && typeof m.h === 'number' && !J.morto){ const h = Math.max(0, Math.min(J.pmax, m.h | 0)); if(h <= J.hp || !(t - (J.pvpHitT || 0) < 3)) J.hp = h; }      /* [pk] logo depois de golpe de jogador so aceita vida menor (pacote atrasado nao desfaz o dano) */      /* so para a barra do grupo: na masmorra o combate e do jogo */
       if(typeof m.f === 'number') J.f = m.f; J.a = String(m.a || 'idle').slice(0, 24); J.ts = Math.max(.2, Math.min(5, +m.ts || 1)); J.guarda = !!m.g;
@@ -550,7 +585,9 @@ wss.on('connection', ws => {
     }
     else if(m.t === 'mhit'){                                        /* [mobs-servidor] dano do jogador num mob do servidor */
       const W = mundoDe(c); if(!W || J.morto) return; const t = agora(); J.mhT = (J.mhT || []).filter(x => t - x[0] < 1); const mid = m.id | 0; if(J.mhT.length >= 150 || J.mhT.filter(x => x[1] === mid).length >= 15) return; J.mhT.push([t, mid]);      /* [tufao 25/11/2026] skill de area com varios hits (Tufao: 3 por giro): ate 15 hits/s em CADA mob e 150/s no total (antes 30/s no total cortava dano com 4+ mobs em volta) */
-      const mo = W.hit(J, m.id | 0, +m.d || 0, t); if(mo){ abateMundo(c, W, mo); if(W.aoMatar) W.aoMatar(mo); }
+      let dn = +m.d || 0, nat = false; const mo0 = NATIVO && W.mobDe ? W.mobDe(m.id | 0) : null;
+      if(mo0 && mo0.T && mo0.T.l2 && !mo0.morto && (m.k === 's' || m.k === 'b')){ const r = danoMob(J, mo0, m, t); if(r){ dn = r.dano; nat = true; envia(J, { t: 'mdan', id: m.id | 0, d: dn, c: r.crit ? 1 : 0 }); } }      /* [fase5] mob do L2: dano pela formula nativa (o cliente so informa qual golpe/skill acertou) */
+      const mo = W.hit(J, m.id | 0, dn, t, nat); if(mo){ abateMundo(c, W, mo); if(W.aoMatar) W.aoMatar(mo); }
     }
     else if(m.t === 'mfx'){                                         /* [puxao] efeito de skill num mob do servidor (hoje: k 'puxa' = Corrente de Puxao do Guardiao) */
       const W = mundoDe(c); if(!W || J.morto || (m.k !== 'puxa' && m.k !== 'dorme') || typeof W.puxa !== 'function') return; const t = agora(); J.mfT = (J.mfT || []).filter(x => t - x < 1); if(J.mfT.length >= 12) return; J.mfT.push(t);
@@ -600,7 +637,7 @@ wss.on('connection', ws => {
         if(!Mobs.dgTorreOk(key)){ envia(J, { t: 'dgs', k: 'nao' }); return; }
         if(!c.dgsW || c.dgsW.chave !== key){
           const W = c.dgsW = Mobs.criaDg(key);
-          if(W){ W.evento = o => difunde(c, o); W.fere = (Q, ev) => { if(c.jog.get(Q.id) === Q && !Q.morto && !Q.godMode) envia(Q, ev); }; W.tiro = (mo, Q, s) => difunde(c, { t: 'mtiro', id: mo.id, a: Q.id, s: Math.round(s * 100) / 100 }); }      /* dano e projetil dos mobs da DG */
+          if(W){ W.evento = o => difunde(c, o); W.fere = (Q, ev) => { if(c.jog.get(Q.id) === Q && !Q.morto && !Q.godMode) envia(Q, mdmgNativo(W, Q, ev)); }; W.tiro = (mo, Q, s) => difunde(c, { t: 'mtiro', id: mo.id, a: Q.id, s: Math.round(s * 100) / 100 }); }      /* dano e projetil dos mobs da DG */
         }
         if(!c.dgsW){ envia(J, { t: 'dgs', k: 'nao' }); return; }
         envia(J, c.dgsW.estado('ok'));

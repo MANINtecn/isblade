@@ -412,6 +412,7 @@ export const Net = (function(){
     } else if(m.t === 'dg'){ if(ctx.dg) ctx.dg(m);
     } else if(m.t === 'dgconvite'){ puxar(m.key, m.id);
     } else if(m.t === 'recanal'){ if(N.mapa === 'masmorra') N.entrar('masmorra', 0);
+    } else if(m.t === 'mdan'){ if(ctx.mdan) ctx.mdan(m);      /* [fase5] dano que o servidor calculou no mob (numero na tela) */
     } else if(m.t === 'prog'){ if(ctx.prog) ctx.prog(m);
     } else if(m.t === 'proj'){ if(ctx.projRemoto) ctx.projRemoto(m);
     } else if(m.t === 'atk'){ e = remotos.get(m.id); if(e && !e.morto){ if(m.k === 's' && ctx.fxSkill) ctx.fxSkill(e, m.v, m.f, m); else if(m.k === 'b' && ctx.fxBasico) ctx.fxBasico(e, m.v, m.f, m); }
@@ -871,7 +872,10 @@ export const Net = (function(){
   N.usar = function(id){ if(!N.on) return false; send({ t: 'usar', id: id }); return true; };
   N.chat = function(txt, c){ if(N.on) send({ t: 'chat', m: String(txt).slice(0, 120), c: c || '' }); return N.on; };      /* chat: '' geral, 'g' grupo */
   if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){ N._dbgSend = send; N._dbgRemotos = remotos; }      /* so testes locais */
-  N.mhit = function(id, d){ if(N.on) send({ t: 'mhit', id: id, d: Math.round(d) }); };
+  N.mhit = function(id, d, an){      /* [fase5] alem do dano do cliente (usado so em mob que nao e do L2), diz QUAL golpe acertou: o servidor calcula o dano pela formula do L2 */
+    if(!N.on) return; var o = { t: 'mhit', id: id, d: Math.round(d) };
+    if(an){ if(an.skill){ var sk = ctx.skills(), i = -1; for(var j = 0; j < sk.length; j++) if(sk[j].name === an.skill.name){ i = j; break; } if(i >= 0){ o.k = 's'; o.i = i; if(typeof an.mc === 'number') o.mc = an.mc; } } else if(an.id && BASICOS[an.id]) o.k = 'b'; }
+    send(o); };
   N.mfx = function(id, o){ if(N.on) send({ t: 'mfx', id: id, k: o.k, x: Math.round((o.x || 0) * 100) / 100, z: Math.round((o.z || 0) * 100) / 100, s: o.s || 0 }); };      /* [puxao] efeito de skill num mob do servidor */      /* [mobs-servidor] dano num mob do servidor */
   N.mconv = function(n, txt){ if(N.on) send({ t: 'mconv', n: n, m: String(txt || '').slice(0, 160) }); };      /* [moradores] conversa */
   N.classe = function(c){ if(N.on) send({ t: 'classe', c: String(c || '') }); };      /* [classes-l2] escolha da classe no Nv 20 */

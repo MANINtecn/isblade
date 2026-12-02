@@ -70,7 +70,7 @@
       (D.lojas[lojaAtual] || []).forEach(function(id){
         var c = D.consumiveis[id];
         if(!c){                                                       /* [graus] equipamento (Sem grau / D): sai Normal */
-          var q = op.equip && op.equip(id), P = q && D.equip && D.equip[q.grau], pr = P && (q.slot === 'weapon' ? P.arma : P.armadura); if(!pr) return;
+          var q = op.equip && op.equip(id), P = q && D.equip && D.equip[q.grau], pr = q && q.preco ? q.preco : P && (q.slot === 'weapon' ? P.arma : P.armadura); if(!pr) return;
           h += '<div class="ln">' + (q.ico ? '<span class="ico">' + q.ico + '</span>' : '') + '<div class="n"><b>' + esc(q.nome) + '</b> <small>' + esc(q.tipo || '') + ' · ' + q.tag + ' · ' + esc(q.stats) + '</small></div><span class="pr">' + pr.toLocaleString('pt-BR') + ' A</span>' +
             '<button type="button" data-c="' + id + '" data-q="1">Comprar</button></div>';
           return;

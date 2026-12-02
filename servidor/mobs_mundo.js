@@ -7,6 +7,8 @@
    parados a `ajuda` m entram junto; puxado alem de `volta` m de casa: desiste, volta e recupera a vida. Spot so existe com jogador a `ativa` m;
    some (se nao estiver lutando) sem ninguem a `solta` m. Nasce longe (>= 9 m) dos jogadores. */
 const fs = require('fs'), path = require('path');
+const SL2 = require('./status_l2.js'), NATIVO = process.env.DANO_L2N !== '0';      /* [fase5] vida do mob do L2 = aCis (HP x bonus CON) */
+function hpNativo(T, tipo, k){ if(!NATIVO || !T || !T.l2) return T.hp; try { return Math.max(1, Math.round(SL2.statusMob(tipo, T.l2.nivel).hpMax * (k || 1))); } catch(e){ return T.hp; } }
 const RAIZ = path.join(__dirname, '..', 'prototipo');
 const J = f => JSON.parse(fs.readFileSync(path.join(RAIZ, f), 'utf8'));
 const CFG = {                                                   /* mapa do servidor -> spots.json e walkgrid (mesmo do cliente: arena.html MAPAS_ABERTOS) */
@@ -118,7 +120,7 @@ class Mundo {
   nasce(sp, vg, jog){
     const s = sp.s, T = DG.mobs[s.tipo]; if(!T) return; const p = this.ponto(s); if(!p) return;
     for(const P of jog) if(Math.hypot(P.x - p[0], P.z - p[1]) < (s.adm ? 2.5 : 9)) return;           /* nao nasce colado em ninguem (spots do GM: so 2,5 m, para voltarem a nascer perto de quem acabou de entrar) */
-    const m = { id: this.novoId ? this.novoId() : this.prox++, dif: s.dif || this.difMapa, tipo: s.tipo, T, x: p[0], z: p[1], y: p[2], hx: p[0], hz: p[1], hy: p[2], f: Math.random() * 6.283, hp: T.hp, max: T.hp,
+    const m = { id: this.novoId ? this.novoId() : this.prox++, dif: s.dif || this.difMapa, tipo: s.tipo, T, x: p[0], z: p[1], y: p[2], hx: p[0], hz: p[1], hy: p[2], f: Math.random() * 6.283, hp: hpNativo(T, s.tipo), max: hpNativo(T, s.tipo),
       agr: !!(s.chefe || T.agressivo || Math.random() < (s.agr || 0)), engaj: false, volta: false, vt: 0, st: 0, stT: 0, alvo: 0, dano: new Map(), foco: null, morto: false, mT: 0, chefe: !!s.chefe };
     this.mobs.set(m.id, m); vg.m = m;
     if(s.chefe && this.aviso && (s.resp || 300) >= 200) this.aviso(T.name + ' apareceu em ' + (s.local || ({ curuma: 'Cruma', fortress: 'Fortaleza', pantano: 'Pantano Flamejante', dion: 'Dion' })[this.mapa] || 'Talking Island') + '!');
@@ -246,10 +248,11 @@ class Mundo {
     }
   }
   /* dano do jogador J no mob id: devolve o mob se morreu */
-  hit(Jg, id, d, t){
+  mobDe(id){ return this.mobs.get(id) || null; }
+  hit(Jg, id, d, t, nat){
     const m = this.mobs.get(id); if(!m || m.morto) return null;
     if(Math.hypot(Jg.x - m.x, Jg.z - m.z) > 26) return null;                                          /* longe demais para ter acertado */
-    d = Math.max(0, Math.min(2500, d | 0)); if(!d) return null;
+    d = Math.max(0, Math.min(nat ? 90000 : 2500, d | 0)); if(!d) return null;
     if(m.T.armor) d = Math.max(1, Math.round(d * .85));
     m.hp = Math.max(0, m.hp - d); m.dano.set(Jg.id, (m.dano.get(Jg.id) || 0) + d);
     if(!m.engaj || m.volta){ m.volta = false; m.alvo = Jg.id; this.engaja(m); }
@@ -320,7 +323,7 @@ class MundoDg extends Mundo {
   agrDe(T){ return !!(T.isMiniBoss || T.agressivo || Math.random() < (this.D.agressivos || 0)); }
   cria(tipo, p){
     const T = this.TT[tipo]; if(!T || !p) return null;
-    const m = { id: this.prox++, dif: this.chave, tipo, T, x: p[0], z: p[1], y: p[2], hx: p[0], hz: p[1], hy: p[2], f: Math.random() * 6.283, hp: T.hp, max: T.hp, agr: this.agrDe(T), engaj: false, volta: false, vt: 0, st: 0, stT: 0, alvo: 0, dano: new Map(), foco: null, morto: false, mT: 0, chefe: !!T.isMiniBoss };
+    const m = { id: this.prox++, dif: this.chave, tipo, T, x: p[0], z: p[1], y: p[2], hx: p[0], hz: p[1], hy: p[2], f: Math.random() * 6.283, hp: hpNativo(T, tipo, T.hp / ((DG.mobs[tipo] || T).hp || T.hp)), max: hpNativo(T, tipo, T.hp / ((DG.mobs[tipo] || T).hp || T.hp)), agr: this.agrDe(T), engaj: false, volta: false, vt: 0, st: 0, stT: 0, alvo: 0, dano: new Map(), foco: null, morto: false, mT: 0, chefe: !!T.isMiniBoss };
     this.mobs.set(m.id, m); return m;
   }
   iniciar(){                                                          /* (re)comeca o andar */
@@ -369,7 +372,8 @@ class Mundos {
   set aviso(f){ this.subs.forEach(W => { W.aviso = f; }); }
   set tele(f){ this.subs.forEach(W => { W.tele = f; }); }                      /* [chefes-marcados] */
   tick(t, dt, jog){ for(const W of this.subs) W.tick(t, dt, jog); }
-  hit(Jg, id, d, t){ for(const W of this.subs) if(W.mobs.has(id)) return W.hit(Jg, id, d, t); return null; }
+  mobDe(id){ for(const W of this.subs) if(W.mobs.has(id)) return W.mobs.get(id); return null; }
+  hit(Jg, id, d, t, nat){ for(const W of this.subs) if(W.mobs.has(id)) return W.hit(Jg, id, d, t, nat); return null; }
   puxa(Jg, id, x, z, t){ for(const W of this.subs) if(W.mobs.has(id)) return W.puxa(Jg, id, x, z, t); return null; }
   tauntUm(Jg, f, alc, t){ let r = null; for(const W of this.subs){ const q = W.tauntUm(Jg, f, alc, t); if(q && (!r || q.d < r.d)) r = q; } return r; }      /* [classes-l2] */
   dorme(Jg, id, s, t){ for(const W of this.subs) if(W.mobs.has(id)) return W.dorme(Jg, id, s, t); return null; }      /* [elemental] */

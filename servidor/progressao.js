@@ -54,7 +54,8 @@ function xpAbate(dif, tipo, lvJog){
 }
 
 /* dados que o cliente recebe (mensagem `prog` e boas-vindas) */
-function info(p){ return { lvl: p.level, xp: p.xp | 0, need: xpNeed(p.level), max: NIVEL_MAX(), classe: classeDe(p), pontos: pontosLivres(p), attr: Object.assign({ for: 0, int: 0, agi: 0, vit: 0 }, p.attr || {}), st: statsDe(p) }; }
+let NAT = null; const setNat = f => { NAT = f; };      /* [fase5] status nativos do L2 (servidor/status_l2.js) injetados pelo server.js */
+function info(p){ return { nat: NAT ? NAT(p) : undefined, lvl: p.level, xp: p.xp | 0, need: xpNeed(p.level), max: NIVEL_MAX(), classe: classeDe(p), pontos: pontosLivres(p), attr: Object.assign({ for: 0, int: 0, agi: 0, vit: 0 }, p.attr || {}), st: statsDe(p) }; }
 
 /* soma xp; retorna true se subiu de nivel */
 function ganha(p, v){
@@ -82,6 +83,6 @@ function distribui(p, gastar){
 const reseta = p => { p.attr = { for: 0, int: 0, agi: 0, vit: 0 }; return true; };           /* reset sempre gratis (decisao do dono) */
 
 /* vida maxima que o servidor aceita do cliente: base + equipamento + nivel + vitalidade */
-const pmaxMax = p => 400 + (p.level | 0) * 20 + 6 * Math.max(0, statsDe(p).vit - ((P.classes[classeDe(p)] || { inicial: {} }).inicial.vit | 0)) + 200;
+const pmaxMax = p => NAT ? Math.max(50, NAT(p).hp) : 400 + (p.level | 0) * 20 + 6 * Math.max(0, statsDe(p).vit - ((P.classes[classeDe(p)] || { inicial: {} }).inicial.vit | 0)) + 200;
 
-module.exports = { perde, adenaAbate, Rates, recarrega: carrega, dados: () => P, NIVEL_MAX, xpNeed, xpMob, abates, pontosTotais, pontosLivres, statsDe, classeDe, xpAbate, info, ganha, distribui, reseta, pmaxMax, ATTRS };
+module.exports = { setNat, perde, adenaAbate, Rates, recarrega: carrega, dados: () => P, NIVEL_MAX, xpNeed, xpMob, abates, pontosTotais, pontosLivres, statsDe, classeDe, xpAbate, info, ganha, distribui, reseta, pmaxMax, ATTRS };
