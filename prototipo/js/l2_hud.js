@@ -503,9 +503,15 @@ export const L2Hud = {
       // CP
       var cpFill = document.getElementById('l2CpFill');
       var cpVal = document.getElementById('l2CpVal');
-      var cpPct = 100; // [cp] personagem ainda nao tem CP; S.gauge era a GUARDA DO INIMIGO (caia a cada golpe)
-      if (cpFill) cpFill.style.width = cpPct.toFixed(1) + '%';
-      if (cpVal) cpVal.textContent = Math.round(cpPct) + ' / 100';
+      var cpMx = S.cpMax || (S.nat && S.nat.cp) || 0;      /* [fase5] CP do L2 (servidor): golpe de jogador gasta o CP primeiro; regenera a cada 3 s */
+      if (cpMx) {
+        var cpA = Math.max(0, Math.min(cpMx, Math.round(S.cp !== undefined ? S.cp : cpMx)));
+        if (cpFill) cpFill.style.width = (cpA / cpMx * 100).toFixed(1) + '%';
+        if (cpVal) cpVal.textContent = cpA + ' / ' + cpMx;
+      } else {
+        if (cpFill) cpFill.style.width = '100%';
+        if (cpVal) cpVal.textContent = '100 / 100';
+      }
 
       // MP (Stamina)
       var stMx = (typeof window.stMax === 'function') ? window.stMax() : 100; // [estamina] maximo por nivel
@@ -784,7 +790,7 @@ export const L2Drag = {
           id: 'inv',
           storageKey: 'isblade.pos_l2_inv',
           width: 256,
-          height: 382,
+          height: 401,
           defaultPos: function() {
             var w = window.innerWidth || 1024;
             return (w >= 900)

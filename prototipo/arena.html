@@ -490,12 +490,12 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/arma_grau.js?v=47"></script><script src="js/armadura_l2.js?v=2"></script>
 <script src="js/expedicao.js?v=5"></script>
 <script src="js/modo_camera.js?v=1"></script>
-<script src="js/inventario_ui.js?v=39"></script>
+<script src="js/inventario_ui.js?v=40"></script>
 <script src="js/skills_ui.js?v=42"></script>
 <script src="js/brilho_encanto.js?v=2"></script>
 <script src="js/sons_l2.js?v=2"></script>
 <script src="js/ceu_l2.js?v=6"></script>
-<script src="js/status.js?v=31"></script>
+<script src="js/status.js?v=32"></script>
 <script src="js/l2_teleport.js"></script>
 <script src="js/painel_bots.js?v=7"></script>
 <script src="js/painel_admin.js?v=12"></script>
@@ -729,7 +729,7 @@ import * as THREE from './lib/vendor.js';
 window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [assets-web] troca a origem pela entrega (meshopt + WebP/KTX2); regras em REGRAS_ASSETS_WEB.md */
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 import { Guardiao } from './js/guardiao.js?v=46';
-import { Net } from './js/net.js?v=64';
+import { Net } from './js/net.js?v=65';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -748,7 +748,7 @@ function ckSet(k,v){try{localStorage.setItem(ck(k),v);}catch(_){}}
 import { Torre } from './js/torre.js?v=10';
 var TORRE_MODE=/[?&]mapa=torre/.test(location.search);var MAPA_ABERTO=(location.search.match(/[?&]mapa=(fortress|blazing_swamp|curuma|dion)/)||[])[1]||null;/* [mapas-abertos] */var TORRE_DG=!/[?&]dg=classica/.test(location.search);/* DG da torre: portal -> dificuldade -> torre (?dg=classica volta as salas antigas) */window.Torre=Torre;/* >>> CLAUDE [torre] mapa da torre do Baium (3 andares); ?mapa=torre&cenario=0 */
 /* <<< CLAUDE [guardiao] */
-import { MuHud } from './js/mu_hud.js?v=48';
+import { MuHud } from './js/mu_hud.js?v=49';
 
 window.THREE = THREE;
 
@@ -7062,7 +7062,7 @@ function statTxt(stats){return Object.keys(stats).map(function(k){var s=ITM.stat
 
 function saveInv(){if(INV_SRV)return;try{ckSet('isblade.inv',JSON.stringify(INV));}catch(_){}}
 /* [inventario-servidor] online, o inventario e a adena vem do servidor (servidor/inventario.js): aqui so se pede e se mostra */
-var INV_SRV=false,ADENA=0,CONSUM={};
+var INV_SRV=false,ADENA=0,CONSUM={};window.__invDados=function(){return {itm:ITM,inv:INV,consum:CONSUM};};/* [fase5] peso do L2 na janela de status (js/status.js) */
 function invDoServidor(m){
   if(!m||!m.inv||!Array.isArray(m.inv.items))return;
   INV={items:m.inv.items,equip:m.inv.equip||{}};ADENA=m.inv.adena|0;CONSUM=m.inv.consum||{};INV_SRV=true;
@@ -9823,7 +9823,7 @@ Net.init({
   nome:function(){return localStorage.getItem('isblade.player_name')||'Heroi';},tipo:function(){return localStorage.getItem('isblade.char_type')||'fighter';},
   loadL2:function(url,cb){loadL2Player(url,{blade:0xdfe8ff,emis:0x3a5fb0,glow:0x5aa9ff,guard:0x8b7bff},cb);},
   playClip:playClip,anexar:function(r,T){Guardiao.anexarClipes(r,T);},clipDaPose:function(pose,e){var oW=WPN,oV=vrm;try{WPN=e.arma;vrm=e.rig;var c=getClipConfig(pose);return c&&c.c?{c:c.c,sp:c.sp}:null;}catch(_){return null;}finally{WPN=oW;vrm=oV;}}/* [pose-remota] pose (w_n0, g_s1, c_s2...) -> clipe real do modelo do outro jogador */,ajusteRemoto:function(r,a,c,t,dt){Guardiao.ajusteRemoto(r,a,c,t,dt);},
-  skills:function(){return SK;},mp:function(m){S.mp=m.v;S.mpMax=m.max;if(m.falta){try{floatText('MP insuficiente','#6fa8ff',16,'p');}catch(_){}}},mdan:function(m){var mo=null;for(var q=0;q<MOBS.length;q++)if(MOBS[q].nid===m.id){mo=MOBS[q];break;}if(!mo)return;try{DanoTela.num(m.d,{x:mo.x,y:2.2*mo.T.size,z:mo.z},m.c?'c':'n','m'+m.id,'',camera);}catch(_){}},dg:grpRecebe,irDg:function(k){if(DG.run||DG.pvp)return;location.href='arena.html?mode=dungeon&go='+k;},prog:aplicaProg,fxSkill:skillFxRemoto,cc:ccRecebe,projRemoto:projRemoto,projFim:projFim,fxBasico:fxBasicoRemoto,hitFx:hitFxRemoto,floatText:floatText,banner:banner,sysMsg:sysMsg,
+  skills:function(){return SK;},mp:function(m){if(m.v!==undefined){S.mp=m.v;S.mpMax=m.max;}if(m.cp!==undefined){S.cp=m.cp;S.cpMax=m.cpm;}if(m.falta){try{floatText('MP insuficiente','#6fa8ff',16,'p');}catch(_){}}},mdan:function(m){var mo=null;for(var q=0;q<MOBS.length;q++)if(MOBS[q].nid===m.id){mo=MOBS[q];break;}if(!mo)return;try{DanoTela.num(m.d,{x:mo.x,y:2.2*mo.T.size,z:mo.z},m.c?'c':'n','m'+m.id,'',camera);}catch(_){}},dg:grpRecebe,irDg:function(k){if(DG.run||DG.pvp)return;location.href='arena.html?mode=dungeon&go='+k;},prog:aplicaProg,fxSkill:skillFxRemoto,cc:ccRecebe,projRemoto:projRemoto,projFim:projFim,fxBasico:fxBasicoRemoto,hitFx:hitFxRemoto,floatText:floatText,banner:banner,sysMsg:sysMsg,
   iHit:function(d){S.shake=Math.max(S.shake,.08);},
   meHit:function(d,ratio,b){
     S.php=Math.max(0,Math.round(S.pmax*ratio));DanoTela.num(d,{x:S.px,y:3.2,z:S.pz},'r','p',b?'BLOQUEOU':'',camera);/* [dano-tela] */SFX.play(b?'block':'hurt');hurtFlash();S.shake=Math.max(S.shake,b?.1:.25);

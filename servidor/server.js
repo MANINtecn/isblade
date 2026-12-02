@@ -223,15 +223,20 @@ function nivelSkill(s, A){ if(!s || !s.niveis) return 0; const L = (A.pers && A.
 function mpSkill(s, A, id){ const d = SKL2[id]; if(!d || !d.mp || !d.mp.length) return 0; return d.mp[Math.min(nivelSkill(s, A), d.mp.length - 1)] | 0; }
 function mpIni(J){ const L = (J.pers && J.pers.level) || J.lv || 1; if(J._mpLv !== L) J._st = null; const s = statusDe(J, agora()); J.mpMax = s.mpMax; if(J.mp === undefined || (J._mpLv !== undefined && L > J._mpLv)) J.mp = s.mpMax; J._mpLv = L;      /* subiu de nivel: MP cheio (como no L2) */
   if(J.mp > J.mpMax) J.mp = J.mpMax; return s; }
+function cpIni(J){ const L = (J.pers && J.pers.level) || J.lv || 1, s = statusDe(J, agora()); J.cpMax = s.cpMax || 0; if(J.cp === undefined || J.cp > J.cpMax || (J._cpLv !== undefined && L > J._cpLv)) J.cp = J.cpMax; J._cpLv = L; return s; }      /* subiu de nivel: CP cheio (como no L2) */      /* [fase5] CP do L2: so jogador/bot (Playable) gasta CP; mob bate direto no HP */
+function cpCheio(J){ if(!NATIVO) return; cpIni(J); J.cp = J.cpMax; if(J.pers && !J.isBot) envia(J, { t: 'mp', v: Math.floor(J.mp || 0), max: J.mpMax || 0, cp: Math.floor(J.cp), cpm: J.cpMax }); }
 function gastaMp(J, custo){ if(!NATIVO || !J.pers || J.isBot || !(custo > 0)) return true; mpIni(J);
   if(J.mp < custo){ envia(J, { t: 'mp', v: Math.floor(J.mp), max: J.mpMax, falta: custo }); return false; }
-  J.mp -= custo; envia(J, { t: 'mp', v: Math.floor(J.mp), max: J.mpMax }); return true; }
+  J.mp -= custo; envia(J, { t: 'mp', v: Math.floor(J.mp), max: J.mpMax, cp: Math.floor(J.cp || 0), cpm: J.cpMax || 0 }); return true; }
 if(NATIVO) setInterval(() => { const t = agora(); for(const k in canais) for(const c of canais[k]) for(const J of c.jog.values()){      /* regenera o MP a cada 3 s */
-  if(!J.pers || J.isBot || J.morto) continue; const s = mpIni(J), antes = Math.floor(J.mp), anda = /run|walk|corr/i.test(J.a || '');
-  J.mp = Math.min(J.mpMax, J.mp + s.mpReg * (anda ? .7 : 1.1)); if(Math.floor(J.mp) !== antes) envia(J, { t: 'mp', v: Math.floor(J.mp), max: J.mpMax }); } }, 3000);
+  if(J.morto) continue; const anda = /run|walk|corr/i.test(J.a || '');
+  if(J.isBot || !J.pers){ const s = cpIni(J); J.cp = Math.min(J.cpMax, J.cp + s.cpReg * (anda ? .7 : 1.1)); continue; }      /* bot tambem tem CP (e Playable no L2) */
+  const s = mpIni(J); cpIni(J); const antes = Math.floor(J.mp), cpA = Math.floor(J.cp);
+  J.mp = Math.min(J.mpMax, J.mp + s.mpReg * (anda ? .7 : 1.1)); J.cp = Math.min(J.cpMax, J.cp + s.cpReg * (anda ? .7 : 1.1));
+  if(Math.floor(J.mp) !== antes || Math.floor(J.cp) !== cpA) envia(J, { t: 'mp', v: Math.floor(J.mp), max: J.mpMax, cp: Math.floor(J.cp), cpm: J.cpMax }); } }, 3000);      /* regenera MP e CP a cada 3 s */
 if(NATIVO) Prog.setNat(p => { const s = SL2.statusPers(Object.assign({}, p, { classe: p.classe || 'humanfighter' })), A = { pers: p }, mb = BASICO[p.classe];
   const mpc = (SKILLS[p.classe] || []).map(sk => sk.l2 ? mpSkill(sk, A, sk.l2id) : 0), mpb = mb && mb.l2 && mb.l2.niveis ? mpSkill(mb.l2, A, mb.l2.id) : 0;      /* custo de MP de cada skill da barra (o cliente avisa antes de lancar) */
-  return { mpc, mpb, hp: s.hpMax, mp: s.mpMax, pa: Math.round(s.pAtk), pd: Math.round(s.pDef), ma: Math.round(s.mAtk), md: Math.round(s.mDef), spd: Math.round(s.atkSpd * s.dexB), cr: Math.round(s.rCrit * s.dexB * 10) / 10 }; });      /* o cliente mostra e usa a vida maxima do L2 */
+  return { mpc, mpb, hp: s.hpMax, mp: s.mpMax, pa: Math.round(s.pAtk), pd: Math.round(s.pDef), ma: Math.round(s.mAtk), md: Math.round(s.mDef), spd: Math.round(s.atkSpd * s.dexB), cr: Math.round(s.rCrit * s.dexB * 10) / 10, cp: s.cpMax, crj: Math.round(s.rCrit * s.dexB * 10), acc: s.acc, eva: s.eva, cast: s.castSpd, run: s.runSpd, carga: s.carga, atr: s.atr }; });      /* o cliente mostra e usa a vida maxima do L2 */
 const CLASSE_DA_ARMA = { humanfighter: 'humanfighter', elvenfighter: 'elvenfighter', darkfighter: 'darkfighter', humanmystic: 'humanmystic', elvenmystic: 'elvenmystic', darkmystic: 'darkmystic', knight: 'knight', elfknight: 'elfknight', palusknight: 'palusknight', humanwizard: 'humanwizard', cleric: 'cleric', elvenwizard: 'elvenwizard', darkwizard: 'darkwizard', sword: 'guerreiro', shield: 'guardiao', staff: 'mago', book: 'clerico', elemental: 'elemental', spellsinger: 'spellsinger', spellhowler: 'spellhowler', bishop: 'bishop', l2mystic: 'l2mystic', l2fighter: 'l2fighter', paladin: 'paladin', darkavenger: 'darkavenger', templeknight: 'templeknight', shillienknight: 'shillienknight' };      /* [elemental] Mago Elemental: skills nativas do Sorcerer (data/armas/elemental.json) */
 /* status nativos de um jogador/bot: P.Atk, M.Atk, P.Def, M.Def, HP/MP max (L2). Guardado 4 s. */
 function statusDe(J, t){
@@ -284,11 +289,12 @@ function fere(c, A, V, base, t, pid, tipo){
   if((A.preceAte || 0) > t) dano = Math.round(dano * (1 + (A.preceAtk || 0)));                  /* [clerigo] Prece: +ataque */
   if((V.preceAte || 0) > t) dano = Math.max(1, Math.round(dano / (1 + (V.preceDef || 0))));      /* [clerigo] Prece: +defesa */
   if(V.escudo && V.escudo.ate > t && V.escudo.hp > 0){ const ab = Math.min(V.escudo.hp, dano); V.escudo.hp -= ab; dano -= ab; difunde(c, { t: 'sup', k: 'escudo', v: V.id, hp: V.escudo.hp, max: V.escudo.max }); if(V.escudo.hp <= 0) V.escudo = null; }      /* [clerigo] Escudo Astral absorve */
+  let cpAbs = 0; if(NATIVO && dano > 0){ cpIni(V); if(V.cp > 0){ cpAbs = Math.min(V.cp, dano); V.cp -= cpAbs; dano -= cpAbs; } }      /* [fase5] L2: golpe de jogador (Playable) tira o CP primeiro, o resto vai no HP (aCis PlayerStatus.reduceHp) */
   const duelo = (c.mapa === 'cidade' || c.mapa === 'dion') && emDuelo(A, V, t), aberto = !duelo && abertoAqui(c, A) && abertoAqui(c, V), inocente = aberto && !temKarma(V) && !temFlag(V, t);
   if(aberto && !temKarma(V)) A.flagAte = t + FLAG_S;                 /* [pk] bateu em quem nao e PK: fica roxo */
   V.hp = Math.max(duelo ? 1 : 0, V.hp - dano); V.pvpHitT = t;                    /* duelo nao mata: o ultimo golpe so decide o vencedor */
   if(V.isBot) V.atacante = A.id;                                                  /* [fakes] bot revida quem o atacou */
-  difunde(c, { t: 'hit', v: V.id, a: A.id, d: dano, hp: V.hp, b: bloqueio ? 1 : 0, p: pid || 0, c: critico ? 1 : 0 });
+  difunde(c, { t: 'hit', v: V.id, a: A.id, d: dano + cpAbs, hp: V.hp, b: bloqueio ? 1 : 0, p: pid || 0, c: critico ? 1 : 0, cp: NATIVO ? Math.floor(V.cp || 0) : undefined, cpm: NATIVO ? (V.cpMax || 0) : undefined });
   if(duelo && V.hp <= 1){ fimDuelo(c, V, A); }
   else if(V.hp <= 0){ V.morto = true; V.tMorte = t; A.abates = (A.abates || 0) + 1; V.mortes = (V.mortes || 0) + 1; V.mortoPorJog = t;
     if(aberto && !A.isBot && !V.isBot) fimPk(c, A, V, inocente);                                 /* [pk] karma / vitoria / item do PK */
@@ -730,7 +736,7 @@ wss.on('connection', ws => {
       V.pedidoDe = J.id; V.pedidoT = agora() + DUELO_PEDIDO_S; envia(V, { t: 'duelreq', de: J.id, nome: J.nome }); envia(J, { t: 'duelsent', para: V.id, nome: V.nome });
     } else if(m.t === 'duelok' && (c.mapa === 'cidade' || c.mapa === 'dion') && !J.duelo){
       const A = c.jog.get(J.pedidoDe | 0); J.pedidoDe = 0; if(!A || A.duelo || agora() > J.pedidoT) return; const ini = agora() + DUELO_CONTAGEM;
-      A.duelo = { com: J.id, inicio: ini, fim: 0, reset: 0 }; J.duelo = { com: A.id, inicio: ini, fim: 0, reset: 0 }; A.hp = A.pmax; J.hp = J.pmax;
+      A.duelo = { com: J.id, inicio: ini, fim: 0, reset: 0 }; J.duelo = { com: A.id, inicio: ini, fim: 0, reset: 0 }; A.hp = A.pmax; J.hp = J.pmax; cpCheio(A); cpCheio(J);
       difunde(c, { t: 'duelstart', a: A.id, b: J.id, na: A.nome, nb: J.nome, seg: DUELO_CONTAGEM });
     } else if(m.t === 'duelno'){ const A = c.jog.get(J.pedidoDe | 0); J.pedidoDe = 0; if(A) envia(A, { t: 'duelrecusou', nome: J.nome }); }
     else if(m.t === 'pinvite'){                                       /* convida alguem do mesmo canal para o grupo */
@@ -778,12 +784,12 @@ setInterval(() => {
   for(const c of todosCanais()){
     for(const J of c.jog.values()){
       const eP = estadoPk(J, t), kP = J.pers ? J.pers.karma | 0 : 0; if(eP !== J.stPk || kP !== J.kPk){ J.stPk = eP; J.kPk = kP; envia(J, { t: 'pkst', st: eP, karma: kP }); }      /* [pk] meu estado */
-      if(J.morto && !MAPAS[c.mapa].aberto && t - J.tMorte >= RESP_S){ const sp = posSpawn(c, J); J.x = sp.x; J.z = sp.z; J.hp = J.pmax; J.morto = false; J.imune = t + 2; difunde(c, { t: 'resp', id: J.id, x: r2(J.x), z: r2(J.z), hp: J.hp }); }
+      if(J.morto && !MAPAS[c.mapa].aberto && t - J.tMorte >= RESP_S){ const sp = posSpawn(c, J); J.x = sp.x; J.z = sp.z; J.hp = J.pmax; J.morto = false; J.imune = t + 2; cpCheio(J); difunde(c, { t: 'resp', id: J.id, x: r2(J.x), z: r2(J.z), hp: J.hp }); }
       const d = J.duelo;
       if(d){
         const V = c.jog.get(d.com);
         if(!d.fim && V && t >= d.inicio && Math.hypot(V.x - J.x, V.z - J.z) > DUELO_FUGA && !(V.duelo && V.duelo.fim)) fimDuelo(c, J, V, 'fugiu');
-        if(d.fim && t >= d.reset){ J.hp = J.pmax; J.duelo = null; difunde(c, { t: 'resp', id: J.id, x: r2(J.x), z: r2(J.z), hp: J.hp, keep: 1 }); }       /* depois do duelo: vida cheia, sem teleporte */
+        if(d.fim && t >= d.reset){ J.hp = J.pmax; J.duelo = null; cpCheio(J); difunde(c, { t: 'resp', id: J.id, x: r2(J.x), z: r2(J.z), hp: J.hp, keep: 1 }); }       /* depois do duelo: vida cheia, sem teleporte */
         else if(!V) J.duelo = null;
       }
     }

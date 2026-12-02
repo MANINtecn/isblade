@@ -28,7 +28,7 @@ const hits = b => b.ev.filter(e => e.t === 'hit');
   ok(hits(B).length === 0, 'durante a contagem de 3 s ninguem fere');
   await esp(3000); pos(A, P.x, P.z - 2, 0); pos(B, P.x, P.z, Math.PI); await esp(150); B.ev.length = 0;
   A.send({ t: 'atk', k: 'b', id: 'sweep', f: 0 }); await esp(250); let h = hits(B)[0];
-  ok(!!h && h.d > 0 && h.hp === 100 - h.d, `depois da contagem o ataque acerta (dano ${h && h.d}, vida ${h && h.hp})`);
+  ok(!!h && h.d > 0 && (h.cpm ? (h.cpm - h.cp) + (100 - h.hp) === h.d : h.hp === 100 - h.d), `depois da contagem o ataque acerta (dano ${h && h.d}, vida ${h && h.hp}, CP ${h && h.cp}/${h && h.cpm}; CP do L2 absorve primeiro)`);
   B.ev.length = 0; A.send({ t: 'atk', k: 'b', id: 'sweep', f: Math.PI }); await esp(250); ok(hits(B).length === 0, 'ataque virado para o lado errado nao acerta');
   B.ev.length = 0; await esp(250); A.send({ t: 'atk', k: 'b', id: 'sweep', f: 0 }); A.send({ t: 'atk', k: 'b', id: 'sweep', f: 0 }); await esp(250);
   ok(hits(B).length === 1, 'intervalo minimo entre ataques basicos (2 seguidos = 1 acerto)');

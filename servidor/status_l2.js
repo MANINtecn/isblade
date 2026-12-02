@@ -48,11 +48,17 @@ function status(classe, lv, eqBases){
   let pd = t.pDef; for(const s in v.pecas){ pd += (v.pecas[s].pDef || 0) - nuDe(s, mago); }
   let md = t.mDef; for(const s in v.joias){ md += (v.joias[s].mDef || 0) - NU_JOIA[s]; }
   const wP = v.arma ? (v.arma.pAtk || 0) : t.pAtk, wM = v.arma ? (v.arma.mAtk || 0) : t.mAtk, enc = en ? (mago ? en * 4 : en * 3) : 0;      /* enchant: +P.Atk/+M.Atk (aCis FuncEnchant: +2 por nivel nas armas comuns; aqui valor medio) */
-  const iT = bonus('int', t.int), mT = bonus('men', t.men);
+  const iT = bonus('int', t.int), mT = bonus('men', t.men), cT = bonus('con', t.con), dB = bonus('dex', t.dex), aE = Math.sqrt(Math.round(t.dex)) * 6 + L;
   return { lv: L, classe, mago, rCrit: v.arma ? (v.arma.rCrit || 8) : 4, atkSpd: v.arma ? (v.arma.pAtkSpd || 300) : 300,
     pAtk: (wP + (mago ? 0 : enc)) * bonus('str', t.str) * lm, mAtk: (wM + (mago ? enc : 0)) * lm * lm * iT * iT, pDef: pd * lm, mDef: md * mT * lm,
-    hpMax: Math.round(t.hp[Math.min(L, t.hp.length) - 1] * bonus('con', t.con)), mpMax: Math.round(t.mp[Math.min(L, t.mp.length) - 1] * mT), dexB: bonus('dex', t.dex),
-    mpReg: Math.max(1, (0.9 + 0.3 * ((L - 1) / 10)) * lm * mT) };      /* MP a cada 3 s (aCis calcMpRegen; parado x1,1, correndo x0,7) */
+    hpMax: Math.round(t.hp[Math.min(L, t.hp.length) - 1] * cT), mpMax: Math.round(t.mp[Math.min(L, t.mp.length) - 1] * mT), dexB: dB,
+    cpMax: Math.round((t.cp || t.hp)[Math.min(L, (t.cp || t.hp).length) - 1] * cT),                                       /* CP = tabela da classe x bonus CON (aCis FuncMaxCpMul) */
+    cpReg: Math.max(1, ((t.hpReg || 1.5) + (L > 10 ? (L - 1) / 10 : .5)) * lm * cT),                                     /* CP a cada 3 s (aCis calcCpRegen; parado x1,1, correndo x0,7) */
+    mpReg: Math.max(1, (0.9 + 0.3 * ((L - 1) / 10)) * lm * mT),                                                          /* MP a cada 3 s (aCis calcMpRegen; parado x1,1, correndo x0,7) */
+    acc: Math.floor(aE), eva: Math.floor(aE),                                                                             /* precisao e esquiva = raiz(DEX) x 6 + nivel (aCis FuncAtkAccuracy / FuncAtkEvasion) */
+    castSpd: Math.floor(333 * bonus('wit', t.wit)), runSpd: Math.floor((t.runSpd || 115) * dB),                          /* conjuracao 333 x WIT; velocidade = runSpd da classe x DEX */
+    carga: Math.floor(69000 * cT),                                                                                         /* carga maxima = 69000 x bonus CON (aCis getMaxLoad) */
+    atr: { str: t.str, dex: t.dex, con: t.con, int: t.int, wit: t.wit, men: t.men } };
 }
 const statusPers = pers => status(pers.classe, pers.level, basesDoPers(pers));
 

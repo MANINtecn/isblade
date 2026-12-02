@@ -1,12 +1,12 @@
 /* inventario_ui.js — Interface Oficial 1:1 do Lineage 2 Interlude (Fiel ao interface.xdat & InventoryWnd.uc).
-   Geometria nativa exata do XDAT: Janela 256x382 px, fundo L2UI_CH3.InventoryWnd.Inventory_Back,
+   Geometria nativa exata do XDAT: Janela 256x401 px (barra de titulo 20 + fundo L2UI_CH3.InventoryWnd.Inventory_Back 256x381), grade com rolagem, (itens/80), peso e Adena com virgula (InventoryWnd.uc),
    Coordenadas de slots milimétricas do XDAT original (Paperdoll 15 slots + Grade 6x4 de 24 slots visíveis).
    Equipamento e Desequipamento:
    1. Click Direito (Right Click): Equipa da bolsa ou desequipa do paperdoll instantaneamente (como no L2).
    2. Duplo Clique: Equipa da bolsa ou desequipa do paperdoll instantaneamente.
    3. Arrastar e Soltar (Drag & Drop): Arrastar da bolsa para o boneco equipa; arrastar do boneco para a bolsa desequipa; arrastar para a lixeira descarta. */
 (function(){
-  var U = window.InvUI = {}, sel = null, conf = '', css = false, aba = 'inv';
+  var U = window.InvUI = {}, sel = null, conf = '', css = false, aba = 'inv', LIMITE = 80;      /* limite do inventario do L2 (anao 100; o jogo nao tem anao) */
   function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   // Mapeamento dos 15 slots oficiais de equipamento do Lineage 2 (InventoryWnd.uc & 0046_InventoryWnd.xml)
@@ -72,8 +72,9 @@
     s.textContent = [
       '#inv, #inv.invui{',
       '  position:fixed !important;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9000;',
-      '  width:256px !important;height:382px !important;box-sizing:border-box !important;',
-      '  background:transparent url("assets/ui/l2_inventory_bg_clean.png") no-repeat 0 0 / 256px 382px !important;',
+      '  width:256px !important;height:401px !important;box-sizing:border-box !important;',
+      '  background:url("assets/ui/exported/L2UI_CH3/Texture/FrameBackLeft.png") no-repeat 0 0,url("assets/ui/exported/L2UI_CH3/Texture/FrameBackRight.png") no-repeat 240px 0,url("assets/ui/exported/L2UI_CH3/Texture/FrameBackMid.png") repeat-x 0 0 !important;',
+      '  background-size:16px 32px !important;',
       '  border:none !important;border-radius:0 !important;',
       '  box-shadow:0 12px 36px rgba(0,0,0,0.95), 0 0 1px rgba(0,0,0,0.8) !important;',
       '  padding:0 !important;margin:0 !important;overflow:visible !important;',
@@ -81,15 +82,21 @@
       '  touch-action:none;',
       '}',
       '#inv.open{display:block !important;}',
-      '.l2-inv-title{position:absolute;left:10px;top:2px;font:700 11px Tahoma,Arial,sans-serif;color:#e2d6b5;letter-spacing:0.04em;text-shadow:0 1px 2px #000;pointer-events:all;cursor:grab;}',
+      '.l2-inv-corpo{position:absolute;left:0;top:20px;width:256px;height:381px;background:url("assets/ui/exported/L2UI_CH3/Texture/inventory_back.png") no-repeat 0 0 / 256px 512px,rgba(8,8,10,.55);}',
+      '.l2-inv-title{position:absolute;left:12px;top:4px;font:700 11px Tahoma,Arial,sans-serif;color:#e2d6b5;text-shadow:0 1px 1px #000;pointer-events:all;cursor:grab;}',
       '.l2-inv-title:active{cursor:grabbing;}',
-      '.l2-inv-close{position:absolute;right:6px;top:4px;width:13px;height:13px;border:none;background:transparent url("assets/ui/TargetCloseButton.png") no-repeat center;cursor:pointer;outline:none;}',
-      '.l2-inv-close:hover{background-image:url("assets/ui/TargetCloseButton_click.png");}',
-      '.l2-inv-tab{position:absolute;top:139px;height:20px;line-height:20px;text-align:center;font:700 10px Tahoma,sans-serif;color:#8f9ba8;cursor:pointer;}',
-      '.l2-inv-tab.tab-inv{left:12px;width:86px;}',
-      '.l2-inv-tab.tab-quest{left:100px;width:86px;}',
-      '.l2-inv-tab.ativa{color:#ffd166;text-shadow:0 1px 2px #000;}',
-      '.l2-inv-count{position:absolute;right:16px;top:143px;font:700 9.5px Tahoma,sans-serif;color:#8fa4c2;}',
+      '.l2-inv-close{position:absolute;right:5px;top:3px;width:16px;height:16px;border:none;padding:0;background:transparent url("assets/ui/exported/L2UI_CH3/Texture/FrameCloseBtn.png") no-repeat;cursor:pointer;outline:none;}',
+      '.l2-inv-close:hover{background-image:url("assets/ui/exported/L2UI_CH3/Texture/frameclosebtn_over.png");}',
+      '.l2-inv-tab{position:absolute;top:139px;width:94px;height:23px;line-height:23px;text-align:center;font:11px Tahoma,sans-serif;color:#a3a3a3;cursor:pointer;background:url("assets/ui/exported/L2UI_CH3/Texture/inventory_tab2.png") no-repeat 0 0 / 128px 32px;}',
+      '.l2-inv-tab:hover{background-image:url("assets/ui/exported/L2UI_CH3/Texture/inventory_tab2_over.png");}',
+      '.l2-inv-tab.tab-inv{left:12px;}',
+      '.l2-inv-tab.tab-quest{left:106px;}',
+      '.l2-inv-tab.ativa{color:#dcdcdc;background-image:url("assets/ui/exported/L2UI_CH3/Texture/inventory_tab1.png");}',
+      '.l2-inv-count{position:absolute;right:15px;top:142px;font:11px Tahoma,sans-serif;color:#b09b79;}',
+      '.l2-inv-grade{position:absolute;left:9px;top:168px;width:236px;height:139px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#6b5a3a #1a1712;}',
+      '.l2-inv-grade::-webkit-scrollbar{width:8px}.l2-inv-grade::-webkit-scrollbar-track{background:#1a1712}.l2-inv-grade::-webkit-scrollbar-thumb{background:#6b5a3a;border:1px solid #2a2418}',
+      '.l2-inv-peso{position:absolute;left:117px;top:352px;height:12px;background-repeat:repeat-x;background-size:8px 12px;pointer-events:none;}',
+      '.l2-inv-pesot{position:absolute;left:117px;top:352px;width:85px;height:12px;line-height:12px;text-align:center;font:10px Tahoma,sans-serif;color:#dcdcdc;text-shadow:0 1px 1px #000;}',
       '.l2-item-slot{position:absolute;width:32px;height:32px;box-sizing:border-box;cursor:pointer;background:transparent;}',
       '.l2-item-slot:hover::after{content:"";position:absolute;inset:-2px;background:url("assets/ui/inventory_outline_over.png") no-repeat center / 36px 36px;pointer-events:none;}',
       '.l2-item-slot.sel::after{content:"";position:absolute;inset:-2px;background:url("assets/ui/inventory_outline_over.png") no-repeat center / 36px 36px;filter:drop-shadow(0 0 3px #ffd166);pointer-events:none;}',
@@ -99,7 +106,7 @@
       '.l2-item-slot .gr{position:absolute;left:1px;bottom:1px;font:800 8.5px Tahoma,sans-serif;text-shadow:0 1px 2px #000;pointer-events:none;}',
       '.l2-item-slot[draggable="true"]{cursor:grab;}',
       '.l2-item-slot[draggable="true"]:active{cursor:grabbing;}',
-      '.l2-adena-txt{position:absolute;left:110px;top:336px;width:90px;text-align:right;font:700 11px Tahoma,Arial,sans-serif;color:#ffd166;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+      '.l2-adena-txt{position:absolute;left:110px;top:336px;width:90px;text-align:right;font:11px Tahoma,Arial,sans-serif;color:#dcdcdc;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
       '.l2-inv-recipe{position:absolute;left:14px;top:331px;width:34px;height:34px;cursor:pointer;background:transparent;}',
       '.l2-inv-trash{position:absolute;left:208px;top:331px;width:34px;height:34px;cursor:pointer;background:transparent;}',
       '.l2-inv-trash:hover{filter:drop-shadow(0 0 4px #ff6a5a);}',
@@ -157,7 +164,8 @@
     var h = [
       '<div class="l2-inv-title">Inventory</div>',
       '<button type="button" class="l2-inv-close" data-a="fechar" title="Fechar (I)"></button>',
-      '<div class="l2-inv-tab tab-inv ' + (aba === 'inv' ? 'ativa' : '') + '" data-a="tab-inv">Inventory</div>',
+      '<div class="l2-inv-corpo">',
+      '<div class="l2-inv-tab tab-inv ' + (aba === 'inv' ? 'ativa' : '') + '" data-a="tab-inv">Item</div>',
       '<div class="l2-inv-tab tab-quest ' + (aba === 'quest' ? 'ativa' : '') + '" data-a="tab-quest">Quest</div>'
     ];
 
@@ -211,10 +219,11 @@
         }
       }
 
-      h.push('<div class="l2-inv-count">' + bagItens.length + ' / 80</div>');
+      h.push('<div class="l2-inv-count">(' + bagItens.length + '/' + LIMITE + ')</div>');
 
-      var gx = 9, gy = 168;
-      for(var idx = 0; idx < 24; idx++){
+      var gx = 0, gy = 1, nSlots = Math.max(24, Math.ceil(bagItens.length / 6) * 6);      /* grade do xdat (InventoryItem 236x139 em 9,168): 6 por linha, rola quando passa de 4 linhas (antes so mostrava 24) */
+      h.push('<div class="l2-inv-grade">', '<div style="position:relative;width:224px;height:' + (Math.ceil(nSlots / 6) * 35 + 2) + 'px;">');
+      for(var idx = 0; idx < nSlots; idx++){
         var col = idx % 6;
         var row = Math.floor(idx / 6);
         var sx = gx + col * 37;
@@ -246,6 +255,8 @@
           );
         }
       }
+
+      h.push('</div></div>');
 
       // 3. TOOLTIP / POPUP LATERAL DE INFORMAÇÕES DO ITEM SELECIONADO
       if(sel){
@@ -294,10 +305,18 @@
 
     // 4. RODAPÉ OFICIAL LINEAGE 2: Adena, Receita e Lixeira nas coordenadas do XDAT
     h.push(
-      '<div class="l2-adena-txt">' + (E.adena | 0).toLocaleString('pt-BR') + '</div>',
+      '<div class="l2-adena-txt" title="' + (E.adena | 0) + ' Adena">' + (E.adena | 0).toLocaleString('en-US') + '</div>',
       '<div class="l2-inv-recipe" title="Livro de Receitas (Crystallize / Recipe)"></div>',
       '<div class="l2-inv-trash" title="Lixeira (Arraste itens aqui para descartar)"></div>'
     );
+    /* peso (InvenWeight do xdat em 117,372: barra de 85 px com as 4 cores do DetailStatusWnd.uc - ate 50%, 66,66%, 80% e acima) */
+    var carga = (window.S && S.nat && S.nat.carga) || 0, peso = (window.L2Peso && L2Peso.pronto()) ? L2Peso.carregado() : -1;
+    if(carga > 0 && peso >= 0){
+      var pp = 100 * peso / carga, wt = pp <= 50 ? 1 : pp <= 66.66 ? 2 : pp <= 80 ? 3 : 4;
+      h.push('<div class="l2-inv-peso" style="width:' + Math.min(85, Math.floor(85 * peso / carga)) + 'px;background-image:url(assets/ui/exported/L2UI_CH3/Texture/ps_weightbar' + wt + '.png)"></div>',
+        '<div class="l2-inv-pesot" title="Peso: ' + peso + ' / ' + carga + '">' + (Math.floor(pp * 100) / 100).toFixed(2) + '%</div>');
+    }
+    h.push('</div>');
 
     box.innerHTML = h.join('');
 
@@ -459,8 +478,8 @@
       var rect = box.getBoundingClientRect();
       var relY = ev.clientY - rect.top;
 
-      var droppedOnPaperdoll = targetEq || (relY < 135);
-      var droppedOnBag = targetBag || (relY >= 135);
+      var droppedOnPaperdoll = targetEq || (relY < 155);
+      var droppedOnBag = targetBag || (relY >= 155);
 
       if(dragInfo.isEquipped){
         // Item estava equipado no Paperdoll e foi arrastado para a bolsa -> Desequipa!
