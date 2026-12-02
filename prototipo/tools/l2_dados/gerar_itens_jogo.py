@@ -64,7 +64,9 @@ for x in sorted(itens, key=lambda x: (['NG', 'D', 'C'].index(x['grau']), x['id']
     if tipo: b['weapon'] = tipo
     if x['parte'] == 'fullarmor': b['full'] = True      # peca inteira (tira a calca)
     if x.get('sets'): b['setL2'] = x['sets']
-    if slot in ('weapon', 'shield'): b['modelo'] = MODELOS.get(x['nome'].lower()) or MOD_TIPO.get((tipo or 'shield', g))
+    if slot in ('weapon', 'shield'):
+        mod = (x.get('modelo') or '').split('.')[-1]      # fase 3: o modelo do proprio item (assets/armas/l2/<modelo>.glb, tools/l2_dados/exportar_modelos_armas.py); sem ele, o glb que o jogo ja tinha
+        b['modelo'] = ('assets/armas/l2/%s.glb?v=1' % mod) if mod and os.path.exists(os.path.join(PROTO, 'assets', 'armas', 'l2', mod + '.glb')) else (MODELOS.get(x['nome'].lower()) or MOD_TIPO.get((tipo or 'shield', g)))
     bases.append(b)
 porId = {b['l2']['id']: b['id'] for b in bases}
 

@@ -512,8 +512,8 @@
       if(is1H){
         // Espada de 1 mao do Guardiao: NUNCA usar espada de 2 maos
         var swd1hUrl = 'assets/personagens/gladius.glb';
-        if(w === 'shield'){
-          swd1hUrl = url || 'assets/personagens/gladius.glb';
+        if(w === 'shield' || (base && base.l2 && url)){
+          swd1hUrl = url || 'assets/personagens/gladius.glb';      /* [itens-l2] item do L2: o modelo dele */
         } else if(base && base.grau){
           var g = base.grau;
           if(g === 'D') swd1hUrl = 'assets/armas/bastard_sword.glb';

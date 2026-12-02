@@ -56,6 +56,566 @@
    "de": 401696,
    "para": 52472
   },
+  "assets/armas/l2/apprentices_rod_m00_wp.glb": {
+   "h": "d9b5e7f012",
+   "de": 1205080,
+   "para": 152420
+  },
+  "assets/armas/l2/apprentices_staff_m00_wp.glb": {
+   "h": "ca41e964e8",
+   "de": 359256,
+   "para": 52848
+  },
+  "assets/armas/l2/apprentices_wand_m00_wp.glb": {
+   "h": "4ff1e5fa37",
+   "de": 331120,
+   "para": 33372
+  },
+  "assets/armas/l2/artisans_sword_m00_wp.glb": {
+   "h": "36a81c80b0",
+   "de": 555888,
+   "para": 82740
+  },
+  "assets/armas/l2/aspis_m00_sh.glb": {
+   "h": "f5db9f7cb6",
+   "de": 215276,
+   "para": 23464
+  },
+  "assets/armas/l2/atuba_hammer_m00_wp.glb": {
+   "h": "9874635c04",
+   "de": 650788,
+   "para": 84876
+  },
+  "assets/armas/l2/atuba_mace_m00_wp.glb": {
+   "h": "129a8072b3",
+   "de": 464096,
+   "para": 62960
+  },
+  "assets/armas/l2/bastard_sword_m00_wp.glb": {
+   "h": "2bf00704fe",
+   "de": 462348,
+   "para": 76656
+  },
+  "assets/armas/l2/battle_axe_m00_wp.glb": {
+   "h": "8a6b23a71c",
+   "de": 833884,
+   "para": 103372
+  },
+  "assets/armas/l2/big_hammer_m00_wp.glb": {
+   "h": "97214c8539",
+   "de": 1248340,
+   "para": 161896
+  },
+  "assets/armas/l2/bone_shield_m00_sh.glb": {
+   "h": "bfbe4e067d",
+   "de": 324828,
+   "para": 31884
+  },
+  "assets/armas/l2/bonebreaker_m00_wp.glb": {
+   "h": "a08a4994fe",
+   "de": 1451328,
+   "para": 269468
+  },
+  "assets/armas/l2/broad_sword_m00_wp.glb": {
+   "h": "2f36e7daab",
+   "de": 353448,
+   "para": 40372
+  },
+  "assets/armas/l2/bronze_shield_m00_sh.glb": {
+   "h": "1543bfd901",
+   "de": 319676,
+   "para": 30068
+  },
+  "assets/armas/l2/buckler_m00_sh.glb": {
+   "h": "997e9e4215",
+   "de": 319640,
+   "para": 30032
+  },
+  "assets/armas/l2/caliburs_m00_wp.glb": {
+   "h": "5cafe32300",
+   "de": 548420,
+   "para": 93416
+  },
+  "assets/armas/l2/cedar_staff_m00_wp.glb": {
+   "h": "4ef8806d49",
+   "de": 340032,
+   "para": 47180
+  },
+  "assets/armas/l2/chain_shield_m00_sh.glb": {
+   "h": "b29c646919",
+   "de": 473468,
+   "para": 48176
+  },
+  "assets/armas/l2/club_m00_wp.glb": {
+   "h": "196a4bb18d",
+   "de": 680692,
+   "para": 86624
+  },
+  "assets/armas/l2/club_of_nature_m00_wp.glb": {
+   "h": "470f2f1065",
+   "de": 1103312,
+   "para": 144004
+  },
+  "assets/armas/l2/composite_shield_m00_sh.glb": {
+   "h": "e2d28b7ff7",
+   "de": 210628,
+   "para": 22656
+  },
+  "assets/armas/l2/conjure_staff_m00_wp.glb": {
+   "h": "cbe6d835bc",
+   "de": 620816,
+   "para": 95504
+  },
+  "assets/armas/l2/crimson_sword_m00_wp.glb": {
+   "h": "0374a9b4df",
+   "de": 452672,
+   "para": 53568
+  },
+  "assets/armas/l2/crystal_staff_m00_wp.glb": {
+   "h": "1f8ab7d615",
+   "de": 331032,
+   "para": 96556
+  },
+  "assets/armas/l2/cursed_staff_m00_wp.glb": {
+   "h": "628b10d7ee",
+   "de": 1285316,
+   "para": 173992
+  },
+  "assets/armas/l2/dark_crystal_shield_m00_sh.glb": {
+   "h": "78c8153892",
+   "de": 85344,
+   "para": 13536
+  },
+  "assets/armas/l2/deathbreath_sword_m00_wp.glb": {
+   "h": "1d272adca5",
+   "de": 537484,
+   "para": 87112
+  },
+  "assets/armas/l2/doom_hammer_m00_wp.glb": {
+   "h": "527aa89773",
+   "de": 621912,
+   "para": 79304
+  },
+  "assets/armas/l2/dwarven_chain_shield_m00_sh.glb": {
+   "h": "4388356aff",
+   "de": 317588,
+   "para": 29056
+  },
+  "assets/armas/l2/dwarven_warhammer_m00_wp.glb": {
+   "h": "f9eb4f4774",
+   "de": 1318976,
+   "para": 289968
+  },
+  "assets/armas/l2/eclipse_axe_m00_wp.glb": {
+   "h": "5dd10e5ee2",
+   "de": 1081764,
+   "para": 134108
+  },
+  "assets/armas/l2/eldarake_m00_sh.glb": {
+   "h": "0d58b4cae4",
+   "de": 381688,
+   "para": 35824
+  },
+  "assets/armas/l2/elven_long_sword_m00_wp.glb": {
+   "h": "3badc7b3b8",
+   "de": 399408,
+   "para": 60504
+  },
+  "assets/armas/l2/elven_sword_m00_wp.glb": {
+   "h": "ceef2ee8be",
+   "de": 424012,
+   "para": 40820
+  },
+  "assets/armas/l2/falchion_m00_wp.glb": {
+   "h": "090a72f00b",
+   "de": 352984,
+   "para": 40968
+  },
+  "assets/armas/l2/full_plate_shield_m00_sh.glb": {
+   "h": "a42abf9d95",
+   "de": 240800,
+   "para": 25372
+  },
+  "assets/armas/l2/ghost_staff_m00_wp.glb": {
+   "h": "d54578836a",
+   "de": 520516,
+   "para": 57996
+  },
+  "assets/armas/l2/gladius_m00_wp.glb": {
+   "h": "c2e6386dab",
+   "de": 401704,
+   "para": 52476
+  },
+  "assets/armas/l2/goathead_staff_m00_wp.glb": {
+   "h": "02b6705d1d",
+   "de": 468660,
+   "para": 72828
+  },
+  "assets/armas/l2/hand_axe_m00_wp.glb": {
+   "h": "64f0d615e1",
+   "de": 509844,
+   "para": 66100
+  },
+  "assets/armas/l2/handmade_sword_m00_wp.glb": {
+   "h": "45fb5c4022",
+   "de": 381324,
+   "para": 44660
+  },
+  "assets/armas/l2/heavy_bone_club_m00_wp.glb": {
+   "h": "f8515c4fd6",
+   "de": 826268,
+   "para": 89784
+  },
+  "assets/armas/l2/heavy_chisel_m00_wp.glb": {
+   "h": "56968400c3",
+   "de": 354744,
+   "para": 37776
+  },
+  "assets/armas/l2/heavy_doom_axe_m00_wp.glb": {
+   "h": "3ceb6da6c2",
+   "de": 838240,
+   "para": 101048
+  },
+  "assets/armas/l2/heavy_doom_hammer_m00_wp.glb": {
+   "h": "c28220a970",
+   "de": 1237712,
+   "para": 138316
+  },
+  "assets/armas/l2/heavy_mace_m00_wp.glb": {
+   "h": "ed4380bca9",
+   "de": 562060,
+   "para": 67852
+  },
+  "assets/armas/l2/homunkuluss_sword_m00_wp.glb": {
+   "h": "2c9fa846b6",
+   "de": 484936,
+   "para": 77544
+  },
+  "assets/armas/l2/hoplon_m00_sh.glb": {
+   "h": "3a2d65b30f",
+   "de": 473432,
+   "para": 48140
+  },
+  "assets/armas/l2/iron_hammer_m00_wp.glb": {
+   "h": "974c929630",
+   "de": 684732,
+   "para": 96912
+  },
+  "assets/armas/l2/katana_m00_wp.glb": {
+   "h": "57ee4deeaa",
+   "de": 366484,
+   "para": 61272
+  },
+  "assets/armas/l2/kite_shield_m00_sh.glb": {
+   "h": "08b9d5b6a7",
+   "de": 473464,
+   "para": 48172
+  },
+  "assets/armas/l2/knight_shield_m00_sh.glb": {
+   "h": "b8e337a92e",
+   "de": 149880,
+   "para": 21140
+  },
+  "assets/armas/l2/knights_sword_m00_wp.glb": {
+   "h": "b48b7ff855",
+   "de": 337484,
+   "para": 56508
+  },
+  "assets/armas/l2/leather_shield_m00_sh.glb": {
+   "h": "b0f0e51dda",
+   "de": 319684,
+   "para": 30076
+  },
+  "assets/armas/l2/life_stick_m00_wp.glb": {
+   "h": "dc3d2af932",
+   "de": 1135028,
+   "para": 147904
+  },
+  "assets/armas/l2/long_sword_m00_wp.glb": {
+   "h": "48764b9af3",
+   "de": 643756,
+   "para": 85504
+  },
+  "assets/armas/l2/mace_m00_wp.glb": {
+   "h": "c2c964c165",
+   "de": 356424,
+   "para": 50680
+  },
+  "assets/armas/l2/mace_of_judgment_m00_wp.glb": {
+   "h": "9e476159d7",
+   "de": 384416,
+   "para": 46812
+  },
+  "assets/armas/l2/mace_of_miracle_m00_wp.glb": {
+   "h": "1cd6548252",
+   "de": 535500,
+   "para": 74880
+  },
+  "assets/armas/l2/mace_of_prayer_m00_wp.glb": {
+   "h": "bb06add6f5",
+   "de": 659264,
+   "para": 72796
+  },
+  "assets/armas/l2/mace_of_priest_m00_wp.glb": {
+   "h": "61f9d24d23",
+   "de": 533464,
+   "para": 58744
+  },
+  "assets/armas/l2/mace_of_underworld_m00_wp.glb": {
+   "h": "85b1d95267",
+   "de": 467008,
+   "para": 70516
+  },
+  "assets/armas/l2/morning_star_m00_wp.glb": {
+   "h": "9dd63f4848",
+   "de": 395380,
+   "para": 45228
+  },
+  "assets/armas/l2/mystery_sword_m00_wp.glb": {
+   "h": "79a8b59d60",
+   "de": 639680,
+   "para": 70200
+  },
+  "assets/armas/l2/mystic_staff_m00_wp.glb": {
+   "h": "6e48cb19b4",
+   "de": 433420,
+   "para": 48316
+  },
+  "assets/armas/l2/nirvana_axe_m00_wp.glb": {
+   "h": "1a06585dc6",
+   "de": 611260,
+   "para": 87024
+  },
+  "assets/armas/l2/orcish_sword_m00_wp.glb": {
+   "h": "b56e5096eb",
+   "de": 452276,
+   "para": 53464
+  },
+  "assets/armas/l2/plate_shield_m00_sh.glb": {
+   "h": "e4d571c8b5",
+   "de": 268856,
+   "para": 30104
+  },
+  "assets/armas/l2/pledge_shield_m00_sh.glb": {
+   "h": "755d8a3bce",
+   "de": 3711616,
+   "para": 337304
+  },
+  "assets/armas/l2/raid_sword_m00_wp.glb": {
+   "h": "373c59e15c",
+   "de": 496104,
+   "para": 79840
+  },
+  "assets/armas/l2/round_shield_m00_sh.glb": {
+   "h": "6ca0218e3b",
+   "de": 319672,
+   "para": 30064
+  },
+  "assets/armas/l2/saber_m00_wp.glb": {
+   "h": "17f4e1f626",
+   "de": 279680,
+   "para": 45636
+  },
+  "assets/armas/l2/samurai_longsword_m00_wp.glb": {
+   "h": "2b2bc6b97e",
+   "de": 805928,
+   "para": 86680
+  },
+  "assets/armas/l2/scalpel_m00_wp.glb": {
+   "h": "a5658ec29d",
+   "de": 986032,
+   "para": 105656
+  },
+  "assets/armas/l2/shamshir_m00_wp.glb": {
+   "h": "1f3caa4c89",
+   "de": 700268,
+   "para": 119464
+  },
+  "assets/armas/l2/sickle_m00_wp.glb": {
+   "h": "74e97d221c",
+   "de": 577640,
+   "para": 52692
+  },
+  "assets/armas/l2/silenos_blowgun_m00_wp.glb": {
+   "h": "f3f7580a47",
+   "de": 496528,
+   "para": 54404
+  },
+  "assets/armas/l2/skeleton_buckler_m00_sh.glb": {
+   "h": "959c52bdba",
+   "de": 365000,
+   "para": 34104
+  },
+  "assets/armas/l2/skull_breaker_m00_wp.glb": {
+   "h": "079d7d27ff",
+   "de": 506252,
+   "para": 98552
+  },
+  "assets/armas/l2/skull_graver_m00_wp.glb": {
+   "h": "05444e7f6f",
+   "de": 833660,
+   "para": 103176
+  },
+  "assets/armas/l2/small_shield_m00_sh.glb": {
+   "h": "55b27432a7",
+   "de": 317540,
+   "para": 29008
+  },
+  "assets/armas/l2/small_sword_m00_wp.glb": {
+   "h": "d1129f8d47",
+   "de": 486484,
+   "para": 63800
+  },
+  "assets/armas/l2/spike_club_m00_wp.glb": {
+   "h": "7bf7cb0fd9",
+   "de": 388080,
+   "para": 36804
+  },
+  "assets/armas/l2/spinebone_sword_m00_wp.glb": {
+   "h": "812e75a47c",
+   "de": 446704,
+   "para": 66456
+  },
+  "assets/armas/l2/spirits_sword_m00_wp.glb": {
+   "h": "5e1254c592",
+   "de": 279012,
+   "para": 44948
+  },
+  "assets/armas/l2/square_shield_m00_sh.glb": {
+   "h": "c3dfc9d2ed",
+   "de": 681472,
+   "para": 59644
+  },
+  "assets/armas/l2/squires_sword_m00_wp.glb": {
+   "h": "62aa6ea20a",
+   "de": 297184,
+   "para": 47204
+  },
+  "assets/armas/l2/staff_of_magicpower_m00_wp.glb": {
+   "h": "5cee020b12",
+   "de": 623404,
+   "para": 107692
+  },
+  "assets/armas/l2/staff_of_mana_m00_wp.glb": {
+   "h": "8cc0bf2eb2",
+   "de": 627632,
+   "para": 107692
+  },
+  "assets/armas/l2/stick_of_eternity_m00_wp.glb": {
+   "h": "62ba5a82e4",
+   "de": 874788,
+   "para": 120108
+  },
+  "assets/armas/l2/stick_of_faith_m00_wp.glb": {
+   "h": "e0317fadcb",
+   "de": 679924,
+   "para": 86804
+  },
+  "assets/armas/l2/stormbringer_m00_wp.glb": {
+   "h": "f313d1ad02",
+   "de": 428180,
+   "para": 59152
+  },
+  "assets/armas/l2/sword_of_delusion_m00_wp.glb": {
+   "h": "93071e020e",
+   "de": 424248,
+   "para": 54724
+  },
+  "assets/armas/l2/sword_of_eclipse_m00_wp.glb": {
+   "h": "05b02ded90",
+   "de": 1004376,
+   "para": 101504
+  },
+  "assets/armas/l2/sword_of_limit_m00_wp.glb": {
+   "h": "ac6991851c",
+   "de": 265100,
+   "para": 30680
+  },
+  "assets/armas/l2/sword_of_magic_fog_m00_wp.glb": {
+   "h": "a9d1d3d260",
+   "de": 1011456,
+   "para": 105724
+  },
+  "assets/armas/l2/sword_of_magic_m00_wp.glb": {
+   "h": "c09e42fb0b",
+   "de": 579512,
+   "para": 79096
+  },
+  "assets/armas/l2/sword_of_mystic_m00_wp.glb": {
+   "h": "ed53beacc7",
+   "de": 582140,
+   "para": 80040
+  },
+  "assets/armas/l2/sword_of_nightmare_m00_wp.glb": {
+   "h": "926ab69478",
+   "de": 681764,
+   "para": 73476
+  },
+  "assets/armas/l2/sword_of_occult_m00_wp.glb": {
+   "h": "7a067ee2ba",
+   "de": 605344,
+   "para": 76800
+  },
+  "assets/armas/l2/sword_of_priest_m00_wp.glb": {
+   "h": "b767c5992a",
+   "de": 673844,
+   "para": 79376
+  },
+  "assets/armas/l2/sword_of_revolution_m00_wp.glb": {
+   "h": "43238525e3",
+   "de": 1432704,
+   "para": 174384
+  },
+  "assets/armas/l2/sword_of_watershadow_m00_wp.glb": {
+   "h": "de6f2fe0bf",
+   "de": 528576,
+   "para": 71452
+  },
+  "assets/armas/l2/tarbar_m00_wp.glb": {
+   "h": "6db0b8f6ee",
+   "de": 838872,
+   "para": 180064
+  },
+  "assets/armas/l2/tomahawk_m00_wp.glb": {
+   "h": "f346afc669",
+   "de": 534968,
+   "para": 74820
+  },
+  "assets/armas/l2/tower_shield_m00_sh.glb": {
+   "h": "e5dbb58c5a",
+   "de": 612852,
+   "para": 51536
+  },
+  "assets/armas/l2/tsurugi_m00_wp.glb": {
+   "h": "4e5128dce4",
+   "de": 382736,
+   "para": 51288
+  },
+  "assets/armas/l2/war_axe_m00_wp.glb": {
+   "h": "83035ce790",
+   "de": 1165352,
+   "para": 109196
+  },
+  "assets/armas/l2/war_pick_m00_wp.glb": {
+   "h": "c0142f761b",
+   "de": 844032,
+   "para": 100676
+  },
+  "assets/armas/l2/willow_staff_m00_wp.glb": {
+   "h": "885ff41b4e",
+   "de": 366292,
+   "para": 58644
+  },
+  "assets/armas/l2/work_hammer_m00_wp.glb": {
+   "h": "3aa4f80329",
+   "de": 465984,
+   "para": 56968
+  },
+  "assets/armas/l2/yaksa_mace_m00_wp.glb": {
+   "h": "e929dc1bf9",
+   "de": 531816,
+   "para": 70504
+  },
   "assets/armas/round_shield.glb": {
    "h": "dc6b47155a",
    "de": 1156692,

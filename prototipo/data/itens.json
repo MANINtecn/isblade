@@ -213,7 +213,7 @@
    "icone": "icon.weapon_small_sword_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/small_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_2",
@@ -235,7 +235,7 @@
    "icone": "icon.weapon_long_sword_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/long_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_3",
@@ -257,7 +257,7 @@
    "icone": "icon.weapon_broad_sword_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/broad_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4",
@@ -280,7 +280,7 @@
    "icone": "icon.weapon_club_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/club_m00_wp.glb?v=1"
   },
   {
    "id": "l2_5",
@@ -303,7 +303,7 @@
    "icone": "icon.weapon_mace_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/mace_m00_wp.glb?v=1"
   },
   {
    "id": "l2_6",
@@ -326,7 +326,7 @@
    "icone": "icon.weapon_apprentices_wand_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/cedar_staff.glb"
+   "modelo": "assets/armas/l2/apprentices_wand_m00_wp.glb?v=1"
   },
   {
    "id": "l2_7",
@@ -349,7 +349,7 @@
    "icone": "icon.weapon_apprentices_rod_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/cedar_staff.glb"
+   "modelo": "assets/armas/l2/apprentices_rod_m00_wp.glb?v=1"
   },
   {
    "id": "l2_8",
@@ -372,7 +372,7 @@
    "icone": "icon.weapon_willow_staff_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/cedar_staff.glb"
+   "modelo": "assets/armas/l2/willow_staff_m00_wp.glb?v=1"
   },
   {
    "id": "l2_9",
@@ -395,7 +395,7 @@
    "icone": "icon.weapon_cedar_staff_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/cedar_staff.glb"
+   "modelo": "assets/armas/l2/cedar_staff_m00_wp.glb?v=1"
   },
   {
    "id": "l2_18",
@@ -413,7 +413,7 @@
    "preco": 39,
    "icone": "icon.shield_leather_shield_i00",
    "desc": "",
-   "modelo": "assets/personagens/round_shield.glb"
+   "modelo": "assets/armas/l2/leather_shield_m00_sh.glb?v=1"
   },
   {
    "id": "l2_19",
@@ -431,7 +431,7 @@
    "preco": 638,
    "icone": "icon.shield_small_shield_i00",
    "desc": "",
-   "modelo": "assets/personagens/round_shield.glb"
+   "modelo": "assets/armas/l2/small_shield_m00_sh.glb?v=1"
   },
   {
    "id": "l2_20",
@@ -449,7 +449,7 @@
    "preco": 2780,
    "icone": "icon.shield_buckler_i00",
    "desc": "",
-   "modelo": "assets/personagens/round_shield.glb"
+   "modelo": "assets/armas/l2/buckler_m00_sh.glb?v=1"
   },
   {
    "id": "l2_21",
@@ -966,7 +966,7 @@
    "icone": "icon.weapon_gladius_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/gladius_m00_wp.glb?v=1"
   },
   {
    "id": "l2_67",
@@ -988,7 +988,7 @@
    "icone": "icon.weapon_orcish_sword_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/orcish_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_68",
@@ -1010,7 +1010,7 @@
    "icone": "icon.weapon_falchion_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/falchion_m00_wp.glb?v=1"
   },
   {
    "id": "l2_87",
@@ -1033,7 +1033,7 @@
    "icone": "icon.weapon_iron_hammer_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/iron_hammer_m00_wp.glb?v=1"
   },
   {
    "id": "l2_102",
@@ -1051,7 +1051,7 @@
    "preco": 7110,
    "icone": "icon.shield_round_shield_i00",
    "desc": "",
-   "modelo": "assets/personagens/round_shield.glb"
+   "modelo": "assets/armas/l2/round_shield_m00_sh.glb?v=1"
   },
   {
    "id": "l2_112",
@@ -1175,7 +1175,7 @@
    "icone": "icon.weapon_sword_of_watershadow_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/sword_of_watershadow_m00_wp.glb?v=1"
   },
   {
    "id": "l2_121",
@@ -1197,7 +1197,7 @@
    "icone": "icon.weapon_sword_of_watershadow_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/sword_of_watershadow_m00_wp.glb?v=1"
   },
   {
    "id": "l2_122",
@@ -1219,7 +1219,7 @@
    "icone": "icon.weapon_handmade_sword_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/handmade_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_152",
@@ -1242,7 +1242,7 @@
    "icone": "icon.weapon_heavy_chisel_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/heavy_chisel_m00_wp.glb?v=1"
   },
   {
    "id": "l2_153",
@@ -1265,7 +1265,7 @@
    "icone": "icon.weapon_sickle_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/sickle_m00_wp.glb?v=1"
   },
   {
    "id": "l2_154",
@@ -1288,7 +1288,7 @@
    "icone": "icon.weapon_dwarven_mace_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/mace_m00_wp.glb?v=1"
   },
   {
    "id": "l2_155",
@@ -1311,7 +1311,7 @@
    "icone": "icon.weapon_buzdygan_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/heavy_mace_m00_wp.glb?v=1"
   },
   {
    "id": "l2_176",
@@ -1334,7 +1334,7 @@
    "icone": "icon.weapon_apprentices_staff_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/cedar_staff.glb"
+   "modelo": "assets/armas/l2/apprentices_staff_m00_wp.glb?v=1"
   },
   {
    "id": "l2_177",
@@ -1357,7 +1357,7 @@
    "icone": "icon.weapon_apprentices_staff_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/cedar_staff.glb"
+   "modelo": "assets/armas/l2/apprentices_staff_m00_wp.glb?v=1"
   },
   {
    "id": "l2_390",
@@ -1623,7 +1623,7 @@
    "preco": 12900,
    "icone": "icon.shield_bone_shield_i00",
    "desc": "",
-   "modelo": "assets/personagens/round_shield.glb"
+   "modelo": "assets/armas/l2/bone_shield_m00_sh.glb?v=1"
   },
   {
    "id": "l2_738",
@@ -1645,7 +1645,7 @@
    "icone": "icon.weapon_long_sword_i00",
    "desc": "A bronze sword crafted long ago in memory of the union between the Humans and the Elves.",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/long_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_743",
@@ -1667,7 +1667,7 @@
    "icone": "icon.weapon_broad_sword_i00",
    "desc": "A steel blade issued to those fighters that have been acknowledged as protectors of the woods.",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/broad_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_744",
@@ -1690,7 +1690,7 @@
    "icone": "icon.weapon_cedar_staff_i00",
    "desc": "A staff issued to those magicians that have been acknowledged as protectors of the woods.",
    "weapon": "staff",
-   "modelo": "assets/armas/cedar_staff.glb"
+   "modelo": "assets/armas/l2/cedar_staff_m00_wp.glb?v=1"
   },
   {
    "id": "l2_747",
@@ -1713,7 +1713,7 @@
    "icone": "icon.weapon_apprentices_wand_i00",
    "desc": "The wand presented to those who have finished their studies at the school of magic.",
    "weapon": "staff",
-   "modelo": "assets/armas/cedar_staff.glb"
+   "modelo": "assets/armas/l2/apprentices_wand_m00_wp.glb?v=1"
   },
   {
    "id": "l2_754",
@@ -1736,7 +1736,7 @@
    "icone": "icon.weapon_cedar_staff_i00",
    "desc": "A staff used by warriors belonging to the Red Sunset clan.",
    "weapon": "staff",
-   "modelo": "assets/armas/cedar_staff.glb"
+   "modelo": "assets/armas/l2/cedar_staff_m00_wp.glb?v=1"
   },
   {
    "id": "l2_845",
@@ -1924,7 +1924,7 @@
    "preco": 3440,
    "icone": "icon.shield_skeleton_buckler_i00",
    "desc": "A small wooden shield that perpetrators of mages use.",
-   "modelo": "assets/personagens/round_shield.glb"
+   "modelo": "assets/armas/l2/skeleton_buckler_m00_sh.glb?v=1"
   },
   {
    "id": "l2_975",
@@ -1946,7 +1946,7 @@
    "icone": "icon.weapon_broad_sword_i00",
    "desc": "An Oriharukon sword crafted in the Abella style of the east.",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/broad_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_990",
@@ -2412,7 +2412,7 @@
    "icone": "icon.weapon_long_sword_i00",
    "desc": "A temporary item for Kamex",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/long_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_1296",
@@ -2434,7 +2434,7 @@
    "icone": "icon.weapon_gladius_i00",
    "desc": "A temporary item for Kamex",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/gladius_m00_wp.glb?v=1"
   },
   {
    "id": "l2_1297",
@@ -2456,7 +2456,7 @@
    "icone": "icon.weapon_bastard_sword_i00",
    "desc": "A temporary item for Kamex",
    "weapon": "sword",
-   "modelo": "assets/armas/bastard_sword.glb"
+   "modelo": "assets/armas/l2/bastard_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_1298",
@@ -2478,7 +2478,7 @@
    "icone": "icon.weapon_caliburs_i00",
    "desc": "A temporary item for Kamex",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/caliburs_m00_wp.glb?v=1"
   },
   {
    "id": "l2_1300",
@@ -2501,7 +2501,7 @@
    "icone": "icon.weapon_apprentices_rod_i00",
    "desc": "A temporary item for Kamex",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/apprentices_rod_m00_wp.glb?v=1"
   },
   {
    "id": "l2_1301",
@@ -2524,7 +2524,7 @@
    "icone": "icon.weapon_big_hammer_i00",
    "desc": "A temporary item for Kamex",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/big_hammer_m00_wp.glb?v=1"
   },
   {
    "id": "l2_1304",
@@ -2547,7 +2547,7 @@
    "icone": "icon.weapon_apprentices_staff_i00",
    "desc": "A temporary item for Kamex",
    "weapon": "staff",
-   "modelo": "assets/armas/cedar_staff.glb"
+   "modelo": "assets/armas/l2/apprentices_staff_m00_wp.glb?v=1"
   },
   {
    "id": "l2_1308",
@@ -2929,7 +2929,7 @@
    "preco": 1090000,
    "icone": "icon.shield_leather_shield_i00",
    "desc": "A temporary item for Kamex",
-   "modelo": "assets/personagens/round_shield.glb"
+   "modelo": "assets/armas/l2/leather_shield_m00_sh.glb?v=1"
   },
   {
    "id": "l2_1329",
@@ -2947,7 +2947,7 @@
    "preco": 1430000,
    "icone": "icon.shield_small_shield_i00",
    "desc": "A temporary item for Kamex",
-   "modelo": "assets/personagens/round_shield.glb"
+   "modelo": "assets/armas/l2/small_shield_m00_sh.glb?v=1"
   },
   {
    "id": "l2_1330",
@@ -2965,7 +2965,7 @@
    "preco": 1850000,
    "icone": "icon.shield_buckler_i00",
    "desc": "A temporary item for Kamex",
-   "modelo": "assets/personagens/round_shield.glb"
+   "modelo": "assets/armas/l2/buckler_m00_sh.glb?v=1"
   },
   {
    "id": "l2_1331",
@@ -2983,7 +2983,7 @@
    "preco": 1430000,
    "icone": "icon.shield_round_shield_i00",
    "desc": "A temporary item for Kamex",
-   "modelo": "assets/personagens/round_shield.glb"
+   "modelo": "assets/armas/l2/round_shield_m00_sh.glb?v=1"
   },
   {
    "id": "l2_1332",
@@ -3001,7 +3001,7 @@
    "preco": 321000,
    "icone": "icon.shield_tower_shield_i00",
    "desc": "A temporary item for Kamex",
-   "modelo": "assets/personagens/round_shield.glb"
+   "modelo": "assets/armas/l2/tower_shield_m00_sh.glb?v=1"
   },
   {
    "id": "l2_1506",
@@ -3091,7 +3091,7 @@
    "icone": "icon.weapon_orcish_sword_i00",
    "desc": "A sword granted to young Orc Fighters who distinguished themselves at war.",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/orcish_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_1511",
@@ -3114,7 +3114,7 @@
    "icone": "icon.weapon_iron_hammer_i00",
    "desc": "A hammer silversmiths of the ancient Elmoreden used.",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/iron_hammer_m00_wp.glb?v=1"
   },
   {
    "id": "l2_2369",
@@ -3136,7 +3136,7 @@
    "icone": "icon.weapon_squires_sword_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/squires_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_2370",
@@ -3159,7 +3159,7 @@
    "icone": "icon.weapon_club_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/club_m00_wp.glb?v=1"
   },
   {
    "id": "l2_2373",
@@ -3182,7 +3182,7 @@
    "icone": "icon.weapon_apprentices_staff_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/cedar_staff.glb"
+   "modelo": "assets/armas/l2/apprentices_staff_m00_wp.glb?v=1"
   },
   {
    "id": "l2_2386",
@@ -3226,7 +3226,7 @@
    "icone": "icon.weapon_club_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/club_m00_wp.glb?v=1"
   },
   {
    "id": "l2_2915",
@@ -3248,7 +3248,7 @@
    "icone": "icon.weapon_long_sword_i00",
    "desc": "Use this sword to deliver the final blow to the spirit of Sir Herod.",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/long_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4219",
@@ -3270,7 +3270,7 @@
    "icone": "icon.weapon_knights_sword_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/knights_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4221",
@@ -3293,7 +3293,7 @@
    "icone": "icon.weapon_tomahawk_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/tomahawk_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4222",
@@ -3311,7 +3311,7 @@
    "preco": 12900,
    "icone": "icon.shield_hoplon_i00",
    "desc": "",
-   "modelo": "assets/personagens/round_shield.glb"
+   "modelo": "assets/armas/l2/hoplon_m00_sh.glb?v=1"
   },
   {
    "id": "l2_4223",
@@ -3329,7 +3329,7 @@
    "preco": 12900,
    "icone": "icon.shield_dwarven_chain_shield_i00",
    "desc": "",
-   "modelo": "assets/personagens/round_shield.glb"
+   "modelo": "assets/armas/l2/dwarven_chain_shield_m00_sh.glb?v=1"
   },
   {
    "id": "l2_4224",
@@ -3532,7 +3532,7 @@
    "icone": "icon.weapon_monster_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/cedar_staff.glb"
+   "modelo": "assets/armas/l2/silenos_blowgun_m00_wp.glb?v=1"
   },
   {
    "id": "l2_6717",
@@ -3554,7 +3554,7 @@
    "icone": "icon.weapon_monster_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/personagens/gladius.glb"
+   "modelo": "assets/armas/l2/silenos_blowgun_m00_wp.glb?v=1"
   },
   {
    "id": "l2_6721",
@@ -3572,7 +3572,7 @@
    "preco": 39,
    "icone": "icon.weapon_monster_i00",
    "desc": "",
-   "modelo": "assets/personagens/round_shield.glb"
+   "modelo": "assets/armas/l2/silenos_blowgun_m00_wp.glb?v=1"
   },
   {
    "id": "l2_6902",
@@ -3590,7 +3590,7 @@
    "preco": 12900,
    "icone": "icon.shield_pledge_shield_i00",
    "desc": "A shield that can only be used by the members of a clan that owns a clan hall.",
-   "modelo": "assets/personagens/round_shield.glb"
+   "modelo": "assets/armas/l2/pledge_shield_m00_sh.glb?v=1"
   },
   {
    "id": "l2_6918",
@@ -3608,7 +3608,7 @@
    "preco": 12900,
    "icone": "icon.weapon_monster_i00",
    "desc": "",
-   "modelo": "assets/personagens/round_shield.glb"
+   "modelo": "assets/armas/l2/silenos_blowgun_m00_wp.glb?v=1"
   },
   {
    "id": "l2_6919",
@@ -3626,7 +3626,7 @@
    "preco": 78400,
    "icone": "icon.weapon_monster_i00",
    "desc": "",
-   "modelo": "assets/personagens/round_shield.glb"
+   "modelo": "assets/armas/l2/silenos_blowgun_m00_wp.glb?v=1"
   },
   {
    "id": "l2_7014",
@@ -3644,7 +3644,7 @@
    "preco": 845000,
    "icone": "icon.weapon_monster_i00",
    "desc": "",
-   "modelo": "assets/personagens/round_shield.glb"
+   "modelo": "assets/armas/l2/silenos_blowgun_m00_wp.glb?v=1"
   },
   {
    "id": "l2_7015",
@@ -3662,7 +3662,7 @@
    "preco": 12900,
    "icone": "icon.shield_pledge_shield_i00",
    "desc": "A shield that can only be used by the members of a clan that owns a castle.",
-   "modelo": "assets/personagens/round_shield.glb"
+   "modelo": "assets/armas/l2/pledge_shield_m00_sh.glb?v=1"
   },
   {
    "id": "l2_40",
@@ -3837,7 +3837,7 @@
    "icone": "icon.weapon_bastard_sword_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/armas/bastard_sword.glb"
+   "modelo": "assets/armas/l2/bastard_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_83",
@@ -3859,7 +3859,7 @@
    "icone": "icon.weapon_sword_of_magic_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/ghost_staff.glb"
+   "modelo": "assets/armas/l2/sword_of_magic_m00_wp.glb?v=1"
   },
   {
    "id": "l2_86",
@@ -3882,7 +3882,7 @@
    "icone": "icon.weapon_tomahawk_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/armas/bastard_sword.glb"
+   "modelo": "assets/armas/l2/tomahawk_m00_wp.glb?v=1"
   },
   {
    "id": "l2_88",
@@ -3905,7 +3905,7 @@
    "icone": "icon.weapon_morning_star_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/armas/bastard_sword.glb"
+   "modelo": "assets/armas/l2/morning_star_m00_wp.glb?v=1"
   },
   {
    "id": "l2_90",
@@ -3928,7 +3928,7 @@
    "icone": "icon.weapon_goathead_staff_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/ghost_staff.glb"
+   "modelo": "assets/armas/l2/goathead_staff_m00_wp.glb?v=1"
   },
   {
    "id": "l2_123",
@@ -3950,7 +3950,7 @@
    "icone": "icon.weapon_saber_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/armas/bastard_sword.glb"
+   "modelo": "assets/armas/l2/saber_m00_wp.glb?v=1"
   },
   {
    "id": "l2_125",
@@ -3972,7 +3972,7 @@
    "icone": "icon.weapon_spinebone_sword_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/armas/bastard_sword.glb"
+   "modelo": "assets/armas/l2/spinebone_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_126",
@@ -3994,7 +3994,7 @@
    "icone": "icon.weapon_artisans_sword_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/armas/bastard_sword.glb"
+   "modelo": "assets/armas/l2/artisans_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_127",
@@ -4016,7 +4016,7 @@
    "icone": "icon.weapon_crimson_sword_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/armas/bastard_sword.glb"
+   "modelo": "assets/armas/l2/crimson_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_128",
@@ -4038,7 +4038,7 @@
    "icone": "icon.weapon_knights_sword_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/armas/bastard_sword.glb"
+   "modelo": "assets/armas/l2/knights_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_129",
@@ -4060,7 +4060,7 @@
    "icone": "icon.weapon_sword_of_revolution_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/armas/bastard_sword.glb"
+   "modelo": "assets/armas/l2/sword_of_revolution_m00_wp.glb?v=1"
   },
   {
    "id": "l2_130",
@@ -4082,7 +4082,7 @@
    "icone": "icon.weapon_elven_sword_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/armas/bastard_sword.glb"
+   "modelo": "assets/armas/l2/elven_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_143",
@@ -4104,7 +4104,7 @@
    "icone": "icon.weapon_sword_of_mystic_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/ghost_staff.glb"
+   "modelo": "assets/armas/l2/sword_of_mystic_m00_wp.glb?v=1"
   },
   {
    "id": "l2_144",
@@ -4126,7 +4126,7 @@
    "icone": "icon.weapon_sword_of_occult_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/ghost_staff.glb"
+   "modelo": "assets/armas/l2/sword_of_occult_m00_wp.glb?v=1"
   },
   {
    "id": "l2_156",
@@ -4149,7 +4149,7 @@
    "icone": "icon.weapon_hand_axe_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/armas/bastard_sword.glb"
+   "modelo": "assets/armas/l2/hand_axe_m00_wp.glb?v=1"
   },
   {
    "id": "l2_157",
@@ -4172,7 +4172,7 @@
    "icone": "icon.weapon_spike_club_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/armas/bastard_sword.glb"
+   "modelo": "assets/armas/l2/spike_club_m00_wp.glb?v=1"
   },
   {
    "id": "l2_158",
@@ -4195,7 +4195,7 @@
    "icone": "icon.weapon_tarbar_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/armas/bastard_sword.glb"
+   "modelo": "assets/armas/l2/tarbar_m00_wp.glb?v=1"
   },
   {
    "id": "l2_159",
@@ -4218,7 +4218,7 @@
    "icone": "icon.weapon_bonebreaker_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/armas/bastard_sword.glb"
+   "modelo": "assets/armas/l2/bonebreaker_m00_wp.glb?v=1"
   },
   {
    "id": "l2_166",
@@ -4241,7 +4241,7 @@
    "icone": "icon.weapon_heavy_mace_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/armas/bastard_sword.glb"
+   "modelo": "assets/armas/l2/heavy_mace_m00_wp.glb?v=1"
   },
   {
    "id": "l2_167",
@@ -4264,7 +4264,7 @@
    "icone": "icon.weapon_scalpel_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/armas/bastard_sword.glb"
+   "modelo": "assets/armas/l2/scalpel_m00_wp.glb?v=1"
   },
   {
    "id": "l2_168",
@@ -4287,7 +4287,7 @@
    "icone": "icon.weapon_work_hammer_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/armas/bastard_sword.glb"
+   "modelo": "assets/armas/l2/work_hammer_m00_wp.glb?v=1"
   },
   {
    "id": "l2_169",
@@ -4310,7 +4310,7 @@
    "icone": "icon.weapon_skull_breaker_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/armas/bastard_sword.glb"
+   "modelo": "assets/armas/l2/skull_breaker_m00_wp.glb?v=1"
   },
   {
    "id": "l2_172",
@@ -4333,7 +4333,7 @@
    "icone": "icon.weapon_heavy_bone_club_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/armas/bastard_sword.glb"
+   "modelo": "assets/armas/l2/heavy_bone_club_m00_wp.glb?v=1"
   },
   {
    "id": "l2_178",
@@ -4356,7 +4356,7 @@
    "icone": "icon.weapon_apprentices_staff_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/ghost_staff.glb"
+   "modelo": "assets/armas/l2/apprentices_staff_m00_wp.glb?v=1"
   },
   {
    "id": "l2_179",
@@ -4379,7 +4379,7 @@
    "icone": "icon.weapon_mace_of_prayer_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/ghost_staff.glb"
+   "modelo": "assets/armas/l2/mace_of_prayer_m00_wp.glb?v=1"
   },
   {
    "id": "l2_180",
@@ -4402,7 +4402,7 @@
    "icone": "icon.weapon_mace_of_judgment_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/ghost_staff.glb"
+   "modelo": "assets/armas/l2/mace_of_judgment_m00_wp.glb?v=1"
   },
   {
    "id": "l2_181",
@@ -4425,7 +4425,7 @@
    "icone": "icon.weapon_mace_of_miracle_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/ghost_staff.glb"
+   "modelo": "assets/armas/l2/mace_of_miracle_m00_wp.glb?v=1"
   },
   {
    "id": "l2_182",
@@ -4448,7 +4448,7 @@
    "icone": "icon.weapon_doom_hammer_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/ghost_staff.glb"
+   "modelo": "assets/armas/l2/doom_hammer_m00_wp.glb?v=1"
   },
   {
    "id": "l2_183",
@@ -4471,7 +4471,7 @@
    "icone": "icon.weapon_mystic_staff_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/ghost_staff.glb"
+   "modelo": "assets/armas/l2/mystic_staff_m00_wp.glb?v=1"
   },
   {
    "id": "l2_184",
@@ -4494,7 +4494,7 @@
    "icone": "icon.weapon_conjure_staff_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/ghost_staff.glb"
+   "modelo": "assets/armas/l2/conjure_staff_m00_wp.glb?v=1"
   },
   {
    "id": "l2_185",
@@ -4517,7 +4517,7 @@
    "icone": "icon.weapon_staff_of_mana_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/ghost_staff.glb"
+   "modelo": "assets/armas/l2/staff_of_mana_m00_wp.glb?v=1"
   },
   {
    "id": "l2_186",
@@ -4540,7 +4540,7 @@
    "icone": "icon.weapon_staff_of_magicpower_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/ghost_staff.glb"
+   "modelo": "assets/armas/l2/staff_of_magicpower_m00_wp.glb?v=1"
   },
   {
    "id": "l2_187",
@@ -4563,7 +4563,7 @@
    "icone": "icon.weapon_atuba_hammer_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/ghost_staff.glb"
+   "modelo": "assets/armas/l2/atuba_hammer_m00_wp.glb?v=1"
   },
   {
    "id": "l2_188",
@@ -4586,7 +4586,7 @@
    "icone": "icon.weapon_ghost_staff_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/ghost_staff.glb"
+   "modelo": "assets/armas/l2/ghost_staff_m00_wp.glb?v=1"
   },
   {
    "id": "l2_189",
@@ -4609,7 +4609,7 @@
    "icone": "icon.weapon_life_stick_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/ghost_staff.glb"
+   "modelo": "assets/armas/l2/life_stick_m00_wp.glb?v=1"
   },
   {
    "id": "l2_190",
@@ -4632,7 +4632,7 @@
    "icone": "icon.weapon_atuba_mace_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/ghost_staff.glb"
+   "modelo": "assets/armas/l2/atuba_mace_m00_wp.glb?v=1"
   },
   {
    "id": "l2_347",
@@ -5430,7 +5430,7 @@
    "preco": 21900,
    "icone": "icon.shield_bronze_shield_i00",
    "desc": "",
-   "modelo": "assets/armas/composite_shield.glb"
+   "modelo": "assets/armas/l2/bronze_shield_m00_sh.glb?v=1"
   },
   {
    "id": "l2_627",
@@ -5448,7 +5448,7 @@
    "preco": 35000,
    "icone": "icon.shield_aspis_i00",
    "desc": "",
-   "modelo": "assets/armas/composite_shield.glb"
+   "modelo": "assets/armas/l2/aspis_m00_sh.glb?v=1"
   },
   {
    "id": "l2_628",
@@ -5469,7 +5469,7 @@
    "setL2": [
     "Mithril Robe Set"
    ],
-   "modelo": "assets/armas/composite_shield.glb"
+   "modelo": "assets/armas/l2/hoplon_m00_sh.glb?v=1"
   },
   {
    "id": "l2_629",
@@ -5487,7 +5487,7 @@
    "preco": 78400,
    "icone": "icon.shield_kite_shield_i00",
    "desc": "",
-   "modelo": "assets/armas/composite_shield.glb"
+   "modelo": "assets/armas/l2/kite_shield_m00_sh.glb?v=1"
   },
   {
    "id": "l2_630",
@@ -5505,7 +5505,7 @@
    "preco": 103000,
    "icone": "icon.shield_square_shield_i00",
    "desc": "",
-   "modelo": "assets/armas/composite_shield.glb"
+   "modelo": "assets/armas/l2/square_shield_m00_sh.glb?v=1"
   },
   {
    "id": "l2_749",
@@ -5528,7 +5528,7 @@
    "icone": "icon.weapon_apprentices_staff_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/ghost_staff.glb"
+   "modelo": "assets/armas/l2/apprentices_staff_m00_wp.glb?v=1"
   },
   {
    "id": "l2_847",
@@ -6220,7 +6220,7 @@
    "setL2": [
     "Brigandine Set"
    ],
-   "modelo": "assets/armas/composite_shield.glb"
+   "modelo": "assets/armas/l2/dark_crystal_shield_m00_sh.glb?v=1"
   },
   {
    "id": "l2_2494",
@@ -6238,7 +6238,7 @@
    "preco": 103000,
    "icone": "icon.shield_plate_shield_i00",
    "desc": "",
-   "modelo": "assets/armas/composite_shield.glb"
+   "modelo": "assets/armas/l2/plate_shield_m00_sh.glb?v=1"
   },
   {
    "id": "l2_2499",
@@ -6260,7 +6260,7 @@
    "icone": "icon.weapon_elven_long_sword_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/armas/bastard_sword.glb"
+   "modelo": "assets/armas/l2/elven_long_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_5799",
@@ -6278,7 +6278,7 @@
    "preco": 78400,
    "icone": "icon.weapon_monster_i00",
    "desc": "",
-   "modelo": "assets/armas/composite_shield.glb"
+   "modelo": "assets/armas/l2/silenos_blowgun_m00_wp.glb?v=1"
   },
   {
    "id": "l2_7885",
@@ -6300,7 +6300,7 @@
    "icone": "icon.weapon_sword_of_priest_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/ghost_staff.glb"
+   "modelo": "assets/armas/l2/sword_of_priest_m00_wp.glb?v=1"
   },
   {
    "id": "l2_7886",
@@ -6322,7 +6322,7 @@
    "icone": "icon.weapon_sword_of_magic_fog_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/ghost_staff.glb"
+   "modelo": "assets/armas/l2/sword_of_magic_fog_m00_wp.glb?v=1"
   },
   {
    "id": "l2_7890",
@@ -6345,7 +6345,7 @@
    "icone": "icon.weapon_mace_of_priest_i00",
    "desc": "",
    "weapon": "staff",
-   "modelo": "assets/armas/ghost_staff.glb"
+   "modelo": "assets/armas/l2/mace_of_priest_m00_wp.glb?v=1"
   },
   {
    "id": "l2_60",
@@ -6428,7 +6428,7 @@
    "icone": "icon.weapon_stormbringer_i00",
    "desc": "Bestows one of the following functions: Critical Anger, Focus or Light.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/stormbringer_m00_wp.glb?v=1"
   },
   {
    "id": "l2_73",
@@ -6450,7 +6450,7 @@
    "icone": "icon.weapon_shamshir_i00",
    "desc": "Bestows one of the following functions: Guidance, Back Blow, Rsk. Or Evasion.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/shamshir_m00_wp.glb?v=1"
   },
   {
    "id": "l2_74",
@@ -6472,7 +6472,7 @@
    "icone": "icon.weapon_katana_i00",
    "desc": "Bestows one of the following functions: Focus, Critical Damage or Haste.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/katana_m00_wp.glb?v=1"
   },
   {
    "id": "l2_75",
@@ -6494,7 +6494,7 @@
    "icone": "icon.weapon_caliburs_i00",
    "desc": "Bestows either Guidance, Focus or Critical Damage.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/caliburs_m00_wp.glb?v=1"
   },
   {
    "id": "l2_76",
@@ -6516,7 +6516,7 @@
    "icone": "icon.weapon_sword_of_delusion_i00",
    "desc": "Bestows one of the following functions: Focus, Health, or Rsk. Haste.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/sword_of_delusion_m00_wp.glb?v=1"
   },
   {
    "id": "l2_77",
@@ -6538,7 +6538,7 @@
    "icone": "icon.weapon_tsurugi_i00",
    "desc": "Bestows one of the following functions: Focus, Critical Damage or Haste.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/tsurugi_m00_wp.glb?v=1"
   },
   {
    "id": "l2_84",
@@ -6560,7 +6560,7 @@
    "icone": "icon.weapon_homunkuluss_sword_i00",
    "desc": "Bestows one of the following functions: Acumen, Conversion or Paralyze.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/homunkuluss_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_89",
@@ -6583,7 +6583,7 @@
    "icone": "icon.weapon_big_hammer_i00",
    "desc": "Bestows either Health, Rsk. Focus or Haste.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/big_hammer_m00_wp.glb?v=1"
   },
   {
    "id": "l2_103",
@@ -6601,7 +6601,7 @@
    "preco": 258000,
    "icone": "icon.shield_tower_shield_i00",
    "desc": "",
-   "modelo": "assets/armas/full_plate_shield.glb"
+   "modelo": "assets/armas/l2/tower_shield_m00_sh.glb?v=1"
   },
   {
    "id": "l2_107",
@@ -6622,7 +6622,7 @@
    "setL2": [
     "Composite Set"
    ],
-   "modelo": "assets/armas/composite_shield.glb"
+   "modelo": "assets/armas/l2/composite_shield_m00_sh.glb?v=1"
   },
   {
    "id": "l2_119",
@@ -6661,7 +6661,7 @@
    "icone": "icon.weapon_spirits_sword_i00",
    "desc": "Bestows either Critical Damage, Critical Poison or Haste",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/spirits_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_132",
@@ -6683,7 +6683,7 @@
    "icone": "icon.weapon_sword_of_limit_i00",
    "desc": "Bestows one of the following functions: Guidance, Critical Drain, or Health.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/sword_of_limit_m00_wp.glb?v=1"
   },
   {
    "id": "l2_133",
@@ -6705,7 +6705,7 @@
    "icone": "icon.weapon_raid_sword_i00",
    "desc": "Bestows either Focus, Critical Drain or Critical Poison",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/raid_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_134",
@@ -6727,7 +6727,7 @@
    "icone": "icon.weapon_sword_of_nightmare_i00",
    "desc": "Bestows one of the following functions: Health, Focus, or Light.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/sword_of_nightmare_m00_wp.glb?v=1"
   },
   {
    "id": "l2_135",
@@ -6749,7 +6749,7 @@
    "icone": "icon.weapon_samurai_longsword_i00",
    "desc": "Bestows one of the following functions: Focus, Critical Damage or Haste.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/samurai_longsword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_145",
@@ -6771,7 +6771,7 @@
    "icone": "icon.weapon_deathbreath_sword_i00",
    "desc": "Bestows one of the following functions: Empower, Magic Power or Magic Silence.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/deathbreath_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_160",
@@ -6794,7 +6794,7 @@
    "icone": "icon.weapon_battle_axe_i00",
    "desc": "Bestows either Anger, Rsk. Focus or Haste.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/battle_axe_m00_wp.glb?v=1"
   },
   {
    "id": "l2_161",
@@ -6817,7 +6817,7 @@
    "icone": "icon.weapon_war_pick_i00",
    "desc": "Bestows either Anger, Rsk. Focus or Haste.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/war_pick_m00_wp.glb?v=1"
   },
   {
    "id": "l2_162",
@@ -6840,7 +6840,7 @@
    "icone": "icon.weapon_war_axe_i00",
    "desc": "Bestows either Anger, Health or Haste.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/war_axe_m00_wp.glb?v=1"
   },
   {
    "id": "l2_173",
@@ -6863,7 +6863,7 @@
    "icone": "icon.weapon_skull_graver_i00",
    "desc": "Bestows one of the following functions: Anger, Health, or Rsk. Focus.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/skull_graver_m00_wp.glb?v=1"
   },
   {
    "id": "l2_174",
@@ -6886,7 +6886,7 @@
    "icone": "icon.weapon_nirvana_axe_i00",
    "desc": "Bestows one of the following functions: Magic Poison, Magic Power or Magic Weakness.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/nirvana_axe_m00_wp.glb?v=1"
   },
   {
    "id": "l2_191",
@@ -6909,7 +6909,7 @@
    "icone": "icon.weapon_heavy_doom_hammer_i00",
    "desc": "Bestows either Regeneration, Mental Shield or Hold.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/heavy_doom_hammer_m00_wp.glb?v=1"
   },
   {
    "id": "l2_192",
@@ -6932,7 +6932,7 @@
    "icone": "icon.weapon_crystal_staff_i00",
    "desc": "Bestows either Rsk. Evasion, Mana Up, or Blessed Body.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/crystal_staff_m00_wp.glb?v=1"
   },
   {
    "id": "l2_193",
@@ -6955,7 +6955,7 @@
    "icone": "icon.weapon_stick_of_faith_i00",
    "desc": "Bestows one of the following functions: Mana Up, Magic Hold or Mental Shield.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/stick_of_faith_m00_wp.glb?v=1"
   },
   {
    "id": "l2_194",
@@ -6978,7 +6978,7 @@
    "icone": "icon.weapon_heavy_doom_axe_i00",
    "desc": "Bestows one of the following functions: Magic Poison, Magic Weakness, or Magic Chaos.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/heavy_doom_axe_m00_wp.glb?v=1"
   },
   {
    "id": "l2_195",
@@ -7001,7 +7001,7 @@
    "icone": "icon.weapon_cursed_staff_i00",
    "desc": "Bestows one of the following functions: Magic Hold, Magic Poison, or Magic Weakness.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/cursed_staff_m00_wp.glb?v=1"
   },
   {
    "id": "l2_196",
@@ -7024,7 +7024,7 @@
    "icone": "icon.weapon_stick_of_eternity_i00",
    "desc": "Bestows one of the following functions: Empower, Rsk., Evasion, or Blessed Body.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/stick_of_eternity_m00_wp.glb?v=1"
   },
   {
    "id": "l2_201",
@@ -7047,7 +7047,7 @@
    "icone": "icon.weapon_club_of_nature_i00",
    "desc": "Bestows one of the following functions: Magic Mental Shield, Magic Hold or Acumen.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/club_of_nature_m00_wp.glb?v=1"
   },
   {
    "id": "l2_202",
@@ -7070,7 +7070,7 @@
    "icone": "icon.weapon_mace_of_underworld_i00",
    "desc": "Bestows one of the following functions: Mana Up, Magic Silence or Conversion.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/mace_of_underworld_m00_wp.glb?v=1"
   },
   {
    "id": "l2_354",
@@ -7848,7 +7848,7 @@
    "preco": 133000,
    "icone": "icon.shield_eldarake_i00",
    "desc": "",
-   "modelo": "assets/armas/full_plate_shield.glb"
+   "modelo": "assets/armas/l2/eldarake_m00_sh.glb?v=1"
   },
   {
    "id": "l2_632",
@@ -7866,7 +7866,7 @@
    "preco": 169000,
    "icone": "icon.shield_knight_shield_i00",
    "desc": "",
-   "modelo": "assets/armas/full_plate_shield.glb"
+   "modelo": "assets/armas/l2/knight_shield_m00_sh.glb?v=1"
   },
   {
    "id": "l2_852",
@@ -8710,7 +8710,7 @@
    "setL2": [
     "Chain Mail Set"
    ],
-   "modelo": "assets/armas/full_plate_shield.glb"
+   "modelo": "assets/armas/l2/chain_shield_m00_sh.glb?v=1"
   },
   {
    "id": "l2_2496",
@@ -8728,7 +8728,7 @@
    "preco": 156000,
    "icone": "icon.shield_dwarven_chain_shield_i00",
    "desc": "",
-   "modelo": "assets/armas/full_plate_shield.glb"
+   "modelo": "assets/armas/l2/dwarven_chain_shield_m00_sh.glb?v=1"
   },
   {
    "id": "l2_2497",
@@ -8749,7 +8749,7 @@
    "setL2": [
     "Full Plate Set"
    ],
-   "modelo": "assets/armas/full_plate_shield.glb"
+   "modelo": "assets/armas/l2/full_plate_shield_m00_sh.glb?v=1"
   },
   {
    "id": "l2_2502",
@@ -8772,7 +8772,7 @@
    "icone": "icon.weapon_dwarven_warhammer_i00",
    "desc": "Bestows either Anger, Health or Haste.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/dwarven_warhammer_m00_wp.glb?v=1"
   },
   {
    "id": "l2_2503",
@@ -8795,7 +8795,7 @@
    "icone": "icon.weapon_yaksa_mace_i00",
    "desc": "Bestows one of the following functions: Anger, Health, or Rsk. Focus.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/yaksa_mace_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4681",
@@ -8817,7 +8817,7 @@
    "icone": "icon.weapon_stormbringer_i01",
    "desc": "<Soul Crystal Enhancement>\\n Decreases player's HP by 12 while increasing P. Atk. by 248 during a critical attack.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/stormbringer_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4682",
@@ -8839,7 +8839,7 @@
    "icone": "icon.weapon_stormbringer_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Critical Attack by 86.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/stormbringer_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4683",
@@ -8861,7 +8861,7 @@
    "icone": "icon.weapon_stormbringer_i01",
    "desc": "<Soul Crystal Enhancement>\\n Reduces a weapon's weight by half.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/stormbringer_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4684",
@@ -8883,7 +8883,7 @@
    "icone": "icon.weapon_shamshir_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Accuracy by 6.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/shamshir_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4685",
@@ -8905,7 +8905,7 @@
    "icone": "icon.weapon_shamshir_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Critical Attack by 67 when attacking the enemy from behind.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/shamshir_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4686",
@@ -8927,7 +8927,7 @@
    "icone": "icon.weapon_shamshir_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Evasion by 7 when HP becomes 60% or lower.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/shamshir_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4687",
@@ -8949,7 +8949,7 @@
    "icone": "icon.weapon_katana_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Critical Attack by 82.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/katana_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4688",
@@ -8971,7 +8971,7 @@
    "icone": "icon.weapon_katana_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases P. Atk. by 194 during a critical attack.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/katana_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4689",
@@ -8993,7 +8993,7 @@
    "icone": "icon.weapon_katana_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Atk. Spd. by about 7%.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/katana_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4690",
@@ -9015,7 +9015,7 @@
    "icone": "icon.weapon_spirits_sword_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases P. Atk. by 194 during a critical attack.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/spirits_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4691",
@@ -9037,7 +9037,7 @@
    "icone": "icon.weapon_spirits_sword_i01",
    "desc": "<Soul Crystal Enhancement>\\n 15% chance that target will be poisoned during critical attack. Effect 5",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/spirits_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4692",
@@ -9059,7 +9059,7 @@
    "icone": "icon.weapon_spirits_sword_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Atk. Spd. by about 7%.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/spirits_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4693",
@@ -9081,7 +9081,7 @@
    "icone": "icon.weapon_raid_sword_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Critical Attack by 82.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/raid_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4694",
@@ -9103,7 +9103,7 @@
    "icone": "icon.weapon_raid_sword_i01",
    "desc": "<Soul Crystal Enhancement>\\n User absorbs 9 HP from target during critical attack.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/raid_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4695",
@@ -9125,7 +9125,7 @@
    "icone": "icon.weapon_raid_sword_i01",
    "desc": "<Soul Crystal Enhancement>\\n 15% chance that target will be poisoned during critical attack. Effect 5",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/raid_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4696",
@@ -9147,7 +9147,7 @@
    "icone": "icon.weapon_caliburs_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Accuracy by 5.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/caliburs_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4697",
@@ -9169,7 +9169,7 @@
    "icone": "icon.weapon_caliburs_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Critical Attack by 77.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/caliburs_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4698",
@@ -9191,7 +9191,7 @@
    "icone": "icon.weapon_caliburs_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases P. Atk. by 213 during a critical attack.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/caliburs_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4699",
@@ -9213,7 +9213,7 @@
    "icone": "icon.weapon_sword_of_delusion_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Critical Attack by 77.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/sword_of_delusion_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4700",
@@ -9235,7 +9235,7 @@
    "icone": "icon.weapon_sword_of_delusion_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases maximum HP by 25%.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/sword_of_delusion_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4701",
@@ -9257,7 +9257,7 @@
    "icone": "icon.weapon_sword_of_delusion_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Atk. Spd. by 12% when HP drops to 60% or lower.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/sword_of_delusion_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4702",
@@ -9279,7 +9279,7 @@
    "icone": "icon.weapon_tsurugi_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Critical Attack by 77.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/tsurugi_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4703",
@@ -9301,7 +9301,7 @@
    "icone": "icon.weapon_tsurugi_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases P. Atk. by 213 during a critical attack.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/tsurugi_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4704",
@@ -9323,7 +9323,7 @@
    "icone": "icon.weapon_tsurugi_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Atk. Spd. by about 7%.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/tsurugi_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4705",
@@ -9345,7 +9345,7 @@
    "icone": "icon.weapon_sword_of_nightmare_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases maximum HP by 25%.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/sword_of_nightmare_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4706",
@@ -9367,7 +9367,7 @@
    "icone": "icon.weapon_sword_of_nightmare_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Critical Attack by 77.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/sword_of_nightmare_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4707",
@@ -9389,7 +9389,7 @@
    "icone": "icon.weapon_sword_of_nightmare_i01",
    "desc": "<Soul Crystal Enhancement>\\n Reduces a weapon's weight by half.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/sword_of_nightmare_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4708",
@@ -9411,7 +9411,7 @@
    "icone": "icon.weapon_samurai_longsword_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Critical Attack by 73.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/samurai_longsword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4709",
@@ -9433,7 +9433,7 @@
    "icone": "icon.weapon_samurai_longsword_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases P. Atk. by 231 during a critical attack.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/samurai_longsword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4710",
@@ -9455,7 +9455,7 @@
    "icone": "icon.weapon_samurai_longsword_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Atk. Spd. by about 7%.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/samurai_longsword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4726",
@@ -9478,7 +9478,7 @@
    "icone": "icon.weapon_big_hammer_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases maximum HP by 25%.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/big_hammer_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4727",
@@ -9501,7 +9501,7 @@
    "icone": "icon.weapon_big_hammer_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Critical Attack by 138 when HP becomes 60% or lower.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/big_hammer_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4728",
@@ -9524,7 +9524,7 @@
    "icone": "icon.weapon_big_hammer_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Atk. Spd. by about 8%.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/big_hammer_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4729",
@@ -9547,7 +9547,7 @@
    "icone": "icon.weapon_battle_axe_i01",
    "desc": "<Soul Crystal Enhancement>\\n Enhances P. Atk. by 20 while reducing maximum HP by 15%.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/battle_axe_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4730",
@@ -9570,7 +9570,7 @@
    "icone": "icon.weapon_battle_axe_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Critical Attack by 138 when HP becomes 60% or lower.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/battle_axe_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4731",
@@ -9593,7 +9593,7 @@
    "icone": "icon.weapon_battle_axe_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Atk. Spd. by about 8%.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/battle_axe_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4732",
@@ -9616,7 +9616,7 @@
    "icone": "icon.weapon_war_pick_i01",
    "desc": "<Soul Crystal Enhancement>\\n Enhances P. Atk. by 20 while reducing maximum HP by 15%.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/war_pick_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4733",
@@ -9639,7 +9639,7 @@
    "icone": "icon.weapon_war_pick_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Critical Attack by 138 when HP becomes 60% or lower.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/war_pick_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4734",
@@ -9662,7 +9662,7 @@
    "icone": "icon.weapon_war_pick_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Atk. Spd. by about 8%.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/war_pick_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4735",
@@ -9685,7 +9685,7 @@
    "icone": "icon.weapon_skull_graver_i01",
    "desc": "<Soul Crystal Enhancement>\\n Enhances P. Atk. by 20 while reducing maximum HP by 15%.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/skull_graver_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4736",
@@ -9708,7 +9708,7 @@
    "icone": "icon.weapon_skull_graver_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases maximum HP by 25%.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/skull_graver_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4737",
@@ -9731,7 +9731,7 @@
    "icone": "icon.weapon_skull_graver_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Critical Attack by 138 when HP becomes 60% or lower.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/skull_graver_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4738",
@@ -9754,7 +9754,7 @@
    "icone": "icon.weapon_dwarven_warhammer_i01",
    "desc": "<Soul Crystal Enhancement>\\n Enhances P. Atk. by 22 while reducing maximum HP by 15%.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/dwarven_warhammer_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4739",
@@ -9777,7 +9777,7 @@
    "icone": "icon.weapon_dwarven_warhammer_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases maximum HP by 25%.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/dwarven_warhammer_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4740",
@@ -9800,7 +9800,7 @@
    "icone": "icon.weapon_dwarven_warhammer_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Atk. Spd. by about 7%.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/dwarven_warhammer_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4741",
@@ -9823,7 +9823,7 @@
    "icone": "icon.weapon_war_axe_i01",
    "desc": "<Soul Crystal Enhancement>\\n Enhances P. Atk. by 24 while reducing maximum HP by 15%.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/war_axe_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4742",
@@ -9846,7 +9846,7 @@
    "icone": "icon.weapon_war_axe_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases maximum HP by 25%.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/war_axe_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4743",
@@ -9869,7 +9869,7 @@
    "icone": "icon.weapon_war_axe_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Atk. Spd. by about 7%.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/war_axe_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4744",
@@ -9892,7 +9892,7 @@
    "icone": "icon.weapon_yaksa_mace_i01",
    "desc": "<Soul Crystal Enhancement>\\n Enhances P. Atk. by 26 while reducing maximum HP by 15%.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/yaksa_mace_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4745",
@@ -9915,7 +9915,7 @@
    "icone": "icon.weapon_yaksa_mace_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases maximum HP by 25%.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/yaksa_mace_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4746",
@@ -9938,7 +9938,7 @@
    "icone": "icon.weapon_yaksa_mace_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Critical Attack by 115 when HP becomes 60% or lower.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/yaksa_mace_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4864",
@@ -9961,7 +9961,7 @@
    "icone": "icon.weapon_heavy_doom_hammer_i01",
    "desc": "<Soul Crystal Enhancement>\\n Regenerates target's HP with a 30% chance of success when using good magic. Effect 1.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/heavy_doom_hammer_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4865",
@@ -9984,7 +9984,7 @@
    "icone": "icon.weapon_heavy_doom_hammer_i01",
    "desc": "<Soul Crystal Enhancement>\\n Casts Mental Shield magic upon the target with a 50% chance of success when using good magic. Effect 2.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/heavy_doom_hammer_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4866",
@@ -10007,7 +10007,7 @@
    "icone": "icon.weapon_heavy_doom_hammer_i01",
    "desc": "<Soul Crystal Enhancement>\\n Casts Dryad Root magic against the target with a 10% chance of success when using bad magic. Effect 1.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/heavy_doom_hammer_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4867",
@@ -10030,7 +10030,7 @@
    "icone": "icon.weapon_crystal_staff_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Evasion by 7 when HP becomes 60% or lower.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/crystal_staff_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4868",
@@ -10053,7 +10053,7 @@
    "icone": "icon.weapon_crystal_staff_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases base MP by 30%.  This bonus does not apply to MP gained through passive skills.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/crystal_staff_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4869",
@@ -10076,7 +10076,7 @@
    "icone": "icon.weapon_crystal_staff_i01",
    "desc": "<Soul Crystal Enhancement>\\n Casts Blessed Body upon the target with a 20% chance of success when using good magic. Effect 2.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/crystal_staff_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4870",
@@ -10099,7 +10099,7 @@
    "icone": "icon.weapon_heavy_doom_axe_i01",
    "desc": "<Soul Crystal Enhancement>\\n Casts Curse Poison against the target with a 8% chance of success when using bad magic. Effect 7.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/heavy_doom_axe_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4871",
@@ -10122,7 +10122,7 @@
    "icone": "icon.weapon_heavy_doom_axe_i01",
    "desc": "<Soul Crystal Enhancement>\\n Casts Curse Weakness against the target with a 8% chance of success when using bad magic. Effect 3.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/heavy_doom_axe_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4872",
@@ -10145,7 +10145,7 @@
    "icone": "icon.weapon_heavy_doom_axe_i01",
    "desc": "<Soul Crystal Enhancement>\\n Casts Curse of Chaos against the target with a 8% chance of success when using bad magic. Effect 3.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/heavy_doom_axe_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4873",
@@ -10168,7 +10168,7 @@
    "icone": "icon.weapon_cursed_staff_i01",
    "desc": "<Soul Crystal Enhancement>\\n Casts Dryad Root magic against the target with a 10% chance of success when using bad magic. Effect 1.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/cursed_staff_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4874",
@@ -10191,7 +10191,7 @@
    "icone": "icon.weapon_cursed_staff_i01",
    "desc": "<Soul Crystal Enhancement>\\n Casts Curse Poison against the target with a 8% chance of success when using bad magic. Effect 7.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/cursed_staff_m00_wp.glb?v=1"
   },
   {
    "id": "l2_4875",
@@ -10214,7 +10214,7 @@
    "icone": "icon.weapon_cursed_staff_i01",
    "desc": "<Soul Crystal Enhancement>\\n Casts Curse Weakness against the target with a 8% chance of success when using bad magic. Effect 3.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/cursed_staff_m00_wp.glb?v=1"
   },
   {
    "id": "l2_5793",
@@ -10236,7 +10236,7 @@
    "icone": "icon.weapon_monster_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/silenos_blowgun_m00_wp.glb?v=1"
   },
   {
    "id": "l2_5794",
@@ -10258,7 +10258,7 @@
    "icone": "icon.weapon_monster_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/silenos_blowgun_m00_wp.glb?v=1"
   },
   {
    "id": "l2_5797",
@@ -10280,7 +10280,7 @@
    "icone": "icon.weapon_monster_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/silenos_blowgun_m00_wp.glb?v=1"
   },
   {
    "id": "l2_5798",
@@ -10302,7 +10302,7 @@
    "icone": "icon.weapon_monster_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/silenos_blowgun_m00_wp.glb?v=1"
   },
   {
    "id": "l2_5800",
@@ -10324,7 +10324,7 @@
    "icone": "icon.weapon_monster_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/silenos_blowgun_m00_wp.glb?v=1"
   },
   {
    "id": "l2_5801",
@@ -10346,7 +10346,7 @@
    "icone": "icon.weapon_monster_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/silenos_blowgun_m00_wp.glb?v=1"
   },
   {
    "id": "l2_5802",
@@ -10368,7 +10368,7 @@
    "icone": "icon.weapon_monster_i00",
    "desc": "",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/silenos_blowgun_m00_wp.glb?v=1"
   },
   {
    "id": "l2_6307",
@@ -10390,7 +10390,7 @@
    "icone": "icon.weapon_sword_of_limit_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases the accuracy rate to 5.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/sword_of_limit_m00_wp.glb?v=1"
   },
   {
    "id": "l2_6308",
@@ -10412,7 +10412,7 @@
    "icone": "icon.weapon_sword_of_limit_i01",
    "desc": "<Soul Crystal Enhancement>\\n Absorbs HP +9 from target during a critical attack.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/sword_of_limit_m00_wp.glb?v=1"
   },
   {
    "id": "l2_6309",
@@ -10434,7 +10434,7 @@
    "icone": "icon.weapon_sword_of_limit_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases maximum HP by 25%.",
    "weapon": "sword",
-   "modelo": "assets/armas/samurai_longsword.glb"
+   "modelo": "assets/armas/l2/sword_of_limit_m00_wp.glb?v=1"
   },
   {
    "id": "l2_6310",
@@ -10456,7 +10456,7 @@
    "icone": "icon.weapon_deathbreath_sword_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases M. Atk. by 24.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/deathbreath_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_6311",
@@ -10478,7 +10478,7 @@
    "icone": "icon.weapon_deathbreath_sword_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases MP consumption by 15% and increases M. Atk. by 99 during magic use.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/deathbreath_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_6312",
@@ -10500,7 +10500,7 @@
    "icone": "icon.weapon_deathbreath_sword_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases the chances of causing Silence by 10% when using Dark Magic. Effect 1.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/deathbreath_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_6313",
@@ -10522,7 +10522,7 @@
    "icone": "icon.weapon_homunkuluss_sword_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Casting Spd. by 15%.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/homunkuluss_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_6314",
@@ -10544,7 +10544,7 @@
    "icone": "icon.weapon_homunkuluss_sword_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases maximum MP by 60% and decreases maximum HP by 40%.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/homunkuluss_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_6315",
@@ -10566,7 +10566,7 @@
    "icone": "icon.weapon_homunkuluss_sword_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases the chances of causing paralysis by 5% when using Dark Magic upon a target. Effect 1.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/homunkuluss_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_7701",
@@ -10589,7 +10589,7 @@
    "icone": "icon.weapon_stick_of_faith_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases maximum MP by 30%.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/stick_of_faith_m00_wp.glb?v=1"
   },
   {
    "id": "l2_7702",
@@ -10612,7 +10612,7 @@
    "icone": "icon.weapon_stick_of_faith_i01",
    "desc": "<Soul Crystal Enhancement>\\n Casts Dryad Root magic against the target with a 10% chance of success when using bad magic. Effect 1.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/stick_of_faith_m00_wp.glb?v=1"
   },
   {
    "id": "l2_7703",
@@ -10635,7 +10635,7 @@
    "icone": "icon.weapon_stick_of_faith_i01",
    "desc": "<Soul Crystal Enhancement>\\n Casts Mental Shield magic upon the target with a 50% chance of success when using good magic. Effect 2.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/stick_of_faith_m00_wp.glb?v=1"
   },
   {
    "id": "l2_7704",
@@ -10658,7 +10658,7 @@
    "icone": "icon.weapon_stick_of_eternity_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases M. Atk. by 24.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/stick_of_eternity_m00_wp.glb?v=1"
   },
   {
    "id": "l2_7705",
@@ -10681,7 +10681,7 @@
    "icone": "icon.weapon_stick_of_eternity_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Evasion by 7 when HP becomes 60% or lower.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/stick_of_eternity_m00_wp.glb?v=1"
   },
   {
    "id": "l2_7706",
@@ -10704,7 +10704,7 @@
    "icone": "icon.weapon_stick_of_eternity_i01",
    "desc": "<Soul Crystal Enhancement>\\n Casts Blessed Body upon the target with a 20% chance of success when using good magic. Effect 3.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/stick_of_eternity_m00_wp.glb?v=1"
   },
   {
    "id": "l2_7707",
@@ -10727,7 +10727,7 @@
    "icone": "icon.weapon_nirvana_axe_i01",
    "desc": "<Soul Crystal Enhancement>\\n When using magic, the amount of MP consumption increases by 15% and M. Atk. also increases by 99.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/nirvana_axe_m00_wp.glb?v=1"
   },
   {
    "id": "l2_7708",
@@ -10750,7 +10750,7 @@
    "icone": "icon.weapon_nirvana_axe_i01",
    "desc": "<Soul Crystal Enhancement>\\n Casts Curse Poison against the target with a 7% chance of success when using bad magic. Effect 7.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/nirvana_axe_m00_wp.glb?v=1"
   },
   {
    "id": "l2_7709",
@@ -10773,7 +10773,7 @@
    "icone": "icon.weapon_nirvana_axe_i01",
    "desc": "<Soul Crystal Enhancement>\\n Casts Curse Weakness against the target with a 7% chance of success when using bad magic. Effect 3.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/nirvana_axe_m00_wp.glb?v=1"
   },
   {
    "id": "l2_7710",
@@ -10796,7 +10796,7 @@
    "icone": "icon.weapon_club_of_nature_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Casting Spd. by 15%.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/club_of_nature_m00_wp.glb?v=1"
   },
   {
    "id": "l2_7711",
@@ -10819,7 +10819,7 @@
    "icone": "icon.weapon_club_of_nature_i01",
    "desc": "<Soul Crystal Enhancement>\\n Casts Mental Shield magic upon the target with a 50% chance of success when using good magic. Effect 3.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/club_of_nature_m00_wp.glb?v=1"
   },
   {
    "id": "l2_7712",
@@ -10842,7 +10842,7 @@
    "icone": "icon.weapon_club_of_nature_i01",
    "desc": "<Soul Crystal Enhancement>\\n Casts Dryad Root magic against the target with a 10% chance of success when using bad magic. Effect 1.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/club_of_nature_m00_wp.glb?v=1"
   },
   {
    "id": "l2_7713",
@@ -10865,7 +10865,7 @@
    "icone": "icon.weapon_mace_of_underworld_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases maximum MP by 30%",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/mace_of_underworld_m00_wp.glb?v=1"
   },
   {
    "id": "l2_7714",
@@ -10888,7 +10888,7 @@
    "icone": "icon.weapon_mace_of_underworld_i01",
    "desc": "<Soul Crystal Enhancement>\\n When using bad magic against a target, casts Silence upon target with a 10% chance of success. Effect 1.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/mace_of_underworld_m00_wp.glb?v=1"
   },
   {
    "id": "l2_7715",
@@ -10911,7 +10911,7 @@
    "icone": "icon.weapon_mace_of_underworld_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases maximum MP by 60% and decreases maximum HP by 40%.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/mace_of_underworld_m00_wp.glb?v=1"
   },
   {
    "id": "l2_7887",
@@ -10933,7 +10933,7 @@
    "icone": "icon.weapon_mystery_sword_i00",
    "desc": "Bestows either Acumen, Magic Power, or Magic Weakness.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/mystery_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_7888",
@@ -10955,7 +10955,7 @@
    "icone": "icon.weapon_sword_of_eclipse_i00",
    "desc": "Bestows either Empower, Magic Power, or Magic Silence.\"",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/sword_of_eclipse_m00_wp.glb?v=1"
   },
   {
    "id": "l2_7891",
@@ -10978,7 +10978,7 @@
    "icone": "icon.weapon_eclipse_axe_i00",
    "desc": "Bestows one of the following functions:  Conversion, Magic Power or Magic Hold.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/eclipse_axe_m00_wp.glb?v=1"
   },
   {
    "id": "l2_8111",
@@ -11000,7 +11000,7 @@
    "icone": "icon.weapon_mystery_sword_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases Casting Spd. by 15%.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/mystery_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_8112",
@@ -11022,7 +11022,7 @@
    "icone": "icon.weapon_mystery_sword_i01",
    "desc": "<Soul Crystal Enhancement>\\n When using magic, increases MP Consumption by 15% and M. Atk. by 75.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/mystery_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_8113",
@@ -11044,7 +11044,7 @@
    "icone": "icon.weapon_mystery_sword_i01",
    "desc": "<Soul Crystal Enhancement>\\n Casts Curse Weakness against the target with an 8% chance of success when using bad magic. Effect 3.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/mystery_sword_m00_wp.glb?v=1"
   },
   {
    "id": "l2_8114",
@@ -11066,7 +11066,7 @@
    "icone": "icon.weapon_sword_of_eclipse_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases M. Atk. by 26.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/sword_of_eclipse_m00_wp.glb?v=1"
   },
   {
    "id": "l2_8115",
@@ -11088,7 +11088,7 @@
    "icone": "icon.weapon_sword_of_eclipse_i01",
    "desc": "<Soul Crystal Enhancement>\\n When using magic, increases MP Consumption by 15% and M. Atk. by 112.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/sword_of_eclipse_m00_wp.glb?v=1"
   },
   {
    "id": "l2_8116",
@@ -11110,7 +11110,7 @@
    "icone": "icon.weapon_sword_of_eclipse_i01",
    "desc": "<Soul Crystal Enhancement>\\n When using bad magic on a target, it silences the target with a success rate of 10%. Effect 1.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/sword_of_eclipse_m00_wp.glb?v=1"
   },
   {
    "id": "l2_8138",
@@ -11133,7 +11133,7 @@
    "icone": "icon.weapon_eclipse_axe_i01",
    "desc": "<Soul Crystal Enhancement>\\n Increases maximum MP by 60% and decreases maximum HP by 40%.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/eclipse_axe_m00_wp.glb?v=1"
   },
   {
    "id": "l2_8139",
@@ -11156,7 +11156,7 @@
    "icone": "icon.weapon_eclipse_axe_i01",
    "desc": "<Soul Crystal Enhancement>\\n When using magic, increases MP Consumption by 15%, and M. Atk. by 112.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/eclipse_axe_m00_wp.glb?v=1"
   },
   {
    "id": "l2_8140",
@@ -11179,7 +11179,7 @@
    "icone": "icon.weapon_eclipse_axe_i01",
    "desc": "<Soul Crystal Enhancement>\\n When using bad magic, casting Dryad Root is done at the rate of 10% probability. Effect 1.",
    "weapon": "staff",
-   "modelo": "assets/armas/ghouls_staff.glb"
+   "modelo": "assets/armas/l2/eclipse_axe_m00_wp.glb?v=1"
   }
  ],
  "start": {
