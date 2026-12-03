@@ -19,7 +19,7 @@ window.DionNpcs = (function(){
       var o = L2Npcs.criarNativo(c); if(o) D.lista.push(o);
     });
   }
-  fetch('data/npcs_dion.json?v=2').then(function(r){ return r.json(); }).then(function(j){ dados = j; if(pronto()) nasce(); else timer = setInterval(nasce, 500); })
+  fetch('data/npcs_dion.json?v=3').then(function(r){ return r.json(); }).then(function(j){ dados = j; if(pronto()) nasce(); else timer = setInterval(nasce, 500); })
     .catch(function(e){ console.warn('DionNpcs: sem data/npcs_dion.json', e); });
   return D;
 })();

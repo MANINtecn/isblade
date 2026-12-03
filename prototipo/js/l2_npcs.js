@@ -1235,7 +1235,7 @@
         ops.push({ label: rot, action: function(){ closeDialog(); if(window.Loja) Loja.abrir(lj, nome); } }, { label: 'Vender', action: function(){ closeDialog(); if(window.Loja) Loja.abrir(lj, nome, 'vender'); } }); }
       ops.push({ label: 'Sair', action: function(){ closeDialog(); } });
       var data = { id: 'dion_' + n.id, name: nome, subTitle: n.titulo, greeting: n.fala, options: ops };
-      var cores = { gk: '#00d5ff', ferreiro: '#ff9d42', armazem: '#38bdf8', loja: '#4ade80' };
+      var cores = { gk: '#00d5ff', ferreiro: '#ff9d42', armazem: '#38bdf8', loja: '#4ade80', guarda: '#e8c07a' };      /* guarda (fase 2): so a fala nativa */
       loadNpc(SCENE_REF, LOADER_REF, { data: data, modelPath: 'assets/personagens/' + n.modelo + '.glb', x: n.x, y: n.y, z: n.z, rotY: n.rot, targetH: n.alt, nameY: n.alt + 0.38,
         nameScaleX: 2.4, nameScaleY: 0.56, subColor: cores[n.papel] || '#c8c0b0', nameColor: '#f5c451', fallbackColor: 0x6b5a40 });
       return npcs[npcs.length - 1];

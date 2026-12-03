@@ -28,6 +28,23 @@ FASE = {
             'fala': 'Bem-vindo. Este lugar pode parecer diferente para você, pois reformamos a loja há pouco tempo. Vendemos várias poções de vida e de magia, o essencial para os aventureiros.<br><br>Não é verdade que a grande diferença entre um aventureiro novato e um experiente é o quanto ele está bem equipado? Você está com sorte: temos ótimos itens na loja.'},
     30062: {'papel': 'loja', 'modelo': 'npc_traderA_FHuman', 'alt': 2.15,         # a_traderA_FHuman
             'fala': 'Hum... com licença. Precisa de alguma coisa? Aqui, deixe-me mostrar algumas coisas que oferecemos. Ou, se veio vender, deixe-me ver o que você tem.<br><br>Pense o que quiser de mim, mas sou uma avaliadora de primeira quando se trata de itens usados.'},
+    # ---- fase 2 (03/12/2026): os 8 guardas (malha a_guard_MHuman); no jogo so conversam (a fala nativa) ----
+    30071: {'papel': 'guarda', 'modelo': 'npc_guard_MHuman', 'alt': 2.3,
+            'fala': 'Venha, venha, meu jovem amigo. Bem-vindo a Dion. Sou Lucas, o responsável pelos guardas daqui. É a sua primeira viagem a Dion?<br><br>Não sei o que o traz aqui, mas a nossa vila é muito quieta e pacífica. Peço que se comporte com modéstia e não cause incidentes enquanto estiver aqui.<br><br>Além disso, fora da vila é muito perigoso. Se puder, viaje em grupo. Boa sorte, então!'},
+    30072: {'papel': 'guarda', 'modelo': 'npc_guard_MHuman', 'alt': 2.3,
+            'fala': 'Ahh... O que foi?! Não vê que estou de serviço? Este soldado não tem tempo para jogar conversa fora com gente como você, andarilho do interior. Não me amole. Faça o favor de sumir da minha frente.<br><br>Ei, caipira! Há uma vila do seu feitio. Se seguir esta estrada à minha frente, chegará a uma vila chamada Floran. É uma vila do interior, perfeita para um matuto como você.'},
+    30073: {'papel': 'guarda', 'modelo': 'npc_guard_MHuman', 'alt': 2.3,
+            'fala': 'Como vai, honrado viajante? Veio à nossa vila para ver a grande Concha de Cruma? Se veio, é melhor desistir.<br><br>Muitos vieram a esta vila para ver a Concha de Cruma, mas raramente vi alguém voltar inteiro de lá. Os Pântanos onde fica a Concha de Cruma estão cheios de monstros há eras. Nem os nossos guardas gostam de chegar perto.'},
+    30074: {'papel': 'guarda', 'modelo': 'npc_guard_MHuman', 'alt': 2.3,
+            'fala': 'Saudações. Seja muito bem-vindo à nossa vila. Há muitas áreas perigosas por aqui, então tome cuidado redobrado ao viajar.<br><br>Cuidado especial depois do templo à minha frente, onde se veem as ruínas deixadas pelos gigantes de outrora. Nunca se sabe quando ou onde algum monstro vai atacar de surpresa.'},
+    30075: {'papel': 'guarda', 'modelo': 'npc_guard_MHuman', 'alt': 2.3,
+            'fala': 'Ei, forasteiro. Se for para Giran, não saia desta estrada no caminho. Se deixar o caminho por um instante, pode ter um encontro azarado com as tropas fugitivas.<br><br>São criminosos cruéis e violentos. Antes de partir, vá ao templo e reze a Einhasad para nunca encontrá-los.'},
+    30076: {'papel': 'guarda', 'modelo': 'npc_guard_MHuman', 'alt': 2.3,
+            'fala': 'Se seguir a estrada à minha frente para o leste, chegará fácil ao Bazar de Giran. Só lembre de ficar alerta ao passar pelo Campo de Execução, mais ou menos no meio do caminho. Aquele lugar está infestado de mortos-vivos malignos.<br><br>Que a proteção divina de Einhasad o acompanhe.'},
+    30465: {'papel': 'guarda', 'modelo': 'npc_guard_MHuman', 'alt': 2.3,
+            'fala': 'Você é um rosto novo. Veio de terras estrangeiras? Saiba que a especialidade de Dion é a mandrágora!<br><br>E sabe onde fica a maior Fazenda de Mandrágoras de Dion? É só seguir a estrada à minha frente e verá a fazenda de Aaron Nightshade, a maior plantação de mandrágoras de Dion.'},
+    30466: {'papel': 'guarda', 'modelo': 'npc_guard_MHuman', 'alt': 2.3,
+            'fala': 'Escute aqui, por acaso está indo às Fazendas de Mandrágora? Se eu fosse você, pensaria duas vezes antes de ir lá. É um lugar muito inquietante.<br><br>O dono é Aaron Nightshade. Ninguém sabe de onde ele veio nem o que fazia antes. Há muita coisa suspeita sobre ele. De todo jeito, se eu fosse você, nunca iria lá.'},
 }
 LOJA = {30060: 'sabrin', 30061: 'casey', 30062: 'sonia', 30063: 'lara'}      # loja de cada Trader em data/loja.json (tools/l2_dados/lojas_dion.py: buyLists do L2)
 TITULO_PT = {'Gatekeeper': 'Gatekeeper', 'Blacksmith': 'Blacksmith', 'Warehouse Keeper': 'Warehouse Keeper', 'Warehouse Freightman': 'Warehouse Freightman', 'Trader': 'Trader'}

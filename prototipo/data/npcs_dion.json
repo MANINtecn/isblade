@@ -97,6 +97,84 @@
    "rot": -3.142
   },
   {
+   "id": 30071,
+   "nome": "Lucas",
+   "titulo": "Captain",
+   "papel": "guarda",
+   "modelo": "npc_guard_MHuman",
+   "alt": 2.3,
+   "fala": "Venha, venha, meu jovem amigo. Bem-vindo a Dion. Sou Lucas, o responsável pelos guardas daqui. É a sua primeira viagem a Dion?<br><br>Não sei o que o traz aqui, mas a nossa vila é muito quieta e pacífica. Peço que se comporte com modéstia e não cause incidentes enquanto estiver aqui.<br><br>Além disso, fora da vila é muito perigoso. Se puder, viaje em grupo. Boa sorte, então!",
+   "x": 44.52,
+   "z": 24.8,
+   "y": -47.0,
+   "rot": -0.393
+  },
+  {
+   "id": 30072,
+   "nome": "Metty",
+   "titulo": "Guard",
+   "papel": "guarda",
+   "modelo": "npc_guard_MHuman",
+   "alt": 2.3,
+   "fala": "Ahh... O que foi?! Não vê que estou de serviço? Este soldado não tem tempo para jogar conversa fora com gente como você, andarilho do interior. Não me amole. Faça o favor de sumir da minha frente.<br><br>Ei, caipira! Há uma vila do seu feitio. Se seguir esta estrada à minha frente, chegará a uma vila chamada Floran. É uma vila do interior, perfeita para um matuto como você.",
+   "x": 53.36,
+   "z": 27.8,
+   "y": -47.2,
+   "rot": -0.393
+  },
+  {
+   "id": 30073,
+   "nome": "Jacob",
+   "titulo": "Guard",
+   "papel": "guarda",
+   "modelo": "npc_guard_MHuman",
+   "alt": 2.3,
+   "fala": "Como vai, honrado viajante? Veio à nossa vila para ver a grande Concha de Cruma? Se veio, é melhor desistir.<br><br>Muitos vieram a esta vila para ver a Concha de Cruma, mas raramente vi alguém voltar inteiro de lá. Os Pântanos onde fica a Concha de Cruma estão cheios de monstros há eras. Nem os nossos guardas gostam de chegar perto.",
+   "x": -16.48,
+   "z": -89.68,
+   "y": -45.4,
+   "rot": -1.963
+  },
+  {
+   "id": 30074,
+   "nome": "Harlan",
+   "titulo": "Guard",
+   "papel": "guarda",
+   "modelo": "npc_guard_MHuman",
+   "alt": 2.3,
+   "fala": "Saudações. Seja muito bem-vindo à nossa vila. Há muitas áreas perigosas por aqui, então tome cuidado redobrado ao viajar.<br><br>Cuidado especial depois do templo à minha frente, onde se veem as ruínas deixadas pelos gigantes de outrora. Nunca se sabe quando ou onde algum monstro vai atacar de surpresa.",
+   "x": 30.72,
+   "z": -113.56,
+   "y": -42.8,
+   "rot": -1.963
+  },
+  {
+   "id": 30075,
+   "nome": "Xaber",
+   "titulo": "Guard",
+   "papel": "guarda",
+   "modelo": "npc_guard_MHuman",
+   "alt": 2.3,
+   "fala": "Ei, forasteiro. Se for para Giran, não saia desta estrada no caminho. Se deixar o caminho por um instante, pode ter um encontro azarado com as tropas fugitivas.<br><br>São criminosos cruéis e violentos. Antes de partir, vá ao templo e reze a Einhasad para nunca encontrá-los.",
+   "x": 105.76,
+   "z": -177.64,
+   "y": -44.08,
+   "rot": -2.983
+  },
+  {
+   "id": 30076,
+   "nome": "Liam",
+   "titulo": "Guard",
+   "papel": "guarda",
+   "modelo": "npc_guard_MHuman",
+   "alt": 2.3,
+   "fala": "Se seguir a estrada à minha frente para o leste, chegará fácil ao Bazar de Giran. Só lembre de ficar alerta ao passar pelo Campo de Execução, mais ou menos no meio do caminho. Aquele lugar está infestado de mortos-vivos malignos.<br><br>Que a proteção divina de Einhasad o acompanhe.",
+   "x": 115.0,
+   "z": -179.52,
+   "y": -44.52,
+   "rot": -2.983
+  },
+  {
    "id": 30458,
    "nome": "Poitan",
    "titulo": "Blacksmith",
@@ -108,6 +186,32 @@
    "z": -150.32,
    "y": -43.36,
    "rot": -1.257
+  },
+  {
+   "id": 30465,
+   "nome": "Herven",
+   "titulo": "Guard",
+   "papel": "guarda",
+   "modelo": "npc_guard_MHuman",
+   "alt": 2.3,
+   "fala": "Você é um rosto novo. Veio de terras estrangeiras? Saiba que a especialidade de Dion é a mandrágora!<br><br>E sabe onde fica a maior Fazenda de Mandrágoras de Dion? É só seguir a estrada à minha frente e verá a fazenda de Aaron Nightshade, a maior plantação de mandrágoras de Dion.",
+   "x": 213.04,
+   "z": -46.08,
+   "y": -48.04,
+   "rot": 1.571
+  },
+  {
+   "id": 30466,
+   "nome": "Bright",
+   "titulo": "Guard",
+   "papel": "guarda",
+   "modelo": "npc_guard_MHuman",
+   "alt": 2.3,
+   "fala": "Escute aqui, por acaso está indo às Fazendas de Mandrágora? Se eu fosse você, pensaria duas vezes antes de ir lá. É um lugar muito inquietante.<br><br>O dono é Aaron Nightshade. Ninguém sabe de onde ele veio nem o que fazia antes. Há muita coisa suspeita sobre ele. De todo jeito, se eu fosse você, nunca iria lá.",
+   "x": 212.88,
+   "z": -36.48,
+   "y": -48.44,
+   "rot": 1.571
   }
  ]
 }

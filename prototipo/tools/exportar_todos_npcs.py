@@ -56,6 +56,8 @@ NPCS = [
     {'id': 'casey', 'mesh': 'a_traderB_MHuman_m00', 'anim': 'a_traderB_MHuman_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_traderB_MHuman.glb'},
     {'id': 'sonia', 'mesh': 'a_traderA_FHuman_m00', 'anim': 'a_traderA_FHuman_anim', 'altura': 1.75, 'giro': 0.0, 'out': 'npc_traderA_FHuman.glb'},
     {'id': 'lara', 'mesh': 'a_traderB_FHuman_m00', 'anim': 'a_traderB_FHuman_anim', 'altura': 1.75, 'giro': 0.0, 'out': 'npc_traderB_FHuman.glb'},
+    # [dion 03/12/2026] fase 2: os 8 guardas de Dion usam a mesma malha
+    {'id': 'guarda', 'mesh': 'a_guard_MHuman_m00', 'anim': 'a_guard_MHuman_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_guard_MHuman.glb'},
 ]
 if sys.argv[1:]: NPCS = [n for n in NPCS if n['id'] in sys.argv[1:]]      # so os pedidos (ex.: python exportar_todos_npcs.py casey sonia lara)
 
