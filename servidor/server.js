@@ -546,7 +546,7 @@ wss.on('connection', ws => {
       envia(J, { t: 'w', adm: Admins.ehAdmin(J.contaChave) ? 1 : 0, id: J.id, sid: J.sid, grp: (() => { const g = [...grupos.values()].find(x => x.membros.has(J.sid)); return g ? estadoGrupo(g) : null; })(), prog: pers ? Prog.info(pers) : null, mapa, canal: c.n, cap: CAP, jog: [...c.jog.values()].filter(o => o !== J).map(info), eu: info(J) });
       if(c.mapa === 'masmorra' && c.dg && c.gid){ const gg = grupos.get(c.gid); if(gg && gg.lider !== J.sid){ envia(J, { t: 'dg', k: 'start', key: c.dg.key, de: 0 }); if(c.dg.boss) envia(J, { t: 'dg', k: 'boss', de: 0 }); if(c.dg.clear) envia(J, { t: 'dg', k: 'clear', de: 0 }); } }
       if(mapa === 'cidade'){ try { envia(J, { t: 'dion_obj', lista: Admin.objetosDion() }); envia(J, { t: 'dion_portoes', estados: Admin.portoesDion() }); } catch(e){} }      /* [portoes-dion] estado dos portoes do castelo/fortaleza */      /* [dion] NPCs e feixes colocados pelo GM */
-      if(pers && Inv.garante(pers)){ Contas.grava(); envia(J, { t: 'inv', inv: pers.inv }); }
+      if(pers && Inv.garante(pers)){ Contas.grava(); envia(J, { t: 'inv', inv: pers.inv }); if(NATIVO){ J._st = null; enviaProg(J); } }      /* kit novo: o status do L2 ja conta a arma e as pecas recebidas */
       if(ANUNCIO) envia(J, { t: 'anuncio', txt: ANUNCIO });                 /* [anuncio] */
       enviaCla(J);                                                   /* [cla] */
       if(mapa === 'cidade') envia(J, { t: 'morinfo', l: Moradores.info() });      /* [moradores] quem sao (modelo, nome, profissao) */      /* inventario do servidor */
@@ -569,6 +569,7 @@ wss.on('connection', ws => {
       const t = agora(); if(t - (J.invT || 0) < .08 || !J.pers) return; J.invT = t;
       const erro = Inv.pedido(J.pers, { k: String(m.k || ''), uid: String(m.uid || '').slice(0, 64), slot: String(m.slot || '').slice(0, 16) });
       if(!erro) Contas.grava(); envia(J, { t: 'inv', inv: J.pers.inv, erro: erro || undefined }); avisaEnc(c, J);
+      if(!erro && NATIVO){ J._st = null; mpIni(J); cpIni(J); enviaProg(J); envia(J, { t: 'mp', v: Math.floor(J.mp || 0), max: J.mpMax || 0, cp: Math.floor(J.cp || 0), cpm: J.cpMax || 0 }); }      /* [02/12/2026 dono] equipou/tirou: status do L2 recalculado na hora (P.Atk, P.Def, M.Def, velocidade...) e enviado; MP/CP max seguem */
     }
     else if(m.t === 'arm'){                                          /* armazem do Wilford (bau da conta) */
       const t = agora(); if(t - (J.armT || 0) < .12 || !J.pers) return; J.armT = t;

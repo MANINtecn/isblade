@@ -130,6 +130,10 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
+#l2-status-wnd .l2-bar-fill.mp.st {      /* [estamina 02/12/2026] a 3a barra e a estamina: textura do MP do L2 tingida de verde */
+  filter: hue-rotate(-100deg) saturate(1.2);
+}
+
 #l2-status-wnd .l2-bar-fill.exp {
   background: #3bb2d9 url("../assets/ui/ps_expbar.png") repeat-x center;
 }
