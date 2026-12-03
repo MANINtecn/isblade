@@ -1,7 +1,7 @@
 {
   "_nota": "Rates do servidor, com os mesmos nomes do config/server.properties do aCis (valores padrao = os do servidor L2 Ikarus PvP). O painel do servidor (/servidor.html, so admin) muda e grava em <DATA_DIR>/rates.json sem reiniciar; este arquivo fica como padrao.",
-  "RateXp": 70,
-  "RateSp": 70,
+  "RateXp": 3,
+  "RateSp": 3,
   "RatePartyXp": 1,
   "RatePartySp": 1,
   "RateDropAdena": 75,

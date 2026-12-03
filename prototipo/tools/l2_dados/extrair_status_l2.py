@@ -22,13 +22,14 @@ for f in glob.glob(os.path.join(ACIS, 'npcs', '*.xml')):
     t = open(f, encoding='utf8').read()
     for m in re.finditer(r'<npc id="(\d+)" name="([^"]+)"[^>]*>(.*?)</npc>', t, re.S):
         b = m.group(3)
-        if 'name="type" val="Monster"' not in b: continue
+        monstro = 'name="type" val="Monster"' in b
+        if not monstro and not ('name="type" val="RaidBoss"' in b and int(m.group(1)) in ids): continue      # [03/12] chefe do jogo (RaidBoss) tambem: antes caia na media do nivel
         def g(k):
             r = re.search(r'name="%s" val="([\d.]+)"' % k, b); return float(r.group(1)) if r else None
         if g('hp') is None or g('level') is None: continue
         s = {k: round(g(k) or 0, 2) for k in ('hp', 'mp', 'pAtk', 'pDef', 'mAtk', 'mDef', 'atkSpd', 'crit', 'str', 'con', 'dex', 'int', 'wit', 'men')}; s['nivel'] = int(g('level'))
         if int(m.group(1)) in ids: mobs[ids[int(m.group(1))]] = s
-        porNivel.setdefault(s['nivel'], []).append(s)
+        if monstro: porNivel.setdefault(s['nivel'], []).append(s)
 med = {}
 for lv, L in sorted(porNivel.items()):
     med[lv] = {k: round(statistics.median(x[k] for x in L), 2) for k in ('hp', 'mp', 'pAtk', 'pDef', 'mAtk', 'mDef', 'atkSpd', 'crit', 'str', 'con', 'dex', 'int', 'wit', 'men')}

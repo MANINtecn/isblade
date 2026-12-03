@@ -1383,6 +1383,9 @@ syncP();
 var STROKE_COST=0,STROKE_GAIN=4,SKILL_GAIN=6,ARENA=13.5;
 /* [estamina] 14/11: maximo cresce por nivel (data/progressao.json efeitos.estaminaBase + estaminaPorNivel); ganhos e regen escalam junto (fator stMax/100); bloqueio gasta 25% menos */
 var BLOCK_COST=.75;
+/* [estamina 03/12] dono: "comecar com pouco e ir ganhando": regen em pontos/s cresce por nivel (efeitos.estaminaRegenBase + estaminaRegenPorNivel); esquiva perfeita devolve uma fracao do custo do rolamento (efeitos.esquivaDevolve) */
+function stRegen(){var e=DATA&&DATA.prog&&DATA.prog.efeitos,l=((typeof S!=="undefined"&&S&&S.lvl)||1)-1;return ((e&&e.estaminaRegenBase)||3)+l*((e&&e.estaminaRegenPorNivel)||0);}
+function stRefund(){var e=DATA&&DATA.prog&&DATA.prog.efeitos;return (e&&typeof e.esquivaDevolve==="number")?e.esquivaDevolve:0;}
 function stMax(){var e=DATA&&DATA.prog&&DATA.prog.efeitos;return Math.round(((e&&e.estaminaBase)||100)+(((typeof S!=="undefined"&&S&&S.lvl)||1)-1)*((e&&e.estaminaPorNivel)||0));}
 window.stMax=stMax;
 
@@ -5268,7 +5271,7 @@ function resolveEnemyHit(atk){
 
   if((S.rollT>IFR_A&&S.rollT<IFR_B)||S.ifr>0){
 
-    gainFocus();S.st=Math.min(stMax(),S.st+15*stMax()/100);
+    gainFocus();S.st=Math.min(stMax(),S.st+ROLL_COST*stRefund());
 
     floatText('ESQUIVA PERFEITA','#5aa9ff',22,'p');spark(S.px,1.6,S.pz,2.4,0x5aa9ff,.3);return;
 
@@ -5827,7 +5830,7 @@ function hitMobs(an,rng,half){
 
 function playerTakeHit(h){
 
-  if((S.rollT>IFR_A&&S.rollT<IFR_B)||S.ifr>0){gainFocus();S.st=Math.min(stMax(),S.st+15*stMax()/100);floatText('ESQUIVA PERFEITA','#5aa9ff',22,'p');spark(S.px,1.6,S.pz,2.4,0x5aa9ff,.3);return;}
+  if((S.rollT>IFR_A&&S.rollT<IFR_B)||S.ifr>0){gainFocus();S.st=Math.min(stMax(),S.st+ROLL_COST*stRefund());floatText('ESQUIVA PERFEITA','#5aa9ff',22,'p');spark(S.px,1.6,S.pz,2.4,0x5aa9ff,.3);return;}
 
   if(S.guard){
 
@@ -8593,7 +8596,7 @@ function frame2(dt,T){
 
 
 
-  if(S.stDelay>0)S.stDelay-=dt;else S.st=Math.min(stMax(),S.st+(S.guard?6:20)*STAM_REGEN*stMax()/100*(1+ST.estamina/100)*dt);
+  if(S.stDelay>0)S.stDelay-=dt;else S.st=Math.min(stMax(),S.st+stRegen()*(S.guard?.3:1)*(1+ST.estamina/100)*dt);
   regenTick(dt);/* [regen] */
 
 

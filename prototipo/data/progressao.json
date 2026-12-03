@@ -712,9 +712,12 @@
     "_vidaPorNivel": "08/11 (rebalanceamento aprovado pelo dono): +5 de vida por nivel para todas as classes. Sem isso a vida do mago/guerreiro ficava parada e no Pantano morriam em ~11 golpes (na Cruma eram ~34).",
     "defesaPorVit": 0.05,
     "estaminaPorVit": 0.3,
-    "estaminaBase": 100,
-    "estaminaPorNivel": 2,
-    "_estaminaPorNivel": "14/11 (pedido do dono): estamina maxima = estaminaBase + estaminaPorNivel x (nivel - 1); Nv 1 = 100, Nv 50 = 198, Nv 99 = 296. Ganho do ataque padrao, esquiva perfeita, parry e regen escalam junto (x maximo/100); os custos ficam fixos, entao pesam menos conforme sobe de nivel.",
+    "estaminaBase": 40,
+    "estaminaPorNivel": 2.6,
+    "_estaminaPorNivel": "03/12 (dono: comecar com pouco e ir ganhando ate o maximo): estamina maxima = estaminaBase + estaminaPorNivel x (nivel - 1); Nv 1 = 40, Nv 20 = 89, Nv 50 = 167, Nv 99 = 295. Regen em pontos/s = estaminaRegenBase + estaminaRegenPorNivel x (nivel - 1): Nv 1 = 3, Nv 99 = 8,9 (guarda erguida = 30%). Esquiva perfeita devolve esquivaDevolve x custo do rolamento: 0 (dono 03/12: nao devolve nada; a stamina vai ser gasta tambem pela ult de cada classe). Ganho do ataque padrao e do parry seguem escalando com o maximo.",
+    "estaminaRegenBase": 3,
+    "estaminaRegenPorNivel": 0.06,
+    "esquivaDevolve": 0,
     "corridaPorAgi": 0.001,
     "corridaMax": 0.25
   }
