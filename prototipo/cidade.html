@@ -803,7 +803,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/moradores.js?v=2"></script>
 <script src="js/solo_detalhe.js?v=3"></script>
 <script src="js/mundo_campo.js?v=6"></script>
-<script src="js/mapa_vivo.js?v=24"></script>
+<script src="js/mapa_vivo.js?v=29"></script>
 <script src="js/lagos.js?v=2"></script>
 <script src="js/brilho_encanto.js?v=2"></script>
 <script src="js/sons_l2.js?v=2"></script>
@@ -9161,6 +9161,17 @@ function banner(t,s,color){
 /* >>> CLAUDE [fx-chao] 09/11/2026: efeitos de skill no relevo do mundo aberto (pedido do dono: "a skill entra pra dentro da textura ou flutua").
    Os efeitos foram feitos para o chao plano da cidade (y = 0). Fora da muralha, o que um efeito poe na cena durante a criacao entra num suporte
    na altura do chao daquele ponto: a animacao do efeito continua a mesma, so que relativa ao chao. */
+/* [camera] 03/12/2026 (dono: abaixando a camera via-se por baixo do chao; dentro de casa, a textura por tras da parede): a camera fica no segmento cabeca -> posicao
+   desejada so ate o primeiro obstaculo da grade do mapa (MapaVivo.camera). Encosta na hora e volta devagar (sem tranco). Fora dos mapas: so nao desce abaixo do terreno.
+   So visual: mira (centro da tela), dash, esquiva e hitbox nao mudam. */
+var CAMK={dn:1,orb:1};
+function camColide(modo,px,py,pz,dt){
+  var c=camera.position,t=null;
+  try{if(window.MapaVivo&&MapaVivo.on&&MapaVivo.camera)t=MapaVivo.camera(px,py,pz,c.x,c.y,c.z);}catch(_){}
+  if(t===null){t=1;try{var gh=getGroundHeight(c.x,c.z,c.y);if(isFinite(gh)&&c.y<gh+.4&&py>gh+.4)t=Math.max(0,Math.min(1,(py-(gh+.4))/Math.max(.01,py-c.y)));}catch(_){}}
+  var k=CAMK[modo];k=t<k?t:k+(t-k)*Math.min(1,(dt||.016)*4);CAMK[modo]=k;
+  if(k<.999){c.set(px+(c.x-px)*k,py+(c.y-py)*k,pz+(c.z-pz)*k);}
+}
 function fxChao(x,z){if(!MUNDO_ABERTO||typeof x!=='number'||typeof z!=='number'||Math.hypot(x,z)<=92)return 0;var h=getGroundHeight(x,z,S.py);return isFinite(h)?h:0;}
 window.fxChao=fxChao;window.chaoNoNivel=function(x,z,yh){if(!MUNDO_ABERTO||typeof x!=='number'||typeof z!=='number'||Math.hypot(x,z)<=92)return 0;var h=getGroundHeight(x,z,yh);return isFinite(h)?h:0;};/* [03/12 altura] piso a partir de uma altura dada (NPCs de Dion), nao do jogador *//* [fenda-luz] os efeitos (js/guerreiro_fx.js) acompanham o relevo */var FXOFF=0,_cenaAdd=scene.add.bind(scene),_cenaRem=scene.remove.bind(scene);
 scene.add=function(o){if(arguments.length===1&&o&&o.parent&&o.parent.userData&&o.parent.userData.fxSup){if(FXOFF)o.parent.position.y=FXOFF;else{var h0=o.parent;h0.remove(o);_cenaRem(h0);return _cenaAdd(o);}return scene;}/* ja esta num suporte (efeito reaproveitado) */
@@ -17122,7 +17133,7 @@ function frameBody(nowMs){
 
 
 
-      camera.position.set(S.px-Fx*NAV.tpDist+shx,Math.max((S.py||0)+.5, (S.py||0)+2.8-Fy*NAV.tpDist+shy)+jumpH()*.85,S.pz-Fz*NAV.tpDist);
+      camera.position.set(S.px-Fx*NAV.tpDist+shx,Math.max((S.py||0)+.5, (S.py||0)+2.8-Fy*NAV.tpDist+shy)+jumpH()*.85,S.pz-Fz*NAV.tpDist);camColide('dn',S.px,(S.py||0)+1.8+jumpH()*.85,S.pz,dt);/* [camera] nao entra no chao/parede/teto: encosta no personagem */
 
 
 
@@ -17150,7 +17161,7 @@ function frameBody(nowMs){
 
 
 
-    camera.position.set(focus.x+Math.sin(cam.yaw)*cp*dd+(Math.random()-.5)*S.shake,focus.y+Math.sin(cam.pitch)*dd+(Math.random()-.5)*S.shake*.6,focus.z+Math.cos(cam.yaw)*cp*dd);
+    camera.position.set(focus.x+Math.sin(cam.yaw)*cp*dd+(Math.random()-.5)*S.shake,focus.y+Math.sin(cam.pitch)*dd+(Math.random()-.5)*S.shake*.6,focus.z+Math.cos(cam.yaw)*cp*dd);camColide('orb',focus.x,focus.y+.4,focus.z,dt);/* [camera] idem na camera orbital (celular) */
 
 
 

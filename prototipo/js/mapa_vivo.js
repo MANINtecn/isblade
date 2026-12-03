@@ -260,6 +260,46 @@ window.MapaVivo = (function(){
     }
     return null;
   };
+  /* [camera] 03/12/2026 (dono: "quando eu abaixo a camera ... vejo por baixo do chao" / "dentro de uma casa vejo textura por tras da textura"):
+     a camera vai da cabeca do personagem (p) ate onde quer ficar (c); anda pelo segmento em passos de 0,3 m na grade de chao do mapa e para antes do primeiro
+     ponto proibido: dentro do chao, dentro do teto/laje de cima, ou atravessando parede (aresta bloqueada) abaixo do teto. Devolve a fracao livre 0..1
+     (1 = nada no caminho) ou null quando a cabeca nao esta num mapa carregado. So le a grade (barato, serve no celular); nao mexe em mira nem colisao. */
+  var CAM_PASSO = .3, CAM_PISO = .3, CAM_TETO = 1.0, CAM_ABERTO = 20, CAM_MURO = 2.6, CAM_PORTA = 2.4;
+  function camLivre(M, x, z, y, ant, yAnt){
+    var c = celula(M, x, z), L = camadas(M, c[0], c[1]); if(!L || !L.length) return false;
+    var q = null; for(var i = 0; i < L.length; i++){ if(L[i].h < M.C.chaoMin + .3) continue; if(L[i].h <= y + .2 && (q === null || L[i].h > q.h)) q = L[i]; }
+    if(!q) return false;                                                                 /* abaixo de todo chao = dentro da terra */
+    if(y < q.h + CAM_PISO) return false;                                                 /* dentro do piso */
+    var teto = q.l < CAM_ABERTO;                                                         /* ha laje/teto em cima desta camada */
+    if(teto && y > q.h + q.l - CAM_TETO) return false;                                   /* dentro do teto */
+    if(ant && (ant[0] !== c[0] || ant[1] !== c[1]) && (teto || y < q.h + CAM_MURO)){      /* parede: so abaixo do teto (ou de um muro baixo, ao ar livre) */
+      var a = ant, b = c;
+      if(a[0] !== b[0]){ var r = camadaDe(M, Math.min(a[0], b[0]), a[1], q.h + .5); if(r && (r.m & 1)) return false; }
+      if(a[1] !== b[1]){ var r2 = camadaDe(M, a[0], Math.min(a[1], b[1]), q.h + .5); if(r2 && (r2.m & 2)) return false; }
+    }
+    /* porta/janela: a grade so sabe que ali passa gente; acima da altura da porta e fachada. Mudar de 'dentro' (com teto) para 'fora' (ou o contrario) so por baixo dela */
+    /* (o teto muda de altura na fachada: interior 7,4 m, alpendre 13,5 m, ceu aberto) */
+    var tAbs = teto ? q.h + q.l : 1e4;
+    if(ant && ant.tAbs !== undefined && Math.abs(ant.tAbs - tAbs) > 3 && y > Math.min(q.h, ant.h) + CAM_PORTA) return false;
+    c.tAbs = tAbs; c.h = q.h;
+    return c;
+  }
+  V.camera = function(px, py, pz, cx, cy, cz){
+    for(var id in V.mapas){
+      var M = V.mapas[id]; if(M.estado !== 2 && !M.usavel) continue;
+      if(foraDaRegiao(M, px, pz)) continue;
+      var A = local(M, px, pz), B = local(M, cx, cz), ya = py - M.X.y, yb = cy - M.X.y;
+      var ini = camLivre(M, A[0], A[1], ya, null, ya); if(!ini) continue;               /* a cabeca nao esta neste mapa */
+      var dx = B[0] - A[0], dz = B[1] - A[1], dy = yb - ya, d = Math.sqrt(dx * dx + dz * dz + dy * dy), n = Math.max(1, Math.ceil(d / CAM_PASSO)), ant = ini, yAnt = ya;
+      for(var k = 1; k <= n; k++){
+        var t = k / n, x = A[0] + dx * t, z = A[1] + dz * t, y = ya + dy * t, c = camLivre(M, x, z, y, ant, yAnt);
+        if(!c) return Math.max(0, (k - 1) / n - .25 / Math.max(d, .01));                 /* para 25 cm antes do obstaculo */
+        ant = c; yAnt = y;
+      }
+      return 1;
+    }
+    return null;
+  };
   V.spawn = function(id){ var M = V.mapas[id]; if(!M) return null; var p = mundo(M, M.C.spawn[0], M.C.spawn[1]); return [p[0], p[1], M.C.spawn[2] + M.X.y]; };
   V.estado = function(){ var o = {}; for(var id in V.mapas) o[id] = V.mapas[id].estado; return o; };
   return V;
