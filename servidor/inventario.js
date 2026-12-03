@@ -2,9 +2,9 @@
 /* Inventario e ADENA com autoridade do SERVIDOR (por personagem: pers.inv = { items: [{uid, base, rar, stats}], equip: {slot: uid}, adena }).
    O cliente so PEDE (equipar / tirar / descartar) e recebe o estado; nao consegue criar item nem adena (antes ficava no navegador e dava para forjar pelo F12).
    Itens com as mesmas regras do cliente (prototipo/data/itens.json): status da base x multiplicador da raridade + extras sorteados.
-   Classe manda na arma: so equipa a arma da propria classe (pers.weapon). Drops: adena em todo abate; chance de item em mob comum; item garantido em
+   [03/12] Como no L2: qualquer classe equipa qualquer arma/armadura (item do L2 nao muda pers.weapon). Drops: adena em todo abate; chance de item em mob comum; item garantido em
    mini-chefe, chefe de campo e chefe (dungeon.json -> drops); raridade melhor nas dificuldades maiores (difficulties[].rarityBoost) e nos chefes.
-   Graus (itens.json -> graus): Sem grau / D / C; nivel minimo para equipar; o grau que cai depende do mapa/dificuldade (dungeon.json -> drops.graus / grausChefe). */
+   Graus (itens.json -> graus): Sem grau / D / C...; grau acima do nivel equipa com penalidade de grau (status_l2.js); o grau que cai depende do mapa/dificuldade (dungeon.json -> drops.graus / grausChefe). */
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const DADOS = path.join(__dirname, '..', 'prototipo', 'data');
 let D = null, DG = null, LJ = null, DR = null;
@@ -29,10 +29,7 @@ const baseDe = (id, pers) => {
   if(pers && D.migraTipo && D.migraTipo[id] && !D.bases.some(x => x.id === id) && b && !armaduraOk(b, pers)){ const alt = D.migraTipo[id][tiposDe(pers)[0]]; if(alt) b = D.bases.find(x => x.id === alt) || b; }
   return b;
 };
-/* [itens-l2] 29/11/2026: arma de mago ('staff') so para mago; arma de luta ('sword', 1 mao do L2) para lutador e tank; escudo e o resto para todos (como no L2) */
-const serve = (b, pers) => { if(!b || b.slot !== 'weapon' || !b.weapon || !b.l2) return !b || !b.weapon || b.weapon === armaItem(pers); const m = ['staff', 'book'].includes(armaItem(pers)); return b.weapon === 'staff' ? m : !m; };
 const grauDe = b => (b && b.grau) || 'sem';
-const nivelGrau = b => ((D && D.graus && D.graus[grauDe(b)]) || { nivel: 1 }).nivel | 0;
 const novoUid = () => 'i' + crypto.randomBytes(6).toString('hex');
 
 function mkItem(baseId, rar){
@@ -43,7 +40,6 @@ function mkItem(baseId, rar){
   return { uid: novoUid(), base: b.id, rar, stats };
 }
 const armaDaClasse = pers => (pers && pers.weapon === 'swordshield') ? 'shield' : ((pers && pers.weapon) || 'sword');
-const armaItem = pers => armaDaClasse(pers) === 'book' ? 'staff' : armaDaClasse(pers);      /* [clerigo] o Clerigo usa os mesmos cajados do mago (as skills dele seguem separadas: arma 'book') */
 const equipado = (inv, uid) => Object.keys(inv.equip).some(s => inv.equip[s] === uid);
 
 /* garante um inventario valido: kit inicial da classe (arma equipada + armaduras na mochila) e limpa itens de bases que sairam do json */
@@ -134,8 +130,7 @@ function comprar(pers, loja, id, qtd){
   const lista = LJ.lojas[loja]; if(!lista || lista.indexOf(id) < 0) return 'Esse comerciante nao vende isso.';
   const eb = !LJ.consumiveis[id] && baseDe(id, pers);
   if(eb){
-    if(!armaduraOk(eb, pers)) return 'Sua classe nao usa armadura ' + eb.tipo + '.';
-    if(!serve(eb, pers)) return eb.weapon === 'staff' ? 'Essa arma e de mago.' : 'Essa arma e de lutador.';                                                            /* equipamento (Sem grau / D): sai Normal, 1 por vez */
+    /* [itens 03/12] dono: "igual ao L2": a loja vende qualquer arma/armadura para qualquer classe; equipamento sai Normal, 1 por vez */
     const P = LJ.equip && LJ.equip[grauDe(eb)], preco = eb.l2 && eb.preco > 0 ? precoL2(eb) : P && (eb.slot === 'weapon' ? P.arma : P.armadura); if(!preco) return 'Esse comerciante nao vende isso.';
     if(inv.items.length >= D.bagMax) return 'Sua mochila esta cheia.'; if(inv.adena < preco) return 'Adena insuficiente (precisa de ' + preco + ').';
     inv.adena -= preco; inv.items.push(mkItem(eb.id, 'normal')); return '';
@@ -220,13 +215,12 @@ function pedido(pers, m){
     const it = inv.items.find(i => i.uid === m.uid); if(!it) return 'Item nao encontrado.';
     const b = baseDe(it.base);
     if(!b) return 'Base de item invalida.';
-    if(b.l2){      /* [itens-l2] item do L2: nao muda a classe; arma certa para a classe; peca inteira tira a calca; brinco/anel vao para o 2o lugar livre */
-      if(!serve(b, pers)) return b.weapon === 'staff' ? 'Essa arma e de mago.' : 'Essa arma e de lutador.';
-      if(!armaduraOk(b, pers)) return 'Sua classe nao usa armadura ' + ({ heavy: 'pesada (heavy)', light: 'leve (light)', robe: 'de mago (robe)' }[b.tipo] || b.tipo) + '.';
+    if(b.l2){      /* [itens-l2] item do L2: nao muda a classe; brinco/anel vao para o 2o lugar livre. [itens 03/12] dono: "igual ao L2": qualquer classe equipa qualquer
+                      arma e armadura (aCis nao trava por classe nem por nivel; grau acima do nivel = penalidade de grau, em status_l2.js) */
       let slot = b.slot;
       if(slot === 'rear' && inv.equip.rear && !inv.equip.lear) slot = 'lear';
       if(slot === 'rfinger' && inv.equip.rfinger && !inv.equip.lfinger) slot = 'lfinger';
-      if(slot === 'legs'){ const ch = inv.items.find(i => i.uid === inv.equip.chest), bc = ch && baseDe(ch.base); if(bc && bc.full) return 'O peitoral que voce veste ja cobre as pernas.'; }
+      if(slot === 'legs'){ const ch = inv.items.find(i => i.uid === inv.equip.chest), bc = ch && baseDe(ch.base); if(bc && bc.full) delete inv.equip.chest; }      /* L2: calca com peca inteira vestida tira a peca inteira */
       if(b.full) delete inv.equip.legs;
       inv.equip[slot] = it.uid; return '';
     }
@@ -273,7 +267,7 @@ function abate(pers, tipo, dif, xpDoAbate, adenaL2, rateItens){
     const peso = k => R[k].weight * (k === 'normal' ? 1 : boost);
     const GT = (C ? Q.grausChefe : Q.graus) || {}, pg = GT[dif] || (Q.graus || {})[dif] || { sem: 1 };      /* grau pelo mapa / dificuldade (chefe: tabela propria) */
     const grau = () => { let tot = 0; for(const g in pg) tot += pg[g]; let r = Math.random() * tot; for(const g in pg){ r -= pg[g]; if(r <= 0) return g; } return 'sem'; };
-    const daClasse = D.bases.filter(b => (b.slot !== 'weapon' || serve(b, pers)) && armaduraOk(b, pers));
+    const daClasse = D.bases;      /* [itens 03/12] L2: o drop nao olha a classe de quem matou */
     for(let i = 0; i < n; i++){
       if(inv.items.length >= D.bagMax) break;
       let tot = 0; ks.forEach(k => { tot += peso(k); }); let roll = Math.random() * tot, rar = ks[0];

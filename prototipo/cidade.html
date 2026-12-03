@@ -13938,7 +13938,7 @@ function skillsNovas(de,ate){/* nomes das skills/variantes da arma atual que lib
 
 /* [servidor] nivel, xp, pontos e atributos do personagem (mensagem prog e boas-vindas) */
 function aplicaProg(p,ini){
-  var antes=S.lvl;S.lvl=p.lvl;if(p.nat)S.nat=p.nat;/* [fase5] status do L2 vindos do servidor */S.xp=p.xp;if(p.need)S.need=p.need;if(p.max)S.max=p.max;if(p.classe){var _cA=S.classe;S.classe=p.classe;if(_cA&&_cA!==p.classe&&RAMOS_L2[_cA]){try{localStorage.setItem('isblade.weapon',p.classe);}catch(_){}try{banner('NOVA CLASSE',(DATA.armas[p.classe]&&DATA.armas[p.classe].name)||p.classe,'#f5c451');}catch(_){}setTimeout(function(){location.reload();},1800);}}/* [classes-l2] escolheu a classe no Nv 20 */S.pontos=p.pontos|0;if(p.attr)S.attr=p.attr;if(p.st)S.atr=p.st;
+  var antes=S.lvl;S.lvl=p.lvl;if(p.nat){avisaPenGrau(S.nat,p.nat);S.nat=p.nat;}/* [fase5] status do L2 vindos do servidor */S.xp=p.xp;if(p.need)S.need=p.need;if(p.max)S.max=p.max;if(p.classe){var _cA=S.classe;S.classe=p.classe;if(_cA&&_cA!==p.classe&&RAMOS_L2[_cA]){try{localStorage.setItem('isblade.weapon',p.classe);}catch(_){}try{banner('NOVA CLASSE',(DATA.armas[p.classe]&&DATA.armas[p.classe].name)||p.classe,'#f5c451');}catch(_){}setTimeout(function(){location.reload();},1800);}}/* [classes-l2] escolheu a classe no Nv 20 */S.pontos=p.pontos|0;if(p.attr)S.attr=p.attr;if(p.st)S.atr=p.st;
   if(S.lvl!==antes||ini){try{buildSkills();}catch(_){}try{ajustaBarraL2();}catch(_){}}
   try{applyStats();}catch(_){}
   if(!ini&&p.subiu){var un=skillsNovas(antes,S.lvl);try{SFX.levelup();}catch(_){}banner('NIVEL '+S.lvl,(p.pontos?p.pontos+' pontos para distribuir (U)':'')+(un.length?'  -  nova skill: '+un.join(', '):''),'#f5c451');}
@@ -15431,6 +15431,11 @@ var gmT;
 
 
 
+/* [itens 03/12] penalidade de grau do L2 (servidor: status_l2.js penalidadeGrau): cada ponto de armadura acima do grau = corrida x0,84; aviso quando muda */
+function penCorrida(){var p=S.nat&&S.nat.pen;return p&&p.armadura?Math.pow(.84,p.armadura):1;}
+function avisaPenGrau(a,n){var pa=(a&&a.pen)||{},pn=(n&&n.pen)||{};if(!a||((pa.arma|0)===(pn.arma|0)&&(pa.armadura|0)===(pn.armadura|0)))return;
+  var txt=(pn.arma||pn.armadura)?'PENALIDADE DE GRAU'+(pn.arma?' (arma)':'')+(pn.armadura?' (armadura '+pn.armadura+')':''):'SEM PENALIDADE DE GRAU';
+  try{floatText(txt,(pn.arma||pn.armadura)?'#ff7a4a':'#7fd6a0',20,'p');}catch(_){}try{gestMsg(txt);}catch(_){}}
 function gestMsg(t){var e=$('#msg');e.textContent=t;e.style.opacity='1';clearTimeout(gmT);gmT=setTimeout(function(){e.style.opacity='0';},1100);}
 
 
@@ -16149,7 +16154,7 @@ function frame2(dt,T){
     /* [corrida] segurou Shift: corre se ha estamina, nao esta guardando nem usando skill; so volta a correr soltando e apertando de novo */
     var segurando=S.shiftDown&&(performance.now()-S.shiftT)>=SPRINT_HOLD*1000;
     if(S.dashT>0)S.dashT-=dt;if(segurando&&!S.guard&&!an0&&S.st>(S.sprint?0:SPRINT_MIN)){if(!S.sprint){S.dashT=DASH_T;dashInicio();}S.sprint=true;S.st=Math.max(0,S.st-SPRINT_DRAIN*dt);S.stDelay=Math.max(S.stDelay,.5);if(S.st<=0){S.shiftDown=false;S.sprint=false;}}else S.sprint=false;
-    var spd=(S.guard?3.0:RUN)*mv.m*(an0?MOVE_CAST:1)*(S.sprint?SPRINT_MULT+(S.dashT>0?DASH_BURST*S.dashT/DASH_T:0):1)*(window._adminSpeedMult||1);try{dashVisual(dt);}catch(_){}
+    var spd=(S.guard?3.0:RUN)*penCorrida()*mv.m*(an0?MOVE_CAST:1)*(S.sprint?SPRINT_MULT+(S.dashT>0?DASH_BURST*S.dashT/DASH_T:0):1)*(window._adminSpeedMult||1);try{dashVisual(dt);}catch(_){}
 
 
 

@@ -41,6 +41,19 @@ function basesDoPers(pers){
   return out;
 }
 
+/* [itens 03/12] penalidade de grau do aCis (Player.refreshExpertisePenalty + PlayerStatus): a expertise e o maior grau liberado pelo nivel
+   (itens.json -> graus: D 20, C 40, B 52, A 61, S 76). Arma acima = -20 de precisao; cada peca acima = 1 ponto (peca inteira = 2, ate 4):
+   corrida e conjuracao x0,84 por ponto e -2 de evasao por ponto. */
+const ORDEM_GRAU = ['sem', 'D', 'C', 'B', 'A', 'S'];
+function penalidadeGrau(lv, eqBases){
+  const G = (ITENS && ITENS.graus) || {}; let exp = 0;
+  ORDEM_GRAU.forEach((g, i) => { if(G[g] && lv >= (G[g].nivel | 0)) exp = i; });
+  let arma = false, armadura = 0;
+  for(const s in (eqBases || {})){ const b = eqBases[s]; if(!b) continue; const gi = ORDEM_GRAU.indexOf(b.grau || 'sem'); if(gi <= exp) continue;
+    if(s === 'weapon') arma = true; else armadura += b.full ? 2 : 1; }
+  return { arma, armadura: Math.min(4, armadura), expertise: ORDEM_GRAU[exp] };
+}
+
 /* status completos de quem tem nivel, classe e itens (classe -> molde; bots usam o conjunto do grau) */
 function status(classe, lv, eqBases){
   const t = N.classes[molde(classe)], mago = ehMago(classe), v = vestido(eqBases || {}), L = Math.max(1, lv | 0), lm = lvMod(L);
@@ -49,14 +62,16 @@ function status(classe, lv, eqBases){
   let md = t.mDef; for(const s in v.joias){ md += (v.joias[s].mDef || 0) - NU_JOIA[s]; }
   const wP = v.arma ? (v.arma.pAtk || 0) : t.pAtk, wM = v.arma ? (v.arma.mAtk || 0) : t.mAtk, enc = en ? (mago ? en * 4 : en * 3) : 0;      /* enchant: +P.Atk/+M.Atk (aCis FuncEnchant: +2 por nivel nas armas comuns; aqui valor medio) */
   const iT = bonus('int', t.int), mT = bonus('men', t.men), cT = bonus('con', t.con), dB = bonus('dex', t.dex), aE = Math.sqrt(Math.round(t.dex)) * 6 + L;
+  const pen = penalidadeGrau(L, eqBases), pK = Math.pow(0.84, pen.armadura);
   return { lv: L, classe, mago, rCrit: v.arma ? (v.arma.rCrit || 8) : 4, atkSpd: v.arma ? (v.arma.pAtkSpd || 300) : 300,
     pAtk: (wP + (mago ? 0 : enc)) * bonus('str', t.str) * lm, mAtk: (wM + (mago ? enc : 0)) * lm * lm * iT * iT, pDef: pd * lm, mDef: md * mT * lm,
     hpMax: Math.round(t.hp[Math.min(L, t.hp.length) - 1] * cT), mpMax: Math.round(t.mp[Math.min(L, t.mp.length) - 1] * mT), dexB: dB,
     cpMax: Math.round((t.cp || t.hp)[Math.min(L, (t.cp || t.hp).length) - 1] * cT),                                       /* CP = tabela da classe x bonus CON (aCis FuncMaxCpMul) */
     cpReg: Math.max(1, ((t.hpReg || 1.5) + (L > 10 ? (L - 1) / 10 : .5)) * lm * cT),                                     /* CP a cada 3 s (aCis calcCpRegen; parado x1,1, correndo x0,7) */
     mpReg: Math.max(1, (0.9 + 0.3 * ((L - 1) / 10)) * lm * mT),                                                          /* MP a cada 3 s (aCis calcMpRegen; parado x1,1, correndo x0,7) */
-    acc: Math.floor(aE), eva: Math.floor(aE),                                                                             /* precisao e esquiva = raiz(DEX) x 6 + nivel (aCis FuncAtkAccuracy / FuncAtkEvasion) */
-    castSpd: Math.floor(333 * bonus('wit', t.wit)), runSpd: Math.floor((t.runSpd || 115) * dB),                          /* conjuracao 333 x WIT; velocidade = runSpd da classe x DEX */
+    acc: Math.floor(aE) - (pen.arma ? 20 : 0), eva: Math.floor(aE) - 2 * pen.armadura,                                                                             /* precisao e esquiva = raiz(DEX) x 6 + nivel (aCis FuncAtkAccuracy / FuncAtkEvasion) */
+    castSpd: Math.floor(333 * bonus('wit', t.wit) * pK), runSpd: Math.floor((t.runSpd || 115) * dB * pK),                /* conjuracao 333 x WIT; velocidade = runSpd da classe x DEX (x penalidade de grau) */
+    pen,                                                                                                                  /* penalidade de grau: { arma, armadura (0-4), expertise } */
     carga: Math.floor(69000 * cT),                                                                                         /* carga maxima = 69000 x bonus CON (aCis getMaxLoad) */
     atr: { str: t.str, dex: t.dex, con: t.con, int: t.int, wit: t.wit, men: t.men } };
 }
@@ -98,4 +113,4 @@ function magico(A, V, poder, o){ o = o || {};
 }
 const intervaloGolpe = A => 500000 / Math.max(50, A.atkSpd * (A.dexB || 1)) / 1000;           /* segundos entre golpes: 500000 / vel. de ataque (aCis) */
 
-module.exports = { carrega, status, statusPers, statusBot, statusMob, fisico, magico, intervaloGolpe, bonus, lvMod, ehMago, molde, dados: () => N };
+module.exports = { carrega, penalidadeGrau, status, statusPers, statusBot, statusMob, fisico, magico, intervaloGolpe, bonus, lvMod, ehMago, molde, dados: () => N };
