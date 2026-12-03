@@ -12,8 +12,23 @@
   function leve(){ return !!(window.QUAL && (QUAL.nivel === 'baixa' || QUAL.touch)); }
   F.init = function(THREE_, cena_){
     if(T) return; T = THREE_; cena = cena_;
-    fetch('data/fx_l2.json?v=3').then(function(r){ return r.json(); }).then(function(j){ DB = j; TEXEXT = j._tex || {}; F.pronto = true; }).catch(function(e){ console.warn('L2FX: sem data/fx_l2.json', e); });
+    fetch('data/fx_l2.json?v=3').then(function(r){ return r.json(); }).then(function(j){ DB = j; TEXEXT = j._tex || {}; refina(DB); F.pronto = true; }).catch(function(e){ console.warn('L2FX: sem data/fx_l2.json', e); });
   };
+  /* ACABAMENTO sobre o efeito nativo (refinar, nao substituir): o emissor do L2 fica, so muda o que fica estranho no nosso voo (mais lento que o FlyingTime do L2).
+     Hurricane (dono 02/12/2026: "deveria ser melhor visivelmente do que o Twister"): os aneis FlowIn nasciam inclinados ao acaso e ficavam para tras
+     encolhendo 4 s (elipses gigantes); agora ficam deitados, presos ao redemoinho e se fechando sem parar (puxam o ar para dentro), e ganha o rastro de
+     vento do Twister maior (o Hurricane e o Twister evoluido). */
+  function refina(D){
+    var h = D.el_hurricane_fl, tw = D.el_twister_fl; if(!h) return;
+    h.forEach(function(E){
+      if(E.Name === 'FlowIn'){ E.StartVelocityRange = { X: { Min: 0, Max: 0 }, Y: { Min: 0, Max: 0 }, Z: { Min: -0.08, Max: -0.08 } }; E.RespawnDeadParticles = true; E.AutomaticInitialSpawning = true;
+        E.CoordinateSystem = 1; E.LifetimeRange = { Min: 0.55, Max: 0.7 }; E.SizeScale = [{ RelativeTime: 0, RelativeSize: 1 }, { RelativeTime: 1, RelativeSize: 0.15 }];
+        E.ColorScale = [{ RelativeTime: 0, Color: [1, 1, 1, 0] }, { RelativeTime: 0.25, Color: [1, 1, 1, 1] }, { RelativeTime: 1, Color: [1, 1, 1, 0] }]; }
+      if(E.Name === 'Wind') E.Opacity = 1;
+    });
+    if(tw && !h.some(function(E){ return E.Name === 'Smog'; })){ var s = tw.filter(function(E){ return E.Name === 'Smog'; })[0];
+      if(s){ s = JSON.parse(JSON.stringify(s)); s.StartSizeRange = { X: { Min: 24, Max: 24 }, Y: { Min: 90, Max: 90 }, Z: { Min: 90, Max: 90 } }; s.Opacity = 0.75; s.ColorMultiplierRange = { X: { Min: 0.7, Max: 0.7 }, Y: { Min: 0.85, Max: 0.85 }, Z: { Min: 1, Max: 1 } }; h.push(s); } }
+  }
   F._vivos = function(){ return vivos; };      /* depuracao */
   F.tem = function(nome){ return !!(DB && DB[nome]); };
   function tex(n){

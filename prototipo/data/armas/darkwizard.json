@@ -653,7 +653,7 @@
         "speed": 120,
         "width": 1.1,
         "pierce": false,
-        "visual": "sangue",
+        "visual": "morcegos",
         "escala": 1.1
       },
       "golpe": {

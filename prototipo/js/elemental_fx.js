@@ -24,7 +24,7 @@
     if(T) return; T = THREE_; cena = cena_;
     tex = new T.TextureLoader().load('assets/fx/elemental/chama_l2.jpg?v=1'); tex.wrapS = T.ClampToEdgeWrapping;
     if(window.MagoFX2 && MagoFX2.cria && window.Proxy && !MagoFX2.cria._orig){ var orig = MagoFX2.cria; MagoFX2.cria = new Proxy(orig, { get: function(o, k){ if(k === '_orig') return o; if(typeof k === 'string' && k.indexOf('l2:') === 0) return function(e){ return criarL2(k, e); }; return o[k]; }, set: function(o, k, v){ o[k] = v; return true; } }); }      /* projeteis 'l2:...' = efeitos nativos */
-    if(window.MagoFX2 && MagoFX2.cria){ MagoFX2.cria.aura_bolt = E.criarBolt; MagoFX2.cria.prominence_disco = E.criarDisco; MagoFX2.cria.sono = E.criarSono;
+    if(window.MagoFX2 && MagoFX2.cria){ MagoFX2.cria.aura_bolt = E.criarBolt; MagoFX2.cria.prominence_disco = E.criarDisco; MagoFX2.cria.sono = E.criarSono; MagoFX2.cria.morcegos = criarMorcegos;
       Object.keys(ORBES).forEach(function(k){ MagoFX2.cria[k] = function(e){ return orbe(e, ORBES[k]); }; });
       Object.keys(DISCOS).forEach(function(k){ MagoFX2.cria[k] = function(e){ var c = P[DISCOS[k]], d = disco(e || 1, c); return { group: d.group, update: function(dt){ d.tick(dt); }, impacto: function(p){ explosao(p.x, 1.0, p.z, 0.8, c); }, dispose: d.dispose }; }; }); }       /* projeteis por proj.visual (data/armas/elemental.json) */
     E.pronto = true;
@@ -142,6 +142,63 @@
       dispose: function(){ solta(raiz); me.geometry.dispose(); me.material.dispose(); } };
   }
   var DISCOS = { aqua_swirl: 'agua', hurricane: 'ventoazul', twister: 'ventoazul' };
+  /* ---------- MORCEGOS (Vampiric Touch / Vampiric Claw; dono 02/12/2026: "uns morcegos pequenos minimalescos" no lugar das chamas vermelhas) ----------
+     Silhueta minima: corpinho + 2 asas recortadas que batem, olhos vermelhos. Voando: 3-4 morceguinhos rodeiam o ponto do projetil.
+     No acerto: uma revoada sai do alvo, se espalha e volta para quem lancou (a vida roubada), sumindo ao chegar. */
+  var MORC = null;
+  function morcGeo(){
+    if(MORC) return MORC;
+    var asa = [[0, 0.05], [0.07, 0.07], [0.15, 0.06], [0.24, 0.02], [0.2, -0.02], [0.17, -0.06], [0.12, -0.03], [0.08, -0.07], [0.04, -0.03], [0, -0.04]];      /* bordo de fuga recortado (x = para fora, y = para frente) */
+    var pos = []; for(var i = 1; i < asa.length - 1; i++){ pos.push(0, 0, 0, asa[i][0], 0, asa[i][1], asa[i + 1][0], 0, asa[i + 1][1]); }
+    var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+    var corpo = new T.SphereGeometry(0.035, 6, 4); corpo.scale(0.8, 0.7, 1.5);
+    var olho = new T.SphereGeometry(0.011, 4, 3);
+    MORC = { asa: g, corpo: corpo, olho: olho }; return MORC;
+  }
+  function morcego(esc){
+    var G = morcGeo(), m = new T.MeshBasicMaterial({ color: 0x1c060a, side: T.DoubleSide, transparent: true, depthWrite: false }),
+      mo = new T.MeshBasicMaterial({ color: 0xff2a3a, transparent: true, blending: T.AdditiveBlending, depthWrite: false });
+    var b = new T.Group(), pe = new T.Group(), pd = new T.Group(), ae = new T.Mesh(G.asa, m), ad = new T.Mesh(G.asa, m);
+    ad.scale.x = -1; pe.add(ae); pd.add(ad); b.add(pe); b.add(pd); b.add(new T.Mesh(G.corpo, m));
+    [-1, 1].forEach(function(s){ var o = new T.Mesh(G.olho, mo); o.position.set(0.012 * s, 0.012, 0.045); b.add(o); });
+    b.scale.setScalar(esc || 1); b.renderOrder = 6; b.userData = { m: m, mo: mo, f: rnd(0, 6.28), vf: rnd(16, 22) };
+    b.bate = function(dt){ var u = b.userData; u.f += u.vf * dt; var a = Math.sin(u.f) * 0.95; pe.rotation.z = -a; pd.rotation.z = a; };      /* bater de asas */
+    b.alfa = function(k){ b.userData.m.opacity = k; b.userData.mo.opacity = k; };
+    b.mira = function(dx, dy, dz){ var h = Math.hypot(dx, dz); b.rotation.set(-Math.atan2(dy, h || 1e-4) , Math.atan2(dx, dz), 0, 'YXZ'); };
+    b.solta = function(){ if(b.parent) b.parent.remove(b); m.dispose(); mo.dispose(); };
+    return b;
+  }
+  function revoada(x0, y0, z0, x1, y1, z1, esc, n){
+    if(!T || !cena) return; var bs = [], t = 0, volta = x1 != null;
+    for(var i = 0; i < n; i++){ var b = morcego(esc * rnd(0.8, 1.15)), a = rnd(0, 6.283), sp = rnd(2.2, 3.6);
+      b.userData.p = new T.Vector3(x0 + rnd(-0.15, 0.15), y0 + rnd(-0.2, 0.2), z0 + rnd(-0.15, 0.15)); b.userData.v = new T.Vector3(Math.cos(a) * sp, rnd(1.2, 3.0), Math.sin(a) * sp);
+      b.userData.b = rnd(0, 0.12); b.userData.d = rnd(0.55, 0.8); b.userData.lado = rnd(-1.2, 1.2); b.visible = false; cena.add(b); bs.push(b); }
+    var fim = 0.45 + 0.12 + 0.8 + 0.1, ant = new T.Vector3();
+    vivos.push(function(dt){ t += dt; var vivo = false;
+      bs.forEach(function(b){ var u = b.userData, tl = t - u.b; if(tl < 0){ vivo = true; return; } b.visible = true; b.bate(dt); ant.copy(u.p);
+        if(tl < 0.45){ u.v.multiplyScalar(Math.pow(0.12, dt)); u.p.addScaledVector(u.v, dt); u.q0 = u.p.clone(); b.alfa(Math.min(1, tl / 0.08)); }      /* espalha a partir do alvo */
+        else { var k = Math.min(1, (tl - 0.45) / u.d), e = k * k * (3 - 2 * k);
+          if(volta){ var mx = (u.q0.x + x1) / 2 + (z1 - u.q0.z) * 0.18 * u.lado, mz = (u.q0.z + z1) / 2 - (x1 - u.q0.x) * 0.18 * u.lado, my = Math.max(u.q0.y, y1) + 1.2;      /* curva ate quem lancou */
+            u.p.set((1 - e) * (1 - e) * u.q0.x + 2 * (1 - e) * e * mx + e * e * x1, (1 - e) * (1 - e) * u.q0.y + 2 * (1 - e) * e * my + e * e * y1, (1 - e) * (1 - e) * u.q0.z + 2 * (1 - e) * e * mz + e * e * z1); }
+          else { u.p.y += 3 * dt; u.p.x += u.v.x * 0.6 * dt; u.p.z += u.v.z * 0.6 * dt; }
+          b.alfa(k > 0.75 ? Math.max(0, (1 - k) / 0.25) : 1); if(k >= 1) b.visible = false; }
+        if(b.visible){ vivo = true; b.position.copy(u.p); b.mira(u.p.x - ant.x, u.p.y - ant.y, u.p.z - ant.z); } });
+      if(!vivo || t > fim + 0.3){ bs.forEach(function(b){ b.solta(); }); return true; } return false; });
+  }
+  E.revoada = revoada;
+  function criarMorcegos(escala){
+    var esc = escala || 1, raiz = new T.Group(), n = leve() ? 3 : 4, bs = [], t = 0, ini = null, wp = new T.Vector3(), ant = [];
+    for(var i = 0; i < n; i++){ var b = morcego(esc * 0.9); b.visible = false; bs.push(b); ant.push(new T.Vector3()); }
+    return { group: raiz,
+      update: function(dt, prog, p){ t += dt; if(!raiz.parent) return; raiz.getWorldPosition(wp); if(!ini){ ini = wp.clone(); if(p && p.v) ini.set(wp.x - p.dx * p.v * dt, wp.y, wp.z - p.dz * p.v * dt); }      /* de onde saiu (a revoada volta para ca) */
+        bs.forEach(function(b, i){ if(!b.parent) cena.add(b); b.visible = true; b.bate(dt); var a = t * 7 + i / n * 6.283, r = 0.35 * esc;
+          var x = wp.x + Math.cos(a) * r, y = wp.y + Math.sin(a * 1.3) * 0.12 + 0.05, z = wp.z + Math.sin(a) * r;
+          if(ant[i].lengthSq() > 0) b.mira(x - ant[i].x, y - ant[i].y, z - ant[i].z); b.position.set(x, y, z); ant[i].set(x, y, z); }); },
+      impacto: function(p){ var y = (ini ? ini.y : chao(p.x, p.z) + 1.2);
+        explosao(p.x, y, p.z, 0.3, P.sangue);
+        revoada(p.x, y, p.z, ini ? ini.x : null, y, ini ? ini.z : null, esc, leve() ? 4 : 7); },
+      dispose: function(){ bs.forEach(function(b){ b.solta(); }); solta(raiz); } };
+  }
   /* ---------- SLEEP: esfera de sono lilas-azulada, lenta; no acerto, nuvenzinha de sono ---------- */
   E.criarSono = function(escala){
     var L = [], i; clarao(L, 0, 0.9, 0, 0.25); L[0].g = 1;
