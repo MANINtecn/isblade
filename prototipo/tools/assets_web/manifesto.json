@@ -5622,6 +5622,21 @@
    "de": 101092,
    "para": 73920
   },
+  "assets/personagens/npc_a_casino_MHuman.glb": {
+   "h": "d265e6f800",
+   "de": 1201820,
+   "para": 415692
+  },
+  "assets/personagens/npc_a_chamberlain_MHuman.glb": {
+   "h": "96cbdb104d",
+   "de": 1381032,
+   "para": 433124
+  },
+  "assets/personagens/npc_a_common_peopleA_MHuman.glb": {
+   "h": "329de452e9",
+   "de": 960496,
+   "para": 293084
+  },
   "assets/personagens/npc_a_fighterguild_master_Mhuman.glb": {
    "h": "4ab4bcc9b3",
    "de": 1989824,
@@ -5652,6 +5667,11 @@
    "de": 1366876,
    "para": 454716
   },
+  "assets/personagens/npc_a_fisherA_Mhuman.glb": {
+   "h": "0ef1c4bd44",
+   "de": 1311416,
+   "para": 378260
+  },
   "assets/personagens/npc_a_guild_master_MDarkElf.glb": {
    "h": "61863eea0a",
    "de": 1389604,
@@ -5677,6 +5697,11 @@
    "de": 2161472,
    "para": 870688
   },
+  "assets/personagens/npc_a_maidB_FHuman.glb": {
+   "h": "4fcef16469",
+   "de": 1486748,
+   "para": 512420
+  },
   "assets/personagens/npc_a_sanctuary_master_MHuman.glb": {
    "h": "67b50b6a65",
    "de": 2238816,
@@ -5687,10 +5712,20 @@
    "de": 2463492,
    "para": 1189240
   },
+  "assets/personagens/npc_a_traderC_Mhuman.glb": {
+   "h": "231675b04f",
+   "de": 1768616,
+   "para": 670448
+  },
   "assets/personagens/npc_altran.glb": {
    "h": "02d7c1d37e",
    "de": 1287472,
    "para": 364308
+  },
+  "assets/personagens/npc_black_market_trader_MDwarf.glb": {
+   "h": "abc6a6105c",
+   "de": 1292088,
+   "para": 372844
   },
   "assets/personagens/npc_clarissa.glb": {
    "h": "ef90269b13",
@@ -5702,10 +5737,30 @@
    "de": 1920588,
    "para": 642180
   },
+  "assets/personagens/npc_e_common_people_MDwarf.glb": {
+   "h": "5e4f1275f4",
+   "de": 1266228,
+   "para": 371776
+  },
+  "assets/personagens/npc_e_common_people_MOrc.glb": {
+   "h": "f4219bcacf",
+   "de": 1265956,
+   "para": 329824
+  },
   "assets/personagens/npc_e_fighterguild_teacher_MOrc.glb": {
    "h": "0dd7e41c5c",
    "de": 991176,
    "para": 271396
+  },
+  "assets/personagens/npc_e_mageguild_teacher_MOrc.glb": {
+   "h": "2409ce9a9e",
+   "de": 1170740,
+   "para": 337708
+  },
+  "assets/personagens/npc_e_mine_teacher_FDwarf.glb": {
+   "h": "fd703f107c",
+   "de": 1406888,
+   "para": 465840
   },
   "assets/personagens/npc_e_patriarch_MOrc.glb": {
    "h": "b457faecab",
@@ -5716,6 +5771,11 @@
    "h": "41a43a3daa",
    "de": 1708320,
    "para": 574584
+  },
+  "assets/personagens/npc_e_traderB_master_MDwarf.glb": {
+   "h": "720f3852f8",
+   "de": 1416468,
+   "para": 388484
   },
   "assets/personagens/npc_e_warehouse_master_MDwarf.glb": {
    "h": "c765d89db7",
@@ -5732,10 +5792,25 @@
    "de": 1935168,
    "para": 780836
   },
+  "assets/personagens/npc_heroes_obelisk_human.glb": {
+   "h": "af1cd36f60",
+   "de": 855252,
+   "para": 208652
+  },
   "assets/personagens/npc_mammon.glb": {
    "h": "c50eaabe16",
    "de": 1689460,
    "para": 446324
+  },
+  "assets/personagens/npc_priest_of_dawn.glb": {
+   "h": "a43c7c452e",
+   "de": 1099064,
+   "para": 379740
+  },
+  "assets/personagens/npc_priest_of_dusk.glb": {
+   "h": "b29073ed4e",
+   "de": 1223684,
+   "para": 345132
   },
   "assets/personagens/npc_traderA_FHuman.glb": {
    "h": "4dad3bf0c7",

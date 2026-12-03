@@ -77,6 +77,22 @@ NPCS = [
     {'id': 'e_clergyman_MOrc', 'mesh': 'e_clergyman_MOrc_m00', 'anim': 'e_clergyman_MOrc_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_e_clergyman_MOrc.glb'},
     {'id': 'a_fighterguild_teacher_MHuman', 'mesh': 'a_fighterguild_teacher_MHuman_m00', 'anim': 'a_fighterguild_teacher_MHuman_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_a_fighterguild_teacher_MHuman.glb'},
     {'id': 'a_fighterguild_teacher_MElf', 'mesh': 'a_fighterguild_teacher_MElf_m00', 'anim': 'a_fighterguild_teacher_MElf_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_a_fighterguild_teacher_MElf.glb'},
+    # [dion 03/12/2026] fase 4: lojas especiais, Sete Selos, Olimpiada, guildas e Clan Hall (id = malha)
+    {'id': 'e_mageguild_teacher_MOrc', 'mesh': 'e_mageguild_teacher_MOrc_m00', 'anim': 'e_mageguild_teacher_MOrc_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_e_mageguild_teacher_MOrc.glb'},
+    {'id': 'e_traderB_master_MDwarf', 'mesh': 'e_traderB_master_MDwarf_m00', 'anim': 'e_traderB_master_MDwarf_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_e_traderB_master_MDwarf.glb'},
+    {'id': 'e_mine_teacher_FDwarf', 'mesh': 'e_mine_teacher_FDwarf_m00', 'anim': 'e_mine_teacher_FDwarf_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_e_mine_teacher_FDwarf.glb'},
+    {'id': 'a_traderC_Mhuman', 'mesh': 'a_traderC_Mhuman_m00', 'anim': 'a_traderA_Mhuman_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_a_traderC_Mhuman.glb'},
+    {'id': 'priest_of_dawn', 'mesh': 'priest_of_dawn_m00', 'anim': 'priest_of_dawn_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_priest_of_dawn.glb'},
+    {'id': 'priest_of_dusk', 'mesh': 'priest_of_dusk_m00', 'anim': 'priest_of_dusk_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_priest_of_dusk.glb'},
+    {'id': 'black_market_trader_MDwarf', 'mesh': 'black_market_trader_MDwarf_m00', 'anim': 'Black_Market_trader_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_black_market_trader_MDwarf.glb'},
+    {'id': 'heroes_obelisk_human', 'mesh': 'heroes_obelisk_human_m00', 'anim': 'heroes_obelisk_human_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_heroes_obelisk_human.glb'},
+    {'id': 'a_fisherA_Mhuman', 'mesh': 'a_fisherA_Mhuman_m00', 'anim': 'a_wharfinger_MHuman_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_a_fisherA_Mhuman.glb'},
+    {'id': 'a_maidB_FHuman', 'mesh': 'a_maidB_FHuman_m00', 'anim': 'a_maidB_FHuman_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_a_maidB_FHuman.glb'},
+    {'id': 'a_chamberlain_MHuman', 'mesh': 'a_chamberlain_MHuman_m00', 'anim': 'a_chamberlain_MHuman_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_a_chamberlain_MHuman.glb'},
+    {'id': 'e_common_people_MDwarf', 'mesh': 'e_common_people_MDwarf_m00', 'anim': 'e_common_people_MDwarf_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_e_common_people_MDwarf.glb'},
+    {'id': 'e_common_people_MOrc', 'mesh': 'e_common_people_MOrc_m00', 'anim': 'e_common_people_MOrc_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_e_common_people_MOrc.glb'},
+    {'id': 'a_common_peopleA_MHuman', 'mesh': 'a_common_peopleA_MHuman_m00', 'anim': 'a_common_peopleA_MHuman_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_a_common_peopleA_MHuman.glb'},
+    {'id': 'a_casino_MHuman', 'mesh': 'a_casino_MHuman_m00', 'anim': 'a_casino_MHuman_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_a_casino_MHuman.glb'},
 ]
 if sys.argv[1:]: NPCS = [n for n in NPCS if n['id'] in sys.argv[1:]]      # so os pedidos (ex.: python exportar_todos_npcs.py casey sonia lara)
 

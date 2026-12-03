@@ -811,8 +811,8 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/agua_l2.js?v=1"></script>
 <script src="js/status.js?v=33"></script>
 <script src="js/l2_teleport.js?v=2"></script>
-<script src="js/l2_npcs.js?v=12"></script>
-<script src="js/dion_npcs.js?v=2"></script>
+<script src="js/l2_npcs.js?v=13"></script>
+<script src="js/dion_npcs.js?v=4"></script>
 <script src="js/dion_objetos.js?v=3"></script>
 <script src="js/portoes_dion.js?v=1"></script>
 <script src="js/horizonte.js?v=3"></script>
@@ -9162,7 +9162,7 @@ function banner(t,s,color){
    Os efeitos foram feitos para o chao plano da cidade (y = 0). Fora da muralha, o que um efeito poe na cena durante a criacao entra num suporte
    na altura do chao daquele ponto: a animacao do efeito continua a mesma, so que relativa ao chao. */
 function fxChao(x,z){if(!MUNDO_ABERTO||typeof x!=='number'||typeof z!=='number'||Math.hypot(x,z)<=92)return 0;var h=getGroundHeight(x,z,S.py);return isFinite(h)?h:0;}
-window.fxChao=fxChao;/* [fenda-luz] os efeitos (js/guerreiro_fx.js) acompanham o relevo */var FXOFF=0,_cenaAdd=scene.add.bind(scene),_cenaRem=scene.remove.bind(scene);
+window.fxChao=fxChao;window.chaoNoNivel=function(x,z,yh){if(!MUNDO_ABERTO||typeof x!=='number'||typeof z!=='number'||Math.hypot(x,z)<=92)return 0;var h=getGroundHeight(x,z,yh);return isFinite(h)?h:0;};/* [03/12 altura] piso a partir de uma altura dada (NPCs de Dion), nao do jogador *//* [fenda-luz] os efeitos (js/guerreiro_fx.js) acompanham o relevo */var FXOFF=0,_cenaAdd=scene.add.bind(scene),_cenaRem=scene.remove.bind(scene);
 scene.add=function(o){if(arguments.length===1&&o&&o.parent&&o.parent.userData&&o.parent.userData.fxSup){if(FXOFF)o.parent.position.y=FXOFF;else{var h0=o.parent;h0.remove(o);_cenaRem(h0);return _cenaAdd(o);}return scene;}/* ja esta num suporte (efeito reaproveitado) */
   if(FXOFF&&arguments.length===1&&o&&o.isObject3D&&!o.isLight){var h=new THREE.Group();h.position.y=FXOFF;h.userData.fxSup=1;h.add(o);return _cenaAdd(h);}return _cenaAdd.apply(null,arguments);};
 scene.remove=function(o){if(arguments.length===1&&o&&o.parent&&o.parent.userData&&o.parent.userData.fxSup){var h=o.parent;h.remove(o);_cenaRem(h);return scene;}return _cenaRem.apply(null,arguments);};

@@ -377,7 +377,7 @@
     var html = `
       <div class="l2-html-header">
         <span class="l2-html-name">${esc(npc.name)}</span>
-        <span class="l2-html-sub">&lt;${esc(npc.subTitle)}&gt;</span>
+        ${npc.subTitle ? `<span class="l2-html-sub">&lt;${esc(npc.subTitle)}&gt;</span>` : ''}
       </div>
       <div class="l2-html-text">
         ${npc.greeting}
