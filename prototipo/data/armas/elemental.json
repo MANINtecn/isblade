@@ -24,7 +24,7 @@
     "css": "#c9a6ff",
     "som": "e_b",
     "proj": {
-      "speed": 18,
+      "speed": 120,
       "width": 0.9,
       "pierce": false,
       "visual": "l2:|el_aura_flare_ta|",
@@ -499,7 +499,7 @@
       "hitk": 0.5,
       "css": "#9fb4ff",
       "proj": {
-        "speed": 14,
+        "speed": 120,
         "width": 1.0,
         "pierce": false,
         "visual": "l2:|su_sleep_ta|",
@@ -612,7 +612,7 @@
         "speed": 16,
         "width": 1.1,
         "pierce": false,
-        "visual": "l2:el_wind_strike_fl|el_wind_strike_ta|",
+        "visual": "l2:el_wind_strike_fl|el_wind_strike_ta|energy_bolt",
         "escala": 1.1
       },
       "golpe": {
@@ -1507,7 +1507,7 @@
         "speed": 16,
         "width": 1.1,
         "pierce": false,
-        "visual": "l2:el_flame_strike_fl|el_flame_strike_ta|",
+        "visual": "l2:el_flame_strike_fl|el_flame_strike_ta|energy_bolt",
         "escala": 1.1
       },
       "golpe": {

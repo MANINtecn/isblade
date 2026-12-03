@@ -42,7 +42,7 @@
     if(!fl.length || !(window.L2FX && L2FX.pronto)){ var f = res && (ORBES[res] ? function(e){ return orbe(e, ORBES[res]); } : (M2cria(res))); if(f){ base = f(escala); raiz.add(base.group); } }
     var tocou = false;
     return { group: raiz,
-      update: function(dt, prog, p){ if(p) raiz.userData.face = Math.atan2(p.dx, p.dz); if(!tocou && fl.length && raiz.parent){ tocou = true; l2(fl, { segue: raiz, face: raiz.userData.face, escala: escala || 1 }); } if(base && base.update) base.update(dt, prog, p); },
+      update: function(dt, prog, p){ if(p) raiz.userData.face = Math.atan2(p.dx, p.dz); if(!tocou && fl.length && raiz.parent){ tocou = true; l2(fl, { segue: raiz, voa: true, face: raiz.userData.face, escala: escala || 1 }); } if(base && base.update) base.update(dt, prog, p); },
       impacto: function(p){ var y = raiz.position.y + (raiz.parent && raiz.parent.position ? raiz.parent.position.y : 0); if(!(ta.length && l2(ta, { x: p.x, y: y - 0.3, z: p.z, face: raiz.userData.face }))){ if(base && base.impacto) base.impacto(p); } },
       dispose: function(){ if(base && base.dispose) base.dispose(); if(raiz.parent) raiz.parent.remove(raiz); } };
   }
@@ -178,9 +178,15 @@
     clarao(L, 0.6, 2.2, Tt, 0.3);
     efeito(x, 0, z, L, cores || SONO, Tt + (dura || 2.6), { k: 0.55 });
   }
+  /* area do L2 com algo voando (Flame Strike: el_flame_strike_fl): a bola sai de quem conjura e chega no ponto junto com a explosao [02/12/2026] */
+  function voaAte(fl, cx, cz, x, z, Tt){
+    var g = new T.Group(), y0 = chao(cx, cz) + 1.2, y1 = chao(x, z) + 0.6, t = 0, face = Math.atan2(x - cx, z - cz); g.userData.face = face; g.position.set(cx, y0, cz); cena.add(g);
+    l2(fl, { segue: g, voa: true, face: face });
+    vivos.push(function(dt){ t += dt; var u = Math.min(1, t / Tt); g.position.set(cx + (x - cx) * u, y0 + (y1 - y0) * u, cz + (z - cz) * u); if(u >= 1){ cena.remove(g); return true; } return false; });
+  }
   E.area = function(fx, x, z, Tt, R, sk, cx, cz){
     if(!T || !cena) return; Tt = Math.max(0.15, Tt || 0.6); R = R || 2;
-    if(sk && sk.fxl2 && sk.fxl2.ta && window.L2FX && L2FX.pronto){ aviso(x, z, R, Tt, sk.cores && P[sk.cores] ? P[sk.cores][1] : null); setTimeout(function(){ E.l2Alvo(sk, x, z, 0, chao(x, z) + 0.1); }, Tt * 1000); return; }      /* efeito nativo no ponto (o aviso fica: da para sair) */
+    if(sk && sk.fxl2 && sk.fxl2.ta && window.L2FX && L2FX.pronto){ aviso(x, z, R, Tt, sk.cores && P[sk.cores] ? P[sk.cores][1] : null); if(sk.fxl2.fl && cx != null) voaAte(sk.fxl2.fl, cx, cz, x, z, Tt); setTimeout(function(){ E.l2Alvo(sk, x, z, 0, chao(x, z) + 0.1); }, Tt * 1000); return; }      /* efeito nativo no ponto (o aviso fica: da para sair) */
     if(fx === 'blazing_circle'){ blazing(x, z, Tt, R, cx, cz); return; }
     if(fx === 'prominence') prominence(x, z, Tt, R);
     else if(fx === 'rain_fire') rainFire(x, z, Tt, R, sk && sk.area && sk.area.ticks);

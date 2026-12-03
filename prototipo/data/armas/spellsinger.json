@@ -24,7 +24,7 @@
     "css": "#ffe9a0",
     "som": "sg_b",
     "proj": {
-      "speed": 18,
+      "speed": 120,
       "width": 0.9,
       "pierce": false,
       "visual": "l2:|el_aura_burn_ta|",
@@ -253,7 +253,7 @@
         [40, 52]
       ],
       "proj": {
-        "speed": 16,
+        "speed": 120,
         "width": 1.3,
         "pierce": false,
         "visual": "l2:|el_hydro_blast_ta|",
@@ -307,7 +307,7 @@
         [40, 31]
       ],
       "proj": {
-        "speed": 20,
+        "speed": 120,
         "width": 1.1,
         "pierce": false,
         "visual": "l2:|el_ice_bolt_ta|",
@@ -543,7 +543,7 @@
       },
       "unlock": 1,
       "proj": {
-        "speed": 14,
+        "speed": 120,
         "width": 1.1,
         "pierce": false,
         "visual": "l2:|su_sleep_ta|",
@@ -597,7 +597,7 @@
         [40, 65]
       ],
       "proj": {
-        "speed": 14,
+        "speed": 120,
         "width": 1.5,
         "pierce": false,
         "visual": "l2:|pm_lightening_strike_ta|",

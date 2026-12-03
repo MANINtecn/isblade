@@ -559,7 +559,7 @@
       },
       "unlock": 1,
       "proj": {
-        "speed": 14,
+        "speed": 120,
         "width": 1.1,
         "pierce": false,
         "visual": "l2:|su_sleep_ta|",

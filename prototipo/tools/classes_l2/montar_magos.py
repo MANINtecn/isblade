@@ -110,7 +110,7 @@ def poeFx(s, sid):
     if not f: return
     s['fxl2'] = {k: v for k, v in f.items()}
     if s.get('proj') and f.get('fl'): s['proj']['visual'] = 'l2:' + '+'.join(f['fl']) + '|' + '+'.join(f.get('ta', [])) + '|' + s['proj']['visual']
-    elif s.get('proj') and f.get('ta'): s['proj']['visual'] = 'l2:|' + '+'.join(f['ta']) + '|'      # o L2 nao tem nada voando (a magia acerta na hora): so o efeito no alvo, sem esfera inventada
+    elif s.get('proj') and f.get('ta'): s['proj']['visual'] = 'l2:|' + '+'.join(f['ta']) + '|'; s['proj']['speed'] = 120      # o L2 nao tem nada voando (a magia acerta na hora): so o efeito no alvo, sem esfera inventada e sem projetil invisivel lento [02/12/2026]
     if s.get('suporte') and f.get('ta'): s['suporte']['fx'] = f['ta'][0]
 def sons(lista):     # som -> { "<som>_swing": [[arquivo, ganho, taxa, atraso]], "_hit": ..., "_boom": ... }
     o = {}

@@ -192,7 +192,7 @@
         [14, 13]
       ],
       "proj": {
-        "speed": 17,
+        "speed": 120,
         "width": 1.1,
         "pierce": false,
         "visual": "l2:|el_ice_bolt_ta|",
