@@ -5622,6 +5622,71 @@
    "de": 101092,
    "para": 73920
   },
+  "assets/personagens/npc_a_fighterguild_master_Mhuman.glb": {
+   "h": "4ab4bcc9b3",
+   "de": 1989824,
+   "para": 948708
+  },
+  "assets/personagens/npc_a_fighterguild_teacher_FDarkElf.glb": {
+   "h": "ea0ac3ac91",
+   "de": 1298252,
+   "para": 433636
+  },
+  "assets/personagens/npc_a_fighterguild_teacher_FElf.glb": {
+   "h": "2e11178c93",
+   "de": 1079736,
+   "para": 324208
+  },
+  "assets/personagens/npc_a_fighterguild_teacher_FHuman.glb": {
+   "h": "e6d92fe9bc",
+   "de": 2014180,
+   "para": 894384
+  },
+  "assets/personagens/npc_a_fighterguild_teacher_MElf.glb": {
+   "h": "6d2a56d1fa",
+   "de": 1248584,
+   "para": 383084
+  },
+  "assets/personagens/npc_a_fighterguild_teacher_MHuman.glb": {
+   "h": "8a45083178",
+   "de": 1366876,
+   "para": 454716
+  },
+  "assets/personagens/npc_a_guild_master_MDarkElf.glb": {
+   "h": "61863eea0a",
+   "de": 1389604,
+   "para": 492544
+  },
+  "assets/personagens/npc_a_mageguild_teacher_FElf.glb": {
+   "h": "d45fa0adb6",
+   "de": 647248,
+   "para": 315640
+  },
+  "assets/personagens/npc_a_mageguild_teacher_MDarkElf.glb": {
+   "h": "4887aa09f0",
+   "de": 1358424,
+   "para": 444100
+  },
+  "assets/personagens/npc_a_mageguild_teacher_MElf.glb": {
+   "h": "d6bf09a14d",
+   "de": 1481372,
+   "para": 500732
+  },
+  "assets/personagens/npc_a_mageguild_teacher_MHuman.glb": {
+   "h": "a8a7a19b55",
+   "de": 2161472,
+   "para": 870688
+  },
+  "assets/personagens/npc_a_sanctuary_master_MHuman.glb": {
+   "h": "67b50b6a65",
+   "de": 2238816,
+   "para": 1014068
+  },
+  "assets/personagens/npc_a_sanctuary_teacher_FHuman.glb": {
+   "h": "956f45837b",
+   "de": 2463492,
+   "para": 1189240
+  },
   "assets/personagens/npc_altran.glb": {
    "h": "02d7c1d37e",
    "de": 1287472,
@@ -5631,6 +5696,31 @@
    "h": "ef90269b13",
    "de": 2225072,
    "para": 1045252
+  },
+  "assets/personagens/npc_e_clergyman_MOrc.glb": {
+   "h": "76d44b8952",
+   "de": 1920588,
+   "para": 642180
+  },
+  "assets/personagens/npc_e_fighterguild_teacher_MOrc.glb": {
+   "h": "0dd7e41c5c",
+   "de": 991176,
+   "para": 271396
+  },
+  "assets/personagens/npc_e_patriarch_MOrc.glb": {
+   "h": "b457faecab",
+   "de": 1015020,
+   "para": 342916
+  },
+  "assets/personagens/npc_e_smith_master_MDwarf.glb": {
+   "h": "41a43a3daa",
+   "de": 1708320,
+   "para": 574584
+  },
+  "assets/personagens/npc_e_warehouse_master_MDwarf.glb": {
+   "h": "c765d89db7",
+   "de": 1204672,
+   "para": 374608
   },
   "assets/personagens/npc_galladucci.glb": {
    "h": "486a375468",

@@ -1233,9 +1233,22 @@
       else if(n.papel === 'armazem') ops.push({ label: 'Armazém (depositar / retirar)', action: function(){ closeDialog(); if(window.Loja) Loja.abrir('wilford', nome); } });
       else if(n.papel === 'loja'){ var lj = n.loja || 'galladucci', rot = { sabrin: 'Comprar armas', casey: 'Comprar armaduras', sonia: 'Comprar joias', lara: 'Comprar consumíveis' }[lj] || 'Comprar';      /* cada Trader com a lista dele do L2 (data/loja.json) */
         ops.push({ label: rot, action: function(){ closeDialog(); if(window.Loja) Loja.abrir(lj, nome); } }, { label: 'Vender', action: function(){ closeDialog(); if(window.Loja) Loja.abrir(lj, nome, 'vender'); } }); }
+      else if(n.papel === 'mestre') ops.push({ label: 'Troca de classe', action: function(renderSub){      /* [fase 3] como no L2: o mestre da sua raca/tipo faz a troca no Nv 20 e no Nv 40 */
+        var I = window.classeL2Info ? classeL2Info() : null, msg;
+        if(!I) msg = 'Volte mais tarde.';
+        else if(!(n.classes || []).length) msg = 'Eu cuido da formação dos ' + esc(n.raca || '') + '. Não posso orientar a sua classe; procure o mestre do seu povo.';
+        else if((n.classes || []).indexOf(I.classe) < 0) msg = I.ramos ? 'Não sou eu quem cuida da sua formação. Procure o mestre do seu povo aqui em Dion.' : 'Você já completou a sua formação. Siga com honra.';
+        else if(!I.ramos) msg = 'Você já completou a sua formação. Siga com honra.';
+        else if(I.lvl < I.nv) msg = 'Ainda não é a hora. Volte quando chegar ao <font color="#e5b338">nível ' + I.nv + '</font> e eu o ajudarei a escolher o seu caminho.';
+        if(msg){ renderSub('<div class="l2-html-header"><span class="l2-html-name">' + esc(nome) + '</span><span class="l2-html-sub">&lt;Troca de classe&gt;</span></div><div class="l2-html-text">' + msg + '</div>'); return; }
+        closeDialog(); if(window.abrirEscolhaClasse) abrirEscolhaClasse();
+      } });
+      else if(n.papel === 'treinador') ops.push({ label: 'Aprender skills', action: function(renderSub){      /* no IS BLADE a skill vem pelo nivel (nao se compra com SP) */
+        renderSub('<div class="l2-html-header"><span class="l2-html-name">' + esc(nome) + '</span><span class="l2-html-sub">&lt;Skills&gt;</span></div><div class="l2-html-text">Aqui as skills chegam sozinhas quando você sobe de nível. Treine, suba e volte para me contar das suas vitórias.</div>');
+      } });
       ops.push({ label: 'Sair', action: function(){ closeDialog(); } });
       var data = { id: 'dion_' + n.id, name: nome, subTitle: n.titulo, greeting: n.fala, options: ops };
-      var cores = { gk: '#00d5ff', ferreiro: '#ff9d42', armazem: '#38bdf8', loja: '#4ade80', guarda: '#e8c07a' };      /* guarda (fase 2): so a fala nativa */
+      var cores = { gk: '#00d5ff', ferreiro: '#ff9d42', armazem: '#38bdf8', loja: '#4ade80', guarda: '#e8c07a', mestre: '#f5c451', treinador: '#c9a7ff' };      /* guarda (fase 2): so a fala nativa */
       loadNpc(SCENE_REF, LOADER_REF, { data: data, modelPath: 'assets/personagens/' + n.modelo + '.glb', x: n.x, y: n.y, z: n.z, rotY: n.rot, targetH: n.alt, nameY: n.alt + 0.38,
         nameScaleX: 2.4, nameScaleY: 0.56, subColor: cores[n.papel] || '#c8c0b0', nameColor: '#f5c451', fallbackColor: 0x6b5a40 });
       return npcs[npcs.length - 1];

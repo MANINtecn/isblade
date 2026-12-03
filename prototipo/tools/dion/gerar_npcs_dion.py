@@ -45,6 +45,43 @@ FASE = {
             'fala': 'Você é um rosto novo. Veio de terras estrangeiras? Saiba que a especialidade de Dion é a mandrágora!<br><br>E sabe onde fica a maior Fazenda de Mandrágoras de Dion? É só seguir a estrada à minha frente e verá a fazenda de Aaron Nightshade, a maior plantação de mandrágoras de Dion.'},
     30466: {'papel': 'guarda', 'modelo': 'npc_guard_MHuman', 'alt': 2.3,
             'fala': 'Escute aqui, por acaso está indo às Fazendas de Mandrágora? Se eu fosse você, pensaria duas vezes antes de ir lá. É um lugar muito inquietante.<br><br>O dono é Aaron Nightshade. Ninguém sabe de onde ele veio nem o que fazia antes. Há muita coisa suspeita sobre ele. De todo jeito, se eu fosse você, nunca iria lá.'},
+    # ---- fase 3 (03/12/2026): mestres de classe (troca de classe no Nv 20/40, como no L2) e treinadores (no jogo a skill vem pelo nivel: so conversam) ----
+    30066: {'papel': 'mestre', 'classes': ['humanfighter', 'elvenfighter', 'knight', 'elfknight', 'l2fighter'], 'modelo': 'npc_a_fighterguild_master_Mhuman', 'alt': 2.3,
+            'fala': 'Quem segue o caminho do guerreiro é bem-vindo aqui, amigo. Sou o Grand Master Pabris, líder desta Guilda dos Guerreiros.<br><br>Treinar jovens como você é ao mesmo tempo o meu maior desafio e a minha melhor recompensa.'},
+    30070: {'papel': 'mestre', 'classes': ['humanmystic', 'elvenmystic', 'humanwizard', 'cleric', 'elvenwizard', 'l2mystic'], 'modelo': 'npc_a_sanctuary_master_MHuman', 'alt': 2.25,
+            'fala': 'Bem-vindo ao caloroso regaço de Einhasad, a deusa da luz. Que acontecimento o trouxe até mim?<br><br>Pelo santo nome de Einhasad, rezo para que eu possa ajudá-lo!'},
+    30462: {'papel': 'mestre', 'classes': ['darkfighter', 'darkmystic', 'palusknight', 'darkwizard', 'l2fighter', 'l2mystic'], 'modelo': 'npc_a_guild_master_MDarkElf', 'alt': 2.3,
+            'fala': 'Bem-vindo! Foi Shilen, a Deusa da Água Escura, que o guiou até aqui? Ninguém vem me ver num lugar como este sem um motivo urgente.<br><br>Diga, meu jovem amigo, do que você precisa?'},
+    30508: {'papel': 'mestre', 'classes': [], 'raca': 'Orcs', 'modelo': 'npc_e_patriarch_MOrc', 'alt': 2.45,
+            'fala': 'Eu, High Prefect Castor, ensino os Orcs pela autoridade de Pa\'agrio, o pai do fogo eterno. É meu dever ajudar a garantir que alcancemos outra vez a glória dos nossos ilustres ancestrais.<br><br>Você, jovem guerreiro Orc, é como uma pederneira: a faísca é pequena, mas vira um grande incêndio! Em você vejo a esperança que vai reerguer o orgulho pisoteado da nossa tribo. Em que posso servi-lo?'},
+    30595: {'papel': 'mestre', 'classes': [], 'raca': 'Anões', 'modelo': 'npc_e_smith_master_MDwarf', 'alt': 1.7,
+            'fala': 'Sou o Head Blacksmith Opix, da Guilda da Bigorna Negra. Com toda a sinceridade: sem a Guilda da Bigorna Negra, a civilização humana ainda seria bem primitiva.<br><br>Acha que as raças poderiam marchar para a guerra ou sitiar cidades inimigas sem nós? De jeito nenhum! Sem os nossos golens de cerco e as nossas armas, os guerreiros lutariam com paus e pedras em vez de aço. Ah, mas não queria dar sermão. Desculpe. Qual é o motivo da sua visita?'},
+    30594: {'papel': 'mestre', 'classes': [], 'raca': 'Anões', 'modelo': 'npc_e_warehouse_master_MDwarf', 'alt': 1.7,
+            'fala': 'Sou o Warehouse Chief Ranspo, da Guilda do Portão de Ferro aqui em Dion. O lema da nossa guilda é "vender qualquer coisa a qualquer raça, se ela precisar". Campos de neve, desertos ou vulcões não nos detêm.<br><br>Somos uma guilda magnífica, presente em todas as partes do mundo, aumentando a prosperidade da raça dos Anões. Ha ha ha, não somos magníficos? Mas você parece um rosto novo. Já nos vimos? Enfim, por que veio me ver?'},
+    30065: {'papel': 'treinador', 'modelo': 'npc_a_fighterguild_teacher_FHuman', 'alt': 2.15,
+            'fala': 'Você aí! Veio aprender skills? Sou a Master que dizem ser a mais temida de toda Dion. Não me subestime por eu ser mulher: vai pagar caro.<br><br>Não precisa ficar tão tenso! Relaxe, eu não mordo.'},
+    30460: {'papel': 'treinador', 'modelo': 'npc_a_fighterguild_teacher_FElf', 'alt': 2.2,
+            'fala': 'Há significado até nas pétalas que esvoaçam ao vento. Em tempos confusos, sinto que é meu dever separar a verdade da mentira e passar essa percepção a quem é como você.<br><br>Aceita os meus ensinamentos?'},
+    30464: {'papel': 'treinador', 'modelo': 'npc_a_mageguild_teacher_MDarkElf', 'alt': 2.3,
+            'fala': 'O nosso poder vem das trevas. Tristeza, raiva e maldições também alimentam o nosso poder.<br><br>Completar-se numa solidão que nenhuma outra raça jamais entenderá: esse é o destino dos Místicos das Trevas.'},
+    30509: {'papel': 'treinador', 'modelo': 'npc_e_fighterguild_teacher_MOrc', 'alt': 2.45,
+            'fala': 'Veio ao lugar certo. Lutadores como você devem treinar duro e estar prontos para sacrificar qualquer coisa, a qualquer hora, pelos Orcs.<br><br>Primeiro, para aprender skills, você precisa de experiência. Não posso simplesmente explicar como ser um grande Lutador: você tem que viver as situações que ensino. Quando tiver a experiência necessária e aprender com as minhas palavras, essas skills serão suas.'},
+    30067: {'papel': 'treinador', 'modelo': 'npc_a_sanctuary_teacher_FHuman', 'alt': 2.15,
+            'fala': 'Bem-vindo ao abraço de Einhasad. Olhe além de si mesmo, aceite a mãe Einhasad no coração e encontre a paz.<br><br>Só a fé que não vacila merece confiança neste mundo.'},
+    30463: {'papel': 'treinador', 'modelo': 'npc_a_fighterguild_teacher_FDarkElf', 'alt': 2.2,
+            'fala': 'Bem-vindo a este santuário, cheio da força de Shilen. Aonde quer que vamos, não somos vistos com bons olhos.<br><br>Por isso, agora é a hora de aumentar o nosso poder e trabalhar pela preservação e pelo avanço da nossa raça.'},
+    30461: {'papel': 'treinador', 'modelo': 'npc_a_mageguild_teacher_FElf', 'alt': 2.2,
+            'fala': 'Qual foi a sua primeira impressão de Dion? Não sei se você sentiu, mas Dion é uma terra transbordando de poder mágico.<br><br>Na minha opinião, tem a ver com as ruínas dos gigantes ao norte da vila. Os gigantes de outrora são conhecidos como a raça mais notável que existiu. O poder misterioso deles pode estar ligado à magia desta terra.'},
+    30069: {'papel': 'treinador', 'modelo': 'npc_a_mageguild_teacher_MHuman', 'alt': 2.25,
+            'fala': 'Não é fácil se tornar um Místico. Você conhece o chamado do poder? Sente a força da natureza? É preciso confiar o coração à energia da natureza e aceitá-la como parte de si. Se não conseguir isso, nem sequer pode começar.<br><br>Em Dion, a natureza vive. É um bom lugar para os Místicos treinarem.'},
+    30068: {'papel': 'treinador', 'modelo': 'npc_a_mageguild_teacher_MElf', 'alt': 2.3,
+            'fala': 'Bem-vindo ao Templo Sagrado de Einhasad. Assim como a Priestess Glyvka, nasci e cresci aqui, na cidade do Castelo de Dion. Houve um tempo em que achei que esta terra era amaldiçoada: os lugares fora do castelo e da vila são todos assustadores.<br><br>Mas me dediquei a Einhasad e, depois disso, a minha mente ficou em paz. Agora acho que tudo isso foi a vontade dos deuses.'},
+    30510: {'papel': 'treinador', 'modelo': 'npc_e_clergyman_MOrc', 'alt': 2.45,
+            'fala': 'Pare! Cale a boca e fique em silêncio! Não olhe para fora: encontre em si mesmo.<br><br>Tente ouvir os ancestrais que estão dentro de você.'},
+    30064: {'papel': 'treinador', 'modelo': 'npc_a_fighterguild_teacher_MHuman', 'alt': 2.25,
+            'fala': 'Uma pessoa sábia deve ser capaz de ser generosa com os outros. A verdadeira generosidade vem do coração, quando se alcança o controle das próprias paixões.<br><br>Busque sempre dominar o próprio espírito. A força e as skills só mostram o seu verdadeiro sentido quando vêm do coração.'},
+    30459: {'papel': 'treinador', 'modelo': 'npc_a_fighterguild_teacher_MElf', 'alt': 2.3,
+            'fala': 'A Guilda dos Lutadores aqui de Dion é muito rígida. Talvez por causa das regiões em volta: ao norte ficam os Pântanos de Cruma e as Montanhas Ferradura; a leste, o Campo de Execução, tingido com o sangue dos Humanos.<br><br>Se tiver confiança para aguentar o treino rígido, talvez esteja à altura do desafio. É lei da natureza: o que se conquista com dificuldade não se perde fácil.'},
 }
 LOJA = {30060: 'sabrin', 30061: 'casey', 30062: 'sonia', 30063: 'lara'}      # loja de cada Trader em data/loja.json (tools/l2_dados/lojas_dion.py: buyLists do L2)
 TITULO_PT = {'Gatekeeper': 'Gatekeeper', 'Blacksmith': 'Blacksmith', 'Warehouse Keeper': 'Warehouse Keeper', 'Warehouse Freightman': 'Warehouse Freightman', 'Trader': 'Trader'}
@@ -63,7 +100,7 @@ for mk in re.finditer(r'<npcmaker name="([^"]*)"([^>]*)>(.*?)</npcmaker>', s, re
         i = int(n.group(1))
         if i not in FASE: continue
         x, y, z, hd = (int(n.group(k)) for k in range(2, 6)); a = hd / 65536 * 2 * math.pi; c = FASE[i]; nm, ti = nomes[i]
-        out.append({'id': i, 'nome': nm, 'titulo': TITULO_PT.get(ti, ti), 'papel': c['papel'], **({'loja': LOJA[i]} if i in LOJA else {}), 'modelo': c['modelo'], 'alt': c['alt'], 'fala': c['fala'],
+        out.append({'id': i, 'nome': nm, 'titulo': TITULO_PT.get(ti, ti), 'papel': c['papel'], **({'loja': LOJA[i]} if i in LOJA else {}), **({'classes': c['classes']} if 'classes' in c else {}), **({'raca': c['raca']} if 'raca' in c else {}), 'modelo': c['modelo'], 'alt': c['alt'], 'fala': c['fala'],
                     'x': round((x - OX) * F, 2), 'z': round((y - OY) * F, 2), 'y': round((z - OZ - GEO_UU) * F, 2), 'rot': round(math.pi / 2 - a, 3)})
 falta = set(FASE) - {o['id'] for o in out}
 assert not falta, falta

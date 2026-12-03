@@ -58,6 +58,25 @@ NPCS = [
     {'id': 'lara', 'mesh': 'a_traderB_FHuman_m00', 'anim': 'a_traderB_FHuman_anim', 'altura': 1.75, 'giro': 0.0, 'out': 'npc_traderB_FHuman.glb'},
     # [dion 03/12/2026] fase 2: os 8 guardas de Dion usam a mesma malha
     {'id': 'guarda', 'mesh': 'a_guard_MHuman_m00', 'anim': 'a_guard_MHuman_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_guard_MHuman.glb'},
+    # [dion 03/12/2026] fase 3: mestres de classe e treinadores de Dion (id = malha)
+    {'id': 'a_fighterguild_master_Mhuman', 'mesh': 'a_fighterguild_master_Mhuman_m00', 'anim': 'a_fighterguild_master_Mhuman_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_a_fighterguild_master_Mhuman.glb'},
+    {'id': 'a_sanctuary_master_MHuman', 'mesh': 'a_sanctuary_master_MHuman_m00', 'anim': 'a_sanctuary_master_MHuman_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_a_sanctuary_master_MHuman.glb'},
+    {'id': 'a_guild_master_MDarkElf', 'mesh': 'a_guild_master_MDarkElf_m00', 'anim': 'a_guild_master_MDarkElf_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_a_guild_master_MDarkElf.glb'},
+    {'id': 'e_patriarch_MOrc', 'mesh': 'e_patriarch_MOrc_m00', 'anim': 'e_patriarch_MOrc_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_e_patriarch_MOrc.glb'},
+    {'id': 'e_smith_master_MDwarf', 'mesh': 'e_smith_master_MDwarf_m00', 'anim': 'e_smith_master_MDwarf_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_e_smith_master_MDwarf.glb'},
+    {'id': 'e_warehouse_master_MDwarf', 'mesh': 'e_warehouse_master_MDwarf_m00', 'anim': 'e_warehouse_master_MDwarf_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_e_warehouse_master_MDwarf.glb'},
+    {'id': 'a_fighterguild_teacher_FHuman', 'mesh': 'a_fighterguild_teacher_FHuman_m00', 'anim': 'a_fighterguild_teacher_FHuman_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_a_fighterguild_teacher_FHuman.glb'},
+    {'id': 'a_fighterguild_teacher_FElf', 'mesh': 'a_fighterguild_teacher_FElf_m00', 'anim': 'a_fighterguild_teacher_FElf_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_a_fighterguild_teacher_FElf.glb'},
+    {'id': 'a_mageguild_teacher_MDarkElf', 'mesh': 'a_mageguild_teacher_MDarkElf_m00', 'anim': 'a_mageguild_teacher_MDarkElf_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_a_mageguild_teacher_MDarkElf.glb'},
+    {'id': 'e_fighterguild_teacher_MOrc', 'mesh': 'e_fighterguild_teacher_MOrc_m00', 'anim': 'e_fighterguild_teacher_MOrc_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_e_fighterguild_teacher_MOrc.glb'},
+    {'id': 'a_sanctuary_teacher_FHuman', 'mesh': 'a_sanctuary_teacher_FHuman_m00', 'anim': 'a_sanctuary_teacher_FHuman_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_a_sanctuary_teacher_FHuman.glb'},
+    {'id': 'a_fighterguild_teacher_FDarkElf', 'mesh': 'a_fighterguild_teacher_FDarkElf_m00', 'anim': 'a_fighterguild_teacher_FDarkElf_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_a_fighterguild_teacher_FDarkElf.glb'},
+    {'id': 'a_mageguild_teacher_FElf', 'mesh': 'a_mageguild_teacher_FElf_m00', 'anim': 'a_mageguild_teacher_FElf_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_a_mageguild_teacher_FElf.glb'},
+    {'id': 'a_mageguild_teacher_MHuman', 'mesh': 'a_mageguild_teacher_MHuman_m00', 'anim': 'a_mageguild_teacher_MHuman_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_a_mageguild_teacher_MHuman.glb'},
+    {'id': 'a_mageguild_teacher_MElf', 'mesh': 'a_mageguild_teacher_MElf_m00', 'anim': 'a_mageguild_teacher_MElf_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_a_mageguild_teacher_MElf.glb'},
+    {'id': 'e_clergyman_MOrc', 'mesh': 'e_clergyman_MOrc_m00', 'anim': 'e_clergyman_MOrc_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_e_clergyman_MOrc.glb'},
+    {'id': 'a_fighterguild_teacher_MHuman', 'mesh': 'a_fighterguild_teacher_MHuman_m00', 'anim': 'a_fighterguild_teacher_MHuman_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_a_fighterguild_teacher_MHuman.glb'},
+    {'id': 'a_fighterguild_teacher_MElf', 'mesh': 'a_fighterguild_teacher_MElf_m00', 'anim': 'a_fighterguild_teacher_MElf_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_a_fighterguild_teacher_MElf.glb'},
 ]
 if sys.argv[1:]: NPCS = [n for n in NPCS if n['id'] in sys.argv[1:]]      # so os pedidos (ex.: python exportar_todos_npcs.py casey sonia lara)
 

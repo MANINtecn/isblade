@@ -811,7 +811,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/agua_l2.js?v=1"></script>
 <script src="js/status.js?v=33"></script>
 <script src="js/l2_teleport.js?v=2"></script>
-<script src="js/l2_npcs.js?v=11"></script>
+<script src="js/l2_npcs.js?v=12"></script>
 <script src="js/dion_npcs.js?v=2"></script>
 <script src="js/dion_objetos.js?v=3"></script>
 <script src="js/portoes_dion.js?v=1"></script>
@@ -5959,6 +5959,7 @@ function escolhaClasseL2(){
   d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var c=b.getAttribute('data-c');d.remove();if(c==='-'){ESC_ADIADO=performance.now();return;}if(window.Net&&Net.classe)Net.classe(c);});
 }
 var ESC_ADIADO=-1e9;setInterval(function(){try{if(performance.now()-ESC_ADIADO>120000)escolhaClasseL2();}catch(_){}},4000);
+window.classeL2Info=function(){var R0=RAMOS_L2[S.classe];return {classe:S.classe,lvl:S.lvl|0,nv:NV_RAMOS_L2[S.classe]||20,ramos:R0||null};};window.abrirEscolhaClasse=function(){ESC_ADIADO=-1e9;escolhaClasseL2();};/* [dion-nativos 03/12] os mestres de classe de Dion (Pabris, Sylvain, Tronix) abrem a escolha pelo dialogo */
 /* [elemental] Mago Elemental: cajado do mago, skills do Sorcerer (data/armas/elemental.json) */
 function wpnDoItem(w){if(w==='staff'&&classeL2())return classeL2();if(w==='sword'&&classeLuta())return classeLuta();if((w==='shield'||w==='sword')&&classeEsc())return classeEsc();/* tank que ainda esta com a espada do Fighter */return (w==='staff'&&souClerigo())?'book':w;}/* [clerigo] usa os cajados do mago: o item e 'staff', o jeito de lutar (skills) e 'book' */
 function itemDaArma(w){return (w==='book'||L2CLS[w])?'staff':(L2LUTA[w]?'sword':(L2ESC[w]?'shield':w));}/* conjuradores: mesmas animacoes do cajado (idle, corrida, CastShort da raca) */
