@@ -5472,6 +5472,36 @@
    "de": 9960256,
    "para": 5782544
   },
+  "assets/personagens/loco_l2/FDarkElf.glb": {
+   "h": "b93e419968",
+   "de": 690820,
+   "para": 489928
+  },
+  "assets/personagens/loco_l2/FElf.glb": {
+   "h": "e6938d768a",
+   "de": 543720,
+   "para": 402560
+  },
+  "assets/personagens/loco_l2/FMagic.glb": {
+   "h": "1af22b3b27",
+   "de": 678420,
+   "para": 507136
+  },
+  "assets/personagens/loco_l2/MDarkElf.glb": {
+   "h": "1c4b4f83ad",
+   "de": 600000,
+   "para": 456652
+  },
+  "assets/personagens/loco_l2/MElf.glb": {
+   "h": "fef1a3de08",
+   "de": 452788,
+   "para": 366444
+  },
+  "assets/personagens/loco_l2/MMagic.glb": {
+   "h": "5f4ada7b58",
+   "de": 605888,
+   "para": 473960
+  },
   "assets/personagens/magic_f.glb": {
    "h": "6557a5d768",
    "de": 2440628,

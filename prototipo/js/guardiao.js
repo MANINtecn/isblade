@@ -98,6 +98,33 @@ export const Guardiao = (function(){
     });
   };
 
+  /* ---------- [poses-mago 02/12/2026] parado/andar/correr/guarda NATIVOS do PSA da propria raca (assets/personagens/loco_l2/<PSA>.glb, tools/blender_fx/loco_l2_anims.py) ----------
+     dono: o mago segura a arma como no L2 - varinha/espada mistica (1 mao) = *_1HS, cajado (2 maos) = *_2HS da raca. Entram como L_Wait_1HS, L_Run_2HS... (so rotacoes + delta do quadril, como o anexarCast) */
+  var LOCO_PSA = { magic_m:'MMagic', magic_f:'FMagic', elf_m:'MElf', elf_f:'FElf', darkelf_m:'MDarkElf', darkelf_f:'FDarkElf', darkelf:'FDarkElf' }, locoCache = {};
+  G.anexarLoco = function(rig, THREE){
+    if(!rig || !rig.clips) return;
+    var tipo = rig.tipo || ''; if(!tipo){ try { tipo = localStorage.getItem('isblade.char_type') || ''; } catch(e){} }
+    var psa = LOCO_PSA[String(tipo).toLowerCase()]; if(!psa) return;
+    var loader = (window._l2GltfLoader = window._l2GltfLoader || new THREE.GLTFLoader());
+    var pr = locoCache[psa] || (locoCache[psa] = new Promise(function(ok){ loader.load('assets/personagens/loco_l2/' + psa + '.glb?v=1', function(g){ ok(g.animations || []); }, undefined, function(){ ok([]); }); }));
+    pr.then(function(lista){
+      var pelvis = null; rig.root.traverse(function(o){ if(o.name === 'Bip01_Pelvis') pelvis = o; });
+      lista.forEach(function(src){
+        var c = src.clone(), tr = [];
+        c.tracks.forEach(function(t){
+          var dot = t.name.lastIndexOf('.'), node = t.name.slice(0, dot), prop = t.name.slice(dot + 1);
+          if(prop === 'scale') return;
+          if(prop === 'position'){ if(node === 'Bip01_Pelvis' && pelvis){ var v = t.values.slice(), x0 = v[0], y0 = v[1], z0 = v[2]; for(var i = 0; i < v.length; i += 3){ v[i] = pelvis.position.x + (v[i] - x0); v[i + 1] = pelvis.position.y + (v[i + 1] - y0); v[i + 2] = pelvis.position.z + (v[i + 2] - z0); } tr.push(new THREE.VectorKeyframeTrack(t.name, t.times, v)); } return; }
+          tr.push(t);
+        });
+        c.tracks = tr; c.name = 'L_' + src.name; rig.clips[c.name] = c;
+      });
+      rig.locoL2 = lista.length;
+    });
+  };
+  /* qual pose de mago usar agora: 'L_Wait_1HS' etc. (mao = '1HS' ou '2HS'); null se a raca nao tem o pacote */
+  G.clipeMago = function(rig, tipo, mao){ if(!rig || !rig.clips) return null; var n = 'L_' + ({ idle: 'Wait', run: 'Run', walk: 'Walk', guard: 'AtkWait' })[tipo] + '_' + (mao || '1HS'); return rig.clips[n] ? n : null; };
+
   /* ---------- Guerreiro (espada 2 maos), skills 1,3,4,5,6: clipes baked do Blender (tools/blender_fx/guerreiro_clips_export.py -> assets/personagens/guerreiro_clips/<PSA>.glb)
      so o Humano M por enquanto. Mesmo retarget do anexarCast: so rotacoes + movimento (delta) do quadril e do osso raiz. hit/cut = fracao do clipe (medidos no Blender) */
   var W_PSA = { human_fighter:'MFighter', fighter:'MFighter', starter:'MFighter' };
@@ -202,6 +229,7 @@ export const Guardiao = (function(){
     if(!rig || !rig.clips) return;
     G.anexarNativos(rig, THREE);
     G.anexarCast(rig, THREE);
+    G.anexarLoco(rig, THREE);
     G.anexarGuerreiro(rig, THREE);
     var loader = (window._l2GltfLoader = window._l2GltfLoader || new THREE.GLTFLoader());
     G.carregarClipes(THREE, loader).then(function(list){

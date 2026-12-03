@@ -728,7 +728,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 import * as THREE from './lib/vendor.js';
 window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [assets-web] troca a origem pela entrega (meshopt + WebP/KTX2); regras em REGRAS_ASSETS_WEB.md */
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
-import { Guardiao } from './js/guardiao.js?v=46';
+import { Guardiao } from './js/guardiao.js?v=47';
 import { Net } from './js/net.js?v=65';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
@@ -2137,10 +2137,11 @@ function loadRig(url,height,sword,cb){
 
 var CLIPFILES=['idle','run','guard','block_hit','slash1','slash2','slash3','slash4','death','hit_small','hit_large','jump','skill_wave','skill_ult','roll','parry','boss_downward','boss_horizontal','boss_spin','boss_combo','boss_idle','boss_run','boss_stagger','boss_taunt','sword2h_idle','staff_idle','staff_idle2','staff_block','staff_cast','staff_area','staff_attack1','staff_attack2'];
 
+var _maoU=null,_maoR='1HS';function maoMago(){try{var u=INV&&INV.equip&&INV.equip.weapon;if(u!==_maoU){_maoU=u;var it=u&&findItem(u),bb=it&&baseOf(it.base),tp=bb&&bb.l2&&bb.l2.tipo||'';_maoR=/cajado/.test(tp)?'2HS':'1HS';}}catch(_){}return _maoR;}/* [poses-mago 02/12/2026] como no L2: cajado = 2 maos; varinha, espada e maca de mago = 1 mao */
 function getPlayerIdleClip(){
 
   if(vrm&&vrm.isL2){
-    if(WPN==='none'||WPN==='staff'||WPN==='book'||L2CLS[WPN])return (vrm.clips['idle_hand'] ? 'idle_hand' : 'idle');
+    if(wpnCaster()){var _mi=Guardiao.clipeMago(vrm,'idle',maoMago());if(_mi)return _mi;}/* [poses-mago] parado nativo da raca com a arma na mao (1HS varinha, 2HS cajado) */if(WPN==='none'||WPN==='staff'||WPN==='book'||L2CLS[WPN])return (vrm.clips['idle_hand'] ? 'idle_hand' : 'idle');
     /* >>> CLAUDE [guardiao] 2026-10-27 — parado do Guardiao: descanso (escudo de lado) ou guarda de combate */
     if(wpnEscudo()){var _gc=Guardiao.clipeLoco('shield',vrm,'idle');if(_gc&&vrm.clips[_gc])return _gc;return 'idle';}
     /* <<< CLAUDE [guardiao] */
@@ -2876,11 +2877,13 @@ function playerLoco(){
 
     if(wpnEscudo() && vrm && vrm.clips.g_guard) want = 'g_guard';/* CLAUDE [guardiao] */
 
+    else if(wpnCaster() && vrm && vrm.isL2 && Guardiao.clipeMago(vrm,'guard',maoMago())) want = Guardiao.clipeMago(vrm,'guard',maoMago());/* [poses-mago] guarda nativa do mago (AtkWait da raca), nao a de espada de 2 maos */
     else want = 'guard';
 
   } else if(S.walking){
 
     if(WPN === 'none' && vrm && vrm.isL2 && vrm.clips.run_hand) want = 'run_hand';
+    else if(wpnCaster() && vrm && vrm.isL2 && Guardiao.clipeMago(vrm,'run',maoMago())) want = Guardiao.clipeMago(vrm,'run',maoMago());/* [poses-mago] corrida nativa com a arma do mago */
 
     else if(L2ESC[WPN] && vrm && vrm.clips.Run_1HS) want = 'Run_1HS';/* [classes-l2] 29/11/2026 (dono): os 4 tanks nativos do L2 correm com a corrida NATIVA de espada e escudo (Run_1HS), sem passar pelo Guardiao */
 
@@ -2912,7 +2915,7 @@ function playerLoco(){
   else if(cType.indexOf('orc') !== -1) raceScale = 0.92; /* passada pesada e larga de orc */
   else if(cType.indexOf('elf') !== -1) raceScale = 1.06; /* passada esbelta e veloz */
 
-  if((want==='run'||want==='run_hand'||want==='Run_1HS_MFighter'||want==='Run_1HS'||want==='g_run_rest')&&d.cur){
+  if((want==='run'||want==='run_hand'||want.indexOf('L_Run')===0||want==='Run_1HS_MFighter'||want==='Run_1HS'||want==='g_run_rest')&&d.cur){
     d.cur.timeScale = clamp(Math.hypot(S.vx,S.vz)/RUN, 0.75, S.sprint?2.05:1.15);
   }
 
