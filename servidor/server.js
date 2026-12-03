@@ -225,7 +225,9 @@ function mpIni(J){ const L = (J.pers && J.pers.level) || J.lv || 1; if(J._mpLv !
   if(J.mp > J.mpMax) J.mp = J.mpMax; return s; }
 function cpIni(J){ const L = (J.pers && J.pers.level) || J.lv || 1, s = statusDe(J, agora()); J.cpMax = s.cpMax || 0; if(J.cp === undefined || J.cp > J.cpMax || (J._cpLv !== undefined && L > J._cpLv)) J.cp = J.cpMax; J._cpLv = L; return s; }      /* subiu de nivel: CP cheio (como no L2) */      /* [fase5] CP do L2: so jogador/bot (Playable) gasta CP; mob bate direto no HP */
 function cpCheio(J){ if(!NATIVO) return; cpIni(J); J.cp = J.cpMax; if(J.pers && !J.isBot) envia(J, { t: 'mp', v: Math.floor(J.mp || 0), max: J.mpMax || 0, cp: Math.floor(J.cp), cpm: J.cpMax }); }
+const MP_CONGELADO = process.env.MP_CONGELADO !== '0';      /* [02/12/2026 dono] MP congelado (sempre cheio, skill nao gasta) ate a loja vender pocao de MP; MP_CONGELADO=0 volta ao gasto do L2 */
 function gastaMp(J, custo){ if(!NATIVO || !J.pers || J.isBot || !(custo > 0)) return true; mpIni(J);
+  if(MP_CONGELADO){ if(J.mp < J.mpMax){ J.mp = J.mpMax; envia(J, { t: 'mp', v: Math.floor(J.mp), max: J.mpMax, cp: Math.floor(J.cp || 0), cpm: J.cpMax || 0 }); } return true; }
   if(J.mp < custo){ envia(J, { t: 'mp', v: Math.floor(J.mp), max: J.mpMax, falta: custo }); return false; }
   J.mp -= custo; envia(J, { t: 'mp', v: Math.floor(J.mp), max: J.mpMax, cp: Math.floor(J.cp || 0), cpm: J.cpMax || 0 }); return true; }
 if(NATIVO) setInterval(() => { const t = agora(); for(const k in canais) for(const c of canais[k]) for(const J of c.jog.values()){      /* regenera o MP a cada 3 s */
