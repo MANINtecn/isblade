@@ -29,6 +29,7 @@ FASE = {
     30062: {'papel': 'loja', 'modelo': 'npc_traderA_FHuman', 'alt': 2.15,         # a_traderA_FHuman
             'fala': 'Hum... com licença. Precisa de alguma coisa? Aqui, deixe-me mostrar algumas coisas que oferecemos. Ou, se veio vender, deixe-me ver o que você tem.<br><br>Pense o que quiser de mim, mas sou uma avaliadora de primeira quando se trata de itens usados.'},
 }
+LOJA = {30060: 'sabrin', 30061: 'casey', 30062: 'sonia', 30063: 'lara'}      # loja de cada Trader em data/loja.json (tools/l2_dados/lojas_dion.py: buyLists do L2)
 TITULO_PT = {'Gatekeeper': 'Gatekeeper', 'Blacksmith': 'Blacksmith', 'Warehouse Keeper': 'Warehouse Keeper', 'Warehouse Freightman': 'Warehouse Freightman', 'Trader': 'Trader'}
 
 nomes = {}
@@ -45,7 +46,7 @@ for mk in re.finditer(r'<npcmaker name="([^"]*)"([^>]*)>(.*?)</npcmaker>', s, re
         i = int(n.group(1))
         if i not in FASE: continue
         x, y, z, hd = (int(n.group(k)) for k in range(2, 6)); a = hd / 65536 * 2 * math.pi; c = FASE[i]; nm, ti = nomes[i]
-        out.append({'id': i, 'nome': nm, 'titulo': TITULO_PT.get(ti, ti), 'papel': c['papel'], 'modelo': c['modelo'], 'alt': c['alt'], 'fala': c['fala'],
+        out.append({'id': i, 'nome': nm, 'titulo': TITULO_PT.get(ti, ti), 'papel': c['papel'], **({'loja': LOJA[i]} if i in LOJA else {}), 'modelo': c['modelo'], 'alt': c['alt'], 'fala': c['fala'],
                     'x': round((x - OX) * F, 2), 'z': round((y - OY) * F, 2), 'y': round((z - OZ - GEO_UU) * F, 2), 'rot': round(math.pi / 2 - a, 3)})
 falta = set(FASE) - {o['id'] for o in out}
 assert not falta, falta

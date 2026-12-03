@@ -1231,7 +1231,8 @@
       if(n.papel === 'gk') ops.push({ label: 'Teleporte', action: function(renderSub){ GK_DATA.options[0].action(function(h){ renderSub(h.split('Clarissa').join(nome)); }); } });
       else if(n.papel === 'ferreiro') ops.push({ label: 'Forja (encantar equipamento)', action: function(){ closeDialog(); if(window.Loja) Loja.abrir('altran', nome); } });
       else if(n.papel === 'armazem') ops.push({ label: 'Armazém (depositar / retirar)', action: function(){ closeDialog(); if(window.Loja) Loja.abrir('wilford', nome); } });
-      else if(n.papel === 'loja') ops.push({ label: 'Comprar', action: function(){ closeDialog(); if(window.Loja) Loja.abrir('galladucci', nome); } }, { label: 'Vender', action: function(){ closeDialog(); if(window.Loja) Loja.abrir('galladucci', nome, 'vender'); } });
+      else if(n.papel === 'loja'){ var lj = n.loja || 'galladucci', rot = { sabrin: 'Comprar armas', casey: 'Comprar armaduras', sonia: 'Comprar joias', lara: 'Comprar consumíveis' }[lj] || 'Comprar';      /* cada Trader com a lista dele do L2 (data/loja.json) */
+        ops.push({ label: rot, action: function(){ closeDialog(); if(window.Loja) Loja.abrir(lj, nome); } }, { label: 'Vender', action: function(){ closeDialog(); if(window.Loja) Loja.abrir(lj, nome, 'vender'); } }); }
       ops.push({ label: 'Sair', action: function(){ closeDialog(); } });
       var data = { id: 'dion_' + n.id, name: nome, subTitle: n.titulo, greeting: n.fala, options: ops };
       var cores = { gk: '#00d5ff', ferreiro: '#ff9d42', armazem: '#38bdf8', loja: '#4ade80' };
