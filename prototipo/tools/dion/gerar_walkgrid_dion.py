@@ -49,13 +49,12 @@ for dy in (0, 1):
     ok = E[cx_borda][:, dy::2][:, :N] if False else None
 # versao direta e legivel (vetorizada por fatias)
 Ef = E.reshape(N, 2, N, 2); Wf = W.reshape(N, 2, N, 2); Sf = S.reshape(N, 2, N, 2); Nf = Nn.reshape(N, 2, N, 2)
-leste_ok = Ef[:, 1, :, :].all(axis=2)                        # as 2 celulas da coluna leste da celula grossa podem ir a leste
-leste_viz = np.zeros_like(leste_ok); leste_viz[:-1] = Wf[1:, 0, :, :].all(axis=2)      # a vizinha leste aceita vir de oeste
-leste_viz[-1] = True
-bloq_x = ~(leste_ok & leste_viz)                              # bit 1
-norte_ok = Nf[:, :, :, 0].all(axis=1)                        # linha fina norte (cy par) da celula grossa pode ir ao norte
-norte_viz = np.ones_like(norte_ok); norte_viz[:, 1:] = Sf[:, :, :-1, 1].all(axis=1)    # a celula grossa J-1 (mais ao norte) aceita vir do sul
-bloq_n = ~(norte_ok & norte_viz)                              # aresta para o norte (J-1)
+# [portas] 03/12/2026 (dono: "as portas tao com barreira inv na hora de entrar nas lojas"): antes a aresta grossa so abria se as DUAS celulas finas da borda
+# passassem; a porta das lojas tem 1 celula fina de largura e ficava fechada. Agora abre se ALGUMA das duas passa nos dois sentidos (como no L2, que anda celula fina).
+viz_w = np.ones((N, N, 2), bool); viz_w[:-1] = Wf[1:, 0, :, :]                          # a vizinha leste aceita vir de oeste (por linha fina dy)
+bloq_x = ~(Ef[:, 1, :, :] & viz_w).any(axis=2)                                         # bit 1
+viz_s = np.ones((N, 2, N), bool); viz_s[:, :, 1:] = Sf[:, :, :-1, 1]                    # a celula grossa J-1 (mais ao norte) aceita vir do sul (por coluna fina dx)
+bloq_n = ~(Nf[:, :, :, 0] & viz_s).any(axis=1)                                         # aresta para o norte (J-1)
 
 # orientacao do motor: iz = N-1-J (iz cresce para o norte)
 def para_motor(a): return a[:, ::-1]                          # [I, J] -> [I, iz]

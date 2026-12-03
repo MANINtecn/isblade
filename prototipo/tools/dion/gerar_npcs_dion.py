@@ -132,15 +132,23 @@ FASE = {
     35406: {'papel': 'fala', 'modelo': 'npc_a_casino_MHuman', 'alt': 2.25,
             'fala': 'Olá, como vai? É uma honra servir a um membro do clã dono desta Clan Hall.'},
 }
+# [03/12 armas] o que o guarda segura no L2 (rHand/lHand do aCis) -> modelo do jogo (assets/armas/l2). Arco longo (275) vai no osso do arco.
+ARMA = {2: ('long_sword_m00_wp', 'Bip01_R_Hand', 1.0), 129: ('sword_of_revolution_m00_wp', 'Bip01_R_Hand', 1.05), 275: ('long_bow_m00_wp', 'Bow_Bone|Bip01_L_Hand', 1.35),
+        20: ('buckler_m00_sh', 'Shield_Bone|Bip01_L_Forearm', 0.55), 102: ('round_shield_m00_sh', 'Shield_Bone|Bip01_L_Forearm', 0.7)}
 LOJA = {30060: 'sabrin', 30061: 'casey', 30062: 'sonia', 30063: 'lara'}      # loja de cada Trader em data/loja.json (tools/l2_dados/lojas_dion.py: buyLists do L2)
 TITULO_PT = {'Gatekeeper': 'Gatekeeper', 'Blacksmith': 'Blacksmith', 'Warehouse Keeper': 'Warehouse Keeper', 'Warehouse Freightman': 'Warehouse Freightman', 'Trader': 'Trader'}
 
-nomes = {}
+nomes = {}; maos = {}
 for f in glob.glob(os.path.join(DP, 'npcs', '*.xml')):
     s = open(f, encoding='utf8', errors='replace').read()
     for m in re.finditer(r'<npc id="(\d+)"([^>]*)>', s):
         a = m.group(2); g = lambda k: (re.search(k + r'="([^"]*)"', a) or [None, ''])[1]
         nomes[int(m.group(1))] = (g('name'), g('title'))
+for f in glob.glob(os.path.join(DP, 'npcs', '*.xml')):
+    s0 = open(f, encoding='utf8', errors='replace').read()
+    for m in re.finditer(r'<npc id="(\d+)"(.*?)</npc>', s0, re.S):
+        mao = [int(v) for k in ('rHand', 'lHand') for v in re.findall(k + r'" val="(\d+)"', m.group(2))]
+        maos[int(m.group(1))] = [v for v in mao if v in ARMA]
 s = open(os.path.join(DP, 'spawnlist', '20_22.xml'), encoding='utf8').read()
 out = []
 for mk in re.finditer(r'<npcmaker name="([^"]*)"([^>]*)>(.*?)</npcmaker>', s, re.S):
@@ -149,7 +157,7 @@ for mk in re.finditer(r'<npcmaker name="([^"]*)"([^>]*)>(.*?)</npcmaker>', s, re
         i = int(n.group(1))
         if i not in FASE: continue
         x, y, z, hd = (int(n.group(k)) for k in range(2, 6)); a = hd / 65536 * 2 * math.pi; c = FASE[i]; nm, ti = nomes[i]
-        out.append({'id': i, 'nome': nm, 'titulo': TITULO_PT.get(ti, ti), 'papel': c['papel'], **({'loja': LOJA[i]} if i in LOJA else {}), **({'classes': c['classes']} if 'classes' in c else {}), **({'raca': c['raca']} if 'raca' in c else {}), 'modelo': c['modelo'], 'alt': c['alt'], 'fala': c['fala'],
+        out.append({'id': i, 'nome': nm, 'titulo': TITULO_PT.get(ti, ti), 'papel': c['papel'], **({'loja': LOJA[i]} if i in LOJA else {}), **({'classes': c['classes']} if 'classes' in c else {}), **({'armas': [{'url': 'assets/armas/l2/%s.glb?v=1' % ARMA[v][0], 'osso': ARMA[v][1], 'tam': ARMA[v][2]} for v in maos.get(i, [])]} if c['papel'] == 'guarda' and maos.get(i) else {}), **({'raca': c['raca']} if 'raca' in c else {}), 'modelo': c['modelo'], 'alt': c['alt'], 'fala': c['fala'],
                     'x': round((x - OX) * F, 2), 'z': round((y - OY) * F, 2), 'y': round((z - OZ - GEO_UU) * F, 2), 'rot': round(math.pi / 2 - a, 3)})
 falta = set(FASE) - {o['id'] for o in out}
 assert not falta, falta

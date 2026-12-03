@@ -17,8 +17,31 @@ window.DionNpcs = (function(){
     } catch(e){}
     return yL2;
   }
+  /* [03/12 piso visivel] em alguns pontos (o balcao da loja de armas/armaduras, Sabrin/Casey/Sonia/Lara) o piso de colisao do L2 fica ate 1,2 m ACIMA
+     do piso que aparece na tela. Um raio para baixo nas malhas do mapa acha o piso visivel; o NPC so desce (nunca sobe), ate 1,8 m. */
+  var rc = null, BAIXO = null;
+  function malhasDoMapa(cena){
+    var npc = new Set(), lista = [];
+    (window.L2Npcs && L2Npcs.list ? L2Npcs.list() : []).forEach(function(n){ if(n.group) n.group.traverse(function(q){ npc.add(q); }); });
+    cena.traverse(function(q){ if(q.isMesh && !q.isSkinnedMesh && q.visible && !npc.has(q) && !(q.material && q.material.transparent && q.material.opacity < 0.5)) lista.push(q); });
+    return lista;
+  }
+  function pisoVisivel(x, z, y, malhas){
+    if(!rc){ rc = new THREE.Raycaster(); BAIXO = new THREE.Vector3(0, -1, 0); }
+    rc.set(new THREE.Vector3(x, y + 0.3, z), BAIXO); rc.far = 2.1;
+    var h = rc.intersectObjects(malhas, false)[0];
+    if(h && h.point.y < y - 0.25 && h.point.y > y - 1.8) return h.point.y;
+    return y;
+  }
   function reassenta(){                                                     /* o relevo fino (MapaVivo) termina de carregar depois: confere de novo */
-    D.lista.forEach(function(o){ if(!o || !o.group || o._yL2 === undefined) return; o.group.position.y = chaoPerto(o.group.position.x, o.group.position.z, o._yL2); });
+    var cena = null; D.lista.some(function(o){ var q = o && o.group; while(q && q.parent) q = q.parent; cena = q && q.isScene ? q : null; return cena; });
+    var malhas = cena ? malhasDoMapa(cena) : null;
+    D.lista.forEach(function(o){
+      if(!o || !o.group || o._yL2 === undefined) return;
+      var p = o.group.position, y = chaoPerto(p.x, p.z, o._yL2);
+      if(malhas) try { y = pisoVisivel(p.x, p.z, y, malhas); } catch(e){}
+      p.y = y;
+    });
   }
   function nasce(){
     if(!pronto()) return; clearInterval(timer); timer = null;
@@ -28,7 +51,7 @@ window.DionNpcs = (function(){
     });
     [1500, 5000, 12000].forEach(function(t){ setTimeout(reassenta, t); });
   }
-  fetch('data/npcs_dion.json?v=5').then(function(r){ return r.json(); }).then(function(j){ dados = j; if(pronto()) nasce(); else timer = setInterval(nasce, 500); })
+  fetch('data/npcs_dion.json?v=6').then(function(r){ return r.json(); }).then(function(j){ dados = j; if(pronto()) nasce(); else timer = setInterval(nasce, 500); })
     .catch(function(e){ console.warn('DionNpcs: sem data/npcs_dion.json', e); });
   return D;
 })();

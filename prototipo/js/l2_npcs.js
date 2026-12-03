@@ -1127,6 +1127,23 @@
   // CARREGAMENTO DOS MODELOS E ANIMAÇÕES
   // =========================================================================
 
+  /* [03/12 armas] arma/escudo/arco do L2 na mao do NPC nativo (rHand/lHand do aCis; dono: "os guardas estao sem suas armas").
+     a = {url, osso, tam, rot:[x,y,z], pos:[x,y,z]}: osso do esqueleto do NPC (Bip01_R_Hand, Shield_Bone, Bow_Bone); tam = maior medida no mundo, em metros. */
+  function prendeArmaNpc(model, a){
+    var osso = null; (a.osso || 'Bip01_R_Hand').split('|').some(function(nm){ osso = model.getObjectByName(nm); return osso; });
+    if(!osso || !LOADER_REF) return;
+    LOADER_REF.load(a.url, function(g){
+      var it = g.scene, r = a.rot || [Math.PI / 2, 0, 0], p = a.pos || [0, 0, 0];
+      it.rotation.set(r[0], r[1], r[2]); it.position.set(p[0], p[1], p[2]);
+      it.traverse(function(c){                                              /* metal 0,75 sem reflexo do ceu fica preto no NPC: metal mais baixo */
+        if(!c.isMesh) return; c.castShadow = true;
+        if(c.material && c.material.metalness !== undefined){ c.material = c.material.clone(); c.material.metalness = Math.min(c.material.metalness, 0.3); c.material.roughness = Math.max(c.material.roughness, 0.5); }
+      });
+      osso.add(it); it.updateMatrixWorld(true);
+      var sz = new THREE.Box3().setFromObject(it).getSize(new THREE.Vector3()), m = Math.max(sz.x, sz.y, sz.z);
+      if(m > 1e-4 && a.tam) it.scale.multiplyScalar(a.tam / m);
+    }, undefined, function(e){ console.warn('arma do NPC', a.url, e); });
+  }
   function loadNpc(scene, gltfLoader, config){
     var group = new THREE.Group();
     group.position.set(config.x, config.y || 0, config.z);
@@ -1179,6 +1196,7 @@
         }
       });
       group.add(model);
+      if(config.aoCarregar) try { config.aoCarregar(model, gltf); } catch(e){ console.warn('NPC aoCarregar', e); }
 
       // Animation Mixer
       if(gltf.animations && gltf.animations.length > 0){
@@ -1250,7 +1268,8 @@
       var data = { id: 'dion_' + n.id, name: nome, subTitle: n.titulo, greeting: n.fala, options: ops };
       var cores = { gk: '#00d5ff', ferreiro: '#ff9d42', armazem: '#38bdf8', loja: '#4ade80', guarda: '#e8c07a', mestre: '#f5c451', treinador: '#c9a7ff' };      /* guarda (fase 2): so a fala nativa */
       loadNpc(SCENE_REF, LOADER_REF, { data: data, modelPath: 'assets/personagens/' + n.modelo + '.glb', x: n.x, y: n.y, z: n.z, rotY: n.rot, targetH: n.alt, nameY: n.alt + 0.38,
-        nameScaleX: 2.4, nameScaleY: 0.56, subColor: cores[n.papel] || '#c8c0b0', nameColor: '#f5c451', fallbackColor: 0x6b5a40 });
+        nameScaleX: 2.4, nameScaleY: 0.56, subColor: cores[n.papel] || '#c8c0b0', nameColor: '#f5c451', fallbackColor: 0x6b5a40,
+        aoCarregar: n.armas ? function(model){ (n.armas || []).forEach(function(a){ prendeArmaNpc(model, a); }); } : null });
       return npcs[npcs.length - 1];
     },
     tipos: ['clarissa', 'altran', 'mammon', 'wilford', 'galladucci'],
