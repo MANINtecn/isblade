@@ -8,7 +8,7 @@
    [graus] op.equip(id) -> {nome, slot, grau, tag, stats, tipo} ou null (arma de outra classe): o comerciante vende equipamento (data/loja.json -> equip); estado().bolsa[].vm = multiplicador de venda do grau.
    Loja.stats(item) = status do item com o bonus do encantamento (a pagina usa nos status e no inventario). */
 (function(){
-  var L = window.Loja = {}, D = null, op = {}, el = null, lojaAtual = '', aba = 'comprar', btn = null;
+  var L = window.Loja = {}, D = null, op = {}, el = null, lojaAtual = '', quemAtual = '', aba = 'comprar', btn = null;
   fetch('data/loja.json?v=' + Date.now().toString().slice(0, -5)).then(function(r){ return r.json(); }).then(function(j){ D = j; L.atualiza(); }).catch(function(e){ console.warn('Loja: sem data/loja.json', e); });
   L.dados = function(){ return D; };
   /* encantamento (data/loja.json -> encantar): bonus nos status, chance e custo da proxima tentativa (o servidor usa as mesmas regras) */
@@ -37,7 +37,7 @@
   }
   function desenha(){
     if(!el || el.style.display === 'none') return;
-    var s = op.estado ? op.estado() : {}, fer = lojaAtual === 'altran', h = '<div class="hd"><b>' + (fer ? 'ALTRAN · FORJA' : lojaAtual === 'wilford' ? 'WILFORD · ARMAZÉM' : lojaAtual === 'mammon' ? 'MAMMON' : 'GALLADUCCI') + '</b><span class="ad">Adena: ' + ((s.adena | 0).toLocaleString('pt-BR')) + '</span><button type="button" data-x="1">Fechar</button></div>' +
+    var s = op.estado ? op.estado() : {}, fer = lojaAtual === 'altran', h = '<div class="hd"><b>' + (quemAtual ? quemAtual.toUpperCase() + (fer ? ' · FORJA' : lojaAtual === 'wilford' ? ' · ARMAZÉM' : '') : fer ? 'ALTRAN · FORJA' : lojaAtual === 'wilford' ? 'WILFORD · ARMAZÉM' : lojaAtual === 'mammon' ? 'MAMMON' : 'GALLADUCCI') + '</b><span class="ad">Adena: ' + ((s.adena | 0).toLocaleString('pt-BR')) + '</span><button type="button" data-x="1">Fechar</button></div>' +
       (fer || lojaAtual === 'wilford' ? '' : '<div style="display:flex;gap:6px;margin-bottom:6px"><button type="button" data-aba="comprar" class="' + (aba === 'comprar' ? 'on' : '') + '">Comprar</button><button type="button" data-aba="vender" class="' + (aba === 'vender' ? 'on' : '') + '">Vender</button></div>');
     if(!s.srv) h += '<div class="msg">' + (fer ? 'A forja' : 'A loja') + ' só funciona conectado ao servidor.</div>';
     else if(!D) h += '<div class="msg">Carregando...</div>';
@@ -108,7 +108,7 @@
     window.addEventListener('keydown', function(e){ if((e.key === 'h' || e.key === 'H') && !e.repeat && !digitando() && op.usar){ op.usar('pocao_vida'); } });
     if(document.body) botao(); else document.addEventListener('DOMContentLoaded', botao);
   };
-  L.abrir = function(loja){ if(window.SomL2 && !L.aberta()) SomL2.ui('janela_abre'); monta(); lojaAtual = loja || 'galladucci'; aba = 'comprar'; L._msg = ''; el.style.display = 'block'; if(lojaAtual === 'wilford'){ ARM = null; if(op.arm) op.arm('ver'); } try { if(document.pointerLockElement) document.exitPointerLock(); } catch(e){} desenha(); if(window.UIJanelas) UIJanelas.notificar('loja', true); };
+  L.abrir = function(loja, quem, abaIni){ if(window.SomL2 && !L.aberta()) SomL2.ui('janela_abre'); monta(); lojaAtual = loja || 'galladucci'; quemAtual = quem || ''; aba = abaIni === 'vender' ? 'vender' : 'comprar';      /* quem = nome do NPC nativo que abriu (Dion: Poitan, Holvas, Sabrin...) */ L._msg = ''; el.style.display = 'block'; if(lojaAtual === 'wilford'){ ARM = null; if(op.arm) op.arm('ver'); } try { if(document.pointerLockElement) document.exitPointerLock(); } catch(e){} desenha(); if(window.UIJanelas) UIJanelas.notificar('loja', true); };
   L.fechar = function(){ if(el && el.style.display !== 'none'){ el.style.display = 'none'; if(window.SomL2) SomL2.ui('janela_fecha'); if(window.UIJanelas) UIJanelas.notificar('loja', false); } };
   L.aberta = function(){ return !!(el && el.style.display !== 'none'); };
   L.aviso = function(t){ L._msg = t || ''; var m = el && el.querySelector('#lojaMsg'); if(m) m.textContent = L._msg; };

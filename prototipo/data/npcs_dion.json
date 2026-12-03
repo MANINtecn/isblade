@@ -1,0 +1,109 @@
+{
+ "_nota": "NPCs NATIVOS da cidade de Dion (dono 03/12/2026: \"vamos portar os npcs nativos de dion\"; fase 1 = os que tem funcao). Gerado por tools/dion/gerar_npcs_dion.py (coordenadas = Dion local; no mundo x + 1500).",
+ "npcs": [
+  {
+   "id": 30057,
+   "nome": "Aldo",
+   "titulo": "Warehouse Freightman",
+   "papel": "armazem",
+   "modelo": "npc_wilford",
+   "alt": 1.68,
+   "fala": "Você está viajando, não está? Pretende mesmo carregar toda essa bagagem por aí? Numa viagem, leve só o necessário.<br><br>Pode confiar seus valores a nós, a Guilda do Portão de Ferro! Guardaremos tudo em segurança para você.",
+   "x": 184.32,
+   "z": -76.36,
+   "y": -44.96,
+   "rot": -3.534
+  },
+  {
+   "id": 30058,
+   "nome": "Holvas",
+   "titulo": "Warehouse Keeper",
+   "papel": "armazem",
+   "modelo": "npc_wilford",
+   "alt": 1.68,
+   "fala": "Este armazém é uma bela obra, feita pelas mãos da nossa raça. Nunca tivemos um acidente, nunca. Que tal essa segurança?",
+   "x": 183.24,
+   "z": -97.92,
+   "y": -44.96,
+   "rot": 0.785
+  },
+  {
+   "id": 30059,
+   "nome": "Trisha",
+   "titulo": "Gatekeeper",
+   "papel": "gk",
+   "modelo": "npc_clarissa",
+   "alt": 2.18,
+   "fala": "Não é má ideia ir com calma e descansar pelo caminho quando se viaja a pé para outra vila. Mas, se você não tem tempo, nós, os Gatekeepers, podemos ajudar abrindo a porta do espaco e do tempo.<br><br>Então, para onde deseja ir?",
+   "x": -21.52,
+   "z": -159.8,
+   "y": -30.4,
+   "rot": 0.037
+  },
+  {
+   "id": 30060,
+   "nome": "Sabrin",
+   "titulo": "Trader",
+   "papel": "loja",
+   "modelo": "npc_galladucci",
+   "alt": 2.25,
+   "fala": "O povo de Dion já não é tão generoso, por causa da revolta dos camponeses de alguns anos atrás. Em tempos difíceis como estes, você é responsável pela própria defesa!<br><br>Nossas mercadorias são bem diferentes daquelas coisas grosseiras vendidas no interior de Talking Island. Não precisa comprar, só dê uma olhada.",
+   "x": 73.2,
+   "z": -95.84,
+   "y": -44.08,
+   "rot": 0.996
+  },
+  {
+   "id": 30061,
+   "nome": "Casey",
+   "titulo": "Trader",
+   "papel": "loja",
+   "modelo": "npc_traderB_MHuman",
+   "alt": 2.25,
+   "fala": "O tio Sabrin diz que a melhor vida é prosperar nos negócios, mas eu não acho. Um homem deve deixar sua marca no mundo. Estou preso aqui vendendo mercadorias, mas logo vou embora.<br><br>Vou para a capital de Aden, onde há grandes castelos e construções impressionantes, atrás dos meus sonhos.",
+   "x": 71.16,
+   "z": -92.8,
+   "y": -44.08,
+   "rot": 0.996
+  },
+  {
+   "id": 30062,
+   "nome": "Sonia",
+   "titulo": "Trader",
+   "papel": "loja",
+   "modelo": "npc_traderA_FHuman",
+   "alt": 2.15,
+   "fala": "Hum... com licença. Precisa de alguma coisa? Aqui, deixe-me mostrar algumas coisas que oferecemos. Ou, se veio vender, deixe-me ver o que você tem.<br><br>Pense o que quiser de mim, mas sou uma avaliadora de primeira quando se trata de itens usados.",
+   "x": 125.76,
+   "z": -26.04,
+   "y": -45.0,
+   "rot": -3.142
+  },
+  {
+   "id": 30063,
+   "nome": "Lara",
+   "titulo": "Trader",
+   "papel": "loja",
+   "modelo": "npc_traderB_FHuman",
+   "alt": 2.15,
+   "fala": "Bem-vindo. Este lugar pode parecer diferente para você, pois reformamos a loja há pouco tempo. Vendemos várias poções de vida e de magia, o essencial para os aventureiros.<br><br>Não é verdade que a grande diferença entre um aventureiro novato e um experiente é o quanto ele está bem equipado? Você está com sorte: temos ótimos itens na loja.",
+   "x": 122.16,
+   "z": -26.08,
+   "y": -45.0,
+   "rot": -3.142
+  },
+  {
+   "id": 30458,
+   "nome": "Poitan",
+   "titulo": "Blacksmith",
+   "papel": "ferreiro",
+   "modelo": "npc_altran",
+   "alt": 1.68,
+   "fala": "Bem-vindo, viajante! Sou o ferreiro Poitan, ao seu dispor.<br><br>Por sorte, acabei de dar os últimos retoques na minha oficina e ela já está aberta. Você é o meu primeiro cliente! O que posso fazer por você neste belo dia?",
+   "x": 142.72,
+   "z": -150.32,
+   "y": -43.36,
+   "rot": -1.257
+  }
+ ]
+}

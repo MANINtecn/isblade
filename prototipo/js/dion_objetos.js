@@ -11,6 +11,7 @@ window.DionObjetos = (function(){
       var m = new THREE.Mesh(colunaCidade.geometry, colunaCidade.material); m.position.set(o.x, o.y, o.z); m.renderOrder = 5; m.name = 'FEIXE_DION'; colunaCidade.parent.add(m);
       vivos[o.uid] = { m: m, tipo: o.tipo }; ligaAnim();
     } else if(/^npc_/.test(o.tipo)){
+      if(window.DionNpcs && DionNpcs.ativo && DionNpcs.substitui[o.tipo.slice(4)]){ vivos[o.uid] = { tipo: o.tipo, oculto: true }; return true; }      /* [dion-nativos 03/12] o nativo de Dion faz o servico (Trisha, Poitan, Holvas/Aldo, Traders) */
       var h = L2Npcs.criar(o.tipo.slice(4), o.x, o.y, o.z, o.rot || 0); if(!h) return false; vivos[o.uid] = { npc: h, tipo: o.tipo };
     }
     return true;

@@ -51,8 +51,13 @@ NPCS = [
         'altura': 1.40,
         'giro': 0.0,
         'out': 'npc_mammon.glb'
-    }
+    },
+    # [dion 03/12/2026] NPCs nativos de Dion (fase 1): os modelos que ainda nao tinham GLB
+    {'id': 'casey', 'mesh': 'a_traderB_MHuman_m00', 'anim': 'a_traderB_MHuman_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_traderB_MHuman.glb'},
+    {'id': 'sonia', 'mesh': 'a_traderA_FHuman_m00', 'anim': 'a_traderA_FHuman_anim', 'altura': 1.75, 'giro': 0.0, 'out': 'npc_traderA_FHuman.glb'},
+    {'id': 'lara', 'mesh': 'a_traderB_FHuman_m00', 'anim': 'a_traderB_FHuman_anim', 'altura': 1.75, 'giro': 0.0, 'out': 'npc_traderB_FHuman.glb'},
 ]
+if sys.argv[1:]: NPCS = [n for n in NPCS if n['id'] in sys.argv[1:]]      # so os pedidos (ex.: python exportar_todos_npcs.py casey sonia lara)
 
 for npc in NPCS:
     print(f"=== Processando {npc['id']} ({npc['mesh']}) ===")

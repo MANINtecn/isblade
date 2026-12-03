@@ -1223,6 +1223,22 @@
     list: function(){ return npcs; },
     perto: function(){ return !!currentNPCNear && !activeDialog; },      /* [Claude] NPC perto com o aviso de falar (a cidade nao esconde o aviso; o botao do celular vira FALAR) */
     /* [dion] 22/11/2026: o GM coloca cada NPC onde quiser (F10 > Mobs / Bosses > NPCs e objetos): criar('clarissa'|'altran'|'mammon'|'wilford'|'galladucci', x, y, z, rotY) -> objeto; remover(objeto) */
+    /* [dion-nativos 03/12/2026] NPC nativo de Dion (data/npcs_dion.json, js/dion_npcs.js): nome, título e fala do L2; a função usa o sistema que já existe
+       (gk = teleporte da Clarissa, ferreiro = forja do Altran, armazem = armazém do Wilford, loja = loja do Galladucci). n = {nome, titulo, papel, fala, modelo, alt, x, y, z, rot} (mundo). */
+    criarNativo: function(n){
+      if(!SCENE_REF || !LOADER_REF || !n) return null;
+      var nome = n.nome, ops = [];
+      if(n.papel === 'gk') ops.push({ label: 'Teleporte', action: function(renderSub){ GK_DATA.options[0].action(function(h){ renderSub(h.split('Clarissa').join(nome)); }); } });
+      else if(n.papel === 'ferreiro') ops.push({ label: 'Forja (encantar equipamento)', action: function(){ closeDialog(); if(window.Loja) Loja.abrir('altran', nome); } });
+      else if(n.papel === 'armazem') ops.push({ label: 'Armazém (depositar / retirar)', action: function(){ closeDialog(); if(window.Loja) Loja.abrir('wilford', nome); } });
+      else if(n.papel === 'loja') ops.push({ label: 'Comprar', action: function(){ closeDialog(); if(window.Loja) Loja.abrir('galladucci', nome); } }, { label: 'Vender', action: function(){ closeDialog(); if(window.Loja) Loja.abrir('galladucci', nome, 'vender'); } });
+      ops.push({ label: 'Sair', action: function(){ closeDialog(); } });
+      var data = { id: 'dion_' + n.id, name: nome, subTitle: n.titulo, greeting: n.fala, options: ops };
+      var cores = { gk: '#00d5ff', ferreiro: '#ff9d42', armazem: '#38bdf8', loja: '#4ade80' };
+      loadNpc(SCENE_REF, LOADER_REF, { data: data, modelPath: 'assets/personagens/' + n.modelo + '.glb', x: n.x, y: n.y, z: n.z, rotY: n.rot, targetH: n.alt, nameY: n.alt + 0.38,
+        nameScaleX: 2.4, nameScaleY: 0.56, subColor: cores[n.papel] || '#c8c0b0', nameColor: '#f5c451', fallbackColor: 0x6b5a40 });
+      return npcs[npcs.length - 1];
+    },
     tipos: ['clarissa', 'altran', 'mammon', 'wilford', 'galladucci'],
     criar: function(tipo, x, y, z, rotY){
       if(!SCENE_REF || !LOADER_REF || !DEFS[tipo]) return null;
