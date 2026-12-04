@@ -14,7 +14,8 @@ for _ in range(n):
     sid = struct.unpack_from('<I', g, o)[0]; o += 32; _, o = us(o); _, o = us(o); ic, o = us(o); o += 24; ICO[sid] = ic
 falta = set()
 for f in glob.glob(os.path.join(PROTO, 'data', 'armas', '*.json')):
-    for s in json.load(open(f, encoding='utf8')).get('skills', []):
+    J = json.load(open(f, encoding='utf8'))
+    for s in J.get('skills', []) + J.get('passivas', []):      # [05/12/2026] passivas tambem (janela Skills & Magic)
         if s.get('iconPng') and not os.path.exists(os.path.join(SAIDA, s['iconPng'] + '.png')): falta.add(int(s['iconPng'][5:]))
 for sid in sorted(falta):
     obj = ICO.get(sid, '').split('.')[-1]

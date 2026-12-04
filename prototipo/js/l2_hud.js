@@ -44,7 +44,7 @@ export const L2Hud = {
       document.body.appendChild(el);
       var st = document.createElement('style');
       st.textContent = '#l2-buff-wnd .bf{position:relative;width:24px;height:24px;border:1px solid #5d5240;background:#111 center/24px 24px no-repeat;box-shadow:0 1px 3px #000}' +
-        '#l2-buff-wnd .bf.fim{animation:l2bfpisca .5s steps(2) infinite}@keyframes l2bfpisca{50%{opacity:.25}}' +
+        '#l2-buff-wnd .bf.deb{border-color:#c0302a}' + '#l2-buff-wnd .bf.fim{animation:l2bfpisca .5s steps(2) infinite}@keyframes l2bfpisca{50%{opacity:.25}}' +
         '#l2-buff-wnd .bf i{position:absolute;left:0;right:0;bottom:-1px;font:bold 8px Tahoma,Arial;color:#fff;text-align:center;text-shadow:0 0 2px #000,0 0 2px #000;font-style:normal}';
       document.head.appendChild(st);
     }
@@ -59,7 +59,7 @@ export const L2Hud = {
       var b = m[ks[i]]; if (!b || b.ate <= now) continue;
       var r = Math.max(0, Math.ceil(b.ate - now)), tx = r >= 60 ? Math.ceil(r / 60) + 'm' : r + 's';
       var ic = b.id ? 'assets/icones/skills/skill' + b.id + '.png?v=1' : '';
-      h.push('<div class="bf' + (r <= 10 ? ' fim' : '') + '" title="' + String(b.n || 'Buff').replace(/"/g, '') + ' (' + (r >= 60 ? Math.floor(r / 60) + ' min ' + (r % 60) + ' s' : r + ' s') + ')" style="' + (ic ? "background-image:url('" + ic + "')" : '') + '"><i>' + tx + '</i></div>');
+      h.push('<div class="bf' + (r <= 10 ? ' fim' : '') + (b.deb ? ' deb' : '') + '" title="' + String(b.n || 'Buff').replace(/"/g, '') + ' (' + (r >= 60 ? Math.floor(r / 60) + ' min ' + (r % 60) + ' s' : r + ' s') + ')" style="' + (ic ? "background-image:url('" + ic + "')" : '') + '"><i>' + tx + '</i></div>');
     }
     var html = h.join(''); if (el._h !== html) { el.innerHTML = html; el._h = html; }
     el.style.display = h.length ? 'flex' : 'none';
@@ -211,7 +211,7 @@ export const L2Hud = {
 
     // Botões do MenuWnd
     var bStatus = document.getElementById('l2BtnStatus');
-    if (bStatus) bStatus.onclick = function() { if (window.Status && Status.toggle) Status.toggle(); };
+    if (bStatus) bStatus.onclick = function() { if (window.abreStatusL2) window.abreStatusL2(); else if (window.Status && Status.toggle) Status.toggle(); };
     var bSkill = document.getElementById('l2BtnSkill');
     if (bSkill) bSkill.onclick = function() {
       if (typeof window.toggleSk === 'function') window.toggleSk();
@@ -382,7 +382,7 @@ export const L2Hud = {
       if (kLow === 'c') {
         e.preventDefault();
         e.stopImmediatePropagation();
-        if (window.Status && Status.toggle) Status.toggle();
+        if (window.abreStatusL2) window.abreStatusL2(); else if (window.Status && Status.toggle) Status.toggle();
         return;
       }
       if (kLow === 'x') {

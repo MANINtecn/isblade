@@ -487,5 +487,307 @@
         ]
       }
     }
+  ],
+  "passivas": [
+    {
+      "id": 134,
+      "name": "Toughness",
+      "iconPng": "skill134",
+      "desc": "Toughness",
+      "unlock": 1,
+      "niveis": [
+        [
+          1,
+          1,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 194,
+      "name": "Lucky",
+      "iconPng": "skill194",
+      "desc": "Lucky",
+      "unlock": 1,
+      "niveis": [
+        [
+          1,
+          1,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 1320,
+      "name": "Create Common Item",
+      "iconPng": "skill1320",
+      "desc": "Create Common Item",
+      "unlock": 1,
+      "niveis": [
+        [
+          1,
+          1,
+          []
+        ],
+        [
+          20,
+          2,
+          []
+        ],
+        [
+          28,
+          3,
+          []
+        ],
+        [
+          36,
+          4,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 141,
+      "name": "Weapon Mastery",
+      "iconPng": "skill141",
+      "desc": "Weapon Mastery",
+      "unlock": 5,
+      "niveis": [
+        [
+          5,
+          1,
+          [
+            [
+              "pAtk",
+              "mul",
+              1.085,
+              null,
+              null
+            ],
+            [
+              "pAtk",
+              "add",
+              2.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          10,
+          2,
+          [
+            [
+              "pAtk",
+              "mul",
+              1.085,
+              null,
+              null
+            ],
+            [
+              "pAtk",
+              "add",
+              3.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          15,
+          3,
+          [
+            [
+              "pAtk",
+              "mul",
+              1.085,
+              null,
+              null
+            ],
+            [
+              "pAtk",
+              "add",
+              4.0,
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 142,
+      "name": "Armor Mastery",
+      "iconPng": "skill142",
+      "desc": "Armor Mastery",
+      "unlock": 5,
+      "niveis": [
+        [
+          5,
+          1,
+          [
+            [
+              "pDef",
+              "add",
+              9.0,
+              null,
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              0.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          10,
+          2,
+          [
+            [
+              "pDef",
+              "add",
+              11.0,
+              null,
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              0.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          10,
+          3,
+          [
+            [
+              "pDef",
+              "add",
+              12.0,
+              null,
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              0.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          15,
+          4,
+          [
+            [
+              "pDef",
+              "add",
+              13.0,
+              null,
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              3.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          15,
+          5,
+          [
+            [
+              "pDef",
+              "add",
+              14.0,
+              null,
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              3.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 294,
+      "name": "Shadow Sense",
+      "iconPng": "skill294",
+      "desc": "Shadow Sense",
+      "unlock": 15,
+      "niveis": [
+        [
+          15,
+          1,
+          [
+            [
+              "accCombat",
+              "add",
+              3.0,
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 295,
+      "name": "Iron Body",
+      "iconPng": "skill295",
+      "desc": "Iron Body",
+      "unlock": 15,
+      "niveis": [
+        [
+          15,
+          1,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 239,
+      "name": "Expertise S",
+      "iconPng": "skill239",
+      "desc": "Expertise S",
+      "unlock": 20,
+      "niveis": [
+        [
+          20,
+          1,
+          []
+        ],
+        [
+          40,
+          2,
+          []
+        ]
+      ]
+    }
   ]
 }

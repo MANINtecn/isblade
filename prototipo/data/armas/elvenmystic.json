@@ -703,5 +703,347 @@
         ]
       }
     }
+  ],
+  "passivas": [
+    {
+      "id": 118,
+      "name": "Magician's Movement",
+      "iconPng": "skill118",
+      "desc": "Magician's Movement",
+      "unlock": 1,
+      "niveis": [
+        [
+          1,
+          1,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 163,
+      "name": "Spellcraft",
+      "iconPng": "skill163",
+      "desc": "Spellcraft",
+      "unlock": 1,
+      "niveis": [
+        [
+          1,
+          1,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 194,
+      "name": "Lucky",
+      "iconPng": "skill194",
+      "desc": "Lucky",
+      "unlock": 1,
+      "niveis": [
+        [
+          1,
+          1,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 214,
+      "name": "Mana Recovery",
+      "iconPng": "skill214",
+      "desc": "Mana Recovery",
+      "unlock": 1,
+      "niveis": [
+        [
+          1,
+          1,
+          [
+            [
+              "regMp",
+              "mul",
+              1.2,
+              [
+                "MAGIC"
+              ],
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 1320,
+      "name": "Create Common Item",
+      "iconPng": "skill1320",
+      "desc": "Create Common Item",
+      "unlock": 1,
+      "niveis": [
+        [
+          1,
+          1,
+          []
+        ],
+        [
+          20,
+          2,
+          []
+        ],
+        [
+          28,
+          3,
+          []
+        ],
+        [
+          36,
+          4,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 146,
+      "name": "Anti Magic",
+      "iconPng": "skill146",
+      "desc": "Anti Magic",
+      "unlock": 7,
+      "niveis": [
+        [
+          7,
+          1,
+          [
+            [
+              "mDef",
+              "add",
+              10.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          7,
+          2,
+          [
+            [
+              "mDef",
+              "add",
+              12.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          14,
+          3,
+          [
+            [
+              "mDef",
+              "add",
+              14.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          14,
+          4,
+          [
+            [
+              "mDef",
+              "add",
+              16.0,
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 244,
+      "name": "Armor Mastery",
+      "iconPng": "skill244",
+      "desc": "Armor Mastery",
+      "unlock": 7,
+      "niveis": [
+        [
+          7,
+          1,
+          [
+            [
+              "pDef",
+              "add",
+              6.7,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          14,
+          2,
+          [
+            [
+              "pDef",
+              "add",
+              8.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          14,
+          3,
+          [
+            [
+              "pDef",
+              "add",
+              9.2,
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 249,
+      "name": "Weapon Mastery",
+      "iconPng": "skill249",
+      "desc": "Weapon Mastery",
+      "unlock": 7,
+      "niveis": [
+        [
+          7,
+          1,
+          [
+            [
+              "pAtk",
+              "add",
+              1.5,
+              null,
+              null
+            ],
+            [
+              "mAtk",
+              "add",
+              1.9,
+              null,
+              null
+            ],
+            [
+              "pAtk",
+              "mul",
+              1.45,
+              null,
+              null
+            ],
+            [
+              "mAtk",
+              "mul",
+              1.17,
+              null,
+              null
+            ],
+            [
+              "mAtkSpd",
+              "mul",
+              0.7,
+              [
+                "BOW",
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "accCombat",
+              "add",
+              -9.0,
+              [
+                "BOW",
+                "POLE"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          14,
+          2,
+          [
+            [
+              "pAtk",
+              "add",
+              2.8,
+              null,
+              null
+            ],
+            [
+              "mAtk",
+              "add",
+              3.5,
+              null,
+              null
+            ],
+            [
+              "pAtk",
+              "mul",
+              1.45,
+              null,
+              null
+            ],
+            [
+              "mAtk",
+              "mul",
+              1.17,
+              null,
+              null
+            ],
+            [
+              "mAtkSpd",
+              "mul",
+              0.7,
+              [
+                "BOW",
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "accCombat",
+              "add",
+              -9.0,
+              [
+                "BOW",
+                "POLE"
+              ],
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 239,
+      "name": "Expertise S",
+      "iconPng": "skill239",
+      "desc": "Expertise S",
+      "unlock": 20,
+      "niveis": [
+        [
+          20,
+          1,
+          []
+        ],
+        [
+          40,
+          2,
+          []
+        ]
+      ]
+    }
   ]
 }

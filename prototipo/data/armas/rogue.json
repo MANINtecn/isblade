@@ -629,5 +629,1110 @@
       "som": "au_mag",
       "desc": "Stunning Shot"
     }
+  ],
+  "passivas": [
+    {
+      "id": 194,
+      "name": "Lucky",
+      "iconPng": "skill194",
+      "desc": "Lucky",
+      "unlock": 1,
+      "niveis": [
+        [
+          1,
+          1,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 1320,
+      "name": "Create Common Item",
+      "iconPng": "skill1320",
+      "desc": "Create Common Item",
+      "unlock": 1,
+      "niveis": [
+        [
+          1,
+          1,
+          []
+        ],
+        [
+          20,
+          2,
+          []
+        ],
+        [
+          28,
+          3,
+          []
+        ],
+        [
+          36,
+          4,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 141,
+      "name": "Weapon Mastery",
+      "iconPng": "skill141",
+      "desc": "Weapon Mastery",
+      "unlock": 5,
+      "niveis": [
+        [
+          5,
+          1,
+          [
+            [
+              "pAtk",
+              "mul",
+              1.085,
+              null,
+              null
+            ],
+            [
+              "pAtk",
+              "add",
+              2.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          10,
+          2,
+          [
+            [
+              "pAtk",
+              "mul",
+              1.085,
+              null,
+              null
+            ],
+            [
+              "pAtk",
+              "add",
+              3.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          15,
+          3,
+          [
+            [
+              "pAtk",
+              "mul",
+              1.085,
+              null,
+              null
+            ],
+            [
+              "pAtk",
+              "add",
+              4.0,
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 142,
+      "name": "Armor Mastery",
+      "iconPng": "skill142",
+      "desc": "Armor Mastery",
+      "unlock": 5,
+      "niveis": [
+        [
+          5,
+          1,
+          [
+            [
+              "pDef",
+              "add",
+              9.0,
+              null,
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              0.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          10,
+          2,
+          [
+            [
+              "pDef",
+              "add",
+              11.0,
+              null,
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              0.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          10,
+          3,
+          [
+            [
+              "pDef",
+              "add",
+              12.0,
+              null,
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              0.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          15,
+          4,
+          [
+            [
+              "pDef",
+              "add",
+              13.0,
+              null,
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              3.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          15,
+          5,
+          [
+            [
+              "pDef",
+              "add",
+              14.0,
+              null,
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              3.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 113,
+      "name": "Long Shot",
+      "iconPng": "skill113",
+      "desc": "Long Shot",
+      "unlock": 20,
+      "niveis": [
+        [
+          20,
+          1,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 173,
+      "name": "Acrobatics",
+      "iconPng": "skill173",
+      "desc": "Acrobatics",
+      "unlock": 20,
+      "niveis": [
+        [
+          20,
+          1,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 195,
+      "name": "Boost Breath",
+      "iconPng": "skill195",
+      "desc": "Boost Breath",
+      "unlock": 20,
+      "niveis": [
+        [
+          20,
+          1,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 208,
+      "name": "Bow Mastery",
+      "iconPng": "skill208",
+      "desc": "Bow Mastery",
+      "unlock": 20,
+      "niveis": [
+        [
+          20,
+          1,
+          [
+            [
+              "pAtk",
+              "add",
+              10.3,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          20,
+          2,
+          [
+            [
+              "pAtk",
+              "add",
+              11.4,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          20,
+          3,
+          [
+            [
+              "pAtk",
+              "add",
+              27.6,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          24,
+          4,
+          [
+            [
+              "pAtk",
+              "add",
+              32.8,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          24,
+          5,
+          [
+            [
+              "pAtk",
+              "add",
+              35.6,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          24,
+          6,
+          [
+            [
+              "pAtk",
+              "add",
+              38.6,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          28,
+          7,
+          [
+            [
+              "pAtk",
+              "add",
+              45.2,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          28,
+          8,
+          [
+            [
+              "pAtk",
+              "add",
+              48.9,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          28,
+          9,
+          [
+            [
+              "pAtk",
+              "add",
+              52.7,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          32,
+          10,
+          [
+            [
+              "pAtk",
+              "add",
+              61.1,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          32,
+          11,
+          [
+            [
+              "pAtk",
+              "add",
+              65.6,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          32,
+          12,
+          [
+            [
+              "pAtk",
+              "add",
+              70.4,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          36,
+          13,
+          [
+            [
+              "pAtk",
+              "add",
+              80.9,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          36,
+          14,
+          [
+            [
+              "pAtk",
+              "add",
+              86.5,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          36,
+          15,
+          [
+            [
+              "pAtk",
+              "add",
+              92.4,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 209,
+      "name": "Dagger Mastery",
+      "iconPng": "skill209",
+      "desc": "Dagger Mastery",
+      "unlock": 20,
+      "niveis": [
+        [
+          20,
+          1,
+          [
+            [
+              "pAtk",
+              "add",
+              3.6,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          24,
+          2,
+          [
+            [
+              "pAtk",
+              "add",
+              6.0,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          28,
+          3,
+          [
+            [
+              "pAtk",
+              "add",
+              7.4,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          28,
+          4,
+          [
+            [
+              "pAtk",
+              "add",
+              9.0,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          32,
+          5,
+          [
+            [
+              "pAtk",
+              "add",
+              10.8,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          32,
+          6,
+          [
+            [
+              "pAtk",
+              "add",
+              12.8,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          36,
+          7,
+          [
+            [
+              "pAtk",
+              "add",
+              15.1,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          36,
+          8,
+          [
+            [
+              "pAtk",
+              "add",
+              17.6,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 233,
+      "name": "Light Armor Mastery",
+      "iconPng": "skill233",
+      "desc": "Light Armor Mastery",
+      "unlock": 20,
+      "niveis": [
+        [
+          20,
+          1,
+          [
+            [
+              "pDef",
+              "add",
+              1.3,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              4.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          20,
+          2,
+          [
+            [
+              "pDef",
+              "add",
+              2.2,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              4.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          24,
+          3,
+          [
+            [
+              "pDef",
+              "add",
+              3.2,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              6.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          24,
+          4,
+          [
+            [
+              "pDef",
+              "add",
+              4.2,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              6.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          28,
+          5,
+          [
+            [
+              "pDef",
+              "add",
+              5.3,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          28,
+          6,
+          [
+            [
+              "pDef",
+              "add",
+              6.8,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          32,
+          7,
+          [
+            [
+              "pDef",
+              "add",
+              8.4,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          32,
+          8,
+          [
+            [
+              "pDef",
+              "add",
+              10.1,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          36,
+          9,
+          [
+            [
+              "pDef",
+              "add",
+              11.9,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          36,
+          10,
+          [
+            [
+              "pDef",
+              "add",
+              13.7,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 239,
+      "name": "Expertise S",
+      "iconPng": "skill239",
+      "desc": "Expertise S",
+      "unlock": 20,
+      "niveis": [
+        [
+          20,
+          1,
+          []
+        ],
+        [
+          40,
+          2,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 148,
+      "name": "Vital Force",
+      "iconPng": "skill148",
+      "desc": "Vital Force",
+      "unlock": 24,
+      "niveis": [
+        [
+          24,
+          1,
+          [
+            [
+              "regHp",
+              "add",
+              1.9,
+              null,
+              null
+            ],
+            [
+              "regMp",
+              "add",
+              0.9,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          32,
+          2,
+          [
+            [
+              "regHp",
+              "add",
+              2.7,
+              null,
+              null
+            ],
+            [
+              "regMp",
+              "add",
+              1.1,
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 193,
+      "name": "Critical Power",
+      "iconPng": "skill193",
+      "desc": "Critical Power",
+      "unlock": 24,
+      "niveis": [
+        [
+          24,
+          1,
+          []
+        ],
+        [
+          32,
+          2,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 198,
+      "name": "Boost Evasion",
+      "iconPng": "skill198",
+      "desc": "Boost Evasion",
+      "unlock": 24,
+      "niveis": [
+        [
+          24,
+          1,
+          [
+            [
+              "rEvas",
+              "add",
+              2.0,
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 137,
+      "name": "Critical Chance",
+      "iconPng": "skill137",
+      "desc": "Critical Chance",
+      "unlock": 28,
+      "niveis": [
+        [
+          28,
+          1,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 169,
+      "name": "Quick Step",
+      "iconPng": "skill169",
+      "desc": "Quick Step",
+      "unlock": 28,
+      "niveis": [
+        [
+          28,
+          1,
+          [
+            [
+              "runSpd",
+              "add",
+              7.0,
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 225,
+      "name": "Acrobatic Move",
+      "iconPng": "skill225",
+      "desc": "Acrobatic Move",
+      "unlock": 28,
+      "niveis": [
+        [
+          28,
+          1,
+          [
+            [
+              "rEvas",
+              "add",
+              4.0,
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 168,
+      "name": "Boost Attack Speed",
+      "iconPng": "skill168",
+      "desc": "Boost Attack Speed",
+      "unlock": 36,
+      "niveis": [
+        [
+          36,
+          1,
+          [
+            [
+              "pAtkSpd",
+              "mul",
+              1.05,
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 171,
+      "name": "Esprit",
+      "iconPng": "skill171",
+      "desc": "Esprit",
+      "unlock": 36,
+      "niveis": [
+        [
+          36,
+          1,
+          [
+            [
+              "regHp",
+              "add",
+              2.5,
+              null,
+              null
+            ],
+            [
+              "regMp",
+              "add",
+              1.8,
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    }
   ]
 }

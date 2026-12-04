@@ -29,11 +29,22 @@
     '#stp .r{color:' + ROT + ';}',
     '#stp .v{color:' + VAL + ';}',
     '#stp .bar{position:absolute;height:12px;background-repeat:repeat-x;background-size:8px 12px;}',
+    '#stp .ms{position:absolute;left:0;top:65px;width:256px;height:335px;background:url("' + T + 'skill_back.png") no-repeat 0 0 / 256px 512px;}',
+    '#stp .ms .tab{position:absolute;top:8px;width:94px;height:23px;border:0;padding:0;cursor:pointer;font:11px Tahoma,Arial,sans-serif;color:#b4b4b4;background:url("' + T + 'skill_tab2.png") no-repeat 0 0 / 128px 32px;}',
+    '#stp .ms .tab.on{color:#f0e2bd;background-image:url("' + T + 'skill_tab1.png");}',
+    '#stp .ms .tab:not(.on):hover{background-image:url("' + T + 'skill_tab2_over.png");}',
+    '#stp .ms .gr{position:absolute;left:9px;top:40px;width:239px;height:280px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;}',
+    '#stp .ms .ic{position:absolute;width:32px;height:32px;background:#000 center/32px 32px no-repeat;cursor:pointer;}',
+    '#stp .ms .ic.tr{filter:grayscale(1) brightness(.55);cursor:default;}',
+    '#stp .ms .ic.sel{outline:1px solid #f5c451;}',
+    '#stp .ms .ic b{position:absolute;right:0;bottom:-1px;font:bold 9px Tahoma,Arial;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000;}',
+    '#stp .ms .vz{position:absolute;left:0;top:120px;width:239px;text-align:center;color:#8a8a8a;}',
     '#stp .bt{position:absolute;width:85px;height:12px;line-height:12px;text-align:center;color:' + CLARO + ';text-shadow:0 1px 1px #000;}'
   ].join('\n');
 
   /* abas do MainWnd (xdat: MainTabCtrl -> DetailStatusWnd, MagicSkillWnd, ActionWnd, ClanWnd, QuestTreeWnd; dica = sysstring 194/196/197/895/198) */
-  var ABAS = [ ['Status (Alt+T)', null], ['Skills & Magic (Alt+K)', function(){ if(typeof window.toggleSk === 'function'){ Status.toggle(false); window.toggleSk(true); } }],
+  var abaI = 0, skAba = 'a';      /* [skills 05/12/2026] aba da MainWnd (0 = DetailStatusWnd, 1 = MagicSkillWnd) e aba de dentro (a = Active, p = Passive) */
+  var ABAS = [ ['Status (Alt+T)', function(){ abaI = 0; render(); }], ['Skills & Magic (Alt+K)', function(){ if(typeof window.__skJanela !== 'function' && typeof window.toggleSk === 'function'){ Status.toggle(false); window.toggleSk(true); return; } abaI = 1; render(); }],      /* arena: segue a janela antiga */
     ['Actions (Alt+C)', null], ['Clan Action (Alt+N)', null], ['Quests (Alt+U)', null] ];
 
   function css(){ var s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s); }
@@ -62,10 +73,13 @@
       var b = ev.target.closest && ev.target.closest('[data-a]'); if(!b) return; ev.stopPropagation();
       var a = b.getAttribute('data-a');
       if(a === 'x') return Status.toggle(false);
-      if(a === 'aba'){ var f = ABAS[+b.getAttribute('data-i')][1]; if(f) f(); }
+      if(a === 'aba'){ var f = ABAS[+b.getAttribute('data-i')][1]; if(f){ el._skH = null; f(); } }
+      if(a === 'ska' || a === 'skp'){ skAba = a === 'ska' ? 'a' : 'p'; el._skH = null; render(); }
+      if(a === 'ic' && skAba === 'a' && !b.classList.contains('tr') && typeof window.__skParaBarra === 'function'){ var on = b.classList.contains('sel'); [].forEach.call(el.querySelectorAll('.ic.sel'), function(q){ q.classList.remove('sel'); }); window.__skParaBarra(on ? -1 : +b.getAttribute('data-i')); if(!on) b.classList.add('sel'); }
     });
     el.addEventListener('mouseover', function(ev){ var b = ev.target.closest && ev.target.closest('.aba'); if(b && !b.classList.contains('on')) b.style.backgroundImage = 'url("' + T + 'mainwndtabbtn' + (+b.getAttribute('data-i') + 1) + '_over.png")'; });
     el.addEventListener('mouseout', function(ev){ var b = ev.target.closest && ev.target.closest('.aba'); if(b) b.style.backgroundImage = 'url("' + T + 'MainWndTabBtn' + (+b.getAttribute('data-i') + 1) + (b.classList.contains('on') ? 'On' : '') + '.png")'; });
+    el.addEventListener('dragstart', function(ev){ var b = ev.target.closest && ev.target.closest('.ic'); if(!b || typeof window.__skPayload !== 'function') return; var pl = window.__skPayload(+b.getAttribute('data-i')); if(!pl){ ev.preventDefault(); return; } window._selectedSkillToPlace = pl; ev.dataTransfer.setData('text/plain', JSON.stringify(pl)); ev.dataTransfer.setData('application/json', JSON.stringify(pl)); });
     if(window.L2Drag && L2Drag.makeDraggable) L2Drag.makeDraggable(el, { id: 'stp', storageKey: 'isblade.pos_l2_stp', width: 256, height: 401, defaultPos: { x: 20, y: 80 },
       canDrag: function(e){ return !!(e.target && e.target.closest && e.target.closest('.tb') && !e.target.closest('button')); } });
   }
@@ -76,6 +90,7 @@
 
   function render(){
     if(!el || !P) return;
+    if(abaI === 1) return renderSk();
     var s = S(), n = (typeof window.natComBuffL2 === 'function' ? window.natComBuffL2(s.nat || {}) : s.nat) || {}, at = n.atr || {}, c = (P.classes || {})[s.classe] || {};
     var nome = s.nome || (function(){ try { return localStorage.getItem('isblade.player_name'); } catch(e){ return ''; } })() || 'Ikarus';
     var hp = Math.max(0, Math.round(s.php !== undefined ? s.php : (s.pmax || 0))), hpM = Math.round(s.pmax || n.hp || 0);
@@ -124,6 +139,23 @@
     el.innerHTML = h.join('');
   }
 
+  /* [skills 05/12/2026] MagicSkillWnd do L2 (xdat: 256x335 em y=65 da MainWnd, fundo SkillWnd.skill_back, TabCtrl 12,8, grade ItemWindow 239x280 em 9,40:
+     6 colunas de 32 px, passo 37 x 35). Ativas = skills aprendidas (arrastar para a barra ou clicar e tocar no slot); Passivas = passivas do aCis da classe. */
+  function renderSk(){
+    var D = typeof window.__skJanela === 'function' ? window.__skJanela() : { ativas: [], passivas: [] }, L = skAba === 'a' ? D.ativas : D.passivas, h = [];
+    h.push('<div class="tb"><b>Skills &amp; Magic</b><button type="button" class="x" data-a="x" title="Fechar (Esc)"></button></div><div class="abas">');
+    ABAS.forEach(function(a, i){ h.push('<button type="button" class="aba' + (i === 1 ? ' on' : '') + '" data-a="aba" data-i="' + i + '" title="' + esc(a[0]) + '" style="left:' + (12 + i * 45) + 'px;background-image:url(\'' + T + 'MainWndTabBtn' + (i + 1) + (i === 1 ? 'On' : '') + '.png\');' + (a[1] ? '' : 'opacity:.55;cursor:default;') + '"></button>'); });
+    h.push('</div><div class="ms">',
+      '<button type="button" class="tab' + (skAba === 'a' ? ' on' : '') + '" data-a="ska" style="left:12px">Active Skills</button>',
+      '<button type="button" class="tab' + (skAba === 'p' ? ' on' : '') + '" data-a="skp" style="left:107px">Passive Skills</button><div class="gr">');
+    L.forEach(function(k, j){
+      var x = 1 + (j % 6) * 37, y = 1 + Math.floor(j / 6) * 35, dica = k.name + ' (Lv ' + k.lv + ')' + (k.trava ? ' — travada: ' + k.trava : '') + (k.desc ? '\n' + k.desc : '');
+      h.push('<div class="ic' + (k.trava ? ' tr' : '') + '" data-a="ic" data-i="' + (k.i == null ? -1 : k.i) + '"' + (skAba === 'a' && !k.trava ? ' draggable="true"' : '') + ' title="' + esc(dica) + '" style="left:' + x + 'px;top:' + y + 'px;background-image:url(\'' + esc(k.ico) + '\')"><b>' + k.lv + '</b></div>');
+    });
+    if(!L.length) h.push('<div class="vz">' + (skAba === 'a' ? 'Nenhuma skill aprendida.' : 'Nenhuma passiva aprendida.') + '</div>');
+    h.push('</div></div>');
+    var html = h.join(''); if(el._skH !== html){ el.innerHTML = html; el._skH = html; }
+  }
   var timer = null;
   window.Status = {
     toggle: function(f){
@@ -143,6 +175,7 @@
     abrir: function(){ Status.toggle(true); },
     fechar: function(){ Status.toggle(false); },
     refresh: function(){ if(aberto) render(); },
-    isOpen: function(){ return aberto; }
+    isOpen: function(){ return aberto; },
+    aba: function(i){ return i === undefined ? abaI : (abaI = i, el && (el._skH = null), aberto && render()); }
   };
 })();
