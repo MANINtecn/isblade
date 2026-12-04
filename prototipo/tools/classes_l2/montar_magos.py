@@ -28,12 +28,12 @@ def bonus(sk, stat, nivel):      # buff do L2: <mul stat="pDef" val="1.15"/> ou 
     v = m.group(1)
     if v.startswith('#'): L = sk['tab'].get(v[1:]); v = L[min(nivel, len(L)) - 1] if L else '1'
     return round(float(v) - 1, 3)
-def arvore(arq, classes):      # arq pode ser varios arquivos separados por virgula (fighter base = todas as racas)
-    t = ''.join(open(os.path.join(ACIS, 'classes', q + '.xml'), encoding='utf8').read() for q in arq.split(',')); A = {}
+def arvore(arq, classes, cap=None):      # arq pode ser varios arquivos separados por virgula (fighter base = todas as racas); cap = nivel maximo das skills (padrao CAP; humanos 04/12: 75 na 2a profissao, 80 na 3a)
+    cap = cap or CAP; t = ''.join(open(os.path.join(ACIS, 'classes', q + '.xml'), encoding='utf8').read() for q in arq.split(',')); A = {}
     for nome, corpo in re.findall(r'<class><!-- (.*?) -->(.*?)</class>', t, re.S):
         if nome in classes:
             for i, l, ml in re.findall(r'skill id="(\d+)" lvl="(\d+)"[^>]*minLvl="(\d+)"', corpo):
-                if int(ml) <= CAP: A.setdefault(int(i), {})[int(l)] = int(ml)
+                if int(ml) <= cap: A.setdefault(int(i), {})[int(l)] = int(ml)
     return A
 
 def skill(A, sid, nome_pose, kind, extra):
@@ -148,12 +148,12 @@ def auto(sid):
     if tp == 'RESURRECT': return 'revive', {'fx': 'conjura', 'cores': 'cura', 'som': 'au_cura', 'desc': desc}
     return trava(tp or '?')
 
-def classe(cid, nome, arq, ramo, basico, kit, desc_classe, lista_sons, real=False, completar=False):
-    A = arvore(arq, ramo)
+def classe(cid, nome, arq, ramo, basico, kit, desc_classe, lista_sons, real=False, completar=False, cap=None):
+    A = arvore(arq, ramo, cap)
     completar = completar or cid in FINAIS      # classes finais: kit escolhido + o resto da arvore do L2
     if completar: lista_sons = list(lista_sons) + SOM_AUTO
     if basico: b = SK[basico['id']]; niv = A.get(basico['id']) or {1: 1}; tb = [[niv[l], round(val(b, 'power', l) or 0)] for l in sorted(niv)]
-    J = {'id': cid, 'name': nome, '_nota': '%s do L2 (classe teste ate o Nv %d, dono 28/11/2026). Gerado por tools/classes_l2/montar_magos.py com os numeros do aCis (%s). %s' % (nome, CAP, ' > '.join(ramo), desc_classe),
+    J = {'id': cid, 'name': nome, '_nota': '%s do L2 (classe teste ate o Nv %d, dono 28/11/2026). Gerado por tools/classes_l2/montar_magos.py com os numeros do aCis (%s). %s' % (nome, cap or CAP, ' > '.join(ramo), desc_classe),
          'mastery': {'xpHit': 1, 'xpSkill': 2, 'levels': [0, 30, 90, 180, 320, 520]}, 'variants': [],
          'basico': None if not basico else {'_nota': '%s do L2 vira o ataque padrao (3 golpes do combo).' % b['nome'], 'name': b['nome'], 'tipo': 'proj', 'dmg': 18, 'range': round(val(b, 'castRange') * K, 1), 'css': basico['css'], 'som': basico['som'],
                     'proj': {'speed': 18, 'width': 0.9, 'pierce': False, 'visual': basico['visual'], 'escala': 1.3}, 'fxl2': FXL2.get(basico['id']), 'l2': {'id': basico['id'], 'power': tb[-1][1], 'niveis': tb, 'reuse': val(b, 'reuseDelay')},
@@ -205,9 +205,9 @@ classe('bishop', 'Bishop', 'humanMystic', ['Human Mystic', 'Cleric', 'Bishop'],
    (1040, 'buff', {'fx': 'conjura', 'cores': 'cura', 'def': 0.15, 'css': '#a8d8ff', 'som': 'bp5', 'desc': 'Shield: +15% de defesa no aliado da mira (ate 12 m) ou em voce, por 20 min.'}),
    (1068, 'buff', {'fx': 'conjura', 'cores': 'cura', 'atk': 0.15, 'css': '#ffb08a', 'som': 'bp6', 'desc': 'Might: +15% de ataque no aliado da mira (ate 12 m) ou em voce, por 20 min.'}),
    (1016, 'revive', {'fx': 'conjura', 'cores': 'cura', 'css': '#fff6c8', 'som': 'bp7', 'desc': 'Ressuscita o aliado caido na mira (canaliza 2 s).'})],
-  'Healer: cura, buffs do L2 e ressurreicao.',
+  'Healer: cura, buffs do L2 e ressurreicao. No Nv 76: Cardinal.',
   [('bp_b', 'wind_strike_cast', 'wind_strike_explotion', None), ('bp1', 'heal_cast', 'heal_shot', None), ('bp2', 'greater_heal_cast', 'greater_heal_shot', None),
-   ('bp5', 'shield_cast', 'shield_shot', None), ('bp6', 'might_cast', 'might_shot', None), ('bp7', 'resurrection_cast', 'resurrection_shot', None)])
+   ('bp5', 'shield_cast', 'shield_shot', None), ('bp6', 'might_cast', 'might_shot', None), ('bp7', 'resurrection_cast', 'resurrection_shot', None)], cap=75)
 
 # ---- classes BASE (Nv 1-19, raca livre): o jogador escolhe Fighter ou Mystic na criacao e, no Nv 20, a classe final (dono 28/11/2026) ----
 classe('l2mystic', 'Mystic', 'humanMystic', ['Human Mystic'],
@@ -247,10 +247,10 @@ DRAIN = (70, 'proj', {'visual': 'sangue', 'speed': 17, 'css': '#ff5a6a', 'roubo'
 classe('paladin', 'Paladin', 'humanFighter', ['Human Fighter', 'Knight', 'Paladin'], None,
   [STUN, AGR, HATE, (45, 'cura', {'fx': 'conjura', 'cores': 'cura', 'css': '#9dff9a', 'som': 'bp1', 'desc': 'Divine Heal: cura voce.'}),
    (262, 'cura', {'fx': 'conjura', 'cores': 'cura', 'css': '#c8ff8a', 'som': 'bp2', 'desc': 'Holy Blessing: cura o aliado da mira (ate 18 m) ou voce.'}), MAJ, UD],
-  'Tank humano da luz: atordoa, segura o aggro e cura.', SONS_TANK)
+  'Tank humano da luz: atordoa, segura o aggro e cura. No Nv 76: Phoenix Knight.', SONS_TANK, cap=75)
 classe('darkavenger', 'Dark Avenger', 'humanFighter', ['Human Fighter', 'Knight', 'Dark Avenger'], None,
   [STUN, AGR, HATE, DRAIN, (45, 'cura', {'fx': 'conjura', 'cores': 'cura', 'css': '#9dff9a', 'som': 'bp1', 'desc': 'Divine Heal: cura voce.'}), MAJ, UD],
-  'Tank humano das trevas: atordoa, segura o aggro e rouba vida.', SONS_TANK)
+  'Tank humano das trevas: atordoa, segura o aggro e rouba vida. No Nv 76: Hell Knight.', SONS_TANK, cap=75)
 classe('templeknight', 'Temple Knight', 'elvenFighter', ['Elf Fighter', 'Elf Knight', 'Temple Knight'], None,
   [AGR, HATE, (58, 'cura', {'fx': 'conjura', 'cores': 'cura', 'css': '#9dff9a', 'som': 'bp1', 'desc': 'Elemental Heal: cura voce.'}),
    (91, 'buff', {'fx': 'conjura', 'cores': 'cura', 'css': '#a8d8ff', 'som': 'tk_wc', 'desc': 'Defense Aura: mais defesa em voce.'}), (77, 'buff', {'fx': 'conjura', 'cores': 'fogo', 'css': '#ffb08a', 'som': 'tk_wc', 'desc': 'Attack Aura: mais ataque em voce.'}),
@@ -267,7 +267,7 @@ classe('shillienknight', 'Shillien Knight', 'darkFighter', ['Dark Fighter', 'Pal
 # Todas as skills ativas da arvore, liberando no nivel real; o jogador as arrasta do livro (K) para a barra.
 WS = {'id': 1177, 'visual': 'wind', 'css': '#e8ffe0', 'som': 'bp_b'}; SOM_WS = [('bp_b', 'wind_strike_cast', 'wind_strike_explotion', None)]
 for cid, nome, arq, ramo, mago, desc_c in [
-    ('humanfighter', 'Human Fighter', 'humanFighter', ['Human Fighter'], False, 'Classe base humana de luta (Nv 1-19). No Nv 20: Knight.'),
+    ('humanfighter', 'Human Fighter', 'humanFighter', ['Human Fighter'], False, 'Classe base humana de luta (Nv 1-19). No Nv 20: Warrior, Knight ou Rogue.'),
     ('elvenfighter', 'Elven Fighter', 'elvenFighter', ['Elf Fighter'], False, 'Classe base elfa de luta (Nv 1-19). No Nv 20: Elf Knight.'),
     ('darkfighter', 'Dark Fighter', 'darkFighter', ['Dark Fighter'], False, 'Classe base dark elf de luta (Nv 1-19). No Nv 20: Palus Knight.'),
     ('humanmystic', 'Human Mystic', 'humanMystic', ['Human Mystic'], True, 'Classe base humana de magia (Nv 1-19). No Nv 20: Human Wizard ou Cleric.'),
@@ -276,15 +276,15 @@ for cid, nome, arq, ramo, mago, desc_c in [
     ('knight', 'Knight', 'humanFighter', ['Human Fighter', 'Knight'], False, '1a profissao (Nv 20-39). No Nv 40: Paladin ou Dark Avenger.'),
     ('elfknight', 'Elven Knight', 'elvenFighter', ['Elf Fighter', 'Elf Knight'], False, '1a profissao (Nv 20-39). No Nv 40: Temple Knight.'),
     ('palusknight', 'Palus Knight', 'darkFighter', ['Dark Fighter', 'Palus Knight'], False, '1a profissao (Nv 20-39). No Nv 40: Shillien Knight.'),
-    ('humanwizard', 'Human Wizard', 'humanMystic', ['Human Mystic', 'Human Wizard'], True, '1a profissao (Nv 20-39). No Nv 40: Sorcerer.'),
-    ('cleric', 'Cleric', 'humanMystic', ['Human Mystic', 'Cleric'], True, '1a profissao (Nv 20-39). No Nv 40: Bishop.'),
+    ('humanwizard', 'Human Wizard', 'humanMystic', ['Human Mystic', 'Human Wizard'], True, '1a profissao (Nv 20-39). No Nv 40: Sorcerer, Necromancer ou Warlock.'),
+    ('cleric', 'Cleric', 'humanMystic', ['Human Mystic', 'Cleric'], True, '1a profissao (Nv 20-39). No Nv 40: Bishop ou Prophet.'),
     ('elvenwizard', 'Elven Wizard', 'elvenMystic', ['Elven Mystic', 'Elven Wizard'], True, '1a profissao (Nv 20-39). No Nv 40: Spellsinger.'),
     ('darkwizard', 'Dark Wizard', 'darkMystic', ['Dark Mystic', 'Dark Wizard'], True, '1a profissao (Nv 20-39). No Nv 40: Spellhowler.')]:
     classe(cid, nome, arq, ramo, WS if mago else None, [], desc_c, SOM_WS if mago else [], real=True, completar=True)
 
 # ---- Sorcerer (data/armas/elemental.json, feito a mao): acrescenta o resto da arvore do L2 (Human Mystic > Human Wizard > Sorcerer) ----
-def completa_json(cid, arq, ramo):
-    p = os.path.join(PROTO, 'data', 'armas', cid + '.json'); J = json.load(open(p, encoding='utf8')); A = arvore(arq, ramo)
+def completa_json(cid, arq, ramo, cap=None):
+    p = os.path.join(PROTO, 'data', 'armas', cid + '.json'); J = json.load(open(p, encoding='utf8')); A = arvore(arq, ramo, cap)
     ja = {s['l2']['id'] for s in J['skills'] if s.get('l2')} | ({J['basico']['l2']['id']} if J.get('basico') and J['basico'].get('l2') else set())
     J['skills'] = [s for s in J['skills'] if not s.get('auto')]      # refaz so as automaticas
     ja = {s['l2']['id'] for s in J['skills'] if s.get('l2')} | ({J['basico']['l2']['id']} if J.get('basico') and J['basico'].get('l2') else set())
@@ -293,4 +293,30 @@ def completa_json(cid, arq, ramo):
     J.setdefault('sons', {}).update(sons(SOM_AUTO))
     txt = json.dumps(J, indent=2, ensure_ascii=False); txt = re.sub(r'\[\s+(-?[\d.]+),\s+(-?[\d.]+)\s+\]', r'[\1, \2]', txt)
     open(p, 'w', encoding='utf8', newline='\n').write(txt + '\n'); print(cid, '+', sum(1 for s in J['skills'] if s.get('auto')), 'skills do L2')
-completa_json('elemental', 'humanMystic', ['Human Mystic', 'Human Wizard', 'Sorcerer'])
+completa_json('elemental', 'humanMystic', ['Human Mystic', 'Human Wizard', 'Sorcerer'], 75)
+
+# ---- HUMANOS COMPLETOS (dono 04/12/2026: 'pode fazer a classe do humano inteira'): toda a arvore do L2 Interlude, 1a profissao no Nv 20, 2a no Nv 40, 3a no Nv 76 ----
+# Todas no modo automatico (tipo + alvo do aCis -> mira); o que a mecanica ainda nao existe aqui (arco, invocacao, cubico...) fica travado no livro.
+H_LUTA, H_MAGO = 'humanFighter', 'humanMystic'
+for cid, nome, arq, ramo, mago, cap, desc_c in [
+    ('warrior', 'Warrior', H_LUTA, ['Human Fighter', 'Warrior'], False, 40, '1a profissao (Nv 20-39). No Nv 40: Gladiator ou Warlord.'),
+    ('rogue', 'Rogue', H_LUTA, ['Human Fighter', 'Rogue'], False, 40, '1a profissao (Nv 20-39). No Nv 40: Treasure Hunter ou Hawkeye.'),
+    ('gladiator', 'Gladiator', H_LUTA, ['Human Fighter', 'Warrior', 'Gladiator'], False, 75, 'Lutador de duas espadas (Nv 40-75). No Nv 76: Duelist.'),
+    ('warlord', 'Warlord', H_LUTA, ['Human Fighter', 'Warrior', 'Warlord'], False, 75, 'Lutador de lanca, golpes em area (Nv 40-75). No Nv 76: Dreadnought.'),
+    ('treasurehunter', 'Treasure Hunter', H_LUTA, ['Human Fighter', 'Rogue', 'Treasure Hunter'], False, 75, 'Adaga, golpes pelas costas (Nv 40-75). No Nv 76: Adventurer.'),
+    ('hawkeye', 'Hawkeye', H_LUTA, ['Human Fighter', 'Rogue', 'Hawkeye'], False, 75, 'Arqueiro (Nv 40-75). No Nv 76: Sagittarius.'),
+    ('necromancer', 'Necromancer', H_MAGO, ['Human Mystic', 'Human Wizard', 'Necromancer'], True, 75, 'Mago das trevas: maldicoes e mortos-vivos (Nv 40-75). No Nv 76: Soultaker.'),
+    ('warlock', 'Warlock', H_MAGO, ['Human Mystic', 'Human Wizard', 'Warlock'], True, 75, 'Summoner humano: invoca criaturas (Nv 40-75). No Nv 76: Arcana Lord.'),
+    ('prophet', 'Prophet', H_MAGO, ['Human Mystic', 'Cleric', 'Prophet'], True, 75, 'Buffer humano (Nv 40-75). No Nv 76: Hierophant.'),
+    ('duelist', 'Duelist', H_LUTA, ['Human Fighter', 'Warrior', 'Gladiator', 'Duelist'], False, 80, '3a profissao (Nv 76+).'),
+    ('dreadnought', 'Dreadnought', H_LUTA, ['Human Fighter', 'Warrior', 'Warlord', 'Dreadnought'], False, 80, '3a profissao (Nv 76+).'),
+    ('phoenixknight', 'Phoenix Knight', H_LUTA, ['Human Fighter', 'Knight', 'Paladin', 'Phoenix Knight'], False, 80, '3a profissao (Nv 76+). Tank.'),
+    ('hellknight', 'Hell Knight', H_LUTA, ['Human Fighter', 'Knight', 'Dark Avenger', 'Hell Knight'], False, 80, '3a profissao (Nv 76+). Tank.'),
+    ('adventurer', 'Adventurer', H_LUTA, ['Human Fighter', 'Rogue', 'Treasure Hunter', 'Adventurer'], False, 80, '3a profissao (Nv 76+).'),
+    ('sagittarius', 'Sagittarius', H_LUTA, ['Human Fighter', 'Rogue', 'Hawkeye', 'Sagittarius'], False, 80, '3a profissao (Nv 76+). Arqueiro.'),
+    ('archmage', 'Archmage', H_MAGO, ['Human Mystic', 'Human Wizard', 'Sorcerer', 'Archmage'], True, 80, '3a profissao (Nv 76+).'),
+    ('soultaker', 'Soultaker', H_MAGO, ['Human Mystic', 'Human Wizard', 'Necromancer', 'Soultaker'], True, 80, '3a profissao (Nv 76+).'),
+    ('arcanalord', 'Arcana Lord', H_MAGO, ['Human Mystic', 'Human Wizard', 'Warlock', 'Arcana Lord'], True, 80, '3a profissao (Nv 76+). Summoner.'),
+    ('cardinal', 'Cardinal', H_MAGO, ['Human Mystic', 'Cleric', 'Bishop', 'Cardinal'], True, 80, '3a profissao (Nv 76+). Healer.'),
+    ('hierophant', 'Hierophant', H_MAGO, ['Human Mystic', 'Cleric', 'Prophet', 'Hierophant'], True, 80, '3a profissao (Nv 76+). Buffer.')]:
+    classe(cid, nome, arq, ramo, WS if mago else None, [], desc_c, SOM_WS if mago else [], real=True, completar=True, cap=cap)

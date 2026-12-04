@@ -328,7 +328,7 @@ export const Net = (function(){
   /* ---------- jogadores remotos ---------- */
   function aplicaArma(e){
     var r = e.rig; if(!r) return; var a = e.arma;
-    if(r.swd2h) r.swd2h.visible = a === 'sword' || /^(l2fighter|humanfighter|elvenfighter|darkfighter)$/.test(a); if(r.swd1h) r.swd1h.visible = false; if(r.shd) r.shd.visible = a === 'shield' || /^(paladin|darkavenger|templeknight|shillienknight|knight|elfknight|palusknight)$/.test(a); if(r.stf) r.stf.visible = /^(staff|book|elemental|spellsinger|spellhowler|bishop|l2mystic|humanmystic|elvenmystic|darkmystic|humanwizard|cleric|elvenwizard|darkwizard)$/.test(a); if(ctx.livroRemoto) ctx.livroRemoto(r, false);      /* [clerigo] Healer usa cajado (L2), sem livro */
+    if(r.swd2h) r.swd2h.visible = a === 'sword' || /^(l2fighter|humanfighter|elvenfighter|darkfighter|warrior|rogue|gladiator|warlord|treasurehunter|hawkeye|duelist|dreadnought|adventurer|sagittarius)$/.test(a); if(r.swd1h) r.swd1h.visible = false; if(r.shd) r.shd.visible = a === 'shield' || /^(paladin|darkavenger|templeknight|shillienknight|knight|elfknight|palusknight|phoenixknight|hellknight)$/.test(a); if(r.stf) r.stf.visible = /^(staff|book|elemental|spellsinger|spellhowler|bishop|l2mystic|humanmystic|elvenmystic|darkmystic|humanwizard|cleric|elvenwizard|darkwizard|necromancer|warlock|prophet|archmage|soultaker|arcanalord|cardinal|hierophant)$/.test(a); if(ctx.livroRemoto) ctx.livroRemoto(r, false);      /* [clerigo] Healer usa cajado (L2), sem livro */
     if(ctx.armaRemota) ctx.armaRemota(r, e.wb || '');      /* [graus] modelo da arma pelo grau */
   }
   function addRemoto(p){

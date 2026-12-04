@@ -1,7 +1,7 @@
 {
   "id": "cleric",
   "name": "Cleric",
-  "_nota": "Cleric do L2 (classe teste ate o Nv 40, dono 28/11/2026). Gerado por tools/classes_l2/montar_magos.py com os numeros do aCis (Human Mystic > Cleric). 1a profissao (Nv 20-39). No Nv 40: Bishop.",
+  "_nota": "Cleric do L2 (classe teste ate o Nv 40, dono 28/11/2026). Gerado por tools/classes_l2/montar_magos.py com os numeros do aCis (Human Mystic > Cleric). 1a profissao (Nv 20-39). No Nv 40: Bishop ou Prophet.",
   "mastery": {
     "xpHit": 1,
     "xpSkill": 2,

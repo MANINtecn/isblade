@@ -1,0 +1,1473 @@
+{
+  "id": "adventurer",
+  "name": "Adventurer",
+  "_nota": "Adventurer do L2 (classe teste ate o Nv 80, dono 28/11/2026). Gerado por tools/classes_l2/montar_magos.py com os numeros do aCis (Human Fighter > Rogue > Treasure Hunter > Adventurer). 3a profissao (Nv 76+).",
+  "mastery": {
+    "xpHit": 1,
+    "xpSkill": 2,
+    "levels": [
+      0,
+      30,
+      90,
+      180,
+      320,
+      520
+    ]
+  },
+  "variants": [],
+  "sons": {
+    "au_mag_swing": [
+      [
+        "wind_strike_cast",
+        0.6,
+        1.1
+      ]
+    ],
+    "au_mag_hit": [
+      [
+        "wind_strike_explotion",
+        0.7,
+        1
+      ]
+    ],
+    "au_cura_swing": [
+      [
+        "heal_cast",
+        0.6,
+        1.1
+      ]
+    ],
+    "au_cura_hit": [
+      [
+        "heal_shot",
+        0.7,
+        1
+      ]
+    ],
+    "au_buff_swing": [
+      [
+        "shield_cast",
+        0.6,
+        1.1
+      ]
+    ],
+    "au_buff_hit": [
+      [
+        "shield_shot",
+        0.7,
+        1
+      ]
+    ],
+    "au_golpe_swing": [
+      [
+        "power_strike_cast",
+        0.6,
+        1.1
+      ]
+    ],
+    "au_golpe_hit": [
+      [
+        "power_strike_shot",
+        0.7,
+        1
+      ]
+    ],
+    "au_dreno_swing": [
+      [
+        "drain_energy_cast",
+        0.6,
+        1.1
+      ]
+    ],
+    "au_dreno_hit": [
+      [
+        "drain_energy_shot",
+        0.7,
+        1
+      ]
+    ]
+  },
+  "skills": [
+    {
+      "name": "Power Strike",
+      "pose": "e_s1",
+      "cd": 13.0,
+      "dmg": 70,
+      "dur": 0.3,
+      "range": 3.2,
+      "half": 0.9,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill3",
+      "l2": {
+        "id": 3,
+        "tipo": "PDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 40.0,
+        "skillRadius": null,
+        "reuse": 13000.0,
+        "minLvl": 5,
+        "niveis": [
+          [5, 25],
+          [5, 27],
+          [5, 30],
+          [10, 39],
+          [10, 42],
+          [10, 46],
+          [15, 60],
+          [15, 65],
+          [15, 70]
+        ]
+      },
+      "unlock": 5,
+      "niveis": [
+        [5, 25],
+        [5, 27],
+        [5, 30],
+        [10, 39],
+        [10, 42],
+        [10, 46],
+        [15, 60],
+        [15, 65],
+        [15, 70]
+      ],
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
+      "cores": "aura",
+      "som": "au_golpe",
+      "desc": "Concentra forca para um golpe feroz. Usada com espada ou arma de impacto. Over-hit possivel. Aqui: golpe a frente.",
+      "fxl2": {
+        "ca": [
+          "at_power_strike_cs"
+        ]
+      }
+    },
+    {
+      "name": "Mortal Blow",
+      "pose": "e_s2",
+      "cd": 11.0,
+      "dmg": 977,
+      "dur": 0.3,
+      "range": 3.2,
+      "half": 0.9,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill16",
+      "l2": {
+        "id": 16,
+        "tipo": "BLOW",
+        "alvo": "TARGET_ONE",
+        "castRange": 40.0,
+        "skillRadius": 40.0,
+        "reuse": 11000.0,
+        "minLvl": 5,
+        "niveis": [
+          [5, 73],
+          [5, 80],
+          [5, 88],
+          [10, 115],
+          [10, 126],
+          [10, 137],
+          [15, 178],
+          [15, 193],
+          [15, 210],
+          [20, 268],
+          [20, 291],
+          [20, 314],
+          [24, 367],
+          [24, 396],
+          [24, 427],
+          [28, 494],
+          [28, 531],
+          [28, 571],
+          [32, 656],
+          [32, 703],
+          [32, 752],
+          [36, 859],
+          [36, 916],
+          [36, 977]
+        ]
+      },
+      "unlock": 5,
+      "niveis": [
+        [5, 73],
+        [5, 80],
+        [5, 88],
+        [10, 115],
+        [10, 126],
+        [10, 137],
+        [15, 178],
+        [15, 193],
+        [15, 210],
+        [20, 268],
+        [20, 291],
+        [20, 314],
+        [24, 367],
+        [24, 396],
+        [24, 427],
+        [28, 494],
+        [28, 531],
+        [28, 571],
+        [32, 656],
+        [32, 703],
+        [32, 752],
+        [36, 859],
+        [36, 916],
+        [36, 977]
+      ],
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
+      "cores": "aura",
+      "som": "au_golpe",
+      "desc": "Um ataque potencialmente mortal. Exige adaga. Aqui: golpe a frente.",
+      "fxl2": {
+        "ca": [
+          "at_mortal_blow_ca",
+          "at_mortal_blow_cs"
+        ]
+      }
+    },
+    {
+      "name": "Power Shot",
+      "pose": "e_s3",
+      "cd": 25.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 21.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill56",
+      "l2": {
+        "id": 56,
+        "tipo": "PDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 700.0,
+        "skillRadius": null,
+        "reuse": 25000.0,
+        "minLvl": 5,
+        "niveis": [
+          [5, 65],
+          [5, 71],
+          [5, 78],
+          [10, 102],
+          [10, 112],
+          [10, 122],
+          [15, 158],
+          [15, 172],
+          [15, 187],
+          [20, 239],
+          [20, 258],
+          [20, 279],
+          [24, 326],
+          [24, 352],
+          [24, 379],
+          [28, 440],
+          [28, 472],
+          [28, 507],
+          [32, 584],
+          [32, 625],
+          [32, 669],
+          [36, 763],
+          [36, 814],
+          [36, 865]
+        ]
+      },
+      "unlock": 5,
+      "pronta": false,
+      "motivo": "arco",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Uma rajada mortal disparada com arco. Over-hit possivel. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+    },
+    {
+      "name": "Dash",
+      "pose": "e_s4",
+      "cd": 80.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill4",
+      "l2": {
+        "id": 4,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 80000.0,
+        "minLvl": 20,
+        "niveis": [
+          [20, 0],
+          [46, 0]
+        ]
+      },
+      "unlock": 20,
+      "pronta": false,
+      "motivo": "BUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Dash",
+      "fxl2": {
+        "ca": [
+          "mo_dash_ca"
+        ],
+        "ta": [
+          "mo_dash_ta"
+        ]
+      }
+    },
+    {
+      "name": "Unlock",
+      "pose": "e_s5",
+      "cd": 120.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 1.2,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill27",
+      "l2": {
+        "id": 27,
+        "tipo": "UNLOCK",
+        "alvo": "TARGET_UNLOCKABLE",
+        "castRange": 40.0,
+        "skillRadius": null,
+        "reuse": 120000.0,
+        "minLvl": 20,
+        "niveis": [
+          [20, 30],
+          [24, 50],
+          [28, 75],
+          [32, 100],
+          [36, 100],
+          [40, 100],
+          [43, 100],
+          [46, 100],
+          [52, 100],
+          [55, 100],
+          [60, 100],
+          [64, 100],
+          [68, 100],
+          [72, 100]
+        ]
+      },
+      "unlock": 20,
+      "pronta": false,
+      "motivo": "UNLOCK",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Unlock"
+    },
+    {
+      "name": "Bleed",
+      "pose": "e_s6",
+      "cd": 13.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 1.2,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill96",
+      "l2": {
+        "id": 96,
+        "tipo": "BLEED",
+        "alvo": "TARGET_ONE",
+        "castRange": 40.0,
+        "skillRadius": null,
+        "reuse": 13000.0,
+        "minLvl": 24,
+        "niveis": [
+          [24, 100],
+          [32, 100],
+          [49, 100],
+          [58, 100],
+          [66, 100],
+          [70, 100]
+        ]
+      },
+      "unlock": 24,
+      "pronta": false,
+      "motivo": "BLEED",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Bleed",
+      "fxl2": {
+        "ca": [
+          "at_sting_ca",
+          "at_sting_cs"
+        ],
+        "ta": [
+          "at_sting_ta"
+        ]
+      }
+    },
+    {
+      "name": "Ultimate Evasion",
+      "pose": "e_s7",
+      "cd": 1800.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill111",
+      "l2": {
+        "id": 111,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 1800000.0,
+        "minLvl": 28,
+        "niveis": [
+          [28, 0],
+          [55, 0]
+        ]
+      },
+      "unlock": 28,
+      "pronta": false,
+      "motivo": "BUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Ultimate Evasion"
+    },
+    {
+      "name": "Rapid Shot",
+      "pose": "e_s1",
+      "cd": 10.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill99",
+      "l2": {
+        "id": 99,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 10000.0,
+        "minLvl": 32,
+        "niveis": [
+          [32, 0]
+        ]
+      },
+      "unlock": 32,
+      "pronta": false,
+      "motivo": "BUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Rapid Shot",
+      "fxl2": {
+        "ca": [
+          "mo_rapid_shot_ca"
+        ],
+        "ta": [
+          "mo_rapid_shot_ta"
+        ]
+      }
+    },
+    {
+      "name": "Stunning Shot",
+      "pose": "e_s2",
+      "cd": 10.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 27.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill101",
+      "l2": {
+        "id": 101,
+        "tipo": "PDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 900.0,
+        "skillRadius": null,
+        "reuse": 10000.0,
+        "minLvl": 36,
+        "niveis": [
+          [36, 344],
+          [36, 367],
+          [36, 391]
+        ]
+      },
+      "unlock": 36,
+      "pronta": false,
+      "motivo": "arco",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Stunning Shot"
+    },
+    {
+      "name": "Backstab",
+      "pose": "e_s3",
+      "cd": 11.0,
+      "dmg": 5479,
+      "dur": 0.3,
+      "range": 3.2,
+      "half": 0.9,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill30",
+      "l2": {
+        "id": 30,
+        "tipo": "BLOW",
+        "alvo": "TARGET_ONE",
+        "castRange": 40.0,
+        "skillRadius": null,
+        "reuse": 11000.0,
+        "minLvl": 40,
+        "niveis": [
+          [40, 1107],
+          [40, 1176],
+          [40, 1249],
+          [43, 1325],
+          [43, 1405],
+          [43, 1488],
+          [46, 1574],
+          [46, 1664],
+          [46, 1757],
+          [49, 1853],
+          [49, 1953],
+          [49, 2057],
+          [52, 2164],
+          [52, 2274],
+          [52, 2388],
+          [55, 2505],
+          [55, 2625],
+          [55, 2748],
+          [58, 2875],
+          [58, 3004],
+          [58, 3136],
+          [60, 3217],
+          [60, 3408],
+          [62, 3548],
+          [62, 3690],
+          [64, 3834],
+          [64, 3980],
+          [66, 4127],
+          [66, 4275],
+          [68, 4425],
+          [68, 4575],
+          [70, 4726],
+          [70, 4878],
+          [72, 5029],
+          [72, 5180],
+          [74, 5330],
+          [74, 5479]
+        ]
+      },
+      "unlock": 40,
+      "niveis": [
+        [40, 1107],
+        [40, 1176],
+        [40, 1249],
+        [43, 1325],
+        [43, 1405],
+        [43, 1488],
+        [46, 1574],
+        [46, 1664],
+        [46, 1757],
+        [49, 1853],
+        [49, 1953],
+        [49, 2057],
+        [52, 2164],
+        [52, 2274],
+        [52, 2388],
+        [55, 2505],
+        [55, 2625],
+        [55, 2748],
+        [58, 2875],
+        [58, 3004],
+        [58, 3136],
+        [60, 3217],
+        [60, 3408],
+        [62, 3548],
+        [62, 3690],
+        [64, 3834],
+        [64, 3980],
+        [66, 4127],
+        [66, 4275],
+        [68, 4425],
+        [68, 4575],
+        [70, 4726],
+        [70, 4878],
+        [72, 5029],
+        [72, 5180],
+        [74, 5330],
+        [74, 5479]
+      ],
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
+      "cores": "aura",
+      "som": "au_golpe",
+      "desc": "Backstab"
+    },
+    {
+      "name": "Deadly Blow",
+      "pose": "e_s4",
+      "cd": 11.0,
+      "dmg": 5479,
+      "dur": 0.3,
+      "range": 3.2,
+      "half": 0.9,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill263",
+      "l2": {
+        "id": 263,
+        "tipo": "BLOW",
+        "alvo": "TARGET_ONE",
+        "castRange": 40.0,
+        "skillRadius": null,
+        "reuse": 11000.0,
+        "minLvl": 40,
+        "niveis": [
+          [40, 1107],
+          [40, 1176],
+          [40, 1249],
+          [43, 1325],
+          [43, 1405],
+          [43, 1488],
+          [46, 1574],
+          [46, 1664],
+          [46, 1757],
+          [49, 1853],
+          [49, 1953],
+          [49, 2057],
+          [52, 2164],
+          [52, 2274],
+          [52, 2388],
+          [55, 2505],
+          [55, 2625],
+          [55, 2748],
+          [58, 2875],
+          [58, 3004],
+          [58, 3136],
+          [60, 3271],
+          [60, 3408],
+          [62, 3548],
+          [62, 3690],
+          [64, 3834],
+          [64, 3980],
+          [66, 4127],
+          [66, 4275],
+          [68, 4425],
+          [68, 4575],
+          [70, 4726],
+          [70, 4878],
+          [72, 5029],
+          [72, 5180],
+          [74, 5330],
+          [74, 5479]
+        ]
+      },
+      "unlock": 40,
+      "niveis": [
+        [40, 1107],
+        [40, 1176],
+        [40, 1249],
+        [43, 1325],
+        [43, 1405],
+        [43, 1488],
+        [46, 1574],
+        [46, 1664],
+        [46, 1757],
+        [49, 1853],
+        [49, 1953],
+        [49, 2057],
+        [52, 2164],
+        [52, 2274],
+        [52, 2388],
+        [55, 2505],
+        [55, 2625],
+        [55, 2748],
+        [58, 2875],
+        [58, 3004],
+        [58, 3136],
+        [60, 3271],
+        [60, 3408],
+        [62, 3548],
+        [62, 3690],
+        [64, 3834],
+        [64, 3980],
+        [66, 4127],
+        [66, 4275],
+        [68, 4425],
+        [68, 4575],
+        [70, 4726],
+        [70, 4878],
+        [72, 5029],
+        [72, 5180],
+        [74, 5330],
+        [74, 5479]
+      ],
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
+      "cores": "aura",
+      "som": "au_golpe",
+      "desc": "Deadly Blow",
+      "fxl2": {
+        "ca": [
+          "at_mortal_blow_ca",
+          "at_fatal_strike_ca",
+          "at_mortal_blow_cs"
+        ],
+        "ta": [
+          "at_fatal_strike_ta"
+        ]
+      }
+    },
+    {
+      "name": "Switch",
+      "pose": "e_s5",
+      "cd": 22.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill12",
+      "l2": {
+        "id": 12,
+        "tipo": "DEBUFF",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 22000.0,
+        "minLvl": 43,
+        "niveis": [
+          [43, 150],
+          [46, 150],
+          [49, 150],
+          [52, 150],
+          [55, 150],
+          [58, 150],
+          [60, 150],
+          [62, 150],
+          [64, 150],
+          [66, 150],
+          [68, 150],
+          [70, 150],
+          [72, 150],
+          [74, 150]
+        ]
+      },
+      "unlock": 43,
+      "pronta": false,
+      "motivo": "DEBUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Switch"
+    },
+    {
+      "name": "Veil",
+      "pose": "e_s6",
+      "cd": 20.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 15.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill106",
+      "l2": {
+        "id": 106,
+        "tipo": "AGGREMOVE",
+        "alvo": "TARGET_ONE",
+        "castRange": 500.0,
+        "skillRadius": null,
+        "reuse": 20000.0,
+        "minLvl": 43,
+        "niveis": [
+          [43, 70],
+          [46, 70],
+          [49, 70],
+          [52, 70],
+          [55, 70],
+          [58, 70],
+          [60, 70],
+          [62, 70],
+          [64, 70],
+          [66, 70],
+          [68, 70],
+          [70, 70],
+          [72, 70],
+          [74, 70]
+        ]
+      },
+      "unlock": 43,
+      "pronta": false,
+      "motivo": "AGGREMOVE",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Veil"
+    },
+    {
+      "name": "Summon Treasure Key",
+      "pose": "e_s7",
+      "cd": 1200.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill419",
+      "l2": {
+        "id": 419,
+        "tipo": "EXTRACTABLE",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 1200000.0,
+        "minLvl": 46,
+        "niveis": [
+          [46, 0],
+          [58, 0],
+          [66, 0],
+          [74, 0]
+        ]
+      },
+      "unlock": 46,
+      "pronta": false,
+      "motivo": "EXTRACTABLE",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Summon Treasure Key",
+      "fxl2": {
+        "ca": [
+          "su_summon_a_ca"
+        ]
+      }
+    },
+    {
+      "name": "Trick",
+      "pose": "e_s1",
+      "cd": 30.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill11",
+      "l2": {
+        "id": 11,
+        "tipo": "AGGREDUCE_CHAR",
+        "alvo": "TARGET_ONE",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 30000.0,
+        "minLvl": 49,
+        "niveis": [
+          [49, 50],
+          [52, 50],
+          [55, 50],
+          [58, 50],
+          [60, 50],
+          [62, 50],
+          [64, 50],
+          [66, 50],
+          [68, 50],
+          [70, 50],
+          [72, 50],
+          [74, 50]
+        ]
+      },
+      "unlock": 49,
+      "pronta": false,
+      "motivo": "AGGREDUCE_CHAR",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Trick"
+    },
+    {
+      "name": "Lure",
+      "pose": "e_s2",
+      "cd": 10.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 3.14,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill51",
+      "l2": {
+        "id": 51,
+        "tipo": "AGGDAMAGE",
+        "alvo": "TARGET_ONE",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 10000.0,
+        "minLvl": 52,
+        "niveis": [
+          [52, 500]
+        ]
+      },
+      "unlock": 52,
+      "suporte": {
+        "tipo": "provoca",
+        "raio": 12.0,
+        "um": true
+      },
+      "fx": "conjura",
+      "cores": "fogo",
+      "som": "au_mag",
+      "desc": "Lure"
+    },
+    {
+      "name": "Critical Blow",
+      "pose": "e_s3",
+      "cd": 90.0,
+      "dmg": 3653,
+      "dur": 0.3,
+      "range": 3.2,
+      "half": 0.9,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill409",
+      "l2": {
+        "id": 409,
+        "tipo": "BLOW",
+        "alvo": "TARGET_ONE",
+        "castRange": 40.0,
+        "skillRadius": null,
+        "reuse": 90000.0,
+        "minLvl": 55,
+        "niveis": [
+          [55, 1832],
+          [58, 2091],
+          [60, 2272],
+          [62, 2460],
+          [64, 2653],
+          [66, 2850],
+          [68, 3050],
+          [70, 3252],
+          [72, 3453],
+          [74, 3653]
+        ]
+      },
+      "unlock": 55,
+      "niveis": [
+        [55, 1832],
+        [58, 2091],
+        [60, 2272],
+        [62, 2460],
+        [64, 2653],
+        [66, 2850],
+        [68, 3050],
+        [70, 3252],
+        [72, 3453],
+        [74, 3653]
+      ],
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
+      "cores": "aura",
+      "som": "au_golpe",
+      "desc": "Critical Blow",
+      "fxl2": {
+        "ca": [
+          "at_mortal_blow_ca",
+          "at_fatal_strike_ca",
+          "at_mortal_blow_cs"
+        ],
+        "ta": [
+          "at_fatal_strike_ta"
+        ]
+      }
+    },
+    {
+      "name": "Sand Bomb",
+      "pose": "e_s4",
+      "cd": 8.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 4.5,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill412",
+      "l2": {
+        "id": 412,
+        "tipo": "DEBUFF",
+        "alvo": "TARGET_AREA",
+        "castRange": 150.0,
+        "skillRadius": 200.0,
+        "reuse": 8000.0,
+        "minLvl": 55,
+        "niveis": [
+          [55, 40],
+          [58, 40],
+          [60, 40],
+          [62, 40],
+          [64, 40],
+          [66, 40],
+          [68, 40],
+          [70, 40],
+          [72, 40],
+          [74, 40]
+        ]
+      },
+      "unlock": 55,
+      "pronta": false,
+      "motivo": "DEBUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Sand Bomb",
+      "fxl2": {
+        "ca": [
+          "ph_hate_ca"
+        ],
+        "ta": [
+          "ph_hate_ta"
+        ]
+      }
+    },
+    {
+      "name": "Stealth",
+      "pose": "e_s5",
+      "cd": 120.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill411",
+      "l2": {
+        "id": 411,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 120000.0,
+        "minLvl": 58,
+        "niveis": [
+          [58, 0],
+          [66, 0],
+          [74, 0]
+        ],
+        "durBuff": 120
+      },
+      "unlock": 58,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Stealth",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 120,
+        "atk": 0,
+        "def": -0.15
+      },
+      "fx": "conjura",
+      "cores": "cura",
+      "som": "au_buff",
+      "desc": "Stealth"
+    },
+    {
+      "name": "Escape Shackle",
+      "pose": "e_s6",
+      "cd": 30.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill453",
+      "l2": {
+        "id": 453,
+        "tipo": "NEGATE",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 30000.0,
+        "minLvl": 60,
+        "niveis": [
+          [60, 0]
+        ]
+      },
+      "unlock": 60,
+      "pronta": false,
+      "motivo": "NEGATE",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Escape Shackle",
+      "fxl2": {
+        "ca": [
+          "el_aura_burn_ca"
+        ],
+        "ta": [
+          "el_aura_flare_ta"
+        ]
+      }
+    },
+    {
+      "name": "Lethal Blow",
+      "pose": "e_s7",
+      "cd": 15.0,
+      "dmg": 5773,
+      "dur": 0.3,
+      "range": 3.2,
+      "half": 0.9,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill344",
+      "l2": {
+        "id": 344,
+        "tipo": "BLOW",
+        "alvo": "TARGET_ONE",
+        "castRange": 40.0,
+        "skillRadius": null,
+        "reuse": 15000.0,
+        "minLvl": 76,
+        "niveis": [
+          [76, 5773]
+        ]
+      },
+      "unlock": 76,
+      "niveis": [
+        [76, 5773]
+      ],
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
+      "cores": "aura",
+      "som": "au_golpe",
+      "desc": "Lethal Blow",
+      "fxl2": {
+        "ca": [
+          "at_fatal_strike_ca",
+          "at_fatal_strike_cs",
+          "at_mortal_blow_cs"
+        ],
+        "ta": [
+          "at_fatal_strike_ta"
+        ]
+      }
+    },
+    {
+      "name": "Bluff",
+      "pose": "e_s1",
+      "cd": 30.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill358",
+      "l2": {
+        "id": 358,
+        "tipo": "AGGREDUCE_CHAR",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 30000.0,
+        "minLvl": 77,
+        "niveis": [
+          [77, 60]
+        ]
+      },
+      "unlock": 77,
+      "pronta": false,
+      "motivo": "AGGREDUCE_CHAR",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Bluff",
+      "fxl2": {
+        "ca": [
+          "at_bluff_ca",
+          "at_bluff_cs"
+        ],
+        "ta": [
+          "at_bluff_ta"
+        ]
+      }
+    },
+    {
+      "name": "Battle Force",
+      "pose": "e_s2",
+      "cd": 30.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill426",
+      "l2": {
+        "id": 426,
+        "tipo": "FUSION",
+        "alvo": "TARGET_PARTY_OTHER",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 30000.0,
+        "minLvl": 77,
+        "niveis": [
+          [77, 0]
+        ]
+      },
+      "unlock": 77,
+      "pronta": false,
+      "motivo": "FUSION",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Battle Force",
+      "fxl2": {
+        "ca": [
+          "s_u806_ca",
+          "s_u806_cs"
+        ]
+      }
+    },
+    {
+      "name": "Focus Chance",
+      "pose": "e_s3",
+      "cd": 120.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill356",
+      "l2": {
+        "id": 356,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 120000.0,
+        "minLvl": 78,
+        "niveis": [
+          [78, 0]
+        ]
+      },
+      "unlock": 78,
+      "pronta": false,
+      "motivo": "BUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Focus Chance",
+      "fxl2": {
+        "ca": [
+          "mo_dash_ca"
+        ],
+        "ta": [
+          "mo_dash_ta"
+        ]
+      }
+    },
+    {
+      "name": "Focus Power",
+      "pose": "e_s4",
+      "cd": 120.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill357",
+      "l2": {
+        "id": 357,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 120000.0,
+        "minLvl": 78,
+        "niveis": [
+          [78, 0]
+        ]
+      },
+      "unlock": 78,
+      "pronta": false,
+      "motivo": "BUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Focus Power",
+      "fxl2": {
+        "ca": [
+          "mo_dash_ca"
+        ],
+        "ta": [
+          "mo_dash_ta"
+        ]
+      }
+    },
+    {
+      "name": "Mirage",
+      "pose": "e_s5",
+      "cd": 600.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill445",
+      "l2": {
+        "id": 445,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 600000.0,
+        "minLvl": 79,
+        "niveis": [
+          [79, 0]
+        ]
+      },
+      "unlock": 79,
+      "pronta": false,
+      "motivo": "BUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Mirage",
+      "fxl2": {
+        "ca": [
+          "at_shock_blast_ca"
+        ],
+        "ta": [
+          "at_shock_blast_ra",
+          "at_shock_blast_ta"
+        ]
+      }
+    },
+    {
+      "name": "Symbol of the Assassin",
+      "pose": "e_s6",
+      "cd": 1800.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill460",
+      "l2": {
+        "id": 460,
+        "tipo": "SIGNET",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": 180.0,
+        "reuse": 1800000.0,
+        "minLvl": 80,
+        "niveis": [
+          [80, 200]
+        ]
+      },
+      "unlock": 80,
+      "pronta": false,
+      "motivo": "SIGNET",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Symbol of the Assassin",
+      "fxl2": {
+        "ca": [
+          "s_u807_fighter_ca"
+        ],
+        "ta": [
+          "s_u807_ta"
+        ]
+      }
+    }
+  ]
+}

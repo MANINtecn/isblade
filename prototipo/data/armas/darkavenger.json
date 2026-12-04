@@ -1,7 +1,7 @@
 {
   "id": "darkavenger",
   "name": "Dark Avenger",
-  "_nota": "Dark Avenger do L2 (classe teste ate o Nv 40, dono 28/11/2026). Gerado por tools/classes_l2/montar_magos.py com os numeros do aCis (Human Fighter > Knight > Dark Avenger). Tank humano das trevas: atordoa, segura o aggro e rouba vida.",
+  "_nota": "Dark Avenger do L2 (classe teste ate o Nv 75, dono 28/11/2026). Gerado por tools/classes_l2/montar_magos.py com os numeros do aCis (Human Fighter > Knight > Dark Avenger). Tank humano das trevas: atordoa, segura o aggro e rouba vida. No Nv 76: Hell Knight.",
   "mastery": {
     "xpHit": 1,
     "xpSkill": 2,
@@ -274,7 +274,41 @@
           [36, 80],
           [40, 80],
           [40, 80],
-          [40, 80]
+          [40, 80],
+          [43, 80],
+          [43, 80],
+          [43, 80],
+          [46, 80],
+          [46, 80],
+          [46, 80],
+          [49, 80],
+          [49, 80],
+          [49, 80],
+          [52, 80],
+          [52, 80],
+          [52, 80],
+          [55, 80],
+          [55, 80],
+          [55, 80],
+          [58, 80],
+          [58, 80],
+          [58, 80],
+          [60, 80],
+          [60, 80],
+          [62, 80],
+          [62, 80],
+          [64, 80],
+          [64, 80],
+          [66, 80],
+          [66, 80],
+          [68, 80],
+          [68, 80],
+          [70, 80],
+          [70, 80],
+          [72, 80],
+          [72, 80],
+          [74, 80],
+          [74, 80]
         ]
       },
       "unlock": 1,
@@ -303,7 +337,7 @@
       "cd": 3.0,
       "dmg": 0,
       "dur": 0.28,
-      "range": 18.0,
+      "range": 24.0,
       "half": 3.14,
       "ifr": 0,
       "intr": 1,
@@ -314,7 +348,7 @@
         "id": 28,
         "tipo": "AGGDAMAGE",
         "alvo": "TARGET_ONE",
-        "castRange": 600.0,
+        "castRange": 800.0,
         "skillRadius": null,
         "reuse": 3000.0,
         "minLvl": 24,
@@ -333,13 +367,47 @@
           [36, 1021],
           [40, 1078],
           [40, 1107],
-          [40, 1136]
+          [40, 1136],
+          [43, 1166],
+          [43, 1195],
+          [43, 1224],
+          [46, 1254],
+          [46, 1283],
+          [46, 1312],
+          [49, 1342],
+          [49, 1371],
+          [49, 1400],
+          [52, 1428],
+          [52, 1457],
+          [52, 1485],
+          [55, 1513],
+          [55, 1541],
+          [55, 1568],
+          [58, 1595],
+          [58, 1621],
+          [58, 1647],
+          [60, 1672],
+          [60, 1697],
+          [62, 1721],
+          [62, 1745],
+          [64, 1768],
+          [64, 1790],
+          [66, 1811],
+          [66, 1831],
+          [68, 1851],
+          [68, 1870],
+          [70, 1888],
+          [70, 1905],
+          [72, 1921],
+          [72, 1936],
+          [74, 1950],
+          [74, 1963]
         ]
       },
       "unlock": 1,
       "suporte": {
         "tipo": "provoca",
-        "raio": 18.0,
+        "raio": 24.0,
         "um": true,
         "fx": "ph_hate_ta"
       },
@@ -380,7 +448,41 @@
         "niveis": [
           [40, 1078],
           [40, 1107],
-          [40, 1136]
+          [40, 1136],
+          [43, 1166],
+          [43, 1195],
+          [43, 1224],
+          [46, 1254],
+          [46, 1283],
+          [46, 1312],
+          [49, 1342],
+          [49, 1371],
+          [49, 1400],
+          [52, 1428],
+          [52, 1457],
+          [52, 1485],
+          [55, 1513],
+          [55, 1541],
+          [55, 1568],
+          [58, 1595],
+          [58, 1621],
+          [58, 1647],
+          [60, 1672],
+          [60, 1697],
+          [62, 1721],
+          [62, 1745],
+          [64, 1768],
+          [64, 1790],
+          [66, 1811],
+          [66, 1831],
+          [68, 1851],
+          [68, 1870],
+          [70, 1888],
+          [70, 1905],
+          [72, 1921],
+          [72, 1936],
+          [74, 1950],
+          [74, 1963]
         ]
       },
       "unlock": 1,
@@ -406,7 +508,7 @@
       "name": "Drain Health",
       "pose": "e_s4",
       "cd": 15.0,
-      "dmg": 52,
+      "dmg": 108,
       "dur": 0.28,
       "range": 18.0,
       "half": 0.3,
@@ -442,7 +544,41 @@
           [40, 46],
           [40, 49],
           [40, 50],
-          [40, 52]
+          [40, 52],
+          [43, 53],
+          [43, 55],
+          [43, 57],
+          [46, 58],
+          [46, 60],
+          [46, 61],
+          [49, 63],
+          [49, 65],
+          [49, 66],
+          [52, 68],
+          [52, 70],
+          [52, 72],
+          [55, 73],
+          [55, 75],
+          [55, 77],
+          [58, 78],
+          [58, 80],
+          [58, 82],
+          [60, 84],
+          [60, 85],
+          [62, 87],
+          [62, 89],
+          [64, 90],
+          [64, 92],
+          [66, 94],
+          [66, 96],
+          [68, 97],
+          [68, 99],
+          [70, 100],
+          [70, 102],
+          [72, 104],
+          [72, 105],
+          [74, 107],
+          [74, 108]
         ]
       },
       "unlock": 1,
@@ -465,7 +601,41 @@
         [40, 46],
         [40, 49],
         [40, 50],
-        [40, 52]
+        [40, 52],
+        [43, 53],
+        [43, 55],
+        [43, 57],
+        [46, 58],
+        [46, 60],
+        [46, 61],
+        [49, 63],
+        [49, 65],
+        [49, 66],
+        [52, 68],
+        [52, 70],
+        [52, 72],
+        [55, 73],
+        [55, 75],
+        [55, 77],
+        [58, 78],
+        [58, 80],
+        [58, 82],
+        [60, 84],
+        [60, 85],
+        [62, 87],
+        [62, 89],
+        [64, 90],
+        [64, 92],
+        [66, 94],
+        [66, 96],
+        [68, 97],
+        [68, 99],
+        [70, 100],
+        [70, 102],
+        [72, 104],
+        [72, 105],
+        [74, 107],
+        [74, 108]
       ],
       "proj": {
         "speed": 17,
@@ -567,7 +737,8 @@
         "minLvl": 20,
         "niveis": [
           [20, 0],
-          [40, 0]
+          [40, 0],
+          [58, 0]
         ],
         "durBuff": 300
       },
@@ -579,7 +750,7 @@
         "raio": 30.0,
         "dur": 300,
         "atk": 0,
-        "def": 0.11,
+        "def": 0.15,
         "fx": "mo_majesty_ta"
       },
       "fx": "conjura",
@@ -617,7 +788,8 @@
         "reuse": 1800000.0,
         "minLvl": 20,
         "niveis": [
-          [20, 0]
+          [20, 0],
+          [46, 0]
         ],
         "durBuff": 30
       },
@@ -629,7 +801,7 @@
         "raio": 30.0,
         "dur": 30,
         "atk": 0,
-        "def": 4.0,
+        "def": 8.0,
         "fx": "mo_ultimate_defence_ca"
       },
       "fx": "conjura",
@@ -827,7 +999,9 @@
         "minLvl": 24,
         "niveis": [
           [24, 0],
-          [32, 0]
+          [32, 0],
+          [43, 0],
+          [49, 0]
         ]
       },
       "unlock": 24,
@@ -868,7 +1042,21 @@
         "reuse": 20000.0,
         "minLvl": 40,
         "niveis": [
-          [40, 100]
+          [40, 100],
+          [43, 100],
+          [46, 100],
+          [49, 100],
+          [52, 100],
+          [55, 100],
+          [58, 100],
+          [60, 100],
+          [62, 100],
+          [64, 100],
+          [66, 100],
+          [68, 100],
+          [70, 100],
+          [72, 100],
+          [74, 100]
         ]
       },
       "unlock": 40,
@@ -901,7 +1089,9 @@
         "reuse": 6000.0,
         "minLvl": 40,
         "niveis": [
-          [40, 0]
+          [40, 0],
+          [46, 0],
+          [52, 0]
         ]
       },
       "unlock": 40,
@@ -942,7 +1132,13 @@
         "reuse": 20000.0,
         "minLvl": 40,
         "niveis": [
-          [40, 0]
+          [40, 0],
+          [49, 0],
+          [58, 0],
+          [62, 0],
+          [66, 0],
+          [70, 0],
+          [74, 0]
         ]
       },
       "unlock": 40,
@@ -952,6 +1148,358 @@
       "cores": "aura",
       "som": "au_mag",
       "desc": "Invoca uma Dark Panther de ataques ageis. Gasta Crystals: C-Grade e 15% do XP ganho. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+    },
+    {
+      "name": "Iron Will",
+      "pose": "e_s1",
+      "cd": 40.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill72",
+      "l2": {
+        "id": 72,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 40000.0,
+        "minLvl": 43,
+        "niveis": [
+          [43, 0],
+          [49, 0],
+          [55, 0]
+        ],
+        "durBuff": 1200
+      },
+      "unlock": 43,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Iron Will",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0.3,
+        "fx": "mo_iron_will_ta"
+      },
+      "fx": "conjura",
+      "cores": "cura",
+      "som": "au_buff",
+      "desc": "Iron Will",
+      "fxl2": {
+        "ca": [
+          "mo_iron_will_ca"
+        ],
+        "ta": [
+          "mo_iron_will_ta"
+        ]
+      }
+    },
+    {
+      "name": "Hamstring",
+      "pose": "e_s2",
+      "cd": 7.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill127",
+      "l2": {
+        "id": 127,
+        "tipo": "DEBUFF",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 7000.0,
+        "minLvl": 43,
+        "niveis": [
+          [43, 80],
+          [46, 80],
+          [49, 80],
+          [52, 80],
+          [55, 80],
+          [58, 80],
+          [60, 80],
+          [62, 80],
+          [64, 80],
+          [66, 80],
+          [68, 80],
+          [70, 80],
+          [72, 80],
+          [74, 80]
+        ]
+      },
+      "unlock": 43,
+      "pronta": false,
+      "motivo": "DEBUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Hamstring",
+      "fxl2": {
+        "ca": [
+          "sp_decay_ca"
+        ],
+        "ta": [
+          "ph_zero_g_ta"
+        ]
+      }
+    },
+    {
+      "name": "Horror",
+      "pose": "e_s3",
+      "cd": 30.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill65",
+      "l2": {
+        "id": 65,
+        "tipo": "FEAR",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 30000.0,
+        "minLvl": 46,
+        "niveis": [
+          [46, 80],
+          [49, 80],
+          [52, 80],
+          [55, 80],
+          [58, 80],
+          [60, 80],
+          [62, 80],
+          [64, 80],
+          [66, 80],
+          [68, 80],
+          [70, 80],
+          [72, 80],
+          [74, 80]
+        ]
+      },
+      "unlock": 46,
+      "pronta": false,
+      "motivo": "FEAR",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Horror"
+    },
+    {
+      "name": "Corpse Plague",
+      "pose": "e_s4",
+      "cd": 20.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill103",
+      "l2": {
+        "id": 103,
+        "tipo": "POISON",
+        "alvo": "TARGET_AREA_CORPSE_MOB",
+        "castRange": 400.0,
+        "skillRadius": 400.0,
+        "reuse": 20000.0,
+        "minLvl": 46,
+        "niveis": [
+          [46, 35],
+          [58, 35],
+          [62, 35],
+          [70, 35]
+        ]
+      },
+      "unlock": 46,
+      "pronta": false,
+      "motivo": "POISON",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Corpse Plague"
+    },
+    {
+      "name": "Judgment",
+      "pose": "e_s5",
+      "cd": 11.0,
+      "dmg": 1461,
+      "dur": 0.3,
+      "range": 3.2,
+      "half": 0.9,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill401",
+      "l2": {
+        "id": 401,
+        "tipo": "PDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 40.0,
+        "skillRadius": null,
+        "reuse": 11000.0,
+        "minLvl": 55,
+        "niveis": [
+          [55, 733],
+          [58, 837],
+          [60, 909],
+          [62, 984],
+          [64, 1062],
+          [66, 1140],
+          [68, 1220],
+          [70, 1301],
+          [72, 1382],
+          [74, 1461]
+        ]
+      },
+      "unlock": 55,
+      "niveis": [
+        [55, 733],
+        [58, 837],
+        [60, 909],
+        [62, 984],
+        [64, 1062],
+        [66, 1140],
+        [68, 1220],
+        [70, 1301],
+        [72, 1382],
+        [74, 1461]
+      ],
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
+      "cores": "aura",
+      "som": "au_golpe",
+      "desc": "Judgment",
+      "fxl2": {
+        "ca": [
+          "at_sting_ca",
+          "at_sting_cs",
+          "at_fatal_strike_ca"
+        ],
+        "ta": [
+          "at_sting_ta"
+        ]
+      }
+    },
+    {
+      "name": "Shackle",
+      "pose": "e_s6",
+      "cd": 8.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill403",
+      "l2": {
+        "id": 403,
+        "tipo": "ROOT",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 8000.0,
+        "minLvl": 55,
+        "niveis": [
+          [55, 80],
+          [58, 80],
+          [60, 80],
+          [62, 80],
+          [64, 80],
+          [66, 80],
+          [68, 80],
+          [70, 80],
+          [72, 80],
+          [74, 80]
+        ]
+      },
+      "unlock": 55,
+      "pronta": false,
+      "motivo": "ROOT",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Shackle",
+      "fxl2": {
+        "ca": [
+          "ph_howl_ca"
+        ],
+        "ta": [
+          "ph_howl_ta"
+        ]
+      }
+    },
+    {
+      "name": "Banish Seraph",
+      "pose": "e_s7",
+      "cd": 16.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 4.5,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill450",
+      "l2": {
+        "id": 450,
+        "tipo": "FEAR",
+        "alvo": "TARGET_ONE",
+        "castRange": 150.0,
+        "skillRadius": null,
+        "reuse": 16000.0,
+        "minLvl": 55,
+        "niveis": [
+          [55, 30],
+          [58, 30],
+          [60, 30],
+          [62, 30],
+          [64, 30],
+          [66, 30],
+          [68, 30],
+          [70, 30],
+          [72, 30],
+          [74, 30]
+        ]
+      },
+      "unlock": 55,
+      "pronta": false,
+      "motivo": "FEAR",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Banish Seraph",
+      "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
+        "ta": [
+          "wh_heal_ta"
+        ]
+      }
     }
   ]
 }

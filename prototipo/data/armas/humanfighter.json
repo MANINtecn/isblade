@@ -1,7 +1,7 @@
 {
   "id": "humanfighter",
   "name": "Human Fighter",
-  "_nota": "Human Fighter do L2 (classe teste ate o Nv 40, dono 28/11/2026). Gerado por tools/classes_l2/montar_magos.py com os numeros do aCis (Human Fighter). Classe base humana de luta (Nv 1-19). No Nv 20: Knight.",
+  "_nota": "Human Fighter do L2 (classe teste ate o Nv 40, dono 28/11/2026). Gerado por tools/classes_l2/montar_magos.py com os numeros do aCis (Human Fighter). Classe base humana de luta (Nv 1-19). No Nv 20: Warrior, Knight ou Rogue.",
   "mastery": {
     "xpHit": 1,
     "xpSkill": 2,

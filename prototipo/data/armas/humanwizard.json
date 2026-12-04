@@ -1,7 +1,7 @@
 {
   "id": "humanwizard",
   "name": "Human Wizard",
-  "_nota": "Human Wizard do L2 (classe teste ate o Nv 40, dono 28/11/2026). Gerado por tools/classes_l2/montar_magos.py com os numeros do aCis (Human Mystic > Human Wizard). 1a profissao (Nv 20-39). No Nv 40: Sorcerer.",
+  "_nota": "Human Wizard do L2 (classe teste ate o Nv 40, dono 28/11/2026). Gerado por tools/classes_l2/montar_magos.py com os numeros do aCis (Human Mystic > Human Wizard). 1a profissao (Nv 20-39). No Nv 40: Sorcerer, Necromancer ou Warlock.",
   "mastery": {
     "xpHit": 1,
     "xpSkill": 2,

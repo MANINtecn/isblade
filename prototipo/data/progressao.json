@@ -34,6 +34,426 @@
     }
   },
   "classes": {
+    "warrior": {
+      "nome": "Warrior",
+      "arma": "warrior",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe humana do L2 (arvore completa, dono 04/12/2026).",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
+    },
+    "rogue": {
+      "nome": "Rogue",
+      "arma": "rogue",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe humana do L2 (arvore completa, dono 04/12/2026).",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
+    },
+    "gladiator": {
+      "nome": "Gladiator",
+      "arma": "gladiator",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe humana do L2 (arvore completa, dono 04/12/2026).",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
+    },
+    "warlord": {
+      "nome": "Warlord",
+      "arma": "warlord",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe humana do L2 (arvore completa, dono 04/12/2026).",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
+    },
+    "treasurehunter": {
+      "nome": "Treasure Hunter",
+      "arma": "treasurehunter",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe humana do L2 (arvore completa, dono 04/12/2026).",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
+    },
+    "hawkeye": {
+      "nome": "Hawkeye",
+      "arma": "hawkeye",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe humana do L2 (arvore completa, dono 04/12/2026).",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
+    },
+    "duelist": {
+      "nome": "Duelist",
+      "arma": "duelist",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe humana do L2 (arvore completa, dono 04/12/2026).",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
+    },
+    "dreadnought": {
+      "nome": "Dreadnought",
+      "arma": "dreadnought",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe humana do L2 (arvore completa, dono 04/12/2026).",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
+    },
+    "adventurer": {
+      "nome": "Adventurer",
+      "arma": "adventurer",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe humana do L2 (arvore completa, dono 04/12/2026).",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
+    },
+    "sagittarius": {
+      "nome": "Sagittarius",
+      "arma": "sagittarius",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe humana do L2 (arvore completa, dono 04/12/2026).",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
+    },
+    "phoenixknight": {
+      "nome": "Phoenix Knight",
+      "arma": "phoenixknight",
+      "armaNome": "Espada e escudo",
+      "disponivel": true,
+      "papel": "Classe humana do L2 (arvore completa, dono 04/12/2026).",
+      "inicial": {
+        "for": 16,
+        "int": 4,
+        "agi": 8,
+        "vit": 18
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "vit",
+      "danoAttr": "for"
+    },
+    "hellknight": {
+      "nome": "Hell Knight",
+      "arma": "hellknight",
+      "armaNome": "Espada e escudo",
+      "disponivel": true,
+      "papel": "Classe humana do L2 (arvore completa, dono 04/12/2026).",
+      "inicial": {
+        "for": 16,
+        "int": 4,
+        "agi": 8,
+        "vit": 18
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "vit",
+      "danoAttr": "for"
+    },
+    "necromancer": {
+      "nome": "Necromancer",
+      "arma": "necromancer",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "papel": "Classe humana do L2 (arvore completa, dono 04/12/2026).",
+      "inicial": {
+        "for": 4,
+        "int": 21,
+        "agi": 7,
+        "vit": 8
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
+    "warlock": {
+      "nome": "Warlock",
+      "arma": "warlock",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "papel": "Classe humana do L2 (arvore completa, dono 04/12/2026).",
+      "inicial": {
+        "for": 4,
+        "int": 21,
+        "agi": 7,
+        "vit": 8
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
+    "prophet": {
+      "nome": "Prophet",
+      "arma": "prophet",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "papel": "Classe humana do L2 (arvore completa, dono 04/12/2026).",
+      "inicial": {
+        "for": 4,
+        "int": 21,
+        "agi": 7,
+        "vit": 8
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
+    "archmage": {
+      "nome": "Archmage",
+      "arma": "archmage",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "papel": "Classe humana do L2 (arvore completa, dono 04/12/2026).",
+      "inicial": {
+        "for": 4,
+        "int": 21,
+        "agi": 7,
+        "vit": 8
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
+    "soultaker": {
+      "nome": "Soultaker",
+      "arma": "soultaker",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "papel": "Classe humana do L2 (arvore completa, dono 04/12/2026).",
+      "inicial": {
+        "for": 4,
+        "int": 21,
+        "agi": 7,
+        "vit": 8
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
+    "arcanalord": {
+      "nome": "Arcana Lord",
+      "arma": "arcanalord",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "papel": "Classe humana do L2 (arvore completa, dono 04/12/2026).",
+      "inicial": {
+        "for": 4,
+        "int": 21,
+        "agi": 7,
+        "vit": 8
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
+    "cardinal": {
+      "nome": "Cardinal",
+      "arma": "cardinal",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "papel": "Classe humana do L2 (arvore completa, dono 04/12/2026).",
+      "inicial": {
+        "for": 4,
+        "int": 21,
+        "agi": 7,
+        "vit": 8
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
+    "hierophant": {
+      "nome": "Hierophant",
+      "arma": "hierophant",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "papel": "Classe humana do L2 (arvore completa, dono 04/12/2026).",
+      "inicial": {
+        "for": 4,
+        "int": 21,
+        "agi": 7,
+        "vit": 8
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
     "guardiao": {
       "nome": "Guardião",
       "arma": "shield",

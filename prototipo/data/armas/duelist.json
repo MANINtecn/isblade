@@ -1,0 +1,1867 @@
+{
+  "id": "duelist",
+  "name": "Duelist",
+  "_nota": "Duelist do L2 (classe teste ate o Nv 80, dono 28/11/2026). Gerado por tools/classes_l2/montar_magos.py com os numeros do aCis (Human Fighter > Warrior > Gladiator > Duelist). 3a profissao (Nv 76+).",
+  "mastery": {
+    "xpHit": 1,
+    "xpSkill": 2,
+    "levels": [
+      0,
+      30,
+      90,
+      180,
+      320,
+      520
+    ]
+  },
+  "variants": [],
+  "sons": {
+    "au_mag_swing": [
+      [
+        "wind_strike_cast",
+        0.6,
+        1.1
+      ]
+    ],
+    "au_mag_hit": [
+      [
+        "wind_strike_explotion",
+        0.7,
+        1
+      ]
+    ],
+    "au_cura_swing": [
+      [
+        "heal_cast",
+        0.6,
+        1.1
+      ]
+    ],
+    "au_cura_hit": [
+      [
+        "heal_shot",
+        0.7,
+        1
+      ]
+    ],
+    "au_buff_swing": [
+      [
+        "shield_cast",
+        0.6,
+        1.1
+      ]
+    ],
+    "au_buff_hit": [
+      [
+        "shield_shot",
+        0.7,
+        1
+      ]
+    ],
+    "au_golpe_swing": [
+      [
+        "power_strike_cast",
+        0.6,
+        1.1
+      ]
+    ],
+    "au_golpe_hit": [
+      [
+        "power_strike_shot",
+        0.7,
+        1
+      ]
+    ],
+    "au_dreno_swing": [
+      [
+        "drain_energy_cast",
+        0.6,
+        1.1
+      ]
+    ],
+    "au_dreno_hit": [
+      [
+        "drain_energy_shot",
+        0.7,
+        1
+      ]
+    ]
+  },
+  "skills": [
+    {
+      "name": "Power Strike",
+      "pose": "e_s1",
+      "cd": 13.0,
+      "dmg": 70,
+      "dur": 0.3,
+      "range": 3.2,
+      "half": 0.9,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill3",
+      "l2": {
+        "id": 3,
+        "tipo": "PDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 40.0,
+        "skillRadius": null,
+        "reuse": 13000.0,
+        "minLvl": 5,
+        "niveis": [
+          [5, 25],
+          [5, 27],
+          [5, 30],
+          [10, 39],
+          [10, 42],
+          [10, 46],
+          [15, 60],
+          [15, 65],
+          [15, 70]
+        ]
+      },
+      "unlock": 5,
+      "niveis": [
+        [5, 25],
+        [5, 27],
+        [5, 30],
+        [10, 39],
+        [10, 42],
+        [10, 46],
+        [15, 60],
+        [15, 65],
+        [15, 70]
+      ],
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
+      "cores": "aura",
+      "som": "au_golpe",
+      "desc": "Concentra forca para um golpe feroz. Usada com espada ou arma de impacto. Over-hit possivel. Aqui: golpe a frente.",
+      "fxl2": {
+        "ca": [
+          "at_power_strike_cs"
+        ]
+      }
+    },
+    {
+      "name": "Mortal Blow",
+      "pose": "e_s2",
+      "cd": 11.0,
+      "dmg": 210,
+      "dur": 0.3,
+      "range": 3.2,
+      "half": 0.9,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill16",
+      "l2": {
+        "id": 16,
+        "tipo": "BLOW",
+        "alvo": "TARGET_ONE",
+        "castRange": 40.0,
+        "skillRadius": 40.0,
+        "reuse": 11000.0,
+        "minLvl": 5,
+        "niveis": [
+          [5, 73],
+          [5, 80],
+          [5, 88],
+          [10, 115],
+          [10, 126],
+          [10, 137],
+          [15, 178],
+          [15, 193],
+          [15, 210]
+        ]
+      },
+      "unlock": 5,
+      "niveis": [
+        [5, 73],
+        [5, 80],
+        [5, 88],
+        [10, 115],
+        [10, 126],
+        [10, 137],
+        [15, 178],
+        [15, 193],
+        [15, 210]
+      ],
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
+      "cores": "aura",
+      "som": "au_golpe",
+      "desc": "Um ataque potencialmente mortal. Exige adaga. Aqui: golpe a frente.",
+      "fxl2": {
+        "ca": [
+          "at_mortal_blow_ca",
+          "at_mortal_blow_cs"
+        ]
+      }
+    },
+    {
+      "name": "Power Shot",
+      "pose": "e_s3",
+      "cd": 25.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 21.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill56",
+      "l2": {
+        "id": 56,
+        "tipo": "PDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 700.0,
+        "skillRadius": null,
+        "reuse": 25000.0,
+        "minLvl": 5,
+        "niveis": [
+          [5, 65],
+          [5, 71],
+          [5, 78],
+          [10, 102],
+          [10, 112],
+          [10, 122],
+          [15, 158],
+          [15, 172],
+          [15, 187]
+        ]
+      },
+      "unlock": 5,
+      "pronta": false,
+      "motivo": "arco",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Uma rajada mortal disparada com arco. Over-hit possivel. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+    },
+    {
+      "name": "War Cry",
+      "pose": "e_s4",
+      "cd": 180.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill78",
+      "l2": {
+        "id": 78,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 180000.0,
+        "minLvl": 20,
+        "niveis": [
+          [20, 0],
+          [43, 0]
+        ],
+        "durBuff": 60
+      },
+      "unlock": 20,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "War Cry",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 60,
+        "atk": 0.25,
+        "def": 0,
+        "fx": "mo_war_cry_ta"
+      },
+      "fx": "conjura",
+      "cores": "cura",
+      "som": "au_buff",
+      "desc": "War Cry",
+      "fxl2": {
+        "ca": [
+          "mo_war_cry_ca"
+        ],
+        "ta": [
+          "mo_war_cry_ta"
+        ]
+      }
+    },
+    {
+      "name": "Stun Attack",
+      "pose": "e_s5",
+      "cd": 13.0,
+      "dmg": 109,
+      "dur": 0.3,
+      "range": 3.2,
+      "half": 0.9,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill100",
+      "l2": {
+        "id": 100,
+        "tipo": "PDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 40.0,
+        "skillRadius": null,
+        "reuse": 13000.0,
+        "minLvl": 20,
+        "niveis": [
+          [20, 30],
+          [20, 33],
+          [20, 35],
+          [24, 41],
+          [24, 44],
+          [24, 48],
+          [28, 55],
+          [28, 59],
+          [28, 64],
+          [32, 73],
+          [32, 79],
+          [32, 84],
+          [36, 96],
+          [36, 102],
+          [36, 109]
+        ]
+      },
+      "unlock": 20,
+      "niveis": [
+        [20, 30],
+        [20, 33],
+        [20, 35],
+        [24, 41],
+        [24, 44],
+        [24, 48],
+        [28, 55],
+        [28, 59],
+        [28, 64],
+        [32, 73],
+        [32, 79],
+        [32, 84],
+        [36, 96],
+        [36, 102],
+        [36, 109]
+      ],
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
+      "cores": "aura",
+      "som": "au_golpe",
+      "desc": "Stun Attack",
+      "fxl2": {
+        "ca": [
+          "at_stun_attack_ca",
+          "at_shield_stun_cs"
+        ],
+        "ta": [
+          "at_stun_attack_ta"
+        ]
+      }
+    },
+    {
+      "name": "Wild Sweep",
+      "pose": "e_s6",
+      "cd": 17.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 1.2,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill245",
+      "l2": {
+        "id": 245,
+        "tipo": "PDAM",
+        "alvo": "TARGET_AREA",
+        "castRange": 40.0,
+        "skillRadius": 150.0,
+        "reuse": 17000.0,
+        "minLvl": 20,
+        "niveis": [
+          [20, 90],
+          [20, 97],
+          [20, 105],
+          [24, 123],
+          [24, 132],
+          [24, 143],
+          [28, 165],
+          [28, 177],
+          [28, 191],
+          [32, 219],
+          [32, 235],
+          [32, 251],
+          [36, 287],
+          [36, 306],
+          [36, 326]
+        ]
+      },
+      "unlock": 20,
+      "pronta": false,
+      "motivo": "PDAM",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Wild Sweep"
+    },
+    {
+      "name": "Power Smash",
+      "pose": "e_s7",
+      "cd": 13.0,
+      "dmg": 326,
+      "dur": 0.3,
+      "range": 3.2,
+      "half": 0.9,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill255",
+      "l2": {
+        "id": 255,
+        "tipo": "PDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 40.0,
+        "skillRadius": null,
+        "reuse": 13000.0,
+        "minLvl": 20,
+        "niveis": [
+          [20, 90],
+          [20, 97],
+          [20, 105],
+          [24, 123],
+          [24, 132],
+          [24, 143],
+          [28, 165],
+          [28, 177],
+          [28, 191],
+          [32, 219],
+          [32, 235],
+          [32, 251],
+          [36, 287],
+          [36, 306],
+          [36, 326]
+        ]
+      },
+      "unlock": 20,
+      "niveis": [
+        [20, 90],
+        [20, 97],
+        [20, 105],
+        [24, 123],
+        [24, 132],
+        [24, 143],
+        [28, 165],
+        [28, 177],
+        [28, 191],
+        [32, 219],
+        [32, 235],
+        [32, 251],
+        [36, 287],
+        [36, 306],
+        [36, 326]
+      ],
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
+      "cores": "aura",
+      "som": "au_golpe",
+      "desc": "Power Smash"
+    },
+    {
+      "name": "Battle Roar",
+      "pose": "e_s1",
+      "cd": 600.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill121",
+      "l2": {
+        "id": 121,
+        "tipo": "HEAL_PERCENT",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 600000.0,
+        "minLvl": 28,
+        "niveis": [
+          [28, 0]
+        ]
+      },
+      "unlock": 28,
+      "pronta": false,
+      "motivo": "HEAL_PERCENT",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Battle Roar",
+      "fxl2": {
+        "ca": [
+          "mo_battle_roar_ca"
+        ],
+        "ta": [
+          "mo_battle_roar_ta"
+        ]
+      }
+    },
+    {
+      "name": "Detect Insect Weakness",
+      "pose": "e_s2",
+      "cd": 10.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill75",
+      "l2": {
+        "id": 75,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 10000.0,
+        "minLvl": 32,
+        "niveis": [
+          [32, 0]
+        ]
+      },
+      "unlock": 32,
+      "pronta": false,
+      "motivo": "BUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Detect Insect Weakness",
+      "fxl2": {
+        "ca": [
+          "mo_war_cry_ca"
+        ],
+        "ta": [
+          "mo_war_cry_ta"
+        ]
+      }
+    },
+    {
+      "name": "Lionheart",
+      "pose": "e_s3",
+      "cd": 900.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill287",
+      "l2": {
+        "id": 287,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 900000.0,
+        "minLvl": 36,
+        "niveis": [
+          [36, 0],
+          [49, 0],
+          [62, 0]
+        ]
+      },
+      "unlock": 36,
+      "pronta": false,
+      "motivo": "BUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Lionheart",
+      "fxl2": {
+        "ca": [
+          "mo_battle_roar_ca"
+        ],
+        "ta": [
+          "mo_battle_roar_ta"
+        ]
+      }
+    },
+    {
+      "name": "Triple Slash",
+      "pose": "e_s4",
+      "cd": 13.0,
+      "dmg": 2131,
+      "dur": 0.3,
+      "range": 3.2,
+      "half": 0.9,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1",
+      "l2": {
+        "id": 1,
+        "tipo": "PDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 40.0,
+        "skillRadius": null,
+        "reuse": 13000.0,
+        "minLvl": 40,
+        "niveis": [
+          [40, 431],
+          [40, 458],
+          [40, 486],
+          [43, 516],
+          [43, 547],
+          [43, 579],
+          [46, 612],
+          [46, 647],
+          [46, 683],
+          [49, 721],
+          [49, 760],
+          [49, 800],
+          [52, 842],
+          [52, 885],
+          [52, 929],
+          [55, 974],
+          [55, 1021],
+          [55, 1069],
+          [58, 1118],
+          [58, 1169],
+          [58, 1220],
+          [60, 1272],
+          [60, 1326],
+          [62, 1380],
+          [62, 1435],
+          [64, 1491],
+          [64, 1548],
+          [66, 1605],
+          [66, 1663],
+          [68, 1721],
+          [68, 1780],
+          [70, 1838],
+          [70, 1897],
+          [72, 1956],
+          [72, 2015],
+          [74, 2073],
+          [74, 2131]
+        ]
+      },
+      "unlock": 40,
+      "niveis": [
+        [40, 431],
+        [40, 458],
+        [40, 486],
+        [43, 516],
+        [43, 547],
+        [43, 579],
+        [46, 612],
+        [46, 647],
+        [46, 683],
+        [49, 721],
+        [49, 760],
+        [49, 800],
+        [52, 842],
+        [52, 885],
+        [52, 929],
+        [55, 974],
+        [55, 1021],
+        [55, 1069],
+        [58, 1118],
+        [58, 1169],
+        [58, 1220],
+        [60, 1272],
+        [60, 1326],
+        [62, 1380],
+        [62, 1435],
+        [64, 1491],
+        [64, 1548],
+        [66, 1605],
+        [66, 1663],
+        [68, 1721],
+        [68, 1780],
+        [70, 1838],
+        [70, 1897],
+        [72, 1956],
+        [72, 2015],
+        [74, 2073],
+        [74, 2131]
+      ],
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
+      "cores": "aura",
+      "som": "au_golpe",
+      "desc": "Triple Slash"
+    },
+    {
+      "name": "Sonic Focus",
+      "pose": "e_s5",
+      "cd": 1.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill8",
+      "l2": {
+        "id": 8,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 1000.0,
+        "minLvl": 40,
+        "niveis": [
+          [40, 0],
+          [43, 0],
+          [49, 0],
+          [55, 0],
+          [60, 0],
+          [66, 0],
+          [70, 0]
+        ]
+      },
+      "unlock": 40,
+      "pronta": false,
+      "motivo": "BUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Sonic Focus",
+      "fxl2": {
+        "ca": [
+          "mo_focus_sonic_ca"
+        ],
+        "ta": [
+          "mo_focus_sonic_ta"
+        ]
+      }
+    },
+    {
+      "name": "Detect Animal Weakness",
+      "pose": "e_s6",
+      "cd": 10.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill87",
+      "l2": {
+        "id": 87,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 10000.0,
+        "minLvl": 40,
+        "niveis": [
+          [40, 0]
+        ]
+      },
+      "unlock": 40,
+      "pronta": false,
+      "motivo": "BUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Detect Animal Weakness",
+      "fxl2": {
+        "ca": [
+          "mo_war_cry_ca"
+        ],
+        "ta": [
+          "mo_war_cry_ta"
+        ]
+      }
+    },
+    {
+      "name": "Fatal Strike",
+      "pose": "e_s7",
+      "cd": 13.0,
+      "dmg": 3044,
+      "dur": 0.3,
+      "range": 3.2,
+      "half": 0.9,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill190",
+      "l2": {
+        "id": 190,
+        "tipo": "PDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 40.0,
+        "skillRadius": null,
+        "reuse": 13000.0,
+        "minLvl": 40,
+        "niveis": [
+          [40, 615],
+          [40, 654],
+          [40, 694],
+          [43, 737],
+          [43, 781],
+          [43, 827],
+          [46, 875],
+          [46, 924],
+          [46, 976],
+          [49, 1030],
+          [49, 1085],
+          [49, 1143],
+          [52, 1202],
+          [52, 1264],
+          [52, 1327],
+          [55, 1392],
+          [55, 1459],
+          [55, 1527],
+          [58, 1597],
+          [58, 1669],
+          [58, 1743],
+          [60, 1817],
+          [60, 1894],
+          [62, 1971],
+          [62, 2050],
+          [64, 2130],
+          [64, 2211],
+          [66, 2293],
+          [66, 2375],
+          [68, 2459],
+          [68, 2542],
+          [70, 2626],
+          [70, 2710],
+          [72, 2794],
+          [72, 2878],
+          [74, 2961],
+          [74, 3044]
+        ]
+      },
+      "unlock": 40,
+      "niveis": [
+        [40, 615],
+        [40, 654],
+        [40, 694],
+        [43, 737],
+        [43, 781],
+        [43, 827],
+        [46, 875],
+        [46, 924],
+        [46, 976],
+        [49, 1030],
+        [49, 1085],
+        [49, 1143],
+        [52, 1202],
+        [52, 1264],
+        [52, 1327],
+        [55, 1392],
+        [55, 1459],
+        [55, 1527],
+        [58, 1597],
+        [58, 1669],
+        [58, 1743],
+        [60, 1817],
+        [60, 1894],
+        [62, 1971],
+        [62, 2050],
+        [64, 2130],
+        [64, 2211],
+        [66, 2293],
+        [66, 2375],
+        [68, 2459],
+        [68, 2542],
+        [70, 2626],
+        [70, 2710],
+        [72, 2794],
+        [72, 2878],
+        [74, 2961],
+        [74, 3044]
+      ],
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
+      "cores": "aura",
+      "som": "au_golpe",
+      "desc": "Fatal Strike",
+      "fxl2": {
+        "ca": [
+          "at_fatal_strike_ca",
+          "at_fatal_strike_cs"
+        ],
+        "ta": [
+          "at_fatal_strike_ta"
+        ]
+      }
+    },
+    {
+      "name": "Hammer Crush",
+      "pose": "e_s1",
+      "cd": 13.0,
+      "dmg": 2009,
+      "dur": 0.3,
+      "range": 3.2,
+      "half": 0.9,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill260",
+      "l2": {
+        "id": 260,
+        "tipo": "PDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 40.0,
+        "skillRadius": null,
+        "reuse": 13000.0,
+        "minLvl": 40,
+        "niveis": [
+          [40, 406],
+          [40, 432],
+          [40, 458],
+          [43, 486],
+          [43, 515],
+          [43, 546],
+          [46, 577],
+          [46, 610],
+          [46, 644],
+          [49, 680],
+          [49, 717],
+          [49, 754],
+          [52, 794],
+          [52, 834],
+          [52, 876],
+          [55, 919],
+          [55, 963],
+          [55, 1008],
+          [58, 1054],
+          [58, 1102],
+          [58, 1150],
+          [60, 1200],
+          [60, 1250],
+          [62, 1301],
+          [62, 1353],
+          [64, 1406],
+          [64, 1460],
+          [66, 1513],
+          [66, 1568],
+          [68, 1623],
+          [68, 1678],
+          [70, 1733],
+          [70, 1789],
+          [72, 1844],
+          [72, 1900],
+          [74, 1955],
+          [74, 2009]
+        ]
+      },
+      "unlock": 40,
+      "niveis": [
+        [40, 406],
+        [40, 432],
+        [40, 458],
+        [43, 486],
+        [43, 515],
+        [43, 546],
+        [46, 577],
+        [46, 610],
+        [46, 644],
+        [49, 680],
+        [49, 717],
+        [49, 754],
+        [52, 794],
+        [52, 834],
+        [52, 876],
+        [55, 919],
+        [55, 963],
+        [55, 1008],
+        [58, 1054],
+        [58, 1102],
+        [58, 1150],
+        [60, 1200],
+        [60, 1250],
+        [62, 1301],
+        [62, 1353],
+        [64, 1406],
+        [64, 1460],
+        [66, 1513],
+        [66, 1568],
+        [68, 1623],
+        [68, 1678],
+        [70, 1733],
+        [70, 1789],
+        [72, 1844],
+        [72, 1900],
+        [74, 1955],
+        [74, 2009]
+      ],
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
+      "cores": "aura",
+      "som": "au_golpe",
+      "desc": "Hammer Crush",
+      "fxl2": {
+        "ca": [
+          "at_fatal_strike_ca",
+          "at_stun_attack_ca",
+          "at_shield_stun_cs"
+        ],
+        "ta": [
+          "at_stun_attack_ta"
+        ]
+      }
+    },
+    {
+      "name": "Sonic Blaster",
+      "pose": "e_s2",
+      "cd": 10.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill6",
+      "l2": {
+        "id": 6,
+        "tipo": "CHARGEDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 10000.0,
+        "minLvl": 43,
+        "niveis": [
+          [43, 369],
+          [43, 392],
+          [43, 417],
+          [43, 442],
+          [43, 469],
+          [43, 496],
+          [46, 525],
+          [46, 555],
+          [46, 586],
+          [49, 618],
+          [49, 651],
+          [49, 686],
+          [52, 722],
+          [52, 758],
+          [52, 796],
+          [55, 835],
+          [55, 875],
+          [55, 916],
+          [58, 959],
+          [58, 1002],
+          [58, 1046],
+          [60, 1091],
+          [60, 1136],
+          [62, 1183],
+          [62, 1230],
+          [64, 1278],
+          [64, 1327],
+          [66, 1376],
+          [66, 1425],
+          [68, 1475],
+          [68, 1525],
+          [70, 1576],
+          [70, 1626],
+          [72, 1677],
+          [72, 1727],
+          [74, 1777],
+          [74, 1827]
+        ]
+      },
+      "unlock": 43,
+      "pronta": false,
+      "motivo": "CHARGEDAM",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Sonic Blaster"
+    },
+    {
+      "name": "Sonic Buster",
+      "pose": "e_s3",
+      "cd": 6.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 1.2,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill9",
+      "l2": {
+        "id": 9,
+        "tipo": "CHARGEDAM",
+        "alvo": "TARGET_AREA",
+        "castRange": 40.0,
+        "skillRadius": 200.0,
+        "reuse": 6000.0,
+        "minLvl": 43,
+        "niveis": [
+          [43, 111],
+          [43, 118],
+          [43, 124],
+          [46, 132],
+          [46, 139],
+          [46, 147],
+          [49, 155],
+          [49, 163],
+          [49, 172],
+          [52, 181],
+          [52, 190],
+          [52, 199],
+          [55, 209],
+          [55, 219],
+          [55, 229],
+          [58, 240],
+          [58, 251],
+          [58, 262],
+          [60, 273],
+          [60, 284],
+          [62, 296],
+          [62, 308],
+          [64, 320],
+          [64, 332],
+          [66, 344],
+          [66, 357],
+          [68, 369],
+          [68, 382],
+          [70, 394],
+          [70, 407],
+          [72, 420],
+          [72, 432],
+          [74, 445],
+          [74, 457]
+        ]
+      },
+      "unlock": 43,
+      "pronta": false,
+      "motivo": "CHARGEDAM",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Sonic Buster"
+    },
+    {
+      "name": "Detect Plant Weakness",
+      "pose": "e_s4",
+      "cd": 10.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill104",
+      "l2": {
+        "id": 104,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 10000.0,
+        "minLvl": 46,
+        "niveis": [
+          [46, 0]
+        ]
+      },
+      "unlock": 46,
+      "pronta": false,
+      "motivo": "BUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Detect Plant Weakness",
+      "fxl2": {
+        "ca": [
+          "mo_war_cry_ca"
+        ],
+        "ta": [
+          "mo_war_cry_ta"
+        ]
+      }
+    },
+    {
+      "name": "Double Sonic Slash",
+      "pose": "e_s5",
+      "cd": 11.0,
+      "dmg": 0,
+      "dur": 0.3,
+      "range": 3.2,
+      "half": 0.9,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill5",
+      "l2": {
+        "id": 5,
+        "tipo": "CHARGEDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 40.0,
+        "skillRadius": null,
+        "reuse": 11000.0,
+        "minLvl": 49,
+        "niveis": [
+          [49, 918],
+          [49, 971],
+          [49, 1025],
+          [49, 1081],
+          [49, 1140],
+          [49, 1200],
+          [52, 1262],
+          [52, 1327],
+          [52, 1393],
+          [55, 1461],
+          [55, 1531],
+          [55, 1603],
+          [58, 1677],
+          [58, 1753],
+          [58, 1830],
+          [60, 1908],
+          [60, 1988],
+          [62, 2070],
+          [62, 2153],
+          [64, 2237],
+          [64, 2322],
+          [66, 2408],
+          [66, 2494],
+          [68, 2581],
+          [68, 2669],
+          [70, 2757],
+          [70, 2846],
+          [72, 2934],
+          [72, 3022],
+          [74, 3109],
+          [74, 3196]
+        ]
+      },
+      "unlock": 49,
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
+      "cores": "aura",
+      "som": "au_golpe",
+      "desc": "Double Sonic Slash"
+    },
+    {
+      "name": "Sonic Storm",
+      "pose": "e_s6",
+      "cd": 13.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 15.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill7",
+      "l2": {
+        "id": 7,
+        "tipo": "CHARGEDAM",
+        "alvo": "TARGET_AREA",
+        "castRange": 500.0,
+        "skillRadius": 150.0,
+        "reuse": 13000.0,
+        "minLvl": 49,
+        "niveis": [
+          [49, 155],
+          [49, 163],
+          [49, 172],
+          [52, 181],
+          [52, 190],
+          [52, 199],
+          [55, 209],
+          [55, 219],
+          [55, 229],
+          [58, 240],
+          [58, 251],
+          [58, 262],
+          [60, 273],
+          [60, 284],
+          [62, 296],
+          [62, 308],
+          [64, 320],
+          [64, 332],
+          [66, 344],
+          [66, 357],
+          [68, 369],
+          [68, 382],
+          [70, 394],
+          [70, 407],
+          [72, 420],
+          [72, 432],
+          [74, 445],
+          [74, 457]
+        ]
+      },
+      "unlock": 49,
+      "pronta": false,
+      "motivo": "CHARGEDAM",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Sonic Storm"
+    },
+    {
+      "name": "Detect Monster Weakness",
+      "pose": "e_s7",
+      "cd": 10.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill80",
+      "l2": {
+        "id": 80,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 10000.0,
+        "minLvl": 52,
+        "niveis": [
+          [52, 0]
+        ]
+      },
+      "unlock": 52,
+      "pronta": false,
+      "motivo": "BUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Detect Monster Weakness",
+      "fxl2": {
+        "ca": [
+          "mo_war_cry_ca"
+        ],
+        "ta": [
+          "mo_war_cry_ta"
+        ]
+      }
+    },
+    {
+      "name": "Triple Sonic Slash",
+      "pose": "e_s1",
+      "cd": 20.0,
+      "dmg": 0,
+      "dur": 0.3,
+      "range": 3.2,
+      "half": 0.9,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill261",
+      "l2": {
+        "id": 261,
+        "tipo": "CHARGEDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 40.0,
+        "skillRadius": null,
+        "reuse": 20000.0,
+        "minLvl": 55,
+        "niveis": [
+          [55, 1948],
+          [55, 2042],
+          [55, 2138],
+          [58, 2236],
+          [58, 2337],
+          [58, 2439],
+          [60, 2544],
+          [60, 2651],
+          [62, 2760],
+          [62, 2870],
+          [64, 2982],
+          [64, 3095],
+          [66, 3210],
+          [66, 3325],
+          [68, 3442],
+          [68, 3559],
+          [70, 3676],
+          [70, 3794],
+          [72, 3911],
+          [72, 4029],
+          [74, 4146],
+          [74, 4262]
+        ]
+      },
+      "unlock": 55,
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
+      "cores": "aura",
+      "som": "au_golpe",
+      "desc": "Triple Sonic Slash"
+    },
+    {
+      "name": "Detect Dragon Weakness",
+      "pose": "e_s2",
+      "cd": 10.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill88",
+      "l2": {
+        "id": 88,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 10000.0,
+        "minLvl": 58,
+        "niveis": [
+          [58, 0]
+        ]
+      },
+      "unlock": 58,
+      "pronta": false,
+      "motivo": "BUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Detect Dragon Weakness",
+      "fxl2": {
+        "ca": [
+          "mo_war_cry_ca"
+        ],
+        "ta": [
+          "mo_war_cry_ta"
+        ]
+      }
+    },
+    {
+      "name": "Sonic Move",
+      "pose": "e_s3",
+      "cd": 60.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill451",
+      "l2": {
+        "id": 451,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 60000.0,
+        "minLvl": 62,
+        "niveis": [
+          [62, 0],
+          [68, 0]
+        ]
+      },
+      "unlock": 62,
+      "pronta": false,
+      "motivo": "BUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Sonic Move",
+      "fxl2": {
+        "ca": [
+          "mo_dash_ca"
+        ],
+        "ta": [
+          "mo_dash_ta"
+        ]
+      }
+    },
+    {
+      "name": "Duelist Spirit",
+      "pose": "e_s4",
+      "cd": 120.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill297",
+      "l2": {
+        "id": 297,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 120000.0,
+        "minLvl": 64,
+        "niveis": [
+          [64, 0],
+          [72, 0]
+        ]
+      },
+      "unlock": 64,
+      "pronta": false,
+      "motivo": "BUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Duelist Spirit",
+      "fxl2": {
+        "ca": [
+          "mo_rapid_shot_ca"
+        ],
+        "ta": [
+          "mo_rapid_shot_ta"
+        ]
+      }
+    },
+    {
+      "name": "Eye of Hunter",
+      "pose": "e_s5",
+      "cd": 10.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill359",
+      "l2": {
+        "id": 359,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 10000.0,
+        "minLvl": 77,
+        "niveis": [
+          [77, 0]
+        ]
+      },
+      "unlock": 77,
+      "pronta": false,
+      "motivo": "BUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Eye of Hunter",
+      "fxl2": {
+        "ca": [
+          "mo_dash_ca"
+        ],
+        "ta": [
+          "mo_dash_ta"
+        ]
+      }
+    },
+    {
+      "name": "Battle Force",
+      "pose": "e_s6",
+      "cd": 30.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill426",
+      "l2": {
+        "id": 426,
+        "tipo": "FUSION",
+        "alvo": "TARGET_PARTY_OTHER",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 30000.0,
+        "minLvl": 77,
+        "niveis": [
+          [77, 0]
+        ]
+      },
+      "unlock": 77,
+      "pronta": false,
+      "motivo": "FUSION",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Battle Force",
+      "fxl2": {
+        "ca": [
+          "s_u806_ca",
+          "s_u806_cs"
+        ]
+      }
+    },
+    {
+      "name": "Sonic Rage",
+      "pose": "e_s7",
+      "cd": 1.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill345",
+      "l2": {
+        "id": 345,
+        "tipo": "PDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 1000.0,
+        "minLvl": 78,
+        "niveis": [
+          [78, 0]
+        ]
+      },
+      "unlock": 78,
+      "niveis": [
+        [78, 0]
+      ],
+      "proj": {
+        "speed": 16,
+        "width": 1.1,
+        "pierce": false,
+        "visual": "l2:at_sonic_rage_fl|at_sonic_rage_ta|energy_bolt",
+        "escala": 1.1
+      },
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Sonic Rage",
+      "fxl2": {
+        "ca": [
+          "at_fatal_strike_ca"
+        ],
+        "fl": [
+          "at_sonic_rage_fl"
+        ],
+        "ta": [
+          "at_sonic_rage_ta"
+        ]
+      }
+    },
+    {
+      "name": "Eye of Slayer",
+      "pose": "e_s1",
+      "cd": 10.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill360",
+      "l2": {
+        "id": 360,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 10000.0,
+        "minLvl": 78,
+        "niveis": [
+          [78, 0]
+        ]
+      },
+      "unlock": 78,
+      "pronta": false,
+      "motivo": "BUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Eye of Slayer",
+      "fxl2": {
+        "ca": [
+          "mo_dash_ca"
+        ],
+        "ta": [
+          "mo_dash_ta"
+        ]
+      }
+    },
+    {
+      "name": "Braveheart",
+      "pose": "e_s2",
+      "cd": 600.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill440",
+      "l2": {
+        "id": 440,
+        "tipo": "COMBATPOINTHEAL",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 600000.0,
+        "minLvl": 78,
+        "niveis": [
+          [78, 1000]
+        ]
+      },
+      "unlock": 78,
+      "pronta": false,
+      "motivo": "COMBATPOINTHEAL",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Braveheart",
+      "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
+        "ta": [
+          "wh_cure_poison_ta"
+        ]
+      }
+    },
+    {
+      "name": "Sonic Barrier",
+      "pose": "e_s3",
+      "cd": 1800.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill442",
+      "l2": {
+        "id": 442,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 1800000.0,
+        "minLvl": 79,
+        "niveis": [
+          [79, 0]
+        ]
+      },
+      "unlock": 79,
+      "pronta": false,
+      "motivo": "BUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Sonic Barrier",
+      "fxl2": {
+        "ca": [
+          "s_u804_a_ca"
+        ],
+        "ta": [
+          "mo_ultimate_defence_a_ca",
+          "mo_ultimate_defence_ta"
+        ]
+      }
+    },
+    {
+      "name": "Symbol of Energy",
+      "pose": "e_s4",
+      "cd": 1800.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill458",
+      "l2": {
+        "id": 458,
+        "tipo": "SIGNET",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": 180.0,
+        "reuse": 1800000.0,
+        "minLvl": 80,
+        "niveis": [
+          [80, 200]
+        ]
+      },
+      "unlock": 80,
+      "pronta": false,
+      "motivo": "SIGNET",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Symbol of Energy",
+      "fxl2": {
+        "ca": [
+          "s_u807_fighter_ca"
+        ],
+        "ta": [
+          "s_u807_ta"
+        ]
+      }
+    }
+  ]
+}

@@ -13315,6 +13315,74 @@
   "clerico": [
    "robe",
    "light"
+  ],
+  "warrior": [
+   "heavy",
+   "light"
+  ],
+  "gladiator": [
+   "heavy",
+   "light"
+  ],
+  "warlord": [
+   "heavy",
+   "light"
+  ],
+  "duelist": [
+   "heavy",
+   "light"
+  ],
+  "dreadnought": [
+   "heavy",
+   "light"
+  ],
+  "rogue": [
+   "light"
+  ],
+  "treasurehunter": [
+   "light"
+  ],
+  "hawkeye": [
+   "light"
+  ],
+  "adventurer": [
+   "light"
+  ],
+  "sagittarius": [
+   "light"
+  ],
+  "phoenixknight": [
+   "heavy"
+  ],
+  "hellknight": [
+   "heavy"
+  ],
+  "necromancer": [
+   "robe"
+  ],
+  "warlock": [
+   "robe"
+  ],
+  "archmage": [
+   "robe"
+  ],
+  "soultaker": [
+   "robe"
+  ],
+  "arcanalord": [
+   "robe"
+  ],
+  "prophet": [
+   "robe",
+   "light"
+  ],
+  "cardinal": [
+   "robe",
+   "light"
+  ],
+  "hierophant": [
+   "robe",
+   "light"
   ]
  },
  "bagMax": 80

@@ -1,0 +1,2513 @@
+{
+  "id": "arcanalord",
+  "name": "Arcana Lord",
+  "_nota": "Arcana Lord do L2 (classe teste ate o Nv 80, dono 28/11/2026). Gerado por tools/classes_l2/montar_magos.py com os numeros do aCis (Human Mystic > Human Wizard > Warlock > Arcana Lord). 3a profissao (Nv 76+). Summoner.",
+  "mastery": {
+    "xpHit": 1,
+    "xpSkill": 2,
+    "levels": [
+      0,
+      30,
+      90,
+      180,
+      320,
+      520
+    ]
+  },
+  "variants": [],
+  "basico": {
+    "_nota": "Wind Strike do L2 vira o ataque padrao (3 golpes do combo).",
+    "name": "Wind Strike",
+    "tipo": "proj",
+    "dmg": 18,
+    "range": 18.0,
+    "css": "#e8ffe0",
+    "som": "bp_b",
+    "proj": {
+      "speed": 18,
+      "width": 0.9,
+      "pierce": false,
+      "visual": "l2:el_wind_strike_fl|el_wind_strike_ta|wind",
+      "escala": 1.3
+    },
+    "fxl2": {
+      "ca": [
+        "el_wind_strike_ca",
+        "el_wind_strike_pr"
+      ],
+      "fl": [
+        "el_wind_strike_fl"
+      ],
+      "ta": [
+        "el_wind_strike_ta"
+      ]
+    },
+    "l2": {
+      "id": 1177,
+      "power": 21,
+      "niveis": [
+        [1, 12],
+        [7, 13],
+        [7, 15],
+        [14, 18],
+        [14, 21]
+      ],
+      "reuse": 6000.0
+    },
+    "niveis": {
+      "sweep": {
+        "n": 1,
+        "mul": 0.8
+      },
+      "thrust": {
+        "n": 2,
+        "mul": 1.0
+      },
+      "spin": {
+        "n": 3,
+        "mul": 1.2
+      }
+    }
+  },
+  "sons": {
+    "bp_b_swing": [
+      [
+        "wind_strike_cast",
+        0.6,
+        1.1
+      ]
+    ],
+    "bp_b_hit": [
+      [
+        "wind_strike_explotion",
+        0.7,
+        1
+      ]
+    ],
+    "au_mag_swing": [
+      [
+        "wind_strike_cast",
+        0.6,
+        1.1
+      ]
+    ],
+    "au_mag_hit": [
+      [
+        "wind_strike_explotion",
+        0.7,
+        1
+      ]
+    ],
+    "au_cura_swing": [
+      [
+        "heal_cast",
+        0.6,
+        1.1
+      ]
+    ],
+    "au_cura_hit": [
+      [
+        "heal_shot",
+        0.7,
+        1
+      ]
+    ],
+    "au_buff_swing": [
+      [
+        "shield_cast",
+        0.6,
+        1.1
+      ]
+    ],
+    "au_buff_hit": [
+      [
+        "shield_shot",
+        0.7,
+        1
+      ]
+    ],
+    "au_golpe_swing": [
+      [
+        "power_strike_cast",
+        0.6,
+        1.1
+      ]
+    ],
+    "au_golpe_hit": [
+      [
+        "power_strike_shot",
+        0.7,
+        1
+      ]
+    ],
+    "au_dreno_swing": [
+      [
+        "drain_energy_cast",
+        0.6,
+        1.1
+      ]
+    ],
+    "au_dreno_hit": [
+      [
+        "drain_energy_shot",
+        0.7,
+        1
+      ]
+    ]
+  },
+  "skills": [
+    {
+      "name": "Self Heal",
+      "pose": "e_s1",
+      "cd": 10.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1216",
+      "l2": {
+        "id": 1216,
+        "tipo": "HEAL",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 10000.0,
+        "minLvl": 1,
+        "niveis": [
+          [1, 42]
+        ],
+        "curaNiveis": [
+          [1, 42]
+        ]
+      },
+      "unlock": 1,
+      "cura": 42,
+      "suporte": {
+        "tipo": "cura",
+        "alvo": "eu",
+        "fx": "wh_heal_ta"
+      },
+      "fx": "conjura",
+      "cores": "cura",
+      "som": "au_cura",
+      "desc": "Recupera HP. Aqui: em voce.",
+      "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
+        "ta": [
+          "wh_heal_ta"
+        ]
+      }
+    },
+    {
+      "name": "Heal",
+      "pose": "e_s2",
+      "cd": 10.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1011",
+      "l2": {
+        "id": 1011,
+        "tipo": "HEAL",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 10000.0,
+        "minLvl": 7,
+        "niveis": [
+          [7, 49],
+          [7, 58],
+          [7, 67],
+          [14, 83],
+          [14, 95],
+          [14, 107]
+        ],
+        "curaNiveis": [
+          [7, 49],
+          [7, 58],
+          [7, 67],
+          [14, 83],
+          [14, 95],
+          [14, 107]
+        ]
+      },
+      "unlock": 7,
+      "cura": 107,
+      "suporte": {
+        "tipo": "cura",
+        "fx": "wh_heal_ta"
+      },
+      "fx": "conjura",
+      "cores": "cura",
+      "som": "au_cura",
+      "desc": "Recupera HP. Aqui: o aliado da mira (ate 18 m) ou voce.",
+      "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
+        "ta": [
+          "wh_heal_ta"
+        ]
+      }
+    },
+    {
+      "name": "Cure Poison",
+      "pose": "e_s3",
+      "cd": 15.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1012",
+      "l2": {
+        "id": 1012,
+        "tipo": "NEGATE",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 15000.0,
+        "minLvl": 7,
+        "niveis": [
+          [7, 0]
+        ]
+      },
+      "unlock": 7,
+      "pronta": false,
+      "motivo": "NEGATE",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Cura envenenamento. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
+        "ta": [
+          "wh_cure_poison_ta"
+        ]
+      }
+    },
+    {
+      "name": "Shield",
+      "pose": "e_s4",
+      "cd": 6.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1040",
+      "l2": {
+        "id": 1040,
+        "tipo": "BUFF",
+        "alvo": "TARGET_ONE",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 6000.0,
+        "minLvl": 7,
+        "niveis": [
+          [7, 0]
+        ],
+        "durBuff": 10800
+      },
+      "unlock": 7,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Shield",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0.08,
+        "fx": "wh_shield_ta"
+      },
+      "fx": "conjura",
+      "cores": "cura",
+      "som": "au_buff",
+      "desc": "Aumenta a P. Def por um tempo. Aqui: o aliado da mira (ate 12 m) ou voce.",
+      "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
+        "ta": [
+          "wh_shield_ta"
+        ]
+      }
+    },
+    {
+      "name": "Might",
+      "pose": "e_s5",
+      "cd": 6.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1068",
+      "l2": {
+        "id": 1068,
+        "tipo": "BUFF",
+        "alvo": "TARGET_ONE",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 6000.0,
+        "minLvl": 7,
+        "niveis": [
+          [7, 0]
+        ],
+        "durBuff": 10800
+      },
+      "unlock": 7,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Might",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0.08,
+        "def": 0,
+        "fx": "su_might_ta"
+      },
+      "fx": "conjura",
+      "cores": "cura",
+      "som": "au_buff",
+      "desc": "Aumenta o P. Atk por um tempo. Aqui: o aliado da mira (ate 12 m) ou voce.",
+      "fxl2": {
+        "ca": [
+          "su_empower_ca"
+        ],
+        "ta": [
+          "su_might_ta"
+        ]
+      }
+    },
+    {
+      "name": "Curse: Poison",
+      "pose": "e_s6",
+      "cd": 12.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1168",
+      "l2": {
+        "id": 1168,
+        "tipo": "POISON",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 12000.0,
+        "minLvl": 7,
+        "niveis": [
+          [7, 70],
+          [20, 70],
+          [30, 70]
+        ]
+      },
+      "unlock": 7,
+      "pronta": false,
+      "motivo": "POISON",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Maldicao venenosa instantanea. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "bl_berserker_spirit_ca"
+        ],
+        "ta": [
+          "bl_curse_poison_ta"
+        ]
+      }
+    },
+    {
+      "name": "Ice Bolt",
+      "pose": "e_s7",
+      "cd": 8.0,
+      "dmg": 16,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1184",
+      "l2": {
+        "id": 1184,
+        "tipo": "MDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 8000.0,
+        "minLvl": 7,
+        "niveis": [
+          [7, 8],
+          [7, 9],
+          [14, 11],
+          [14, 13],
+          [20, 14],
+          [20, 16]
+        ]
+      },
+      "unlock": 7,
+      "niveis": [
+        [7, 8],
+        [7, 9],
+        [14, 11],
+        [14, 13],
+        [20, 14],
+        [20, 16]
+      ],
+      "proj": {
+        "speed": 120,
+        "width": 1.1,
+        "pierce": false,
+        "visual": "l2:|el_ice_bolt_ta|",
+        "escala": 1.1
+      },
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Congela o inimigo e reduz a velocidade dele na hora. Aqui: na mira (ate 18 m).",
+      "fxl2": {
+        "ca": [
+          "el_ice_bolt_ca"
+        ],
+        "ta": [
+          "el_ice_bolt_ta"
+        ]
+      }
+    },
+    {
+      "name": "Battle Heal",
+      "pose": "e_s1",
+      "cd": 3.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1015",
+      "l2": {
+        "id": 1015,
+        "tipo": "HEAL",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 3000.0,
+        "minLvl": 14,
+        "niveis": [
+          [14, 83],
+          [14, 95],
+          [14, 107]
+        ],
+        "curaNiveis": [
+          [14, 83],
+          [14, 95],
+          [14, 107]
+        ]
+      },
+      "unlock": 14,
+      "cura": 107,
+      "suporte": {
+        "tipo": "cura",
+        "fx": "wh_heal_ta"
+      },
+      "fx": "conjura",
+      "cores": "cura",
+      "som": "au_cura",
+      "desc": "Recupera HP rapidamente. Aqui: o aliado da mira (ate 18 m) ou voce.",
+      "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
+        "ta": [
+          "wh_heal_ta"
+        ]
+      }
+    },
+    {
+      "name": "Group Heal",
+      "pose": "e_s2",
+      "cd": 25.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 30.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1027",
+      "l2": {
+        "id": 1027,
+        "tipo": "HEAL",
+        "alvo": "TARGET_PARTY",
+        "castRange": null,
+        "skillRadius": 1000.0,
+        "reuse": 25000.0,
+        "minLvl": 14,
+        "niveis": [
+          [14, 66],
+          [14, 76],
+          [14, 86]
+        ],
+        "curaNiveis": [
+          [14, 66],
+          [14, 76],
+          [14, 86]
+        ]
+      },
+      "unlock": 14,
+      "cura": 86,
+      "suporte": {
+        "tipo": "curagrupo",
+        "raio": 30.0,
+        "fx": "wh_heal_ta"
+      },
+      "fx": "conjura",
+      "cores": "cura",
+      "som": "au_cura",
+      "desc": "Recupera o HP dos membros do grupo. Aqui: voce e o seu grupo ate 30 m.",
+      "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
+        "ta": [
+          "wh_heal_ta"
+        ]
+      }
+    },
+    {
+      "name": "Vampiric Touch",
+      "pose": "e_s3",
+      "cd": 12.0,
+      "dmg": 32,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1147",
+      "l2": {
+        "id": 1147,
+        "tipo": "DRAIN",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 12000.0,
+        "minLvl": 14,
+        "niveis": [
+          [14, 18],
+          [14, 21],
+          [20, 23],
+          [20, 26],
+          [25, 29],
+          [25, 32]
+        ]
+      },
+      "unlock": 14,
+      "niveis": [
+        [14, 18],
+        [14, 21],
+        [20, 23],
+        [20, 26],
+        [25, 29],
+        [25, 32]
+      ],
+      "proj": {
+        "speed": 120,
+        "width": 1.1,
+        "pierce": false,
+        "visual": "morcegos",
+        "escala": 1.1
+      },
+      "golpe": {
+        "e": "leve"
+      },
+      "roubo": 0.4,
+      "fx": "conjura",
+      "cores": "sangue",
+      "som": "au_dreno",
+      "desc": "Absorve HP. Aqui: na mira (ate 18 m)."
+    },
+    {
+      "name": "Curse: Weakness",
+      "pose": "e_s4",
+      "cd": 8.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1164",
+      "l2": {
+        "id": 1164,
+        "tipo": "DEBUFF",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 8000.0,
+        "minLvl": 14,
+        "niveis": [
+          [14, 80],
+          [20, 80],
+          [25, 80],
+          [30, 80],
+          [35, 80]
+        ]
+      },
+      "unlock": 14,
+      "pronta": false,
+      "motivo": "DEBUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Maldicao instantanea que reduz o P. Atk do alvo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+    },
+    {
+      "name": "Concentration",
+      "pose": "e_s5",
+      "cd": 6.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1078",
+      "l2": {
+        "id": 1078,
+        "tipo": "BUFF",
+        "alvo": "TARGET_ONE",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 6000.0,
+        "minLvl": 20,
+        "niveis": [
+          [20, 0],
+          [30, 0]
+        ]
+      },
+      "unlock": 20,
+      "pronta": false,
+      "motivo": "BUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Diminui por um tempo a chance de a magia ser interrompida por dano. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "su_empower_ca"
+        ],
+        "ta": [
+          "su_concentration_ta"
+        ]
+      }
+    },
+    {
+      "name": "Summon Kat the Cat",
+      "pose": "e_s6",
+      "cd": 20.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1111",
+      "l2": {
+        "id": 1111,
+        "tipo": "SUMMON",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 20000.0,
+        "minLvl": 20,
+        "niveis": [
+          [20, 0],
+          [25, 0],
+          [30, 0],
+          [35, 0],
+          [40, 0],
+          [44, 0],
+          [48, 0],
+          [52, 0],
+          [56, 0],
+          [58, 0],
+          [60, 0],
+          [62, 0],
+          [64, 0],
+          [66, 0],
+          [68, 0],
+          [70, 0],
+          [72, 0],
+          [74, 0]
+        ]
+      },
+      "unlock": 20,
+      "pronta": false,
+      "motivo": "SUMMON",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Invoca Kat the Cat, que repoe MP. Gasta 3 Crystals: D-Grade e 30% do XP ganho enquanto estiver ativa. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "su_summon_a_ca"
+        ]
+      }
+    },
+    {
+      "name": "Servitor Heal",
+      "pose": "e_s7",
+      "cd": 10.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1127",
+      "l2": {
+        "id": 1127,
+        "tipo": "HEAL",
+        "alvo": "TARGET_PET",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 10000.0,
+        "minLvl": 20,
+        "niveis": [
+          [20, 145],
+          [20, 162],
+          [20, 181],
+          [25, 212],
+          [25, 222],
+          [25, 234],
+          [30, 269],
+          [30, 281],
+          [30, 294],
+          [35, 333],
+          [35, 347],
+          [35, 361],
+          [40, 404],
+          [40, 419],
+          [40, 434],
+          [44, 465],
+          [44, 481],
+          [44, 496],
+          [48, 528],
+          [48, 544],
+          [48, 561],
+          [52, 593],
+          [52, 609],
+          [52, 626],
+          [56, 658],
+          [56, 674],
+          [56, 690],
+          [58, 706],
+          [58, 722],
+          [60, 737],
+          [60, 753],
+          [62, 768],
+          [62, 783],
+          [64, 798],
+          [64, 812],
+          [66, 826],
+          [66, 840],
+          [68, 854],
+          [68, 867],
+          [70, 879],
+          [70, 892],
+          [72, 904],
+          [72, 915],
+          [74, 926],
+          [74, 936]
+        ]
+      },
+      "unlock": 20,
+      "pronta": false,
+      "motivo": "HEAL",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Recupera o HP do servo (invocacao). Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
+        "ta": [
+          "wh_heal_ta"
+        ]
+      }
+    },
+    {
+      "name": "Aura Burn",
+      "pose": "e_s1",
+      "cd": 2.5,
+      "dmg": 36,
+      "dur": 0.28,
+      "range": 4.5,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1172",
+      "l2": {
+        "id": 1172,
+        "tipo": "MDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 150.0,
+        "skillRadius": null,
+        "reuse": 2500.0,
+        "minLvl": 20,
+        "niveis": [
+          [20, 19],
+          [20, 21],
+          [25, 24],
+          [25, 25],
+          [30, 28],
+          [30, 30],
+          [35, 33],
+          [35, 36]
+        ]
+      },
+      "unlock": 20,
+      "niveis": [
+        [20, 19],
+        [20, 21],
+        [25, 24],
+        [25, 25],
+        [30, 28],
+        [30, 30],
+        [35, 33],
+        [35, 36]
+      ],
+      "proj": {
+        "speed": 120,
+        "width": 1.1,
+        "pierce": false,
+        "visual": "l2:|el_aura_burn_ta|",
+        "escala": 1.1
+      },
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Ataque magico de curto alcance. Aqui: a frente (4,5 m).",
+      "fxl2": {
+        "ca": [
+          "el_aura_burn_ca"
+        ],
+        "ta": [
+          "el_aura_burn_ta"
+        ]
+      }
+    },
+    {
+      "name": "Flame Strike",
+      "pose": "e_s2",
+      "cd": 15.0,
+      "dmg": 19,
+      "dur": 0.28,
+      "range": 15.0,
+      "half": 3.14,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1181",
+      "l2": {
+        "id": 1181,
+        "tipo": "MDAM",
+        "alvo": "TARGET_AREA",
+        "castRange": 500.0,
+        "skillRadius": 200.0,
+        "reuse": 15000.0,
+        "minLvl": 20,
+        "niveis": [
+          [20, 13],
+          [25, 16],
+          [30, 19]
+        ]
+      },
+      "unlock": 20,
+      "niveis": [
+        [20, 13],
+        [25, 16],
+        [30, 19]
+      ],
+      "mira": true,
+      "mira_min": 3,
+      "mira_max": 15.0,
+      "raio": [
+        6.0
+      ],
+      "area": {
+        "delay": 0.6,
+        "raio": 6.0
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Lanca uma chama que incendeia uma area grande. Aqui: no ponto da mira (ate 15 m).",
+      "fxl2": {
+        "ca": [
+          "el_flame_strike_ca",
+          "el_flame_strike_pr"
+        ],
+        "fl": [
+          "el_flame_strike_fl"
+        ],
+        "ta": [
+          "el_flame_strike_ta",
+          "el_flame_strike_ra"
+        ]
+      }
+    },
+    {
+      "name": "Blaze",
+      "pose": "e_s3",
+      "cd": 6.0,
+      "dmg": 44,
+      "dur": 0.28,
+      "range": 22.5,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1220",
+      "l2": {
+        "id": 1220,
+        "tipo": "MDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 750.0,
+        "skillRadius": null,
+        "reuse": 6000.0,
+        "minLvl": 20,
+        "niveis": [
+          [20, 23],
+          [20, 26],
+          [25, 29],
+          [25, 32],
+          [30, 35],
+          [30, 38],
+          [35, 42],
+          [35, 44]
+        ]
+      },
+      "unlock": 20,
+      "niveis": [
+        [20, 23],
+        [20, 26],
+        [25, 29],
+        [25, 32],
+        [30, 35],
+        [30, 38],
+        [35, 42],
+        [35, 44]
+      ],
+      "proj": {
+        "speed": 16,
+        "width": 1.1,
+        "pierce": false,
+        "visual": "l2:el_flame_strike_fl|el_flame_strike_ta|energy_bolt",
+        "escala": 1.1
+      },
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "O corpo entra em chamas e lanca uma bola de fogo no alvo. Aqui: na mira (ate 22.5 m).",
+      "fxl2": {
+        "ca": [
+          "el_flame_strike_ca",
+          "el_flame_strike_pr"
+        ],
+        "fl": [
+          "el_flame_strike_fl"
+        ],
+        "ta": [
+          "el_flame_strike_ta"
+        ]
+      }
+    },
+    {
+      "name": "Summon Mew the Cat",
+      "pose": "e_s4",
+      "cd": 20.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1225",
+      "l2": {
+        "id": 1225,
+        "tipo": "SUMMON",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 20000.0,
+        "minLvl": 20,
+        "niveis": [
+          [20, 0],
+          [25, 0],
+          [30, 0],
+          [35, 0],
+          [40, 0],
+          [44, 0],
+          [48, 0],
+          [52, 0],
+          [56, 0],
+          [58, 0],
+          [60, 0],
+          [62, 0],
+          [64, 0],
+          [66, 0],
+          [68, 0],
+          [70, 0],
+          [72, 0],
+          [74, 0]
+        ]
+      },
+      "unlock": 20,
+      "pronta": false,
+      "motivo": "SUMMON",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Invoca Mew the Cat, que ajuda no combate com magia de ataque. Gasta 1 Crystal: D-Grade e 90% do XP ganho. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+    },
+    {
+      "name": "Energy Bolt",
+      "pose": "e_s5",
+      "cd": 3.0,
+      "dmg": 22,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1274",
+      "l2": {
+        "id": 1274,
+        "tipo": "MDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 3000.0,
+        "minLvl": 20,
+        "niveis": [
+          [20, 13],
+          [25, 16],
+          [30, 19],
+          [35, 22]
+        ]
+      },
+      "unlock": 20,
+      "niveis": [
+        [20, 13],
+        [25, 16],
+        [30, 19],
+        [35, 22]
+      ],
+      "proj": {
+        "speed": 120,
+        "width": 1.1,
+        "pierce": false,
+        "visual": "l2:|el_aura_burn_ta|",
+        "escala": 1.1
+      },
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Dispara um raio fraco de energia magica. Gasta pouco MP e conjura rapido. Aqui: na mira.",
+      "fxl2": {
+        "ca": [
+          "el_aura_burn_ca"
+        ],
+        "ta": [
+          "el_aura_burn_ta"
+        ]
+      }
+    },
+    {
+      "name": "Sleep",
+      "pose": "e_s6",
+      "cd": 10.0,
+      "dmg": 5,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1069",
+      "l2": {
+        "id": 1069,
+        "tipo": "SLEEP",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 10000.0,
+        "minLvl": 25,
+        "niveis": [
+          [25, 70],
+          [25, 70],
+          [25, 70],
+          [30, 70],
+          [30, 70],
+          [30, 70],
+          [35, 70],
+          [35, 70],
+          [35, 70]
+        ]
+      },
+      "unlock": 25,
+      "proj": {
+        "speed": 120,
+        "width": 1.1,
+        "pierce": false,
+        "visual": "l2:|su_sleep_ta|",
+        "escala": 1.1
+      },
+      "sono": 2,
+      "golpe": {
+        "e": "stun",
+        "t": 2
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Faz o alvo dormir na hora. Se o alvo ja estiver dormindo, nao tem efeito. Aqui: na mira (ate 18 m).",
+      "fxl2": {
+        "ca": [
+          "su_empower_ca"
+        ],
+        "ta": [
+          "su_sleep_ta"
+        ]
+      }
+    },
+    {
+      "name": "Surrender To Fire",
+      "pose": "e_s7",
+      "cd": 8.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 22.5,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1083",
+      "l2": {
+        "id": 1083,
+        "tipo": "WEAKNESS",
+        "alvo": "TARGET_ONE",
+        "castRange": 750.0,
+        "skillRadius": null,
+        "reuse": 8000.0,
+        "minLvl": 25,
+        "niveis": [
+          [25, 80],
+          [30, 80],
+          [35, 80]
+        ]
+      },
+      "unlock": 25,
+      "pronta": false,
+      "motivo": "WEAKNESS",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Diminui na hora a resistencia do inimigo a fogo e aumenta a resistencia dele a agua. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+    },
+    {
+      "name": "Servitor Recharge",
+      "pose": "e_s1",
+      "cd": 12.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1126",
+      "l2": {
+        "id": 1126,
+        "tipo": "MANARECHARGE",
+        "alvo": "TARGET_PET",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 12000.0,
+        "minLvl": 25,
+        "niveis": [
+          [25, 41],
+          [25, 44],
+          [30, 49],
+          [30, 52],
+          [35, 57],
+          [35, 60],
+          [40, 66],
+          [40, 70],
+          [44, 73],
+          [44, 77],
+          [48, 81],
+          [48, 86],
+          [52, 90],
+          [52, 94],
+          [56, 98],
+          [56, 102],
+          [58, 104],
+          [58, 106],
+          [60, 108],
+          [60, 110],
+          [62, 113],
+          [62, 115],
+          [64, 116],
+          [64, 118],
+          [66, 120],
+          [66, 122],
+          [68, 124],
+          [68, 126],
+          [70, 128],
+          [70, 129],
+          [72, 131],
+          [72, 133],
+          [74, 134],
+          [74, 136]
+        ]
+      },
+      "unlock": 25,
+      "pronta": false,
+      "motivo": "MANARECHARGE",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Recupera o MP do servo (invocacao). Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
+        "ta": [
+          "wh_heal_ta"
+        ]
+      }
+    },
+    {
+      "name": "Body To Mind",
+      "pose": "e_s2",
+      "cd": 20.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1157",
+      "l2": {
+        "id": 1157,
+        "tipo": "MANAHEAL",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 20000.0,
+        "minLvl": 25,
+        "niveis": [
+          [25, 22]
+        ]
+      },
+      "unlock": 25,
+      "pronta": false,
+      "motivo": "MANAHEAL",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Sacrifica HP para recuperar MP. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "bl_body_to_mind_ca"
+        ],
+        "ta": [
+          "bl_body_to_mind_ta"
+        ]
+      }
+    },
+    {
+      "name": "Poisonous Cloud",
+      "pose": "e_s3",
+      "cd": 20.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 15.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1167",
+      "l2": {
+        "id": 1167,
+        "tipo": "POISON",
+        "alvo": "TARGET_AREA",
+        "castRange": 500.0,
+        "skillRadius": 200.0,
+        "reuse": 20000.0,
+        "minLvl": 25,
+        "niveis": [
+          [25, 35],
+          [35, 35]
+        ]
+      },
+      "unlock": 25,
+      "pronta": false,
+      "motivo": "POISON",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Ataque instantaneo de nuvem de veneno. Aqui: no ponto da mira (ate 15 m).",
+      "fxl2": {
+        "ca": [
+          "bl_berserker_spirit_ca"
+        ],
+        "ta": [
+          "bl_poison_cloud_ta",
+          "bl_curse_poison_ta"
+        ]
+      }
+    },
+    {
+      "name": "Corpse Life Drain",
+      "pose": "e_s4",
+      "cd": 20.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1151",
+      "l2": {
+        "id": 1151,
+        "tipo": "DRAIN",
+        "alvo": "TARGET_CORPSE_MOB",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 20000.0,
+        "minLvl": 30,
+        "niveis": [
+          [30, 100],
+          [35, 100]
+        ]
+      },
+      "unlock": 30,
+      "pronta": false,
+      "motivo": "DRAIN",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Absorve HP de um corpo para recuperar o proprio HP. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+    },
+    {
+      "name": "Fast Servitor",
+      "pose": "e_s5",
+      "cd": 6.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1144",
+      "l2": {
+        "id": 1144,
+        "tipo": "BUFF",
+        "alvo": "TARGET_PET",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 6000.0,
+        "minLvl": 35,
+        "niveis": [
+          [35, 0],
+          [48, 0]
+        ]
+      },
+      "unlock": 35,
+      "pronta": false,
+      "motivo": "BUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Aumenta por um tempo a velocidade do servo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+    },
+    {
+      "name": "Slow",
+      "pose": "e_s6",
+      "cd": 7.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1160",
+      "l2": {
+        "id": 1160,
+        "tipo": "DEBUFF",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 7000.0,
+        "minLvl": 35,
+        "niveis": [
+          [35, 80]
+        ]
+      },
+      "unlock": 35,
+      "pronta": false,
+      "motivo": "DEBUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Reduz na hora a velocidade do inimigo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+    },
+    {
+      "name": "Curse Chaos",
+      "pose": "e_s7",
+      "cd": 8.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1222",
+      "l2": {
+        "id": 1222,
+        "tipo": "DEBUFF",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 8000.0,
+        "minLvl": 35,
+        "niveis": [
+          [35, 80]
+        ]
+      },
+      "unlock": 35,
+      "pronta": false,
+      "motivo": "DEBUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Maldicao instantanea que reduz a precisao do inimigo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+    },
+    {
+      "name": "Summon Storm Cubic",
+      "pose": "e_s1",
+      "cd": 20.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill10",
+      "l2": {
+        "id": 10,
+        "tipo": "SUMMON",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 20000.0,
+        "minLvl": 40,
+        "niveis": [
+          [40, 282],
+          [44, 434],
+          [52, 677],
+          [58, 919],
+          [62, 1141],
+          [66, 1394],
+          [70, 1673],
+          [74, 1975]
+        ]
+      },
+      "unlock": 40,
+      "pronta": false,
+      "motivo": "SUMMON",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Invoca um Storm Cubic, que ataca o inimigo com magia. Gasta 5 Crystals: D-Grade. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+    },
+    {
+      "name": "Servitor Physical Shield",
+      "pose": "e_s2",
+      "cd": 6.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1140",
+      "l2": {
+        "id": 1140,
+        "tipo": "BUFF",
+        "alvo": "TARGET_PET",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 6000.0,
+        "minLvl": 40,
+        "niveis": [
+          [40, 0],
+          [48, 0],
+          [56, 0]
+        ],
+        "durBuff": 1200
+      },
+      "unlock": 40,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Servitor Physical Shield",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0.15
+      },
+      "fx": "conjura",
+      "cores": "cura",
+      "som": "au_buff",
+      "desc": "Servitor Physical Shield"
+    },
+    {
+      "name": "Summon Kai the Cat",
+      "pose": "e_s3",
+      "cd": 20.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1276",
+      "l2": {
+        "id": 1276,
+        "tipo": "SUMMON",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 20000.0,
+        "minLvl": 40,
+        "niveis": [
+          [40, 0],
+          [44, 0],
+          [48, 0],
+          [52, 0],
+          [56, 0],
+          [58, 0],
+          [60, 0],
+          [62, 0],
+          [64, 0],
+          [66, 0],
+          [68, 0],
+          [70, 0],
+          [72, 0],
+          [74, 0]
+        ]
+      },
+      "unlock": 40,
+      "pronta": false,
+      "motivo": "SUMMON",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Summon Kai the Cat"
+    },
+    {
+      "name": "Summon Binding Cubic",
+      "pose": "e_s4",
+      "cd": 20.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1279",
+      "l2": {
+        "id": 1279,
+        "tipo": "SUMMON",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 20000.0,
+        "minLvl": 40,
+        "niveis": [
+          [40, 282],
+          [44, 377],
+          [48, 497],
+          [52, 644],
+          [56, 820],
+          [60, 1026],
+          [64, 1264],
+          [68, 1530],
+          [72, 1822]
+        ]
+      },
+      "unlock": 40,
+      "pronta": false,
+      "motivo": "SUMMON",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Summon Binding Cubic"
+    },
+    {
+      "name": "Servitor Cure",
+      "pose": "e_s5",
+      "cd": 15.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1300",
+      "l2": {
+        "id": 1300,
+        "tipo": "NEGATE",
+        "alvo": "TARGET_PET",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 15000.0,
+        "minLvl": 40,
+        "niveis": [
+          [40, 0],
+          [48, 0],
+          [60, 0]
+        ]
+      },
+      "unlock": 40,
+      "pronta": false,
+      "motivo": "NEGATE",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Servitor Cure",
+      "fxl2": {
+        "ca": [
+          "wh_sec_heal_ca"
+        ],
+        "ta": [
+          "wh_cure_poison_ta"
+        ]
+      }
+    },
+    {
+      "name": "Mass Summon Storm Cubic",
+      "pose": "e_s6",
+      "cd": 20.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1328",
+      "l2": {
+        "id": 1328,
+        "tipo": "SUMMON",
+        "alvo": "TARGET_PARTY",
+        "castRange": null,
+        "skillRadius": 1000.0,
+        "reuse": 20000.0,
+        "minLvl": 40,
+        "niveis": [
+          [40, 282],
+          [44, 434],
+          [52, 677],
+          [58, 919],
+          [62, 1141],
+          [66, 1394],
+          [70, 1673],
+          [74, 1975]
+        ]
+      },
+      "unlock": 40,
+      "pronta": false,
+      "motivo": "SUMMON",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Mass Summon Storm Cubic",
+      "fxl2": {
+        "ca": [
+          "su_summon_a_ca"
+        ]
+      }
+    },
+    {
+      "name": "Servitor Magic Shield",
+      "pose": "e_s7",
+      "cd": 6.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1139",
+      "l2": {
+        "id": 1139,
+        "tipo": "BUFF",
+        "alvo": "TARGET_PET",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 6000.0,
+        "minLvl": 44,
+        "niveis": [
+          [44, 0],
+          [52, 0]
+        ],
+        "durBuff": 1200
+      },
+      "unlock": 44,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Servitor Magic Shield",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0.3
+      },
+      "fx": "conjura",
+      "cores": "cura",
+      "som": "au_buff",
+      "desc": "Servitor Magic Shield"
+    },
+    {
+      "name": "Servitor Haste",
+      "pose": "e_s1",
+      "cd": 6.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1141",
+      "l2": {
+        "id": 1141,
+        "tipo": "BUFF",
+        "alvo": "TARGET_PET",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 6000.0,
+        "minLvl": 44,
+        "niveis": [
+          [44, 0],
+          [52, 0]
+        ]
+      },
+      "unlock": 44,
+      "pronta": false,
+      "motivo": "BUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Servitor Haste"
+    },
+    {
+      "name": "Servitor Empowerment",
+      "pose": "e_s2",
+      "cd": 1800.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1299",
+      "l2": {
+        "id": 1299,
+        "tipo": "BUFF",
+        "alvo": "TARGET_PET",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 1800000.0,
+        "minLvl": 52,
+        "niveis": [
+          [52, 0],
+          [70, 0]
+        ],
+        "durBuff": 30
+      },
+      "unlock": 52,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Servitor Empowerment",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 30,
+        "atk": 0,
+        "def": 8.0,
+        "fx": "su_empower_ta"
+      },
+      "fx": "conjura",
+      "cores": "cura",
+      "som": "au_buff",
+      "desc": "Servitor Empowerment",
+      "fxl2": {
+        "ca": [
+          "su_empower_ca"
+        ],
+        "ta": [
+          "su_empower_ta"
+        ]
+      }
+    },
+    {
+      "name": "Summon Feline Queen",
+      "pose": "e_s3",
+      "cd": 20.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1331",
+      "l2": {
+        "id": 1331,
+        "tipo": "SUMMON",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 20000.0,
+        "minLvl": 56,
+        "niveis": [
+          [56, 0],
+          [58, 0],
+          [60, 0],
+          [62, 0],
+          [64, 0],
+          [66, 0],
+          [68, 0],
+          [70, 0],
+          [72, 0],
+          [74, 0]
+        ]
+      },
+      "unlock": 56,
+      "pronta": false,
+      "motivo": "SUMMON",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Summon Feline Queen",
+      "fxl2": {
+        "ca": [
+          "su_summon_a_ca"
+        ]
+      }
+    },
+    {
+      "name": "Betray",
+      "pose": "e_s4",
+      "cd": 30.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1380",
+      "l2": {
+        "id": 1380,
+        "tipo": "BETRAY",
+        "alvo": "TARGET_ENEMY_SUMMON",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 30000.0,
+        "minLvl": 56,
+        "niveis": [
+          [56, 80],
+          [58, 80],
+          [60, 80],
+          [62, 80],
+          [64, 80],
+          [66, 80],
+          [68, 80],
+          [70, 80],
+          [72, 80],
+          [74, 80]
+        ]
+      },
+      "unlock": 56,
+      "pronta": false,
+      "motivo": "BETRAY",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Betray",
+      "fxl2": {
+        "ca": [
+          "su_empower_ca"
+        ],
+        "ta": [
+          "su_sleep_ta"
+        ]
+      }
+    },
+    {
+      "name": "Arcane Distruption",
+      "pose": "e_s5",
+      "cd": 20.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1386",
+      "l2": {
+        "id": 1386,
+        "tipo": "DEBUFF",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 20000.0,
+        "minLvl": 56,
+        "niveis": [
+          [56, 80],
+          [58, 80],
+          [60, 80],
+          [62, 80],
+          [64, 80],
+          [66, 80],
+          [68, 80],
+          [70, 80],
+          [72, 80],
+          [74, 80]
+        ]
+      },
+      "unlock": 56,
+      "pronta": false,
+      "motivo": "DEBUFF",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Arcane Distruption",
+      "fxl2": {
+        "ca": [
+          "bl_berserker_spirit_ca"
+        ],
+        "ta": [
+          "bl_curse_poison_ta"
+        ]
+      }
+    },
+    {
+      "name": "Summon Friend",
+      "pose": "e_s6",
+      "cd": 450.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1403",
+      "l2": {
+        "id": 1403,
+        "tipo": "SUMMON_FRIEND",
+        "alvo": "TARGET_PARTY_MEMBER",
+        "castRange": -2.0,
+        "skillRadius": -1.0,
+        "reuse": 450000.0,
+        "minLvl": 56,
+        "niveis": [
+          [56, 0]
+        ]
+      },
+      "unlock": 56,
+      "pronta": false,
+      "motivo": "SUMMON_FRIEND",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Summon Friend",
+      "fxl2": {
+        "ca": [
+          "it_scroll_of_escape_ca"
+        ],
+        "ta": [
+          "it_scroll_of_escape_ta"
+        ]
+      }
+    },
+    {
+      "name": "Mass Surrender to Fire",
+      "pose": "e_s7",
+      "cd": 40.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 27.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1383",
+      "l2": {
+        "id": 1383,
+        "tipo": "WEAKNESS",
+        "alvo": "TARGET_AREA_SUMMON",
+        "castRange": 900.0,
+        "skillRadius": 200.0,
+        "reuse": 40000.0,
+        "minLvl": 58,
+        "niveis": [
+          [58, 40],
+          [62, 40],
+          [66, 40],
+          [70, 40],
+          [74, 40]
+        ]
+      },
+      "unlock": 58,
+      "pronta": false,
+      "motivo": "WEAKNESS",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Mass Surrender to Fire",
+      "fxl2": {
+        "ca": [
+          "su_empower_ca"
+        ],
+        "ta": [
+          "su_sleep_ta"
+        ]
+      }
+    },
+    {
+      "name": "Servitor Blessing",
+      "pose": "e_s1",
+      "cd": 15.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1301",
+      "l2": {
+        "id": 1301,
+        "tipo": "NEGATE",
+        "alvo": "TARGET_PET",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 15000.0,
+        "minLvl": 62,
+        "niveis": [
+          [62, 0]
+        ]
+      },
+      "unlock": 62,
+      "pronta": false,
+      "motivo": "NEGATE",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Servitor Blessing",
+      "fxl2": {
+        "ca": [
+          "wh_sec_heal_ca"
+        ],
+        "ta": [
+          "wh_cure_poison_ta"
+        ]
+      }
+    },
+    {
+      "name": "Warrior Bane",
+      "pose": "e_s2",
+      "cd": 10.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1350",
+      "l2": {
+        "id": 1350,
+        "tipo": "WARRIOR_BANE",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 10000.0,
+        "minLvl": 76,
+        "niveis": [
+          [76, 80]
+        ]
+      },
+      "unlock": 76,
+      "pronta": false,
+      "motivo": "WARRIOR_BANE",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Warrior Bane"
+    },
+    {
+      "name": "Spell Force",
+      "pose": "e_s3",
+      "cd": 30.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill427",
+      "l2": {
+        "id": 427,
+        "tipo": "FUSION",
+        "alvo": "TARGET_PARTY_OTHER",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 30000.0,
+        "minLvl": 77,
+        "niveis": [
+          [77, 0]
+        ]
+      },
+      "unlock": 77,
+      "pronta": false,
+      "motivo": "FUSION",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Spell Force",
+      "fxl2": {
+        "ca": [
+          "s_u806_ca"
+        ]
+      }
+    },
+    {
+      "name": "Warrior Servitor",
+      "pose": "e_s4",
+      "cd": 300.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1346",
+      "l2": {
+        "id": 1346,
+        "tipo": "BUFF",
+        "alvo": "TARGET_PET",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 300000.0,
+        "minLvl": 77,
+        "niveis": [
+          [77, 0]
+        ],
+        "durBuff": 300
+      },
+      "unlock": 77,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Warrior Servitor",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 300,
+        "atk": 0.1,
+        "def": 0.2,
+        "fx": "su_empower_ta"
+      },
+      "fx": "conjura",
+      "cores": "cura",
+      "som": "au_buff",
+      "desc": "Warrior Servitor",
+      "fxl2": {
+        "ca": [
+          "su_empower_ca"
+        ],
+        "ta": [
+          "su_empower_ta"
+        ]
+      }
+    },
+    {
+      "name": "Mage Bane",
+      "pose": "e_s5",
+      "cd": 10.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1351",
+      "l2": {
+        "id": 1351,
+        "tipo": "MAGE_BANE",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 10000.0,
+        "minLvl": 77,
+        "niveis": [
+          [77, 80]
+        ]
+      },
+      "unlock": 77,
+      "pronta": false,
+      "motivo": "MAGE_BANE",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Mage Bane"
+    },
+    {
+      "name": "Final Servitor",
+      "pose": "e_s6",
+      "cd": 600.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1349",
+      "l2": {
+        "id": 1349,
+        "tipo": "BUFF",
+        "alvo": "TARGET_PET",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 600000.0,
+        "minLvl": 78,
+        "niveis": [
+          [78, 0]
+        ],
+        "durBuff": 300
+      },
+      "unlock": 78,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Final Servitor",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 300,
+        "atk": 0.2,
+        "def": 0.2,
+        "fx": "su_empower_ta"
+      },
+      "fx": "conjura",
+      "cores": "cura",
+      "som": "au_buff",
+      "desc": "Final Servitor",
+      "fxl2": {
+        "ca": [
+          "su_empower_ca"
+        ],
+        "ta": [
+          "su_empower_ta"
+        ]
+      }
+    },
+    {
+      "name": "Summon Feline King",
+      "pose": "e_s7",
+      "cd": 20.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1406",
+      "l2": {
+        "id": 1406,
+        "tipo": "SUMMON",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 20000.0,
+        "minLvl": 79,
+        "niveis": [
+          [79, 0]
+        ]
+      },
+      "unlock": 79,
+      "pronta": false,
+      "motivo": "SUMMON",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Summon Feline King",
+      "fxl2": {
+        "ca": [
+          "su_summon_a_ca"
+        ]
+      }
+    },
+    {
+      "name": "Anti-Summoning Field",
+      "pose": "e_s1",
+      "cd": 1800.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 27.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1424",
+      "l2": {
+        "id": 1424,
+        "tipo": "SIGNET",
+        "alvo": "TARGET_GROUND",
+        "castRange": 900.0,
+        "skillRadius": 180.0,
+        "reuse": 1800000.0,
+        "minLvl": 80,
+        "niveis": [
+          [80, 200]
+        ]
+      },
+      "unlock": 80,
+      "pronta": false,
+      "motivo": "SIGNET",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Anti-Summoning Field"
+    }
+  ]
+}

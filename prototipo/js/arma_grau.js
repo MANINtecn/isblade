@@ -533,7 +533,7 @@
     }
 
     /* cajado do mago / healer na mao direita */
-    var isStaff = /^(staff|book|elemental|spellsinger|spellhowler|bishop|l2mystic|humanmystic|elvenmystic|darkmystic|humanwizard|cleric|elvenwizard|darkwizard)$/.test(w);
+    var isStaff = /^(staff|book|elemental|spellsinger|spellhowler|bishop|l2mystic|humanmystic|elvenmystic|darkmystic|humanwizard|cleric|elvenwizard|darkwizard|necromancer|warlock|prophet|archmage|soultaker|arcanalord|cardinal|hierophant)$/.test(w);
     if(isStaff && url){
       if(!rig.stfL2){
         rig.stfL2 = attach(rig.root, 'Weapon_R_Bone', url, { isL2: true });

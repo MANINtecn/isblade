@@ -1216,7 +1216,11 @@
         "minLvl": 20,
         "niveis": [
           [20, 0],
-          [30, 0]
+          [30, 0],
+          [44, 0],
+          [52, 0],
+          [60, 0],
+          [68, 0]
         ]
       },
       "unlock": 20,
@@ -1652,7 +1656,20 @@
           [25, 80],
           [30, 80],
           [35, 80],
-          [40, 80]
+          [40, 80],
+          [44, 80],
+          [48, 80],
+          [52, 80],
+          [56, 80],
+          [58, 80],
+          [60, 80],
+          [62, 80],
+          [64, 80],
+          [66, 80],
+          [68, 80],
+          [70, 80],
+          [72, 80],
+          [74, 80]
         ]
       },
       "unlock": 25,
@@ -1889,7 +1906,20 @@
         "minLvl": 35,
         "niveis": [
           [35, 80],
-          [40, 80]
+          [40, 80],
+          [44, 80],
+          [48, 80],
+          [52, 80],
+          [56, 80],
+          [58, 80],
+          [60, 80],
+          [62, 80],
+          [64, 80],
+          [66, 80],
+          [68, 80],
+          [70, 80],
+          [72, 80],
+          [74, 80]
         ]
       },
       "unlock": 35,
@@ -1941,7 +1971,7 @@
       "cd": 8.0,
       "dmg": 0,
       "dur": 0.28,
-      "range": 22.5,
+      "range": 27.0,
       "half": 0.3,
       "ifr": 0,
       "intr": 1,
@@ -1952,12 +1982,25 @@
         "id": 1074,
         "tipo": "WEAKNESS",
         "alvo": "TARGET_ONE",
-        "castRange": 750.0,
+        "castRange": 900.0,
         "skillRadius": null,
         "reuse": 8000.0,
         "minLvl": 40,
         "niveis": [
-          [40, 80]
+          [40, 80],
+          [44, 80],
+          [48, 80],
+          [52, 80],
+          [56, 80],
+          [58, 80],
+          [60, 80],
+          [62, 80],
+          [64, 80],
+          [66, 80],
+          [68, 80],
+          [70, 80],
+          [72, 80],
+          [74, 80]
         ]
       },
       "unlock": 40,
@@ -1991,7 +2034,20 @@
         "reuse": 30000.0,
         "minLvl": 40,
         "niveis": [
-          [40, 40]
+          [40, 40],
+          [44, 40],
+          [48, 40],
+          [52, 40],
+          [56, 40],
+          [58, 40],
+          [60, 40],
+          [62, 40],
+          [64, 40],
+          [66, 40],
+          [68, 40],
+          [70, 40],
+          [72, 40],
+          [74, 40]
         ]
       },
       "unlock": 40,
@@ -2025,7 +2081,9 @@
         "reuse": 6000.0,
         "minLvl": 40,
         "niveis": [
-          [40, 0]
+          [40, 0],
+          [48, 0],
+          [56, 0]
         ]
       },
       "unlock": 40,
@@ -2035,6 +2093,301 @@
       "cores": "aura",
       "som": "au_mag",
       "desc": "Por um tempo devolve ao inimigo o dano recebido (menos o de skills e de ataques a distancia). Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "auto": true
+    },
+    {
+      "name": "Cancellation",
+      "pose": "e_s4",
+      "cd": 120.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1056",
+      "l2": {
+        "id": 1056,
+        "tipo": "CANCEL",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 120000.0,
+        "minLvl": 48,
+        "niveis": [
+          [48, 80],
+          [52, 80],
+          [56, 80],
+          [58, 80],
+          [60, 80],
+          [62, 80],
+          [64, 80],
+          [66, 80],
+          [68, 80],
+          [70, 80],
+          [72, 80],
+          [74, 80]
+        ]
+      },
+      "unlock": 48,
+      "pronta": false,
+      "motivo": "CANCEL",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Cancellation",
+      "fxl2": {
+        "ca": [
+          "su_empower_ca"
+        ],
+        "ta": [
+          "su_detection_ta"
+        ]
+      },
+      "auto": true
+    },
+    {
+      "name": "Decay",
+      "pose": "e_s5",
+      "cd": 6.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1233",
+      "l2": {
+        "id": 1233,
+        "tipo": "DOT",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 6000.0,
+        "minLvl": 48,
+        "niveis": [
+          [48, 70],
+          [56, 70],
+          [64, 70],
+          [74, 70]
+        ]
+      },
+      "unlock": 48,
+      "pronta": false,
+      "motivo": "DOT",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Decay",
+      "fxl2": {
+        "ca": [
+          "sp_decay_ca"
+        ],
+        "ta": [
+          "sp_decay_ta"
+        ]
+      },
+      "auto": true
+    },
+    {
+      "name": "Seed of Fire",
+      "pose": "e_s6",
+      "cd": 3600.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1285",
+      "l2": {
+        "id": 1285,
+        "tipo": "SEED",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 3600000.0,
+        "minLvl": 66,
+        "niveis": [
+          [66, 0]
+        ]
+      },
+      "unlock": 66,
+      "pronta": false,
+      "motivo": "SEED",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Seed of Fire",
+      "auto": true
+    },
+    {
+      "name": "Aura Symphony",
+      "pose": "e_s7",
+      "cd": 3600.0,
+      "dmg": 350,
+      "dur": 0.28,
+      "range": 27.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1288",
+      "l2": {
+        "id": 1288,
+        "tipo": "MDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 900.0,
+        "skillRadius": null,
+        "reuse": 3600000.0,
+        "minLvl": 68,
+        "niveis": [
+          [68, 350]
+        ]
+      },
+      "unlock": 68,
+      "niveis": [
+        [68, 350]
+      ],
+      "proj": {
+        "speed": 120,
+        "width": 1.1,
+        "pierce": false,
+        "visual": "l2:|el_aura_flare_ta|",
+        "escala": 1.1
+      },
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Aura Symphony",
+      "fxl2": {
+        "ca": [
+          "el_aura_burn_ca"
+        ],
+        "ta": [
+          "el_aura_flare_ta"
+        ]
+      },
+      "auto": true
+    },
+    {
+      "name": "Inferno",
+      "pose": "e_s1",
+      "cd": 3600.0,
+      "dmg": 350,
+      "dur": 0.28,
+      "range": 27.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1289",
+      "l2": {
+        "id": 1289,
+        "tipo": "MDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 900.0,
+        "skillRadius": null,
+        "reuse": 3600000.0,
+        "minLvl": 70,
+        "niveis": [
+          [70, 350]
+        ]
+      },
+      "unlock": 70,
+      "niveis": [
+        [70, 350]
+      ],
+      "proj": {
+        "speed": 16,
+        "width": 1.1,
+        "pierce": false,
+        "visual": "l2:el_prominence_fl|el_prominence_ta|energy_bolt",
+        "escala": 1.1
+      },
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Inferno",
+      "fxl2": {
+        "ca": [
+          "el_prominence_ca",
+          "el_prominence_cs"
+        ],
+        "fl": [
+          "el_prominence_fl"
+        ],
+        "ta": [
+          "el_prominence_ta"
+        ]
+      },
+      "auto": true
+    },
+    {
+      "name": "Elemental Assault",
+      "pose": "e_s2",
+      "cd": 3600.0,
+      "dmg": 500,
+      "dur": 0.28,
+      "range": 27.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1292",
+      "l2": {
+        "id": 1292,
+        "tipo": "MDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 900.0,
+        "skillRadius": null,
+        "reuse": 3600000.0,
+        "minLvl": 72,
+        "niveis": [
+          [72, 500]
+        ]
+      },
+      "unlock": 72,
+      "niveis": [
+        [72, 500]
+      ],
+      "proj": {
+        "speed": 120,
+        "width": 1.1,
+        "pierce": false,
+        "visual": "l2:|el_aura_flare_ta|",
+        "escala": 1.1
+      },
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Elemental Assault",
+      "fxl2": {
+        "ca": [
+          "el_aura_burn_ca"
+        ],
+        "ta": [
+          "el_aura_flare_ta"
+        ]
+      },
       "auto": true
     }
   ],
