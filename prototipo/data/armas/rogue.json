@@ -119,6 +119,12 @@
           [15, 60],
           [15, 65],
           [15, 70]
+        ],
+        "armas": [
+          "SWORD",
+          "BLUNT",
+          "BIGBLUNT",
+          "BIGSWORD"
         ]
       },
       "unlock": 5,
@@ -192,6 +198,9 @@
           [36, 859],
           [36, 916],
           [36, 977]
+        ],
+        "armas": [
+          "DAGGER"
         ]
       },
       "unlock": 5,
@@ -281,6 +290,9 @@
           [36, 763],
           [36, 814],
           [36, 865]
+        ],
+        "armas": [
+          "BOW"
         ]
       },
       "unlock": 5,
@@ -314,14 +326,40 @@
         "minLvl": 20,
         "niveis": [
           [20, 0]
+        ],
+        "durBuff": 15,
+        "stNiveis": [
+          [
+            20,
+            {
+              "runSpd": [
+                "add",
+                40.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 20,
-      "pronta": false,
-      "motivo": "BUFF",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Dash",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 15,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "runSpd": [
+            "add",
+            40.0
+          ]
+        },
+        "fx": "mo_dash_ta"
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Dash",
       "fxl2": {
         "ca": [
@@ -393,6 +431,9 @@
         "niveis": [
           [24, 100],
           [32, 100]
+        ],
+        "armas": [
+          "DAGGER"
         ]
       },
       "unlock": 24,
@@ -468,14 +509,40 @@
         "minLvl": 32,
         "niveis": [
           [32, 0]
+        ],
+        "durBuff": 1200,
+        "stNiveis": [
+          [
+            32,
+            {
+              "pAtkSpd": [
+                "mul",
+                1.08
+              ]
+            }
+          ]
         ]
       },
       "unlock": 32,
-      "pronta": false,
-      "motivo": "BUFF",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Rapid Shot",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "pAtkSpd": [
+            "mul",
+            1.08
+          ]
+        },
+        "fx": "mo_rapid_shot_ta"
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Rapid Shot",
       "fxl2": {
         "ca": [
@@ -511,6 +578,9 @@
           [36, 344],
           [36, 367],
           [36, 391]
+        ],
+        "armas": [
+          "BOW"
         ]
       },
       "unlock": 36,

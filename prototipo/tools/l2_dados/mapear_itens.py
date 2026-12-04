@@ -82,7 +82,7 @@ while i < len(S):
 def categoria(it):
     n = (it['nome_acis'] or '').lower(); c, a, p = it['classe'], it['arma'], it['parte']
     if c == 'Weapon':
-        at = it['atributos']; mag = at.get('pAtk', 0) > 0 and at.get('mAtk', 0) / at['pAtk'] >= (0.9 if it['grau'] == 'NG' else 0.75)      # arma de mago no L2: M. Atk/P. Atk >= 0,9 (sem grau) ou 0,75 (D/C); as de luta ficam em ate 0,83 (sem grau) e 0,65 (D/C)
+        at = it['atributos']; mag = at.get('pAtk', 0) > 0 and at.get('mAtk', 0) / at['pAtk'] >= (0.9 if it['grau'] == 'NG' else 0.75 if it['grau'] in ('D', 'C') else 0.6)      # arma de mago no L2: M. Atk/P. Atk >= 0,9 (sem grau) ou 0,75 (D/C); as de luta ficam em ate 0,83 (sem grau) e 0,65 (D/C)
         if a in ('SWORD', 'BLUNT') and p == 'rhand': return 'arma 1 mao (mago)' if mag else 'arma 1 mao'
         if a in ('BLUNT', 'BIGBLUNT') and p == 'lrhand' and mag: return 'cajado (mago)'
         return {'BIGSWORD': 'espada 2 maos', 'BIGBLUNT': 'maca 2 maos', 'DAGGER': 'adaga', 'DUAL': 'espadas duplas', 'BOW': 'arco', 'POLE': 'lanca', 'DUALFIST': 'luvas de luta', 'FIST': 'luvas de luta'}.get(a, 'outra arma')
@@ -98,8 +98,8 @@ def categoria(it):
     e = it['etc']
     if e in ('SCRL_ENCHANT_WP', 'SCRL_ENCHANT_AM', 'BLESS_SCRL_ENCHANT_WP', 'BLESS_SCRL_ENCHANT_AM'): return 'encantamento'
     return {'POTION': 'pocao', 'SCROLL': 'pergaminho', 'ELIXIR': 'elixir', 'HERB': 'erva', 'ARROW': 'flecha', 'MATERIAL': 'material', 'RECIPE': 'receita', 'QUEST': 'quest'}.get(e, 'outro')
-FOCO_CAT = {'elmo / luvas / botas', 'arma 1 mao', 'arma 1 mao (mago)', 'cajado (mago)', 'escudo', 'armadura heavy', 'armadura light', 'robe (mago)', 'joia', 'soulshot', 'spiritshot', 'encantamento', 'pocao', 'pergaminho', 'elixir', 'erva'}
-GRAUS_FOCO = {'NG', 'D', 'C'}
+FOCO_CAT = {'elmo / luvas / botas', 'arma 1 mao', 'arma 1 mao (mago)', 'cajado (mago)', 'escudo', 'espada 2 maos', 'maca 2 maos', 'adaga', 'espadas duplas', 'arco', 'lanca', 'flecha', 'armadura heavy', 'armadura light', 'robe (mago)', 'joia', 'soulshot', 'spiritshot', 'encantamento', 'pocao', 'pergaminho', 'elixir', 'erva'}
+GRAUS_FOCO = {'NG', 'D', 'C', 'B', 'A', 'S'}      # [humanos 04/12] todos os graus e as armas de cada classe humana (arco, adaga, duas espadas, lanca, 2 maos)
 NO_JOGO = {}
 try:
     for b in json.load(open(os.path.join(PROTO, 'data', 'itens.json'), encoding='utf8'))['bases']: NO_JOGO[re.sub(r'[^a-z]', '', b['name'].lower())] = b['id']
@@ -115,6 +115,7 @@ for iid, it in sorted(IT.items()):
     elif it['nome'] in MOD_NOME: it['modelo'], it['textura'] = MOD_NOME[it['nome']]
     especial = it['classe'] in ('Weapon', 'Armor') and (it['preco'] == 0 or it['nome'].startswith(('Shadow Item', "Traveler's")) or it['nome'].strip() in ('', '0'))      # item com tempo, premio de quest/iniciante: fora do equipamento normal
     it['especial'] = especial or None
+    if it['classe'] == 'Weapon' and not (it.get('atributos') or {}).get('pAtk'): especial = True      # [humanos 04/12] armas sem atributos no aCis (Infinity, armas de heroi): fora
     it['foco'] = it['categoria'] in FOCO_CAT and not especial and (it['grau'] in GRAUS_FOCO or it['categoria'] in ('pocao', 'pergaminho', 'erva'))
     it['no_jogo'] = NO_JOGO.get(re.sub(r'[^a-z]', '', it['nome'].lower()))
     SAI.append(it)

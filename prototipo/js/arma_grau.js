@@ -505,6 +505,13 @@
     if(rig.sword && !rig.swd2h){
       rig.sword.visible = is2H;
     }
+    /* [humanos 04/12] espadas duplas do L2 ('Saber*Bastard Sword'): a da esquerda vai no osso da mao esquerda (Shield_L_Bone, como no cliente) */
+    var url2 = (base && base.modelo2 && !baseEscudo) ? base.modelo2 : null;
+    if(url2 && (!rig.dualL || rig.dualL._grauUrl !== url2)){
+      if(rig.dualL && rig.dualL.parent) rig.dualL.parent.remove(rig.dualL);
+      rig.dualL = attach(rig.root, 'Shield_L_Bone', url2, { isL2: true }); if(rig.dualL){ rig.dualL._grauUrl = url2; rig.dualL._orig = []; }
+    }
+    if(rig.dualL) rig.dualL.visible = !!url2;
     /* espada de uma mao + escudo (Guardiao) */
     var is1H = (w === 'shield' || !!baseEscudo);
     if(rig.swd1h){

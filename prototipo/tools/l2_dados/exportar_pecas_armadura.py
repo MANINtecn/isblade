@@ -46,6 +46,7 @@ for b in J['bases']:
         if rk not in R: continue
         (pm, nm), (ps, ns) = (R[rk][0].split('.'), R[rk][1].split('.'))
         nome = '%s__%s__%s' % (rn, nm, ns)
+        if nome not in ja and os.path.exists(os.path.join(SAIDA, nome + '.glb')): ja[nome] = True      # [humanos 04/12] ja convertida: nao refaz (so as pecas novas vao ao Blender)
         if nome not in ja:
             psk = malha(pm, nm); png = textura(ps, ns)
             if not psk or not png: falta.append((nome, bool(psk), bool(png))); ja[nome] = None; continue

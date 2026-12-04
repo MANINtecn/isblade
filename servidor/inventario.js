@@ -180,6 +180,7 @@ function encantar(pers, uid){
   return { erro: '', ok: false, quebrou: true, nivel: atual, nome: b.name, slot: b.slot, equipado: eq };
 }
 /* encantamento da arma equipada (para o brilho que os outros jogadores veem) */
+function armaTipo(pers){ const inv = pers && pers.inv; if(!inv || !inv.equip) return ''; const it = (inv.items || []).find(i => i.uid === inv.equip.weapon), b = it && baseDe(it.base); return (b && b.l2 && b.l2.arma) || ''; }      /* [humanos 04/12] tipo da arma na mao no aCis (SWORD, DUAL, POLE...): skills do L2 pedem a arma certa */
 function armaBase(pers){ const inv = pers && pers.inv; if(!inv || !inv.equip) return ''; const it = (inv.items || []).find(i => i.uid === inv.equip.weapon); return it ? it.base : ''; }      /* [graus] arma equipada (os outros veem o modelo do grau) */
 function encArma(pers){ const inv = pers && pers.inv; if(!inv || !inv.equip) return 0; const it = (inv.items || []).find(i => i.uid === inv.equip.weapon); return (it && it.en) | 0; }
 
@@ -279,4 +280,4 @@ function abate(pers, tipo, dif, xpDoAbate, adenaL2, rateItens){
   return { adena, itens, cheia: n > itens.length && inv.items.length >= D.bagMax };
 }
 
-module.exports = { armaBase, nome: id => (baseDe(id) || { name: id }).name, recarrega: carrega, garante, pedido, abate, comprar, vender, usar, encantar, encArma, armazem, tiro, garanteArm, loja: () => LJ };
+module.exports = { armaBase, armaTipo, nome: id => (baseDe(id) || { name: id }).name, recarrega: carrega, garante, pedido, abate, comprar, vender, usar, encantar, encArma, armazem, tiro, garanteArm, loja: () => LJ };

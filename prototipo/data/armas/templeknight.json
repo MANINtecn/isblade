@@ -653,6 +653,12 @@
           [15, 60],
           [15, 65],
           [15, 70]
+        ],
+        "armas": [
+          "SWORD",
+          "BLUNT",
+          "BIGBLUNT",
+          "BIGSWORD"
         ]
       },
       "unlock": 5,
@@ -711,6 +717,9 @@
           [15, 178],
           [15, 193],
           [15, 210]
+        ],
+        "armas": [
+          "DAGGER"
         ]
       },
       "unlock": 5,
@@ -770,6 +779,9 @@
           [15, 158],
           [15, 172],
           [15, 187]
+        ],
+        "armas": [
+          "BOW"
         ]
       },
       "unlock": 5,
@@ -978,14 +990,40 @@
         "minLvl": 32,
         "niveis": [
           [32, 0]
+        ],
+        "durBuff": 1200,
+        "stNiveis": [
+          [
+            32,
+            {
+              "runSpd": [
+                "add",
+                20.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 32,
-      "pronta": false,
-      "motivo": "BUFF",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Sprint",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "runSpd": [
+            "add",
+            20.0
+          ]
+        },
+        "fx": "mo_dash_ta"
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Aumenta a velocidade por um tempo. Aqui: em breve (a mecanica ainda nao existe no jogo).",
       "fxl2": {
         "ca": [

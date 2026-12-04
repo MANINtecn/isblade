@@ -119,6 +119,12 @@
           [15, 60],
           [15, 65],
           [15, 70]
+        ],
+        "armas": [
+          "SWORD",
+          "BLUNT",
+          "BIGBLUNT",
+          "BIGSWORD"
         ]
       },
       "unlock": 5,
@@ -177,6 +183,9 @@
           [15, 178],
           [15, 193],
           [15, 210]
+        ],
+        "armas": [
+          "DAGGER"
         ]
       },
       "unlock": 5,
@@ -236,6 +245,9 @@
           [15, 158],
           [15, 172],
           [15, 187]
+        ],
+        "armas": [
+          "BOW"
         ]
       },
       "unlock": 5,
@@ -333,6 +345,10 @@
           [36, 96],
           [36, 102],
           [36, 109]
+        ],
+        "armas": [
+          "BLUNT",
+          "BIGBLUNT"
         ]
       },
       "unlock": 20,
@@ -374,10 +390,10 @@
       "name": "Wild Sweep",
       "pose": "e_s6",
       "cd": 17.0,
-      "dmg": 0,
+      "dmg": 326,
       "dur": 0.28,
-      "range": 1.2,
-      "half": 0.3,
+      "range": 4.5,
+      "half": 3.14,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -407,14 +423,35 @@
           [36, 287],
           [36, 306],
           [36, 326]
+        ],
+        "armas": [
+          "POLE"
         ]
       },
       "unlock": 20,
-      "pronta": false,
-      "motivo": "PDAM",
-      "fx": "conjura",
+      "niveis": [
+        [20, 90],
+        [20, 97],
+        [20, 105],
+        [24, 123],
+        [24, 132],
+        [24, 143],
+        [28, 165],
+        [28, 177],
+        [28, 191],
+        [32, 219],
+        [32, 235],
+        [32, 251],
+        [36, 287],
+        [36, 306],
+        [36, 326]
+      ],
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_golpe",
       "desc": "Wild Sweep"
     },
     {
@@ -454,6 +491,12 @@
           [36, 287],
           [36, 306],
           [36, 326]
+        ],
+        "armas": [
+          "SWORD",
+          "BLUNT",
+          "BIGBLUNT",
+          "BIGSWORD"
         ]
       },
       "unlock": 20,
@@ -504,15 +547,21 @@
         "reuse": 600000.0,
         "minLvl": 28,
         "niveis": [
-          [28, 0]
+          [28, 9]
+        ],
+        "pctNiveis": [
+          [28, 9]
         ]
       },
       "unlock": 28,
-      "pronta": false,
-      "motivo": "HEAL_PERCENT",
+      "suporte": {
+        "tipo": "curapct",
+        "pct": 9,
+        "fx": "mo_battle_roar_ta"
+      },
       "fx": "conjura",
-      "cores": "aura",
-      "som": "au_mag",
+      "cores": "cura",
+      "som": "au_buff",
       "desc": "Battle Roar",
       "fxl2": {
         "ca": [
@@ -546,14 +595,40 @@
         "minLvl": 32,
         "niveis": [
           [32, 0]
+        ],
+        "durBuff": 600,
+        "stNiveis": [
+          [
+            32,
+            {
+              "pAtk-insects": [
+                "add",
+                20.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 32,
-      "pronta": false,
-      "motivo": "BUFF",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Detect Insect Weakness",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 600,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "pAtk-insects": [
+            "add",
+            20.0
+          ]
+        },
+        "fx": "mo_war_cry_ta"
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Detect Insect Weakness",
       "fxl2": {
         "ca": [

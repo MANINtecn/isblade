@@ -729,7 +729,7 @@
       },
       "unlock": 20,
       "pronta": false,
-      "motivo": "HEAL",
+      "motivo": "pet",
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
@@ -1162,7 +1162,7 @@
       },
       "unlock": 25,
       "pronta": false,
-      "motivo": "MANARECHARGE",
+      "motivo": "pet",
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
@@ -1288,22 +1288,14 @@
         "minLvl": 35,
         "niveis": [
           [35, 0]
-        ],
-        "durBuff": 1200
+        ]
       },
       "unlock": 35,
-      "suporte": {
-        "tipo": "buffl2",
-        "nome": "Bright Servitor",
-        "alvo": "um",
-        "raio": 30.0,
-        "dur": 1200,
-        "atk": 0.55,
-        "def": 0
-      },
+      "pronta": false,
+      "motivo": "pet",
       "fx": "conjura",
-      "cores": "cura",
-      "som": "au_buff",
+      "cores": "aura",
+      "som": "au_mag",
       "desc": "Aumenta por um tempo o M. Atk do servo. Aqui: o aliado da mira (ate 12 m) ou voce."
     },
     {

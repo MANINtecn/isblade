@@ -472,6 +472,8 @@ export const Net = (function(){
     else if(m.t === 'enc'){ if(ctx.enc) ctx.enc(m); }
     else if(m.t === 'arm'){ if(ctx.arm) ctx.arm(m); }
     else if(m.t === 'ss'){ if(ctx.ss) ctx.ss(m); }
+    else if(m.t === 'cargas'){ if(ctx.cargas) ctx.cargas(m); }      /* [humanos 04/12] cargas da espada (Sonic Focus) */
+    else if(m.t === 'skfalha'){ if(ctx.skfalha) ctx.skfalha(m); }
     else if(m.t === 'en'){ e = remotos.get(m.v); if(e){ e.en = m.en | 0; brilho(e); } }
     else if(m.t === 'wb'){ e = remotos.get(m.v); if(e){ e.wb = m.b || ''; aplicaArma(e); } }
     else if(m.t === 'sup'){ if(ctx.suporte) ctx.suporte(m); }      /* [clerigo] escudo / purificacao / prece */

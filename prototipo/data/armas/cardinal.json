@@ -1003,14 +1003,48 @@
         "niveis": [
           [20, 0],
           [30, 0]
+        ],
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            20,
+            {
+              "runSpd": [
+                "add",
+                20.0
+              ]
+            }
+          ],
+          [
+            30,
+            {
+              "runSpd": [
+                "add",
+                33.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 20,
-      "pronta": false,
-      "motivo": "BUFF",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Wind Walk",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "runSpd": [
+            "add",
+            33.0
+          ]
+        }
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Aumenta a velocidade por um tempo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
     },
     {
@@ -1375,7 +1409,22 @@
         "niveis": [
           [35, 0]
         ],
-        "durBuff": 10800
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            35,
+            {
+              "pAtkSpd": [
+                "mul",
+                1.05
+              ],
+              "runSpd": [
+                "add",
+                5.0
+              ]
+            }
+          ]
+        ]
       },
       "unlock": 35,
       "suporte": {
@@ -1386,10 +1435,20 @@
         "dur": 1200,
         "atk": 0.1,
         "def": -0.05,
+        "st": {
+          "pAtkSpd": [
+            "mul",
+            1.05
+          ],
+          "runSpd": [
+            "add",
+            5.0
+          ]
+        },
         "fx": "bl_berserker_spirit_ta"
       },
       "fx": "conjura",
-      "cores": "cura",
+      "cores": "aura",
       "som": "au_buff",
       "desc": "Diminui por um tempo a P. Def, a M. Def e a Evasao, e aumenta o P. Atk, o M. Atk, as velocidades de ataque e de conjuracao e a velocidade. Pode ser usado nos membros do grupo. Aqui: voce e o seu grupo.",
       "fxl2": {
@@ -2771,14 +2830,40 @@
         "minLvl": 64,
         "niveis": [
           [64, 0]
+        ],
+        "durBuff": 10,
+        "stNiveis": [
+          [
+            64,
+            {
+              "invencivel": [
+                "set",
+                1
+              ]
+            }
+          ]
         ]
       },
       "unlock": 64,
-      "pronta": false,
-      "motivo": "BUFF",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Celestial Shield",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 10,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "invencivel": [
+            "set",
+            1
+          ]
+        },
+        "fx": "mo_ultimate_defence_a_ca"
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Celestial Shield",
       "fxl2": {
         "ca": [

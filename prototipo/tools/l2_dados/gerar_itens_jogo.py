@@ -13,10 +13,11 @@ AQUI = os.path.dirname(os.path.abspath(__file__)); PROTO = os.path.dirname(os.pa
 ACIS = r"C:\TECX SOFTHOUSE\L2 IKARUS INTERCROW\L2 IKARUS PVP 300x\aCis 384 Dev V4\aCis 384 Dev V4\gameserver\data\xml"
 F = json.load(open(os.path.join(AQUI, 'mapa_itens_foco.json'), encoding='utf8'))['itens']
 VELHO = json.load(open(os.path.join(AQUI, 'itens_antigos.json'), encoding='utf8'))      # o itens.json de antes (itens nossos com raridade): base da escala e da migracao
-GR = {'NG': 'sem', 'D': 'D', 'C': 'C'}
+GR = {'NG': 'sem', 'D': 'D', 'C': 'C', 'B': 'B', 'A': 'A', 'S': 'S'}      # [humanos 04/12] todos os graus
 SLOT = {'rhand': 'weapon', 'lrhand': 'weapon', 'lhand': 'shield', 'head': 'helmet', 'chest': 'chest', 'fullarmor': 'chest', 'legs': 'legs', 'gloves': 'gloves', 'feet': 'boots',
         'neck': 'neck', 'rear;lear': 'rear', 'rfinger;lfinger': 'rfinger'}
-EQUIP = {'elmo / luvas / botas', 'arma 1 mao', 'arma 1 mao (mago)', 'cajado (mago)', 'escudo', 'armadura heavy', 'armadura light', 'robe (mago)', 'joia'}
+ARMAS_LUTA = {'arma 1 mao', 'espada 2 maos', 'maca 2 maos', 'adaga', 'espadas duplas', 'arco', 'lanca'}      # [humanos 04/12] armas de cada classe humana
+EQUIP = {'elmo / luvas / botas', 'arma 1 mao', 'arma 1 mao (mago)', 'cajado (mago)', 'escudo', 'espada 2 maos', 'maca 2 maos', 'adaga', 'espadas duplas', 'arco', 'lanca', 'armadura heavy', 'armadura light', 'robe (mago)', 'joia'}
 # escala do jogo atual (itens antigos) por tipo e grau
 PERFIL = {
     'arma': {'sem': {'dano': 10}, 'D': {'dano': 20}, 'C': {'dano': 28}},
@@ -29,6 +30,8 @@ PERFIL = {
     'neck': {'sem': {'defesa': 2}, 'D': {'defesa': 3}, 'C': {'defesa': 4}},
     'rear': {'sem': {'defesa': 1.5}, 'D': {'defesa': 2}, 'C': {'defesa': 3}},
     'rfinger': {'sem': {'defesa': 1}, 'D': {'defesa': 1.5}, 'C': {'defesa': 2}}}
+for _p in PERFIL.values():      # [humanos 04/12] graus B/A/S: a mesma escala, subindo como no L2 (C -> B ~+30%, A ~+60%, S ~+100%)
+    for _g, _k in (('B', 1.3), ('A', 1.6), ('S', 2.0)): _p[_g] = {k: round(v * _k, 1) for k, v in _p['C'].items()}
 MODELOS = {'bastard sword': 'assets/armas/bastard_sword.glb', 'samurai longsword': 'assets/armas/samurai_longsword.glb', 'ghost staff': 'assets/armas/ghost_staff.glb',
            "ghoul's staff": 'assets/armas/ghouls_staff.glb', 'cedar staff': 'assets/armas/cedar_staff.glb', 'composite shield': 'assets/armas/composite_shield.glb',
            'full plate shield': 'assets/armas/full_plate_shield.glb', 'round shield': 'assets/personagens/round_shield.glb', 'gladius': 'assets/personagens/gladius.glb'}
@@ -39,7 +42,7 @@ MOD_TIPO = {('sword', 'sem'): 'assets/personagens/gladius.glb', ('sword', 'D'): 
 def forca(x):      # o numero do L2 que define o item
     a = x['atributos']
     if x['categoria'] in ('arma 1 mao (mago)', 'cajado (mago)'): return a.get('mAtk', 0)
-    if x['categoria'] == 'arma 1 mao': return a.get('pAtk', 0)
+    if x['categoria'] in ARMAS_LUTA: return a.get('pAtk', 0)
     if x['categoria'] == 'joia': return a.get('mDef', 0)
     return a.get('pDef', 0)
 itens = [x for x in F if x['categoria'] in EQUIP and x['grau'] in GR and x['parte'] in SLOT]
@@ -49,7 +52,7 @@ for x in itens: MED.setdefault(grupo(x), []).append(forca(x))
 MED = {k: statistics.median([v for v in L if v > 0] or [1]) for k, L in MED.items()}
 
 bases = []
-for x in sorted(itens, key=lambda x: (['NG', 'D', 'C'].index(x['grau']), x['id'])):
+for x in sorted(itens, key=lambda x: (['NG', 'D', 'C', 'B', 'A', 'S'].index(x['grau']), x['id'])):
     slot = SLOT[x['parte']]; g = GR[x['grau']]; cat = x['categoria']
     tipo = 'staff' if cat in ('arma 1 mao (mago)', 'cajado (mago)') else ('sword' if slot == 'weapon' else None)
     r = max(0.6, min(1.4, forca(x) / MED[grupo(x)])) if forca(x) else 1.0
@@ -59,7 +62,7 @@ for x in sorted(itens, key=lambda x: (['NG', 'D', 'C'].index(x['grau']), x['id']
     stats = {k: round(v * r, 1) for k, v in perf.items()}
     nome = x['nome'] + (' ' + x['extra'] if x.get('extra') else '')
     b = {'id': 'l2_%d' % x['id'], 'name': nome, 'slot': slot, 'grau': g, 'stats': stats,
-         'l2': {'id': x['id'], 'tipo': cat, **{k: (int(v) if float(v).is_integer() else v) for k, v in x['atributos'].items() if k in ('pAtk', 'mAtk', 'pDef', 'mDef', 'pAtkSpd', 'rCrit', 'maxMp', 'maxHp', 'rEvas', 'accCombat')}},
+         'l2': {'id': x['id'], 'tipo': cat, **({'arma': x['arma']} if slot == 'weapon' and x.get('arma') else {}), **{k: (int(v) if float(v).is_integer() else v) for k, v in x['atributos'].items() if k in ('pAtk', 'mAtk', 'pDef', 'mDef', 'pAtkSpd', 'rCrit', 'maxMp', 'maxHp', 'rEvas', 'accCombat')}},
          'preco': x['preco'], 'icone': x['icone'], 'desc': x.get('texto') or ''}
     if tipo: b['weapon'] = tipo
     if x['parte'] == 'fullarmor': b['full'] = True      # peca inteira (tira a calca)
@@ -71,6 +74,16 @@ for x in sorted(itens, key=lambda x: (['NG', 'D', 'C'].index(x['grau']), x['id']
         b['modelo'] = ('assets/armas/l2/%s.glb?v=1' % mod) if mod and os.path.exists(os.path.join(PROTO, 'assets', 'armas', 'l2', mod + '.glb')) else (MODELOS.get(x['nome'].lower()) or MOD_TIPO.get((tipo or 'shield', g)))
     bases.append(b)
 porId = {b['l2']['id']: b['id'] for b in bases}
+# [humanos 04/12] espadas duplas do L2 = duas espadas de 1 mao ('Saber*Bastard Sword'): modelo = a da direita, modelo2 = a da esquerda
+_mod1 = {}
+for b in bases:
+    if b['l2'].get('tipo') == 'arma 1 mao' and str(b.get('modelo') or '').startswith('assets/armas/l2/'): _mod1.setdefault(re.sub(r'[^a-z]', '', b['name'].split(' [')[0].lower()), b['modelo'])
+for b in bases:
+    if b['l2'].get('tipo') != 'espadas duplas' or '*' not in b['name']: continue
+    d, e = [re.sub(r'[^a-z]', '', s.split(' [')[0].lower()) for s in b['name'].split('*', 1)]
+    acha = lambda k: _mod1.get(k) or next((v for n, v in sorted(_mod1.items()) if k in n), None)      # 'Damascus' = 'Sword of Damascus'
+    if acha(d) and acha(e): b['modelo'], b['modelo2'] = acha(d), acha(e)
+bases = [b for b in bases if not (b['l2'].get('tipo') == 'espadas duplas' and '*' not in b['name'])]      # 'duplas' sem par (armas de monstro do aCis: Doll Knife, Monster Only...): fora
 
 # kit inicial do L2 por classe base (aCis: <items> da 1a classe de cada arquivo)
 START = {}
@@ -79,14 +92,14 @@ for arq, cid in [('humanFighter', 'humanfighter'), ('humanMystic', 'humanmystic'
     START[cid] = [porId[int(i)] for i in re.findall(r'<item id="(\d+)"', blk) if int(i) in porId]
 
 # migracao dos itens antigos
-def chave(b): return (b['slot'], b.get('grau', 'sem'), 'staff' if b.get('weapon') == 'staff' else ('sword' if b['slot'] == 'weapon' else None))
+def chave(b): return (b['slot'], b.get('grau', 'sem'), 'staff' if b.get('weapon') == 'staff' else (('sword' if b['l2'].get('tipo') == 'arma 1 mao' else 'outra') if b['slot'] == 'weapon' else None))      # [humanos 04/12] item antigo sem nome igual vira arma de 1 mao (nao adaga/arco)
 MIGRA = {}
 porNome = {re.sub(r'[^a-z]', '', b['name'].lower()): b['id'] for b in bases if ' ' not in b['name'][len(b['name'].split(' [')[0]):]}
 for b in bases: porNome.setdefault(re.sub(r'[^a-z]', '', b['name'].lower()), b['id'])
 for v in VELHO['bases']:
     n = re.sub(r'[^a-z]', '', v['name'].lower())
     if n in porNome: MIGRA[v['id']] = porNome[n]; continue
-    g = v.get('grau', 'sem'); g = g if g in ('sem', 'D', 'C') else 'C'      # B/A/S antigos (fora do foco) viram o C mais proximo
+    g = v.get('grau', 'sem'); g = g if g in ('sem', 'D', 'C', 'B', 'A', 'S') else 'C'
     cand = [b for b in bases if chave(b) == (v['slot'], g, 'staff' if v.get('weapon') == 'staff' else ('sword' if v['slot'] == 'weapon' else None))]
     if cand: MIGRA[v['id']] = min(cand, key=lambda b: b['preco'])['id']
 

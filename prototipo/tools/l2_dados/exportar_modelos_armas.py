@@ -35,6 +35,7 @@ for b in itens:
     if nome.lower() in vistos: continue
     vistos.add(nome.lower())
     if nome.lower() not in PSK: sem.append(nome); continue
+    if os.path.exists(os.path.join(SAIDA, nome + '.glb')): continue      # [humanos 04/12] ja convertido
     man.append({'nome': nome, 'psk': PSK[nome.lower()], 'png': textura(x.get('textura'), nome)})
 print('modelos a converter', len(man), '| sem textura', [m['nome'] for m in man if not m['png']], '| itens sem modelo', len(sem))
 mf = os.path.join(TMP, 'manifesto.json'); json.dump(man, open(mf, 'w', encoding='utf8'))

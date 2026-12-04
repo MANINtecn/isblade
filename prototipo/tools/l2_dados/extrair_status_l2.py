@@ -17,6 +17,7 @@ for f in glob.glob(os.path.join(ACIS, 'classes', '*.xml')):
     cls[n]['runSpd'] = g('runSpd'); cls[n]['hpReg'] = 1.5      # hpRegen nao vem no xml da classe: padrao do CreatureTemplate (1.5)
 D = json.load(open(os.path.join(RAIZ, 'data', 'dungeon.json'), encoding='utf8'))['mobs']
 ids = {m['l2']['id']: k for k, m in D.items() if m.get('l2')}
+RACAS = ['dummy', 'undead', 'mcreatures', 'beasts', 'animals', 'plants', 'humanoid', 'spirit', 'angel', 'demon', 'dragons', 'giants', 'insects', 'fairie']      # ordem do enum NpcRace do aCis; os nomes batem com os stats pAtk-<raca>
 mobs, porNivel = {}, {}
 for f in glob.glob(os.path.join(ACIS, 'npcs', '*.xml')):
     t = open(f, encoding='utf8').read()
@@ -28,6 +29,8 @@ for f in glob.glob(os.path.join(ACIS, 'npcs', '*.xml')):
             r = re.search(r'name="%s" val="([\d.]+)"' % k, b); return float(r.group(1)) if r else None
         if g('hp') is None or g('level') is None: continue
         s = {k: round(g(k) or 0, 2) for k in ('hp', 'mp', 'pAtk', 'pDef', 'mAtk', 'mDef', 'atkSpd', 'crit', 'str', 'con', 'dex', 'int', 'wit', 'men')}; s['nivel'] = int(g('level'))
+        rc = re.search(r'<skill id="4416" level="(\d+)"', b)      # [04/12/2026] raca do mob no aCis (NpcRace = nivel da skill 4416): Detect Weakness / Eye of Hunter dao +P.Atk contra a raca
+        if rc and int(rc.group(1)) < len(RACAS): s['raca'] = RACAS[int(rc.group(1))]
         if int(m.group(1)) in ids: mobs[ids[int(m.group(1))]] = s
         if monstro: porNivel.setdefault(s['nivel'], []).append(s)
 med = {}

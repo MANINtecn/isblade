@@ -870,7 +870,7 @@
       },
       "unlock": 20,
       "pronta": false,
-      "motivo": "HEAL",
+      "motivo": "pet",
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
@@ -1343,7 +1343,7 @@
       },
       "unlock": 25,
       "pronta": false,
-      "motivo": "MANARECHARGE",
+      "motivo": "pet",
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
@@ -1503,7 +1503,7 @@
       },
       "unlock": 35,
       "pronta": false,
-      "motivo": "BUFF",
+      "motivo": "pet",
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
@@ -1640,22 +1640,14 @@
           [40, 0],
           [48, 0],
           [56, 0]
-        ],
-        "durBuff": 1200
+        ]
       },
       "unlock": 40,
-      "suporte": {
-        "tipo": "buffl2",
-        "nome": "Servitor Physical Shield",
-        "alvo": "um",
-        "raio": 30.0,
-        "dur": 1200,
-        "atk": 0,
-        "def": 0.15
-      },
+      "pronta": false,
+      "motivo": "pet",
       "fx": "conjura",
-      "cores": "cura",
-      "som": "au_buff",
+      "cores": "aura",
+      "som": "au_mag",
       "desc": "Servitor Physical Shield"
     },
     {
@@ -1774,7 +1766,7 @@
       },
       "unlock": 40,
       "pronta": false,
-      "motivo": "NEGATE",
+      "motivo": "pet",
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
@@ -1857,22 +1849,14 @@
         "niveis": [
           [44, 0],
           [52, 0]
-        ],
-        "durBuff": 1200
+        ]
       },
       "unlock": 44,
-      "suporte": {
-        "tipo": "buffl2",
-        "nome": "Servitor Magic Shield",
-        "alvo": "um",
-        "raio": 30.0,
-        "dur": 1200,
-        "atk": 0,
-        "def": 0.3
-      },
+      "pronta": false,
+      "motivo": "pet",
       "fx": "conjura",
-      "cores": "cura",
-      "som": "au_buff",
+      "cores": "aura",
+      "som": "au_mag",
       "desc": "Servitor Magic Shield"
     },
     {
@@ -1903,7 +1887,7 @@
       },
       "unlock": 44,
       "pronta": false,
-      "motivo": "BUFF",
+      "motivo": "pet",
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
@@ -1933,23 +1917,14 @@
         "niveis": [
           [52, 0],
           [70, 0]
-        ],
-        "durBuff": 30
+        ]
       },
       "unlock": 52,
-      "suporte": {
-        "tipo": "buffl2",
-        "nome": "Servitor Empowerment",
-        "alvo": "um",
-        "raio": 30.0,
-        "dur": 30,
-        "atk": 0,
-        "def": 8.0,
-        "fx": "su_empower_ta"
-      },
+      "pronta": false,
+      "motivo": "pet",
       "fx": "conjura",
-      "cores": "cura",
-      "som": "au_buff",
+      "cores": "aura",
+      "som": "au_mag",
       "desc": "Servitor Empowerment",
       "fxl2": {
         "ca": [
@@ -2220,7 +2195,7 @@
       },
       "unlock": 62,
       "pronta": false,
-      "motivo": "NEGATE",
+      "motivo": "pet",
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
@@ -2328,23 +2303,14 @@
         "minLvl": 77,
         "niveis": [
           [77, 0]
-        ],
-        "durBuff": 300
+        ]
       },
       "unlock": 77,
-      "suporte": {
-        "tipo": "buffl2",
-        "nome": "Warrior Servitor",
-        "alvo": "um",
-        "raio": 30.0,
-        "dur": 300,
-        "atk": 0.1,
-        "def": 0.2,
-        "fx": "su_empower_ta"
-      },
+      "pronta": false,
+      "motivo": "pet",
       "fx": "conjura",
-      "cores": "cura",
-      "som": "au_buff",
+      "cores": "aura",
+      "som": "au_mag",
       "desc": "Warrior Servitor",
       "fxl2": {
         "ca": [
@@ -2411,23 +2377,14 @@
         "minLvl": 78,
         "niveis": [
           [78, 0]
-        ],
-        "durBuff": 300
+        ]
       },
       "unlock": 78,
-      "suporte": {
-        "tipo": "buffl2",
-        "nome": "Final Servitor",
-        "alvo": "um",
-        "raio": 30.0,
-        "dur": 300,
-        "atk": 0.2,
-        "def": 0.2,
-        "fx": "su_empower_ta"
-      },
+      "pronta": false,
+      "motivo": "pet",
       "fx": "conjura",
-      "cores": "cura",
-      "som": "au_buff",
+      "cores": "aura",
+      "som": "au_mag",
       "desc": "Final Servitor",
       "fxl2": {
         "ca": [

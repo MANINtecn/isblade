@@ -11,6 +11,16 @@
    "de": 56024,
    "para": 22140
   },
+  "assets/armaduras/l2/elf_f__FElf_m000_b__FElf_m000_t85_b.glb": {
+   "h": "ff94cb3b4c",
+   "de": 93168,
+   "para": 32544
+  },
+  "assets/armaduras/l2/elf_f__FElf_m000_b__FElf_m000_t90_b.glb": {
+   "h": "e70c8f003c",
+   "de": 111828,
+   "para": 34632
+  },
   "assets/armaduras/l2/elf_f__FElf_m001_b__FElf_m001_t01_b.glb": {
    "h": "e648c580b5",
    "de": 94344,
@@ -306,6 +316,16 @@
    "de": 92912,
    "para": 34424
   },
+  "assets/armaduras/l2/elf_f__FElf_m002_b__FElf_m002_t70_b.glb": {
+   "h": "2849b2f397",
+   "de": 99276,
+   "para": 37260
+  },
+  "assets/armaduras/l2/elf_f__FElf_m002_g__FElf_m002_t75_g.glb": {
+   "h": "e4539954fa",
+   "de": 104592,
+   "para": 36052
+  },
   "assets/armaduras/l2/elf_f__FElf_m002_l__FElf_m002_t07_l.glb": {
    "h": "e7aaa41580",
    "de": 318376,
@@ -336,6 +356,11 @@
    "de": 328920,
    "para": 53380
   },
+  "assets/armaduras/l2/elf_f__FElf_m002_l__FElf_m002_t70_l.glb": {
+   "h": "0c5b70eddc",
+   "de": 378040,
+   "para": 105668
+  },
   "assets/armaduras/l2/elf_f__FElf_m002_u__FElf_m002_t11_u.glb": {
    "h": "9cbbc93572",
    "de": 342020,
@@ -356,6 +381,16 @@
    "de": 357068,
    "para": 71948
   },
+  "assets/armaduras/l2/elf_f__FElf_m002_u__FElf_m002_t75_u.glb": {
+   "h": "a82588b80b",
+   "de": 306900,
+   "para": 74348
+  },
+  "assets/armaduras/l2/elf_f__FElf_m003_b__FElf_m003_t15_b.glb": {
+   "h": "7b9117040b",
+   "de": 111188,
+   "para": 32480
+  },
   "assets/armaduras/l2/elf_f__FElf_m003_b__FElf_m003_t43_b.glb": {
    "h": "785aad0953",
    "de": 116604,
@@ -371,10 +406,30 @@
    "de": 96268,
    "para": 33216
   },
+  "assets/armaduras/l2/elf_f__FElf_m003_b__FElf_m003_t75_b.glb": {
+   "h": "7163a7bee9",
+   "de": 100148,
+   "para": 34724
+  },
+  "assets/armaduras/l2/elf_f__FElf_m003_b__FElf_m003_t84_b.glb": {
+   "h": "e8a0bdfab3",
+   "de": 132476,
+   "para": 40716
+  },
+  "assets/armaduras/l2/elf_f__FElf_m003_g__FElf_m003_t15_g.glb": {
+   "h": "3db3c24a1d",
+   "de": 110084,
+   "para": 32848
+  },
   "assets/armaduras/l2/elf_f__FElf_m003_g__FElf_m003_t67_g.glb": {
    "h": "cf79252898",
    "de": 113324,
    "para": 33096
+  },
+  "assets/armaduras/l2/elf_f__FElf_m003_g__FElf_m003_t81_g.glb": {
+   "h": "b59a27ccb1",
+   "de": 114024,
+   "para": 32952
   },
   "assets/armaduras/l2/elf_f__FElf_m003_l__FElf_m003_t15_l.glb": {
    "h": "8a7dc8418b",
@@ -391,6 +446,11 @@
    "de": 346216,
    "para": 64096
   },
+  "assets/armaduras/l2/elf_f__FElf_m003_l__FElf_m003_t75_l.glb": {
+   "h": "17566a1bb6",
+   "de": 268776,
+   "para": 59596
+  },
   "assets/armaduras/l2/elf_f__FElf_m003_u__FElf_m003_t15_u.glb": {
    "h": "c78e7472e6",
    "de": 426152,
@@ -406,6 +466,11 @@
    "de": 125468,
    "para": 37172
   },
+  "assets/armaduras/l2/elf_f__FElf_m004_b__FElf_m004_t89_b.glb": {
+   "h": "b68bf8d215",
+   "de": 106132,
+   "para": 39496
+  },
   "assets/armaduras/l2/elf_f__FElf_m004_l__FElf_m004_t19_l.glb": {
    "h": "b009c6ac9f",
    "de": 370352,
@@ -415,6 +480,21 @@
    "h": "d1dbf6ee08",
    "de": 450336,
    "para": 88956
+  },
+  "assets/armaduras/l2/elf_f__FElf_m004_l__FElf_m004_t68_l.glb": {
+   "h": "a63c2e6028",
+   "de": 393012,
+   "para": 118484
+  },
+  "assets/armaduras/l2/elf_f__FElf_m004_u__FElf_m004_t68_u.glb": {
+   "h": "732218df3a",
+   "de": 444092,
+   "para": 123368
+  },
+  "assets/armaduras/l2/elf_f__FElf_m004_u__FElf_m004_t88_u.glb": {
+   "h": "1f6d7dc6bd",
+   "de": 170712,
+   "para": 59852
   },
   "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t05_b.glb": {
    "h": "0e1d78418c",
@@ -430,6 +510,11 @@
    "h": "32dd3f5b88",
    "de": 102496,
    "para": 35680
+  },
+  "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t14_b.glb": {
+   "h": "9fabac16e1",
+   "de": 97568,
+   "para": 34680
   },
   "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t51_b.glb": {
    "h": "262b8ed55e",
@@ -451,10 +536,20 @@
    "de": 108328,
    "para": 38640
   },
+  "assets/armaduras/l2/elf_f__FElf_m005_b__FElf_m005_t79_b.glb": {
+   "h": "8742b7bd0c",
+   "de": 143624,
+   "para": 46560
+  },
   "assets/armaduras/l2/elf_f__FElf_m005_g__FElf_m005_t13_g.glb": {
    "h": "bb9022eb90",
    "de": 95512,
    "para": 33452
+  },
+  "assets/armaduras/l2/elf_f__FElf_m005_g__FElf_m005_t14_g.glb": {
+   "h": "b6b00e3edf",
+   "de": 113096,
+   "para": 36896
   },
   "assets/armaduras/l2/elf_f__FElf_m005_g__FElf_m005_t53_g.glb": {
    "h": "e375a4b622",
@@ -465,6 +560,11 @@
    "h": "aa9fbef770",
    "de": 108024,
    "para": 40960
+  },
+  "assets/armaduras/l2/elf_f__FElf_m005_g__FElf_m005_t79_g.glb": {
+   "h": "2047fa9ab0",
+   "de": 133192,
+   "para": 44688
   },
   "assets/armaduras/l2/elf_f__FElf_m005_l__FElf_m005_t05_l.glb": {
    "h": "f7d3d70ac9",
@@ -511,6 +611,11 @@
    "de": 312540,
    "para": 60500
   },
+  "assets/armaduras/l2/elf_f__FElf_m005_l__FElf_m005_t79_l.glb": {
+   "h": "5e99b626fb",
+   "de": 318240,
+   "para": 59744
+  },
   "assets/armaduras/l2/elf_f__FElf_m005_u__FElf_m005_t05_u.glb": {
    "h": "f19f2718b7",
    "de": 350568,
@@ -541,15 +646,65 @@
    "de": 264348,
    "para": 65284
   },
+  "assets/armaduras/l2/elf_f__FElf_m005_u__FElf_m005_t79_u.glb": {
+   "h": "d9499030e0",
+   "de": 329144,
+   "para": 73496
+  },
   "assets/armaduras/l2/elf_f__FElf_m006_b__FElf_m006_t44_b.glb": {
    "h": "9fcb24f5b1",
    "de": 107416,
    "para": 34392
   },
+  "assets/armaduras/l2/elf_f__FElf_m006_b__FElf_m006_t59_b.glb": {
+   "h": "1f4f40c520",
+   "de": 111424,
+   "para": 37892
+  },
+  "assets/armaduras/l2/elf_f__FElf_m006_b__FElf_m006_t73_b.glb": {
+   "h": "0153c5f917",
+   "de": 97000,
+   "para": 35460
+  },
+  "assets/armaduras/l2/elf_f__FElf_m006_b__FElf_m006_t82_b.glb": {
+   "h": "49bb9da7a8",
+   "de": 92016,
+   "para": 36516
+  },
   "assets/armaduras/l2/elf_f__FElf_m006_g__FElf_m006_t44_g.glb": {
    "h": "b856da396a",
    "de": 76708,
    "para": 30836
+  },
+  "assets/armaduras/l2/elf_f__FElf_m006_g__FElf_m006_t59_g.glb": {
+   "h": "7194d3c6ae",
+   "de": 94748,
+   "para": 34932
+  },
+  "assets/armaduras/l2/elf_f__FElf_m006_g__FElf_m006_t73_g.glb": {
+   "h": "a926e8abfd",
+   "de": 75608,
+   "para": 31652
+  },
+  "assets/armaduras/l2/elf_f__FElf_m006_g__FElf_m006_t82_g.glb": {
+   "h": "451634b3cf",
+   "de": 76244,
+   "para": 31900
+  },
+  "assets/armaduras/l2/elf_f__FElf_m006_g__FElf_m006_t90_g.glb": {
+   "h": "3305c01c72",
+   "de": 104772,
+   "para": 33512
+  },
+  "assets/armaduras/l2/elf_f__FElf_m006_l__FElf_m006_t73_l.glb": {
+   "h": "fcdb09c8ff",
+   "de": 288524,
+   "para": 68808
+  },
+  "assets/armaduras/l2/elf_f__FElf_m006_u__FElf_m006_t73_u.glb": {
+   "h": "331c7bc892",
+   "de": 364896,
+   "para": 96912
   },
   "assets/armaduras/l2/elf_f__FElf_m007_b__FElf_m007_t45_b.glb": {
    "h": "a728333d83",
@@ -565,6 +720,11 @@
    "h": "f483c97fab",
    "de": 118428,
    "para": 42908
+  },
+  "assets/armaduras/l2/elf_f__FElf_m007_b__FElf_m007_t77_b.glb": {
+   "h": "93b84888fe",
+   "de": 100344,
+   "para": 37140
   },
   "assets/armaduras/l2/elf_f__FElf_m007_g__FElf_m007_t43_g.glb": {
    "h": "525cfe22ea",
@@ -590,6 +750,16 @@
    "h": "f698cd812c",
    "de": 126124,
    "para": 43124
+  },
+  "assets/armaduras/l2/elf_f__FElf_m007_g__FElf_m007_t80_g.glb": {
+   "h": "908828e01d",
+   "de": 109172,
+   "para": 39396
+  },
+  "assets/armaduras/l2/elf_f__FElf_m007_g__FElf_m007_t84_g.glb": {
+   "h": "58cf451861",
+   "de": 127088,
+   "para": 44684
   },
   "assets/armaduras/l2/elf_f__FElf_m007_l__FElf_m007_t49_l.glb": {
    "h": "a8912f9d1e",
@@ -626,6 +796,41 @@
    "de": 118824,
    "para": 42924
   },
+  "assets/armaduras/l2/elf_f__FElf_m008_b__FElf_m008_t64_b.glb": {
+   "h": "46ea322427",
+   "de": 121260,
+   "para": 43820
+  },
+  "assets/armaduras/l2/elf_f__FElf_m008_b__FElf_m008_t66_b.glb": {
+   "h": "cb2bce15c6",
+   "de": 129092,
+   "para": 47804
+  },
+  "assets/armaduras/l2/elf_f__FElf_m008_b__FElf_m008_t68_b.glb": {
+   "h": "83a47965e3",
+   "de": 119068,
+   "para": 44444
+  },
+  "assets/armaduras/l2/elf_f__FElf_m008_b__FElf_m008_t69_b.glb": {
+   "h": "33ea7ec680",
+   "de": 116592,
+   "para": 44140
+  },
+  "assets/armaduras/l2/elf_f__FElf_m008_b__FElf_m008_t76_b.glb": {
+   "h": "1739ada2d9",
+   "de": 106852,
+   "para": 39864
+  },
+  "assets/armaduras/l2/elf_f__FElf_m008_b__FElf_m008_t80_b.glb": {
+   "h": "8cf7231390",
+   "de": 122972,
+   "para": 44396
+  },
+  "assets/armaduras/l2/elf_f__FElf_m008_b__FElf_m008_t83_b.glb": {
+   "h": "58a961b7c5",
+   "de": 121220,
+   "para": 43732
+  },
   "assets/armaduras/l2/elf_f__FElf_m008_g__FElf_m008_t45_g.glb": {
    "h": "e2f3e8de2c",
    "de": 105068,
@@ -635,6 +840,41 @@
    "h": "8bd5d9909c",
    "de": 101764,
    "para": 36428
+  },
+  "assets/armaduras/l2/elf_f__FElf_m008_g__FElf_m008_t64_g.glb": {
+   "h": "35ab057acf",
+   "de": 100592,
+   "para": 37908
+  },
+  "assets/armaduras/l2/elf_f__FElf_m008_g__FElf_m008_t66_g.glb": {
+   "h": "e69782bc95",
+   "de": 115740,
+   "para": 41916
+  },
+  "assets/armaduras/l2/elf_f__FElf_m008_g__FElf_m008_t68_g.glb": {
+   "h": "07feb09e82",
+   "de": 107876,
+   "para": 39580
+  },
+  "assets/armaduras/l2/elf_f__FElf_m008_g__FElf_m008_t69_g.glb": {
+   "h": "829b143adc",
+   "de": 106868,
+   "para": 38308
+  },
+  "assets/armaduras/l2/elf_f__FElf_m008_g__FElf_m008_t77_g.glb": {
+   "h": "7e8fd99a7d",
+   "de": 94692,
+   "para": 35188
+  },
+  "assets/armaduras/l2/elf_f__FElf_m008_g__FElf_m008_t83_g.glb": {
+   "h": "d303163325",
+   "de": 115536,
+   "para": 40260
+  },
+  "assets/armaduras/l2/elf_f__FElf_m008_g__FElf_m008_t88_g.glb": {
+   "h": "ebb3731ac1",
+   "de": 119224,
+   "para": 43776
   },
   "assets/armaduras/l2/elf_f__FElf_m008_l__FElf_m008_t46_l.glb": {
    "h": "b1189d625b",
@@ -646,15 +886,55 @@
    "de": 439564,
    "para": 115452
   },
+  "assets/armaduras/l2/elf_f__FElf_m008_l__FElf_m008_t64_l.glb": {
+   "h": "a3766b85b4",
+   "de": 432260,
+   "para": 124984
+  },
+  "assets/armaduras/l2/elf_f__FElf_m008_l__FElf_m008_t66_l.glb": {
+   "h": "b4781b476a",
+   "de": 447876,
+   "para": 115268
+  },
+  "assets/armaduras/l2/elf_f__FElf_m008_l__FElf_m008_t88_l.glb": {
+   "h": "0b217ce0f0",
+   "de": 137196,
+   "para": 45212
+  },
   "assets/armaduras/l2/elf_f__FElf_m008_u__FElf_m008_t48_u.glb": {
    "h": "a4b1e4b3c0",
    "de": 450380,
    "para": 134540
   },
+  "assets/armaduras/l2/elf_f__FElf_m008_u__FElf_m008_t64_u.glb": {
+   "h": "ada01a57b7",
+   "de": 439112,
+   "para": 144960
+  },
+  "assets/armaduras/l2/elf_f__FElf_m008_u__FElf_m008_t66_u.glb": {
+   "h": "edf26f90a1",
+   "de": 421008,
+   "para": 114520
+  },
+  "assets/armaduras/l2/elf_f__FElf_m009_b__FElf_m009_t56_b.glb": {
+   "h": "4ef8d3c0a6",
+   "de": 78324,
+   "para": 33316
+  },
+  "assets/armaduras/l2/elf_f__FElf_m009_b__FElf_m009_t65_b.glb": {
+   "h": "8d89139767",
+   "de": 76484,
+   "para": 33372
+  },
   "assets/armaduras/l2/elf_f__FElf_m009_g__FElf_m009_t51_g.glb": {
    "h": "2123ab311c",
    "de": 90924,
    "para": 34264
+  },
+  "assets/armaduras/l2/elf_f__FElf_m009_g__FElf_m009_t56_g.glb": {
+   "h": "8cadafecce",
+   "de": 94496,
+   "para": 34616
   },
   "assets/armaduras/l2/elf_f__FElf_m009_g__FElf_m009_t57_g.glb": {
    "h": "9f24914b6f",
@@ -671,10 +951,55 @@
    "de": 98728,
    "para": 36908
   },
+  "assets/armaduras/l2/elf_f__FElf_m009_g__FElf_m009_t65_g.glb": {
+   "h": "a254a67643",
+   "de": 93156,
+   "para": 34224
+  },
+  "assets/armaduras/l2/elf_f__FElf_m009_g__FElf_m009_t70_g.glb": {
+   "h": "f36295746f",
+   "de": 93168,
+   "para": 35152
+  },
+  "assets/armaduras/l2/elf_f__FElf_m009_g__FElf_m009_t76_g.glb": {
+   "h": "a2dbc81561",
+   "de": 92992,
+   "para": 35176
+  },
+  "assets/armaduras/l2/elf_f__FElf_m009_g__FElf_m009_t78_g.glb": {
+   "h": "49f5c20edf",
+   "de": 101564,
+   "para": 36756
+  },
+  "assets/armaduras/l2/elf_f__FElf_m009_g__FElf_m009_t85_g.glb": {
+   "h": "b796c3cada",
+   "de": 90496,
+   "para": 31968
+  },
+  "assets/armaduras/l2/elf_f__FElf_m009_g__FElf_m009_t89_g.glb": {
+   "h": "68c9f8057b",
+   "de": 103608,
+   "para": 37836
+  },
+  "assets/armaduras/l2/elf_f__FElf_m009_l__FElf_m009_t56_l.glb": {
+   "h": "3b72928c02",
+   "de": 403004,
+   "para": 112980
+  },
+  "assets/armaduras/l2/elf_f__FElf_m009_l__FElf_m009_t65_l.glb": {
+   "h": "8da1f25379",
+   "de": 389984,
+   "para": 89436
+  },
   "assets/armaduras/l2/elf_f__FElf_m009_u__FElf_m009_t51_u.glb": {
    "h": "6ef32fb41c",
    "de": 297760,
    "para": 66584
+  },
+  "assets/armaduras/l2/elf_f__FElf_m009_u__FElf_m009_t56_u.glb": {
+   "h": "4496314828",
+   "de": 377012,
+   "para": 96516
   },
   "assets/armaduras/l2/elf_f__FElf_m009_u__FElf_m009_t57_u.glb": {
    "h": "ebf21c3501",
@@ -691,6 +1016,16 @@
    "de": 335324,
    "para": 71292
   },
+  "assets/armaduras/l2/elf_f__FElf_m009_u__FElf_m009_t65_u.glb": {
+   "h": "bb86fc7b69",
+   "de": 399628,
+   "para": 90872
+  },
+  "assets/armaduras/l2/elf_f__FElf_m009_u__FElf_m009_t70_u.glb": {
+   "h": "fb5aeca492",
+   "de": 387352,
+   "para": 99660
+  },
   "assets/armaduras/l2/elf_f__FElf_m010_b__FElf_m010_t21_b.glb": {
    "h": "b3b987cf4b",
    "de": 107192,
@@ -706,6 +1041,26 @@
    "de": 108692,
    "para": 35568
   },
+  "assets/armaduras/l2/elf_f__FElf_m010_b__FElf_m010_t71_b.glb": {
+   "h": "69002a2b41",
+   "de": 105300,
+   "para": 36848
+  },
+  "assets/armaduras/l2/elf_f__FElf_m010_b__FElf_m010_t72_b.glb": {
+   "h": "24a14e91df",
+   "de": 105240,
+   "para": 36392
+  },
+  "assets/armaduras/l2/elf_f__FElf_m010_b__FElf_m010_t78_b.glb": {
+   "h": "a807b0a5bb",
+   "de": 89468,
+   "para": 33972
+  },
+  "assets/armaduras/l2/elf_f__FElf_m010_b__FElf_m010_t81_b.glb": {
+   "h": "f250fa4641",
+   "de": 106264,
+   "para": 37824
+  },
   "assets/armaduras/l2/elf_f__FElf_m010_g__FElf_m010_t21_g.glb": {
    "h": "101d31ba0a",
    "de": 102856,
@@ -715,6 +1070,16 @@
    "h": "603d55e805",
    "de": 103152,
    "para": 37944
+  },
+  "assets/armaduras/l2/elf_f__FElf_m010_g__FElf_m010_t71_g.glb": {
+   "h": "ee2f3bf8e9",
+   "de": 100356,
+   "para": 39232
+  },
+  "assets/armaduras/l2/elf_f__FElf_m010_g__FElf_m010_t72_g.glb": {
+   "h": "06ea75f727",
+   "de": 96488,
+   "para": 37856
   },
   "assets/armaduras/l2/elf_f__FElf_m010_l__FElf_m010_t47_l.glb": {
    "h": "ca4f0e5be1",
@@ -730,6 +1095,31 @@
    "h": "8d07f21bf0",
    "de": 336020,
    "para": 65448
+  },
+  "assets/armaduras/l2/elf_f__FElf_m011_b__FElf_m011_t74_b.glb": {
+   "h": "c8483f5433",
+   "de": 105560,
+   "para": 40508
+  },
+  "assets/armaduras/l2/elf_f__FElf_m011_b__FElf_m011_t88_b.glb": {
+   "h": "0da558726d",
+   "de": 134416,
+   "para": 49752
+  },
+  "assets/armaduras/l2/elf_f__FElf_m011_g__FElf_m011_t74_g.glb": {
+   "h": "3323f21fae",
+   "de": 86476,
+   "para": 33908
+  },
+  "assets/armaduras/l2/elf_f__FElf_m011_l__FElf_m011_t74_l.glb": {
+   "h": "0b03d6d64f",
+   "de": 254324,
+   "para": 55252
+  },
+  "assets/armaduras/l2/elf_f__FElf_m011_u__FElf_m011_t74_u.glb": {
+   "h": "e1cb6bd32b",
+   "de": 291680,
+   "para": 76008
   },
   "assets/armaduras/l2/elf_m__MElf_m001_b__MElf_m001_t01_b.glb": {
    "h": "d4aab5bf58",
@@ -750,6 +1140,11 @@
    "h": "34e22de353",
    "de": 104580,
    "para": 34172
+  },
+  "assets/armaduras/l2/elf_m__MElf_m001_b__MElf_m001_t76_b.glb": {
+   "h": "f53f554468",
+   "de": 89508,
+   "para": 31532
   },
   "assets/armaduras/l2/elf_m__MElf_m001_g__MElf_m001_t02_g.glb": {
    "h": "49983ddc13",
@@ -866,6 +1261,11 @@
    "de": 113076,
    "para": 35164
   },
+  "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t15_b.glb": {
+   "h": "33f9b74b50",
+   "de": 122692,
+   "para": 33504
+  },
   "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t18_b.glb": {
    "h": "e87d86bd2f",
    "de": 102688,
@@ -881,6 +1281,16 @@
    "de": 91184,
    "para": 31984
   },
+  "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t71_b.glb": {
+   "h": "fa7f1089ad",
+   "de": 91048,
+   "para": 32560
+  },
+  "assets/armaduras/l2/elf_m__MElf_m002_b__MElf_m002_t75_b.glb": {
+   "h": "48e313a795",
+   "de": 70728,
+   "para": 30128
+  },
   "assets/armaduras/l2/elf_m__MElf_m002_g__MElf_m002_t10_g.glb": {
    "h": "ec4d186ea5",
    "de": 120776,
@@ -890,6 +1300,21 @@
    "h": "714435c47f",
    "de": 116700,
    "para": 36580
+  },
+  "assets/armaduras/l2/elf_m__MElf_m002_g__MElf_m002_t15_g.glb": {
+   "h": "ad10290316",
+   "de": 117828,
+   "para": 32032
+  },
+  "assets/armaduras/l2/elf_m__MElf_m002_g__MElf_m002_t69_g.glb": {
+   "h": "cbd7c6255c",
+   "de": 102608,
+   "para": 35580
+  },
+  "assets/armaduras/l2/elf_m__MElf_m002_g__MElf_m002_t84_g.glb": {
+   "h": "b00b5cdc72",
+   "de": 121648,
+   "para": 35436
   },
   "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t07_l.glb": {
    "h": "0c8fd1f41d",
@@ -951,6 +1376,11 @@
    "de": 422964,
    "para": 68276
   },
+  "assets/armaduras/l2/elf_m__MElf_m002_l__MElf_m002_t75_l.glb": {
+   "h": "8a47e25818",
+   "de": 304052,
+   "para": 61988
+  },
   "assets/armaduras/l2/elf_m__MElf_m002_u__MElf_m002_t07_u.glb": {
    "h": "fab8ffcc9c",
    "de": 316056,
@@ -1006,6 +1436,21 @@
    "de": 103176,
    "para": 36248
   },
+  "assets/armaduras/l2/elf_m__MElf_m003_g__MElf_m003_t71_g.glb": {
+   "h": "5877ea83c9",
+   "de": 91444,
+   "para": 34568
+  },
+  "assets/armaduras/l2/elf_m__MElf_m003_g__MElf_m003_t75_g.glb": {
+   "h": "2f620f5268",
+   "de": 81136,
+   "para": 30892
+  },
+  "assets/armaduras/l2/elf_m__MElf_m003_g__MElf_m003_t81_g.glb": {
+   "h": "e32f9188e2",
+   "de": 97448,
+   "para": 34928
+  },
   "assets/armaduras/l2/elf_m__MElf_m003_l__MElf_m003_t08_l.glb": {
    "h": "f65f7a628f",
    "de": 390488,
@@ -1021,6 +1466,51 @@
    "de": 411176,
    "para": 91996
   },
+  "assets/armaduras/l2/elf_m__MElf_m003_u__MElf_m003_t75_u.glb": {
+   "h": "5104e392fa",
+   "de": 299980,
+   "para": 67028
+  },
+  "assets/armaduras/l2/elf_m__MElf_m004_b__MElf_m004_t68_b.glb": {
+   "h": "cb46422208",
+   "de": 95032,
+   "para": 34400
+  },
+  "assets/armaduras/l2/elf_m__MElf_m004_b__MElf_m004_t80_b.glb": {
+   "h": "aa831506b2",
+   "de": 93328,
+   "para": 33864
+  },
+  "assets/armaduras/l2/elf_m__MElf_m004_b__MElf_m004_t81_b.glb": {
+   "h": "0083dfce53",
+   "de": 99760,
+   "para": 33704
+  },
+  "assets/armaduras/l2/elf_m__MElf_m004_g__MElf_m004_t68_g.glb": {
+   "h": "a52f291c0a",
+   "de": 110236,
+   "para": 37148
+  },
+  "assets/armaduras/l2/elf_m__MElf_m004_g__MElf_m004_t83_g.glb": {
+   "h": "228397d7ce",
+   "de": 115120,
+   "para": 39012
+  },
+  "assets/armaduras/l2/elf_m__MElf_m004_l__MElf_m004_t68_l.glb": {
+   "h": "dc18553fc2",
+   "de": 430492,
+   "para": 120928
+  },
+  "assets/armaduras/l2/elf_m__MElf_m004_u__MElf_m004_t68_u.glb": {
+   "h": "32e23d733b",
+   "de": 429388,
+   "para": 124648
+  },
+  "assets/armaduras/l2/elf_m__MElf_m004_u__MElf_m004_t88_u.glb": {
+   "h": "13d53c7ab5",
+   "de": 159568,
+   "para": 56076
+  },
   "assets/armaduras/l2/elf_m__MElf_m005_b__MElf_m005_t03_b.glb": {
    "h": "aa8119e50c",
    "de": 95884,
@@ -1035,6 +1525,11 @@
    "h": "270e3a47f9",
    "de": 104544,
    "para": 34312
+  },
+  "assets/armaduras/l2/elf_m__MElf_m005_b__MElf_m005_t14_b.glb": {
+   "h": "8e34db4309",
+   "de": 107448,
+   "para": 37228
   },
   "assets/armaduras/l2/elf_m__MElf_m005_b__MElf_m005_t32_b.glb": {
    "h": "599d3cb898",
@@ -1066,10 +1561,25 @@
    "de": 116664,
    "para": 39580
   },
+  "assets/armaduras/l2/elf_m__MElf_m005_b__MElf_m005_t79_b.glb": {
+   "h": "22bf115e2e",
+   "de": 111432,
+   "para": 38092
+  },
+  "assets/armaduras/l2/elf_m__MElf_m005_b__melf_m005_t70_b.glb": {
+   "h": "4ffbff9030",
+   "de": 114188,
+   "para": 37948
+  },
   "assets/armaduras/l2/elf_m__MElf_m005_g__MElf_m005_t09_g.glb": {
    "h": "badc552450",
    "de": 99668,
    "para": 35732
+  },
+  "assets/armaduras/l2/elf_m__MElf_m005_g__MElf_m005_t14_g.glb": {
+   "h": "fa1828c739",
+   "de": 103392,
+   "para": 35668
   },
   "assets/armaduras/l2/elf_m__MElf_m005_g__MElf_m005_t18_g.glb": {
    "h": "8d583574c5",
@@ -1090,6 +1600,11 @@
    "h": "ccd5f8ac7e",
    "de": 106100,
    "para": 35612
+  },
+  "assets/armaduras/l2/elf_m__MElf_m005_g__MElf_m005_t79_g.glb": {
+   "h": "a0f303e4ef",
+   "de": 107336,
+   "para": 38548
   },
   "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t03_l.glb": {
    "h": "e9f85e1c4f",
@@ -1166,6 +1681,16 @@
    "de": 296468,
    "para": 57300
   },
+  "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t70_l.glb": {
+   "h": "2b10b08291",
+   "de": 395984,
+   "para": 92312
+  },
+  "assets/armaduras/l2/elf_m__MElf_m005_l__MElf_m005_t79_l.glb": {
+   "h": "688ab7da41",
+   "de": 348084,
+   "para": 72928
+  },
   "assets/armaduras/l2/elf_m__MElf_m005_u__MElf_m005_t05_u.glb": {
    "h": "f6f0439738",
    "de": 330936,
@@ -1216,6 +1741,11 @@
    "de": 273784,
    "para": 57104
   },
+  "assets/armaduras/l2/elf_m__MElf_m005_u__MElf_m005_t79_u.glb": {
+   "h": "6e0f04645e",
+   "de": 350632,
+   "para": 73252
+  },
   "assets/armaduras/l2/elf_m__MElf_m006_b__MElf_m006_t44_b.glb": {
    "h": "871e66f387",
    "de": 109404,
@@ -1226,6 +1756,16 @@
    "de": 107872,
    "para": 35312
   },
+  "assets/armaduras/l2/elf_m__MElf_m006_b__MElf_m006_t56_b.glb": {
+   "h": "3fa1311c11",
+   "de": 113568,
+   "para": 38892
+  },
+  "assets/armaduras/l2/elf_m__MElf_m006_b__MElf_m006_t59_b.glb": {
+   "h": "b9db17c0e8",
+   "de": 113908,
+   "para": 39476
+  },
   "assets/armaduras/l2/elf_m__MElf_m006_b__MElf_m006_t60_b.glb": {
    "h": "9a90fa9dfe",
    "de": 104340,
@@ -1235,6 +1775,16 @@
    "h": "33a96cde9c",
    "de": 103700,
    "para": 34624
+  },
+  "assets/armaduras/l2/elf_m__MElf_m006_b__melf_m006_t73_b.glb": {
+   "h": "696f8daac8",
+   "de": 112332,
+   "para": 38788
+  },
+  "assets/armaduras/l2/elf_m__MElf_m006_g__MElf_M006_t76_g.glb": {
+   "h": "0c98990a28",
+   "de": 94704,
+   "para": 36160
   },
   "assets/armaduras/l2/elf_m__MElf_m006_g__MElf_m006_t53_g.glb": {
    "h": "02bb491efe",
@@ -1261,10 +1811,35 @@
    "de": 102948,
    "para": 35000
   },
+  "assets/armaduras/l2/elf_m__MElf_m006_g__MElf_m006_t78_g.glb": {
+   "h": "2dfdfcd716",
+   "de": 99324,
+   "para": 35984
+  },
+  "assets/armaduras/l2/elf_m__MElf_m006_g__melf_m006_t56_g.glb": {
+   "h": "fdda5ca430",
+   "de": 110880,
+   "para": 39444
+  },
+  "assets/armaduras/l2/elf_m__MElf_m006_g__melf_m006_t59_g.glb": {
+   "h": "481917b204",
+   "de": 113404,
+   "para": 39924
+  },
+  "assets/armaduras/l2/elf_m__MElf_m006_g__melf_m006_t73_g.glb": {
+   "h": "67702513e6",
+   "de": 110760,
+   "para": 39900
+  },
   "assets/armaduras/l2/elf_m__MElf_m006_l__MElf_m006_t54_l.glb": {
    "h": "6d9ebe42b0",
    "de": 294912,
    "para": 65952
+  },
+  "assets/armaduras/l2/elf_m__MElf_m006_l__MElf_m006_t56_l.glb": {
+   "h": "035140445d",
+   "de": 427260,
+   "para": 129876
   },
   "assets/armaduras/l2/elf_m__MElf_m006_l__MElf_m006_t60_l.glb": {
    "h": "6d8e888d3c",
@@ -1276,6 +1851,11 @@
    "de": 316636,
    "para": 63524
   },
+  "assets/armaduras/l2/elf_m__MElf_m006_l__MElf_m006_t73_l.glb": {
+   "h": "24971af29c",
+   "de": 359368,
+   "para": 102460
+  },
   "assets/armaduras/l2/elf_m__MElf_m006_u__MElf_m006_t53_u.glb": {
    "h": "21ac3865f8",
    "de": 321692,
@@ -1285,6 +1865,11 @@
    "h": "621603c611",
    "de": 316892,
    "para": 73040
+  },
+  "assets/armaduras/l2/elf_m__MElf_m006_u__MElf_m006_t56_u.glb": {
+   "h": "8d930892e7",
+   "de": 349432,
+   "para": 104972
   },
   "assets/armaduras/l2/elf_m__MElf_m006_u__MElf_m006_t57_u.glb": {
    "h": "a94b21e2d0",
@@ -1300,6 +1885,11 @@
    "h": "5f79deb896",
    "de": 320620,
    "para": 66752
+  },
+  "assets/armaduras/l2/elf_m__MElf_m006_u__MElf_m006_t73_u.glb": {
+   "h": "8d0202ea09",
+   "de": 339836,
+   "para": 93772
   },
   "assets/armaduras/l2/elf_m__MElf_m007_b__MElf_m007_t43_b.glb": {
    "h": "14c777dd8d",
@@ -1320,6 +1910,21 @@
    "h": "f7e7378555",
    "de": 109224,
    "para": 39828
+  },
+  "assets/armaduras/l2/elf_m__MElf_m007_b__MElf_m007_t77_b.glb": {
+   "h": "7a6776cb73",
+   "de": 91216,
+   "para": 34484
+  },
+  "assets/armaduras/l2/elf_m__MElf_m007_b__MElf_m007_t84_b.glb": {
+   "h": "7eff702f8f",
+   "de": 113604,
+   "para": 36412
+  },
+  "assets/armaduras/l2/elf_m__MElf_m007_b__MElf_m007_t89_b.glb": {
+   "h": "d12ab3ff7c",
+   "de": 111928,
+   "para": 41704
   },
   "assets/armaduras/l2/elf_m__MElf_m007_g__MElf_m007_t43_g.glb": {
    "h": "81225e0acf",
@@ -1345,6 +1950,11 @@
    "h": "258f9e2189",
    "de": 112572,
    "para": 39764
+  },
+  "assets/armaduras/l2/elf_m__MElf_m007_g__MElf_m007_t80_g.glb": {
+   "h": "1d95afacb8",
+   "de": 101024,
+   "para": 38244
   },
   "assets/armaduras/l2/elf_m__MElf_m007_l__MElf_m007_t43_l.glb": {
    "h": "6b4461eba9",
@@ -1386,6 +1996,21 @@
    "de": 106408,
    "para": 35996
   },
+  "assets/armaduras/l2/elf_m__MElf_m008_b__MElf_m008_t64_b.glb": {
+   "h": "93d31cd5fb",
+   "de": 104136,
+   "para": 35252
+  },
+  "assets/armaduras/l2/elf_m__MElf_m008_b__MElf_m008_t66_b.glb": {
+   "h": "20bcd82e0c",
+   "de": 100776,
+   "para": 35044
+  },
+  "assets/armaduras/l2/elf_m__MElf_m008_b__MElf_m008_t83_b.glb": {
+   "h": "024f48d2aa",
+   "de": 115736,
+   "para": 36652
+  },
   "assets/armaduras/l2/elf_m__MElf_m008_g__MElf_m008_t45_g.glb": {
    "h": "d59505bb81",
    "de": 97108,
@@ -1396,15 +2021,65 @@
    "de": 96192,
    "para": 35100
   },
+  "assets/armaduras/l2/elf_m__MElf_m008_g__MElf_m008_t64_g.glb": {
+   "h": "a2bf42fa1e",
+   "de": 93652,
+   "para": 35084
+  },
+  "assets/armaduras/l2/elf_m__MElf_m008_g__MElf_m008_t66_g.glb": {
+   "h": "2258fbbee3",
+   "de": 100520,
+   "para": 37424
+  },
+  "assets/armaduras/l2/elf_m__MElf_m008_g__MElf_m008_t77_g.glb": {
+   "h": "aabc5ff7a7",
+   "de": 85640,
+   "para": 32164
+  },
+  "assets/armaduras/l2/elf_m__MElf_m008_g__MElf_m008_t89_g.glb": {
+   "h": "dbf65a2042",
+   "de": 115108,
+   "para": 39420
+  },
   "assets/armaduras/l2/elf_m__MElf_m008_l__MElf_m008_t48_l.glb": {
    "h": "6aabd1b2a3",
    "de": 551192,
    "para": 161084
   },
+  "assets/armaduras/l2/elf_m__MElf_m008_l__MElf_m008_t64_l.glb": {
+   "h": "987831f958",
+   "de": 523344,
+   "para": 156228
+  },
+  "assets/armaduras/l2/elf_m__MElf_m008_l__MElf_m008_t66_l.glb": {
+   "h": "0a06fa73be",
+   "de": 468404,
+   "para": 136788
+  },
   "assets/armaduras/l2/elf_m__MElf_m008_u__MElf_m008_t48_u.glb": {
    "h": "2f165c96f8",
    "de": 557492,
    "para": 166956
+  },
+  "assets/armaduras/l2/elf_m__MElf_m008_u__MElf_m008_t64_u.glb": {
+   "h": "2b4f7aa55b",
+   "de": 525620,
+   "para": 171548
+  },
+  "assets/armaduras/l2/elf_m__MElf_m008_u__MElf_m008_t66_u.glb": {
+   "h": "6874b6bb33",
+   "de": 489524,
+   "para": 140972
+  },
+  "assets/armaduras/l2/elf_m__MElf_m009_b__MElf_m009_t82_b.glb": {
+   "h": "4968aa7e5f",
+   "de": 73856,
+   "para": 33048
+  },
+  "assets/armaduras/l2/elf_m__MElf_m009_b__MElf_m009_t90_b.glb": {
+   "h": "671fb8dbe4",
+   "de": 122456,
+   "para": 40252
   },
   "assets/armaduras/l2/elf_m__MElf_m009_g__MElf_m009_t44_g.glb": {
    "h": "0b30c778cb",
@@ -1415,6 +2090,21 @@
    "h": "a972cbd079",
    "de": 103484,
    "para": 34084
+  },
+  "assets/armaduras/l2/elf_m__MElf_m009_g__MElf_m009_t82_g.glb": {
+   "h": "8b45818656",
+   "de": 77788,
+   "para": 33596
+  },
+  "assets/armaduras/l2/elf_m__MElf_m009_g__MElf_m009_t85_g.glb": {
+   "h": "e72e3c878d",
+   "de": 88012,
+   "para": 35404
+  },
+  "assets/armaduras/l2/elf_m__MElf_m009_g__MElf_m009_t90_g.glb": {
+   "h": "d93d5fc053",
+   "de": 111568,
+   "para": 34224
   },
   "assets/armaduras/l2/elf_m__MElf_m009_u__MElf_m009_t51_u.glb": {
    "h": "4c42065fa3",
@@ -1431,6 +2121,31 @@
    "de": 95708,
    "para": 34500
   },
+  "assets/armaduras/l2/elf_m__MElf_m010_b__MElf_m010_t65_b.glb": {
+   "h": "f6d3137bfb",
+   "de": 110948,
+   "para": 36984
+  },
+  "assets/armaduras/l2/elf_m__MElf_m010_b__MElf_m010_t69_b.glb": {
+   "h": "c53c90835e",
+   "de": 112736,
+   "para": 37400
+  },
+  "assets/armaduras/l2/elf_m__MElf_m010_b__MElf_m010_t72_b.glb": {
+   "h": "d9fd2fede9",
+   "de": 105460,
+   "para": 35412
+  },
+  "assets/armaduras/l2/elf_m__MElf_m010_b__MElf_m010_t78_b.glb": {
+   "h": "8d7be4d947",
+   "de": 91788,
+   "para": 32548
+  },
+  "assets/armaduras/l2/elf_m__MElf_m010_b__MElf_m010_t85_b.glb": {
+   "h": "e5b6c0b612",
+   "de": 116160,
+   "para": 39400
+  },
   "assets/armaduras/l2/elf_m__MElf_m010_g__MElf_m010_t21_g.glb": {
    "h": "6d98e7ed6d",
    "de": 93884,
@@ -1441,15 +2156,80 @@
    "de": 90108,
    "para": 32996
   },
+  "assets/armaduras/l2/elf_m__MElf_m010_g__MElf_m010_t65_g.glb": {
+   "h": "e6a7900314",
+   "de": 93872,
+   "para": 34356
+  },
+  "assets/armaduras/l2/elf_m__MElf_m010_g__MElf_m010_t72_g.glb": {
+   "h": "77498d0c99",
+   "de": 96492,
+   "para": 36308
+  },
+  "assets/armaduras/l2/elf_m__MElf_m010_g__melf_m010_t70_g.glb": {
+   "h": "07c71a58bd",
+   "de": 96532,
+   "para": 37692
+  },
   "assets/armaduras/l2/elf_m__MElf_m010_l__MElf_m010_t47_l.glb": {
    "h": "ae951c7c0a",
    "de": 400612,
    "para": 54076
   },
+  "assets/armaduras/l2/elf_m__MElf_m010_l__MElf_m010_t65_l.glb": {
+   "h": "7077797e86",
+   "de": 367436,
+   "para": 98292
+  },
   "assets/armaduras/l2/elf_m__MElf_m010_u__MElf_m010_t47_u.glb": {
    "h": "9f27a0abd5",
    "de": 372748,
    "para": 59260
+  },
+  "assets/armaduras/l2/elf_m__MElf_m010_u__MElf_m010_t65_u.glb": {
+   "h": "e9a55e209d",
+   "de": 350604,
+   "para": 95324
+  },
+  "assets/armaduras/l2/elf_m__MElf_m010_u__MElf_m010_t70_u.glb": {
+   "h": "bea95eb990",
+   "de": 352840,
+   "para": 100532
+  },
+  "assets/armaduras/l2/elf_m__MElf_m011_b__MElf_m011_t74_b.glb": {
+   "h": "26321d3cd4",
+   "de": 114460,
+   "para": 36596
+  },
+  "assets/armaduras/l2/elf_m__MElf_m011_b__MElf_m011_t88_b.glb": {
+   "h": "f8b9e139d9",
+   "de": 116672,
+   "para": 41048
+  },
+  "assets/armaduras/l2/elf_m__MElf_m011_g__MElf_m011_t74_g.glb": {
+   "h": "68df1984af",
+   "de": 116516,
+   "para": 40020
+  },
+  "assets/armaduras/l2/elf_m__MElf_m011_g__MElf_m011_t88_g.glb": {
+   "h": "9a0f92248c",
+   "de": 126856,
+   "para": 41864
+  },
+  "assets/armaduras/l2/elf_m__MElf_m011_l__MElf_m011_t74_l.glb": {
+   "h": "457668717a",
+   "de": 302096,
+   "para": 67372
+  },
+  "assets/armaduras/l2/elf_m__MElf_m011_l__MElf_m011_t88_l.glb": {
+   "h": "d0cfa01644",
+   "de": 315812,
+   "para": 72276
+  },
+  "assets/armaduras/l2/elf_m__MElf_m011_u__MElf_m011_t74_u.glb": {
+   "h": "39fd8345fa",
+   "de": 346104,
+   "para": 78468
   },
   "assets/armaduras/l2/human_fighter__MFighter_m001_b__MFighter_m001_t01_b.glb": {
    "h": "d97697fd19",
@@ -1490,6 +2270,16 @@
    "h": "ccb90909fa",
    "de": 94668,
    "para": 33836
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m001_b__mfighter_m001_t14_b.glb": {
+   "h": "49bad601b7",
+   "de": 99552,
+   "para": 33156
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m001_b__mfighter_m001_t15_b.glb": {
+   "h": "adf1053e55",
+   "de": 117948,
+   "para": 27916
   },
   "assets/armaduras/l2/human_fighter__MFighter_m001_b__mfighter_m001_t30_b.glb": {
    "h": "0e8f2ced63",
@@ -1535,6 +2325,11 @@
    "h": "218d1573b0",
    "de": 107148,
    "para": 38680
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m001_g__mfighter_m001_t14_g.glb": {
+   "h": "dac21bf349",
+   "de": 103016,
+   "para": 37528
   },
   "assets/armaduras/l2/human_fighter__MFighter_m001_g__mfighter_m001_t30_g.glb": {
    "h": "2b8b19c459",
@@ -1786,6 +2581,11 @@
    "de": 82532,
    "para": 30500
   },
+  "assets/armaduras/l2/human_fighter__MFighter_m002_g__mfighter_m002_t15_g.glb": {
+   "h": "72a0c3c8a7",
+   "de": 104744,
+   "para": 32212
+  },
   "assets/armaduras/l2/human_fighter__MFighter_m002_g__mfighter_m002_t18_g.glb": {
    "h": "e914eab010",
    "de": 111184,
@@ -1810,6 +2610,11 @@
    "h": "f4592d63eb",
    "de": 85448,
    "para": 31788
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m002_g__mfighter_m002_t81_g.glb": {
+   "h": "0fe0cb480a",
+   "de": 101896,
+   "para": 35816
   },
   "assets/armaduras/l2/human_fighter__MFighter_m002_l__mfighter_m002_t08_l.glb": {
    "h": "bcbf15bcff",
@@ -1901,10 +2706,20 @@
    "de": 125252,
    "para": 42396
   },
+  "assets/armaduras/l2/human_fighter__MFighter_m003_b__mfighter_m003_t64_b.glb": {
+   "h": "dcdc5a916e",
+   "de": 115008,
+   "para": 40008
+  },
   "assets/armaduras/l2/human_fighter__MFighter_m003_g__mfighter_m003_t61_g.glb": {
    "h": "a7f4193d7a",
    "de": 124572,
    "para": 42836
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m003_g__mfighter_m003_t64_g.glb": {
+   "h": "2ce4e8a2cd",
+   "de": 99012,
+   "para": 35848
   },
   "assets/armaduras/l2/human_fighter__MFighter_m003_l__MFighter_m003_t40_l.glb": {
    "h": "fc60fca9d7",
@@ -1921,6 +2736,16 @@
    "de": 293164,
    "para": 52772
   },
+  "assets/armaduras/l2/human_fighter__MFighter_m003_l__mfighter_m003_t64_l.glb": {
+   "h": "f23cb3d9dc",
+   "de": 372112,
+   "para": 73800
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m003_l__mfighter_m003_t66_l.glb": {
+   "h": "a995fc7a6c",
+   "de": 394208,
+   "para": 112992
+  },
   "assets/armaduras/l2/human_fighter__MFighter_m003_u__MFighter_m003_t40_u.glb": {
    "h": "78b9eddaaa",
    "de": 391352,
@@ -1930,6 +2755,16 @@
    "h": "abdd79d14d",
    "de": 349512,
    "para": 75076
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m003_u__mfighter_m003_t64_u.glb": {
+   "h": "9e585e1301",
+   "de": 420620,
+   "para": 97876
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m003_u__mfighter_m003_t66_u.glb": {
+   "h": "7a59d27f4c",
+   "de": 433148,
+   "para": 127720
   },
   "assets/armaduras/l2/human_fighter__MFighter_m005_b__MFighter_m005_t53_b.glb": {
    "h": "4113118418",
@@ -1946,10 +2781,50 @@
    "de": 102580,
    "para": 36924
   },
+  "assets/armaduras/l2/human_fighter__MFighter_m005_b__MFighter_m005_t59_b.glb": {
+   "h": "ef27fdf6ed",
+   "de": 121296,
+   "para": 40028
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m005_b__MFighter_m005_t70_b.glb": {
+   "h": "f1003a26c1",
+   "de": 105048,
+   "para": 35008
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m005_b__MFighter_m005_t73_b.glb": {
+   "h": "004dda8c86",
+   "de": 108544,
+   "para": 37492
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m005_b__MFighter_m005_t76_b.glb": {
+   "h": "43083fc14a",
+   "de": 94676,
+   "para": 34944
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m005_b__MFighter_m005_t79_b.glb": {
+   "h": "b0999bdc85",
+   "de": 102016,
+   "para": 36812
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m005_b__MFighter_m005_t82_b.glb": {
+   "h": "e59957a676",
+   "de": 113528,
+   "para": 39076
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m005_b__MFighter_m005_t85_b.glb": {
+   "h": "6e3cf6e57a",
+   "de": 110428,
+   "para": 36744
+  },
   "assets/armaduras/l2/human_fighter__MFighter_m005_b__mfighter_m005_t51_b.glb": {
    "h": "e06f074669",
    "de": 103316,
    "para": 34608
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m005_b__mfighter_m005_t56_b.glb": {
+   "h": "1c6d0c0d7e",
+   "de": 102096,
+   "para": 34808
   },
   "assets/armaduras/l2/human_fighter__MFighter_m005_g__MFighter_m005_t53_g.glb": {
    "h": "1494444006",
@@ -1961,10 +2836,50 @@
    "de": 93088,
    "para": 33484
   },
+  "assets/armaduras/l2/human_fighter__MFighter_m005_g__MFighter_m005_t56_g.glb": {
+   "h": "95fcae2ed3",
+   "de": 97512,
+   "para": 35692
+  },
   "assets/armaduras/l2/human_fighter__MFighter_m005_g__MFighter_m005_t57_g.glb": {
    "h": "53f764c541",
    "de": 97336,
    "para": 34380
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m005_g__MFighter_m005_t59_g.glb": {
+   "h": "16d3571dcc",
+   "de": 109268,
+   "para": 40212
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m005_g__MFighter_m005_t70_g.glb": {
+   "h": "3b7eaa570f",
+   "de": 101616,
+   "para": 36516
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m005_g__MFighter_m005_t73_g.glb": {
+   "h": "30d529ff05",
+   "de": 97580,
+   "para": 35588
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m005_g__MFighter_m005_t76_g.glb": {
+   "h": "79c08d8a12",
+   "de": 83176,
+   "para": 33108
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m005_g__MFighter_m005_t79_g.glb": {
+   "h": "2636c68028",
+   "de": 94860,
+   "para": 36620
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m005_g__MFighter_m005_t82_g.glb": {
+   "h": "041805688c",
+   "de": 97052,
+   "para": 36492
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m005_g__MFighter_m005_t85_g.glb": {
+   "h": "e6a540b080",
+   "de": 111664,
+   "para": 38140
   },
   "assets/armaduras/l2/human_fighter__MFighter_m005_g__mfighter_m005_t47_g.glb": {
    "h": "27e8f98eba",
@@ -1986,10 +2901,30 @@
    "de": 120740,
    "para": 41708
   },
+  "assets/armaduras/l2/human_fighter__MFighter_m005_l__MFighter_m005_t56_l.glb": {
+   "h": "ba9fdf29e7",
+   "de": 273652,
+   "para": 70036
+  },
   "assets/armaduras/l2/human_fighter__MFighter_m005_l__MFighter_m005_t57_l.glb": {
    "h": "8e24fc4c02",
    "de": 126736,
    "para": 48164
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m005_l__MFighter_m005_t70_l.glb": {
+   "h": "6b51d765a1",
+   "de": 293032,
+   "para": 60340
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m005_l__MFighter_m005_t73_l.glb": {
+   "h": "75892043f3",
+   "de": 327132,
+   "para": 86596
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m005_l__MFighter_m005_t79_l.glb": {
+   "h": "26abfb2351",
+   "de": 234304,
+   "para": 57756
   },
   "assets/armaduras/l2/human_fighter__MFighter_m005_l__mfighter_m005_t51_l.glb": {
    "h": "efd4cddc59",
@@ -2006,10 +2941,30 @@
    "de": 236108,
    "para": 56332
   },
+  "assets/armaduras/l2/human_fighter__MFighter_m005_u__MFighter_m005_t56_u.glb": {
+   "h": "2eed7caaa6",
+   "de": 211716,
+   "para": 57036
+  },
   "assets/armaduras/l2/human_fighter__MFighter_m005_u__MFighter_m005_t57_u.glb": {
    "h": "73a1b1805d",
    "de": 248420,
    "para": 61356
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m005_u__MFighter_m005_t70_u.glb": {
+   "h": "671944ccd5",
+   "de": 269100,
+   "para": 52492
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m005_u__MFighter_m005_t73_u.glb": {
+   "h": "7180c4cddc",
+   "de": 297692,
+   "para": 82700
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m005_u__MFighter_m005_t79_u.glb": {
+   "h": "3f1b2c886a",
+   "de": 235724,
+   "para": 57516
   },
   "assets/armaduras/l2/human_fighter__MFighter_m005_u__mfighter_m005_t47_u.glb": {
    "h": "4f010a3cb1",
@@ -2020,6 +2975,11 @@
    "h": "11e6e8a219",
    "de": 279696,
    "para": 45036
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m006_b__MFighter_m006_t75_b.glb": {
+   "h": "702999b8b4",
+   "de": 129412,
+   "para": 41660
   },
   "assets/armaduras/l2/human_fighter__MFighter_m006_b__mfighter_m006_t43_b.glb": {
    "h": "194aa9d471",
@@ -2036,6 +2996,16 @@
    "de": 109148,
    "para": 34224
   },
+  "assets/armaduras/l2/human_fighter__MFighter_m006_b__mfighter_m006_t65_b.glb": {
+   "h": "4f36c777a4",
+   "de": 106060,
+   "para": 36668
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m006_b__mfighter_m006_t69_b.glb": {
+   "h": "fa20929fca",
+   "de": 107652,
+   "para": 36016
+  },
   "assets/armaduras/l2/human_fighter__MFighter_m006_g__mfighter_m006_t43_g.glb": {
    "h": "9693ac7349",
    "de": 126152,
@@ -2051,6 +3021,16 @@
    "de": 107748,
    "para": 36044
   },
+  "assets/armaduras/l2/human_fighter__MFighter_m006_g__mfighter_m006_t72_g.glb": {
+   "h": "64bcf81231",
+   "de": 112208,
+   "para": 36156
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m006_l__MFighter_m006_t75_l.glb": {
+   "h": "7165e26916",
+   "de": 326336,
+   "para": 75804
+  },
   "assets/armaduras/l2/human_fighter__MFighter_m006_l__mfighter_m006_t43_l.glb": {
    "h": "2fc61f07c3",
    "de": 307228,
@@ -2060,6 +3040,11 @@
    "h": "8176502f56",
    "de": 360144,
    "para": 66648
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m006_l__mfighter_m006_t65_l.glb": {
+   "h": "55e525abdd",
+   "de": 280300,
+   "para": 66304
   },
   "assets/armaduras/l2/human_fighter__MFighter_m006_u__mfighter_m006_t43_u.glb": {
    "h": "1de681f4a5",
@@ -2080,6 +3065,11 @@
    "h": "27d8322248",
    "de": 115468,
    "para": 39980
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m007_b__MFighter_m007_t90_b.glb": {
+   "h": "d674300f30",
+   "de": 131280,
+   "para": 44768
   },
   "assets/armaduras/l2/human_fighter__MFighter_m007_b__mfighter_m007_t21_b.glb": {
    "h": "607bd59cd0",
@@ -2106,6 +3096,11 @@
    "de": 99000,
    "para": 34092
   },
+  "assets/armaduras/l2/human_fighter__MFighter_m007_b__mfighter_m007_t72_b.glb": {
+   "h": "1c9cf27212",
+   "de": 101312,
+   "para": 34996
+  },
   "assets/armaduras/l2/human_fighter__MFighter_m007_g__mfighter_m007_t21_g.glb": {
    "h": "659fb7e128",
    "de": 111304,
@@ -2126,10 +3121,25 @@
    "de": 147348,
    "para": 35732
   },
+  "assets/armaduras/l2/human_fighter__MFighter_m007_g__mfighter_m007_t65_g.glb": {
+   "h": "03db3786d3",
+   "de": 100216,
+   "para": 33884
+  },
   "assets/armaduras/l2/human_fighter__MFighter_m007_g__mfighter_m007_t67_g.glb": {
    "h": "e273d1c2e2",
    "de": 114024,
    "para": 37320
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m007_g__mfighter_m007_t69_g.glb": {
+   "h": "4619d035b9",
+   "de": 107136,
+   "para": 36036
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m007_g__mfighter_m007_t90_g.glb": {
+   "h": "b95b814424",
+   "de": 119280,
+   "para": 38028
   },
   "assets/armaduras/l2/human_fighter__MFighter_m007_l__mfighter_m007_t42_l.glb": {
    "h": "588816536b",
@@ -2161,15 +3171,180 @@
    "de": 413652,
    "para": 43936
   },
+  "assets/armaduras/l2/human_fighter__MFighter_m007_u__mfighter_m007_t65_u.glb": {
+   "h": "3012f97f23",
+   "de": 333288,
+   "para": 70184
+  },
   "assets/armaduras/l2/human_fighter__MFighter_m008_b__mfighter_m008_t62_b.glb": {
    "h": "fc67e568bf",
    "de": 130980,
    "para": 50384
   },
+  "assets/armaduras/l2/human_fighter__MFighter_m008_b__mfighter_m008_t66_b.glb": {
+   "h": "52bea834be",
+   "de": 118948,
+   "para": 40992
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m008_b__mfighter_m008_t71_b.glb": {
+   "h": "9a373199e4",
+   "de": 105020,
+   "para": 37036
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m008_b__mfighter_m008_t84_b.glb": {
+   "h": "423ecd543a",
+   "de": 125360,
+   "para": 43840
+  },
   "assets/armaduras/l2/human_fighter__MFighter_m008_g__mfighter_m008_t62_g.glb": {
    "h": "131463b914",
    "de": 126480,
    "para": 46872
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m008_g__mfighter_m008_t66_g.glb": {
+   "h": "6bd42ae918",
+   "de": 126748,
+   "para": 46348
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m008_g__mfighter_m008_t71_g.glb": {
+   "h": "c1f548882d",
+   "de": 103732,
+   "para": 37288
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m008_g__mfighter_m008_t84_g.glb": {
+   "h": "120d40cb31",
+   "de": 115524,
+   "para": 41372
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m009_b__MFighter_m009_t74_b.glb": {
+   "h": "a8edfdcb43",
+   "de": 106316,
+   "para": 38512
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m009_b__mfighter_m009_t77_b.glb": {
+   "h": "d05edd610c",
+   "de": 106324,
+   "para": 36456
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m009_b__mfighter_m009_t83_b.glb": {
+   "h": "d2d553c17f",
+   "de": 120420,
+   "para": 42044
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m009_b__mfighter_m009_t88_b.glb": {
+   "h": "6ec15d40b0",
+   "de": 119464,
+   "para": 39776
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m009_g__MFighter_m009_t74_g.glb": {
+   "h": "9b0f7e1005",
+   "de": 102200,
+   "para": 37936
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m009_l__MFighter_m009_t74_l.glb": {
+   "h": "7d883a5c89",
+   "de": 263420,
+   "para": 64428
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m009_l__mfighter_m009_t88_l.glb": {
+   "h": "3c28217e5f",
+   "de": 119152,
+   "para": 43844
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m009_u__MFighter_m009_t74_u.glb": {
+   "h": "96da906114",
+   "de": 297508,
+   "para": 74360
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m010_b__mfighter_m010_t68_b.glb": {
+   "h": "941d5004af",
+   "de": 119592,
+   "para": 41748
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m010_g__mfighter_m010_t68_g.glb": {
+   "h": "0242347dd5",
+   "de": 104060,
+   "para": 37936
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m010_l__mfighter_m010_t68_l.glb": {
+   "h": "a8aadb3782",
+   "de": 421388,
+   "para": 124596
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m010_u__mfighter_m010_t68_u.glb": {
+   "h": "5cecfbab22",
+   "de": 418140,
+   "para": 126836
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m011_b__mfighter_m011_t78_b.glb": {
+   "h": "f8b073aa2e",
+   "de": 141576,
+   "para": 46428
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m011_b__mfighter_m011_t81_b.glb": {
+   "h": "1057cf58c9",
+   "de": 117544,
+   "para": 39732
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m011_b__mfighter_m011_t89_b.glb": {
+   "h": "64ee2f1a54",
+   "de": 134464,
+   "para": 46664
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m011_g__MFighter_m011_t75_g.glb": {
+   "h": "a708f8016d",
+   "de": 118708,
+   "para": 40100
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m011_g__mfighter_m011_t78_g.glb": {
+   "h": "298d8ea041",
+   "de": 114432,
+   "para": 38612
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m011_g__mfighter_m011_t89_g.glb": {
+   "h": "8232dfebc1",
+   "de": 68676,
+   "para": 35428
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m011_u__MFighter_m011_t75_u.glb": {
+   "h": "1b85e88b28",
+   "de": 355772,
+   "para": 79448
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m012_b__mfighter_m012_t80_b.glb": {
+   "h": "09f148cac9",
+   "de": 122208,
+   "para": 43556
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m012_g__mfighter_m012_t77_g.glb": {
+   "h": "503a708a90",
+   "de": 108352,
+   "para": 37012
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m012_g__mfighter_m012_t80_g.glb": {
+   "h": "977188ba98",
+   "de": 108752,
+   "para": 39304
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m012_g__mfighter_m012_t83_g.glb": {
+   "h": "98e1a36437",
+   "de": 125328,
+   "para": 41328
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m012_g__mfighter_m012_t88_g.glb": {
+   "h": "27a0663bc7",
+   "de": 68912,
+   "para": 34096
+  },
+  "assets/armaduras/l2/human_fighter__MFighter_m012_u__mfighter_m012_t88_u.glb": {
+   "h": "a5af523801",
+   "de": 347660,
+   "para": 79420
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m000_b__FFighter_m000_t84_b.glb": {
+   "h": "a67b6fb521",
+   "de": 97608,
+   "para": 38132
   },
   "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t01_b.glb": {
    "h": "68baf019e7",
@@ -2205,6 +3380,16 @@
    "h": "88e7baa07e",
    "de": 115056,
    "para": 32012
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t14_b.glb": {
+   "h": "4e9c29f87a",
+   "de": 105548,
+   "para": 35664
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t15_b.glb": {
+   "h": "131a66d7a8",
+   "de": 124460,
+   "para": 29344
   },
   "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t30_b.glb": {
    "h": "24a768bde9",
@@ -2246,6 +3431,11 @@
    "de": 105400,
    "para": 36976
   },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m001_b__FFighter_m001_t90_b.glb": {
+   "h": "d8b105c7d5",
+   "de": 66932,
+   "para": 31948
+  },
   "assets/armaduras/l2/human_fighter_female__FFighter_m001_g__FFighter_m001_t02_g.glb": {
    "h": "28c66b37bd",
    "de": 108216,
@@ -2271,6 +3461,11 @@
    "de": 113688,
    "para": 40964
   },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m001_g__FFighter_m001_t15_g.glb": {
+   "h": "7d45c86eeb",
+   "de": 115324,
+   "para": 39084
+  },
   "assets/armaduras/l2/human_fighter_female__FFighter_m001_g__FFighter_m001_t30_g.glb": {
    "h": "e5ec270800",
    "de": 116740,
@@ -2285,6 +3480,11 @@
    "h": "5f7d25a079",
    "de": 131800,
    "para": 44764
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m001_g__FFighter_m001_t90_g.glb": {
+   "h": "ffcaee861f",
+   "de": 111740,
+   "para": 38328
   },
   "assets/armaduras/l2/human_fighter_female__FFighter_m001_l__FFighter_m001_t01_l.glb": {
    "h": "3ec0e21417",
@@ -2531,6 +3731,51 @@
    "de": 99276,
    "para": 35240
   },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m002_b__FFighter_m002_t56_b.glb": {
+   "h": "eacde02a5e",
+   "de": 94536,
+   "para": 34784
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m002_b__FFighter_m002_t59_b.glb": {
+   "h": "83300c644f",
+   "de": 118008,
+   "para": 40184
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m002_b__FFighter_m002_t70_b.glb": {
+   "h": "ebf98118b6",
+   "de": 104600,
+   "para": 36592
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m002_b__FFighter_m002_t73_b.glb": {
+   "h": "645202018b",
+   "de": 130444,
+   "para": 46892
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m002_b__FFighter_m002_t76_b.glb": {
+   "h": "04f615ef14",
+   "de": 108260,
+   "para": 37296
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m002_b__FFighter_m002_t77_b.glb": {
+   "h": "f9d6e1fe51",
+   "de": 106764,
+   "para": 35328
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m002_b__FFighter_m002_t79_b.glb": {
+   "h": "35889a4479",
+   "de": 90992,
+   "para": 34276
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m002_b__FFighter_m002_t82_b.glb": {
+   "h": "76edfa43f5",
+   "de": 108272,
+   "para": 39432
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m002_b__FFighter_m002_t85_b.glb": {
+   "h": "09e4664dc8",
+   "de": 114788,
+   "para": 39252
+  },
   "assets/armaduras/l2/human_fighter_female__FFighter_m002_g__FFighter_m002_t18_g.glb": {
    "h": "7699ebaff6",
    "de": 126532,
@@ -2596,6 +3841,21 @@
    "de": 114732,
    "para": 39620
   },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m003_b__FFighter_m003_t68_b.glb": {
+   "h": "d95ba2c537",
+   "de": 120120,
+   "para": 40460
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m003_g__FFighter_m003_t64_g.glb": {
+   "h": "a65f971926",
+   "de": 109380,
+   "para": 36796
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m003_g__FFighter_m003_t66_g.glb": {
+   "h": "a0509b7d4e",
+   "de": 120268,
+   "para": 42100
+  },
   "assets/armaduras/l2/human_fighter_female__FFighter_m003_l__FFighter_m003_t08_l.glb": {
    "h": "1db4c9e004",
    "de": 430988,
@@ -2616,6 +3876,11 @@
    "de": 434604,
    "para": 117520
   },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m003_l__FFighter_m003_t68_l.glb": {
+   "h": "050d0251d6",
+   "de": 437532,
+   "para": 110336
+  },
   "assets/armaduras/l2/human_fighter_female__FFighter_m003_u__FFighter_m003_t19_u.glb": {
    "h": "261f1de4ff",
    "de": 376152,
@@ -2631,20 +3896,80 @@
    "de": 417288,
    "para": 94444
   },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m003_u__FFighter_m003_t64_u.glb": {
+   "h": "cc5750f8e8",
+   "de": 475116,
+   "para": 102476
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m003_u__FFighter_m003_t66_u.glb": {
+   "h": "d2c36d47d0",
+   "de": 512836,
+   "para": 132016
+  },
   "assets/armaduras/l2/human_fighter_female__FFighter_m004_b__FFighter_m004_t40_b.glb": {
    "h": "0f042895b9",
    "de": 106228,
    "para": 39356
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m004_b__FFighter_m004_t64_b.glb": {
+   "h": "cd6a27878e",
+   "de": 110844,
+   "para": 42048
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m004_b__FFighter_m004_t71_b.glb": {
+   "h": "a0704ff731",
+   "de": 111576,
+   "para": 38892
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m004_b__FFighter_m004_t83_b.glb": {
+   "h": "c99d17609a",
+   "de": 113388,
+   "para": 39920
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m004_g__FFighter_m004_t68_g.glb": {
+   "h": "7d71e86639",
+   "de": 107468,
+   "para": 38904
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m004_g__FFighter_m004_t71_g.glb": {
+   "h": "f1fa4c3edc",
+   "de": 120728,
+   "para": 39568
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m004_g__FFighter_m004_t74_g.glb": {
+   "h": "cb4b85f8a3",
+   "de": 108604,
+   "para": 38240
   },
   "assets/armaduras/l2/human_fighter_female__FFighter_m004_l__FFighter_m004_t40_l.glb": {
    "h": "e20a72617a",
    "de": 371632,
    "para": 79016
   },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m004_l__FFighter_m004_t64_l.glb": {
+   "h": "f843b9a9ba",
+   "de": 347364,
+   "para": 80380
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m004_u__FFighter_m004_t68_u.glb": {
+   "h": "a3bffcb165",
+   "de": 397008,
+   "para": 80548
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m004_u__FFighter_m004_t74_u.glb": {
+   "h": "d469e13b1f",
+   "de": 354036,
+   "para": 87140
+  },
   "assets/armaduras/l2/human_fighter_female__FFighter_m005_g__FFighter_m005_t13_g.glb": {
    "h": "a8679f2215",
    "de": 97192,
    "para": 34172
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m005_g__FFighter_m005_t14_g.glb": {
+   "h": "79fc7832ef",
+   "de": 101816,
+   "para": 39144
   },
   "assets/armaduras/l2/human_fighter_female__FFighter_m005_g__FFighter_m005_t47_g.glb": {
    "h": "ea1a21e834",
@@ -2666,10 +3991,50 @@
    "de": 104408,
    "para": 36876
   },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m005_g__FFighter_m005_t56_g.glb": {
+   "h": "b16bb72e56",
+   "de": 99224,
+   "para": 37980
+  },
   "assets/armaduras/l2/human_fighter_female__FFighter_m005_g__FFighter_m005_t57_g.glb": {
    "h": "cdbf6de7da",
    "de": 106288,
    "para": 38348
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m005_g__FFighter_m005_t59_g.glb": {
+   "h": "403fcf1054",
+   "de": 114736,
+   "para": 41792
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m005_g__FFighter_m005_t70_g.glb": {
+   "h": "d10a1eaea9",
+   "de": 106712,
+   "para": 39968
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m005_g__FFighter_m005_t73_g.glb": {
+   "h": "4601331c97",
+   "de": 103828,
+   "para": 40124
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m005_g__FFighter_m005_t76_g.glb": {
+   "h": "ecf896e6fc",
+   "de": 91312,
+   "para": 35532
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m005_g__FFighter_m005_t79_g.glb": {
+   "h": "f94aaa9635",
+   "de": 97572,
+   "para": 36556
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m005_g__FFighter_m005_t82_g.glb": {
+   "h": "bd30f3c167",
+   "de": 99936,
+   "para": 38172
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m005_g__FFighter_m005_t85_g.glb": {
+   "h": "5c041e3a97",
+   "de": 113992,
+   "para": 40968
   },
   "assets/armaduras/l2/human_fighter_female__FFighter_m005_u__FFighter_m005_t13_u.glb": {
    "h": "ea85d1ab10",
@@ -2711,10 +4076,30 @@
    "de": 279628,
    "para": 64852
   },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m005_u__FFighter_m005_t56_u.glb": {
+   "h": "bd0d542037",
+   "de": 286816,
+   "para": 68204
+  },
   "assets/armaduras/l2/human_fighter_female__FFighter_m005_u__FFighter_m005_t57_u.glb": {
    "h": "f359cabd75",
    "de": 323080,
    "para": 80012
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m005_u__FFighter_m005_t70_u.glb": {
+   "h": "54ef5e958e",
+   "de": 309236,
+   "para": 68572
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m005_u__FFighter_m005_t73_u.glb": {
+   "h": "2355c8d839",
+   "de": 282176,
+   "para": 66172
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m005_u__FFighter_m005_t79_u.glb": {
+   "h": "d3b1b7590b",
+   "de": 315196,
+   "para": 70492
   },
   "assets/armaduras/l2/human_fighter_female__FFighter_m006_b__FFighter_m006_t43_b.glb": {
    "h": "65f0727d84",
@@ -2730,6 +4115,21 @@
    "h": "b3518cf766",
    "de": 107536,
    "para": 37092
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m006_b__FFighter_m006_t65_b.glb": {
+   "h": "2bf5da19e2",
+   "de": 106652,
+   "para": 35916
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m006_b__FFighter_m006_t69_b.glb": {
+   "h": "b7fac0199c",
+   "de": 109564,
+   "para": 35804
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m006_b__FFighter_m006_t75_b.glb": {
+   "h": "bc04862cfd",
+   "de": 103040,
+   "para": 37524
   },
   "assets/armaduras/l2/human_fighter_female__FFighter_m006_g__FFighter_m006_t43_g.glb": {
    "h": "6d1da57d56",
@@ -2751,6 +4151,16 @@
    "de": 114108,
    "para": 41752
   },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m006_g__FFighter_m006_t75_g.glb": {
+   "h": "3ff4cb9019",
+   "de": 119412,
+   "para": 42424
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m006_g__FFighter_m006_t84_g.glb": {
+   "h": "7daa75307d",
+   "de": 125144,
+   "para": 45520
+  },
   "assets/armaduras/l2/human_fighter_female__FFighter_m006_l__FFighter_m006_t43_l.glb": {
    "h": "2d1ed8a61c",
    "de": 341704,
@@ -2760,6 +4170,16 @@
    "h": "7d3532f0a1",
    "de": 355640,
    "para": 71748
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m006_l__FFighter_m006_t65_l.glb": {
+   "h": "cee8522cd5",
+   "de": 315220,
+   "para": 74060
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m006_l__FFighter_m006_t75_l.glb": {
+   "h": "82ebb4be55",
+   "de": 326908,
+   "para": 84376
   },
   "assets/armaduras/l2/human_fighter_female__FFighter_m006_u__FFighter_m006_t43_u.glb": {
    "h": "355fd0cf4a",
@@ -2780,6 +4200,11 @@
    "h": "55f458c7e8",
    "de": 385040,
    "para": 54420
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m006_u__FFighter_m006_t75_u.glb": {
+   "h": "a694e132d7",
+   "de": 392828,
+   "para": 88552
   },
   "assets/armaduras/l2/human_fighter_female__FFighter_m007_b__FFighter_m007_t21_b.glb": {
    "h": "8757a269d1",
@@ -2831,10 +4256,20 @@
    "de": 130040,
    "para": 41084
   },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m007_g__FFighter_m007_t65_g.glb": {
+   "h": "65b1fe6ec3",
+   "de": 112328,
+   "para": 39976
+  },
   "assets/armaduras/l2/human_fighter_female__FFighter_m007_g__FFighter_m007_t67_g.glb": {
    "h": "9f6800b498",
    "de": 119720,
    "para": 39872
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m007_g__FFighter_m007_t69_g.glb": {
+   "h": "ebf0d0ea5f",
+   "de": 121664,
+   "para": 40548
   },
   "assets/armaduras/l2/human_fighter_female__FFighter_m007_l__FFighter_m007_t42_l.glb": {
    "h": "6a6395bd47",
@@ -2861,6 +4296,11 @@
    "de": 395636,
    "para": 53372
   },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m007_u__FFighter_m007_t65_u.glb": {
+   "h": "9c51ac1fcc",
+   "de": 345108,
+   "para": 77680
+  },
   "assets/armaduras/l2/human_fighter_female__FFighter_m008_b__FFighter_m008_t61_b.glb": {
    "h": "999a51017f",
    "de": 137392,
@@ -2870,6 +4310,16 @@
    "h": "b99a28aa1f",
    "de": 148644,
    "para": 58948
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m008_b__FFighter_m008_t72_b.glb": {
+   "h": "73ea6c38e2",
+   "de": 120652,
+   "para": 43124
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m008_b__FFighter_m008_t81_b.glb": {
+   "h": "f3dab06e3c",
+   "de": 119220,
+   "para": 42260
   },
   "assets/armaduras/l2/human_fighter_female__FFighter_m008_g__FFighter_m008_t61_g.glb": {
    "h": "419ed6c4f0",
@@ -2881,6 +4331,36 @@
    "de": 128000,
    "para": 50308
   },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m008_g__FFighter_m008_t72_g.glb": {
+   "h": "0b30ddceb2",
+   "de": 111300,
+   "para": 40496
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m008_g__FFighter_m008_t81_g.glb": {
+   "h": "1ee560e4a9",
+   "de": 111528,
+   "para": 42696
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m010_b__FFighter_m010_t66_b.glb": {
+   "h": "489dbd7d2f",
+   "de": 120004,
+   "para": 42160
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m010_b__FFighter_m010_t80_b.glb": {
+   "h": "f834c2cb11",
+   "de": 118004,
+   "para": 42104
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m010_g__FFighter_m010_t80_g.glb": {
+   "h": "148e1ac0d9",
+   "de": 106096,
+   "para": 41928
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m010_g__FFighter_m010_t83_g.glb": {
+   "h": "9b6357c139",
+   "de": 117128,
+   "para": 44024
+  },
   "assets/armaduras/l2/human_fighter_female__FFighter_m010_l__FFighter_m010_t49_l.glb": {
    "h": "02f1b1062d",
    "de": 281392,
@@ -2890,6 +4370,91 @@
    "h": "96e1d09049",
    "de": 307804,
    "para": 75064
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m010_l__FFighter_m010_t56_l.glb": {
+   "h": "2a12c83b4d",
+   "de": 135916,
+   "para": 52828
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m010_l__FFighter_m010_t66_l.glb": {
+   "h": "9f62f44f80",
+   "de": 337992,
+   "para": 72792
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m010_l__FFighter_m010_t70_l.glb": {
+   "h": "63fdc52a50",
+   "de": 332000,
+   "para": 78472
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m010_l__FFighter_m010_t73_l.glb": {
+   "h": "49d9f6265b",
+   "de": 128212,
+   "para": 48908
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m010_l__FFighter_m010_t79_l.glb": {
+   "h": "a61af9938b",
+   "de": 136472,
+   "para": 48484
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m011_b__FFighter_m011_t78_b.glb": {
+   "h": "b5af5e60bd",
+   "de": 114712,
+   "para": 40716
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m011_b__FFighter_m011_t89_b.glb": {
+   "h": "b2e5c90839",
+   "de": 119796,
+   "para": 44264
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m011_g__FFighter_m011_t78_g.glb": {
+   "h": "7ac9275334",
+   "de": 109160,
+   "para": 38956
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m011_g__FFighter_m011_t89_g.glb": {
+   "h": "4d4d245b5f",
+   "de": 66600,
+   "para": 36140
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m012_b__FFighter_m012_t74_b.glb": {
+   "h": "3647a0166b",
+   "de": 116444,
+   "para": 41328
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m012_b__FFighter_m012_t88_b.glb": {
+   "h": "985c8c1b3a",
+   "de": 124288,
+   "para": 41116
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m012_g__FFighter_m012_t77_g.glb": {
+   "h": "ce79758fbb",
+   "de": 100440,
+   "para": 38384
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m012_g__FFighter_m012_t88_g.glb": {
+   "h": "15776dd5f1",
+   "de": 107344,
+   "para": 38588
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m012_l__FFighter_m012_t74_l.glb": {
+   "h": "f5abc497cd",
+   "de": 271552,
+   "para": 60560
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m012_l__FFighter_m012_t88_l.glb": {
+   "h": "9c1f9ec90f",
+   "de": 322272,
+   "para": 64376
+  },
+  "assets/armaduras/l2/human_fighter_female__FFighter_m012_u__FFighter_m012_t88_u.glb": {
+   "h": "5c8d00786b",
+   "de": 354600,
+   "para": 82024
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m000_b__FMagic_m000_t85_b.glb": {
+   "h": "3b5748e59b",
+   "de": 111984,
+   "para": 39884
   },
   "assets/armaduras/l2/magic_f__FMagic_m001_b__FMagic_m001_t03_b.glb": {
    "h": "6e4dce6bdf",
@@ -2911,6 +4476,11 @@
    "de": 105416,
    "para": 34472
   },
+  "assets/armaduras/l2/magic_f__FMagic_m001_g__FMagic_m001_t14_g.glb": {
+   "h": "d0c1218ccd",
+   "de": 100472,
+   "para": 36420
+  },
   "assets/armaduras/l2/magic_f__FMagic_m001_g__FMagic_m001_t41_g.glb": {
    "h": "2aa6c69a1d",
    "de": 97884,
@@ -2920,6 +4490,11 @@
    "h": "103f99bfcb",
    "de": 96168,
    "para": 36748
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m001_g__FMagic_m001_t59_g.glb": {
+   "h": "8ce244f17e",
+   "de": 98440,
+   "para": 37388
   },
   "assets/armaduras/l2/magic_f__FMagic_m001_l__FMagic_m001_t03_l.glb": {
    "h": "35ae2f0612",
@@ -3020,6 +4595,11 @@
    "h": "222bd92b98",
    "de": 104496,
    "para": 36696
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m002_g__FMagic_m002_t81_g.glb": {
+   "h": "a6caf0a98e",
+   "de": 98868,
+   "para": 38424
   },
   "assets/armaduras/l2/magic_f__FMagic_m002_l__FMagic_m002_t01_l.glb": {
    "h": "baa0065479",
@@ -3156,6 +4736,16 @@
    "de": 109060,
    "para": 38372
   },
+  "assets/armaduras/l2/magic_f__FMagic_m003_b__FMagic_m003_t14_b.glb": {
+   "h": "41162f2769",
+   "de": 104676,
+   "para": 37452
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m003_b__FMagic_m003_t15_b.glb": {
+   "h": "d25bb8bb62",
+   "de": 125660,
+   "para": 33144
+  },
   "assets/armaduras/l2/magic_f__FMagic_m003_b__FMagic_m003_t18_b.glb": {
    "h": "91a73c48ff",
    "de": 119036,
@@ -3165,6 +4755,11 @@
    "h": "df13acc5c3",
    "de": 100412,
    "para": 37572
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m003_b__FMagic_m003_t59_b.glb": {
+   "h": "509d9014f4",
+   "de": 112088,
+   "para": 40996
   },
   "assets/armaduras/l2/magic_f__FMagic_m003_g__FMagic_m003_t02_g.glb": {
    "h": "549468ac04",
@@ -3260,6 +4855,11 @@
    "h": "d019a31e4f",
    "de": 119380,
    "para": 36876
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m004_g__FMagic_m004_t15_g.glb": {
+   "h": "a6738fe7af",
+   "de": 102308,
+   "para": 36008
   },
   "assets/armaduras/l2/magic_f__FMagic_m004_g__FMagic_m004_t18_g.glb": {
    "h": "df50bcdb0a",
@@ -3376,10 +4976,70 @@
    "de": 368468,
    "para": 93596
   },
+  "assets/armaduras/l2/magic_f__FMagic_m005_b__FMagic_m005_t68_b.glb": {
+   "h": "5bb8dc9c4c",
+   "de": 109860,
+   "para": 42668
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m005_b__FMagic_m005_t84_b.glb": {
+   "h": "73ce07ce33",
+   "de": 108648,
+   "para": 40084
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m005_g__FMagic_m005_t68_g.glb": {
+   "h": "0a191c4971",
+   "de": 111172,
+   "para": 41876
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m005_g__FMagic_m005_t84_g.glb": {
+   "h": "1acdb115a9",
+   "de": 89868,
+   "para": 34264
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m005_l__FMagic_m005_t68_l.glb": {
+   "h": "5804414700",
+   "de": 335912,
+   "para": 79672
+  },
   "assets/armaduras/l2/magic_f__FMagic_m005_u__FMagic_m005_t11_u.glb": {
    "h": "96d3d1de80",
    "de": 283800,
    "para": 63860
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m005_u__FMagic_m005_t68_u.glb": {
+   "h": "fce7bd5345",
+   "de": 329176,
+   "para": 80436
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m006_b__FMagic_m006_t76_b.glb": {
+   "h": "a3cb589134",
+   "de": 99308,
+   "para": 39536
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m006_b__FMagic_m006_t90_b.glb": {
+   "h": "2bf17144f2",
+   "de": 107836,
+   "para": 42312
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m006_g__FMagic_m006_t76_g.glb": {
+   "h": "96c724be55",
+   "de": 108436,
+   "para": 38892
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m006_g__FMagic_m006_t90_g.glb": {
+   "h": "720583502d",
+   "de": 110000,
+   "para": 39780
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m007_b__FMagic_m007_t82_b.glb": {
+   "h": "ef55d731a7",
+   "de": 77236,
+   "para": 36372
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m007_g__FMagic_m007_t82_g.glb": {
+   "h": "4046bae88a",
+   "de": 110496,
+   "para": 40100
   },
   "assets/armaduras/l2/magic_f__FMagic_m008_b__FMagic_m008_t43_b.glb": {
    "h": "c0cd277e54",
@@ -3401,10 +5061,30 @@
    "de": 125136,
    "para": 46264
   },
+  "assets/armaduras/l2/magic_f__FMagic_m008_b__FMagic_m008_t64_b.glb": {
+   "h": "6592c95da6",
+   "de": 119916,
+   "para": 44448
+  },
   "assets/armaduras/l2/magic_f__FMagic_m008_b__FMagic_m008_t66_b.glb": {
    "h": "b0a89687b1",
    "de": 123260,
    "para": 46136
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m008_b__FMagic_m008_t71_b.glb": {
+   "h": "e5330148fe",
+   "de": 117808,
+   "para": 40184
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m008_b__FMagic_m008_t73_b.glb": {
+   "h": "a4f980d90d",
+   "de": 112156,
+   "para": 39624
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m008_b__FMagic_m008_t75_b.glb": {
+   "h": "6e319aa2d6",
+   "de": 137100,
+   "para": 46100
   },
   "assets/armaduras/l2/magic_f__FMagic_m008_g__FMagic_m008_t43_g.glb": {
    "h": "3288f1ced6",
@@ -3421,10 +5101,20 @@
    "de": 117244,
    "para": 42880
   },
+  "assets/armaduras/l2/magic_f__FMagic_m008_g__FMagic_m008_t64_g.glb": {
+   "h": "6569edadd4",
+   "de": 107392,
+   "para": 39752
+  },
   "assets/armaduras/l2/magic_f__FMagic_m008_g__FMagic_m008_t66_g.glb": {
    "h": "d2a9e689ee",
    "de": 116476,
    "para": 42312
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m008_g__FMagic_m008_t71_g.glb": {
+   "h": "6f986be7b3",
+   "de": 110568,
+   "para": 38300
   },
   "assets/armaduras/l2/magic_f__FMagic_m008_l__FMagic_m008_t43_l.glb": {
    "h": "b287398968",
@@ -3441,6 +5131,26 @@
    "de": 334160,
    "para": 77308
   },
+  "assets/armaduras/l2/magic_f__FMagic_m008_l__FMagic_m008_t64_l.glb": {
+   "h": "6bc1fe889c",
+   "de": 385220,
+   "para": 90592
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m008_l__FMagic_m008_t66_l.glb": {
+   "h": "5e6c93ea59",
+   "de": 361920,
+   "para": 85320
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m008_l__FMagic_m008_t73_l.glb": {
+   "h": "4d230defc3",
+   "de": 312532,
+   "para": 73632
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m008_l__FMagic_m008_t75_l.glb": {
+   "h": "363ae02154",
+   "de": 336732,
+   "para": 79008
+  },
   "assets/armaduras/l2/magic_f__FMagic_m008_u__FMagic_m008_t43_u.glb": {
    "h": "766142c68f",
    "de": 315536,
@@ -3450,6 +5160,16 @@
    "h": "7a2cde655d",
    "de": 341632,
    "para": 80964
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m008_u__FMagic_m008_t64_u.glb": {
+   "h": "03f00953e5",
+   "de": 336936,
+   "para": 82700
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m008_u__FMagic_m008_t66_u.glb": {
+   "h": "972fdf6520",
+   "de": 375112,
+   "para": 96972
   },
   "assets/armaduras/l2/magic_f__FMagic_m009_b__FMagic_m009_t45_b.glb": {
    "h": "1cbfd7b1d1",
@@ -3461,6 +5181,11 @@
    "de": 92892,
    "para": 36236
   },
+  "assets/armaduras/l2/magic_f__FMagic_m009_b__FMagic_m009_t56_b.glb": {
+   "h": "0c7ddfbafe",
+   "de": 101008,
+   "para": 39852
+  },
   "assets/armaduras/l2/magic_f__FMagic_m009_b__FMagic_m009_t57_b.glb": {
    "h": "c74ad9c581",
    "de": 90532,
@@ -3471,20 +5196,55 @@
    "de": 103148,
    "para": 38740
   },
+  "assets/armaduras/l2/magic_f__FMagic_m009_b__FMagic_m009_t70_b.glb": {
+   "h": "56d0a25e92",
+   "de": 97144,
+   "para": 36060
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m009_b__FMagic_m009_t79_b.glb": {
+   "h": "d3dc443115",
+   "de": 96104,
+   "para": 38396
+  },
   "assets/armaduras/l2/magic_f__FMagic_m009_g__FMagic_m009_t45_g.glb": {
    "h": "5f26418130",
    "de": 105012,
    "para": 38588
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m009_g__FMagic_m009_t56_g.glb": {
+   "h": "88916eaba4",
+   "de": 106296,
+   "para": 39092
   },
   "assets/armaduras/l2/magic_f__FMagic_m009_g__FMagic_m009_t63_g.glb": {
    "h": "ea096d19cf",
    "de": 106188,
    "para": 39896
   },
+  "assets/armaduras/l2/magic_f__FMagic_m009_g__FMagic_m009_t70_g.glb": {
+   "h": "b31aab315f",
+   "de": 111192,
+   "para": 40896
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m009_g__FMagic_m009_t73_g.glb": {
+   "h": "f234e8a1fd",
+   "de": 106100,
+   "para": 38916
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m009_g__FMagic_m009_t79_g.glb": {
+   "h": "201f0a0276",
+   "de": 123672,
+   "para": 39648
+  },
   "assets/armaduras/l2/magic_f__FMagic_m009_l__FMagic_m009_t51_l.glb": {
    "h": "51de6085ee",
    "de": 336032,
    "para": 45272
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m009_l__FMagic_m009_t56_l.glb": {
+   "h": "63cd5bdb39",
+   "de": 343148,
+   "para": 79028
   },
   "assets/armaduras/l2/magic_f__FMagic_m009_l__FMagic_m009_t57_l.glb": {
    "h": "fbe1be2218",
@@ -3496,10 +5256,40 @@
    "de": 317252,
    "para": 70864
   },
+  "assets/armaduras/l2/magic_f__FMagic_m009_l__FMagic_m009_t70_l.glb": {
+   "h": "392e17beac",
+   "de": 323352,
+   "para": 74856
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m009_l__FMagic_m009_t79_l.glb": {
+   "h": "6b08d67924",
+   "de": 378144,
+   "para": 92004
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m009_u__FMagic_m009_t56_u.glb": {
+   "h": "1d550e9b2f",
+   "de": 353736,
+   "para": 87776
+  },
   "assets/armaduras/l2/magic_f__FMagic_m009_u__FMagic_m009_t63_u.glb": {
    "h": "13376dd5c3",
    "de": 374428,
    "para": 91668
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m009_u__FMagic_m009_t70_u.glb": {
+   "h": "224ed4bbfd",
+   "de": 343636,
+   "para": 84392
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m009_u__FMagic_m009_t73_u.glb": {
+   "h": "64df01cba6",
+   "de": 324612,
+   "para": 82184
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m009_u__FMagic_m009_t79_u.glb": {
+   "h": "dd7ebe3971",
+   "de": 345732,
+   "para": 90604
   },
   "assets/armaduras/l2/magic_f__FMagic_m010_b__FMagic_m010_t44_b.glb": {
    "h": "e5f308de58",
@@ -3510,6 +5300,106 @@
    "h": "a8124a5f14",
    "de": 96576,
    "para": 35916
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m010_g__FMagic_m010_t85_g.glb": {
+   "h": "300b88d2f3",
+   "de": 116960,
+   "para": 41176
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m011_b__FMagic_m011_t74_b.glb": {
+   "h": "26d5846bf4",
+   "de": 110092,
+   "para": 40772
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m011_b__FMagic_m011_t81_b.glb": {
+   "h": "7d4b56b6a5",
+   "de": 100312,
+   "para": 39700
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m011_b__FMagic_m011_t89_b.glb": {
+   "h": "fa685b5858",
+   "de": 126864,
+   "para": 49696
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m011_g__FMagic_m011_t74_g.glb": {
+   "h": "35c55bc505",
+   "de": 103924,
+   "para": 39808
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m011_g__FMagic_m011_t83_g.glb": {
+   "h": "9fabf2fde1",
+   "de": 99612,
+   "para": 36616
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m011_g__FMagic_m011_t89_g.glb": {
+   "h": "f0ce40bf3c",
+   "de": 121012,
+   "para": 43332
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m011_l__FMagic_m011_t74_l.glb": {
+   "h": "6b34b26e1d",
+   "de": 369720,
+   "para": 80608
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m011_u__FMagic_m011_t74_u.glb": {
+   "h": "006faba52c",
+   "de": 213464,
+   "para": 77768
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m012_b__FMagic_m012_t80_b.glb": {
+   "h": "5ca9e1f6cc",
+   "de": 120484,
+   "para": 46568
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m012_b__FMagic_m012_t83_b.glb": {
+   "h": "6379714708",
+   "de": 109364,
+   "para": 43152
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m012_b__FMagic_m012_t88_b.glb": {
+   "h": "d2d7fdbfc8",
+   "de": 116836,
+   "para": 45088
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m012_g__FMagic_m012_t80_g.glb": {
+   "h": "0e0b62389c",
+   "de": 116772,
+   "para": 44972
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m012_g__FMagic_m012_t88_g.glb": {
+   "h": "0fe6851383",
+   "de": 112108,
+   "para": 38228
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m012_l__FMagic_m012_t88_l.glb": {
+   "h": "58fdba17aa",
+   "de": 150924,
+   "para": 56192
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m012_u__FMagic_m012_t88_u.glb": {
+   "h": "99aa036014",
+   "de": 188124,
+   "para": 76660
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m013_b__FMagic_m013_t77_b.glb": {
+   "h": "e89e2f20d4",
+   "de": 123524,
+   "para": 43652
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m013_g__FMagic_m013_t75_g.glb": {
+   "h": "545cc3d4a4",
+   "de": 96820,
+   "para": 39212
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m013_g__FMagic_m013_t77_g.glb": {
+   "h": "c7f3e9af42",
+   "de": 102360,
+   "para": 37788
+  },
+  "assets/armaduras/l2/magic_f__FMagic_m013_u__FMagic_m013_t75_u.glb": {
+   "h": "c344a009e1",
+   "de": 350452,
+   "para": 84344
   },
   "assets/armaduras/l2/magic_m__MMagic_m001_b__MMagic_m001_t05_b.glb": {
    "h": "0693504971",
@@ -3621,6 +5511,16 @@
    "de": 121536,
    "para": 39456
   },
+  "assets/armaduras/l2/magic_m__MMagic_m002_b__mmagic_m002_t85_b.glb": {
+   "h": "5f533ef461",
+   "de": 102888,
+   "para": 36268
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m002_g__MMagic_m002_t15_g.glb": {
+   "h": "158639d439",
+   "de": 109844,
+   "para": 34444
+  },
   "assets/armaduras/l2/magic_m__MMagic_m002_g__mmagic_m002_t57_g.glb": {
    "h": "c81a18c52c",
    "de": 122344,
@@ -3686,10 +5586,20 @@
    "de": 124408,
    "para": 32756
   },
+  "assets/armaduras/l2/magic_m__MMagic_m003_b__MMagic_m003_t79_b.glb": {
+   "h": "47d967e644",
+   "de": 112812,
+   "para": 38588
+  },
   "assets/armaduras/l2/magic_m__MMagic_m003_g__MMagic_m003_t18_g.glb": {
    "h": "ae35d7f9be",
    "de": 120600,
    "para": 39040
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m003_g__MMagic_m003_t81_g.glb": {
+   "h": "864da8d8b4",
+   "de": 123000,
+   "para": 36900
   },
   "assets/armaduras/l2/magic_m__MMagic_m003_l__MMagic_m003_t02_l.glb": {
    "h": "7e28345ddb",
@@ -3726,15 +5636,45 @@
    "de": 343336,
    "para": 57000
   },
+  "assets/armaduras/l2/magic_m__MMagic_m003_l__MMagic_m003_t79_l.glb": {
+   "h": "dc3bcff539",
+   "de": 150040,
+   "para": 55880
+  },
   "assets/armaduras/l2/magic_m__MMagic_m003_u__MMagic_m003_t18_u.glb": {
    "h": "94308b50d7",
    "de": 438472,
    "para": 77448
   },
+  "assets/armaduras/l2/magic_m__MMagic_m004_b__MMagic_m004_t68_b.glb": {
+   "h": "a8e7dda5c9",
+   "de": 111644,
+   "para": 42660
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m004_b__MMagic_m004_t84_b.glb": {
+   "h": "a2448418ab",
+   "de": 121512,
+   "para": 43004
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m004_g__MMagic_m004_t68_g.glb": {
+   "h": "a27a6b7b00",
+   "de": 113188,
+   "para": 38596
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m004_l__MMagic_m004_t68_l.glb": {
+   "h": "0730adf668",
+   "de": 347016,
+   "para": 82060
+  },
   "assets/armaduras/l2/magic_m__MMagic_m004_u__MMagic_m004_t40_u.glb": {
    "h": "f4b40569d7",
    "de": 387916,
    "para": 96796
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m004_u__MMagic_m004_t68_u.glb": {
+   "h": "91f7c1284f",
+   "de": 339736,
+   "para": 81644
   },
   "assets/armaduras/l2/magic_m__MMagic_m005_b__MMagic_m005_t01_b.glb": {
    "h": "bff9a0e5d6",
@@ -3750,6 +5690,16 @@
    "h": "197aeeba00",
    "de": 112856,
    "para": 32340
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m005_b__MMagic_m005_t14_b.glb": {
+   "h": "16a2c8d7e8",
+   "de": 107252,
+   "para": 37936
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m005_b__MMagic_m005_t15_b.glb": {
+   "h": "025b7c67e3",
+   "de": 126248,
+   "para": 32284
   },
   "assets/armaduras/l2/magic_m__MMagic_m005_b__MMagic_m005_t18_b.glb": {
    "h": "89f1254b4d",
@@ -3800,6 +5750,11 @@
    "h": "e2954568d6",
    "de": 110640,
    "para": 33600
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m005_g__MMagic_m005_t14_g.glb": {
+   "h": "b4ed1f954e",
+   "de": 100912,
+   "para": 38648
   },
   "assets/armaduras/l2/magic_m__MMagic_m005_g__MMagic_m005_t30_g.glb": {
    "h": "d91fcaf1eb",
@@ -4001,20 +5956,60 @@
    "de": 96468,
    "para": 36632
   },
+  "assets/armaduras/l2/magic_m__MMagic_m006_b__MMagic_m006_t59_b.glb": {
+   "h": "374bc6c80f",
+   "de": 109312,
+   "para": 40152
+  },
   "assets/armaduras/l2/magic_m__MMagic_m006_b__MMagic_m006_t63_b.glb": {
    "h": "39cbfc847e",
    "de": 116044,
    "para": 42408
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m006_b__MMagic_m006_t76_b.glb": {
+   "h": "ee001e6905",
+   "de": 93540,
+   "para": 38072
   },
   "assets/armaduras/l2/magic_m__MMagic_m006_g__MMagic_m006_t45_g.glb": {
    "h": "30a4069f2f",
    "de": 107052,
    "para": 35036
   },
+  "assets/armaduras/l2/magic_m__MMagic_m006_g__MMagic_m006_t59_g.glb": {
+   "h": "d081bcdc27",
+   "de": 106320,
+   "para": 35628
+  },
   "assets/armaduras/l2/magic_m__MMagic_m006_g__MMagic_m006_t63_g.glb": {
    "h": "3b1889eca3",
    "de": 111580,
    "para": 36980
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m006_g__MMagic_m006_t76_g.glb": {
+   "h": "3342be595d",
+   "de": 103096,
+   "para": 35468
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m007_b__mmagic_m007_t82_b.glb": {
+   "h": "c1280be48b",
+   "de": 105184,
+   "para": 37864
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m007_b__mmagic_m007_t90_b.glb": {
+   "h": "7ff4477fba",
+   "de": 121736,
+   "para": 42924
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m007_g__MMagic_m007_t82_g.glb": {
+   "h": "1c3fb02611",
+   "de": 109788,
+   "para": 36176
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m007_g__MMagic_m007_t90_g.glb": {
+   "h": "af145befce",
+   "de": 115920,
+   "para": 36392
   },
   "assets/armaduras/l2/magic_m__MMagic_m008_b__MMagic_m008_t46_b.glb": {
    "h": "fb37efacec",
@@ -4026,10 +6021,25 @@
    "de": 116772,
    "para": 42752
   },
+  "assets/armaduras/l2/magic_m__MMagic_m008_b__MMagic_m008_t64_b.glb": {
+   "h": "9453050e32",
+   "de": 111048,
+   "para": 41608
+  },
   "assets/armaduras/l2/magic_m__MMagic_m008_b__MMagic_m008_t66_b.glb": {
    "h": "58d0a68aae",
    "de": 116352,
    "para": 39272
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m008_b__MMagic_m008_t71_b.glb": {
+   "h": "f70bf57887",
+   "de": 95276,
+   "para": 36424
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m008_b__MMagic_m008_t73_b.glb": {
+   "h": "035f6fd16a",
+   "de": 102204,
+   "para": 38152
   },
   "assets/armaduras/l2/magic_m__MMagic_m008_b__mmagic_m008_t53_b.glb": {
    "h": "49ea273c05",
@@ -4051,10 +6061,20 @@
    "de": 110412,
    "para": 38088
   },
+  "assets/armaduras/l2/magic_m__MMagic_m008_g__MMagic_m008_t64_g.glb": {
+   "h": "5776c25039",
+   "de": 87416,
+   "para": 34992
+  },
   "assets/armaduras/l2/magic_m__MMagic_m008_g__MMagic_m008_t66_g.glb": {
    "h": "2b23e8bee2",
    "de": 111028,
    "para": 37600
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m008_g__MMagic_m008_t71_g.glb": {
+   "h": "fc89bccf84",
+   "de": 105416,
+   "para": 35312
   },
   "assets/armaduras/l2/magic_m__MMagic_m008_l__MMagic_m008_t46_l.glb": {
    "h": "bc496df598",
@@ -4066,6 +6086,21 @@
    "de": 329732,
    "para": 72876
   },
+  "assets/armaduras/l2/magic_m__MMagic_m008_l__MMagic_m008_t64_l.glb": {
+   "h": "9058915ca7",
+   "de": 341940,
+   "para": 86116
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m008_l__MMagic_m008_t66_l.glb": {
+   "h": "c13c8e9ab1",
+   "de": 348368,
+   "para": 83212
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m008_l__mmagic_m008_t73_l.glb": {
+   "h": "70e5919b2a",
+   "de": 301416,
+   "para": 68620
+  },
   "assets/armaduras/l2/magic_m__MMagic_m008_u__MMagic_m008_t43_u.glb": {
    "h": "768116601b",
    "de": 340244,
@@ -4075,6 +6110,16 @@
    "h": "247bb43718",
    "de": 353600,
    "para": 82220
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m008_u__MMagic_m008_t64_u.glb": {
+   "h": "2a2de18697",
+   "de": 357432,
+   "para": 89664
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m008_u__MMagic_m008_t66_u.glb": {
+   "h": "829f4c298f",
+   "de": 393444,
+   "para": 100040
   },
   "assets/armaduras/l2/magic_m__MMagic_m009_b__MMagic_m009_t42_b.glb": {
    "h": "1faf47bed0",
@@ -4086,6 +6131,16 @@
    "de": 99516,
    "para": 39380
   },
+  "assets/armaduras/l2/magic_m__MMagic_m009_b__MMagic_m009_t56_b.glb": {
+   "h": "f9fda6881f",
+   "de": 102332,
+   "para": 42004
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m009_b__MMagic_m009_t70_b.glb": {
+   "h": "fdc5a5bf76",
+   "de": 102964,
+   "para": 37452
+  },
   "assets/armaduras/l2/magic_m__MMagic_m009_b__mmagic_m009_t54_b.glb": {
    "h": "d98879e108",
    "de": 102004,
@@ -4095,6 +6150,31 @@
    "h": "d42c212a5e",
    "de": 110804,
    "para": 37156
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m009_g__MMagic_m009_t56_g.glb": {
+   "h": "fd28a1b5c6",
+   "de": 109412,
+   "para": 36276
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m009_g__MMagic_m009_t70_g.glb": {
+   "h": "72f2fb2a6e",
+   "de": 110596,
+   "para": 36940
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m009_g__MMagic_m009_t73_g.glb": {
+   "h": "181ca859e8",
+   "de": 107772,
+   "para": 35932
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m009_g__MMagic_m009_t79_g.glb": {
+   "h": "9c99d4eb80",
+   "de": 121152,
+   "para": 37268
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m009_g__MMagic_m009_t85_g.glb": {
+   "h": "24ea0a7830",
+   "de": 111880,
+   "para": 35620
   },
   "assets/armaduras/l2/magic_m__MMagic_m009_l__MMagic_m009_t42_l.glb": {
    "h": "7fe2ddf6d0",
@@ -4106,20 +6186,50 @@
    "de": 318952,
    "para": 73592
   },
+  "assets/armaduras/l2/magic_m__MMagic_m009_l__MMagic_m009_t56_l.glb": {
+   "h": "fd9dba1c21",
+   "de": 299048,
+   "para": 67384
+  },
   "assets/armaduras/l2/magic_m__MMagic_m009_l__mmagic_m009_t54_l.glb": {
    "h": "2dddea2c8b",
    "de": 226196,
    "para": 60240
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m009_l__mmagic_m009_t70_l.glb": {
+   "h": "5498fa6025",
+   "de": 266456,
+   "para": 65888
   },
   "assets/armaduras/l2/magic_m__MMagic_m009_u__MMagic_m009_t51_u.glb": {
    "h": "516784f722",
    "de": 351884,
    "para": 63384
   },
+  "assets/armaduras/l2/magic_m__MMagic_m009_u__MMagic_m009_t56_u.glb": {
+   "h": "d3f43c4e47",
+   "de": 314440,
+   "para": 81688
+  },
   "assets/armaduras/l2/magic_m__MMagic_m009_u__MMagic_m009_t63_u.glb": {
    "h": "57805149fe",
    "de": 365432,
    "para": 92780
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m009_u__MMagic_m009_t79_u.glb": {
+   "h": "65e85ff7f9",
+   "de": 342428,
+   "para": 87744
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m009_u__mmagic_m009_t70_u.glb": {
+   "h": "f25259d849",
+   "de": 338104,
+   "para": 81724
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m009_u__mmagic_m009_t73_u.glb": {
+   "h": "5080d97587",
+   "de": 310596,
+   "para": 76924
   },
   "assets/armaduras/l2/magic_m__MMagic_m010_b__MMagic_m010_t44_b.glb": {
    "h": "b9573334d3",
@@ -4130,6 +6240,116 @@
    "h": "cd47982c88",
    "de": 111148,
    "para": 36352
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m011_b__MMagic_m011_t75_b.glb": {
+   "h": "629b41bf59",
+   "de": 124176,
+   "para": 42952
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m011_b__MMagic_m011_t81_b.glb": {
+   "h": "26df5599db",
+   "de": 121768,
+   "para": 44504
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m011_b__MMagic_m011_t89_b.glb": {
+   "h": "04a28f82d9",
+   "de": 70124,
+   "para": 36104
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m011_g__MMagic_m011_t75_g.glb": {
+   "h": "bd79964412",
+   "de": 118016,
+   "para": 36220
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m011_g__MMagic_m011_t84_g.glb": {
+   "h": "7a1c5fff98",
+   "de": 113852,
+   "para": 37512
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m011_g__MMagic_m011_t89_g.glb": {
+   "h": "fef4df2bf6",
+   "de": 105740,
+   "para": 33524
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m011_l__MMagic_m011_t75_l.glb": {
+   "h": "df017da8b3",
+   "de": 133472,
+   "para": 46216
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m011_u__MMagic_m011_t75_u.glb": {
+   "h": "84f5981130",
+   "de": 356204,
+   "para": 73388
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m012_b__MMagic_m012_t74_b.glb": {
+   "h": "45ed6fd0e9",
+   "de": 115788,
+   "para": 38268
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m012_b__MMagic_m012_t77_b.glb": {
+   "h": "3c8b3a6fce",
+   "de": 127076,
+   "para": 43920
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m012_g__MMagic_m012_t74_g.glb": {
+   "h": "677dee2ca3",
+   "de": 90092,
+   "para": 32828
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m012_g__MMagic_m012_t77_g.glb": {
+   "h": "b21e7be980",
+   "de": 105612,
+   "para": 39396
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m012_g__MMagic_m012_t83_g.glb": {
+   "h": "c4256ce836",
+   "de": 95940,
+   "para": 34640
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m012_l__MMagic_m012_t74_l.glb": {
+   "h": "188a7883ea",
+   "de": 325640,
+   "para": 71616
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m012_u__MMagic_m012_t74_u.glb": {
+   "h": "4d8025d6c6",
+   "de": 353292,
+   "para": 89900
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m013_b__MMagic_m013_t80_b.glb": {
+   "h": "a10f1c0b7b",
+   "de": 146828,
+   "para": 56708
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m013_b__MMagic_m013_t83_b.glb": {
+   "h": "f2cf7e9d91",
+   "de": 124108,
+   "para": 41924
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m013_b__MMagic_m013_t88_b.glb": {
+   "h": "f3b74c5244",
+   "de": 149500,
+   "para": 51292
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m013_g__MMagic_m013_t80_g.glb": {
+   "h": "cff6badc24",
+   "de": 122804,
+   "para": 45320
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m013_g__MMagic_m013_t88_g.glb": {
+   "h": "d854056384",
+   "de": 124492,
+   "para": 33896
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m013_l__MMagic_m013_t88_l.glb": {
+   "h": "c447c86aac",
+   "de": 367132,
+   "para": 83728
+  },
+  "assets/armaduras/l2/magic_m__MMagic_m013_u__MMagic_m013_t88_u.glb": {
+   "h": "0c213e59d3",
+   "de": 375660,
+   "para": 90512
   },
   "assets/armas/bastard_sword.glb": {
    "h": "1e9d6b370e",
@@ -4176,6 +6396,16 @@
    "de": 401696,
    "para": 52472
   },
+  "assets/armas/l2/akat_long_bow_m00_wp.glb": {
+   "h": "f90bcd5d40",
+   "de": 1992000,
+   "para": 201920
+  },
+  "assets/armas/l2/angel_slayer_m00_wp.glb": {
+   "h": "ce0f67ba0c",
+   "de": 1613284,
+   "para": 327916
+  },
   "assets/armas/l2/apprentices_rod_m00_wp.glb": {
    "h": "d9b5e7f012",
    "de": 1205080,
@@ -4191,6 +6421,16 @@
    "de": 331120,
    "para": 33372
   },
+  "assets/armas/l2/arcana_mace_m00_wp.glb": {
+   "h": "e68233b7eb",
+   "de": 1667024,
+   "para": 362856
+  },
+  "assets/armas/l2/art_of_battle_axe_m00_wp.glb": {
+   "h": "3bb2d7b549",
+   "de": 738136,
+   "para": 99740
+  },
   "assets/armas/l2/artisans_sword_m00_wp.glb": {
    "h": "36a81c80b0",
    "de": 555888,
@@ -4200,6 +6440,11 @@
    "h": "f5db9f7cb6",
    "de": 215276,
    "para": 23464
+  },
+  "assets/armas/l2/assassin_knife_m00_wp.glb": {
+   "h": "34864ebf2e",
+   "de": 509960,
+   "para": 100672
   },
   "assets/armas/l2/atuba_hammer_m00_wp.glb": {
    "h": "9874635c04",
@@ -4211,6 +6456,21 @@
    "de": 464096,
    "para": 62960
   },
+  "assets/armas/l2/avadon_shield_m00_sh.glb": {
+   "h": "9fcf1c4d43",
+   "de": 473280,
+   "para": 48100
+  },
+  "assets/armas/l2/barakiel_axe_m00_wp.glb": {
+   "h": "d022193f27",
+   "de": 4507536,
+   "para": 355084
+  },
+  "assets/armas/l2/basalt_battlehammer_m00_wp.glb": {
+   "h": "cb099db443",
+   "de": 1274004,
+   "para": 136884
+  },
   "assets/armas/l2/bastard_sword_m00_wp.glb": {
    "h": "2bf00704fe",
    "de": 462348,
@@ -4221,10 +6481,40 @@
    "de": 833884,
    "para": 103372
   },
+  "assets/armas/l2/bech_de_corbin_m00_wp.glb": {
+   "h": "2628bc36fa",
+   "de": 1080008,
+   "para": 122380
+  },
+  "assets/armas/l2/berserker_blade_m00_wp.glb": {
+   "h": "185828d9d6",
+   "de": 603008,
+   "para": 67724
+  },
   "assets/armas/l2/big_hammer_m00_wp.glb": {
    "h": "97214c8539",
    "de": 1248340,
    "para": 161896
+  },
+  "assets/armas/l2/bloody_orchid_m00_wp.glb": {
+   "h": "82818fc9b0",
+   "de": 653464,
+   "para": 74504
+  },
+  "assets/armas/l2/body_slasher_m00_wp.glb": {
+   "h": "e2950e04dd",
+   "de": 465308,
+   "para": 68796
+  },
+  "assets/armas/l2/bone_dagger_m00_wp.glb": {
+   "h": "16345bb179",
+   "de": 359428,
+   "para": 48148
+  },
+  "assets/armas/l2/bone_of_kaim_vanul_m00_wp.glb": {
+   "h": "e50670431e",
+   "de": 640608,
+   "para": 95344
   },
   "assets/armas/l2/bone_shield_m00_sh.glb": {
    "h": "bfbe4e067d",
@@ -4235,6 +6525,16 @@
    "h": "a08a4994fe",
    "de": 1451328,
    "para": 269468
+  },
+  "assets/armas/l2/bow_m00_wp.glb": {
+   "h": "80c254d2e7",
+   "de": 344992,
+   "para": 40224
+  },
+  "assets/armas/l2/brandish_m00_wp.glb": {
+   "h": "f495f663fc",
+   "de": 508184,
+   "para": 60516
   },
   "assets/armas/l2/broad_sword_m00_wp.glb": {
    "h": "2f36e7daab",
@@ -4256,6 +6556,11 @@
    "de": 548420,
    "para": 93416
   },
+  "assets/armas/l2/carnium_bow_m00_wp.glb": {
+   "h": "99b1177165",
+   "de": 1113232,
+   "para": 217684
+  },
   "assets/armas/l2/cedar_staff_m00_wp.glb": {
    "h": "4ef8806d49",
    "de": 340032,
@@ -4265,6 +6570,11 @@
    "h": "b29c646919",
    "de": 473468,
    "para": 48176
+  },
+  "assets/armas/l2/claymore_m00_wp.glb": {
+   "h": "21c791c4b5",
+   "de": 411524,
+   "para": 76592
   },
   "assets/armas/l2/club_m00_wp.glb": {
    "h": "196a4bb18d",
@@ -4281,6 +6591,16 @@
    "de": 210628,
    "para": 22656
   },
+  "assets/armas/l2/composition_bow_m00_wp.glb": {
+   "h": "c6cf051ebc",
+   "de": 564224,
+   "para": 77144
+  },
+  "assets/armas/l2/conjure_knife_m00_wp.glb": {
+   "h": "065bf5e2bf",
+   "de": 531256,
+   "para": 105020
+  },
   "assets/armas/l2/conjure_staff_m00_wp.glb": {
    "h": "cbe6d835bc",
    "de": 620816,
@@ -4291,35 +6611,175 @@
    "de": 452672,
    "para": 53568
   },
+  "assets/armas/l2/crystal_dagger_m00_wp.glb": {
+   "h": "8aed2d7ad1",
+   "de": 352340,
+   "para": 65816
+  },
+  "assets/armas/l2/crystal_of_deamon_m00_wp.glb": {
+   "h": "2ecb864af7",
+   "de": 5276136,
+   "para": 429644
+  },
   "assets/armas/l2/crystal_staff_m00_wp.glb": {
    "h": "1f8ab7d615",
    "de": 331032,
    "para": 96556
+  },
+  "assets/armas/l2/crystallized_ice_bow_m00_wp.glb": {
+   "h": "e22aaa7536",
+   "de": 399816,
+   "para": 55540
+  },
+  "assets/armas/l2/cursed_dagger_m00_wp.glb": {
+   "h": "6d9cef3dcf",
+   "de": 481680,
+   "para": 61156
   },
   "assets/armas/l2/cursed_staff_m00_wp.glb": {
    "h": "628b10d7ee",
    "de": 1285316,
    "para": 173992
   },
+  "assets/armas/l2/cyclone_bow_m00_wp.glb": {
+   "h": "86decc6de9",
+   "de": 286232,
+   "para": 42064
+  },
+  "assets/armas/l2/dagger_m00_wp.glb": {
+   "h": "e78d0a603b",
+   "de": 324448,
+   "para": 39412
+  },
+  "assets/armas/l2/dagger_of_magicflame_m00_wp.glb": {
+   "h": "afec77b245",
+   "de": 417928,
+   "para": 72480
+  },
+  "assets/armas/l2/dagger_of_mana_m00_wp.glb": {
+   "h": "5c1141dd3c",
+   "de": 447204,
+   "para": 84880
+  },
   "assets/armas/l2/dark_crystal_shield_m00_sh.glb": {
    "h": "78c8153892",
    "de": 85344,
    "para": 13536
+  },
+  "assets/armas/l2/dark_dragon_shield_m00_sh.glb": {
+   "h": "36b751f14e",
+   "de": 613104,
+   "para": 51644
+  },
+  "assets/armas/l2/dark_elven_bow_m00_wp.glb": {
+   "h": "3544720c50",
+   "de": 865720,
+   "para": 124304
+  },
+  "assets/armas/l2/dark_elven_long_bow_m00_wp.glb": {
+   "h": "5eb9f5e34e",
+   "de": 948796,
+   "para": 118456
+  },
+  "assets/armas/l2/dark_legions_edge_m00_wp.glb": {
+   "h": "dcdb0f9de0",
+   "de": 1307796,
+   "para": 256608
+  },
+  "assets/armas/l2/dark_screamer_m00_wp.glb": {
+   "h": "fef1a561bd",
+   "de": 493376,
+   "para": 82424
+  },
+  "assets/armas/l2/darkelven_dagger_m00_wp.glb": {
+   "h": "52a03d8235",
+   "de": 589472,
+   "para": 71712
+  },
+  "assets/armas/l2/dasparions_staff_m00_wp.glb": {
+   "h": "f84379949f",
+   "de": 487080,
+   "para": 70140
+  },
+  "assets/armas/l2/deadmans_glory_m00_wp.glb": {
+   "h": "626b6ecd34",
+   "de": 478112,
+   "para": 71392
+  },
+  "assets/armas/l2/deadmans_staff_m00_wp.glb": {
+   "h": "e6ad2625f4",
+   "de": 1070084,
+   "para": 124924
   },
   "assets/armas/l2/deathbreath_sword_m00_wp.glb": {
    "h": "1d272adca5",
    "de": 537484,
    "para": 87112
   },
+  "assets/armas/l2/demons_staff_m00_wp.glb": {
+   "h": "2770a15564",
+   "de": 476712,
+   "para": 64228
+  },
+  "assets/armas/l2/demons_sword_m00_wp.glb": {
+   "h": "889051f044",
+   "de": 497472,
+   "para": 69580
+  },
+  "assets/armas/l2/dirk_m00_wp.glb": {
+   "h": "74f766eb25",
+   "de": 566256,
+   "para": 81624
+  },
+  "assets/armas/l2/doom_crusher_m00_wp.glb": {
+   "h": "b9e7146f90",
+   "de": 1151632,
+   "para": 245140
+  },
   "assets/armas/l2/doom_hammer_m00_wp.glb": {
    "h": "527aa89773",
    "de": 621912,
    "para": 79304
   },
+  "assets/armas/l2/doomed_dagger_m00_wp.glb": {
+   "h": "ecc6d49c89",
+   "de": 497372,
+   "para": 76020
+  },
+  "assets/armas/l2/draconic_bow_m00_wp.glb": {
+   "h": "d7b835f92d",
+   "de": 1889412,
+   "para": 336528
+  },
+  "assets/armas/l2/dragon_flame_head_m00_wp.glb": {
+   "h": "25d26c508d",
+   "de": 3901440,
+   "para": 431612
+  },
+  "assets/armas/l2/dragon_hunter_axe_m00_wp.glb": {
+   "h": "8cdfd114e0",
+   "de": 1037400,
+   "para": 127088
+  },
   "assets/armas/l2/dwarven_chain_shield_m00_sh.glb": {
    "h": "4388356aff",
    "de": 317588,
    "para": 29056
+  },
+  "assets/armas/l2/dwarven_hammer_m00_wp.glb": {
+   "h": "41800d4276",
+   "de": 1534032,
+   "para": 204884
+  },
+  "assets/armas/l2/dwarven_pike_m00_wp.glb": {
+   "h": "22202880f7",
+   "de": 1311048,
+   "para": 132528
+  },
+  "assets/armas/l2/dwarven_trident_m00_wp.glb": {
+   "h": "a722c32d90",
+   "de": 714276,
+   "para": 65264
   },
   "assets/armas/l2/dwarven_warhammer_m00_wp.glb": {
    "h": "f9eb4f4774",
@@ -4336,6 +6796,21 @@
    "de": 381688,
    "para": 35824
   },
+  "assets/armas/l2/elemental_bow_m00_wp.glb": {
+   "h": "b338c994c5",
+   "de": 974108,
+   "para": 143792
+  },
+  "assets/armas/l2/elemental_sword_m00_wp.glb": {
+   "h": "4b3d61cea4",
+   "de": 300120,
+   "para": 77840
+  },
+  "assets/armas/l2/elven_bow_m00_wp.glb": {
+   "h": "9de60bddc3",
+   "de": 854648,
+   "para": 121508
+  },
   "assets/armas/l2/elven_long_sword_m00_wp.glb": {
    "h": "3badc7b3b8",
    "de": 399408,
@@ -4346,40 +6821,155 @@
    "de": 424012,
    "para": 40820
   },
+  "assets/armas/l2/elysian_m00_wp.glb": {
+   "h": "9e855a555c",
+   "de": 934184,
+   "para": 150536
+  },
+  "assets/armas/l2/eminence_bow_m00_wp.glb": {
+   "h": "4c1dc5c390",
+   "de": 1434152,
+   "para": 198448
+  },
+  "assets/armas/l2/eye_of_soul_m00_wp.glb": {
+   "h": "42963456bf",
+   "de": 990900,
+   "para": 104244
+  },
   "assets/armas/l2/falchion_m00_wp.glb": {
    "h": "090a72f00b",
    "de": 352984,
    "para": 40968
+  },
+  "assets/armas/l2/flamberge_m00_wp.glb": {
+   "h": "33c610ebe7",
+   "de": 544368,
+   "para": 92648
+  },
+  "assets/armas/l2/forgotten_blade_m00_wp.glb": {
+   "h": "703734b7c8",
+   "de": 1340436,
+   "para": 180912
   },
   "assets/armas/l2/full_plate_shield_m00_sh.glb": {
    "h": "a42abf9d95",
    "de": 240800,
    "para": 25372
   },
+  "assets/armas/l2/gastraphetes_m00_wp.glb": {
+   "h": "e8efd99a74",
+   "de": 1319732,
+   "para": 168936
+  },
   "assets/armas/l2/ghost_staff_m00_wp.glb": {
    "h": "d54578836a",
    "de": 520516,
    "para": 57996
+  },
+  "assets/armas/l2/ghouls_staff_m00_wp.glb": {
+   "h": "eb4002cc0f",
+   "de": 464612,
+   "para": 82304
+  },
+  "assets/armas/l2/giants_hammer_m00_wp.glb": {
+   "h": "54e53e92d2",
+   "de": 1126100,
+   "para": 107484
+  },
+  "assets/armas/l2/giants_sword_m00_wp.glb": {
+   "h": "543d57f7c3",
+   "de": 1165736,
+   "para": 106764
   },
   "assets/armas/l2/gladius_m00_wp.glb": {
    "h": "c2e6386dab",
    "de": 401704,
    "para": 52476
   },
+  "assets/armas/l2/glaive_m00_wp.glb": {
+   "h": "78409c53aa",
+   "de": 538524,
+   "para": 63844
+  },
+  "assets/armas/l2/glorious_shield_m00_sh.glb": {
+   "h": "7de13f8f84",
+   "de": 2136304,
+   "para": 180800
+  },
   "assets/armas/l2/goathead_staff_m00_wp.glb": {
    "h": "02b6705d1d",
    "de": 468660,
    "para": 72828
+  },
+  "assets/armas/l2/grace_dagger_m00_wp.glb": {
+   "h": "6ee10c8d23",
+   "de": 506604,
+   "para": 55644
+  },
+  "assets/armas/l2/great_axe_m00_wp.glb": {
+   "h": "7d4147bad2",
+   "de": 685968,
+   "para": 101804
+  },
+  "assets/armas/l2/great_sword_m00_wp.glb": {
+   "h": "bf8d861d9c",
+   "de": 1034268,
+   "para": 108288
+  },
+  "assets/armas/l2/guard_spear_m00_wp.glb": {
+   "h": "d4579fbf8b",
+   "de": 1060852,
+   "para": 146432
+  },
+  "assets/armas/l2/guardians_sword_m00_wp.glb": {
+   "h": "3601849fbc",
+   "de": 1936864,
+   "para": 222920
+  },
+  "assets/armas/l2/halbard_m00_wp.glb": {
+   "h": "6674089cb4",
+   "de": 894648,
+   "para": 92612
+  },
+  "assets/armas/l2/hammer_in_flames_m00_wp.glb": {
+   "h": "ef2d01e11b",
+   "de": 1293256,
+   "para": 172288
+  },
+  "assets/armas/l2/hammer_of_destroyer_m00_wp.glb": {
+   "h": "a1639693a2",
+   "de": 1094000,
+   "para": 132592
   },
   "assets/armas/l2/hand_axe_m00_wp.glb": {
    "h": "64f0d615e1",
    "de": 509844,
    "para": 66100
   },
+  "assets/armas/l2/hand_of_cabrio_m00_wp.glb": {
+   "h": "ced99c8644",
+   "de": 4304872,
+   "para": 329472
+  },
+  "assets/armas/l2/handiwork_dagger_m00_wp.glb": {
+   "h": "ce541027d8",
+   "de": 498492,
+   "para": 75032
+  },
   "assets/armas/l2/handmade_sword_m00_wp.glb": {
    "h": "45fb5c4022",
    "de": 381324,
    "para": 44660
+  },
+  "assets/armas/l2/hazard_bow_m00_wp.glb": {
+   "h": "696c342321",
+   "de": 347064,
+   "para": 67452
+  },
+  "assets/armas/l2/heavens_divider_m00_wp.glb": {
+   "h": "9cf0d433ae",
+   "de": 1388936,
+   "para": 191376
   },
   "assets/armas/l2/heavy_bone_club_m00_wp.glb": {
    "h": "f8515c4fd6",
@@ -4406,6 +6996,21 @@
    "de": 562060,
    "para": 67852
   },
+  "assets/armas/l2/heavy_sword_m00_wp.glb": {
+   "h": "1dbc0610d3",
+   "de": 914384,
+   "para": 102352
+  },
+  "assets/armas/l2/heavy_war_axe_m00_wp.glb": {
+   "h": "586a68d31a",
+   "de": 1118172,
+   "para": 141968
+  },
+  "assets/armas/l2/hell_knife_m00_wp.glb": {
+   "h": "e6b3e38d80",
+   "de": 716756,
+   "para": 105552
+  },
   "assets/armas/l2/homunkuluss_sword_m00_wp.glb": {
    "h": "2c9fa846b6",
    "de": 484936,
@@ -4416,10 +7021,55 @@
    "de": 473432,
    "para": 48140
   },
+  "assets/armas/l2/horn_of_karik_m00_wp.glb": {
+   "h": "7747330d65",
+   "de": 860852,
+   "para": 86796
+  },
+  "assets/armas/l2/hunting_bow_m00_wp.glb": {
+   "h": "e316b81053",
+   "de": 403868,
+   "para": 59788
+  },
+  "assets/armas/l2/ice_storm_hammer_m00_wp.glb": {
+   "h": "0d13a6d34b",
+   "de": 1264352,
+   "para": 153588
+  },
+  "assets/armas/l2/imperial_crusader_shield_m00_sh.glb": {
+   "h": "eef49da18b",
+   "de": 2863076,
+   "para": 186460
+  },
+  "assets/armas/l2/imperial_staff_m00_wp.glb": {
+   "h": "3bda920d54",
+   "de": 3632484,
+   "para": 716628
+  },
+  "assets/armas/l2/implosion_shield_m00_sh.glb": {
+   "h": "2d7f9c9a55",
+   "de": 509856,
+   "para": 52772
+  },
+  "assets/armas/l2/inferno_master_m00_wp.glb": {
+   "h": "f86dd690c1",
+   "de": 640460,
+   "para": 80624
+  },
+  "assets/armas/l2/inferno_staff_m00_wp.glb": {
+   "h": "541376ae27",
+   "de": 455004,
+   "para": 71628
+  },
   "assets/armas/l2/iron_hammer_m00_wp.glb": {
    "h": "974c929630",
    "de": 684732,
    "para": 96912
+  },
+  "assets/armas/l2/iron_sword_m00_wp.glb": {
+   "h": "e05a7be3b1",
+   "de": 491660,
+   "para": 51988
   },
   "assets/armas/l2/katana_m00_wp.glb": {
    "h": "57ee4deeaa",
@@ -4431,6 +7081,11 @@
    "de": 473464,
    "para": 48172
   },
+  "assets/armas/l2/knife_m00_wp.glb": {
+   "h": "ae6bedf0f3",
+   "de": 324032,
+   "para": 36892
+  },
   "assets/armas/l2/knight_shield_m00_sh.glb": {
    "h": "b8e337a92e",
    "de": 149880,
@@ -4440,6 +7095,26 @@
    "h": "b48b7ff855",
    "de": 337484,
    "para": 56508
+  },
+  "assets/armas/l2/kris_m00_wp.glb": {
+   "h": "5b3dbf7b77",
+   "de": 487416,
+   "para": 56464
+  },
+  "assets/armas/l2/kshanberk_m00_wp.glb": {
+   "h": "66b0db23a9",
+   "de": 954648,
+   "para": 103692
+  },
+  "assets/armas/l2/kukuri_m00_wp.glb": {
+   "h": "fdd1f8875c",
+   "de": 478808,
+   "para": 57924
+  },
+  "assets/armas/l2/lancia_m00_wp.glb": {
+   "h": "7b01a49186",
+   "de": 518096,
+   "para": 50180
   },
   "assets/armas/l2/leather_shield_m00_sh.glb": {
    "h": "b0f0e51dda",
@@ -4455,6 +7130,11 @@
    "h": "9f3f6697ce",
    "de": 261476,
    "para": 30940
+  },
+  "assets/armas/l2/long_spear_m00_wp.glb": {
+   "h": "51566afcff",
+   "de": 292028,
+   "para": 35988
   },
   "assets/armas/l2/long_sword_m00_wp.glb": {
    "h": "48764b9af3",
@@ -4491,6 +7171,26 @@
    "de": 467008,
    "para": 70516
   },
+  "assets/armas/l2/maingauche_m00_wp.glb": {
+   "h": "f390c340ec",
+   "de": 298888,
+   "para": 50188
+  },
+  "assets/armas/l2/masterpiece_shield_m00_sh.glb": {
+   "h": "f4f34bca19",
+   "de": 596660,
+   "para": 77424
+  },
+  "assets/armas/l2/meteor_shower_m00_wp.glb": {
+   "h": "0827fc8238",
+   "de": 1053992,
+   "para": 189432
+  },
+  "assets/armas/l2/mithril_dagger_m00_wp.glb": {
+   "h": "0a293151fc",
+   "de": 553296,
+   "para": 129968
+  },
   "assets/armas/l2/morning_star_m00_wp.glb": {
    "h": "9dd63f4848",
    "de": 395380,
@@ -4501,20 +7201,80 @@
    "de": 639680,
    "para": 70200
   },
+  "assets/armas/l2/mystic_knife_m00_wp.glb": {
+   "h": "53795cd670",
+   "de": 333320,
+   "para": 38296
+  },
   "assets/armas/l2/mystic_staff_m00_wp.glb": {
    "h": "6e48cb19b4",
    "de": 433420,
    "para": 48316
+  },
+  "assets/armas/l2/naga_storm_m00_wp.glb": {
+   "h": "58cd049470",
+   "de": 1447096,
+   "para": 145936
+  },
+  "assets/armas/l2/needle_wolverine_m00_wp.glb": {
+   "h": "305598e40d",
+   "de": 262236,
+   "para": 56984
   },
   "assets/armas/l2/nirvana_axe_m00_wp.glb": {
    "h": "1a06585dc6",
    "de": 611260,
    "para": 87024
   },
+  "assets/armas/l2/noble_elven_bow_m00_wp.glb": {
+   "h": "8d8e8914ef",
+   "de": 1106872,
+   "para": 179404
+  },
+  "assets/armas/l2/orcish_glaive_m00_wp.glb": {
+   "h": "f62ab21bf5",
+   "de": 883764,
+   "para": 93888
+  },
+  "assets/armas/l2/orcish_halbard_m00_wp.glb": {
+   "h": "59c1940634",
+   "de": 1220788,
+   "para": 177184
+  },
+  "assets/armas/l2/orcish_poleaxe_m00_wp.glb": {
+   "h": "1c5fb18ad2",
+   "de": 1014652,
+   "para": 120160
+  },
   "assets/armas/l2/orcish_sword_m00_wp.glb": {
    "h": "b56e5096eb",
    "de": 452276,
    "para": 53464
+  },
+  "assets/armas/l2/paagrio_axe_m00_wp.glb": {
+   "h": "85ed59e696",
+   "de": 807796,
+   "para": 124496
+  },
+  "assets/armas/l2/paagrio_hammer_m00_wp.glb": {
+   "h": "9f9a527cc6",
+   "de": 671020,
+   "para": 101724
+  },
+  "assets/armas/l2/paradia_staff_m00_wp.glb": {
+   "h": "bd14194969",
+   "de": 605164,
+   "para": 70404
+  },
+  "assets/armas/l2/phantom_sword_m00_wp.glb": {
+   "h": "ca9db24692",
+   "de": 215284,
+   "para": 27428
+  },
+  "assets/armas/l2/pike_m00_wp.glb": {
+   "h": "c990311acb",
+   "de": 404600,
+   "para": 38608
   },
   "assets/armas/l2/plate_shield_m00_sh.glb": {
    "h": "e4d571c8b5",
@@ -4526,10 +7286,20 @@
    "de": 3711616,
    "para": 337304
   },
+  "assets/armas/l2/poleaxe_m00_wp.glb": {
+   "h": "36d4b30306",
+   "de": 408492,
+   "para": 65644
+  },
   "assets/armas/l2/raid_sword_m00_wp.glb": {
    "h": "373c59e15c",
    "de": 496104,
    "para": 79840
+  },
+  "assets/armas/l2/rangesample.glb": {
+   "h": "910ac1133c",
+   "de": 861424,
+   "para": 75740
   },
   "assets/armas/l2/round_shield_m00_sh.glb": {
    "h": "6ca0218e3b",
@@ -4541,6 +7311,21 @@
    "de": 279680,
    "para": 45636
   },
+  "assets/armas/l2/sages_shield_m00_sh.glb": {
+   "h": "f042ae1be1",
+   "de": 1188580,
+   "para": 91712
+  },
+  "assets/armas/l2/sages_staff_m00_wp.glb": {
+   "h": "38a149ef3e",
+   "de": 894728,
+   "para": 117012
+  },
+  "assets/armas/l2/saint_spear_m00_wp.glb": {
+   "h": "adbc303450",
+   "de": 296124,
+   "para": 48148
+  },
   "assets/armas/l2/samurai_longsword_m00_wp.glb": {
    "h": "2b2bc6b97e",
    "de": 805928,
@@ -4551,10 +7336,70 @@
    "de": 986032,
    "para": 105656
   },
+  "assets/armas/l2/scorpion_m00_wp.glb": {
+   "h": "b72bc9d74d",
+   "de": 422884,
+   "para": 51496
+  },
+  "assets/armas/l2/scythe_m00_wp.glb": {
+   "h": "62a34a04d5",
+   "de": 958624,
+   "para": 132772
+  },
   "assets/armas/l2/shamshir_m00_wp.glb": {
    "h": "1f3caa4c89",
    "de": 700268,
    "para": 119464
+  },
+  "assets/armas/l2/shield_of_assistance_m00_sh.glb": {
+   "h": "aba64d4aa6",
+   "de": 212360,
+   "para": 23304
+  },
+  "assets/armas/l2/shield_of_grace_m00_sh.glb": {
+   "h": "2d11f449d0",
+   "de": 212764,
+   "para": 23388
+  },
+  "assets/armas/l2/shield_of_nightmare_m00_sh.glb": {
+   "h": "dafa952f23",
+   "de": 509024,
+   "para": 49300
+  },
+  "assets/armas/l2/shield_of_pledge_m00_sh.glb": {
+   "h": "475eb54c23",
+   "de": 1188312,
+   "para": 91628
+  },
+  "assets/armas/l2/shield_of_sola_eclipse_m00_sh.glb": {
+   "h": "b6c805652a",
+   "de": 1190328,
+   "para": 92428
+  },
+  "assets/armas/l2/shining_bow_m00_wp.glb": {
+   "h": "8750d53d04",
+   "de": 1400448,
+   "para": 256544
+  },
+  "assets/armas/l2/shining_knife_m00_wp.glb": {
+   "h": "57c19905da",
+   "de": 440928,
+   "para": 90832
+  },
+  "assets/armas/l2/short_bow_m00_wp.glb": {
+   "h": "6618c0b15c",
+   "de": 989804,
+   "para": 100112
+  },
+  "assets/armas/l2/short_spear_m00_wp.glb": {
+   "h": "3dd1035e7c",
+   "de": 342936,
+   "para": 37084
+  },
+  "assets/armas/l2/shyid_bow_m00_wp.glb": {
+   "h": "0ed73905f6",
+   "de": 3719456,
+   "para": 343156
   },
   "assets/armas/l2/sickle_m00_wp.glb": {
    "h": "74e97d221c",
@@ -4565,6 +7410,11 @@
    "h": "f3f7580a47",
    "de": 496528,
    "para": 54404
+  },
+  "assets/armas/l2/sirr_blade_m00_wp.glb": {
+   "h": "8d8eeb8e53",
+   "de": 3947052,
+   "para": 363208
   },
   "assets/armas/l2/skeleton_buckler_m00_sh.glb": {
    "h": "959c52bdba",
@@ -4591,6 +7441,21 @@
    "de": 486484,
    "para": 63800
   },
+  "assets/armas/l2/soul_bow_m00_wp.glb": {
+   "h": "1f830ea5e4",
+   "de": 507312,
+   "para": 97796
+  },
+  "assets/armas/l2/soul_separator_m00_wp.glb": {
+   "h": "bb56ff71e5",
+   "de": 1032824,
+   "para": 149808
+  },
+  "assets/armas/l2/spell_breaker_m00_wp.glb": {
+   "h": "6f06373047",
+   "de": 1246008,
+   "para": 124900
+  },
   "assets/armas/l2/spike_club_m00_wp.glb": {
    "h": "7bf7cb0fd9",
    "de": 388080,
@@ -4606,6 +7471,11 @@
    "de": 279012,
    "para": 44948
   },
+  "assets/armas/l2/sprites_staff_m00_wp.glb": {
+   "h": "07c8700ebe",
+   "de": 467768,
+   "para": 64064
+  },
   "assets/armas/l2/square_shield_m00_sh.glb": {
    "h": "c3dfc9d2ed",
    "de": 681472,
@@ -4615,6 +7485,11 @@
    "h": "62aa6ea20a",
    "de": 297184,
    "para": 47204
+  },
+  "assets/armas/l2/staff_of_evil_sprit_m00_wp.glb": {
+   "h": "ce9694cc58",
+   "de": 988580,
+   "para": 145884
   },
   "assets/armas/l2/staff_of_magicpower_m00_wp.glb": {
    "h": "5cee020b12",
@@ -4626,6 +7501,11 @@
    "de": 627632,
    "para": 107692
   },
+  "assets/armas/l2/star_buster_m00_wp.glb": {
+   "h": "7619b4a2cb",
+   "de": 1456432,
+   "para": 168116
+  },
   "assets/armas/l2/stick_of_eternity_m00_wp.glb": {
    "h": "62ba5a82e4",
    "de": 874788,
@@ -4636,10 +7516,35 @@
    "de": 679924,
    "para": 86804
   },
+  "assets/armas/l2/stiletto_m00_wp.glb": {
+   "h": "e32466b8e4",
+   "de": 962768,
+   "para": 124072
+  },
   "assets/armas/l2/stormbringer_m00_wp.glb": {
    "h": "f313d1ad02",
    "de": 428180,
    "para": 59152
+  },
+  "assets/armas/l2/strengthening_bow_m00_wp.glb": {
+   "h": "d9706ccf53",
+   "de": 543412,
+   "para": 71112
+  },
+  "assets/armas/l2/strengthening_long_bow_m00_wp.glb": {
+   "h": "6c22af1ddd",
+   "de": 1269140,
+   "para": 159388
+  },
+  "assets/armas/l2/sword_breaker_m00_wp.glb": {
+   "h": "51105e7e18",
+   "de": 479752,
+   "para": 73256
+  },
+  "assets/armas/l2/sword_of_damascus_m00_wp.glb": {
+   "h": "7d2b47624d",
+   "de": 889832,
+   "para": 115264
   },
   "assets/armas/l2/sword_of_delusion_m00_wp.glb": {
    "h": "93071e020e",
@@ -4650,6 +7555,11 @@
    "h": "05b02ded90",
    "de": 1004376,
    "para": 101504
+  },
+  "assets/armas/l2/sword_of_ipos_m00_wp.glb": {
+   "h": "f4bf60cd41",
+   "de": 1916476,
+   "para": 208008
   },
   "assets/armas/l2/sword_of_limit_m00_wp.glb": {
    "h": "ac6991851c",
@@ -4666,6 +7576,11 @@
    "de": 579512,
    "para": 79096
   },
+  "assets/armas/l2/sword_of_miracle_m00_wp.glb": {
+   "h": "e6ef87452a",
+   "de": 810704,
+   "para": 148064
+  },
   "assets/armas/l2/sword_of_mystic_m00_wp.glb": {
    "h": "ed53beacc7",
    "de": 582140,
@@ -4681,6 +7596,11 @@
    "de": 605344,
    "para": 76800
   },
+  "assets/armas/l2/sword_of_paagrio_m00_wp.glb": {
+   "h": "fc1c395f60",
+   "de": 1783608,
+   "para": 167124
+  },
   "assets/armas/l2/sword_of_priest_m00_wp.glb": {
    "h": "b767c5992a",
    "de": 673844,
@@ -4691,55 +7611,175 @@
    "de": 1432704,
    "para": 174384
   },
+  "assets/armas/l2/sword_of_valhalla_m00_wp.glb": {
+   "h": "456a55524b",
+   "de": 789092,
+   "para": 88052
+  },
   "assets/armas/l2/sword_of_watershadow_m00_wp.glb": {
    "h": "de6f2fe0bf",
    "de": 528576,
    "para": 71452
+  },
+  "assets/armas/l2/tallum_blade_m00_wp.glb": {
+   "h": "d5ac818467",
+   "de": 573184,
+   "para": 127132
+  },
+  "assets/armas/l2/tallum_glaive_m00_wp.glb": {
+   "h": "7e96e0892d",
+   "de": 847060,
+   "para": 168196
   },
   "assets/armas/l2/tarbar_m00_wp.glb": {
    "h": "6db0b8f6ee",
    "de": 838872,
    "para": 180064
   },
+  "assets/armas/l2/tears_of_wizard_m00_wp.glb": {
+   "h": "429ec70539",
+   "de": 449188,
+   "para": 92520
+  },
+  "assets/armas/l2/the_axe_of_hero_m00_wp.glb": {
+   "h": "035062bb43",
+   "de": 1210284,
+   "para": 191916
+  },
+  "assets/armas/l2/the_bow_of_hero_m00_wp.glb": {
+   "h": "37c9c8f508",
+   "de": 1500240,
+   "para": 268824
+  },
+  "assets/armas/l2/the_dagger_of_hero_m00_wp.glb": {
+   "h": "88dd22d486",
+   "de": 1080700,
+   "para": 158980
+  },
+  "assets/armas/l2/the_hammer_of_hero_m00_wp.glb": {
+   "h": "0d0e479bd9",
+   "de": 1106960,
+   "para": 161272
+  },
+  "assets/armas/l2/the_mace_of_hero_m00_wp.glb": {
+   "h": "27408cc58f",
+   "de": 1394608,
+   "para": 233016
+  },
+  "assets/armas/l2/the_pole_of_hero_m00_wp.glb": {
+   "h": "facb39328e",
+   "de": 1722412,
+   "para": 253108
+  },
+  "assets/armas/l2/the_staff_of_hero_m00_wp.glb": {
+   "h": "1d05e4c425",
+   "de": 1551740,
+   "para": 252352
+  },
+  "assets/armas/l2/the_sword_of_hero_m00_wp.glb": {
+   "h": "6d6135ba10",
+   "de": 945700,
+   "para": 140852
+  },
+  "assets/armas/l2/the_two_handed_sword_of_hero_m00_wp.glb": {
+   "h": "43013a5e2a",
+   "de": 1676936,
+   "para": 275876
+  },
+  "assets/armas/l2/throw_knife_m00_wp.glb": {
+   "h": "dcbf426bd5",
+   "de": 473940,
+   "para": 65952
+  },
+  "assets/armas/l2/tiphon_spear_m00_wp.glb": {
+   "h": "da23c903ec",
+   "de": 4027208,
+   "para": 329348
+  },
   "assets/armas/l2/tomahawk_m00_wp.glb": {
    "h": "f346afc669",
    "de": 534968,
    "para": 74820
+  },
+  "assets/armas/l2/tongue_of_themis_m00_wp.glb": {
+   "h": "1ea820af8f",
+   "de": 2065100,
+   "para": 186456
   },
   "assets/armas/l2/tower_shield_m00_sh.glb": {
    "h": "e5dbb58c5a",
    "de": 612852,
    "para": 51536
   },
+  "assets/armas/l2/trident_m00_wp.glb": {
+   "h": "9417fdac76",
+   "de": 460692,
+   "para": 65280
+  },
   "assets/armas/l2/tsurugi_m00_wp.glb": {
    "h": "4e5128dce4",
    "de": 382736,
    "para": 51288
+  },
+  "assets/armas/l2/tuning_fork_of_behemoth_m00_wp.glb": {
+   "h": "2e0e27167b",
+   "de": 2691140,
+   "para": 258684
+  },
+  "assets/armas/l2/twohanded_sword_m00_wp.glb": {
+   "h": "f2847335cf",
+   "de": 408968,
+   "para": 72352
   },
   "assets/armas/l2/war_axe_m00_wp.glb": {
    "h": "83035ce790",
    "de": 1165352,
    "para": 109196
   },
+  "assets/armas/l2/war_hammer_m00_wp.glb": {
+   "h": "24092ac05d",
+   "de": 987960,
+   "para": 106372
+  },
   "assets/armas/l2/war_pick_m00_wp.glb": {
    "h": "c0142f761b",
    "de": 844032,
    "para": 100676
+  },
+  "assets/armas/l2/widow_maker_m00_wp.glb": {
+   "h": "b47fc2e1a4",
+   "de": 956372,
+   "para": 128744
   },
   "assets/armas/l2/willow_staff_m00_wp.glb": {
    "h": "885ff41b4e",
    "de": 366292,
    "para": 58644
   },
+  "assets/armas/l2/winged_spear_m00_wp.glb": {
+   "h": "47f241f552",
+   "de": 701868,
+   "para": 89916
+  },
   "assets/armas/l2/work_hammer_m00_wp.glb": {
    "h": "3aa4f80329",
    "de": 465984,
    "para": 56968
   },
+  "assets/armas/l2/worldtrees_branch_m00_wp.glb": {
+   "h": "55f3f3f5d6",
+   "de": 1231216,
+   "para": 140872
+  },
   "assets/armas/l2/yaksa_mace_m00_wp.glb": {
    "h": "e929dc1bf9",
    "de": 531816,
    "para": 70504
+  },
+  "assets/armas/l2/zweihander_m00_wp.glb": {
+   "h": "ceeeafc0e7",
+   "de": 1024316,
+   "para": 107812
   },
   "assets/armas/round_shield.glb": {
    "h": "dc6b47155a",

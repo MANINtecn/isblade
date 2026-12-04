@@ -35,9 +35,11 @@ process.chdir(RAIZ);
 const SAIDA = 'assets_web', ARQ_JSON = 'tools/assets_web/manifesto.json', ARQ_JS = 'js/assets_manifesto.js';      // fora de assets_web/: la o cache e de 1 ano
 const args = process.argv.slice(2), TUDO = args.includes('--tudo'), pedidos = args.filter(a => !a.startsWith('--')).map(a => a.replace(/\\/g, '/'));
 
-function lista() {                  // so o que vai para o repositorio (rastreado ou novo e nao ignorado pelo .gitignore)
+const ORIGEM_FORA_DO_GIT = ['assets/armaduras/l2'];      // [04/12] origem fora do git POR DESENHO (gerada por tools/l2_dados/exportar_pecas_armadura.py); sem isto parecia 'origem apagada' e a entrega era removida
+function lista() {                  // so o que vai para o repositorio (rastreado ou novo e nao ignorado pelo .gitignore) + a origem fora do git acima
   const o = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-z', '--', 'assets'], { maxBuffer: 1 << 28 }).toString('utf8');
-  return o.split('\0').filter(f => /\.glb$/i.test(f) && !IGNORA.test(f) && fs.existsSync(f)).sort();
+  const extra = []; for (const d of ORIGEM_FORA_DO_GIT) if (fs.existsSync(d)) for (const f of fs.readdirSync(d)) extra.push(d + '/' + f);
+  return [...new Set(o.split('\0').concat(extra))].filter(f => /\.glb$/i.test(f) && !IGNORA.test(f) && fs.existsSync(f)).sort();
 }
 const mb = b => (b / 1048576).toFixed(1);
 async function texturasWebp(doc) {    // PNG/JPEG embutidos -> WebP (com teto de tamanho); so troca se ficar menor
