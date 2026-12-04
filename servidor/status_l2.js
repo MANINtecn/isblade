@@ -104,7 +104,7 @@ function statusMob(tipo, nivelPadrao){
 const aleat = (p) => 1 - (p || .1) + Math.random() * 2 * (p || .1);                     /* arma: random_damage 5-10% no aCis */
 function fisico(A, V, o){ o = o || {};
   const crit = o.crit !== undefined ? o.crit : Math.random() * 100 < A.rCrit * (A.dexB || 1);      /* chance em % = rCrit x bonus DEX (aCis: FuncAtkCritical x10, calcCrit: taxa > rnd(1000)) */
-  let atk = A.pAtk * (o.ss ? 2 : 1) + (o.poder || 0), d = 70 * atk / Math.max(1, V.pDef) * (crit ? 2 : 1);
+  let atk = A.pAtk * (o.ss ? 2 : 1) + (o.poder || 0), d = 70 * atk / Math.max(1, V.pDef) * (crit ? 2 * (A.cAtk || 1) : 1);      /* cAtk: Death Whisper, Focus Attack (dano critico do aCis) */
   d *= o.semVar ? 1 : aleat(.1); return { dano: Math.max(1, Math.round(d)), crit };
 }
 function magico(A, V, poder, o){ o = o || {};

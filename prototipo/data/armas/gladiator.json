@@ -283,7 +283,43 @@
           [20, 0],
           [43, 0]
         ],
-        "durBuff": 60
+        "durBuff": 60,
+        "stNiveis": [
+          [
+            20,
+            {
+              "pAtk": [
+                "mul",
+                1.2
+              ],
+              "grupo": [
+                "set",
+                "pa_up_special"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            43,
+            {
+              "pAtk": [
+                "mul",
+                1.25
+              ],
+              "grupo": [
+                "set",
+                "pa_up_special"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ]
+        ]
       },
       "unlock": 20,
       "suporte": {
@@ -292,12 +328,26 @@
         "alvo": "eu",
         "raio": 30.0,
         "dur": 60,
-        "atk": 0.25,
+        "atk": 0,
         "def": 0,
+        "st": {
+          "pAtk": [
+            "mul",
+            1.25
+          ],
+          "grupo": [
+            "set",
+            "pa_up_special"
+          ],
+          "ordem": [
+            "set",
+            2.0
+          ]
+        },
         "fx": "mo_war_cry_ta"
       },
       "fx": "conjura",
-      "cores": "cura",
+      "cores": "aura",
       "som": "au_buff",
       "desc": "War Cry",
       "fxl2": {
@@ -605,6 +655,14 @@
               "pAtk-insects": [
                 "add",
                 20.0
+              ],
+              "grupo": [
+                "set",
+                "detect_weakness"
+              ],
+              "ordem": [
+                "set",
+                1.0
               ]
             }
           ]
@@ -623,6 +681,14 @@
           "pAtk-insects": [
             "add",
             20.0
+          ],
+          "grupo": [
+            "set",
+            "detect_weakness"
+          ],
+          "ordem": [
+            "set",
+            1.0
           ]
         },
         "fx": "mo_war_cry_ta"
@@ -893,6 +959,14 @@
               "pAtk-animals": [
                 "add",
                 20.0
+              ],
+              "grupo": [
+                "set",
+                "detect_weakness"
+              ],
+              "ordem": [
+                "set",
+                1.0
               ]
             }
           ]
@@ -911,6 +985,14 @@
           "pAtk-animals": [
             "add",
             20.0
+          ],
+          "grupo": [
+            "set",
+            "detect_weakness"
+          ],
+          "ordem": [
+            "set",
+            1.0
           ]
         },
         "fx": "mo_war_cry_ta"
@@ -1443,6 +1525,14 @@
               "pAtk-plants": [
                 "add",
                 30.0
+              ],
+              "grupo": [
+                "set",
+                "detect_weakness"
+              ],
+              "ordem": [
+                "set",
+                1.0
               ]
             }
           ]
@@ -1461,6 +1551,14 @@
           "pAtk-plants": [
             "add",
             30.0
+          ],
+          "grupo": [
+            "set",
+            "detect_weakness"
+          ],
+          "ordem": [
+            "set",
+            1.0
           ]
         },
         "fx": "mo_war_cry_ta"
@@ -1718,6 +1816,14 @@
               "pAtk-monsters": [
                 "add",
                 20.0
+              ],
+              "grupo": [
+                "set",
+                "detect_weakness"
+              ],
+              "ordem": [
+                "set",
+                1.0
               ]
             }
           ]
@@ -1736,6 +1842,14 @@
           "pAtk-monsters": [
             "add",
             20.0
+          ],
+          "grupo": [
+            "set",
+            "detect_weakness"
+          ],
+          "ordem": [
+            "set",
+            1.0
           ]
         },
         "fx": "mo_war_cry_ta"
@@ -1869,6 +1983,14 @@
               "pAtk-dragons": [
                 "add",
                 20.0
+              ],
+              "grupo": [
+                "set",
+                "detect_weakness"
+              ],
+              "ordem": [
+                "set",
+                1.0
               ]
             }
           ]
@@ -1887,6 +2009,14 @@
           "pAtk-dragons": [
             "add",
             20.0
+          ],
+          "grupo": [
+            "set",
+            "detect_weakness"
+          ],
+          "ordem": [
+            "set",
+            1.0
           ]
         },
         "fx": "mo_war_cry_ta"
@@ -1942,6 +2072,14 @@
               "runSpd": [
                 "add",
                 40.0
+              ],
+              "grupo": [
+                "set",
+                "speed_up_special"
+              ],
+              "ordem": [
+                "set",
+                1.0
               ]
             }
           ],
@@ -1951,6 +2089,14 @@
               "runSpd": [
                 "add",
                 66.0
+              ],
+              "grupo": [
+                "set",
+                "speed_up_special"
+              ],
+              "ordem": [
+                "set",
+                1.0
               ]
             }
           ]
@@ -1969,6 +2115,14 @@
           "runSpd": [
             "add",
             66.0
+          ],
+          "grupo": [
+            "set",
+            "speed_up_special"
+          ],
+          "ordem": [
+            "set",
+            1.0
           ]
         },
         "fx": "mo_dash_ta"
@@ -2018,7 +2172,10 @@
             {
               "pAtkSpd": [
                 "mul",
-                1.08
+                1.08,
+                [
+                  "DUAL"
+                ]
               ],
               "pvpPhysDmg": [
                 "mul",
@@ -2027,6 +2184,14 @@
               "pvpPhysSkillsDmg": [
                 "mul",
                 1.05
+              ],
+              "grupo": [
+                "set",
+                "duelist_spirit"
+              ],
+              "ordem": [
+                "set",
+                1.0
               ]
             }
           ],
@@ -2035,7 +2200,10 @@
             {
               "pAtkSpd": [
                 "mul",
-                1.12
+                1.12,
+                [
+                  "DUAL"
+                ]
               ],
               "pvpPhysDmg": [
                 "mul",
@@ -2044,6 +2212,14 @@
               "pvpPhysSkillsDmg": [
                 "mul",
                 1.1
+              ],
+              "grupo": [
+                "set",
+                "duelist_spirit"
+              ],
+              "ordem": [
+                "set",
+                2.0
               ]
             }
           ]
@@ -2061,7 +2237,10 @@
         "st": {
           "pAtkSpd": [
             "mul",
-            1.12
+            1.12,
+            [
+              "DUAL"
+            ]
           ],
           "pvpPhysDmg": [
             "mul",
@@ -2070,6 +2249,14 @@
           "pvpPhysSkillsDmg": [
             "mul",
             1.1
+          ],
+          "grupo": [
+            "set",
+            "duelist_spirit"
+          ],
+          "ordem": [
+            "set",
+            2.0
           ]
         },
         "fx": "mo_rapid_shot_ta"

@@ -32,6 +32,42 @@ export const L2Hud = {
   keys: DEFAULT_SLOT_KEYS.slice(),
   autoSoulshot: false,
 
+  /* [buffs 05/12/2026] AbnormalStatusWnd do L2: icones 24 px dos buffs ativos a direita do StatusWnd (segue a janela quando arrastada).
+     Dica = nome + tempo restante; pisca nos ultimos 10 s; some quando acaba. map = SUP.bL2 do cidade.html ({grupo: {n, id, ate, dur, st}}). */
+  _bMap: null, _bTimer: 0,
+  buffs: function(map) {
+    this._bMap = map || {};
+    var el = document.getElementById('l2-buff-wnd');
+    if (!el) {
+      el = document.createElement('div'); el.id = 'l2-buff-wnd'; el.className = 'ui';
+      el.style.cssText = 'position:fixed;z-index:8499;display:flex;flex-wrap:wrap;gap:2px;max-width:310px;pointer-events:all;user-select:none;';
+      document.body.appendChild(el);
+      var st = document.createElement('style');
+      st.textContent = '#l2-buff-wnd .bf{position:relative;width:24px;height:24px;border:1px solid #5d5240;background:#111 center/24px 24px no-repeat;box-shadow:0 1px 3px #000}' +
+        '#l2-buff-wnd .bf.fim{animation:l2bfpisca .5s steps(2) infinite}@keyframes l2bfpisca{50%{opacity:.25}}' +
+        '#l2-buff-wnd .bf i{position:absolute;left:0;right:0;bottom:-1px;font:bold 8px Tahoma,Arial;color:#fff;text-align:center;text-shadow:0 0 2px #000,0 0 2px #000;font-style:normal}';
+      document.head.appendChild(st);
+    }
+    var self = this;
+    if (!this._bTimer) this._bTimer = setInterval(function(){ self._buffsDesenha(); }, 500);
+    this._buffsDesenha();
+  },
+  _buffsDesenha: function() {
+    var el = document.getElementById('l2-buff-wnd'); if (!el) return;
+    var m = this._bMap || {}, now = performance.now() / 1000, h = [], ks = Object.keys(m);
+    for (var i = 0; i < ks.length; i++) {
+      var b = m[ks[i]]; if (!b || b.ate <= now) continue;
+      var r = Math.max(0, Math.ceil(b.ate - now)), tx = r >= 60 ? Math.ceil(r / 60) + 'm' : r + 's';
+      var ic = b.id ? 'assets/icones/skills/skill' + b.id + '.png?v=1' : '';
+      h.push('<div class="bf' + (r <= 10 ? ' fim' : '') + '" title="' + String(b.n || 'Buff').replace(/"/g, '') + ' (' + (r >= 60 ? Math.floor(r / 60) + ' min ' + (r % 60) + ' s' : r + ' s') + ')" style="' + (ic ? "background-image:url('" + ic + "')" : '') + '"><i>' + tx + '</i></div>');
+    }
+    var html = h.join(''); if (el._h !== html) { el.innerHTML = html; el._h = html; }
+    el.style.display = h.length ? 'flex' : 'none';
+    var sw = document.getElementById('l2-status-wnd');
+    if (sw && h.length) { var rc = sw.getBoundingClientRect(); el.style.left = Math.round(rc.right + 4) + 'px'; el.style.top = Math.round(rc.top) + 'px'; }
+    if (!h.length && this._bTimer) { clearInterval(this._bTimer); this._bTimer = 0; }
+  },
+
   init: function() {
     if (this.initialized) return;
     this.loadSlots();

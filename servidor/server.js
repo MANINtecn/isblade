@@ -234,14 +234,16 @@ if(NATIVO) setInterval(() => { const t = agora(); for(const k in canais) for(con
   if(J.morto) continue; const anda = /run|walk|corr/i.test(J.a || '');
   if(J.isBot || !J.pers){ const s = cpIni(J); J.cp = Math.min(J.cpMax, J.cp + s.cpReg * (anda ? .7 : 1.1)); continue; }      /* bot tambem tem CP (e Playable no L2) */
   const s = mpIni(J); cpIni(J); const antes = Math.floor(J.mp), cpA = Math.floor(J.cp);
-  J.mp = Math.min(J.mpMax, J.mp + s.mpReg * (anda ? .7 : 1.1)); J.cp = Math.min(J.cpMax, J.cp + s.cpReg * (anda ? .7 : 1.1));
+  let mpB = 0; if(J.bL2) for(const k in J.bL2){ const b = J.bL2[k]; if(b.ate > t && b.st.mpTempo) mpB += +b.st.mpTempo[1][0] || 0; }      /* Invocation: MP a cada 3 s (ManaHealOverTime do aCis) */
+  J.mp = Math.min(J.mpMax, J.mp + s.mpReg * (anda ? .7 : 1.1) + mpB); J.cp = Math.min(J.cpMax, J.cp + s.cpReg * (anda ? .7 : 1.1));
   if(Math.floor(J.mp) !== antes || Math.floor(J.cp) !== cpA) envia(J, { t: 'mp', v: Math.floor(J.mp), max: J.mpMax, cp: Math.floor(J.cp), cpm: J.cpMax }); } }, 3000);      /* regenera MP e CP a cada 3 s */
 if(NATIVO) Prog.setNat(p => { const s = SL2.statusPers(Object.assign({}, p, { classe: p.classe || 'humanfighter' })), A = { pers: p }, mb = BASICO[p.classe];
   const mpc = (SKILLS[p.classe] || []).map(sk => sk.l2 ? mpSkill(sk, A, sk.l2id) : 0), mpb = mb && mb.l2 && mb.l2.niveis ? mpSkill(mb.l2, A, mb.l2.id) : 0;      /* custo de MP de cada skill da barra (o cliente avisa antes de lancar) */
   return { mpc, mpb, hp: s.hpMax, mp: s.mpMax, pa: Math.round(s.pAtk), pd: Math.round(s.pDef), ma: Math.round(s.mAtk), md: Math.round(s.mDef), spd: Math.round(s.atkSpd * s.dexB), cr: Math.round(s.rCrit * s.dexB * 10) / 10, cp: s.cpMax, crj: Math.round(s.rCrit * s.dexB * 10), acc: s.acc, eva: s.eva, cast: s.castSpd, run: s.runSpd, carga: s.carga, atr: s.atr, pen: s.pen }; });      /* o cliente mostra e usa a vida maxima do L2 */
 const CLASSE_DA_ARMA = { humanfighter: 'humanfighter', elvenfighter: 'elvenfighter', darkfighter: 'darkfighter', humanmystic: 'humanmystic', elvenmystic: 'elvenmystic', darkmystic: 'darkmystic', knight: 'knight', elfknight: 'elfknight', palusknight: 'palusknight', humanwizard: 'humanwizard', cleric: 'cleric', elvenwizard: 'elvenwizard', darkwizard: 'darkwizard', sword: 'guerreiro', shield: 'guardiao', staff: 'mago', book: 'clerico', elemental: 'elemental', spellsinger: 'spellsinger', spellhowler: 'spellhowler', bishop: 'bishop', l2mystic: 'l2mystic', l2fighter: 'l2fighter', paladin: 'paladin', darkavenger: 'darkavenger', templeknight: 'templeknight', shillienknight: 'shillienknight', warrior: 'warrior', rogue: 'rogue', gladiator: 'gladiator', warlord: 'warlord', treasurehunter: 'treasurehunter', hawkeye: 'hawkeye', duelist: 'duelist', dreadnought: 'dreadnought', adventurer: 'adventurer', sagittarius: 'sagittarius', phoenixknight: 'phoenixknight', hellknight: 'hellknight', necromancer: 'necromancer', warlock: 'warlock', prophet: 'prophet', archmage: 'archmage', soultaker: 'soultaker', arcanalord: 'arcanalord', cardinal: 'cardinal', hierophant: 'hierophant' };      /* [humanos 04/12] arvore humana inteira */      /* [elemental] Mago Elemental: skills nativas do Sorcerer (data/armas/elemental.json) */
 /* status nativos de um jogador/bot: P.Atk, M.Atk, P.Def, M.Def, HP/MP max (L2). Guardado 4 s. */
-function statusDe(J, t){
+function statusDe(J, t){ return comBuffs(J, statusBase(J, t), t); }
+function statusBase(J, t){
   if(J._st && t - J._stT < 4) return J._st; let s;
   try { if(J.pers && !J.isBot) s = SL2.statusPers(Object.assign({}, J.pers, { classe: J.pers.classe || CLASSE_DA_ARMA[J.arma] || 'humanfighter' })); } catch(e){ s = null; }
   if(!s) s = SL2.statusBot(CLASSE_DA_ARMA[J.arma] || 'humanfighter', J.lv || (J.pers && J.pers.level) || 1, J.grau);
@@ -251,7 +253,7 @@ function statusDe(J, t){
 function statusMob(mo){ if(!mo._st) mo._st = SL2.statusMob(mo.tipo, mo.T.l2 && mo.T.l2.nivel); return mo._st; }
 function mdmgNativo(W, Q, ev){
   if(!NATIVO || !W.mobDe) return ev; const mo = W.mobDe(ev.de); if(!mo || !mo.T || !mo.T.l2) return ev;
-  const base = mo.T.dmg || 1, mul = Math.max(.2, Math.min(4, (ev.dmg || base) / base)), r = SL2.fisico(statusMob(mo), statusDe(Q, agora()));
+  const base = mo.T.dmg || 1, mul = Math.max(.2, Math.min(4, (ev.dmg || base) / base)), r = SL2.fisico(statusMob(mo), statusDe(Q, agora())); quebraBuffs(Q);
   return Object.assign({}, ev, { dmg: Math.max(1, Math.round(r.dano * mul)), crit: r.crit ? 1 : 0 });
 }
 /* dano do jogador J no mob mo, a partir de qual golpe o cliente diz que acertou: { k:'s', i } skill da classe, { k:'b' } ataque padrao */
@@ -289,6 +291,7 @@ function fere(c, A, V, base, t, pid, tipo){
   else if(DANO_L2){ const fA = fichaDe(A, t), fV = fichaDe(V, t); dano = Math.max(1, tipo && tipo.b ? Math.round(Combate.danoBasico(fA, fV, 'sweep') * tipo.b) : Combate.danoSkill(fA, fV, base)); }
   else dano = Math.max(1, Math.round(base * (.92 + Math.random() * .16) * PVP_MULT));
   if(DANO_L2 && tipo && !(tipo.nat && tipo.nat.mag)){ const pv = bSt(A, (tipo.b || (tipo.nat && !tipo.nat.poder)) ? 'pvpPhysDmg' : 'pvpPhysSkillsDmg', t).mul; if(pv !== 1) dano = Math.max(1, Math.round(dano * pv)); }      /* [humanos 04/12] Duelist Spirit: +dano fisico em PvP */
+  quebraBuffs(V);
   if(V.guarda && Math.abs(angDif(Math.atan2(A.x - V.x, A.z - V.z), V.f)) < 1.1){ dano = Math.max(1, Math.round(dano * .2)); bloqueio = true; }   /* guarda de frente */
   if((A.preceAte || 0) > t) dano = Math.round(dano * (1 + (A.preceAtk || 0)));                  /* [clerigo] Prece: +ataque */
   if((V.preceAte || 0) > t) dano = Math.max(1, Math.round(dano / (1 + (V.preceDef || 0))));      /* [clerigo] Prece: +defesa */
@@ -393,7 +396,7 @@ function suporteSkill(c, A, d, m, t){
       const t2 = agora();
       if(A.morto || c.jog.get(A.id) !== A || Math.hypot(A.x - x0, A.z - z0) > 3){ difunde(c, { t: 'sup', k: 'revcancel', v: V.id, de: A.id }); return; }
       if(c.jog.get(V.id) !== V || !(V.morto || V.hp <= 0)) return;
-      V.morto = false; V.cargas = 0; V.hp = Math.max(1, Math.round(V.pmax * (S.vida || .3))); V.imune = t2 + (S.imune || 2); ajudaFlag(c, A, V, t2);
+      V.morto = false; V.cargas = 0; V.bL2 = null; V.hp = Math.max(1, Math.round(V.pmax * (S.vida || .3))); V.imune = t2 + (S.imune || 2); ajudaFlag(c, A, V, t2);
       difunde(c, { t: 'resp', id: V.id, x: r2(V.x), z: r2(V.z), hp: V.hp, pm: V.pmax, keep: 1 }); difunde(c, { t: 'sup', k: 'revive', v: V.id, de: A.id, hp: V.hp });
     }, canal * 1000);
     return;
@@ -409,10 +412,10 @@ function suporteSkill(c, A, d, m, t){
   } else if(S.tipo === 'buffl2'){                                              /* [classes-l2] buff do L2 (Shield, Might...): soma com os outros buffs ativos; quem recebe segue o alvo da skill no L2 */
     const R = (S.raio || 12) + .45, L = [];
     const st = nivelTab(d.stNiv, A) || S.st || null; for(const W of c.jog.values()){ if(S.alvo === 'grupo' ? (!aliado(W) || (W !== A && !(A.party && W.party === A.party)) || Math.hypot(W.x - A.x, W.z - A.z) > R) : (S.alvo === 'eu' ? W !== A : W !== V)) continue; const on = (W.preceAte || 0) > t;
-      if(st){ (W.bL2 = W.bL2 || {})[S.nome || 'buff'] = { st, ate: t + (S.dur || 1200) }; if(st.invencivel) W.imune = Math.max(W.imune || 0, t + (S.dur || 10)); }      /* [humanos 04/12] stats do aCis; Sonic Barrier / Celestial Shield = invencivel */
+      if(st){ if(!poeBuff(W, { st, ate: t + (S.dur || 1200), n: S.nome || 'buff', id: d.l2id || 0 }, t)){ if(W === A) envia(A, { t: 'skfalha', i: m.i | 0, m: 'buffforte' }); continue; } if(st.invencivel) W.imune = Math.max(W.imune || 0, t + (S.dur || 10)); }      /* [humanos 04/12] stats do aCis; Sonic Barrier / Celestial Shield = invencivel */
       if(!(+S.atk || +S.def)){ ajudaFlag(c, A, W, t); L.push(W.id); continue; }      /* buff sem P.Atk/P.Def nao mexe na prece (antes um Detect Weakness de 10 min esticava o War Cry) */
            /* alvo 'um' (TARGET_ONE do L2) = o aliado da mira ou o proprio; 'grupo' (TARGET_PARTY) = grupo perto */ W.preceAtk = Math.max(on ? W.preceAtk || 0 : 0, +S.atk || 0); W.preceDef = Math.max(on ? W.preceDef || 0 : 0, +S.def || 0); W.preceAte = Math.max(on ? W.preceAte : 0, t + (S.dur || 1200)); ajudaFlag(c, A, W, t); L.push(W.id); }
-    difunde(c, { t: 'sup', k: 'buffl2', de: A.id, x: r2(A.x), z: r2(A.z), l: L, dur: S.dur || 1200, atk: +S.atk || 0, def: +S.def || 0, n: S.nome || '', fx: S.fx || undefined, st: st || undefined });
+    difunde(c, { t: 'sup', k: 'buffl2', de: A.id, x: r2(A.x), z: r2(A.z), l: L, dur: S.dur || 1200, atk: +S.atk || 0, def: +S.def || 0, n: S.nome || '', fx: S.fx || undefined, st: st || undefined, id: d.l2id || undefined, g: st && st.grupo ? st.grupo[1] : undefined });
   } else if(S.tipo === 'curapct'){                                             /* [humanos 04/12] Battle Roar (HEAL_PERCENT do aCis): cura % da vida maxima de quem lanca */
     curaJog(c, A, A, Math.round(A.pmax * (nivelTab(d.l2niv, A) || S.pct || 0) / 100), t, S.fx);
   } else if(S.tipo === 'carga'){ difunde(c, { t: 'sup', k: 'carga', de: A.id, x: r2(A.x), z: r2(A.z), fx: S.fx || undefined });      /* Sonic Focus: a carga ja foi somada em usaCarga */
@@ -437,6 +440,23 @@ function maxCargas(cg, A){ if(!cg.max) return 0; const L = (A.pers && A.pers.lev
 function cargaFalha(A, cg, t){ const n = cargasDe(A, t); if(cg.ganha) return n >= maxCargas(cg, A) ? 'cheia' : ''; return n < Math.max(cg.exige, cg.gasta) ? 'cargas' : ''; }
 function usaCarga(A, s, t){ const cg = s.cg, n = cargasDe(A, t); A.cargas = cg.ganha ? Math.min(maxCargas(cg, A), n + cg.ganha) : Math.max(0, n - cg.gasta); A.cargasT = t; envia(A, { t: 'cargas', n: A.cargas, max: cg.ganha ? maxCargas(cg, A) : undefined }); return s.l2tipo === 'CHARGEDAM' ? .8 + .2 * n : 1; }
 /* [humanos 04/12/2026] BUFFS do L2 com os stats do aCis (Haste, Sonic Move, Duelist Spirit, Detect Weakness...): W.bL2[nome] = { st: {stat: [mul|add, valor]}, ate } */
+/* [buffs 05/12/2026] os buffs entram nos STATUS (como no aCis: mul primeiro, depois add) e a formula do L2 faz o resto: PvP, PvE e o golpe do mob em voce.
+   Grupo do aCis (stackType): no mesmo grupo fica so o de ordem maior (Might de Bishop x Greater Might); grupos diferentes somam (War Cry + Might). */
+const ST_DE = { pAtk: 'pAtk', pDef: 'pDef', mAtk: 'mAtk', mDef: 'mDef', accCombat: 'acc', rEvas: 'eva', pAtkSpd: 'atkSpd', runSpd: 'runSpd', mAtkSpd: 'castSpd', cAtk: 'cAtk' };
+function comBuffs(J, s, t){
+  if(!J.bL2) return s; let o = null, arma; const ops = [];
+  for(const k in J.bL2){ const b = J.bL2[k]; if(b.ate <= t){ delete J.bL2[k]; continue; } for(const st in b.st){ const v = b.st[st]; if(!(st in ST_DE) && st !== 'rCrit') continue;
+    if(v[2]){ if(arma === undefined) arma = J.pers && !J.isBot ? Inv.armaTipo(J.pers) : null; if(!arma || !v[2].includes(arma)) continue; }      /* <using kind> do aCis: Rapid Shot so com arco, Angelic Icon critico so com espada/lanca */
+    ops.push([st, v[0], v[1]]); } }
+  if(!ops.length) return s; o = Object.assign({}, s); o.cAtk = s.cAtk || 1;
+  for(const [st, op, v] of ops) if(op === 'mul'){ const c = ST_DE[st]; if(c) o[c] = (o[c] || 0) * v; }
+  for(const [st, op, v] of ops) if(op === 'add'){ if(st === 'rCrit') o.rCrit = (o.rCrit || 0) + v / 10; else { const c = ST_DE[st]; if(c) o[c] = (o[c] || 0) + v; } }      /* rCrit do aCis e x10 do da arma */
+  return o;
+}
+function quebraBuffs(W){ if(!W.bL2) return; let m = false; for(const k in W.bL2) if(W.bL2[k].st.quebraDano){ delete W.bL2[k]; m = true; } if(m) envia(W, { t: 'bfim', q: 1 }); }      /* Invocation: sai ao levar dano (removedOnDamage) */
+function poeBuff(W, b, t){      /* guarda o buff no grupo do aCis; devolve false se ja ha um mais forte no grupo */
+  const g = b.st.grupo ? b.st.grupo[1] : b.n, o = (b.st.ordem && b.st.ordem[1]) || 0; W.bL2 = W.bL2 || {}; const ja = W.bL2[g];
+  if(ja && ja.ate > t && (ja.ord || 0) > o) return false; W.bL2[g] = Object.assign(b, { ord: o, g }); return true; }
 function bSt(W, stat, t){ let mul = 1, add = 0; if(!W || !W.bL2) return { mul, add }; for(const k in W.bL2){ const b = W.bL2[k]; if(b.ate <= t){ delete W.bL2[k]; continue; } const v = b.st[stat]; if(!v) continue; if(v[0] === 'mul') mul *= v[1]; else add += v[1]; } return { mul, add }; }
 function nivelTab(tab, A){ if(!tab) return null; const L = (A.pers && A.pers.level) || A.lv || 1; let r = tab[0][1]; for(const n of tab) if(L >= n[0]) r = n[1]; return r; }
 function racaMul(J, mo, t){ const r = (SL2.dados().mobs[mo.tipo] || {}).raca; return r ? 1 + bSt(J, 'pAtk-' + r, t).add / 100 : 1; }      /* aCis Formulas: raceMul = 1 + (pAtk-<raca> - resist) / 100 */
@@ -613,7 +633,7 @@ wss.on('connection', ws => {
       if(r.erro){ envia(J, { t: 'inv', inv: J.pers.inv, erro: r.erro }); return; }
       Contas.grava(); let hp;
       if(r.cura && c.mapa !== 'masmorra' && !J.morto){ J.hp = Math.min(J.pmax, J.hp + Math.round(J.pmax * r.cura)); hp = J.hp; difunde(c, { t: 'cura', v: J.id, hp: J.hp }); }      /* PvP e cidade: a vida e do servidor */
-      if(r.revive){ const t2 = agora(); J.morto = false; J.cargas = 0; J.hp = Math.max(1, Math.round(J.pmax * r.revive)); J.imune = t2 + 2; hp = J.hp; difunde(c, { t: 'resp', id: J.id, x: r2(J.x), z: r2(J.z), hp: J.hp, pm: J.pmax, keep: 1 }); }      /* [pergaminho-res] levanta onde caiu */
+      if(r.revive){ const t2 = agora(); J.morto = false; J.cargas = 0; J.bL2 = null; J.hp = Math.max(1, Math.round(J.pmax * r.revive)); J.imune = t2 + 2; hp = J.hp; difunde(c, { t: 'resp', id: J.id, x: r2(J.x), z: r2(J.z), hp: J.hp, pm: J.pmax, keep: 1 }); }      /* [pergaminho-res] levanta onde caiu */
       envia(J, { t: 'usou', id: r.id, nome: r.nome, cura: r.cura, volta: r.volta ? 1 : 0, revive: r.revive ? 1 : 0, hp }); envia(J, { t: 'inv', inv: J.pers.inv });
     }
     else if(m.t === 'attr'){                                         /* distribuir pontos de atributo: o servidor valida e devolve o estado (prog) */
@@ -816,7 +836,7 @@ setInterval(() => {
   for(const c of todosCanais()){
     for(const J of c.jog.values()){
       const eP = estadoPk(J, t), kP = J.pers ? J.pers.karma | 0 : 0; if(eP !== J.stPk || kP !== J.kPk){ J.stPk = eP; J.kPk = kP; envia(J, { t: 'pkst', st: eP, karma: kP }); }      /* [pk] meu estado */
-      if(J.morto && !MAPAS[c.mapa].aberto && t - J.tMorte >= RESP_S){ const sp = posSpawn(c, J); J.x = sp.x; J.z = sp.z; J.hp = J.pmax; J.morto = false; J.cargas = 0; J.imune = t + 2; cpCheio(J); difunde(c, { t: 'resp', id: J.id, x: r2(J.x), z: r2(J.z), hp: J.hp }); }
+      if(J.morto && !MAPAS[c.mapa].aberto && t - J.tMorte >= RESP_S){ const sp = posSpawn(c, J); J.x = sp.x; J.z = sp.z; J.hp = J.pmax; J.morto = false; J.cargas = 0; J.bL2 = null; J.imune = t + 2; cpCheio(J); difunde(c, { t: 'resp', id: J.id, x: r2(J.x), z: r2(J.z), hp: J.hp }); }
       const d = J.duelo;
       if(d){
         const V = c.jog.get(d.com);

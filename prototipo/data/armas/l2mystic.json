@@ -442,7 +442,26 @@
         "niveis": [
           [7, 0]
         ],
-        "durBuff": 10800
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            7,
+            {
+              "pDef": [
+                "mul",
+                1.08
+              ],
+              "grupo": [
+                "set",
+                "pd_up"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ]
+        ]
       },
       "unlock": 7,
       "suporte": {
@@ -452,7 +471,21 @@
         "raio": 30.0,
         "dur": 1200,
         "atk": 0,
-        "def": 0.08,
+        "def": 0,
+        "st": {
+          "pDef": [
+            "mul",
+            1.08
+          ],
+          "grupo": [
+            "set",
+            "pd_up"
+          ],
+          "ordem": [
+            "set",
+            1.0
+          ]
+        },
         "fx": "wh_shield_ta"
       },
       "fx": "conjura",
@@ -492,7 +525,26 @@
         "niveis": [
           [7, 0]
         ],
-        "durBuff": 10800
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            7,
+            {
+              "pAtk": [
+                "mul",
+                1.08
+              ],
+              "grupo": [
+                "set",
+                "pa_up"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ]
+        ]
       },
       "unlock": 7,
       "suporte": {
@@ -501,8 +553,22 @@
         "alvo": "um",
         "raio": 30.0,
         "dur": 1200,
-        "atk": 0.08,
+        "atk": 0,
         "def": 0,
+        "st": {
+          "pAtk": [
+            "mul",
+            1.08
+          ],
+          "grupo": [
+            "set",
+            "pa_up"
+          ],
+          "ordem": [
+            "set",
+            1.0
+          ]
+        },
         "fx": "su_might_ta"
       },
       "fx": "conjura",

@@ -335,6 +335,14 @@
               "runSpd": [
                 "add",
                 40.0
+              ],
+              "grupo": [
+                "set",
+                "speed_up_special"
+              ],
+              "ordem": [
+                "set",
+                1.0
               ]
             }
           ]
@@ -353,6 +361,14 @@
           "runSpd": [
             "add",
             40.0
+          ],
+          "grupo": [
+            "set",
+            "speed_up_special"
+          ],
+          "ordem": [
+            "set",
+            1.0
           ]
         },
         "fx": "mo_dash_ta"
@@ -518,7 +534,18 @@
             {
               "pAtkSpd": [
                 "mul",
-                1.08
+                1.08,
+                [
+                  "BOW"
+                ]
+              ],
+              "grupo": [
+                "set",
+                "attack_speed_up_bow"
+              ],
+              "ordem": [
+                "set",
+                1.0
               ]
             }
           ],
@@ -527,7 +554,18 @@
             {
               "pAtkSpd": [
                 "mul",
-                1.12
+                1.12,
+                [
+                  "BOW"
+                ]
+              ],
+              "grupo": [
+                "set",
+                "attack_speed_up_bow"
+              ],
+              "ordem": [
+                "set",
+                2.0
               ]
             }
           ]
@@ -545,7 +583,18 @@
         "st": {
           "pAtkSpd": [
             "mul",
-            1.12
+            1.12,
+            [
+              "BOW"
+            ]
+          ],
+          "grupo": [
+            "set",
+            "attack_speed_up_bow"
+          ],
+          "ordem": [
+            "set",
+            2.0
           ]
         },
         "fx": "mo_rapid_shot_ta"
@@ -735,23 +784,14 @@
           [40, 0],
           [49, 0],
           [58, 0]
-        ],
-        "durBuff": 300
+        ]
       },
       "unlock": 40,
-      "suporte": {
-        "tipo": "buffl2",
-        "nome": "Hawk Eye",
-        "alvo": "eu",
-        "raio": 30.0,
-        "dur": 300,
-        "atk": 0,
-        "def": 0,
-        "fx": "mo_dash_ta"
-      },
+      "pronta": false,
+      "motivo": "BUFF",
       "fx": "conjura",
-      "cores": "cura",
-      "som": "au_buff",
+      "cores": "aura",
+      "som": "au_mag",
       "desc": "Hawk Eye",
       "fxl2": {
         "ca": [

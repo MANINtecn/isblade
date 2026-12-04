@@ -335,6 +335,14 @@
               "runSpd": [
                 "add",
                 40.0
+              ],
+              "grupo": [
+                "set",
+                "speed_up_special"
+              ],
+              "ordem": [
+                "set",
+                1.0
               ]
             }
           ]
@@ -353,6 +361,14 @@
           "runSpd": [
             "add",
             40.0
+          ],
+          "grupo": [
+            "set",
+            "speed_up_special"
+          ],
+          "ordem": [
+            "set",
+            1.0
           ]
         },
         "fx": "mo_dash_ta"
@@ -517,7 +533,18 @@
             {
               "pAtkSpd": [
                 "mul",
-                1.08
+                1.08,
+                [
+                  "BOW"
+                ]
+              ],
+              "grupo": [
+                "set",
+                "attack_speed_up_bow"
+              ],
+              "ordem": [
+                "set",
+                1.0
               ]
             }
           ]
@@ -535,7 +562,18 @@
         "st": {
           "pAtkSpd": [
             "mul",
-            1.08
+            1.08,
+            [
+              "BOW"
+            ]
+          ],
+          "grupo": [
+            "set",
+            "attack_speed_up_bow"
+          ],
+          "ordem": [
+            "set",
+            1.0
           ]
         },
         "fx": "mo_rapid_shot_ta"

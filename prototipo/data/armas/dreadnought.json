@@ -282,7 +282,26 @@
         "niveis": [
           [20, 0]
         ],
-        "durBuff": 60
+        "durBuff": 60,
+        "stNiveis": [
+          [
+            20,
+            {
+              "pAtk": [
+                "mul",
+                1.2
+              ],
+              "grupo": [
+                "set",
+                "pa_up_special"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ]
+        ]
       },
       "unlock": 20,
       "suporte": {
@@ -291,12 +310,26 @@
         "alvo": "eu",
         "raio": 30.0,
         "dur": 60,
-        "atk": 0.2,
+        "atk": 0,
         "def": 0,
+        "st": {
+          "pAtk": [
+            "mul",
+            1.2
+          ],
+          "grupo": [
+            "set",
+            "pa_up_special"
+          ],
+          "ordem": [
+            "set",
+            1.0
+          ]
+        },
         "fx": "mo_war_cry_ta"
       },
       "fx": "conjura",
-      "cores": "cura",
+      "cores": "aura",
       "som": "au_buff",
       "desc": "War Cry",
       "fxl2": {
@@ -614,6 +647,14 @@
               "pAtk-insects": [
                 "add",
                 20.0
+              ],
+              "grupo": [
+                "set",
+                "detect_weakness"
+              ],
+              "ordem": [
+                "set",
+                1.0
               ]
             }
           ]
@@ -632,6 +673,14 @@
           "pAtk-insects": [
             "add",
             20.0
+          ],
+          "grupo": [
+            "set",
+            "detect_weakness"
+          ],
+          "ordem": [
+            "set",
+            1.0
           ]
         },
         "fx": "mo_war_cry_ta"
@@ -958,6 +1007,14 @@
               "pAtk-animals": [
                 "add",
                 20.0
+              ],
+              "grupo": [
+                "set",
+                "detect_weakness"
+              ],
+              "ordem": [
+                "set",
+                1.0
               ]
             }
           ]
@@ -976,6 +1033,14 @@
           "pAtk-animals": [
             "add",
             20.0
+          ],
+          "grupo": [
+            "set",
+            "detect_weakness"
+          ],
+          "ordem": [
+            "set",
+            1.0
           ]
         },
         "fx": "mo_war_cry_ta"
@@ -1023,14 +1088,184 @@
         ],
         "armas": [
           "POLE"
+        ],
+        "durBuff": 120,
+        "stNiveis": [
+          [
+            40,
+            {
+              "cAtk": [
+                "mul",
+                1.1,
+                [
+                  "POLE"
+                ]
+              ],
+              "accCombat": [
+                "add",
+                2.0,
+                [
+                  "POLE"
+                ]
+              ],
+              "grupo": [
+                "set",
+                "pole_buff"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            49,
+            {
+              "cAtk": [
+                "mul",
+                1.15,
+                [
+                  "POLE"
+                ]
+              ],
+              "accCombat": [
+                "add",
+                3.0,
+                [
+                  "POLE"
+                ]
+              ],
+              "grupo": [
+                "set",
+                "pole_buff"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            58,
+            {
+              "cAtk": [
+                "mul",
+                1.2,
+                [
+                  "POLE"
+                ]
+              ],
+              "accCombat": [
+                "add",
+                4.0,
+                [
+                  "POLE"
+                ]
+              ],
+              "grupo": [
+                "set",
+                "pole_buff"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            66,
+            {
+              "cAtk": [
+                "mul",
+                1.25,
+                [
+                  "POLE"
+                ]
+              ],
+              "accCombat": [
+                "add",
+                5.0,
+                [
+                  "POLE"
+                ]
+              ],
+              "grupo": [
+                "set",
+                "pole_buff"
+              ],
+              "ordem": [
+                "set",
+                4.0
+              ]
+            }
+          ],
+          [
+            74,
+            {
+              "cAtk": [
+                "mul",
+                1.3,
+                [
+                  "POLE"
+                ]
+              ],
+              "accCombat": [
+                "add",
+                6.0,
+                [
+                  "POLE"
+                ]
+              ],
+              "grupo": [
+                "set",
+                "pole_buff"
+              ],
+              "ordem": [
+                "set",
+                5.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 40,
-      "pronta": false,
-      "motivo": "BUFF",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Focus Attack",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 120,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "cAtk": [
+            "mul",
+            1.3,
+            [
+              "POLE"
+            ]
+          ],
+          "accCombat": [
+            "add",
+            6.0,
+            [
+              "POLE"
+            ]
+          ],
+          "grupo": [
+            "set",
+            "pole_buff"
+          ],
+          "ordem": [
+            "set",
+            5.0
+          ]
+        },
+        "fx": "at_fatal_strike_ta"
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Focus Attack",
       "fxl2": {
         "ca": [
@@ -1174,6 +1409,14 @@
               "pAtk-plants": [
                 "add",
                 30.0
+              ],
+              "grupo": [
+                "set",
+                "detect_weakness"
+              ],
+              "ordem": [
+                "set",
+                1.0
               ]
             }
           ]
@@ -1192,6 +1435,14 @@
           "pAtk-plants": [
             "add",
             30.0
+          ],
+          "grupo": [
+            "set",
+            "detect_weakness"
+          ],
+          "ordem": [
+            "set",
+            1.0
           ]
         },
         "fx": "mo_war_cry_ta"
@@ -1246,6 +1497,14 @@
               "pAtkSpd": [
                 "mul",
                 1.05
+              ],
+              "grupo": [
+                "set",
+                "thrill_fight"
+              ],
+              "ordem": [
+                "set",
+                1.0
               ]
             }
           ],
@@ -1259,6 +1518,14 @@
               "pAtkSpd": [
                 "mul",
                 1.1
+              ],
+              "grupo": [
+                "set",
+                "thrill_fight"
+              ],
+              "ordem": [
+                "set",
+                2.0
               ]
             }
           ]
@@ -1281,6 +1548,14 @@
           "pAtkSpd": [
             "mul",
             1.1
+          ],
+          "grupo": [
+            "set",
+            "thrill_fight"
+          ],
+          "ordem": [
+            "set",
+            2.0
           ]
         },
         "fx": "mo_dash_ta"
@@ -1330,6 +1605,14 @@
               "pAtk-monsters": [
                 "add",
                 20.0
+              ],
+              "grupo": [
+                "set",
+                "detect_weakness"
+              ],
+              "ordem": [
+                "set",
+                1.0
               ]
             }
           ]
@@ -1348,6 +1631,14 @@
           "pAtk-monsters": [
             "add",
             20.0
+          ],
+          "grupo": [
+            "set",
+            "detect_weakness"
+          ],
+          "ordem": [
+            "set",
+            1.0
           ]
         },
         "fx": "mo_war_cry_ta"
@@ -1493,6 +1784,14 @@
               "pAtk-dragons": [
                 "add",
                 20.0
+              ],
+              "grupo": [
+                "set",
+                "detect_weakness"
+              ],
+              "ordem": [
+                "set",
+                1.0
               ]
             }
           ]
@@ -1511,6 +1810,14 @@
           "pAtk-dragons": [
             "add",
             20.0
+          ],
+          "grupo": [
+            "set",
+            "detect_weakness"
+          ],
+          "ordem": [
+            "set",
+            1.0
           ]
         },
         "fx": "mo_war_cry_ta"
@@ -1671,6 +1978,14 @@
               "pAtk-animals": [
                 "add",
                 40.0
+              ],
+              "grupo": [
+                "set",
+                "detect_weakness"
+              ],
+              "ordem": [
+                "set",
+                2.0
               ]
             }
           ]
@@ -1697,6 +2012,14 @@
           "pAtk-animals": [
             "add",
             40.0
+          ],
+          "grupo": [
+            "set",
+            "detect_weakness"
+          ],
+          "ordem": [
+            "set",
+            2.0
           ]
         },
         "fx": "mo_dash_ta"
@@ -1898,6 +2221,14 @@
               "pAtk-giants": [
                 "add",
                 40.0
+              ],
+              "grupo": [
+                "set",
+                "detect_weakness"
+              ],
+              "ordem": [
+                "set",
+                2.0
               ]
             }
           ]
@@ -1924,6 +2255,14 @@
           "pAtk-giants": [
             "add",
             40.0
+          ],
+          "grupo": [
+            "set",
+            "detect_weakness"
+          ],
+          "ordem": [
+            "set",
+            2.0
           ]
         },
         "fx": "mo_dash_ta"

@@ -809,7 +809,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/sons_l2.js?v=2"></script>
 <script src="js/ceu_l2.js?v=6"></script>
 <script src="js/agua_l2.js?v=1"></script>
-<script src="js/status.js?v=33"></script>
+<script src="js/status.js?v=34"></script>
 <script src="js/l2_teleport.js?v=2"></script>
 <script src="js/l2_npcs.js?v=14"></script>
 <script src="js/dion_npcs.js?v=6"></script>
@@ -1290,7 +1290,7 @@ window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 
 import { Guardiao } from './js/guardiao.js?v=49';
-import { Net } from './js/net.js?v=71';
+import { Net } from './js/net.js?v=72';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -1309,7 +1309,7 @@ function ckSet(k,v){try{localStorage.setItem(ck(k),v);}catch(_){}}
 
 /* <<< CLAUDE [guardiao] */
 
-import { MuHud } from './js/mu_hud.js?v=50';
+import { MuHud } from './js/mu_hud.js?v=51';
 
 
 
@@ -9518,7 +9518,17 @@ function castSkill(i){
 function supChao(x,z,y){try{return getGroundHeight(x,z,y);}catch(_){return 0;}}
 /* >>> CLAUDE [clerigo] fase 2 (10/11/2026): Escudo Astral, Purificacao, Prece. O servidor decide e avisa todos (sup); aqui: efeito e o que vale no PvE (o dano dos mobs e calculado aqui) */
 var SUP={escudo:null,ccAte:0,preceAte:0,atk:0,def:0,bL2:{}};
-function bStL2(stat){var mul=1,add=0,b=SUP.bL2,now=performance.now()/1000;if(b)for(var k in b){if(b[k].ate<=now){delete b[k];continue;}var v=b[k].st[stat];if(!v)continue;if(v[0]==='mul')mul*=v[1];else add+=v[1];}return {mul:mul,add:add};}
+function bStL2(stat){var mul=1,add=0,b=SUP.bL2,now=performance.now()/1000,arma;if(b)for(var k in b){if(b[k].ate<=now){delete b[k];buffsHud();continue;}var v=b[k].st[stat];if(!v)continue;if(v[2]){if(arma===undefined)arma=armaTipoL2();if(v[2].indexOf(arma)<0)continue;}/* <using kind> do aCis (Rapid Shot so com arco) */if(v[0]==='mul')mul*=v[1];else add+=v[1];}return {mul:mul,add:add};}
+window.natComBuffL2=function(n){/* [buffs 05/12] janela de status (Alt+T) com os buffs, como no L2: mul primeiro, depois add (mesma conta do servidor, comBuffs) */
+  var b=SUP.bL2,now=performance.now()/1000,arma,M={pAtk:'pa',pDef:'pd',mAtk:'ma',mDef:'md',accCombat:'acc',rEvas:'eva',pAtkSpd:'spd',runSpd:'run',mAtkSpd:'cast'},ops=[];
+  if(b)for(var k in b){if(b[k].ate<=now)continue;var st=b[k].st;for(var x in st){var v=st[x];if(!(x in M)&&x!=='rCrit')continue;if(v[2]){if(arma===undefined)arma=armaTipoL2();if(v[2].indexOf(arma)<0)continue;}ops.push([x,v[0],v[1]]);}}
+  if(!ops.length)return n;var o={};for(var q in n)o[q]=n[q];
+  ops.forEach(function(p){if(p[1]==='mul'&&M[p[0]]&&o[M[p[0]]]!=null)o[M[p[0]]]=o[M[p[0]]]*p[2];});
+  ops.forEach(function(p){if(p[1]!=='add')return;if(p[0]==='rCrit'){if(o.crj!=null)o.crj+=p[2];}else if(M[p[0]]&&o[M[p[0]]]!=null)o[M[p[0]]]+=p[2];});
+  return o;};
+function paradoL2(){var b=SUP.bL2,now=performance.now()/1000;if(b)for(var k in b)if(b[k].ate>now&&b[k].st.parado)return true;return false;}/* [buffs 05/12] Ultimate Defense / Invocation: nao anda (ImobileBuff do aCis) */
+function buffFimRecebido(m){var b=SUP.bL2;if(b)for(var k in b)if(b[k].st.quebraDano)delete b[k];buffsHud();}
+function buffsHud(){try{if(window.L2Hud&&L2Hud.buffs)L2Hud.buffs(SUP.bL2);}catch(_){}}
 function corridaL2(){var r=bStL2('runSpd');return r.mul*(1+r.add/120);}/* Sonic Move/Dash/Wind Walk: +runSpd do aCis sobre ~120 de base */function velGolpeL2(){return bStL2('pAtkSpd').mul;}/* Haste, Duelist Spirit */window.__sup=function(){return SUP;};window.__alvoSup=function(sk){return alvoSuporte(sk);};/* depuracao dos testes */
 function posDe(id){if(window.Net&&id===Net.id)return {x:S.px,y:supChao(S.px,S.pz,S.py),z:S.pz};var o=window.Net&&Net.alvos().filter(function(q){return q.id===id;})[0];return o?{x:o.x,y:supChao(o.x,o.z),z:o.z}:null;}
 function alvoSuporte(sk){/* aliado na mira: o outro jogador mais alinhado com a frente, dentro do alcance; 0 = o proprio clerigo (o servidor confere) */
@@ -9535,7 +9545,7 @@ function suporteRecebe(m){try{
   }else if(m.k==='carga'){/* [humanos 04/12] Sonic Focus: efeito nativo no lutador (a carga vem na mensagem 'cargas') */
     try{var qc=posDe(m.de);if(qc&&m.fx&&window.L2FX&&L2FX.tem(m.fx))L2FX.toca(m.fx,{x:qc.x,y:(window.fxChao?fxChao(qc.x,qc.z):0)+1,z:qc.z});}catch(_){}
   }else if(m.k==='buffl2'){/* [classes-l2] buff do L2 (Bishop): soma com os ativos; visual curto de luz em quem recebeu */
-    var Lb=m.l||[];if(window.Net&&Lb.indexOf(Net.id)>=0&&m.st){SUP.bL2=SUP.bL2||{};SUP.bL2[m.n||'buff']={st:m.st,ate:now+(m.dur||1200)};if(!(m.atk||m.def))floatText((m.n||'BUFF').toUpperCase(),'#ffe9a8',22,'p');}/* [humanos 04/12] stats do aCis (corrida, vel. de ataque) */
+    var Lb=m.l||[];if(window.Net&&Lb.indexOf(Net.id)>=0&&m.st){SUP.bL2=SUP.bL2||{};SUP.bL2[m.g||m.n||'buff']={st:m.st,ate:now+(m.dur||1200),dur:m.dur||1200,n:m.n||'',id:m.id||0};buffsHud();if(!(m.atk||m.def))floatText((m.n||'BUFF').toUpperCase(),'#ffe9a8',22,'p');}/* [humanos 04/12] stats do aCis (corrida, vel. de ataque) */
     if(window.Net&&Lb.indexOf(Net.id)>=0&&(m.atk||m.def)){var on=(SUP.preceAte||0)>now;SUP.atk=Math.max(on?SUP.atk||0:0,m.atk||0);SUP.def=Math.max(on?SUP.def||0:0,m.def||0);SUP.preceAte=Math.max(on?SUP.preceAte:0,now+(m.dur||1200));floatText((m.n||'BUFF').toUpperCase(),'#ffe9a8',22,'p');}
     try{Lb.forEach(function(id){var q=posDe(id);if(!q)return;if(m.fx&&window.L2FX&&L2FX.tem(m.fx))L2FX.toca(m.fx,{x:q.x,y:(window.fxChao?fxChao(q.x,q.z):0)+1,z:q.z});else if(window.ElementalFX)ElementalFX.cura(q.x,q.z,false);});}catch(_){}
   }else if(m.k==='prece'){
@@ -13179,7 +13189,7 @@ function cargasHud(){var el=document.getElementById('cargasL2');var tem=SK.some(
   var n=S.cargas|0,mx=Math.max(n,S.cargasMax||0,1),h='';SK.forEach(function(s){if(s&&s.l2&&s.l2.ganha&&(s.unlock||0)<=(S.lvl||1))mx=Math.max(mx,maxCargasL2(s.l2));});for(var i=0;i<mx;i++)h+='<i style="width:11px;height:11px;transform:rotate(45deg);border:1px solid #ffcf7a;background:'+(i<n?'radial-gradient(#fff6d8,#ffb43a 60%,#c2580e)':'rgba(0,0,0,.35)')+';box-shadow:'+(i<n?'0 0 8px #ffb43a':'none')+'"></i>';
   el.innerHTML=h;el.style.display='flex';}
 function cargasRecebidas(m){S.cargas=m.n|0;if(m.max)S.cargasMax=m.max;cargasHud();}
-function skFalhaRecebida(m){if(SK[m.i|0])S.cd[m.i|0]=0;floatText(m.m==='arma'?'Arma errada para essa skill':(m.m==='cheia'?'Cargas no máximo':'Cargas insuficientes'),'#ffb27a',16,'p');}
+function skFalhaRecebida(m){if(SK[m.i|0])S.cd[m.i|0]=0;floatText(m.m==='arma'?'Arma errada para essa skill':m.m==='buffforte'?'Já há um buff mais forte desse tipo':(m.m==='cheia'?'Cargas no máximo':'Cargas insuficientes'),'#ffb27a',16,'p');}
 function ssRecebido(m){if(!m||!m.id)return;var tinha=CONSUM[m.id]|0;if(m.n>0)CONSUM[m.id]=m.n;else{delete CONSUM[m.id];if(tinha){try{Chat.sistema('Seus '+(window.Loja?Loja.nome(m.id):m.id)+' acabaram.');}catch(_){}}}try{Loja.atualiza();}catch(_){}}
 function curaDoServidor(hp,m){if(typeof hp==='number'){S.php=hp;renderHud();if(m&&m.de&&(m.q|0)>0)floatText('+'+(m.q|0),'#7dff9a',22,'p');}}/* [clerigo] cura de outro jogador mostra o valor */
 function dropRecebido(m){if(m&&(m.adena>0||(m.itens&&m.itens.length)))try{Expedicao.ev('drop');}catch(_){}/* [pagina-unica] */
@@ -16185,7 +16195,7 @@ function frame2(dt,T){
     /* [corrida] segurou Shift: corre se ha estamina, nao esta guardando nem usando skill; so volta a correr soltando e apertando de novo */
     var segurando=S.shiftDown&&(performance.now()-S.shiftT)>=SPRINT_HOLD*1000;
     if(S.dashT>0)S.dashT-=dt;if(segurando&&!S.guard&&!an0&&S.st>(S.sprint?0:SPRINT_MIN)){if(!S.sprint){S.dashT=DASH_T;dashInicio();}S.sprint=true;S.st=Math.max(0,S.st-SPRINT_DRAIN*dt);S.stDelay=Math.max(S.stDelay,.5);if(S.st<=0){S.shiftDown=false;S.sprint=false;}}else S.sprint=false;
-    var spd=(S.guard?3.0:RUN*corridaL2())*penCorrida()*mv.m*(an0?MOVE_CAST:1)*(S.sprint?SPRINT_MULT+(S.dashT>0?DASH_BURST*S.dashT/DASH_T:0):1)*(window._adminSpeedMult||1);try{dashVisual(dt);}catch(_){}
+    var spd=(paradoL2()?0:1)*(S.guard?3.0:RUN*corridaL2())*penCorrida()*mv.m*(an0?MOVE_CAST:1)*(S.sprint?SPRINT_MULT+(S.dashT>0?DASH_BURST*S.dashT/DASH_T:0):1)*(window._adminSpeedMult||1);try{dashVisual(dt);}catch(_){}
 
 
 
@@ -18545,7 +18555,7 @@ Net.init({
   getY:function(){return S.py||0;},alturaRemota:function(y){return y;},chaoRemoto:function(x,z){return getGroundHeight(x,z);},/* [pagina-unica] outros jogadores no relevo do mundo */
   ms:mobSrvSnap,mfxr:mobSrvFxRes,mdmg:mobSrvDano,mtiro:mobSrvTiro,mtele:mobSrvTele,/* [chefes-marcados] *//* [mob3d-cidade] mobs do servidor no campo */
   armaRemota:function(rig,b){try{ArmaGrau.aplica(rig,b?baseOf(b):null,attachL2Item);}catch(_){}},/* [graus] arma do grau nos outros jogadores */
-  inv:invDoServidor,drop:dropRecebido,usou:usouRecebido,curaSrv:curaDoServidor,enc:encRecebido,ss:ssRecebido,cargas:cargasRecebidas,skfalha:skFalhaRecebida,arm:function(m){try{Loja.armazem(m);}catch(_){}},/* [inventario-servidor] */
+  inv:invDoServidor,drop:dropRecebido,usou:usouRecebido,curaSrv:curaDoServidor,enc:encRecebido,ss:ssRecebido,cargas:cargasRecebidas,skfalha:skFalhaRecebida,bfim:buffFimRecebido,arm:function(m){try{Loja.armazem(m);}catch(_){}},/* [inventario-servidor] */
   THREE:THREE,scene:scene,camera:function(){return camera;},getS:function(){return S;},getVrm:function(){return vrm;},getWPN:function(){return WPN;},
   nome:function(){return localStorage.getItem('isblade.player_name')||'Heroi';},tipo:function(){return localStorage.getItem('isblade.char_type')||'fighter';},
   loadL2:function(url,cb){loadL2Player(url,{blade:0xdfe8ff,emis:0x3a5fb0,glow:0x5aa9ff,guard:0x8b7bff},cb);},
@@ -18558,7 +18568,7 @@ Net.init({
     if(S.php<=0&&!S.pdead){S.pdead=true;S.pdT=0;S.anim=null;S.buf=null;S.guard=false;SFX.play('playerDie');try{Voz.tocar('death');}catch(_){}banner('VOCE CAIU','Reaparece em instantes...','#ff4d6d');if(clipsOn())playClip(vrm,'death',{once:true,speed:.9,fade:.1,hold:99});try{if(document.exitPointerLock)document.exitPointerLock();}catch(_){}}
     renderHud();
   },
-  meResp:function(x,z,ratio,keep){
+  meResp:function(x,z,ratio,keep){SUP.bL2={};buffsHud();/* [buffs 05/12] morreu = perde os buffs (L2) */
     S.php=Math.max(1,Math.round(S.pmax*ratio));if(!keep){S.px=x;S.pz=z;if(x>800&&x<2250&&window.MapaVivo&&MapaVivo.on){var _spd=MapaVivo.spawn('dion');if(_spd){S.py=_spd[2];S.vx=0;S.vz=0;}}}/* [dion] reaparece na praca de Dion com a altura certa */S.pdead=false;S.stun=0;S.anim=null;S.rollT=-1;S.guard=false;S.buf=null;flip.rotation.x=0;flip.position.y=1.1;if(vrm&&vrm.drv)vrm.drv.hold=0;renderHud();
   },
   onEntrou:function(m){if(m.mapa==='pvp'){S.px=m.eu.x;S.pz=m.eu.z;S.face=m.eu.f;S.vx=0;S.vz=0;S.anim=null;S.pdead=false;S.php=S.pmax;renderHud();}}

@@ -352,7 +352,43 @@
           [7, 0],
           [25, 0]
         ],
-        "durBuff": 10800
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            7,
+            {
+              "pDef": [
+                "mul",
+                1.08
+              ],
+              "grupo": [
+                "set",
+                "pd_up"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            25,
+            {
+              "pDef": [
+                "mul",
+                1.12
+              ],
+              "grupo": [
+                "set",
+                "pd_up"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ]
+        ]
       },
       "unlock": 7,
       "suporte": {
@@ -362,11 +398,25 @@
         "raio": 30.0,
         "dur": 1200,
         "atk": 0,
-        "def": 0.12,
+        "def": 0,
+        "st": {
+          "pDef": [
+            "mul",
+            1.12
+          ],
+          "grupo": [
+            "set",
+            "pd_up"
+          ],
+          "ordem": [
+            "set",
+            2.0
+          ]
+        },
         "fx": "wh_shield_ta"
       },
       "fx": "conjura",
-      "cores": "cura",
+      "cores": "aura",
       "som": "au_buff",
       "desc": "Aumenta a P. Def por um tempo. Aqui: o aliado da mira (ate 12 m) ou voce.",
       "fxl2": {
@@ -403,7 +453,43 @@
           [7, 0],
           [20, 0]
         ],
-        "durBuff": 10800
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            7,
+            {
+              "pAtk": [
+                "mul",
+                1.08
+              ],
+              "grupo": [
+                "set",
+                "pa_up"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            20,
+            {
+              "pAtk": [
+                "mul",
+                1.12
+              ],
+              "grupo": [
+                "set",
+                "pa_up"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ]
+        ]
       },
       "unlock": 7,
       "suporte": {
@@ -412,12 +498,26 @@
         "alvo": "um",
         "raio": 30.0,
         "dur": 1200,
-        "atk": 0.12,
+        "atk": 0,
         "def": 0,
+        "st": {
+          "pAtk": [
+            "mul",
+            1.12
+          ],
+          "grupo": [
+            "set",
+            "pa_up"
+          ],
+          "ordem": [
+            "set",
+            2.0
+          ]
+        },
         "fx": "su_might_ta"
       },
       "fx": "conjura",
-      "cores": "cura",
+      "cores": "aura",
       "som": "au_buff",
       "desc": "Aumenta o P. Atk por um tempo. Aqui: o aliado da mira (ate 12 m) ou voce.",
       "fxl2": {
@@ -1004,6 +1104,14 @@
               "runSpd": [
                 "add",
                 20.0
+              ],
+              "grupo": [
+                "set",
+                "speed_up"
+              ],
+              "ordem": [
+                "set",
+                1.0
               ]
             }
           ],
@@ -1013,6 +1121,14 @@
               "runSpd": [
                 "add",
                 33.0
+              ],
+              "grupo": [
+                "set",
+                "speed_up"
+              ],
+              "ordem": [
+                "set",
+                2.0
               ]
             }
           ]
@@ -1031,6 +1147,14 @@
           "runSpd": [
             "add",
             33.0
+          ],
+          "grupo": [
+            "set",
+            "speed_up"
+          ],
+          "ordem": [
+            "set",
+            2.0
           ]
         }
       },
@@ -1373,6 +1497,26 @@
           [
             35,
             {
+              "mAtk": [
+                "mul",
+                1.1
+              ],
+              "pAtk": [
+                "mul",
+                1.05
+              ],
+              "mDef": [
+                "mul",
+                0.9
+              ],
+              "pDef": [
+                "mul",
+                0.95
+              ],
+              "mAtkSpd": [
+                "mul",
+                1.05
+              ],
               "pAtkSpd": [
                 "mul",
                 1.05
@@ -1380,6 +1524,18 @@
               "runSpd": [
                 "add",
                 5.0
+              ],
+              "rEvas": [
+                "add",
+                -2.0
+              ],
+              "grupo": [
+                "set",
+                "berserker"
+              ],
+              "ordem": [
+                "set",
+                1.0
               ]
             }
           ]
@@ -1392,9 +1548,29 @@
         "alvo": "grupo",
         "raio": 30.0,
         "dur": 1200,
-        "atk": 0.1,
-        "def": -0.05,
+        "atk": 0,
+        "def": 0,
         "st": {
+          "mAtk": [
+            "mul",
+            1.1
+          ],
+          "pAtk": [
+            "mul",
+            1.05
+          ],
+          "mDef": [
+            "mul",
+            0.9
+          ],
+          "pDef": [
+            "mul",
+            0.95
+          ],
+          "mAtkSpd": [
+            "mul",
+            1.05
+          ],
           "pAtkSpd": [
             "mul",
             1.05
@@ -1402,6 +1578,18 @@
           "runSpd": [
             "add",
             5.0
+          ],
+          "rEvas": [
+            "add",
+            -2.0
+          ],
+          "grupo": [
+            "set",
+            "berserker"
+          ],
+          "ordem": [
+            "set",
+            1.0
           ]
         },
         "fx": "bl_berserker_spirit_ta"

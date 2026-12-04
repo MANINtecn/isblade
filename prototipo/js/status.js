@@ -76,7 +76,7 @@
 
   function render(){
     if(!el || !P) return;
-    var s = S(), n = s.nat || {}, at = n.atr || {}, c = (P.classes || {})[s.classe] || {};
+    var s = S(), n = (typeof window.natComBuffL2 === 'function' ? window.natComBuffL2(s.nat || {}) : s.nat) || {}, at = n.atr || {}, c = (P.classes || {})[s.classe] || {};
     var nome = s.nome || (function(){ try { return localStorage.getItem('isblade.player_name'); } catch(e){ return ''; } })() || 'Ikarus';
     var hp = Math.max(0, Math.round(s.php !== undefined ? s.php : (s.pmax || 0))), hpM = Math.round(s.pmax || n.hp || 0);
     var mpM = s.mpMax || n.mp || 0, mp = Math.max(0, Math.round(s.mp !== undefined ? s.mp : mpM));

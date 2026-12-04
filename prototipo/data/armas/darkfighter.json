@@ -282,7 +282,26 @@
         "niveis": [
           [5, 0]
         ],
-        "durBuff": 1200
+        "durBuff": 1200,
+        "stNiveis": [
+          [
+            5,
+            {
+              "pDef": [
+                "mul",
+                1.08
+              ],
+              "grupo": [
+                "set",
+                "pd_up"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ]
+        ]
       },
       "unlock": 5,
       "suporte": {
@@ -292,11 +311,25 @@
         "raio": 30.0,
         "dur": 1200,
         "atk": 0,
-        "def": 0.08,
+        "def": 0,
+        "st": {
+          "pDef": [
+            "mul",
+            1.08
+          ],
+          "grupo": [
+            "set",
+            "pd_up"
+          ],
+          "ordem": [
+            "set",
+            1.0
+          ]
+        },
         "fx": "mo_war_cry_ta"
       },
       "fx": "conjura",
-      "cores": "cura",
+      "cores": "aura",
       "som": "au_buff",
       "desc": "Aumenta a P. Def por um tempo. Aqui: em voce.",
       "fxl2": {
@@ -332,7 +365,26 @@
         "niveis": [
           [10, 0]
         ],
-        "durBuff": 1200
+        "durBuff": 1200,
+        "stNiveis": [
+          [
+            10,
+            {
+              "pAtk": [
+                "mul",
+                1.08
+              ],
+              "grupo": [
+                "set",
+                "pa_up"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ]
+        ]
       },
       "unlock": 10,
       "suporte": {
@@ -341,12 +393,26 @@
         "alvo": "eu",
         "raio": 30.0,
         "dur": 1200,
-        "atk": 0.08,
+        "atk": 0,
         "def": 0,
+        "st": {
+          "pAtk": [
+            "mul",
+            1.08
+          ],
+          "grupo": [
+            "set",
+            "pa_up"
+          ],
+          "ordem": [
+            "set",
+            1.0
+          ]
+        },
         "fx": "mo_war_cry_ta"
       },
       "fx": "conjura",
-      "cores": "cura",
+      "cores": "aura",
       "som": "au_buff",
       "desc": "Aumenta o P. Atk por um tempo. Aqui: em voce.",
       "fxl2": {

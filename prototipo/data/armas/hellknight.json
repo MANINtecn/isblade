@@ -433,7 +433,72 @@
           [40, 0],
           [58, 0]
         ],
-        "durBuff": 300
+        "durBuff": 300,
+        "stNiveis": [
+          [
+            20,
+            {
+              "pDef": [
+                "mul",
+                1.07
+              ],
+              "rEvas": [
+                "add",
+                -2.0
+              ],
+              "grupo": [
+                "set",
+                "majesty"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            40,
+            {
+              "pDef": [
+                "mul",
+                1.11
+              ],
+              "rEvas": [
+                "add",
+                -4.0
+              ],
+              "grupo": [
+                "set",
+                "majesty"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            58,
+            {
+              "pDef": [
+                "mul",
+                1.15
+              ],
+              "rEvas": [
+                "add",
+                -6.0
+              ],
+              "grupo": [
+                "set",
+                "majesty"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ]
+        ]
       },
       "unlock": 20,
       "suporte": {
@@ -443,11 +508,29 @@
         "raio": 30.0,
         "dur": 300,
         "atk": 0,
-        "def": 0.15,
+        "def": 0,
+        "st": {
+          "pDef": [
+            "mul",
+            1.15
+          ],
+          "rEvas": [
+            "add",
+            -6.0
+          ],
+          "grupo": [
+            "set",
+            "majesty"
+          ],
+          "ordem": [
+            "set",
+            3.0
+          ]
+        },
         "fx": "mo_majesty_ta"
       },
       "fx": "conjura",
-      "cores": "cura",
+      "cores": "aura",
       "som": "au_buff",
       "desc": "Aumenta a P. Def por um tempo, mas diminui a Evasao. Aqui: em voce.",
       "fxl2": {
@@ -583,7 +666,59 @@
           [20, 0],
           [46, 0]
         ],
-        "durBuff": 30
+        "durBuff": 30,
+        "stNiveis": [
+          [
+            20,
+            {
+              "parado": [
+                "set",
+                1
+              ],
+              "pDef": [
+                "add",
+                1800.0
+              ],
+              "mDef": [
+                "add",
+                1350.0
+              ],
+              "grupo": [
+                "set",
+                "pd_up_special"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            46,
+            {
+              "parado": [
+                "set",
+                1
+              ],
+              "pDef": [
+                "add",
+                3600.0
+              ],
+              "mDef": [
+                "add",
+                2700.0
+              ],
+              "grupo": [
+                "set",
+                "pd_up_special"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ]
+        ]
       },
       "unlock": 20,
       "suporte": {
@@ -593,11 +728,33 @@
         "raio": 30.0,
         "dur": 30,
         "atk": 0,
-        "def": 8.0,
+        "def": 0,
+        "st": {
+          "parado": [
+            "set",
+            1
+          ],
+          "pDef": [
+            "add",
+            3600.0
+          ],
+          "mDef": [
+            "add",
+            2700.0
+          ],
+          "grupo": [
+            "set",
+            "pd_up_special"
+          ],
+          "ordem": [
+            "set",
+            2.0
+          ]
+        },
         "fx": "mo_ultimate_defence_ca"
       },
       "fx": "conjura",
-      "cores": "cura",
+      "cores": "aura",
       "som": "au_buff",
       "desc": "Aumenta na hora a P. Def, a M. Def e a resistencia a remocao de buffs. Voce nao pode se mover enquanto durar. Aqui: em voce.",
       "fxl2": {
@@ -1046,7 +1203,60 @@
           [49, 0],
           [55, 0]
         ],
-        "durBuff": 1200
+        "durBuff": 1200,
+        "stNiveis": [
+          [
+            43,
+            {
+              "mDef": [
+                "mul",
+                1.15
+              ],
+              "grupo": [
+                "set",
+                "md_up"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            49,
+            {
+              "mDef": [
+                "mul",
+                1.23
+              ],
+              "grupo": [
+                "set",
+                "md_up"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            55,
+            {
+              "mDef": [
+                "mul",
+                1.3
+              ],
+              "grupo": [
+                "set",
+                "md_up"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ]
+        ]
       },
       "unlock": 43,
       "suporte": {
@@ -1056,11 +1266,25 @@
         "raio": 30.0,
         "dur": 1200,
         "atk": 0,
-        "def": 0.3,
+        "def": 0,
+        "st": {
+          "mDef": [
+            "mul",
+            1.3
+          ],
+          "grupo": [
+            "set",
+            "md_up"
+          ],
+          "ordem": [
+            "set",
+            3.0
+          ]
+        },
         "fx": "mo_iron_will_ta"
       },
       "fx": "conjura",
-      "cores": "cura",
+      "cores": "aura",
       "som": "au_buff",
       "desc": "Iron Will",
       "fxl2": {

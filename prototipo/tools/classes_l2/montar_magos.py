@@ -28,16 +28,35 @@ def bonus(sk, stat, nivel):      # buff do L2: <mul stat="pDef" val="1.15"/> ou 
     v = m.group(1)
     if v.startswith('#'): L = sk['tab'].get(v[1:]); v = L[min(nivel, len(L)) - 1] if L else '1'
     return round(float(v) - 1, 3)
-ST_BUFF = {'pAtkSpd', 'runSpd', 'pvpPhysDmg', 'pvpPhysSkillsDmg', 'rCrit', 'pAtk-insects', 'pAtk-plants', 'pAtk-animals', 'pAtk-monsters', 'pAtk-dragons', 'pAtk-giants', 'pAtk-beasts', 'pAtk-mcreatures'}
-def stats_buff(sk, nivel):      # [04/12/2026] buff generico: os <mul>/<add> do efeito do aCis que o jogo ja sabe aplicar -> {stat: ['mul'|'add', valor]}
-    o = {}; ef = re.search(r'<effect name="(\w+)"[^>]*>(.*?)</effect>', sk['corpo'], re.S)
+ST_BUFF = {'pAtkSpd', 'runSpd', 'pvpPhysDmg', 'pvpPhysSkillsDmg', 'rCrit', 'pAtk-insects', 'pAtk-plants', 'pAtk-animals', 'pAtk-monsters', 'pAtk-dragons', 'pAtk-giants', 'pAtk-beasts', 'pAtk-mcreatures',
+           'pAtk', 'pDef', 'mAtk', 'mDef', 'accCombat', 'rEvas', 'cAtk', 'mAtkSpd'}      # [05/12/2026] buffs com TODOS os status de combate do aCis (antes P.Atk/P.Def viravam o atalho da Prece)
+def _valor(sk, v, nivel):
+    if v.startswith('#'): L = sk['tab'].get(v[1:]); return float(L[min(nivel, len(L)) - 1]) if L else None
+    return float(v)
+def stats_buff(sk, nivel):      # buff do aCis -> {stat: [mul|add, valor] ou [mul|add, valor, [armas]]} + regras do efeito (grupo, ordem, parado, MP por tempo)
+    o = {}
     if re.search(r'<effect name="Invincible"', sk['corpo']): o['invencivel'] = ['set', 1]
-    if not ef: return o
-    for op, stt, v in re.findall(r'<(mul|add) stat="([^"]+)" val="([^"]+)"', ef.group(2)):
-        if stt not in ST_BUFF: continue
-        if v.startswith('#'): L = sk['tab'].get(v[1:]); v = L[min(nivel, len(L)) - 1] if L else None
-        if v is not None: o[stt] = [op, float(v)]
-    return o
+    for attrs, corpo in re.findall(r'<effect ([^>]*?)(?:/>|>(.*?)</effect>)', sk['corpo'], re.S):
+        nm = (re.search(r'name="(\w+)"', attrs) or [None, ''])[1]
+        if nm in ('ImobileBuff', 'ImmobileUntilAttacked'): o['parado'] = ['set', 1]
+        if nm == 'ImmobileUntilAttacked': o['quebraDano'] = ['set', 1]
+        if nm == 'ManaHealOverTime':
+            g = dict(re.findall(r'(\w+)="([^"]+)"', attrs)); o['mpTempo'] = ['set', [_valor(sk, g.get('val', '0'), nivel), int(g.get('count', 1)), float(g.get('time', 3))]]
+        for op, stt, v, resto in re.findall(r'<(mul|add|sub) stat="([^"]+)" val="([^"]+)"\s*(?:/>|>(.*?)</(?:mul|add|sub)>)', corpo or '', re.S):
+            if stt not in ST_BUFF: continue
+            x = _valor(sk, v, nivel)
+            if x is None: continue
+            if op == 'sub': op, x = 'add', -x
+            k = re.search(r'<using kind="([^"]+)"', resto or '')
+            o[stt] = [op, x, k.group(1).split(',')] if k else [op, x]
+    if o and not set(o) <= {'parado', 'quebraDano'}:
+        m = re.search(r'<effect name="\w+"[^>]*?stackType="([^"]+)"', sk['corpo'])
+        if m: o['grupo'] = ['set', m.group(1)]
+        m = re.search(r'<effect name="\w+"[^>]*?stackOrder="([^"]+)"', sk['corpo'])
+        if m: o['ordem'] = ['set', _valor(sk, m.group(1), nivel)]
+    # so libera buff que tem GANHO que o jogo aplica: precisao/esquiva (o combate e de mira, sem erro por sorte) e velocidade de conjuracao ficam so na janela de status
+    ganho = 'invencivel' in o or 'mpTempo' in o or any(k not in ('accCombat', 'rEvas', 'mAtkSpd', 'grupo', 'ordem', 'parado', 'quebraDano') and isinstance(v[1], (int, float)) and ((v[0] == 'mul' and v[1] > 1) or (v[0] == 'add' and v[1] > 0)) for k, v in o.items())
+    return o if ganho else {}
 def cargas(sk, l2, niv):      # [04/12/2026] cargas da espada do aCis (CreatureCast): com maxCharges a skill SOMA numCharges ate o maximo; sem, GASTA numCharges
     st = sk['set']; nc = int(val(sk, 'numCharges') or 0)
     if st.get('maxCharges'): l2['ganha'] = nc or 1; l2['maxCargas'] = [[niv[l], int(val(sk, 'maxCharges', l))] for l in sorted(niv)]
@@ -94,6 +113,7 @@ def skill(A, sid, nome_pose, kind, extra):
         s['suporte'] = {'tipo': 'buffl2', 'nome': sk['nome'], 'alvo': alvo, 'raio': round((rr or 1000) * K, 1), 'dur': min(dur, 1200), 'atk': extra.pop('atk', 0), 'def': extra.pop('def', 0)}
         st = stats_buff(sk, top)
         if st: s['suporte']['st'] = st; s['l2']['stNiveis'] = [[niv[l], stats_buff(sk, l)] for l in sorted(niv)]      # o servidor pega o do nivel do personagem
+        if st: s['suporte']['atk'] = 0; s['suporte']['def'] = 0      # [05/12/2026] com os status do aCis o buff entra na formula do L2; o atalho da Prece (+X% de dano / /X de dano recebido) fica so nas classes antigas
         if s['suporte']['alvo'] == 'um': s['range'] = round((cr or 400) * K, 1)
     elif kind == 'provoca':      # Aggression / Aura of Hate do L2: os mobs perto passam a atacar o tank (o servidor manda: Mundo.taunt)
         raio = round(((rr or 0) or (cr or 200)) * K, 1); s['suporte'] = {'tipo': 'provoca', 'raio': max(4, raio)}; s['range'] = s['suporte']['raio']; s['half'] = 3.14
@@ -173,7 +193,6 @@ def auto(sid):
     if alvo in ('TARGET_PET', 'TARGET_SUMMON', 'TARGET_OWNER_PET'): return trava('pet')      # servitor/pet ainda nao existe aqui
     if tp == 'BUFF' and stats_buff(sk, 1): return 'buff', {'fx': 'conjura', 'cores': 'aura', 'som': 'au_buff', 'desc': desc}
     if tp == 'HEAL_PERCENT' and alvo == 'TARGET_SELF': return 'curapct', {'fx': 'conjura', 'cores': 'cura', 'som': 'au_buff', 'desc': desc}
-    if tp == 'BUFF' and (any(bonus(sk, x, 1) for x in ('pAtk', 'mAtk', 'pDef', 'mDef')) or '<add stat="pDef"' in sk['corpo']): return 'buff', {'fx': 'conjura', 'cores': 'cura', 'som': 'au_buff', 'desc': desc}
     if tp == 'AGGDAMAGE': return 'provoca', {'fx': 'conjura', 'cores': 'fogo', 'som': 'au_mag', 'desc': desc}
     if tp == 'RESURRECT': return 'revive', {'fx': 'conjura', 'cores': 'cura', 'som': 'au_cura', 'desc': desc}
     return trava(tp or '?')
