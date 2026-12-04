@@ -393,13 +393,23 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--l2-bg); 
     </div>
 
     <div class="pane on" id="t-classe">
+      <!-- [racas 04/12/2026] igual ao L2: 1o a raca, depois Fighter/Mystic (a classe segue a raca); Humano Mystic usa o corpo de mistico -->
+      <div class="lbl">1. Ra&ccedil;a <span class="gen"><button type="button" id="g-m" class="on" onclick="selectGender('m')">&#9794;</button><button type="button" id="g-f" onclick="selectGender('f')">&#9792;</button></span></div>
+      <div class="chips" id="raceChips" style="margin-bottom:10px">
+        <button type="button" class="chip" id="rb-human" onclick="selectBase('human')">Humano</button>
+        <button type="button" class="chip" id="rb-elf" onclick="selectBase('elf')">Elfo</button>
+        <button type="button" class="chip" id="rb-darkelf" onclick="selectBase('darkelf')">Elfo Negro</button>
+        <button type="button" class="chip" id="rb-orc" hidden onclick="selectBase('orc')">Orc</button>
+        <button type="button" class="chip" id="rb-dwarf" hidden onclick="selectBase('dwarf')">An&atilde;o</button>
+      </div>
+      <div class="lbl">2. Classe</div>
       <div class="cls-grid">
         <div class="opt-card" id="cls-guerreiro" hidden onclick="selectClasse('guerreiro')"><span class="opt-name">Guerreiro</span><span class="opt-sub">Espada 2M &middot; dano</span></div>
         <div class="opt-card" id="cls-guardiao" hidden onclick="selectClasse('guardiao')"><span class="opt-name">Guardi&atilde;o</span><span class="opt-sub">Espada & Escudo</span></div>
         <div class="opt-card" id="cls-mago" hidden onclick="selectClasse('mago')"><span class="opt-name">Mago</span><span class="opt-sub">Cajado &middot; magia</span></div>
         <div class="opt-card" id="cls-clerico" hidden onclick="selectClasse('clerico')"><span class="opt-name">Cl&eacute;rigo</span><span class="opt-sub">Cajado &middot; cura</span></div>
-        <div class="opt-card" id="cls-l2fighter" onclick="selectClasse('l2fighter')"><span class="opt-name">Fighter</span><span class="opt-sub">L2 &middot; tank no Nv 40</span></div>
-        <div class="opt-card" id="cls-l2mystic" onclick="selectClasse('l2mystic')"><span class="opt-name">Mystic</span><span class="opt-sub">L2 &middot; mago no Nv 40</span></div>
+        <div class="opt-card" id="cls-l2fighter" onclick="selectClasse('l2fighter')"><span class="opt-name" id="cls-l2fighter-nome">Human Fighter</span><span class="opt-sub" id="cls-l2fighter-sub">L2 &middot; Knight no Nv 20</span></div>
+        <div class="opt-card" id="cls-l2mystic" onclick="selectClasse('l2mystic')"><span class="opt-name" id="cls-l2mystic-nome">Human Mystic</span><span class="opt-sub" id="cls-l2mystic-sub">L2 &middot; Wizard ou Cleric no Nv 20</span></div>
         <div class="opt-card" id="cls-paladin" onclick="selectClasse('paladin')"><span class="opt-name">Paladin</span><span class="opt-sub">L2 tank &middot; teste (admin)</span></div>
         <div class="opt-card" id="cls-darkavenger" onclick="selectClasse('darkavenger')"><span class="opt-name">Dark Avenger</span><span class="opt-sub">L2 tank &middot; teste (admin)</span></div>
         <div class="opt-card" id="cls-templeknight" onclick="selectClasse('templeknight')"><span class="opt-name">Temple Knight</span><span class="opt-sub">L2 tank &middot; teste (admin)</span></div>
@@ -413,16 +423,7 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--l2-bg); 
     </div>
 
     <div class="pane" id="t-visual">
-      <div class="lbl">Ra&ccedil;a <span class="gen"><button type="button" id="g-m" class="on" onclick="selectGender('m')">&#9794;</button><button type="button" id="g-f" onclick="selectGender('f')">&#9792;</button></span></div>
-      <div class="chips" id="raceChips">
-        <button type="button" class="chip" id="rb-human" onclick="selectBase('human')">Humano</button>
-        <button type="button" class="chip" id="rb-magic" onclick="selectBase('magic')">Humano M&iacute;stico</button>
-        <button type="button" class="chip" id="rb-elf" onclick="selectBase('elf')">Elfo</button>
-        <button type="button" class="chip" id="rb-orc" hidden onclick="selectBase('orc')">Orc</button>
-        <button type="button" class="chip" id="rb-dwarf" hidden onclick="selectBase('dwarf')">An&atilde;o</button>
-        <button type="button" class="chip" id="rb-darkelf" onclick="selectBase('darkelf')">Elfo Negro</button>
-      </div>
-      <div class="lbl" style="margin-top:8px">Cabelo</div>
+      <div class="lbl">Cabelo</div>
       <div class="chips">
         <button type="button" class="chip active" id="hair-both" onclick="selectHairStyle('both')">Padr&atilde;o</button>
         <button type="button" class="chip" id="hair-front" onclick="selectHairStyle('front')">Curto</button>
@@ -627,8 +628,9 @@ function init(){
   // Load initial model & race from localStorage
   var savedRace = 'human_fighter'; try { savedRace = localStorage.getItem('isblade.char_race') || 'human_fighter'; } catch(_){}
     if(!RACE_DATA[savedRace] || /^(orc|dwarf)/.test(savedRace)) savedRace = 'human_fighter';/* [classes-l2] Orc e Anao fora da criacao por enquanto (nao levam as 8 classes do foco) */
-  selectClasse(currentClasse);
   selectRace(savedRace);
+  if(/^magic_/.test(savedRace)) currentClasse = 'l2mystic';
+  selectClasse(currentClasse); racaClasses(); aplicaCorpo();
   setupAbas();
 
   window.addEventListener('resize', onResize);
@@ -1022,7 +1024,7 @@ window.selectRace = function(r){
   currentRace = r;
   try { localStorage.setItem('isblade.char_race', r); } catch(_){}
 
-  var base = r.replace(/_(m|f)$/, '').replace(/_female$/, ''); if(r === 'human_fighter') base = 'human'; else if(r === 'human_fighter_female') base = 'human';
+  var base = r.replace(/_(m|f)$/, '').replace(/_female$/, ''); if(r === 'human_fighter' || r === 'human_fighter_female' || base === 'magic') base = 'human';      /* [racas] corpo de mistico = raca Humano */
   currentBase = base; currentGender = /(_f|_female)$/.test(r) ? 'f' : 'm';
   document.querySelectorAll('#raceChips .chip').forEach(function(c){ c.classList.toggle('active', c.id === 'rb-' + base); });
   var gm = document.getElementById('g-m'), gf = document.getElementById('g-f');
@@ -1037,8 +1039,12 @@ window.selectRace = function(r){
 
 var RACA_IDS = { human: ['human_fighter', 'human_fighter_female'], magic: ['magic_m', 'magic_f'], elf: ['elf_m', 'elf_f'], orc: ['orc_m', 'orc_f'], dwarf: ['dwarf_m', 'dwarf_f'], darkelf: ['darkelf_m', 'darkelf_f'] };
 var currentBase = 'human', currentGender = 'm';
-window.selectBase = function(base){ var ids = RACA_IDS[base]; if(ids) selectRace(ids[currentGender === 'f' ? 1 : 0]); };
-window.selectGender = function(g){ currentGender = g; var ids = RACA_IDS[currentBase]; if(ids) selectRace(ids[g === 'f' ? 1 : 0]); };
+window.selectBase = function(base){
+  currentBase = base;
+  if(!classeServe(currentClasse)) selectClasse(ehMistico(currentClasse) ? 'l2mystic' : 'l2fighter');      /* classe de outra raca: volta para o Fighter/Mystic da raca nova */
+  racaClasses(); aplicaCorpo();
+};
+window.selectGender = function(g){ currentGender = g; aplicaCorpo(); };
 
 /* abas, atributos recolhidos e modo teclado (so campo do nome + Criar ficam visiveis) */
 window.showTab = function(t){
@@ -1127,10 +1133,25 @@ var CLASSES = {
   templeknight: { nome: 'Temple Knight', wpn: 'shield', save: 'templeknight', papel: 'Classe teste: o Temple Knight do L2 (tank) com as skills nativas ate o Nv 40. So contas admin.' },
   shillienknight: { nome: 'Shillien Knight', wpn: 'shield', save: 'shillienknight', papel: 'Classe teste: o Shillien Knight do L2 (tank) com as skills nativas ate o Nv 40. So contas admin.' }/* [classes-l2] 28/11/2026 */
 };
+/* [racas 04/12/2026] cada classe do L2 e de uma raca (as de teste do admin so aparecem na raca delas); Fighter/Mystic mostram o nome da raca */
+var RACA_CLS = { paladin: 'human', darkavenger: 'human', elemental: 'human', bishop: 'human', templeknight: 'elf', spellsinger: 'elf', shillienknight: 'darkelf', spellhowler: 'darkelf' };
+var NOME_BASE = { human: ['Human Fighter', 'Human Mystic', 'Knight no Nv 20', 'Wizard ou Cleric no Nv 20'], elf: ['Elven Fighter', 'Elven Mystic', 'Elven Knight no Nv 20', 'Elven Wizard no Nv 20'], darkelf: ['Dark Fighter', 'Dark Mystic', 'Palus Knight no Nv 20', 'Dark Wizard no Nv 20'] };
+function ehMistico(id){ var c = CLASSES[id]; return !!c && c.wpn === 'staff'; }
+function classeServe(id){ return !RACA_CLS[id] || RACA_CLS[id] === currentBase; }
+function racaClasses(){
+  var n = NOME_BASE[currentBase] || NOME_BASE.human, set = function(id, v){ var e = document.getElementById(id); if(e) e.textContent = v; };
+  set('cls-l2fighter-nome', n[0]); set('cls-l2mystic-nome', n[1]); set('cls-l2fighter-sub', 'L2 \u00b7 ' + n[2]); set('cls-l2mystic-sub', 'L2 \u00b7 ' + n[3]);
+  Object.keys(RACA_CLS).forEach(function(k){ var e = document.getElementById('cls-' + k); if(e) e.style.display = classeServe(k) ? '' : 'none'; });
+}
+function aplicaCorpo(){                                   /* raca + Fighter/Mystic + sexo -> modelo (Humano Mystic = corpo de mistico) */
+  var chave = currentBase === 'human' && ehMistico(currentClasse) ? 'magic' : currentBase, ids = RACA_IDS[chave];
+  if(ids) selectRace(ids[currentGender === 'f' ? 1 : 0]);
+}
 var currentClasse = 'l2fighter';/* [classes-l2] 29/11/2026 (dono): so as classes do L2 na criacao; Guerreiro, Guardiao, Mago e Clerigo ficam no codigo (escondidos), para voltar quando quiser */
 window.selectClasse = function(id){
   var c = CLASSES[id];
-  if(!c) return;
+  if(!c || !classeServe(id)) return;
+  var trocouCorpo = currentBase === 'human' && ehMistico(id) !== ehMistico(currentClasse);
   currentClasse = id;
   currentWeapon = c.wpn;
   try { localStorage.setItem('isblade.weapon', c.save); } catch(_){}
@@ -1138,6 +1159,7 @@ window.selectClasse = function(id){
     var el = document.getElementById('cls-' + k); if(el) el.classList.toggle('active', k === id);
   });
   var inf = document.getElementById('clsInfo'); if(inf) inf.textContent = c.papel;
+  if(trocouCorpo && typeof RACA_IDS !== 'undefined') aplicaCorpo();
   attachWeapon();
   playAction('idle');
 };

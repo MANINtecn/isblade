@@ -600,7 +600,7 @@ wss.on('connection', ws => {
       const t = agora(); if(t - (J.attrT || 0) < .1) return; J.attrT = t; if(J.pers && Prog.distribui(J.pers, m.v)) Contas.grava(); enviaProg(J);
     }
     else if(m.t === 'classe'){                                       /* [classes-l2] 28/11/2026: no Nv 20 a classe base do L2 (Fighter/Mystic) escolhe a classe final; definitivo */
-      const P = J.pers, RAMO = { l2mystic: ['elemental', 'spellsinger', 'spellhowler', 'bishop'], l2fighter: ['paladin', 'darkavenger', 'templeknight', 'shillienknight'],      /* antigos (Fighter/Mystic generico): final no 20 */
+      const P = J.pers, RAMO = {      /* [racas 04/12] sem o Fighter/Mystic generico (qualquer raca -> qualquer classe): contas.js acertaPers converte para a classe base da raca */
         humanfighter: ['knight'], elvenfighter: ['elfknight'], darkfighter: ['palusknight'], humanmystic: ['humanwizard', 'cleric'], elvenmystic: ['elvenwizard'], darkmystic: ['darkwizard'],      /* [classes-l2] 29/11/2026 igual ao L2: 1a profissao no Nv 20 */
         knight: ['paladin', 'darkavenger'], elfknight: ['templeknight'], palusknight: ['shillienknight'], humanwizard: ['elemental'], cleric: ['bishop'], elvenwizard: ['spellsinger'], darkwizard: ['spellhowler'] },      /* classe final no Nv 40 */
         NV_RAMO = { knight: 40, elfknight: 40, palusknight: 40, humanwizard: 40, cleric: 40, elvenwizard: 40, darkwizard: 40 }, op = P && RAMO[P.classe];

@@ -91,7 +91,7 @@ module.exports = function(opts){
   const chaveNome = n => String(n).trim().toLowerCase();
   function nomeLivre(n, exceto){ const k = chaveNome(n); for(const u in DB.contas) for(const p of (DB.contas[u].pers || [])) if(p.id !== exceto && chaveNome(p.name) === k) return false; return true; }
   function migra(c){                                                /* contas antigas: os personagens que estavam no blob viram personagens do servidor (sem o "Icaro" de brinde) */
-    if(c.pers) return; c.pers = [];
+    if(c.pers){ acertaRacas(c); return; } c.pers = [];
     try {
       const a = JSON.parse((c.dados.chaves || {}).isblade_characters || '[]');
       for(const x of a){
@@ -105,6 +105,23 @@ module.exports = function(opts){
   const NIVEL_MAX = 99, ARMA_CLASSE = { humanfighter: 'sword', elvenfighter: 'sword', darkfighter: 'sword', humanmystic: 'staff', elvenmystic: 'staff', darkmystic: 'staff', knight: 'shield', elfknight: 'shield', palusknight: 'shield', humanwizard: 'staff', cleric: 'staff', elvenwizard: 'staff', darkwizard: 'staff', guardiao: 'shield', mago: 'staff', guerreiro: 'sword', clerico: 'staff', elemental: 'staff', spellsinger: 'staff', spellhowler: 'staff', bishop: 'staff', l2mystic: 'staff', l2fighter: 'sword', paladin: 'shield', darkavenger: 'shield', templeknight: 'shield', shillienknight: 'shield' };   /* classe define a arma (data/progressao.json); [clerigo] cajado nativo L2 */
 const nivelInicial = () => Math.max(1, Math.min(NIVEL_MAX, ((process.env.NIVEL_INICIAL || require('./progressao').dados().nivelInicial) | 0) || 1));   /* personagem novo nasce no nivel do tutorial (data/progressao.json -> nivelInicial) */
   const RACA_L2 = { human_fighter: 'human', human_fighter_female: 'human', magic_m: 'human', magic_f: 'human', elf_m: 'elven', elf_f: 'elven', darkelf_m: 'dark', darkelf_f: 'dark' };      /* [classes-l2] raca do modelo -> classe base do L2 */
+  /* [racas 04/12/2026] dono: "a pessoa escolhe a raca para poder ter a classe", igual ao L2. Cada classe do L2 e de UMA raca; Human Mystic usa o corpo de mistico (magic_*).
+     acertaPers: personagem antigo com raca que nao combina (ex.: Elfo Paladin) ou com o Fighter/Mystic generico vira a raca/classe certa (sexo, nivel e itens ficam). */
+  const RACA_DA_CLASSE = { humanfighter: 'human', humanmystic: 'human', knight: 'human', humanwizard: 'human', cleric: 'human', paladin: 'human', darkavenger: 'human', elemental: 'human', bishop: 'human',
+    elvenfighter: 'elven', elvenmystic: 'elven', elfknight: 'elven', elvenwizard: 'elven', templeknight: 'elven', spellsinger: 'elven',
+    darkfighter: 'dark', darkmystic: 'dark', palusknight: 'dark', darkwizard: 'dark', shillienknight: 'dark', spellhowler: 'dark' };
+  const NOME_RACA = { human: 'Humano', elven: 'Elfo', dark: 'Elfo Negro' };
+  const MISTICO = new Set(['humanmystic', 'humanwizard', 'cleric', 'elemental', 'bishop', 'elvenmystic', 'elvenwizard', 'spellsinger', 'darkmystic', 'darkwizard', 'spellhowler']);
+  const corpoDe = (raca, mistico, fem) => raca === 'human' ? (mistico ? (fem ? 'magic_f' : 'magic_m') : (fem ? 'human_fighter_female' : 'human_fighter')) : raca === 'elven' ? (fem ? 'elf_f' : 'elf_m') : (fem ? 'darkelf_f' : 'darkelf_m');
+  function acertaPers(p){
+    let mudou = false; const tipo = String(p.charType || p.race || '');
+    if(p.classe === 'l2fighter' || p.classe === 'l2mystic'){ p.classe = (RACA_L2[tipo] || 'human') + (p.classe === 'l2fighter' ? 'fighter' : 'mystic'); p.weapon = ARMA_CLASSE[p.classe]; mudou = true; }
+    const r = RACA_DA_CLASSE[p.classe]; if(!r) return mudou;                                   /* classes antigas (Guerreiro, Mago...) ficam como estao */
+    const corpo = corpoDe(r, MISTICO.has(p.classe), /(_f|_female)$/.test(tipo));
+    if(p.charType !== corpo || p.race !== corpo){ p.charType = corpo; p.race = corpo; mudou = true; }
+    return mudou;
+  }
+  function acertaRacas(c){ let n = 0; for(const p of c.pers || []) if(acertaPers(p)){ n++; console.log('[racas] ' + p.name + ' -> ' + p.classe + ' / ' + p.charType); } if(n){ c.dados.rev = (c.dados.rev | 0) + 1; grava(); } }
   function classeDe(x){ if(ARMA_CLASSE[x.classe]) return x.classe; return x.weapon === 'shield' || x.weapon === 'swordshield' ? 'guardiao' : x.weapon === 'staff' ? 'mago' : x.weapon === 'book' ? 'clerico' : ARMA_CLASSE[x.weapon] ? x.weapon : 'guerreiro'; }   /* personagens antigos: classe pela arma */
   function limpaPers(x){
     const id = /^char_[A-Za-z0-9_]{1,40}$/.test(x.id) ? x.id : 'char_' + crypto.randomBytes(6).toString('hex'), tok = (v, d) => (/^[a-z0-9_]{1,30}$/.test(String(v || '')) ? String(v) : d);
@@ -226,9 +243,10 @@ const nivelInicial = () => Math.max(1, Math.min(NIVEL_MAX, ((process.env.NIVEL_I
           if(!NOME_RE.test(nome)) return resp(res, 400, { erro: 'Nome: 2 a 16 letras, numeros, espaco, _ ou -.' });
           if(c.pers.length >= PERS_MAX) return resp(res, 400, { erro: 'Limite de ' + PERS_MAX + ' personagens por conta.' });
           if(!nomeLivre(nome)) return resp(res, 409, { erro: 'Esse nome ja esta em uso. Escolha outro.' });
-          if(b.classe === 'l2fighter' || b.classe === 'l2mystic'){ const rc = RACA_L2[String(b.charType || b.race || '')]; if(rc) b.classe = rc + (b.classe === 'l2fighter' ? 'fighter' : 'mystic'); }      /* [classes-l2] 29/11/2026 (dono): Fighter/Mystic vira a classe base da RACA, igual ao L2 (Human/Elven/Dark) */
+          if(b.classe === 'l2fighter' || b.classe === 'l2mystic'){ const rc = RACA_L2[String(b.charType || b.race || '')]; if(rc) b.classe = rc + (b.classe === 'l2fighter' ? 'fighter' : 'mystic'); }
+          { const rq = RACA_DA_CLASSE[classeDe(b)], rt = RACA_L2[String(b.charType || b.race || '')]; if(rq && rt && rq !== rt) return resp(res, 400, { erro: 'Essa classe e da raca ' + NOME_RACA[rq] + '.' }); }      /* [racas 04/12] classe presa a raca, como no L2 */      /* [classes-l2] 29/11/2026 (dono): Fighter/Mystic vira a classe base da RACA, igual ao L2 (Human/Elven/Dark) */
           if(/^(elemental|spellsinger|spellhowler|bishop|paladin|darkavenger|templeknight|shillienknight)$/.test(classeDe(b)) && !(opts.ehAdminConta && opts.ehAdminConta(c))) return resp(res, 403, { erro: 'As classes do L2 estao em teste: por enquanto so contas admin.' });      /* [elemental] 28/11/2026 classe teste */
-          const novo = limpaPers(Object.assign({}, b, { id: '', name: nome, level: nivelInicial(), location: 'Dion', createdAt: new Date().toLocaleDateString('pt-BR') })); c.pers.push(novo); mexeu();
+          const novo = limpaPers(Object.assign({}, b, { id: '', name: nome, level: nivelInicial(), location: 'Dion', createdAt: new Date().toLocaleDateString('pt-BR') })); acertaPers(novo);      /* [racas] Human Mystic nasce com o corpo de mistico */ c.pers.push(novo); mexeu();
           return resp(res, 200, { pers: c.pers, char: novo, rev: c.dados.rev });
         }
         const p = c.pers.find(q => q.id === String(b.id || '')); if(!p) return resp(res, 404, { erro: 'Personagem nao encontrado.' });
