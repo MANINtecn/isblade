@@ -788,6 +788,17 @@ function executa(c, J, m){
       break;
     }
 
+    case 'mob_apagar':
+    case 'mob_desfazer': {                                /* [gm 03/12] /delmob: apaga o mob mirado e o lugar dele no spot (para sempre); /delmob desfazer devolve o ultimo */
+      const W = c && c.mundo && c.mundo.sub ? c.mundo.sub('dion') : null;
+      if(!W){ sis(J, 'Mobs: o canal desta area nao tem o mundo de Dion.'); break; }
+      if(acao === 'mob_desfazer'){ const r = W.adminDesfaz(); sis(J, r.erro ? 'Mobs: ' + r.erro + '.' : 'Mobs: ' + r.nome + ' voltou em (' + r.x + ', ' + r.z + ').'); break; }
+      const mo = W.mobs.get(+m.id); if(mo && Math.hypot(mo.x - J.x, mo.z - J.z) > 150){ sis(J, 'Mobs: esse mob esta longe demais (' + Math.round(Math.hypot(mo.x - J.x, mo.z - J.z)) + ' m).'); break; }
+      const r = W.adminApaga(+m.id);
+      sis(J, r.erro ? 'Mobs: ' + r.erro + '.' : 'Mobs: ' + r.nome + ' apagado de (' + r.x + ', ' + r.z + ')' + (r.resta ? ' - ficam ' + r.resta + ' nesse spot' : ' - spot vazio') + '. Para voltar: /delmob desfazer' + (r.erro ? ' (ATENCAO: nao salvou: ' + r.erro + ')' : ''));
+      break;
+    }
+
     case 'mob_spawn':
     case 'mob_remover':
     case 'mob_lista': {                                   /* [gm] F10 > Mobs: povoar Dion na posicao do GM */

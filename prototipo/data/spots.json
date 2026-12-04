@@ -681,5 +681,17 @@
     {"tipo": "l2_cursed_seer", "n": 1, "raio": 5, "agr": 0.7, "x": -209.1, "z": 273.6, "h": -24.36},
     {"tipo": "l2_lizardmen_leader_hellion", "n": 1, "raio": 6, "agr": 1, "x": -244.4, "z": 489.0, "h": -42.04, "chefe": true, "resp": 3600}
   ]},
-  "dion_inicio": {"_nota": "Canto dos iniciantes (Nv 1-19, mobs da Floresta Elfica do L2) + 2 chefinhos (Kracha Nv 11 = inicio, Farakelsus Nv 20 = meio termo; volta 3-5 min). FALTA O LUGAR: o dono vai escolher em Dion; depois preencher spots (x, z).", "tipos": ["l2_young_red_keltir", "l2_gray_wolf", "l2_goblin_raider", "l2_kaboo_orc_grunt", "l2_spore_fungus", "l2_kaboo_orc_fighter_leader", "l2_dryad_elder", "l2_hook_spider", "l2_lirein_elder"], "chefinhos": [{"tipo": "l2_zombie_lord_farakelsus", "nivel": 20, "resp": 240}, {"tipo": "l2_kracha", "nivel": 11, "resp": 240}], "spots": []}
+  "dion_inicio": {"_nota": "Canto dos iniciantes (Nv 1-19, mobs da Floresta Elfica do L2) + 2 chefinhos (Kracha Nv 11 = inicio, Farakelsus Nv 20 = meio termo; volta 3-5 min). 03/12: dono escolheu pelo /pos: Nv 1-10 em volta de Dion local (7,2; 65,9), fracos perto e fortes mais longe; Kracha em (-45,3; 137,6). Nv 11-19 em 4 pontos do /pos, em ordem: Kaboo Leader (-55,9; 168,7), Dryad Elder (9,6; 148,1), Hook Spider (-8,7; 232,3), Lirein Elder (32,6; 270) = ponto de upar ate o 19. Farakelsus (Nv 20, volta em 4 min) em (9,5; 306,3).", "tipos": ["l2_young_red_keltir", "l2_gray_wolf", "l2_goblin_raider", "l2_kaboo_orc_grunt", "l2_spore_fungus", "l2_kaboo_orc_fighter_leader", "l2_dryad_elder", "l2_hook_spider", "l2_lirein_elder"], "chefinhos": [{"tipo": "l2_zombie_lord_farakelsus", "nivel": 20, "resp": 240}, {"tipo": "l2_kracha", "nivel": 11, "resp": 240}], "spots": [
+    {"tipo": "l2_young_red_keltir", "n": 4, "raio": 6, "agr": 0, "x": 7.2, "z": 65.9, "h": -54.44},
+    {"tipo": "l2_gray_wolf", "n": 3, "raio": 5, "agr": 0, "x": 25.0, "z": 62.0, "h": -53.24},
+    {"tipo": "l2_goblin_raider", "n": 3, "raio": 5, "agr": 0, "x": 42.0, "z": 70.0, "h": -55.68},
+    {"tipo": "l2_kaboo_orc_grunt", "n": 3, "raio": 5, "agr": 0, "x": 15.0, "z": 88.0, "h": -56.52},
+    {"tipo": "l2_spore_fungus", "n": 3, "raio": 5, "agr": 0, "x": 36.0, "z": 95.0, "h": -57.0},
+    {"tipo": "l2_kaboo_orc_fighter_leader", "n": 3, "raio": 6, "agr": 1, "x": -55.9, "z": 168.7, "h": -52.76},
+    {"tipo": "l2_dryad_elder", "n": 3, "raio": 6, "agr": 0, "x": 9.6, "z": 148.1, "h": -50.48},
+    {"tipo": "l2_hook_spider", "n": 3, "raio": 6, "agr": 0, "x": -8.7, "z": 232.3, "h": -62.28},
+    {"tipo": "l2_lirein_elder", "n": 4, "raio": 7, "agr": 1, "x": 32.6, "z": 270.0, "h": -61.08},
+    {"tipo": "l2_kracha", "n": 1, "raio": 4, "agr": 1, "x": -45.3, "z": 137.6, "h": -56.64, "chefe": true, "resp": 240},
+    {"tipo": "l2_zombie_lord_farakelsus", "n": 1, "raio": 5, "agr": 1, "x": 9.5, "z": 306.3, "h": -67.36, "chefe": true, "resp": 240}
+  ]}
 }

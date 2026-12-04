@@ -812,6 +812,7 @@
         '<label>Agressivos (%)<input id="pm-agr" type="number" min="0" max="100" value="0" style="width:80px"></label></div>' +
         '<div class="pa-mobs-linha"><label style="flex-direction:row;align-items:center;gap:6px;color:#dfe6f5"><input id="pm-fixo" type="checkbox" checked> Fixar spot (salva e volta a nascer)</label></div>' +
         '<div class="pa-grid-btns"><button class="pa-btn pa-btn-gold" id="pm-spawn">👹 Spawn aqui</button><button class="pa-btn" id="pm-lista">📋 Listar spots de Dion</button></div>' +
+        '<div class="pa-mobs-linha" style="margin-top:14px"><span style="flex:1;min-width:200px;opacity:.8">Mire no mob (ate 20 s antes de abrir o F10) e delete: ele e o lugar dele no spot somem para sempre.</span><button class="pa-btn" id="pm-del-mira" style="border-color:#ff6b6b;color:#ff9a9a">🎯 Deletar mob mirado</button><button class="pa-btn" id="pm-del-desfaz">↩️ Desfazer</button></div>' +
         '<div class="pa-mobs-linha" style="margin-top:14px"><label>Remover spots num raio (m) ao redor de voce<input id="pm-rem-raio" type="number" min="2" max="400" value="12" style="width:90px"></label><button class="pa-btn" id="pm-remover" style="border-color:#ff6b6b;color:#ff9a9a">🗑️ Remover aqui</button></div>' +
         '<div class="pa-sec-title" style="margin:16px 0 8px;color:#ffd166">🧙 NPCs e objetos de Dion</div>' +
         '<div class="pa-mobs-linha"><label style="flex:1;min-width:240px">Colocar 2,5 m a sua frente<select id="po-tipo" style="width:100%"><optgroup label="NPCs (dialogo, loja, armazem)"><option value="npc_clarissa">Clarissa · Gatekeeper</option><option value="npc_altran">Altran · Ferreiro</option><option value="npc_mammon">Mammon · Selos</option><option value="npc_wilford">Wilford · Armazem</option><option value="npc_galladucci">Galladucci · Comerciante</option></optgroup><optgroup label="Efeitos"><option value="feixe">Feixe de luz dourado (da praca de Talking)</option></optgroup></select></label>' +
@@ -834,6 +835,8 @@
       v('pp-fechar').onclick = function(){ som('click'); portao('fechado'); };
       v('pp-destruir').onclick = function(){ som('click'); portao('destruido'); };
       v('pp-lista').onclick = function(){ som('click'); cmd('portao_lista', {}); };
+      v('pm-del-mira').onclick = function(){ som('click'); var r = window.delMobMirado ? window.delMobMirado(false) : 'So funciona dentro do jogo.'; if(r && window.Chat) Chat.sistema(r); };      /* [gm 03/12] mesmo que /delmob */
+      v('pm-del-desfaz').onclick = function(){ som('click'); if(window.delMobMirado) window.delMobMirado(true); };
       v('pm-remover').onclick = function(){ som('click'); cmd('mob_remover', { raio: +v('pm-rem-raio').value || 12 }); };
     }).catch(function(e){ host.innerHTML = '<div style="color:#ff9a9a">nao consegui ler data/dungeon.json: ' + e + '</div>'; delete host.dataset.ok; });
   }

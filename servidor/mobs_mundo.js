@@ -23,7 +23,18 @@ let SP = null, DG = null; const GRADES = {};
 const ARQ_DION = path.join(process.env.DATA_DIR || path.join(__dirname, 'dados'), 'dion_spots.json');
 function spotsDion(){ try { const a = JSON.parse(fs.readFileSync(ARQ_DION, 'utf8')); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
 function salvaSpotsDion(lista){ try { fs.mkdirSync(path.dirname(ARQ_DION), { recursive: true }); fs.writeFileSync(ARQ_DION, JSON.stringify(lista, null, 1)); return { ok: 1, arq: ARQ_DION, n: lista.length }; } catch(e){ console.error('mobs_mundo: nao salvou dion_spots', e.message); return { erro: e.message, arq: ARQ_DION }; } }
-function carrega(){ try { SP = J('data/spots.json'); DG = J('data/dungeon.json'); SP.dion = { dif: 'dion', respawn: 30, ativa: 80, solta: 110, spots: ((SP.dion_l2 && SP.dion_l2.spots) || []).concat((SP.dion_inicio && SP.dion_inicio.spots) || [], spotsDion().map(q => Object.assign({}, q, { adm: 1 }))) };      /* [dion-l2 28/11/2026] spawns REAIS do L2 (data/spots.json dion_l2) + canto dos iniciantes (dion_inicio) + os do GM (F10); respawn ~ L2 (24-30 s) */ } catch(e){ console.error('mobs_mundo: dados', e.message); } }
+/* [gm 03/12] /delmob: mob de spot fixo do jogo (dion_l2 / dion_inicio) apagado pelo GM fica em <DATA_DIR>/dion_spots_removidos.json ({tipo, x, z} local de Dion);
+   cada registro tira 1 mob do spot igual (spot com n=1 some). Fica fora do git: o pull da VPS nao desfaz. */
+const ARQ_REM = path.join(process.env.DATA_DIR || path.join(__dirname, 'dados'), 'dion_spots_removidos.json');
+function removidos(){ try { const a = JSON.parse(fs.readFileSync(ARQ_REM, 'utf8')); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
+function salvaRemovidos(a){ try { fs.mkdirSync(path.dirname(ARQ_REM), { recursive: true }); fs.writeFileSync(ARQ_REM, JSON.stringify(a, null, 1)); return ''; } catch(e){ console.error('mobs_mundo: nao salvou removidos', e.message); return e.message; } }
+const mesmoSpot = (q, r) => q.tipo === r.tipo && Math.abs(q.x - r.x) < .3 && Math.abs(q.z - r.z) < .3;
+function semRemovidos(lista){
+  const out = lista.map(s => Object.assign({}, s));
+  for(const r of removidos()){ const s = out.find(q => (q.n | 0 || 1) > 0 && mesmoSpot(q, r)); if(s) s.n = (s.n | 0 || 1) - 1; }
+  return out.filter(s => s.n === undefined || s.n > 0);
+}
+function carrega(){ try { SP = J('data/spots.json'); DG = J('data/dungeon.json'); SP.dion = { dif: 'dion', respawn: 30, ativa: 80, solta: 110, spots: semRemovidos(((SP.dion_l2 && SP.dion_l2.spots) || []).concat((SP.dion_inicio && SP.dion_inicio.spots) || [])).concat(spotsDion().map(q => Object.assign({}, q, { adm: 1 }))) };      /* [dion-l2 28/11/2026] spawns REAIS do L2 (data/spots.json dion_l2) + canto dos iniciantes (dion_inicio) + os do GM (F10); respawn ~ L2 (24-30 s) */ } catch(e){ console.error('mobs_mundo: dados', e.message); } }
 carrega();
 
 /* [campo] 09/11/2026: Campo de Talking Island (mundo aberto): relevo e spots vem do mapa-mundi (prototipo/assets/mundo/mundo_grade.*, tools/blender_mundo/exporta_mundo.py).
@@ -112,6 +123,31 @@ class Mundo {
     });
     const a = spotsDion().filter(q => { const w = X ? praMundo(X, q.x, q.z) : [q.x, q.z]; return Math.hypot(w[0] - x, w[1] - z) > raio; });
     salvaSpotsDion(a); return n;
+  }
+  /* [gm 03/12] /delmob: apaga o mob (id do servidor) e o lugar dele no spot, para sempre; desfazer devolve o ultimo (enquanto o servidor nao reinicia) */
+  adminApaga(id){
+    const m = this.mobs.get(id); if(!m) return { erro: 'esse mob nao existe mais (morreu ou sumiu)' };
+    const sp = this.L.find(q => q.v.some(vg => vg.m === m)); if(!sp) return { erro: 'esse mob nao tem spot (nao da para apagar)' };
+    const X = this.xf, l = X ? praLocal(X, sp.s.x, sp.s.z) : [sp.s.x, sp.s.z], reg = { tipo: sp.s.tipo, x: Math.round(l[0] * 10) / 10, z: Math.round(l[1] * 10) / 10 };
+    sp.v.splice(sp.v.findIndex(vg => vg.m === m), 1); this.mobs.delete(m.id); if(!sp.v.length) this.L.splice(this.L.indexOf(sp), 1);
+    let erro = '';
+    if(sp.s.adm){ const a = spotsDion(), i = a.findIndex(q => mesmoSpot(q, reg)); if(i >= 0){ if((a[i].n | 0) > 1) a[i].n--; else a.splice(i, 1); const r = salvaSpotsDion(a); erro = r.erro || ''; } }
+    else { const a = removidos(); a.push(Object.assign({ quando: new Date().toISOString() }, reg)); erro = salvaRemovidos(a); }
+    (this.apagados = this.apagados || []).push({ sp, reg, adm: !!sp.s.adm });
+    return { ok: 1, nome: m.T.name, tipo: reg.tipo, x: reg.x, z: reg.z, resta: sp.v.length, gm: !!sp.s.adm, erro };
+  }
+  adminDesfaz(){
+    let u = (this.apagados || []).pop();
+    if(!u){                                                            /* servidor reiniciou: devolve o ultimo registro do arquivo (spot fixo do jogo) */
+      const a = removidos(), r = a[a.length - 1]; if(!r) return { erro: 'nada para desfazer' };
+      const base = ((SP.dion_l2 && SP.dion_l2.spots) || []).concat((SP.dion_inicio && SP.dion_inicio.spots) || []).find(q => mesmoSpot(q, r)); if(!base) return { erro: 'nao achei o spot de ' + r.tipo + ' em (' + r.x + ', ' + r.z + ')' };
+      const X = this.xf, w = X ? praMundo(X, base.x, base.z) : [base.x, base.z], s = Object.assign({}, base, { x: w[0], z: w[1], h: base.h + (X ? X.y : 0) });
+      u = { sp: this.L.find(q => !q.s.adm && mesmoSpot(q.s, { tipo: s.tipo, x: s.x, z: s.z })) || { s, v: [] }, reg: { tipo: r.tipo, x: r.x, z: r.z }, adm: false };
+    }
+    if(this.L.indexOf(u.sp) < 0) this.L.push(u.sp); const vg = { m: null, t: 0 }; u.sp.v.push(vg); this.nasce(u.sp, vg, []);
+    if(u.adm){ const a = spotsDion(), i = a.findIndex(q => mesmoSpot(q, u.reg)); if(i >= 0) a[i].n = (a[i].n | 0 || 1) + 1; else { const s = u.sp.s; a.push({ tipo: s.tipo, n: 1, raio: s.raio, agr: s.agr, x: u.reg.x, z: u.reg.z, h: Math.round((s.h - (this.xf ? this.xf.y : 0)) * 100) / 100, dif: s.dif, chefe: s.chefe ? 1 : undefined, resp: s.resp }); } salvaSpotsDion(a); }
+    else { const a = removidos(); for(let i = a.length - 1; i >= 0; i--) if(mesmoSpot(a[i], u.reg)){ a.splice(i, 1); break; } salvaRemovidos(a); }
+    return { ok: 1, nome: (DG.mobs[u.reg.tipo] || {}).name || u.reg.tipo, x: u.reg.x, z: u.reg.z };
   }
   adminArq(){ return { arq: ARQ_DION, existe: fs.existsSync(ARQ_DION), salvos: spotsDion().length }; }
   adminLista(){ return this.L.filter(sp => sp.s.adm).map(sp => ({ tipo: sp.s.tipo, n: sp.s.n, x: Math.round(sp.s.x * 10) / 10, z: Math.round(sp.s.z * 10) / 10, chefe: !!sp.s.chefe })); }

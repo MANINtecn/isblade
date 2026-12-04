@@ -817,7 +817,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/portoes_dion.js?v=1"></script>
 <script src="js/horizonte.js?v=3"></script>
 <script src="js/painel_bots.js?v=7"></script>
-<script src="js/painel_admin.js?v=12"></script>
+<script src="js/painel_admin.js?v=13"></script>
 <script src="js/ui_janelas.js?v=1"></script>
 </head>
 
@@ -4684,11 +4684,22 @@ window.__malha={M:MALHA,trava:malhaTrava,cmd:function(t){return malhaComando(t);
 window.__malhaResumo=function(){
   var L=['=== MALHA (pontos sem passagem anotados no aparelho) ==='];
   if(!MALHA.lista.length)L.push('(nenhum)');MALHA.lista.forEach(function(p){L.push('x '+p.x+' z '+p.z+' y '+p.y+' regiao '+p.reg+' motivo '+p.mot+' qualidade '+p.q+' '+p.t);});return L.join('\n');};
+/* [gm 03/12] /delmob e botao Deletar do F10: apaga o mob da mira (ou o mirado ha < 20 s, ou o ultimo atingido ha < 6 s) e o lugar dele no spot; so admin (o servidor confere).
+   Devolve uma mensagem de erro, ou '' quando o pedido foi enviado (a resposta do servidor chega no chat). */
+function delMobMirado(desfazer){
+  if(!window.Net||!Net.adminCmd)return 'Deletar mob precisa estar conectado ao servidor.';
+  if(desfazer){Net.adminCmd({acao:'mob_desfazer'});return '';}
+  var ag=performance.now(),m=(S.aimM&&!S.aimM.dead)?S.aimM:((S.miraM&&!S.miraM.dead&&ag-(S.miraMT||0)<20000)?S.miraM:((S.ultMob&&!S.ultMob.dead&&ag-(S.ultMobT||0)<6000)?S.ultMob:null));
+  if(!m||m.nid==null)return 'Deletar mob: mire num mob primeiro.';
+  Net.adminCmd({acao:'mob_apagar',id:m.nid});S.miraM=null;return '';
+}
+window.delMobMirado=delMobMirado;
 function malhaComando(t){
   t=String(t||'').trim().toLowerCase();
   if(t==='/dion'||t==='/praca'){var _cp0=cidadePos();S.px=_cp0[0];S.pz=_cp0[1];if(_cp0[0]>800)S.py=_cp0[2];S.vx=0;S.vz=0;MUNDO_ULT=[S.px,S.pz];Chat.sistema('De volta a praca de Dion.');return true;}/* [posicao] voltar a Dion de proposito */
   if(t==='/malha'){var on=MundoCampo.verMalha();Chat.sistema(on?'Malha ligada: VERMELHO = nao se anda, AZUL = dentro de um mapa (vale a malha dele). /malha de novo desliga.':'Malha desligada.');return true;}
   if(t==='/travas'){Chat.sistema(MALHA.lista.length?('Pontos sem passagem anotados ('+MALHA.lista.length+'): '+MALHA.lista.slice(-6).map(function(p){return '('+p.x+', '+p.z+') '+p.mot;}).join(' | ')):'Nenhum ponto sem passagem anotado ainda.');return true;}
+  if(t==='/delmob'||t==='/delmob desfazer'){var _r=delMobMirado(t==='/delmob desfazer');if(_r)Chat.sistema(_r);return true;}/* [gm 03/12] tambem no F10 > Mobs */
   if(t==='/pos'){var dx=S.px-1500,dy=S.py||0;Chat.sistema('Posicao: mundo ('+S.px.toFixed(1)+', '+S.pz.toFixed(1)+', y '+dy.toFixed(1)+') | Dion local ('+dx.toFixed(1)+', '+S.pz.toFixed(1)+') | olhando '+(((S.face||0)*57.2958)%360).toFixed(0)+' graus');return true;}/* [dion] ajuda a apontar peca fora do lugar */
   if(t==='/travas limpar'){MALHA.lista=[];try{localStorage.removeItem('isblade.malha_travas');}catch(_){}Chat.sistema('Lista de pontos apagada.');return true;}
   return false;
@@ -16368,7 +16379,7 @@ function frame2(dt,T){
 
 
 
-    if(!onT&&MOBS.length){var bd=1.3;MOBS.forEach(function(m){if(m.dead)return;var dd=ray.ray.distanceToPoint(new THREE.Vector3(m.x,1.3*m.T.size,m.z));if(dd<bd){bd=dd;S.aimM=m;}});}
+    if(!onT&&MOBS.length){var bd=1.3;MOBS.forEach(function(m){if(m.dead)return;var dd=ray.ray.distanceToPoint(new THREE.Vector3(m.x,1.3*m.T.size,m.z));if(dd<bd){bd=dd;S.aimM=m;}});}if(S.aimM){S.miraM=S.aimM;S.miraMT=performance.now();}/* [gm 03/12] ultimo mob mirado: o botao Deletar do F10 usa (abrir o painel solta o mouse) */
 
 
 
