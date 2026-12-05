@@ -98,8 +98,8 @@
       '.l2-inv-peso{position:absolute;left:117px;top:352px;height:12px;background-repeat:repeat-x;background-size:8px 12px;pointer-events:none;}',
       '.l2-inv-pesot{position:absolute;left:117px;top:352px;width:85px;height:12px;line-height:12px;text-align:center;font:10px Tahoma,sans-serif;color:#dcdcdc;text-shadow:0 1px 1px #000;}',
       '.l2-item-slot{position:absolute;width:32px;height:32px;box-sizing:border-box;cursor:pointer;background:transparent;}',
-      '.l2-item-slot:hover::after{content:"";position:absolute;inset:-2px;background:url("assets/ui/inventory_outline_over.png") no-repeat center / 36px 36px;pointer-events:none;}',
-      '.l2-item-slot.sel::after{content:"";position:absolute;inset:-2px;background:url("assets/ui/inventory_outline_over.png") no-repeat center / 36px 36px;filter:drop-shadow(0 0 3px #ffd166);pointer-events:none;}',
+      '.l2-item-slot:hover::after{content:"";position:absolute;inset:-1px;border:1px solid rgba(255,226,150,.75);border-radius:2px;pointer-events:none;}',      /* [05/12/2026] dono: o quadrado claro por cima do icone poluia; agora so a moldura */
+      '.l2-item-slot.sel::after{content:"";position:absolute;inset:-1px;border:1px solid #ffd166;border-radius:2px;box-shadow:0 0 4px rgba(255,209,102,.8);pointer-events:none;}',
       '.l2-item-slot.empty-slot{cursor:default;}',
       '.l2-item-slot.empty-slot:hover::after{content:"";position:absolute;inset:0;background:rgba(255,209,102,0.15);border:1px dashed rgba(255,209,102,0.4);pointer-events:none;}',
       '.l2-item-slot .en{position:absolute;right:1px;top:1px;font:800 9px Tahoma,sans-serif;color:#7dff9a;text-shadow:0 1px 2px #000;pointer-events:none;}',
