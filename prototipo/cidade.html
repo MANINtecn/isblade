@@ -7438,7 +7438,7 @@ function updateProj(dt){
 
 
 
-        p.mh.push(m);damageMob(m,mobDmg({dmg:p.dmg}),{skill:p.sk,noRange:true,part:1,parts:1});if(p.ss)ssImpacto(m.x,1.4*(m.T&&m.T.size||1),m.z,m.T&&m.T.size);/* [ss-impacto] flecha com soulshot */if(p.sk.proj.paralisa)paralisaAlvo(m.x,m.z,m.T&&m.T.size||1,p.sk);
+        p.mh.push(m);damageMob(m,mobDmg({dmg:p.dmg}),{skill:p.sk,noRange:true,part:1,parts:1});if(p.ss)ssImpacto(m.x,ssChao(m)+1.4*(m.T&&m.T.size||1),m.z,m.T&&m.T.size);/* [ss-impacto] flecha com soulshot */if(p.sk.proj.paralisa)paralisaAlvo(m.x,m.z,m.T&&m.T.size||1,p.sk);
 
 
 
@@ -7470,7 +7470,7 @@ function updateProj(dt){
 
 
 
-      applyHit({id:'blade',dmg:p.dmg,sk:null,perfect:false,skill:p.sk,noRange:true,part:1,parts:1});if(p.ss)ssImpacto(S.ex,1.8,S.ez,1);if(p.sk.proj.paralisa)paralisaAlvo(S.ex,S.ez,2,p.sk);
+      applyHit({id:'blade',dmg:p.dmg,sk:null,perfect:false,skill:p.sk,noRange:true,part:1,parts:1});if(p.ss)ssImpacto(S.ex,(S.py||0)+1.8,S.ez,1);if(p.sk.proj.paralisa)paralisaAlvo(S.ex,S.ez,2,p.sk);
 
 
 
@@ -9925,7 +9925,7 @@ function applyHit(an){Net.atacou(an);REGEN.comb=performance.now()/1000;if(an.ski
 
 
   if(an.skill){SFX.skill(an.skill.som||an.skill.pose,'hit');skillHitFx(an,S.ex,S.ez);}else{SFX.play(big?'hitBig':'hit');if(an.ss)SFX.play('soulshot_hit');}
-  if(an.ss&&!an.skill){try{if(window.Brilho&&Brilho.soulshotImpacto)Brilho.soulshotImpacto();if(!ssImpacto(hx,1.8,hz,1)){burst(hx,1.8,hz,18,wpnCaster()?0x38e1ff:0x52d4ff,3.5);spark(hx,1.8,hz,3.0,0xffffff,.25);}}catch(_){}}
+  if(an.ss&&!an.skill){try{if(window.Brilho&&Brilho.soulshotImpacto)Brilho.soulshotImpacto();var ssY=(S.py||0)+1.8;if(!ssImpacto(hx,ssY,hz,1)){burst(hx,ssY,hz,18,wpnCaster()?0x38e1ff:0x52d4ff,3.5);spark(hx,ssY,hz,3.0,0xffffff,.25);}}catch(_){}}
 
 
 
@@ -12060,7 +12060,7 @@ function damageMob(m,dmg,an){
 
 
   if(an.skill){SFX.skill(an.skill.som||an.skill.pose,'hit');skillHitFx(an,m.x,m.z);}else{SFX.play('hit');if(an.ss)SFX.play('soulshot_hit');}
-  if(an.ss&&!an.skill){try{if(window.Brilho&&Brilho.soulshotImpacto)Brilho.soulshotImpacto();if(!ssImpacto(m.x,1.4*m.T.size,m.z,m.T.size)){burst(m.x,1.4*m.T.size,m.z,18,wpnCaster()?0x38e1ff:0x52d4ff,3.5);spark(m.x,1.4*m.T.size,m.z,3.0,0xffffff,.25);}}catch(_){}}
+  if(an.ss&&!an.skill){try{if(window.Brilho&&Brilho.soulshotImpacto)Brilho.soulshotImpacto();var ssY=ssChao(m)+1.4*m.T.size;/* [ss-impacto] altura do chao do mob (Dion fica em y -46: no y fixo o impacto saia 48 m acima, fora da tela) */if(!ssImpacto(m.x,ssY,m.z,m.T.size)){burst(m.x,ssY,m.z,18,wpnCaster()?0x38e1ff:0x52d4ff,3.5);spark(m.x,ssY,m.z,3.0,0xffffff,.25);}}catch(_){}}
 
 
 
@@ -13314,6 +13314,7 @@ function ssAtivo(){/* [soulshot 05/12/2026] como no L2: so o tiro LIGADO, do gra
   SS_AUTO.forEach(function(k){var c=C[k];if(!c||(c.grau||'sem')!==g||!((CONSUM[k]|0)>0))return;if(mag?c.ss==='fighter':c.ss!=='fighter')return;if(!r||c.ss==='blessed')r=k;});
   return r?{id:r,c:C[r]}:null;
 }
+function ssChao(m){var y=m&&m.g&&m.g.position?m.g.position.y:NaN;return isFinite(y)?y:(S.py||0);}/* [ss-impacto] chao do mob (grupo dele); sem grupo = o chao do jogador */
 function ssImpacto(x,y,z,tam){/* [ss-impacto 05/12/2026] impacto do soulshot no alvo com as pecas do proprio L2 (js/ss_l2.js); false = cai no estouro antigo */
   try{if(window.SSL2&&SSL2.pronto())return SSL2.impacto(scene,x,y,z,{magia:wpnCaster(),escala:.055*Math.max(.8,Math.min(2.2,tam||1))});}catch(_){}return false;}
 function ssTiro(an){/* [soulshot] o servidor desconta; aqui aplica o bonus no dano e ativa o brilho L2 na arma, SO com o tiro ligado */
