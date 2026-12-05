@@ -392,13 +392,13 @@ function curaJog(c, A, V, base, t, fx){
 }
 /* [clerigo] fase 2: skills de suporte. Alvo = aliado que o jogo mirou (m.al), se estiver perto; senao o proprio Clerigo. Ajudar quem esta em PvP flaga o Clerigo. */
 const fatorInt = A => NATIVO ? 1 : 1 + Math.max(0, (A.pers ? (Prog.statsDe(A.pers).int | 0) : 18) - 18) / 100;      /* [L2] buff/escudo nao cresce com INT antigo */
-/* [L2] cura igual ao aCis (handler Heal, tipo HEAL): poder da skill no nivel + raiz(mAtkMul x M.Atk); mAtkMul = 2 (4 com Blessed Spiritshot, que o jogo ainda nao tem);
+/* [L2] cura igual ao aCis (handler Heal, tipo HEAL): poder da skill no nivel + raiz(mAtkMul x M.Atk); mAtkMul = 2 (4 com Blessed Spiritshot);
    mago com Spiritshot ganha + o MP de consumo da skill (mpConsume, sem o inicial). Skill antiga (sem L2) segue o campo cura do JSON. */
 function curaL2(A, d, t){
   const nv = d.niveis || d.l2niv; if(!NATIVO || !d.l2 || !nv) return d.cura || 0;
   const L = (A.pers && A.pers.level) || A.lv || 1; let i = 0; nv.forEach((n, j) => { if(L >= n[0]) i = j; });      /* nivel da skill = o maior que o personagem ja alcancou (niveis = [nivel minimo, poder]) */
   const s = statusDe(A, t), ss = (A.ssUlt || 0) > 0, k = SKL2[d.l2id], mpc = k && k.mpc && k.mpc.length ? k.mpc[Math.min(i, k.mpc.length - 1)] | 0 : 0;
-  return Math.round(nv[i][1] + (ss && s.mago ? mpc : 0) + Math.sqrt(2 * s.mAtk));
+  return Math.round(nv[i][1] + (ss && s.mago ? mpc : 0) + Math.sqrt((ss && A.bss ? 4 : 2) * s.mAtk));      /* [soulshot 05/12] mAtkMul 4 com Blessed Spiritshot */
 }
 function ajudaFlag(c, A, V, t){ if(V !== A && abertoAqui(c, V) && (temFlag(V, t) || temKarma(V)) && !temKarma(A)) A.flagAte = Math.max(A.flagAte || 0, t + FLAG_S); }
 function suporteSkill(c, A, d, m, t){
@@ -537,7 +537,8 @@ function nivelTab(tab, A){ if(!tab) return null; const L = (A.pers && A.pers.lev
 function racaMul(J, mo, t){ const r = (SL2.dados().mobs[mo.tipo] || {}).raca; return r ? 1 + bSt(J, 'pAtk-' + r, t).add / 100 : 1; }      /* aCis Formulas: raceMul = 1 + (pAtk-<raca> - resist) / 100 */
 function armaFalha(A, s){ if(!s.armas || A.isBot || !A.pers) return ''; if(s.armas.every(a => a === 'SHIELD')) return Inv.temEscudo(A.pers) ? '' : 'escudo'; const tp = Inv.armaTipo(A.pers); return tp && s.armas.includes(tp) ? '' : 'arma'; }      /* sem arma do tipo que a skill pede no aCis (weaponsAllowed): nao sai */
 function poderL2(s, A){ if(!s.niveis) return s.dmg; const L = (A.pers && A.pers.level) || A.lv || 1; let p = s.niveis[0][1]; for(const n of s.niveis) if(L >= n[0]) p = n[1]; return p; }
-function tiro(J){ if(!J) return 0; if(J.isBot) return (J.en || 0) >= 4 ? 0.35 : 0; const r = J.pers && Inv.tiro(J.pers); if(!r) return 0; envia(J, { t: 'ss', id: r.id, n: r.n }); return r.bonus; }      /* soulshot automatico: 1 por ataque */
+function tiro(J){ if(!J) return 0; if(J.isBot) return (J.en || 0) >= 4 ? 0.35 : 0; const r = J.pers && Inv.tiro(J.pers); J.bss = !!(r && r.bless && r.bonus); if(!r) return 0; envia(J, { t: 'ss', id: r.id, n: r.n, fim: r.acabou ? 1 : 0 }); if(r.acabou) envia(J, { t: 'inv', inv: J.pers.inv }); return r.bonus; }      /* [soulshot 05/12/2026] so o tiro ligado e do grau da arma; acabou = desliga (inv.auto) */
+const ssNat = (A, sb) => sb > 0 ? (A.bss ? 2 : 1) : 0;      /* nat.ss: 1 = Soulshot/Spiritshot (x2), 2 = Blessed Spiritshot (M.Atk x4 no aCis) */
 /* ---- ataque padrao em ponto mirado (mago): o cristal brota onde ele mira (ate `alcance`) apos o aviso; quem ainda estiver no raio leva o dano (da para sair) ---- */
 function ataqueMira(c, A, m, t){
   const mb = BASICO[A.arma], nv = mb.niveis[m.id]; if(!nv || t - A.ultB < .5) return; A.ultB = t; const dmgM = Math.round(nv.dmg * (1 + tiro(A)));      /* [mago 23/11/2026] intervalo minimo entre ataques padrao do cajado: .22 -> .5 s (o cliente ja conjura mais devagar) */
@@ -561,7 +562,7 @@ function ataque(c, A, m){
   if(!A.cd) A.cd = {};
   if(m.k === 'b' && BASICO[A.arma] && BASICO[A.arma].proj){                  /* [clerigo] ataque basico de projetil (Lamina de Luz): voa de verdade, cura aliado e fere inimigo */
     const mb = BASICO[A.arma]; if(!mb.niveis[m.id] || t - A.ultB < .22) return; A.ultB = t; if(typeof m.f === 'number') A.f = m.f;
-    if(mb.l2 && mb.l2.niveis){ if(NATIVO && !gastaMp(A, mpSkill(mb.l2, A, mb.l2.id))) return; const sb = tiro(A); criaProj(c, A, { dmg: Math.round(poderL2(mb.l2, A) * (1 + sb)), range: mb.range, proj: mb.proj, magia: true, nat: NATIVO ? { mag: true, ss: sb > 0, poder: poderL2(mb.l2, A) } : null }, -1); return; }      /* [classes-l2] ataque padrao = magia do L2 (Wind Strike, Aura Bolt...): dano pela formula da skill com o poder do nivel, nao pelo golpe da arma */
+    if(mb.l2 && mb.l2.niveis){ if(NATIVO && !gastaMp(A, mpSkill(mb.l2, A, mb.l2.id))) return; const sb = tiro(A); criaProj(c, A, { dmg: Math.round(poderL2(mb.l2, A) * (1 + sb)), range: mb.range, proj: mb.proj, magia: true, nat: NATIVO ? { mag: true, ss: ssNat(A, sb), poder: poderL2(mb.l2, A) } : null }, -1); return; }      /* [classes-l2] ataque padrao = magia do L2 (Wind Strike, Aura Bolt...): dano pela formula da skill com o poder do nivel, nao pelo golpe da arma */
     criaProj(c, A, { dmg: Math.round(mb.dmg * (1 + tiro(A))), range: mb.range, proj: mb.proj, cura: mb.cura }, -1); return;
   }
   if(m.k === 'b' && BASICO[A.arma]){ ataqueMira(c, A, m, t); return; }
@@ -577,7 +578,7 @@ function ataque(c, A, m){
   } else return;
   A.f = typeof m.f === 'number' ? m.f : A.f;
   const ss = parte2 ? (A.ssUlt || 0) : (A.ssUlt = tiro(A)); if(!parte2) A.ssT = t; if(ss) d = Object.assign({}, d, { dmg: Math.round(d.dmg * (1 + ss)) });
-  if(NATIVO && sk && sk.niveis && sk.l2){ const tp = sk.l2tipo; d = Object.assign({}, d, { nat: { mag: tp ? /MDAM|DRAIN/.test(tp) : SL2.ehMago(CLASSE_DA_ARMA[A.arma] || ''), ss: ss > 0, poder: poderL2(sk, A) * (d.cargaMc || 1) } }); }      /* [fase5] skill do L2: poder do nivel + formula nativa */
+  if(NATIVO && sk && sk.niveis && sk.l2){ const tp = sk.l2tipo; d = Object.assign({}, d, { nat: { mag: tp ? /MDAM|DRAIN/.test(tp) : SL2.ehMago(CLASSE_DA_ARMA[A.arma] || ''), ss: ssNat(A, ss), poder: poderL2(sk, A) * (d.cargaMc || 1) } }); }      /* [fase5] skill do L2: poder do nivel + formula nativa */
   else if(NATIVO && m.k === 'b' && !BASICO[A.arma]) d = Object.assign({}, d, { nat: { mag: false, ss: ss > 0, poder: 0 } });      /* soulshot: o 2o golpe da skill usa o mesmo tiro */
   if(d.suporte){ if(!parte2) suporteSkill(c, A, d, m, t); return; }                                          /* [clerigo] escudo / purificacao / prece */
   if(d.area){ if(!parte2) areaSkill(c, A, d, m); return; }                                                    /* [mago] skill de area: aviso e dano no ponto mirado */
@@ -707,6 +708,7 @@ wss.on('connection', ws => {
     else if(m.t === 'usar'){                                         /* consumivel: o servidor gasta, confere a recarga e devolve o efeito */
       if(!J.pers) return; const r = Inv.usar(J.pers, J, String(m.id || '').slice(0, 24), agora());
       if(r.erro){ envia(J, { t: 'inv', inv: J.pers.inv, erro: r.erro }); return; }
+      if(r.ssAuto !== undefined){ Contas.grava(); envia(J, { t: 'chat', n: 'Sistema', m: (r.ssAuto ? 'Uso automatico de ' + r.nome + ' ligado.' + (r.grau ? ' Atencao: ' + r.grau + '.' : '') : 'Uso automatico de ' + r.nome + ' desligado.'), c: 's' }); envia(J, { t: 'inv', inv: J.pers.inv }); return; }      /* [soulshot 05/12/2026] liga/desliga como no L2 */
       Contas.grava(); let hp;
       if(r.cura && c.mapa !== 'masmorra' && !J.morto){ J.hp = Math.min(J.pmax, J.hp + Math.round(J.pmax * r.cura)); hp = J.hp; difunde(c, { t: 'cura', v: J.id, hp: J.hp }); }      /* PvP e cidade: a vida e do servidor */
       if(r.revive){ const t2 = agora(); J.morto = false; J.cargas = 0; J.bL2 = null; J.hp = Math.max(1, Math.round(J.pmax * r.revive)); J.imune = t2 + 2; hp = J.hp; difunde(c, { t: 'resp', id: J.id, x: r2(J.x), z: r2(J.z), hp: J.hp, pm: J.pmax, keep: 1 }); }      /* [pergaminho-res] levanta onde caiu */

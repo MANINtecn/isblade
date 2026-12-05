@@ -108,7 +108,7 @@ function fisico(A, V, o){ o = o || {};
   d *= o.semVar ? 1 : aleat(.1); return { dano: Math.max(1, Math.round(d)), crit };
 }
 function magico(A, V, poder, o){ o = o || {};
-  const crit = o.crit !== undefined ? o.crit : Math.random() * 100 < 5, m = A.mAtk * (o.ss ? 2 : 1);      /* critico magico base: 5% (aCis calcMCrit) */
+  const crit = o.crit !== undefined ? o.crit : Math.random() * 100 < 5, m = A.mAtk * (o.ss === 2 ? 4 : o.ss ? 2 : 1);      /* [soulshot 05/12] Blessed Spiritshot: M.Atk x4 (aCis) */      /* critico magico base: 5% (aCis calcMCrit) */
   let d = 91 * Math.sqrt(m) / Math.max(1, V.mDef) * poder * (crit ? 4 : 1); d *= o.semVar ? 1 : aleat(.05); return { dano: Math.max(1, Math.round(d)), crit };
 }
 const intervaloGolpe = A => 500000 / Math.max(50, A.atkSpd * (A.dexB || 1)) / 1000;           /* segundos entre golpes: 500000 / vel. de ataque (aCis) */

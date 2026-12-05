@@ -19,6 +19,11 @@ const SLOT_KEYS_NUM = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=
 // Posições X exatas dos 12 slots do ShortcutWnd alinhadas à textura metálica do Lineage 2
 const SHORTCUT_SLOT_X = [21, 58, 95, 132, 174, 211, 248, 285, 327, 364, 401, 438];
 
+/* [soulshot 05/12/2026] item da barra e um tiro (Soulshot/Spiritshot/Blessed de qualquer grau)? pela loja.json */
+function ehTiroL2(data) {
+  var id = data && (data.consumKey || data.id), L = window.Loja && window.Loja.dados && window.Loja.dados();
+  return !!(id && L && L.consumiveis && L.consumiveis[id] && L.consumiveis[id].ss);
+}
 function perChar(k) {
   try {
     var id = localStorage.getItem('isblade_active_character_id');
@@ -279,13 +284,9 @@ export const L2Hud = {
       slotEl.addEventListener('contextmenu', function(e) {
         e.preventDefault();
         var data = self.slots[idx];
-        if (data && (data.id === 'soulshot' || data.id === 'spiritshot' || (data.name && data.name.toLowerCase().indexOf('soulshot') >= 0))) {
-          self.autoSoulshot = !self.autoSoulshot;
-          self.saveSlots();
-          self.sync();
-          try {
-            if (window.banner) window.banner(self.autoSoulshot ? 'SOULSHOT ATIVADO' : 'SOULSHOT DESATIVADO', 'Disparo automático em combate', '#ffd166');
-          } catch (_) {}
+        if (data && ehTiroL2(data)) {
+          if (typeof window.usarConsumivel === 'function') window.usarConsumivel(data.consumKey || data.id);      /* [soulshot 05/12/2026] liga/desliga no servidor (antes so mudava a borda aqui e o servidor gastava sempre) */
+          setTimeout(function(){ self.sync(); }, 400);
         } else {
           self.slots[idx] = null;
           self.saveSlots();
@@ -444,8 +445,8 @@ export const L2Hud = {
         }
       }
     } else if (data.type === 'item') {
-      if (data.id === 'soulshot' || data.id === 'spiritshot' || (data.name && data.name.toLowerCase().indexOf('soulshot') >= 0)) {
-        if (typeof window.usarSoulshot === 'function') window.usarSoulshot();
+      if (typeof window.usarConsumivel === 'function' && ehTiroL2(data)) {
+        window.usarConsumivel(data.consumKey || data.id);      /* [soulshot 05/12/2026] liga/desliga no servidor (como no L2) */
       } else if (typeof window.usarConsumivel === 'function') {
         window.usarConsumivel(data.id || data.base);
       } else if (data.uid) {
@@ -498,8 +499,8 @@ export const L2Hud = {
           iconEl.innerHTML = '';
         }
         if (autoEl) {
-          var isSS = (data.id === 'soulshot' || data.id === 'spiritshot' || (data.name && data.name.toLowerCase().indexOf('soulshot') >= 0));
-          autoEl.style.display = (isSS && self.autoSoulshot) ? 'block' : 'none';
+          var ssL = typeof window.__ssAuto === 'function' ? window.__ssAuto() : [];
+          autoEl.style.display = (ehTiroL2(data) && ssL.indexOf(data.consumKey || data.id) >= 0) ? 'block' : 'none';
         }
       }
     });

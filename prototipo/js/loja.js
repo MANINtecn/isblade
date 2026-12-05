@@ -55,7 +55,7 @@
     return out;
   }
   function vazias(n, col){ var r = Math.max(col * 2, Math.ceil(n / col) * col) - n, h = ''; for(var i = 0; i < r; i++) h += '<div class="cel vz"></div>'; return h; }
-  function poe(id, q){ var x = null; cesta.forEach(function(c){ if(c.id === id && D.consumiveis[id]) x = c; }); if(x) x.q += q; else cesta.push({ id: id, q: q }); desenha(); }
+  function poe(id, q){ var cc = D.consumiveis[id]; if(cc && cc.lote) q = q * cc.lote; var x = null;      /* [soulshot 05/12/2026] tiro entra de lote em lote (100) */ cesta.forEach(function(c){ if(c.id === id && D.consumiveis[id]) x = c; }); if(x) x.q += q; else cesta.push({ id: id, q: q }); desenha(); }
   function info(sel, it8, s){
     var x = null, k = -1;
     if(sel && sel[0] === 'c') x = it8.filter(function(y){ return 'c:' + y.id === sel; })[0];

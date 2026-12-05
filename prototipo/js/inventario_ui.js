@@ -198,12 +198,12 @@
       // Inclui consumíveis do jogador (Soulshots, Poções) na mochila com ícones oficiais
       var consums = E.consum || window.CONSUM || {};
       var consumDefs = {
-        soulshot: { name: 'Soulshot: No Grade', ico: 'soulshot', id: 'soulshot' },
-        spiritshot: { name: 'Spiritshot: No Grade', ico: 'spiritshot', id: 'spiritshot' },
         pocao_vida: { name: 'Poção de Vida', ico: 'pocao_vida', id: 'pocao_vida' },
         pergaminho_res: { name: 'Pergaminho de Ressurreição', ico: 'pergaminho_res', id: 'pergaminho_res' },
         pergaminho_volta: { name: 'Pergaminho de Retorno', ico: 'pergaminho_volta', id: 'pergaminho_volta' }
       };
+      var ldC = (E.lojaDados && E.lojaDados.consumiveis) || {}, ssAuto = E.ssAuto || [];      /* [soulshot 05/12/2026] todos os tiros (grau, Blessed) vem da loja.json */
+      Object.keys(ldC).forEach(function(k){ if(ldC[k].ss) consumDefs[k] = { name: ldC[k].nome, ico: k, id: k, ss: 1 }; });
       for(var cKey in consumDefs){
         var qtd = consums[cKey];
         if(qtd !== undefined && qtd > 0){
@@ -231,8 +231,9 @@
         if(idx < bagItens.length){
           var it = bagItens[idx];
           if(it.isConsum){
+            var ssOn = ssAuto.indexOf(it.base) >= 0;
             h.push(
-              '<div class="l2-item-slot' + (sel === it.uid ? ' sel' : '') + '" draggable="true" data-u="' + esc(it.uid) + '" data-bag="1" title="' + esc(it.name) + ' (x' + it.qtd + ') - Clique direito para usar" style="left:' + sx + 'px;top:' + sy + 'px;">' +
+              '<div class="l2-item-slot' + (sel === it.uid ? ' sel' : '') + '" draggable="true" data-u="' + esc(it.uid) + '" data-bag="1" title="' + esc(it.name) + ' (x' + it.qtd + ') - ' + (consumDefs[it.base] && consumDefs[it.base].ss ? 'Clique direito liga/desliga o uso automático' + (ssOn ? ' (LIGADO)' : '') : 'Clique direito para usar') + '" style="left:' + sx + 'px;top:' + sy + 'px;' + (ssOn ? 'box-shadow:0 0 0 2px #ffe066,0 0 8px rgba(255,224,102,.85);' : '') + '">' +
                 '<img src="assets/icones/' + it.ico + '.png" width="32" height="32" alt="" style="display:block;width:32px;height:32px;pointer-events:none;" onerror="this.onerror=null;this.src=\'assets/icones/pocao_vida.png\';"/>' +
                 '<span class="en" style="color:#ffd166;font-size:8px;">' + (it.qtd > 999 ? (it.qtd / 1000).toFixed(0) + 'k' : it.qtd) + '</span>' +
               '</div>'
@@ -268,9 +269,9 @@
             '<div class="l2-inv-tooltip">',
             '  <b style="color:#ffd166">' + esc(cDef.name) + '</b>',
             '  <small>Consumível · Quantidade: ' + qtdC + '</small>',
-            '  <small style="color:#8fa4c2;margin-top:4px;display:block;">Dica: Clique com o botão direito para usar imediatamente.</small>',
+            '  <small style="color:#8fa4c2;margin-top:4px;display:block;">' + (cDef.ss ? 'Clique direito liga/desliga o uso automático (' + (ssAuto.indexOf(cKey) >= 0 ? 'LIGADO' : 'desligado') + '). Só vale no grau da sua arma.' : 'Dica: Clique com o botão direito para usar imediatamente.') + '</small>',
             '  <div class="l2-inv-tooltip-bts">',
-            '    <button type="button" class="l2-inv-btn" data-a="usar" data-v="' + esc(cDef.id) + '">USAR</button>',
+            '    <button type="button" class="l2-inv-btn" data-a="usar" data-v="' + esc(cDef.id) + '">' + (cDef.ss ? (ssAuto.indexOf(cKey) >= 0 ? 'DESLIGAR' : 'LIGAR') : 'USAR') + '</button>',
             '  </div>',
             '</div>'
           );

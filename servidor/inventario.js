@@ -7,11 +7,12 @@
    Graus (itens.json -> graus): Sem grau / D / C...; grau acima do nivel equipa com penalidade de grau (status_l2.js); o grau que cai depende do mapa/dificuldade (dungeon.json -> drops.graus / grausChefe). */
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const DADOS = path.join(__dirname, '..', 'prototipo', 'data');
-let D = null, DG = null, LJ = null, DR = null;
+let D = null, DG = null, LJ = null, DR = null, TR = null;
 function carrega(){
   try { D = JSON.parse(fs.readFileSync(path.join(DADOS, 'itens.json'), 'utf8')); } catch(e){ console.error('inventario: sem itens.json', e.message); }
   try { DG = JSON.parse(fs.readFileSync(path.join(DADOS, 'dungeon.json'), 'utf8')); } catch(e){ DG = null; }
   try { DR = JSON.parse(fs.readFileSync(path.join(DADOS, 'l2_drops.json'), 'utf8')); } catch(e){ DR = null; }      /* [fase5] listas de drop do aCis (tools/l2_dados/extrair_drops_l2.py) */
+  try { TR = JSON.parse(fs.readFileSync(path.join(DADOS, 'l2_tiros.json'), 'utf8')).armas; } catch(e){ TR = null; }      /* [soulshot 05/12/2026] tiros gastos por ataque de cada arma (aCis) */
   try { LJ = JSON.parse(fs.readFileSync(path.join(DADOS, 'loja.json'), 'utf8')); } catch(e){ LJ = null; console.error('inventario: sem loja.json', e.message); }
   /* [fase5 02/12/2026] loja do L2: Galladucci vende o equipamento Sem grau e Mammon o grau D, ao PRECO do L2 (preco do item x 1,15 = buyLists do aCis; a venda paga a metade) */
   if(LJ && D){ const cons = k => (LJ.lojas[k] || []).filter(id => LJ.consumiveis[id]), eq = g => D.bases.filter(b => b.l2 && b.preco > 0 && (b.grau || 'sem') === g && !/^(Shadow|Traveler)/.test(b.name)).map(b => b.id);
@@ -29,7 +30,7 @@ const baseDe = (id, pers) => {
   if(pers && D.migraTipo && D.migraTipo[id] && !D.bases.some(x => x.id === id) && b && !armaduraOk(b, pers)){ const alt = D.migraTipo[id][tiposDe(pers)[0]]; if(alt) b = D.bases.find(x => x.id === alt) || b; }
   return b;
 };
-const grauDe = b => (b && b.grau) || 'sem';
+const grauDe = b => (b && b.grau) || 'sem', ehTiro = id => !!(LJ && LJ.consumiveis[id] && LJ.consumiveis[id].ss);
 const novoUid = () => 'i' + crypto.randomBytes(6).toString('hex');
 
 function mkItem(baseId, rar){
@@ -85,7 +86,7 @@ function garante(pers){
 
     inv.consum = {};
     const sId = (classe === 'staff' || classe === 'book') ? 'spiritshot' : 'soulshot';
-    inv.consum[sId] = 500;
+    inv.consum[sId] = 200;      /* [soulshot 05/12/2026] pacote de iniciante (desligado: clique direito liga, como no L2) */
     inv.consum.pocao_vida = 10;
     inv.consum.pergaminho_volta = 2;
     pers.inv = inv;
@@ -98,10 +99,7 @@ function garante(pers){
   if(inv.adena < 1000) inv.adena = 1000;      /* adena inicial para compras/testes */
   if(!inv.consum || typeof inv.consum !== 'object') inv.consum = {};
   for(const k of Object.keys(inv.consum)){ const n = Math.floor(+inv.consum[k] || 0); if(n > 0 && LJ && LJ.consumiveis[k]) inv.consum[k] = n; else delete inv.consum[k]; }
-  if(inv.consum.soulshot === undefined && inv.consum.spiritshot === undefined){
-    const sId = (classe === 'staff' || classe === 'book') ? 'spiritshot' : 'soulshot';
-    inv.consum[sId] = 500;                    /* [soulshot] carga inicial de 500 tiros (como no L2) */
-  }
+  inv.auto = (Array.isArray(inv.auto) ? inv.auto : []).filter((k, i, a) => ehTiro(k) && inv.consum[k] > 0 && a.indexOf(k) === i);      /* [soulshot 05/12/2026] tiros ligados (antes: 500 gratis de novo sempre que acabava) */
   if(classe === 'shield'){
     if(!inv.equip.weapon){
       const existingSwd = inv.items.find(i => { const b = baseDe(i.base); return b && b.slot === 'weapon'; });
@@ -124,7 +122,7 @@ function garante(pers){
 }
 
 /* ---- loja (data/loja.json): comprar consumivel, vender equipamento, usar consumivel ---- */
-const MAX_PILHA = 999, precoL2 = b => Math.max(1, Math.round((b.preco || 0) * 1.15));      /* [fase5] preco de compra do L2 = preco do item x 1,15 */
+const MAX_PILHA = 999, pilhaDe = id => (ehTiro(id) ? 99999 : MAX_PILHA), precoL2 = b => Math.max(1, Math.round((b.preco || 0) * 1.15));      /* [fase5] preco de compra do L2 = preco do item x 1,15 */
 function comprar(pers, loja, id, qtd){
   const inv = garante(pers); if(!inv || !LJ) return 'Loja indisponivel.';
   const lista = LJ.lojas[loja]; if(!lista || lista.indexOf(id) < 0) return 'Esse comerciante nao vende isso.';
@@ -135,8 +133,8 @@ function comprar(pers, loja, id, qtd){
     if(inv.items.length >= D.bagMax) return 'Sua mochila esta cheia.'; if(inv.adena < preco) return 'Adena insuficiente (precisa de ' + preco + ').';
     inv.adena -= preco; inv.items.push(mkItem(eb.id, 'normal')); return '';
   }
-  const c = LJ.consumiveis[id]; qtd = Math.floor(+qtd || 0); if(!c || qtd < 1 || qtd > 100) return 'Quantidade invalida.';
-  if((inv.consum[id] || 0) + qtd > MAX_PILHA) return 'Voce ja carrega o maximo desse item.';
+  const c = LJ.consumiveis[id]; qtd = Math.floor(+qtd || 0); if(!c || qtd < 1 || qtd > (c.ss ? 10000 : 100)) return 'Quantidade invalida.';
+  if((inv.consum[id] || 0) + qtd > pilhaDe(id)) return 'Voce ja carrega o maximo desse item.';
   const total = c.preco * qtd; if(inv.adena < total) return 'Adena insuficiente (precisa de ' + total + ').';
   inv.adena -= total; inv.consum[id] = (inv.consum[id] || 0) + qtd; return '';
 }
@@ -150,7 +148,12 @@ function vender(pers, uid){
 function usar(pers, J, id, agora){
   const inv = garante(pers); if(!inv || !LJ) return { erro: 'Indisponivel.' };
   const c = LJ.consumiveis[id]; if(!c) return { erro: 'Item desconhecido.' };
-  if(c.ss) return { erro: c.nome + ' e automatico: gasta 1 por ataque enquanto voce tiver.' };
+  if(c.ss){      /* [soulshot 05/12/2026] como no L2: usar = ligar/desligar o uso automatico */
+    if(inv.auto.indexOf(id) >= 0){ inv.auto = inv.auto.filter(k => k !== id); return { erro: '', id, nome: c.nome, ssAuto: 0 }; }
+    if(!(inv.consum[id] > 0)) return { erro: 'Voce nao tem ' + c.nome + '.' };
+    inv.auto.push(id); const b = armaEq(pers);
+    return { erro: '', id, nome: c.nome, ssAuto: 1, grau: (c.grau || 'sem') === grauDe(b) ? '' : 'nao serve na sua arma (' + (b ? 'grau ' + (grauDe(b) === 'sem' ? 'sem grau' : grauDe(b)) : 'sem arma') + ')' };
+  }
   if(!(inv.consum[id] > 0)) return { erro: 'Voce nao tem ' + c.nome + '.' };
   if(c.revive && !(J.morto || J.hp <= 0)) return { erro: c.nome + ' so vale quando voce caiu.' };      /* [pergaminho-res] */
   if(!c.revive && (J.morto || J.hp <= 0)) return { erro: 'Voce caiu: so o pergaminho de ressurreicao ou um clerigo levantam voce.' };
@@ -159,11 +162,26 @@ function usar(pers, J, id, agora){
   return { erro: '', id, nome: c.nome, cura: c.cura || 0, volta: !!c.volta, revive: c.revive || 0 };
 }
 
-/* soulshot / spiritshot automatico: gasta 1 por ataque se tiver (mago usa spiritshot); devolve {id, n, bonus} ou null */
+/* [soulshot 05/12/2026] como no L2: so gasta o tiro LIGADO (inv.auto) do grau da arma equipada; cada ataque gasta o que a arma pede (aCis soulshots/spiritshots).
+   Mago usa Spiritshot (Blessed na frente, se ligado). Sem o bastante: desliga e avisa. Devolve {id, n, bonus, bless, acabou} ou null. */
+function armaEq(pers){ const inv = pers && pers.inv; if(!inv || !inv.equip) return null; const it = (inv.items || []).find(i => i.uid === inv.equip.weapon); return it ? baseDe(it.base) || null : null; }
 function tiro(pers){
-  const inv = pers && pers.inv; if(!inv || !inv.consum || !LJ) return null;
-  const id = (armaDaClasse(pers) === 'staff' || armaDaClasse(pers) === 'book') ? 'spiritshot' : 'soulshot', c = LJ.consumiveis[id]; if(!c || !(inv.consum[id] > 0)) return null;
-  inv.consum[id]--; const n = inv.consum[id]; if(!n) delete inv.consum[id]; return { id, n, bonus: c.bonus || 0 };
+  const inv = pers && pers.inv; if(!inv || !inv.consum || !LJ || !Array.isArray(inv.auto) || !inv.auto.length) return null;
+  const magia = armaDaClasse(pers) === 'staff' || armaDaClasse(pers) === 'book', b = armaEq(pers), g = grauDe(b), tr = TR && b && b.l2 && TR[b.l2.id], n = Math.max(1, tr ? tr[magia ? 1 : 0] | 0 : 1);
+  const ok = inv.auto.filter(k => { const c = LJ.consumiveis[k]; return c && (c.grau || 'sem') === g && (magia ? c.ss !== 'fighter' : c.ss === 'fighter'); }).sort((x, y) => (LJ.consumiveis[y].ss === 'blessed') - (LJ.consumiveis[x].ss === 'blessed'));
+  if(!ok.length) return null;
+  const id = ok[0], c = LJ.consumiveis[id];
+  if((inv.consum[id] || 0) < n){ inv.auto = inv.auto.filter(k => k !== id); return { id, n: inv.consum[id] || 0, bonus: 0, acabou: 1, nome: c.nome }; }
+  inv.consum[id] -= n; const r = inv.consum[id]; if(!r){ delete inv.consum[id]; inv.auto = inv.auto.filter(k => k !== id); }
+  return { id, n: r, bonus: c.bonus || 0, bless: c.ss === 'blessed', nome: c.nome, acabou: r ? 0 : 1 };
+}
+/* drop de tiros: o aCis nao poe soulshot nem minerio nas listas de drop; dono (05/12) pediu que caia de mob -> pacote pequeno do grau do nivel do mob */
+const GRAU_NV = [[76, 'S'], [61, 'A'], [52, 'B'], [40, 'C'], [20, 'D'], [0, 'sem']], SUF = { sem: '', D: '_d', C: '_c', B: '_b', A: '_a', S: '_s' };
+function tiroDrop(inv, tipo, nvPers){
+  const Q = (DG && DG.drops && DG.drops.tiros) || { chance: .06, qtd: [15, 40], espirito: .35 }; if(Math.random() >= Q.chance) return null;
+  const T = DG && DG.mobs && DG.mobs[tipo], nv = (T && T.l2 && T.l2.nivel) || nvPers || 1, g = GRAU_NV.find(x => nv >= x[0])[1];
+  const id = (Math.random() < Q.espirito ? 'spiritshot' : 'soulshot') + SUF[g]; if(!LJ || !LJ.consumiveis[id]) return null;
+  const qtd = Q.qtd[0] + Math.floor(Math.random() * (Q.qtd[1] - Q.qtd[0] + 1)); inv.consum[id] = Math.min(pilhaDe(id), (inv.consum[id] || 0) + qtd); return { id, qtd };
 }
 /* ---- ferreiro Altran (data/loja.json -> encantar): +1..+max; ate 'seguro' nunca falha; depois a falha QUEBRA o item (como no L2) ---- */
 function chanceEnc(E, alvo){ if(alvo <= E.seguro) return 1; for(const [ate, c] of E.chance) if(alvo <= ate) return c; return E.chance[E.chance.length - 1][1]; }
@@ -254,10 +272,11 @@ function abate(pers, tipo, dif, xpDoAbate, adenaL2, rateItens){
       const soma = cat.reduce((s, d) => s + d[3], 0); if(Math.random() * 1e6 >= Math.min(1e6, soma * rateItens)) continue;
       let r = Math.random() * soma, esc = cat[cat.length - 1]; for(const d of cat){ r -= d[3]; if(r <= 0){ esc = d; break; } }
       const qtd = esc[1] + Math.floor(Math.random() * (esc[2] - esc[1] + 1)), ck = Object.keys(LJ ? LJ.consumiveis : {}).find(k => LJ.consumiveis[k].l2 === esc[0]);
-      if(ck){ inv.consum[ck] = Math.min(MAX_PILHA, (inv.consum[ck] || 0) + qtd); cons.push({ id: ck, qtd }); continue; }
+      if(ck){ inv.consum[ck] = Math.min(pilhaDe(ck), (inv.consum[ck] || 0) + qtd); cons.push({ id: ck, qtd }); continue; }
       if(inv.items.length >= D.bagMax){ cheia = true; continue; }
       const it = mkItem('l2_' + esc[0], 'normal'); if(it){ inv.items.push(it); itens.push(it); }
     }
+    const td = tiroDrop(inv, tipo, pers.level); if(td) cons.push(td);
     return { adena: adenaL2, itens, cons, cheia };
   }
   const Q = Object.assign({}, DROPS0, (DG && DG.drops) || {}), cat = categoria(tipo), C = cat === 'comum' ? null : (Q[cat] || DROPS0[cat]);
@@ -278,7 +297,8 @@ function abate(pers, tipo, dif, xpDoAbate, adenaL2, rateItens){
       const it = mkItem(bases[Math.floor(Math.random() * bases.length)].id, rar); if(it){ inv.items.push(it); itens.push(it); }
     }
   }
-  return { adena, itens, cheia: n > itens.length && inv.items.length >= D.bagMax };
+  const td = tiroDrop(inv, tipo, pers.level);
+  return { adena, itens, cons: td ? [td] : [], cheia: n > itens.length && inv.items.length >= D.bagMax };
 }
 
 function temEscudo(pers){ const inv = pers && pers.inv; return !!(inv && inv.equip && inv.equip.shield && (inv.items || []).some(i => i.uid === inv.equip.shield)); }      /* [05/12/2026] skills do aCis com weaponsAllowed SHIELD (Shield Slam, Vengeance, Physical Mirror) */
