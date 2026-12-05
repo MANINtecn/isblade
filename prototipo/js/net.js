@@ -655,7 +655,8 @@ export const Net = (function(){
       else if(a === 'mais') ctx.sysMsg('Troca, amigo e cochicho: em breve');
       desenhaAlvo();
     });
-    anelAlvo = new THREE.Mesh(new THREE.RingGeometry(.85, 1.0, 40), new THREE.MeshBasicMaterial({ color: 0xf5c451, transparent: true, opacity: .85, side: THREE.DoubleSide, depthTest: false })); anelAlvo.rotation.x = -Math.PI / 2; anelAlvo.renderOrder = 998; anelAlvo.visible = false; ctx.scene.add(anelAlvo);
+    if(window.MarcaAlvo) anelAlvo = MarcaAlvo.cria('pvp');      /* [marca-alvo 05/12] jogador como alvo: marca de PvP (anel duplo vermelho com mira) */
+    else { anelAlvo = new THREE.Mesh(new THREE.RingGeometry(.85, 1.0, 40), new THREE.MeshBasicMaterial({ color: 0xf5c451, transparent: true, opacity: .85, side: THREE.DoubleSide, depthTest: false })); anelAlvo.rotation.x = -Math.PI / 2; anelAlvo.renderOrder = 998; } anelAlvo.visible = false; ctx.scene.add(anelAlvo);
     menuEl.addEventListener('click', function(e){
       var el = e.target.closest ? e.target.closest('[data-a]') : null; if(!el || el.disabled) return; var a = el.getAttribute('data-a'), v = el.getAttribute('data-v');
       if(a === 'aba'){ var it = ITENS.filter(function(i){ return i.k === v; })[0]; if(it && it.ativo){ aba = v; if(v === 'canal') carregaCanais(); if(v === 'rank') carregaRank(); if(v === 'cla') send({ t: 'cla', k: 'ver' }); } else ctx.sysMsg((it ? it.nome : 'Isso') + ': em breve'); }
@@ -798,7 +799,7 @@ export const Net = (function(){
     desenhaPed();
     var e = alvo(); if(N.alvo && !e){ selecionar(0); return; } if(!e){ return; }
     var S = ctx.getS(); if(Math.hypot(e.x - S.px, e.z - S.pz) > 90 || !e.dentro){ selecionar(0); return; }
-    if(anelAlvo){ anelAlvo.visible = !!e.vis; anelAlvo.position.set(e.x, .15, e.z); var k = 1 + Math.sin(performance.now() / 220) * .06; anelAlvo.scale.set(k, k, k); }
+    if(anelAlvo){ anelAlvo.visible = !!e.vis; anelAlvo.position.set(e.x, (typeof e.gy === 'number' ? e.gy + .04 : .15), e.z); if(!anelAlvo.userData.tick){ var k = 1 + Math.sin(performance.now() / 220) * .06; anelAlvo.scale.set(k, k, k); } }
     if(--tAlvo <= 0){ tAlvo = 6; desenhaAlvo(); }
   }
   var tAlvo = 0;

@@ -813,6 +813,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/l2_teleport.js?v=2"></script>
 <script src="js/l2_npcs.js?v=14"></script>
 <script src="js/dion_npcs.js?v=10"></script>
+<script src="js/marca_alvo.js?v=1"></script>
 <script src="js/dion_objetos.js?v=3"></script>
 <script src="js/portoes_dion.js?v=1"></script>
 <script src="js/horizonte.js?v=3"></script>
@@ -1290,7 +1291,7 @@ window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 
 import { Guardiao } from './js/guardiao.js?v=49';
-import { Net } from './js/net.js?v=74';
+import { Net } from './js/net.js?v=75';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -4700,8 +4701,11 @@ window.delMobMirado=delMobMirado;
 var ANEL_ALVO=null;
 function alvoFixo(){var m=S.alvoM;if(!m)return null;if(m.dead||MOBS.indexOf(m)<0||Math.hypot(m.x-S.px,m.z-S.pz)>45){poeAlvo(null);return null;}return m;}
 function poeAlvo(m){S.alvoM=m||null;S.alvoMT=performance.now();
-  try{if(!ANEL_ALVO){ANEL_ALVO=new THREE.Mesh(new THREE.RingGeometry(.86,1,48),new THREE.MeshBasicMaterial({color:0xffc83a,transparent:true,opacity:.85,depthWrite:false,side:THREE.DoubleSide}));ANEL_ALVO.rotation.x=-Math.PI/2;ANEL_ALVO.renderOrder=5;scene.add(ANEL_ALVO);}ANEL_ALVO.visible=!!m;}catch(_){}}
-function anelAlvoTick(){var m=alvoFixo();if(!ANEL_ALVO)return;if(!m){ANEL_ALVO.visible=false;return;}ANEL_ALVO.visible=true;var r=Math.max(.7,((m.T&&m.T.size)||1)*(m.esc||1)*.9);ANEL_ALVO.scale.set(r,r,r);ANEL_ALVO.position.set(m.x,(m.g?m.g.position.y:0)+.06,m.z);ANEL_ALVO.material.color.setHex(m.agr?0xff5a4a:0xffc83a);}
+  try{marcaAlvo(m);}catch(_){}}
+/* [marca-alvo 05/12] marca de chao do alvo: modelo de mob e modelo de boss (js/marca_alvo.js); o jogador (PvP) fica no net.js */
+function marcaAlvo(m){if(!window.MarcaAlvo)return null;if(!ANEL_ALVO){ANEL_ALVO={mob:MarcaAlvo.cria('mob'),boss:MarcaAlvo.cria('boss')};scene.add(ANEL_ALVO.mob,ANEL_ALVO.boss);}
+  var boss=!!(m&&m.esc>1);ANEL_ALVO.mob.visible=!!m&&!boss;ANEL_ALVO.boss.visible=!!m&&boss;return m?(boss?ANEL_ALVO.boss:ANEL_ALVO.mob):null;}
+function anelAlvoTick(){var m=alvoFixo();if(!ANEL_ALVO)return;var g=marcaAlvo(m);if(!g)return;var r=Math.max(.7,((m.T&&m.T.size)||1)*(m.esc||1)*.9);g.scale.set(r,r,r);g.position.set(m.x,(m.g?m.g.position.y:0)+.04,m.z);if(g===ANEL_ALVO.mob)g.userData.cor(m.agr?0xff5a4a:g.userData.corBase);}
 function alturaMob(m){return (m.topH&&m.esc>1)?Math.max(2.4,m.topH):2*((m.T&&m.T.size)||1)*(m.esc||1);}
 /* mob debaixo do clique (mouse livre): projeta pe e topo de cada mob na tela e ve se o clique cai dentro; o mais perto da camera ganha */
 function mobNoClique(cx,cy){var best=null,bd=1e9,v=new THREE.Vector3();
@@ -14462,7 +14466,7 @@ function buildPad(){
 
 
 
-  window.__dbg={castSkill:castSkill,perform:perform,hitsSoma:hitsSoma,renderer:renderer,SAIDAS:SAIDAS,cam:cam,camera:camera,scene:scene,fx:{slashArc:slashArc,groundRing:groundRing,lightColumn:lightColumn,streak:streak,spark:spark,burst:burst},dgHub:dgHub,dgStart:dgStart,killMob:killMob,damageMob:damageMob,TELES:TELES,DG:DG,MOBS:MOBS,OBST:OBST,dgLoadRoom:dgLoadRoom,BOSS:function(){return BOSS_ON;},SFX:SFX,S:S,P:P,INV:function(){return INV;},ST:function(){return ST;},dropLoot:dropLoot,mkItem:mkItem,addItem:addItem,equipItem:equipItem,setWeapon:setWeapon,addMastery:addMastery,vrm:function(){return vrm;},mast:function(){return {lv:mastLevel(),xp:mastXp()};},castSkill:castSkill,SK:function(){return SK;},hurt:hurtPlayer};/* so localhost: permite testes automaticos ler/alterar o estado */
+  window.__dbg={poeAlvo:poeAlvo,castSkill:castSkill,perform:perform,hitsSoma:hitsSoma,renderer:renderer,SAIDAS:SAIDAS,cam:cam,camera:camera,scene:scene,fx:{slashArc:slashArc,groundRing:groundRing,lightColumn:lightColumn,streak:streak,spark:spark,burst:burst},dgHub:dgHub,dgStart:dgStart,killMob:killMob,damageMob:damageMob,TELES:TELES,DG:DG,MOBS:MOBS,OBST:OBST,dgLoadRoom:dgLoadRoom,BOSS:function(){return BOSS_ON;},SFX:SFX,S:S,P:P,INV:function(){return INV;},ST:function(){return ST;},dropLoot:dropLoot,mkItem:mkItem,addItem:addItem,equipItem:equipItem,setWeapon:setWeapon,addMastery:addMastery,vrm:function(){return vrm;},mast:function(){return {lv:mastLevel(),xp:mastXp()};},castSkill:castSkill,SK:function(){return SK;},hurt:hurtPlayer};/* so localhost: permite testes automaticos ler/alterar o estado */
 
 
 
