@@ -641,7 +641,7 @@ export const Net = (function(){
   }
   function criaMenu(){
     injetaCss();
-    btnEl = document.createElement('button'); btnEl.id = 'netBtn'; btnEl.type = 'button'; btnEl.textContent = '☰ MENU (P)'; btnEl.onclick = function(){ alterna(); }; document.body.appendChild(btnEl);
+    btnEl = document.createElement('button'); btnEl.id = 'netBtn'; btnEl.type = 'button'; btnEl.textContent = '☰ MENU (P)'; btnEl.onclick = function(){ alterna(); }; btnEl.style.display = 'none'; document.body.appendChild(btnEl);      /* [acoes 05/12] menu P saiu: as acoes nativas ficam na aba Actions (C) e o cla na aba Clan */
     menuEl = document.createElement('div'); menuEl.id = 'netMenu'; document.body.appendChild(menuEl);
     partyEl = document.createElement('div'); partyEl.id = 'netParty'; document.body.appendChild(partyEl);
     alvoEl = document.createElement('div'); alvoEl.id = 'netAlvo'; document.body.appendChild(alvoEl);
@@ -847,7 +847,7 @@ export const Net = (function(){
     window.addEventListener('keydown', function(ev){
       if(ev.repeat) return; var t = ev.target && ev.target.tagName; if(t === 'INPUT' || t === 'TEXTAREA') return; var k = ev.key.toLowerCase();
       if(k === 'tab'){ ev.preventDefault(); if(N.on) selecionaMaisPerto(); return; }      /* Tab: o T e skill (slot 4) */
-      if(k === 'p' || k === 'x'){ alterna(); return; } if(k === 'escape' && menuAberto){ alterna(false); return; } if(k === 'escape' && N.alvo){ selecionar(0); return; }
+      if(k === 'escape' && menuAberto){ alterna(false); return; } if(k === 'escape' && N.alvo){ selecionar(0); return; }
       if(!N.on) return;
       if(k === 'j' && (N.mapa === 'cidade' || N.mapa === 'dion') && !N.duelo){ var al = maisProximo(20); if(al) send({ t: 'duel', to: al.id }); else ctx.sysMsg('Ninguem por perto para desafiar (ate 20 m)'); }
       else if(k === 'u'){ var tp = (pedGrupo && Date.now() < pedGrupo.ate && (!pedDuelo || pedGrupo.ate >= pedDuelo.ate)) ? 'grupo' : ((pedDuelo && Date.now() < pedDuelo.ate) ? 'duelo' : ''); if(tp) aceitar(tp); }
@@ -942,6 +942,20 @@ export const Net = (function(){
   N.alvoAtual = function(){ return N.alvo || (alvoEl && alvoEl.dataset && alvoEl.dataset.id ? parseInt(alvoEl.dataset.id, 10) : 0) || 0; };
   N.status = function(){ return { on: N.on, mapa: N.mapa, canal: N.canal, id: N.id, remotos: remotos.size, duelo: N.duelo }; };
   N.alterna = function(forca){ alterna(forca); };
+  N.abrirMenu = function(k){ if(k){ aba = k; if(k === 'cla' && N.on) send({ t: 'cla', k: 'ver' }); } alterna(true); };
+  N.minhaRaca = function(){ try { return ctx && ctx.tipo ? String(ctx.tipo() || '') : ''; } catch(e){ return ''; } };
+  /* [acoes 05/12/2026] acoes nativas do L2 (aba Actions da janela de status): age no jogador selecionado (clique nele ou Tab), como no L2.
+     Devolve false para o que ainda nao existe no jogo (a janela avisa "em breve"). */
+  N.acao = function(cmd){
+    var al = alvo(), g = N.grupo, souLider = !!(g && g.lider === N.sid), sem = function(m){ ctx.sysMsg(m); return true; };
+    if(cmd === 'targetnext'){ if(!N.on) return sem('Sem conexão com o servidor.'); selecionaMaisPerto(); if(!N.alvo) ctx.sysMsg('Ninguém por perto.'); return true; }
+    if(cmd === 'partyinvite'){ if(!N.on) return sem('Sem conexão com o servidor.'); if(!al) return sem('Selecione um jogador (clique nele ou Tab).'); if(noGrupo(al.id)) return sem(al.nome + ' já está no seu grupo.'); if(g && !souLider) return sem('Só o líder do grupo convida.'); send({ t: 'pinvite', to: al.id }); return true; }
+    if(cmd === 'partyleave'){ if(!g || !g.m || g.m.length < 2) return sem('Você não está em um grupo.'); send({ t: 'pleave' }); return true; }
+    if(cmd === 'partydismiss'){ if(!g || !g.m || g.m.length < 2) return sem('Você não está em um grupo.'); if(!souLider) return sem('Só o líder do grupo pode expulsar.'); if(!al || !noGrupo(al.id)) return sem('Selecione um membro do seu grupo.'); send({ t: 'pkick', to: al.id }); return true; }
+    if(cmd === 'challenge'){ if(!N.on) return sem('Sem conexão com o servidor.'); if(!al) return sem('Selecione um jogador (clique nele ou Tab).'); if(N.mapa !== 'cidade' && N.mapa !== 'dion') return sem('Duelo só na cidade.'); if(N.duelo) return sem('Você já está em um duelo.'); send({ t: 'duel', to: al.id }); return true; }
+    if(cmd === 'cancelchallenge'){ if(!N.duelo) return sem('Você não está em um duelo.'); send({ t: 'dueldesiste' }); return true; }
+    return false;
+  };
   return N;
 })();
 /* <<< CLAUDE [net] */

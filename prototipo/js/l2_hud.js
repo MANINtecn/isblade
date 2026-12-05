@@ -394,17 +394,7 @@ export const L2Hud = {
       if (kLow === 'c') {
         e.preventDefault();
         e.stopImmediatePropagation();
-        if (window.abreStatusL2) window.abreStatusL2(); else if (window.Status && Status.toggle) Status.toggle();
-        return;
-      }
-      if (kLow === 'x') {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        if (window.Net && Net.alterna) Net.alterna();
-        else {
-          var nb = document.getElementById('netBtn');
-          if (nb) nb.click();
-        }
+        if (window.abreAcoesL2) window.abreAcoesL2(); else if (window.Status && Status.toggle) Status.toggle();      /* [acoes 05/12] C = Actions do L2 (a maozinha) */
         return;
       }
 

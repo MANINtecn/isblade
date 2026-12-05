@@ -3,7 +3,7 @@
    Substitui definitivamente os orbes e dragões do MU Online pela interface 1:1 do L2 Interlude.
    ========================================================================== */
 
-import { L2Hud, MuHud as L2MuHud } from './l2_hud.js?v=57';
+import { L2Hud, MuHud as L2MuHud } from './l2_hud.js?v=58';
 
 export const MuHud = L2MuHud;
 

@@ -34,9 +34,9 @@ def put(img, t, x, y, w=None, h=None, uv=None, tile=False):
     elif t.size != (w, h): t = t.resize((w, h), Image.BILINEAR)
     img.alpha_composite(t, (x, y))
 def alca(img, h):
-    # borda vertical de 12 px a esquerda (l2ui.TargetFrameTop/Center/Bottom) com a textura ORIGINAL do L2:
-    # o dono (05/12) viu que a versao recolorida 'parece gerada'; no tema carmesim do 300x so a barra de titulo e os botoes mudam de cor
-    a, b, c = [area(T(n)) for n in ('TargetFrameTop', 'TargetFrameCenter', 'TargetFrameBottom')]
+    # borda vertical de 12 px a esquerda (l2ui.TargetFrameTop/Center/Bottom): a textura nativa do L2 pintada de carmesim
+    # (dono 05/12: e a nativa mesmo, so pintada de carmesim - 'pode pintar, entao')
+    a, b, c = [carm(area(T(n))) for n in ('TargetFrameTop', 'TargetFrameCenter', 'TargetFrameBottom')]
     put(img, a, 0, 0, 12, a.height); put(img, c, 0, h - c.height, 12, c.height); put(img, b, 0, a.height, 12, h - a.height - c.height)
 def salva(img, n): img.save(os.path.join(OUT, n)); print(n, img.size)
 

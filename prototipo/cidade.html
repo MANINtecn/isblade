@@ -24,7 +24,7 @@
 
 <link rel="stylesheet" href="css/l2_hud.css?v=46">
 <link rel="stylesheet" href="css/mu_hud.css?v=35">
-<link rel="stylesheet" href="css/hud_l2c.css?v=7">
+<link rel="stylesheet" href="css/hud_l2c.css?v=8">
 <link rel="stylesheet" href="css/hud_clean.css?v=7">
 
 
@@ -810,7 +810,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/sons_l2.js?v=2"></script>
 <script src="js/ceu_l2.js?v=6"></script>
 <script src="js/agua_l2.js?v=1"></script>
-<script src="js/status.js?v=36"></script>
+<script src="js/status.js?v=37"></script>
 <script src="js/opcoes_l2.js?v=2"></script>
 <script src="js/l2_teleport.js?v=2"></script>
 <script src="js/l2_npcs.js?v=14"></script>
@@ -1294,7 +1294,7 @@ window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 
 import { Guardiao } from './js/guardiao.js?v=50';
-import { Net } from './js/net.js?v=75';
+import { Net } from './js/net.js?v=76';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -1313,7 +1313,7 @@ function ckSet(k,v){try{localStorage.setItem(ck(k),v);}catch(_){}}
 
 /* <<< CLAUDE [guardiao] */
 
-import { MuHud } from './js/mu_hud.js?v=57';
+import { MuHud } from './js/mu_hud.js?v=58';
 
 
 
@@ -15228,7 +15228,7 @@ window.addEventListener('keydown',function(e){
 
   else if(k==='k')toggleSk();
 
-  else if(k==='c'||k==='u'){try{document.exitPointerLock();}catch(_){}abreStatusL2();}/* [status] Character Status (C) */
+  else if(k==='c'){try{document.exitPointerLock();}catch(_){}if(window.abreAcoesL2)abreAcoesL2();else abreStatusL2();}else if(k==='u'){try{document.exitPointerLock();}catch(_){}abreStatusL2();}/* [status] Character Status (C) */
 
   else if(k==='m'){NAV.mode=NAV.mode==='dn'?'click':'dn';applyMode();}
 

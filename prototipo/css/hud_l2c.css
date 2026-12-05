@@ -9,7 +9,7 @@
 /* ---------- StatusWnd 176x84 ---------- */
 body:not(.is-touch) #l2-status-wnd { left: 0 !important; top: 0 !important; }
 #l2-status-wnd {
-  background: transparent url("../assets/ui/l2c/status_bg.png?v=3") no-repeat 0 0 / 176px 84px !important;
+  background: transparent url("../assets/ui/l2c/status_bg.png?v=4") no-repeat 0 0 / 176px 84px !important;
   box-shadow: none !important;
   border-radius: 0 !important;
 }
@@ -41,14 +41,14 @@ body:not(.is-touch) #l2-status-wnd { left: 0 !important; top: 0 !important; }
 /* ---------- ShortcutWndHorizontal 504x46 (12 slots fixos) ---------- */
 #l2-shortcut-wnd {
   width: 504px !important;
-  background: transparent url("../assets/ui/l2c/shortcut_bg.png?v=3") no-repeat 0 0 / 504px 46px !important;
+  background: transparent url("../assets/ui/l2c/shortcut_bg.png?v=4") no-repeat 0 0 / 504px 46px !important;
   box-shadow: none !important;
 }
 
 /* ---------- MenuWnd 210x46 (4 botoes do L2 + livro de skills) ---------- */
 #l2-menu-wnd {
   width: 210px !important; right: 0 !important; bottom: 0 !important;
-  background: transparent url("../assets/ui/l2c/menu_bg.png?v=3") no-repeat 0 0 / 210px 46px !important;
+  background: transparent url("../assets/ui/l2c/menu_bg.png?v=4") no-repeat 0 0 / 210px 46px !important;
   box-shadow: none !important;
 }
 #l2-menu-wnd .l2-mn-btn { top: 6px !important; width: 34px !important; height: 34px !important; background-size: 34px 34px !important; }
@@ -68,7 +68,7 @@ body:not(.is-touch) #l2-shortcut-wnd { bottom: 0 !important; }
 /* ---------- TargetStatusWnd 176x46 (so o mob atingido pela mira: regra de ouro) ---------- */
 html body #alvoMob {
   top: 0 !important; width: 176px !important; height: 46px !important; padding: 0 !important; box-sizing: border-box !important;
-  background: transparent url("../assets/ui/l2c/target_bg.png?v=3") no-repeat 0 0 / 176px 46px !important;
+  background: transparent url("../assets/ui/l2c/target_bg.png?v=4") no-repeat 0 0 / 176px 46px !important;
   border: 0 !important; border-radius: 0 !important; box-shadow: none !important; font-family: Tahoma, Arial, sans-serif !important;
 }
 html body #alvoMob .l2-topo { position: absolute; left: 16px; top: 8px; width: 132px; }

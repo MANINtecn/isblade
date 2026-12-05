@@ -39,13 +39,46 @@
     '#stp .ms .ic.sel{outline:1px solid #f5c451;}',
     '#stp .ms .ic b{position:absolute;right:0;bottom:-1px;font:bold 9px Tahoma,Arial;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000;}',
     '#stp .ms .vz{position:absolute;left:0;top:120px;width:239px;text-align:center;color:#8a8a8a;}',
+    '#stp .ac{position:absolute;left:0;top:65px;width:256px;height:335px;background:url("' + T + 'action_back.png") no-repeat 0 0 / 256px 512px;}',
+    '#stp .ac .ic{position:absolute;width:32px;height:32px;background:#000 center/32px 32px no-repeat;cursor:pointer;}',
+    '#stp .ac .ic:hover{outline:1px solid #b09b79;}',
+    '#stp .ac .ic:active{filter:brightness(1.4);}',
     '#stp .bt{position:absolute;width:85px;height:12px;line-height:12px;text-align:center;color:' + CLARO + ';text-shadow:0 1px 1px #000;}'
   ].join('\n');
 
   /* abas do MainWnd (xdat: MainTabCtrl -> DetailStatusWnd, MagicSkillWnd, ActionWnd, ClanWnd, QuestTreeWnd; dica = sysstring 194/196/197/895/198) */
   var abaI = 0, skAba = 'a';      /* [skills 05/12/2026] aba da MainWnd (0 = DetailStatusWnd, 1 = MagicSkillWnd) e aba de dentro (a = Active, p = Passive) */
   var ABAS = [ ['Status (Alt+T)', function(){ abaI = 0; render(); }], ['Skills & Magic (Alt+K)', function(){ if(typeof window.__skJanela !== 'function' && typeof window.toggleSk === 'function'){ Status.toggle(false); window.toggleSk(true); return; } abaI = 1; render(); }],      /* arena: segue a janela antiga */
-    ['Actions (Alt+C)', null], ['Clan Action (Alt+N)', null], ['Quests (Alt+U)', null] ];
+    ['Actions (Alt+C)', function(){ abaI = 2; el._acH = null; render(); }],
+    ['Clan Action (Alt+N)', function(){ Status.toggle(false); if(window.Net && Net.abrirMenu) Net.abrirMenu('cla'); }],      /* clã: ainda o painel antigo (janela nativa do clã vem depois) */
+    ['Quests (Alt+U)', null] ];
+
+  /* [acoes 05/12/2026] ActionWnd do L2 (dono: "o atalho C leva para a maozinha, as actions de sentar, dancar, dar trade, dar PT, sair da PT... acabar com o menu P").
+     Lista, nomes, icones (Icon.utx icon.actionNNN) e comandos tirados do actionname-e.dat do cliente; categoria 1 = Basic, 2 = Party, 3 = Social.
+     Layout do xdat: fundo L2UI_CH3.ActionWnd.Action_Back; grades de 6 colunas, icone 32, gap 5 x 3 em (18,25) 3 linhas, (18,155) e (18,250) 2 linhas. */
+  var ACOES = [
+    [1, '001', 'sitstand', 'Sit/Stand', 'Senta ou levanta. (/sit, /stand)'], [1, '002', 'walkrun', 'Walk/Run', 'Alterna entre andar e correr. (/walk, /run)'],
+    [1, '003', 'attack', 'Attack', 'Ataca o alvo selecionado.'], [1, '005', 'trade', 'Exchange', 'Pede troca ao jogador selecionado. (/trade)'],
+    [1, '007', 'targetnext', 'Next Target', 'Seleciona o jogador mais próximo. (Tab)'], [1, '008', 'Pickup', 'Pick Up', 'Pega o item no chão.'],
+    [1, '010', 'assist', 'Assist', 'Seleciona o alvo de quem você selecionou. (/assist)'], [1, '018', 'vendor', 'Private Store - Sell', 'Abre uma loja particular de venda. (/vendor)'],
+    [1, '028', 'buy', 'Private Store - Buy', 'Abre uma loja particular de compra. (/buy)'], [1, '042', 'manufacture', 'Dwarven Manufacture', 'Oficina dos anões. (/dwarvenmanufacture)', 'dwarf'],
+    [1, '036', 'mountdismount', 'Mount/Dismount', 'Monta ou desmonta. (/mount, /dismount)'], [1, '040', 'commend', 'Recommend', 'Recomenda o jogador selecionado. (/evaluate)'],
+    [1, '043', 'manufacture2', 'General Manufacture', 'Oficina comum. (/generalmanufacture)'], [1, '044', 'recstartstop', 'Start/End Recording Replay', 'Grava o replay.'],
+    [1, '046', 'storefind', 'Find Store', 'Procura lojas particulares. (/findprivatestore)'], [1, '047', 'challenge', 'Duel', 'Desafia o jogador selecionado para um duelo. (/duel)'],
+    [1, '048', 'cancelchallenge', 'Withdraw', 'Desiste do duelo. (/withdraw)'],
+    [2, '011', 'partyinvite', 'Invite', 'Convida o jogador selecionado para o grupo. (/invite)'], [2, '012', 'partyleave', 'Leave Party', 'Sai do grupo. (/leave)'],
+    [2, '013', 'partydismiss', 'Dismiss Party Member', 'Tira o jogador selecionado do grupo (só o líder). (/dismiss)'], [2, '019', 'partymatching', 'Party Matching', 'Procura grupo. (/partymatching)'],
+    [2, '041', 'leaderchange', 'Change of Party Leader', 'Passa a liderança ao jogador selecionado. (/changepartyleader)'],
+    [2, '045', 'invitechannel', 'Guild Invitation', 'Convida o grupo selecionado para o canal de comando. (/channelinvite)'], [2, '049', 'partychallenge', 'Party Duel', 'Duelo de grupo contra o grupo selecionado. (/partyduel)'],
+    [3, '015', 'socialhello', 'Greeting', '/socialhello'], [3, '016', 'socialvictory', 'Victory', '/socialvictory'], [3, '017', 'socialcharge', 'Advance', '/socialcharge'],
+    [3, '024', 'socialyes', 'Yes', '/socialyes'], [3, '025', 'socialno', 'No', '/socialno'], [3, '026', 'socialbow', 'Bow', '/socialbow'],
+    [3, '029', 'socialunaware', 'Unaware', '/socialunaware'], [3, '030', 'socialwaitinga', 'Social Waiting', '/socialwaiting'], [3, '031', 'sociallaugh', 'Laugh', '/sociallaugh'],
+    [3, '032', 'socialapplause', 'Applaud', '/socialapplause'], [3, '033', 'socialdance', 'Dance', '/socialdance'], [3, '034', 'socialsad', 'Sorrow', '/socialsad']
+  ];
+  function executaAcao(cmd, nome){
+    var ok = false; try { ok = !!(window.Net && Net.acao && Net.acao(cmd)); } catch(e){}
+    if(!ok && window.Chat && Chat.sistema) Chat.sistema(nome + ': em breve.');
+  }
 
   function css(){ var s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s); }
   function carrega(cb){
@@ -74,6 +107,7 @@
       var a = b.getAttribute('data-a');
       if(a === 'x') return Status.toggle(false);
       if(a === 'aba'){ var f = ABAS[+b.getAttribute('data-i')][1]; if(f){ el._skH = null; f(); } }
+      if(a === 'ac'){ var q = ACOES[+b.getAttribute('data-i')]; if(q) executaAcao(q[2], q[3]); return; }
       if(a === 'ska' || a === 'skp'){ skAba = a === 'ska' ? 'a' : 'p'; el._skH = null; render(); }
       if(a === 'ic' && skAba === 'a' && !b.classList.contains('tr') && typeof window.__skParaBarra === 'function'){ var on = b.classList.contains('sel'); [].forEach.call(el.querySelectorAll('.ic.sel'), function(q){ q.classList.remove('sel'); }); window.__skParaBarra(on ? -1 : +b.getAttribute('data-i')); if(!on) b.classList.add('sel'); }
     });
@@ -91,6 +125,7 @@
   function render(){
     if(!el || !P) return;
     if(abaI === 1) return renderSk();
+    if(abaI === 2) return renderAc();
     var s = S(), n = (typeof window.natComBuffL2 === 'function' ? window.natComBuffL2(s.nat || {}) : s.nat) || {}, at = n.atr || {}, c = (P.classes || {})[s.classe] || {};
     var nome = s.nome || (function(){ try { return localStorage.getItem('isblade.player_name'); } catch(e){ return ''; } })() || 'Ikarus';
     var hp = Math.max(0, Math.round(s.php !== undefined ? s.php : (s.pmax || 0))), hpM = Math.round(s.pmax || n.hp || 0);
@@ -156,6 +191,21 @@
     h.push('</div></div>');
     var html = h.join(''); if(el._skH !== html){ el.innerHTML = html; el._skH = html; }
   }
+  /* [acoes 05/12/2026] ActionWnd: 3 grades (Basic, Party, Social) no fundo nativo */
+  function renderAc(){
+    var s = S(), raca = String((window.Net && Net.minhaRaca && Net.minhaRaca()) || s.raca || '').toLowerCase(), h = [];
+    h.push('<div class="tb"><b>Actions</b><button type="button" class="x" data-a="x" title="Fechar (Esc)"></button></div><div class="abas">');
+    ABAS.forEach(function(a, i){ h.push('<button type="button" class="aba' + (i === 2 ? ' on' : '') + '" data-a="aba" data-i="' + i + '" title="' + esc(a[0]) + '" style="left:' + (12 + i * 45) + 'px;background-image:url(\'' + TK + 'MainWndTabBtn' + (i + 1) + (i === 2 ? 'On' : '') + '.png\');' + (a[1] ? '' : 'opacity:.55;cursor:default;') + '"></button>'); });
+    h.push('</div><div class="ac">', t(22, 11, 'Basic Actions', '', 'color:' + CLARO + ';'), t(22, 141, 'Party Actions', '', 'color:' + CLARO + ';'), t(22, 235, 'Social Actions', '', 'color:' + CLARO + ';'));
+    var y0 = { 1: 25, 2: 155, 3: 250 }, n = { 1: 0, 2: 0, 3: 0 };
+    ACOES.forEach(function(q, i){
+      if(q[5] && raca.indexOf(q[5]) < 0) return;      /* oficina dos anoes: so anao */
+      var j = n[q[0]]++, x = 18 + (j % 6) * 37, y = y0[q[0]] + Math.floor(j / 6) * 35;
+      h.push('<div class="ic" data-a="ac" data-i="' + i + '" title="' + esc(q[3] + '\n' + q[4]) + '" style="left:' + x + 'px;top:' + y + 'px;background-image:url(\'assets/ui/acoes/action' + q[1] + '.png\')"></div>');
+    });
+    h.push('</div>');
+    var html = h.join(''); if(el._acH !== html){ el.innerHTML = html; el._acH = html; }
+  }
   var timer = null;
   window.Status = {
     toggle: function(f){
@@ -176,6 +226,8 @@
     fechar: function(){ Status.toggle(false); },
     refresh: function(){ if(aberto) render(); },
     isOpen: function(){ return aberto; },
-    aba: function(i){ return i === undefined ? abaI : (abaI = i, el && (el._skH = null), aberto && render()); }
+    acoes: function(){ if(aberto && abaI === 2) return Status.toggle(false); abaI = 2; if(el) el._acH = null; if(aberto) render(); else Status.toggle(true); },
+    aba: function(i){ return i === undefined ? abaI : (abaI = i, el && (el._skH = null, el._acH = null), aberto && render()); }
   };
 })();
+window.abreAcoesL2 = function(){ if(window.Status && Status.acoes) Status.acoes(); };      /* [acoes 05/12] tecla C = aba Actions */
