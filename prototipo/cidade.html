@@ -812,7 +812,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/status.js?v=35"></script>
 <script src="js/l2_teleport.js?v=2"></script>
 <script src="js/l2_npcs.js?v=14"></script>
-<script src="js/dion_npcs.js?v=6"></script>
+<script src="js/dion_npcs.js?v=8"></script>
 <script src="js/dion_objetos.js?v=3"></script>
 <script src="js/portoes_dion.js?v=1"></script>
 <script src="js/horizonte.js?v=3"></script>
@@ -5982,7 +5982,25 @@ function wpnEscudo(){return WPN==='shield'||!!L2ESC[WPN];}
 /* [classes-l2] 28/11/2026 (dono): classe base do L2 (Fighter/Mystic, Nv 1-19); no Nv 20 o jogador escolhe a classe final. O servidor valida (t:'classe') e devolve o prog; a pagina recarrega com a classe nova. */
 var NV_RAMOS_L2={warrior:40,rogue:40,gladiator:76,warlord:76,paladin:76,darkavenger:76,treasurehunter:76,hawkeye:76,elemental:76,necromancer:76,warlock:76,bishop:76,prophet:76,knight:40,elfknight:40,palusknight:40,humanwizard:40,cleric:40,elvenwizard:40,darkwizard:40};/* [classes-l2] 29/11/2026 (dono): igual ao L2, 1a profissao no Nv 20 e classe final no Nv 40 */
 var RAMOS_L2={humanfighter:[['warrior','Warrior','Lutador de ataque: War Cry, Stun Attack, Wild Sweep'],['knight','Knight','Cavaleiro humano: Shield Stun, Majesty, Aggression, Ultimate Defense'],['rogue','Rogue','Agil: adaga e arco, Dash, Bleed']],warrior:[['gladiator','Gladiator','Duas espadas: Triple Slash, Sonic Blaster, War Cry'],['warlord','Warlord','Lanca: golpes em area, Thunder Storm, Whirlwind']],rogue:[['treasurehunter','Treasure Hunter','Adaga: Backstab, Deadly Blow, Bleed'],['hawkeye','Hawkeye','Arco: Double Shot, Stunning Shot, Hawk Eye']],gladiator:[['duelist','Duelist','3a profissao do Gladiator']],warlord:[['dreadnought','Dreadnought','3a profissao do Warlord']],paladin:[['phoenixknight','Phoenix Knight','3a profissao do Paladin']],darkavenger:[['hellknight','Hell Knight','3a profissao do Dark Avenger']],treasurehunter:[['adventurer','Adventurer','3a profissao do Treasure Hunter']],hawkeye:[['sagittarius','Sagittarius','3a profissao do Hawkeye']],elemental:[['archmage','Archmage','3a profissao do Sorcerer']],necromancer:[['soultaker','Soultaker','3a profissao do Necromancer']],warlock:[['arcanalord','Arcana Lord','3a profissao do Warlock']],bishop:[['cardinal','Cardinal','3a profissao do Bishop']],prophet:[['hierophant','Hierophant','3a profissao do Prophet']],elvenfighter:[['elfknight','Elven Knight','Cavaleiro elfo: Defense Aura, Elemental Heal, Aggression']],darkfighter:[['palusknight','Palus Knight','Cavaleiro dark elf: Drain Health, Poison, Aggression']],humanmystic:[['humanwizard','Human Wizard','Magia de ataque: Energy Bolt, Blaze, Flame Strike, Aura Burn'],['cleric','Cleric','Cura e buffs: Heal, Battle Heal, Group Heal, Might, Shield, Resurrection']],elvenmystic:[['elvenwizard','Elven Wizard','Agua: Aqua Swirl, Energy Bolt, Flame Strike']],darkmystic:[['darkwizard','Dark Wizard','Vento e sombra: Twister, Vampiric Touch, Flame Strike']],knight:[['paladin','Paladin','Tank da luz: Holy Blessing, Aura of Hate'],['darkavenger','Dark Avenger','Tank das trevas: Drain Health, Reflect Damage']],elfknight:[['templeknight','Temple Knight','Tank elfo: auras, Spirit Barrier']],palusknight:[['shillienknight','Shillien Knight','Tank dark elf: Sting, Freezing Strike, Life Leech']],humanwizard:[['elemental','Sorcerer','Fogo: Prominence, Blazing Circle, Rain of Fire'],['necromancer','Necromancer','Trevas: maldicoes, Death Spike, invoca mortos-vivos'],['warlock','Warlock','Summoner: invoca criaturas e o gato']],cleric:[['bishop','Bishop','Cura: Greater Heal, Greater Group Heal'],['prophet','Prophet','Buffer: buffs do grupo, Heal']],elvenwizard:[['spellsinger','Spellsinger','Agua: Hydro Blast, Frost Bolt, Solar Flare']],darkwizard:[['spellhowler','Spellhowler','Vento e sombra: Hurricane, Vampiric Claw, Shadow Flare']]};/* [racas 04/12] sem o Fighter/Mystic generico: a classe segue a raca, como no L2 */
-function escolhaClasseL2(){
+/* [troca-no-npc 05/12/2026] dono: "nao quero a janela dando a classe; quero que a janela ensine o jogador a ir ao NPC". Ao chegar no nivel, a janela so AVISA
+   qual mestre de Dion procurar (Pabris / Sylvain / Tronix: coluna de luz lilas em cima); a escolha abre so no dialogo do mestre (abrirEscolhaClasse). Base para as missoes de classe. */
+function avisoClasseL2(){
+  var R0=RAMOS_L2[S.classe],nv=NV_RAMOS_L2[S.classe]||20;if(!R0||(S.lvl|0)<nv||document.getElementById('escClasse')||document.getElementById('avisoClasse'))return;
+  var cid='';try{cid=localStorage.getItem('isblade_active_character_id')||'';}catch(_){}var ch='isblade.avisoClasse.'+cid+'.'+S.classe;try{if(localStorage.getItem(ch))return;}catch(_){}
+  var M=window.DionNpcs&&DionNpcs.mestreDe?DionNpcs.mestreDe(S.classe):null,nome=M?M.nome:'o mestre de classe',tit=M?M.titulo:'Grand Master',dist=M?Math.round(Math.hypot(M.x-S.px,M.z-S.pz)):0;
+  var onde=!M?'na cidade de Dion':(dist>350?'na cidade de Dion. Volte para Dion (Gatekeeper ou Scroll of Escape) e procure por ele':'em Dion, a uns '+dist+' m de voce');
+  var d=document.createElement('div');d.id='avisoClasse';d.style.cssText='position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45)';
+  d.innerHTML='<div style="background:#14110c;border:1px solid #6b5a3a;padding:16px 18px;max-width:430px;width:92%;font-family:inherit;color:#e8dcc0">'+
+    '<div style="font-weight:700;color:#f5c451;font-size:16px;margin-bottom:6px">Nivel '+nv+': hora de trocar de classe</div>'+
+    '<div style="font-size:13px;line-height:1.5">Voce ja pode seguir o seu caminho. Procure <b style="color:#d9c2ff">'+nome+'</b> ('+tit+') '+onde+'.<br>'+
+    'Ele fica numa <b style="color:#d9c2ff">coluna de luz lilas</b>, com um cristal sobre a cabeca. Fale com ele e escolha <b>Troca de classe</b>.</div>'+
+    '<div style="font-size:12px;opacity:.75;margin-top:8px">Caminhos possiveis: '+R0.filter(function(c){return c[0];}).map(function(c){return c[1];}).join(', ')+'.</div>'+
+    '<button style="margin-top:12px;padding:6px 16px;background:#2a2216;border:1px solid #5a4a2e;color:#f0e2c0;cursor:pointer">Entendi</button></div>';
+  document.body.appendChild(d);d.querySelector('button').onclick=function(){d.remove();};
+  try{localStorage.setItem(ch,'1');}catch(_){}try{Chat.sistema('Nivel '+nv+': fale com '+nome+' ('+tit+') em Dion para trocar de classe.');}catch(_){}
+}
+function escolhaClasseL2(forca){
+  if(!forca){avisoClasseL2();return;}
   var R0=RAMOS_L2[S.classe];if(!R0||(S.lvl|0)<(NV_RAMOS_L2[S.classe]||20)||document.getElementById('escClasse'))return;
   var d=document.createElement('div');d.id='escClasse';d.style.cssText='position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55)';
   var h='<div style="background:#14110c;border:1px solid #6b5a3a;padding:16px 18px;max-width:420px;width:92%;font-family:inherit;color:#e8dcc0"><div style="font-weight:700;color:#f5c451;font-size:16px;margin-bottom:4px">Nivel '+(NV_RAMOS_L2[S.classe]||20)+': escolha a sua classe</div><div style="font-size:12px;opacity:.8;margin-bottom:10px">Como no Lineage 2. A escolha e definitiva.</div>';
@@ -5991,7 +6009,7 @@ function escolhaClasseL2(){
   d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var c=b.getAttribute('data-c');d.remove();if(c==='-'){ESC_ADIADO=performance.now();return;}if(window.Net&&Net.classe)Net.classe(c);});
 }
 var ESC_ADIADO=-1e9;setInterval(function(){try{if(performance.now()-ESC_ADIADO>120000)escolhaClasseL2();}catch(_){}},4000);
-window.classeL2Info=function(){var R0=RAMOS_L2[S.classe];return {classe:S.classe,lvl:S.lvl|0,nv:NV_RAMOS_L2[S.classe]||20,ramos:R0||null};};window.abrirEscolhaClasse=function(){ESC_ADIADO=-1e9;escolhaClasseL2();};/* [dion-nativos 03/12] os mestres de classe de Dion (Pabris, Sylvain, Tronix) abrem a escolha pelo dialogo */
+window.classeL2Info=function(){var R0=RAMOS_L2[S.classe];return {classe:S.classe,lvl:S.lvl|0,nv:NV_RAMOS_L2[S.classe]||20,ramos:R0||null};};window.abrirEscolhaClasse=function(){ESC_ADIADO=-1e9;escolhaClasseL2(true);};/* [dion-nativos 03/12] os mestres de classe de Dion (Pabris, Sylvain, Tronix) abrem a escolha pelo dialogo */
 /* [elemental] Mago Elemental: cajado do mago, skills do Sorcerer (data/armas/elemental.json) */
 function wpnDoItem(w){var cL2=classeL2()||classeLuta()||classeEsc();if(cL2)return cL2;/* [05/12/2026] classe do L2: as skills sao da classe, nao da arma (Paladin com espada de mago nao vira o Mago antigo) */if(w==='staff'&&classeL2())return classeL2();if(w==='sword'&&classeLuta())return classeLuta();if((w==='shield'||w==='sword')&&classeEsc())return classeEsc();/* tank que ainda esta com a espada do Fighter */return (w==='staff'&&souClerigo())?'book':w;}/* [clerigo] usa os cajados do mago: o item e 'staff', o jeito de lutar (skills) e 'book' */
 function itemDaArma(w){return (w==='book'||L2CLS[w])?'staff':(L2LUTA[w]?'sword':(L2ESC[w]?'shield':w));}/* conjuradores: mesmas animacoes do cajado (idle, corrida, CastShort da raca) */
@@ -13238,7 +13256,7 @@ function lojaEstado(){var R=ITM.rarities;return {srv:INV_SRV,adena:ADENA,consum:
 function usarConsumivel(id){if(!INV_SRV){gestMsg('Disponível só conectado ao servidor.');return;}if(S.pdead&&id!=='pergaminho_res')return;Net.usar(id);}/* [pergaminho-res] caido so usa o pergaminho de ressurreicao */
 window.usarConsumivel = usarConsumivel;/* [barra-l2] a barra de atalhos (l2_hud.js) chama por window: sem isso a pocao no slot nao fazia nada */
 function usouRecebido(m){
-  try{Chat.sistema('Você usou '+m.nome+'.');}catch(_){}
+  if(m.nome)try{Chat.sistema('Você usou '+m.nome+'.');}catch(_){}
   if(m.cura){var antes=S.php;S.php=(typeof m.hp==='number')?m.hp:Math.min(S.pmax,S.php+Math.round(S.pmax*m.cura));floatText('+'+Math.max(0,Math.round(S.php-antes)),'#7dff9a',20,'p');if(!som('pocao'))try{SFX.play('ui');}catch(_){}renderHud();}
   if(m.revive){som('pergaminho');banner('RESSUSCITADO','Pergaminho de Ressurreição','#ffe9a8');}/* [pergaminho-res] o estado volta pelo aviso resp do servidor */
   if(m.volta){som('pergaminho');banner(m.id==='skill'?(m.nome||'RETURN').toUpperCase():'PERGAMINHO DE VOLTA','Voltando para Dion...','#9fd8ff');setTimeout(function(){location.href='cidade.html';},1200);}
