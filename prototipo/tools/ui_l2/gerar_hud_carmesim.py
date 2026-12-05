@@ -83,3 +83,8 @@ for n in ('FrameBackLeft', 'FrameBackMid', 'FrameBackRight', 'FrameCloseBtn', 'F
     salva(T(n), n.lower() + '.png')
 for n in ('menubutton1', 'menubutton2', 'menubutton3', 'menubutton4', 'menubutton1_over', 'menubutton2_over', 'menubutton3_over', 'menubutton4_over', 'menubutton1_down', 'menubutton2_down', 'menubutton3_down', 'menubutton4_down', 'FrameCloseBtn'):
     if n.lower() in IDX: salva(area(T(n)) if n.startswith('menu') else T(n), n.lower() + '.png')
+
+# Corpo das janelas de NPC/loja (L2UI_CH3.NpcWnd.npc1_back, area visivel) e botao padrao Btn1 do tema (IkarusTM)
+salva(area(T('npc1_back')), 'npc_corpo.png')
+for n, o in (('Btn1_normal', 'btn1.png'), ('btn1_normal_over', 'btn1_over.png'), ('Btn1_normalOn', 'btn1_on.png'), ('Btn1_normalDisable', 'btn1_off.png')):
+    salva(area(T(n)), o)

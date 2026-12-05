@@ -8,7 +8,7 @@
    Atributos SO do L2 (dono 02/12/2026): STR..MEN do molde da classe; o sistema antigo de pontos (for/int/agi/vit) saiu. */
 (function(){
   if(window.Status) return;
-  var T = 'assets/ui/exported/L2UI_CH3/Texture/';
+  var T = 'assets/ui/exported/L2UI_CH3/Texture/', TK = 'assets/ui/ikarustm/';      /* [hud-l2c 05/12/2026] TK = tema carmesim (IkarusTM do 300x): moldura, fechar e abas */
   var P = null, el = null, aberto = false, PESO = null, LOJA = null;
   function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function S(){ try { if(window.Net && Net.getS) return Net.getS() || window.S || {}; } catch(e){} return window.S || {}; }
@@ -18,11 +18,11 @@
   var CSS = [
     '#stp{position:fixed;left:20px;top:80px;z-index:9050;width:256px;height:401px;display:none;user-select:none;-webkit-user-select:none;font:11px Tahoma,Arial,sans-serif;color:' + CLARO + ';touch-action:none;}',
     '#stp.on{display:block}',
-    '#stp .tb{position:absolute;left:0;top:0;width:256px;height:20px;cursor:grab;background:url("' + T + 'FrameBackLeft.png") no-repeat 0 0,url("' + T + 'FrameBackRight.png") no-repeat 240px 0,url("' + T + 'FrameBackMid.png") repeat-x 0 0;}',
+    '#stp .tb{position:absolute;left:0;top:0;width:256px;height:20px;cursor:grab;background:url("' + TK + 'FrameBackLeft.png") no-repeat 0 0,url("' + TK + 'FrameBackRight.png") no-repeat 240px 0,url("' + TK + 'FrameBackMid.png") repeat-x 0 0;}',
     '#stp .tb b{position:absolute;left:12px;top:4px;font:bold 11px Tahoma,Arial,sans-serif;color:#e2d6b5;text-shadow:0 1px 1px #000;pointer-events:none;}',
-    '#stp .tb .x{position:absolute;right:5px;top:3px;width:16px;height:16px;border:0;padding:0;background:url("' + T + 'FrameCloseBtn.png") no-repeat;cursor:pointer;}',
-    '#stp .tb .x:hover{background-image:url("' + T + 'frameclosebtn_over.png");}',
-    '#stp .abas{position:absolute;left:0;top:20px;width:256px;height:46px;background:url("' + T + 'MainWndTabBack.png") no-repeat 0 0 / 256px 64px;}',
+    '#stp .tb .x{position:absolute;right:5px;top:3px;width:16px;height:16px;border:0;padding:0;background:url("' + TK + 'FrameCloseBtn.png") no-repeat;cursor:pointer;}',
+    '#stp .tb .x:hover{background-image:url("' + TK + 'frameclosebtn_over.png");}',
+    '#stp .abas{position:absolute;left:0;top:20px;width:256px;height:46px;background:url("' + TK + 'MainWndTabBack.png") no-repeat 0 0 / 256px 64px;}',
     '#stp .aba{position:absolute;top:5px;width:45px;height:41px;border:0;padding:0;cursor:pointer;background-repeat:no-repeat;background-position:0 0;background-size:64px 64px;}',
     '#stp .ds{position:absolute;left:0;top:65px;width:256px;height:335px;overflow:hidden;background:url("' + T + 'myinfo_back.png") no-repeat 0 0 / 256px 512px,rgba(8,8,10,.55);}',
     '#stp .t{position:absolute;white-space:nowrap;line-height:12px;height:12px;}',
@@ -78,7 +78,7 @@
       if(a === 'ic' && skAba === 'a' && !b.classList.contains('tr') && typeof window.__skParaBarra === 'function'){ var on = b.classList.contains('sel'); [].forEach.call(el.querySelectorAll('.ic.sel'), function(q){ q.classList.remove('sel'); }); window.__skParaBarra(on ? -1 : +b.getAttribute('data-i')); if(!on) b.classList.add('sel'); }
     });
     el.addEventListener('mouseover', function(ev){ var b = ev.target.closest && ev.target.closest('.aba'); if(b && !b.classList.contains('on')) b.style.backgroundImage = 'url("' + T + 'mainwndtabbtn' + (+b.getAttribute('data-i') + 1) + '_over.png")'; });
-    el.addEventListener('mouseout', function(ev){ var b = ev.target.closest && ev.target.closest('.aba'); if(b) b.style.backgroundImage = 'url("' + T + 'MainWndTabBtn' + (+b.getAttribute('data-i') + 1) + (b.classList.contains('on') ? 'On' : '') + '.png")'; });
+    el.addEventListener('mouseout', function(ev){ var b = ev.target.closest && ev.target.closest('.aba'); if(b) b.style.backgroundImage = 'url("' + TK + 'MainWndTabBtn' + (+b.getAttribute('data-i') + 1) + (b.classList.contains('on') ? 'On' : '') + '.png")'; });
     el.addEventListener('dragstart', function(ev){ var b = ev.target.closest && ev.target.closest('.ic'); if(!b || typeof window.__skPayload !== 'function') return; var pl = window.__skPayload(+b.getAttribute('data-i')); if(!pl){ ev.preventDefault(); return; } window._selectedSkillToPlace = pl; ev.dataTransfer.setData('text/plain', JSON.stringify(pl)); ev.dataTransfer.setData('application/json', JSON.stringify(pl)); });
     if(window.L2Drag && L2Drag.makeDraggable) L2Drag.makeDraggable(el, { id: 'stp', storageKey: 'isblade.pos_l2_stp', width: 256, height: 401, defaultPos: { x: 20, y: 80 },
       canDrag: function(e){ return !!(e.target && e.target.closest && e.target.closest('.tb') && !e.target.closest('button')); } });
@@ -104,7 +104,7 @@
       '<div class="tb"><b>' + esc('Status') + '</b><button type="button" class="x" data-a="x" title="Fechar (Esc)"></button></div>',
       '<div class="abas">'
     ];
-    ABAS.forEach(function(a, i){ h.push('<button type="button" class="aba' + (i === 0 ? ' on' : '') + '" data-a="aba" data-i="' + i + '" title="' + esc(a[0]) + '" style="left:' + (12 + i * 45) + 'px;background-image:url(\'' + T + 'MainWndTabBtn' + (i + 1) + (i === 0 ? 'On' : '') + '.png\');' + (a[1] || i === 0 ? '' : 'cursor:default;') + '"></button>'); });
+    ABAS.forEach(function(a, i){ h.push('<button type="button" class="aba' + (i === 0 ? ' on' : '') + '" data-a="aba" data-i="' + i + '" title="' + esc(a[0]) + '" style="left:' + (12 + i * 45) + 'px;background-image:url(\'' + TK + 'MainWndTabBtn' + (i + 1) + (i === 0 ? 'On' : '') + '.png\');' + (a[1] || i === 0 ? '' : 'cursor:default;') + '"></button>'); });
     h.push('</div><div class="ds">',
       /* nome, cla, nivel (DetailStatusWnd: txtName1 15,9 | txtHeadPledge 15,25 + txtPledge 68,25 | txtLvHead 15,46 + txtLvName 33,46 | txtHeadRank 150,46 + txtRank 188,46) */
       t(15, 9, esc(nome), '', 'color:' + CLARO + ';font-weight:bold;'),
@@ -144,7 +144,7 @@
   function renderSk(){
     var D = typeof window.__skJanela === 'function' ? window.__skJanela() : { ativas: [], passivas: [] }, L = skAba === 'a' ? D.ativas : D.passivas, h = [];
     h.push('<div class="tb"><b>Skills &amp; Magic</b><button type="button" class="x" data-a="x" title="Fechar (Esc)"></button></div><div class="abas">');
-    ABAS.forEach(function(a, i){ h.push('<button type="button" class="aba' + (i === 1 ? ' on' : '') + '" data-a="aba" data-i="' + i + '" title="' + esc(a[0]) + '" style="left:' + (12 + i * 45) + 'px;background-image:url(\'' + T + 'MainWndTabBtn' + (i + 1) + (i === 1 ? 'On' : '') + '.png\');' + (a[1] ? '' : 'opacity:.55;cursor:default;') + '"></button>'); });
+    ABAS.forEach(function(a, i){ h.push('<button type="button" class="aba' + (i === 1 ? ' on' : '') + '" data-a="aba" data-i="' + i + '" title="' + esc(a[0]) + '" style="left:' + (12 + i * 45) + 'px;background-image:url(\'' + TK + 'MainWndTabBtn' + (i + 1) + (i === 1 ? 'On' : '') + '.png\');' + (a[1] ? '' : 'opacity:.55;cursor:default;') + '"></button>'); });
     h.push('</div><div class="ms">',
       '<button type="button" class="tab' + (skAba === 'a' ? ' on' : '') + '" data-a="ska" style="left:12px">Active Skills</button>',
       '<button type="button" class="tab' + (skAba === 'p' ? ' on' : '') + '" data-a="skp" style="left:107px">Passive Skills</button><div class="gr">');

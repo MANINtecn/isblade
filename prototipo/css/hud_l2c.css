@@ -127,3 +127,57 @@ body:not(.is-touch) #minimap-wrap::after {
   display: block !important; content: ""; position: absolute; inset: 0; pointer-events: none;
   background: url("../assets/ui/l2c/radar_aro.png?v=1") 0 0 / 122px 122px no-repeat;
 }
+
+/* ==========================================================================
+   JANELAS com a moldura nativa do L2 no carmesim (dono 05/12/2026: "pode seguir padronizando")
+   Barra de titulo = IkarusTM FrameBackLeft/Mid/Right (16x32, so os 20 px de cima aparecem); fechar = IkarusTM FrameCloseBtn;
+   corpo do NPC/loja = L2UI_CH3.NpcWnd.npc1_back; botoes = IkarusTM Btn1. Inventario e status trocam as pecas no proprio JS.
+   ========================================================================== */
+/* MagicSkillWnd: 20 px de barra de titulo acima do corpo (skill_back) */
+#skp.open { overflow: visible !important; }
+#skp::before {
+  content: ""; position: absolute; left: 0; top: -20px; width: 256px; height: 20px; pointer-events: none;
+  background: url("../assets/ui/ikarustm/FrameBackLeft.png") no-repeat 0 0 / 16px 32px,
+              url("../assets/ui/ikarustm/FrameBackRight.png") no-repeat 240px 0 / 16px 32px,
+              url("../assets/ui/ikarustm/FrameBackMid.png") repeat-x 0 0 / 16px 32px;
+}
+#skp .l2-sk-title { top: -16px !important; left: 12px !important; color: #e2d6b5 !important; }
+#skp .l2-sk-close { top: -17px !important; right: 5px !important; width: 16px !important; height: 16px !important;
+  background: url("../assets/ui/ikarustm/FrameCloseBtn.png") no-repeat 0 0 !important; }
+#skp .l2-sk-close:hover { background-image: url("../assets/ui/ikarustm/frameclosebtn_over.png") !important; }
+
+/* Janela de NPC (HTML): moldura + corpo nativos */
+html body #l2-npc-dialog {
+  border: 0 !important; border-image: none !important; box-shadow: 0 8px 28px rgba(0,0,0,.85) !important;
+  background: url("../assets/ui/ikarustm/FrameBackLeft.png") no-repeat 0 0 / 16px 32px,
+              url("../assets/ui/ikarustm/FrameBackRight.png") no-repeat 100% 0 / 16px 32px,
+              url("../assets/ui/ikarustm/FrameBackMid.png") repeat-x 0 0 / 16px 32px !important;
+  color: #c8c0b0 !important;
+}
+html body #l2-npc-dialog .l2-npc-titlebar { background: none !important; border: 0 !important; height: 20px !important; padding: 0 26px 0 12px !important; }
+html body #l2-npc-dialog .l2-npc-title-text { color: #e2d6b5 !important; text-transform: none !important; letter-spacing: 0 !important; }
+html body #l2-npc-dialog .l2-npc-close-btn { top: 3px !important; right: 5px !important; background-image: url("../assets/ui/ikarustm/FrameCloseBtn.png") !important; }
+html body #l2-npc-dialog .l2-npc-close-btn:hover { background-image: url("../assets/ui/ikarustm/frameclosebtn_over.png") !important; }
+html body #l2-npc-dialog .l2-npc-close-btn:active { background-image: url("../assets/ui/ikarustm/FrameCloseOnBtn.png") !important; }
+html body #l2-npc-dialog .l2-npc-html-body { background: url("../assets/ui/l2c/npc_corpo.png?v=1") 0 0 / 100% 100% no-repeat !important; }
+
+/* Botao padrao do L2 (Btn1) no carmesim: NPC e loja */
+html body #l2-npc-dialog .l2-btn, html body #lojaWin.l2g button {
+  background: url("../assets/ui/l2c/btn1.png?v=1") 0 0 / 100% 100% no-repeat !important; border: 0 !important; border-radius: 0 !important;
+  color: #d8d0c0 !important; min-height: 23px;
+}
+html body #l2-npc-dialog .l2-btn:hover, html body #lojaWin.l2g button:hover:not(:disabled) { background-image: url("../assets/ui/l2c/btn1_over.png?v=1") !important; color: #fff !important; }
+html body #l2-npc-dialog .l2-btn:active, html body #lojaWin.l2g button.on { background-image: url("../assets/ui/l2c/btn1_on.png?v=1") !important; color: #fff !important; }
+html body #lojaWin.l2g button:disabled { background-image: url("../assets/ui/l2c/btn1_off.png?v=1") !important; }
+
+/* Loja (ShopWnd): mesma moldura; o cabecalho (nome, adena, fechar) vira a barra de titulo */
+html body #lojaWin.l2g {
+  border: 0 !important; border-image: none !important; border-radius: 0 !important; padding: 0 12px 10px !important;
+  background: url("../assets/ui/ikarustm/FrameBackLeft.png") no-repeat 0 0 / 16px 32px,
+              url("../assets/ui/ikarustm/FrameBackRight.png") no-repeat 100% 0 / 16px 32px,
+              url("../assets/ui/ikarustm/FrameBackMid.png") repeat-x 0 0 / 16px 32px,
+              url("../assets/ui/l2c/npc_corpo.png?v=1") 0 20px / 100% calc(100% - 20px) no-repeat !important;
+}
+html body #lojaWin.l2g .hd { height: 20px; margin: 0 -6px 10px 0 !important; }
+html body #lojaWin.l2g .hd b { color: #e2d6b5 !important; letter-spacing: 0 !important; font-size: 11px; }
+html body #lojaWin.l2g .hd button { min-height: 16px; padding: 0 8px !important; font-size: 10px !important; }
