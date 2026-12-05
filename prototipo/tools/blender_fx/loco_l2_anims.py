@@ -7,7 +7,19 @@ import bpy, sys, os
 A = sys.argv[sys.argv.index('--') + 1:]
 NOME, PSK, PSA, OUT = A[0], A[1], A[2], A[3]
 QUERO = ['Wait_1HS', 'Walk_1HS', 'Run_1HS', 'AtkWait_1HS', 'Wait_2HS', 'Walk_2HS', 'Run_2HS', 'AtkWait_2HS']
-RATE = 30.0; K = 48.0 / RATE      # PSA do L2 a 30 qps; o jogo usa 48 (igual ao mago_cast_anims.py)
+K48 = 48.0      # o jogo usa 48 qps
+def taxas_psa(caminho):
+    """[05/12/2026] AnimRate de cada sequencia (bloco ANIMINFO do PSA). ANTES o script supunha 30 qps para tudo, mas cada clipe do L2 tem a sua taxa
+    (FElf: Run 20, Walk 15, Wait 3 a 6): a corrida saia 1,6x e o parado ate 10x mais rapido ('parece speed de GM', dono)."""
+    import struct; d = open(caminho, 'rb').read(); o = 0; r = {}
+    while o + 32 <= len(d):
+        cid = d[o:o + 20].split(bytes(1))[0].decode('latin1'); sz, cnt = struct.unpack('<ii', d[o + 24:o + 32]); o += 32
+        if cid.startswith('ANIMINFO'):
+            for i in range(cnt):
+                q = d[o + i * sz:o + (i + 1) * sz]; nm = q[:64].split(bytes(1))[0].decode('latin1'); r[nm.lower()] = struct.unpack('<f', q[128 + 24:128 + 28])[0]
+        o += sz * cnt
+    return r
+TAXA = taxas_psa(PSA); print('TAXAS', {k: v for k, v in TAXA.items() if any(w in k for w in ('run_', 'walk_', 'wait_'))})
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.preferences.addon_enable(module='bl_ext.user_default.io_scene_psk_psa')
 bpy.ops.import_scene.psk(filepath=PSK)
@@ -48,11 +60,13 @@ if os.environ.get('PREVIA'):      # prancha: 1 quadro (o do meio) de cada clipe,
         pel = arm.matrix_world @ next(b for b in arm.pose.bones if 'pelvis' in b.name.lower()).head
         cam.data.ortho_scale = h * 1.25; alvo.location = (pel.x, pel.y, cz); cam.location = (pel.x + h * 1.2, pel.y - h * 1.6, cz + h * 0.1)
         sc.render.filepath = os.path.join(pv, '%s_%s.png' % (NOME, q)); bpy.ops.render.render(write_still=True)
-# ---- clipes finais: tempo x1,6, comecando no quadro 0; um trilho NLA por clipe
+# ---- clipes finais: tempo pela taxa do proprio clipe (48 / AnimRate), comecando no quadro 0; um trilho NLA por clipe
 ad.action = None
 novos = []
 for q, src in achou.items():
     n0 = src.frame_range[0]; novo = src.copy(); novo.name = q; novo.use_fake_user = True
+    taxa = TAXA.get(src.name.lower()) or next((v for k, v in TAXA.items() if k.startswith(q.lower() + '_')), 30.0); K = K48 / taxa
+    print('CLIPE', q, src.name, 'taxa', taxa, 'quadros', src.frame_range[1] - n0, '->', round((src.frame_range[1] - n0) / taxa, 2), 's')
     for fc in fcs(novo):
         for kp in fc.keyframe_points:
             kp.co[0] = (kp.co[0] - n0) * K; kp.handle_left[0] = (kp.handle_left[0] - n0) * K; kp.handle_right[0] = (kp.handle_right[0] - n0) * K

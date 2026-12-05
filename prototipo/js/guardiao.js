@@ -106,7 +106,7 @@ export const Guardiao = (function(){
     var tipo = rig.tipo || ''; if(!tipo){ try { tipo = localStorage.getItem('isblade.char_type') || ''; } catch(e){} }
     var psa = LOCO_PSA[String(tipo).toLowerCase()]; if(!psa) return;
     var loader = (window._l2GltfLoader = window._l2GltfLoader || new THREE.GLTFLoader());
-    var pr = locoCache[psa] || (locoCache[psa] = new Promise(function(ok){ loader.load('assets/personagens/loco_l2/' + psa + '.glb?v=1', function(g){ ok(g.animations || []); }, undefined, function(){ ok([]); }); }));
+    var pr = locoCache[psa] || (locoCache[psa] = new Promise(function(ok){ loader.load('assets/personagens/loco_l2/' + psa + '.glb?v=2', function(g){ ok(g.animations || []); }, undefined, function(){ ok([]); }); }));
     pr.then(function(lista){
       var pelvis = null; rig.root.traverse(function(o){ if(o.name === 'Bip01_Pelvis') pelvis = o; });
       lista.forEach(function(src){
