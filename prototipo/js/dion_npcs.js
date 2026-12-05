@@ -69,18 +69,19 @@ window.DionNpcs = (function(){
         [[.86, 3, .95], [.62, 1.6, .6]].forEach(function(q){ g.strokeStyle = 'rgba(255,255,255,' + q[2] + ')'; g.lineWidth = q[1]; g.shadowColor = 'white'; g.shadowBlur = 10; g.beginPath(); g.arc(h, h, h * q[0], 0, 6.2832); g.stroke(); });
         for(var i = 0; i < 8; i++){ var a = i / 8 * 6.2832, x = h + Math.cos(a) * h * .86, y = h + Math.sin(a) * h * .86, r = g.createRadialGradient(x, y, 0, x, y, 9); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(x - 9, y - 9, 18, 18); } })
     };
+    TX.logo = new THREE.TextureLoader().load('icons/is-labs.png'); if('SRGBColorSpace' in THREE) TX.logo.colorSpace = THREE.SRGBColorSpace; else TX.logo.encoding = THREE.sRGBEncoding;
     TX.raios.wrapS = TX.raios.wrapT = THREE.RepeatWrapping; TX.raios.repeat.set(3, 1);
     return TX;
   }
   function aditivo(o){ return Object.assign({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }, o); }
   function marcador(o, papel, alt){
     var cor = new THREE.Color(COR[papel]), T = texturas(), ph = Math.random() * 6.28, topo = new THREE.Group(), base = alt + .95, H = alt + 1.7;
-    var gem = new THREE.OctahedronGeometry(1, 0); gem.scale(.11, .3, .11);
-    var casca = new THREE.Mesh(gem, new THREE.MeshBasicMaterial(aditivo({ color: cor, opacity: .55 })));
-    var miolo = new THREE.Mesh(gem, new THREE.MeshBasicMaterial(aditivo({ color: 0xffffff, opacity: .9 }))); miolo.scale.setScalar(.5);
-    var flare = new THREE.Sprite(new THREE.SpriteMaterial(aditivo({ map: T.flare, color: cor, opacity: .85 }))); flare.scale.set(1.5, 1.5, 1);
-    var halo = new THREE.Sprite(new THREE.SpriteMaterial(aditivo({ map: T.glow, color: cor, opacity: .35 }))); halo.scale.set(.9, .9, 1);
-    topo.add(halo, casca, miolo, flare); topo.position.y = base; o.group.add(topo);
+    /* [logo 05/12/2026] dono: "todo servidor usa a logo com efeito em cima da cabeca do NPC": logo da IS Labs (icons/is-labs.png, ja recortada, sem o fundo
+       preto e com as sombras pretas da propria logo) no lugar do cristal; atras dela o brilho e o lens flare na cor do servico */
+    var logo = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.logo, transparent: true, depthWrite: false, alphaTest: .02 })); logo.scale.set(1.1, 1.1, 1); logo.renderOrder = 6;
+    var flare = new THREE.Sprite(new THREE.SpriteMaterial(aditivo({ map: T.flare, color: cor, opacity: .8 }))); flare.scale.set(1.9, 1.9, 1); flare.position.y = -.05; flare.renderOrder = 5;
+    var halo = new THREE.Sprite(new THREE.SpriteMaterial(aditivo({ map: T.glow, color: cor, opacity: .45 }))); halo.scale.set(1.25, 1.25, 1); halo.renderOrder = 5;
+    topo.add(halo, flare, logo); topo.position.y = base + .1; o.group.add(topo); var casca = logo;
     /* coluna de luz: cilindro aberto, raios finos que rolam para cima, multiplicados pelo degrade que some no alto (alphaMap) */
     var raios = T.raios.clone(); raios.needsUpdate = true; raios.wrapS = raios.wrapT = THREE.RepeatWrapping; raios.repeat.set(3, 1);
     var colGeo = new THREE.CylinderGeometry(.62, .7, H, 28, 1, true); colGeo.translate(0, H / 2, 0);
@@ -96,7 +97,7 @@ window.DionNpcs = (function(){
     var luzes = new THREE.Points(geoP, new THREE.PointsMaterial(aditivo({ map: T.glow, color: cor, size: .13, opacity: .85 }))); luzes.frustumCulled = false; o.group.add(luzes);
     casca.onBeforeRender = function(){
       var t = performance.now() / 1000;
-      topo.position.y = base + Math.sin(t * 1.5 + ph) * .07; casca.rotation.y = miolo.rotation.y = t * .8 + ph;
+      topo.position.y = base + .1 + Math.sin(t * 1.5 + ph) * .07;
       flare.material.opacity = .7 + Math.sin(t * 2.3 + ph) * .15; flare.material.rotation = Math.sin(t * .5 + ph) * .08;
       raios.offset.y = -((t * .18 + ph) % 1); raios.offset.x = (t * .015) % 1;
       coluna.material.opacity = .5 + Math.sin(t * 1.2 + ph) * .08;
