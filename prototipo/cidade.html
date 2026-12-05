@@ -1890,6 +1890,7 @@ var SFX=(function(){
     golpe_staff:function(){return smp(L2.staff,.85,1) || smp(F.kn,.4,.8);},
     golpe_mace:function(){return smp(L2.mace,.85,1) || smp(F.kn,.4,.8);},
     golpe_club:function(){return smp(L2.club,.85,1) || smp(F.kn,.4,.8);},
+    golpe_l2:function(){return smp(window._golL||[],.85,1) || smp(L2.shing,.85,1) || smp(F.kn,.4,1);},/* golpe nativo da arma equipada (data/sons_armas_l2.json) */
     golpe_fist:function(){return smp(L2.fist,.85,1) || smp(F.kn,.4,1);},
     golpe_bow:function(){return smp(L2.bow,.8,1) || smp(F.kn,.4,1);},
     golpe_spear:function(){return smp(L2.spear,.85,1) || smp(F.kn,.4,1);},
@@ -5287,7 +5288,11 @@ var _gripU=null,_gripR=null;function gripL2(){try{var u=INV&&INV.equip&&INV.equi
    somGolpe: som do golpe padrao pelo tipo da arma do L2 (campo l2.arma do item). morteMob: grito de morte do proprio mob (MonSound do cliente,
    data/sons_mobs_l2.json, ligado pelo npcgrp) + a queda do corpo; mob sem som proprio fica so com a queda. */
 var _golU=-1,_golS='swing';function somGolpe(){try{var u=INV&&INV.equip&&INV.equip.weapon;if(u!==_golU){_golU=u;var it=u&&findItem(u),bb=it&&baseOf(it.base),l=bb&&bb.l2||{},a=String(l.arma||'').toUpperCase(),t=String(l.tipo||'');
-  _golS=!u?'golpe_fist':/mago/.test(t)?'golpe_staff':a==='BLUNT'?'golpe_mace':a==='BIGBLUNT'?'golpe_club':a==='DAGGER'?'golpe_dagger':a==='POLE'?'golpe_spear':a==='BOW'?'golpe_bow':/FIST/.test(a)?'golpe_fist':(!a&&wpnCaster()?'golpe_staff':'swing');}}catch(_){}return _golS;}
+  _golS=!u?'golpe_fist':/mago/.test(t)?'golpe_staff':a==='BLUNT'?'golpe_mace':a==='BIGBLUNT'?'golpe_club':a==='DAGGER'?'golpe_dagger':a==='POLE'?'golpe_spear':a==='BOW'?'golpe_bow':/FIST/.test(a)?'golpe_fist':(!a&&wpnCaster()?'golpe_staff':'swing');
+  var ls=l.id&&SOM_ARMA[l.id];if(ls&&ls.length){window._golL=ls;ls.forEach(function(n){try{SFX.pre(n);}catch(_){}});_golS='golpe_l2';}}}catch(_){}return _golS;}
+/* [sons-l2 05/12/2026] dono: 'se colocou nativo tem que ser nativo de cada arma; esse som de espada e o generico do prototipo'. Cada arma do L2 tem os
+   seus 4 sons de golpe no cliente (weapongrp.dat -> ItemSound.uax); data/sons_armas_l2.json liga o id do item (l2.id) a eles. Sem a arma na lista, fica o som pelo tipo. */
+var SOM_ARMA={};try{fetch('data/sons_armas_l2.json?v=1').then(function(r){return r.json();}).then(function(j){SOM_ARMA=j.armas||{};_golU=-1;}).catch(function(){});}catch(_){}
 var SOM_MORTE={};try{fetch('data/sons_mobs_l2.json?v=1').then(function(r){return r.json();}).then(function(j){SOM_MORTE=j.morte||{};}).catch(function(){});}catch(_){}
 function morteMob(m){var d=Math.hypot((m.x||0)-S.px,(m.z||0)-S.pz);if(d>45)return;var g=Math.max(.15,1-d/45),n=SOM_MORTE[m.type];
   try{SFX.play('mobDie');}catch(_){}if(n)try{SFX.l2(n,.85*g);}catch(_){}}
@@ -14492,7 +14497,7 @@ function buildPad(){
 
 
 
-  window.__dbg={poeAlvo:poeAlvo,castSkill:castSkill,perform:perform,hitsSoma:hitsSoma,renderer:renderer,SAIDAS:SAIDAS,cam:cam,camera:camera,scene:scene,fx:{slashArc:slashArc,groundRing:groundRing,lightColumn:lightColumn,streak:streak,spark:spark,burst:burst},dgHub:dgHub,dgStart:dgStart,killMob:killMob,damageMob:damageMob,TELES:TELES,DG:DG,MOBS:MOBS,OBST:OBST,dgLoadRoom:dgLoadRoom,BOSS:function(){return BOSS_ON;},SFX:SFX,S:S,P:P,INV:function(){return INV;},ST:function(){return ST;},dropLoot:dropLoot,mkItem:mkItem,addItem:addItem,equipItem:equipItem,setWeapon:setWeapon,addMastery:addMastery,vrm:function(){return vrm;},mast:function(){return {lv:mastLevel(),xp:mastXp()};},castSkill:castSkill,SK:function(){return SK;},hurt:hurtPlayer};/* so localhost: permite testes automaticos ler/alterar o estado */
+  window.__dbg={poeAlvo:poeAlvo,somGolpe:somGolpe,INV:function(){return INV;},castSkill:castSkill,perform:perform,hitsSoma:hitsSoma,renderer:renderer,SAIDAS:SAIDAS,cam:cam,camera:camera,scene:scene,fx:{slashArc:slashArc,groundRing:groundRing,lightColumn:lightColumn,streak:streak,spark:spark,burst:burst},dgHub:dgHub,dgStart:dgStart,killMob:killMob,damageMob:damageMob,TELES:TELES,DG:DG,MOBS:MOBS,OBST:OBST,dgLoadRoom:dgLoadRoom,BOSS:function(){return BOSS_ON;},SFX:SFX,S:S,P:P,INV:function(){return INV;},ST:function(){return ST;},dropLoot:dropLoot,mkItem:mkItem,addItem:addItem,equipItem:equipItem,setWeapon:setWeapon,addMastery:addMastery,vrm:function(){return vrm;},mast:function(){return {lv:mastLevel(),xp:mastXp()};},castSkill:castSkill,SK:function(){return SK;},hurt:hurtPlayer};/* so localhost: permite testes automaticos ler/alterar o estado */
 
 
 
