@@ -83,6 +83,17 @@ export const L2Hud = {
     this.initialized = true;
     this.sync();
     L2Drag.init();
+    /* [hud-l2c 05/12/2026] dono: barra de atalhos centralizada e arrastavel; menu tambem arrastavel (no celular ficam fixos) */
+    if (!document.body.classList.contains('is-touch') && !(window.QUAL && QUAL.touch)) {
+      var semSlot = function(e) {
+        if (e.button !== 0 && e.pointerType === 'mouse') return false;
+        return !(e.target && e.target.closest('.l2-sc-slot, button, input, [data-no-drag]'));
+      };
+      L2Drag.makeDraggable(document.getElementById('l2-shortcut-wnd'), { id: 'atalhos', storageKey: 'isblade.pos_l2_atalhos', width: 504, height: 46, canDrag: semSlot,
+        defaultPos: function() { return { x: Math.round((window.innerWidth - 504) / 2), y: window.innerHeight - 46 }; } });
+      L2Drag.makeDraggable(document.getElementById('l2-menu-wnd'), { id: 'menu', storageKey: 'isblade.pos_l2_menu', width: 210, height: 46, canDrag: semSlot,
+        defaultPos: function() { return { x: window.innerWidth - 210, y: window.innerHeight - 46 }; } });
+    }
     console.log('⚔️ Interface Oficial Lineage 2 Interlude (StatusWnd + ShortcutWnd + MenuWnd + Janelas Móveis) Ativa.');
   },
 

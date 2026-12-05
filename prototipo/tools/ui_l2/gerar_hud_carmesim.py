@@ -34,8 +34,9 @@ def put(img, t, x, y, w=None, h=None, uv=None, tile=False):
     elif t.size != (w, h): t = t.resize((w, h), Image.BILINEAR)
     img.alpha_composite(t, (x, y))
 def alca(img, h):
-    # borda vertical de 12 px a esquerda (l2ui.TargetFrameTop/Center/Bottom), recolorida no carmesim
-    a, b, c = [carm(area(T(n))) for n in ('TargetFrameTop', 'TargetFrameCenter', 'TargetFrameBottom')]
+    # borda vertical de 12 px a esquerda (l2ui.TargetFrameTop/Center/Bottom) com a textura ORIGINAL do L2:
+    # o dono (05/12) viu que a versao recolorida 'parece gerada'; no tema carmesim do 300x so a barra de titulo e os botoes mudam de cor
+    a, b, c = [area(T(n)) for n in ('TargetFrameTop', 'TargetFrameCenter', 'TargetFrameBottom')]
     put(img, a, 0, 0, 12, a.height); put(img, c, 0, h - c.height, 12, c.height); put(img, b, 0, a.height, 12, h - a.height - c.height)
 def salva(img, n): img.save(os.path.join(OUT, n)); print(n, img.size)
 
@@ -88,3 +89,18 @@ for n in ('menubutton1', 'menubutton2', 'menubutton3', 'menubutton4', 'menubutto
 salva(area(T('npc1_back')), 'npc_corpo.png')
 for n, o in (('Btn1_normal', 'btn1.png'), ('btn1_normal_over', 'btn1_over.png'), ('Btn1_normalOn', 'btn1_on.png'), ('Btn1_normalDisable', 'btn1_off.png')):
     salva(area(T(n)), o)
+
+# SystemMenuWnd (menu do botao de sistema): o fundo do L2 tem 7 faixas de 37 px; o jogo usa 3 itens (Opcoes, Reiniciar, Sair)
+b = area(T('systemmenu_back'))
+im = Image.new('RGBA', (b.width, 8 + 3 * 37 + 8))
+im.alpha_composite(b.crop((0, 0, b.width, 8 + 3 * 37)), (0, 0)); im.alpha_composite(b.crop((0, b.height - 8, b.width, b.height)), (0, 8 + 3 * 37))
+salva(im, 'sysmenu_bg.png')
+for i in (5, 6, 7):
+    for suf in ('', '_over', '_down'): salva(area(T('systemicon%d%s' % (i, suf))), 'systemicon%d%s.png' % (i, suf))
+# OptionWnd: fundo das abas (ssq_back) e das 3 paginas (option1/2/3_back, 256x432)
+salva(area(T('ssq_back')), 'opt_abas.png')
+for i in (1, 2, 3): salva(T('option%d_back' % i).crop((0, 0, 256, 432)), 'opt%d.png' % i)
+# Janela de tutorial (TutorialViewerWnd): topo, meio (repete) e base
+for i in (1, 2, 3): salva(area(T('tutorial_back%d' % i)), 'tutorial%d.png' % i)
+# controles nativos (l2ui): checkbox, combobox, slider
+for n in ('CheckBox', 'CheckBox_checked', 'ComboBox1', 'ComboBox3', 'slider_back', 'slider_cursor', 'slider_cursor_over'): salva(area(T(n)), n.lower() + '.png')

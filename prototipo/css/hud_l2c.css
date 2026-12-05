@@ -9,7 +9,7 @@
 /* ---------- StatusWnd 176x84 ---------- */
 body:not(.is-touch) #l2-status-wnd { left: 0 !important; top: 0 !important; }
 #l2-status-wnd {
-  background: transparent url("../assets/ui/l2c/status_bg.png?v=1") no-repeat 0 0 / 176px 84px !important;
+  background: transparent url("../assets/ui/l2c/status_bg.png?v=3") no-repeat 0 0 / 176px 84px !important;
   box-shadow: none !important;
   border-radius: 0 !important;
 }
@@ -41,14 +41,14 @@ body:not(.is-touch) #l2-status-wnd { left: 0 !important; top: 0 !important; }
 /* ---------- ShortcutWndHorizontal 504x46 (12 slots fixos) ---------- */
 #l2-shortcut-wnd {
   width: 504px !important;
-  background: transparent url("../assets/ui/l2c/shortcut_bg.png?v=2") no-repeat 0 0 / 504px 46px !important;
+  background: transparent url("../assets/ui/l2c/shortcut_bg.png?v=3") no-repeat 0 0 / 504px 46px !important;
   box-shadow: none !important;
 }
 
 /* ---------- MenuWnd 210x46 (4 botoes do L2 + livro de skills) ---------- */
 #l2-menu-wnd {
   width: 210px !important; right: 0 !important; bottom: 0 !important;
-  background: transparent url("../assets/ui/l2c/menu_bg.png?v=1") no-repeat 0 0 / 210px 46px !important;
+  background: transparent url("../assets/ui/l2c/menu_bg.png?v=3") no-repeat 0 0 / 210px 46px !important;
   box-shadow: none !important;
 }
 #l2-menu-wnd .l2-mn-btn { top: 6px !important; width: 34px !important; height: 34px !important; background-size: 34px 34px !important; }
@@ -62,13 +62,13 @@ body:not(.is-touch) #l2-status-wnd { left: 0 !important; top: 0 !important; }
 #l2-menu-wnd .l2-mn-btn.inv:active    { background-image: url("../assets/ui/l2c/menubutton2_down.png?v=1") !important; }
 #l2-menu-wnd .l2-mn-btn.map:active    { background-image: url("../assets/ui/l2c/menubutton3_down.png?v=1") !important; }
 #l2-menu-wnd .l2-mn-btn.sys:active    { background-image: url("../assets/ui/l2c/menubutton4_down.png?v=1") !important; }
-/* desktop: barra de atalhos encostada a esquerda do menu, no rodape (como na print aprovada) */
-body:not(.is-touch) #l2-shortcut-wnd { left: auto !important; right: 210px !important; bottom: 0 !important; transform: none !important; }
+/* desktop: barra de atalhos centralizada no rodape; barra e menu sao arrastaveis (L2Drag, posicao salva) */
+body:not(.is-touch) #l2-shortcut-wnd { bottom: 0 !important; }
 
 /* ---------- TargetStatusWnd 176x46 (so o mob atingido pela mira: regra de ouro) ---------- */
 html body #alvoMob {
   top: 0 !important; width: 176px !important; height: 46px !important; padding: 0 !important; box-sizing: border-box !important;
-  background: transparent url("../assets/ui/l2c/target_bg.png?v=1") no-repeat 0 0 / 176px 46px !important;
+  background: transparent url("../assets/ui/l2c/target_bg.png?v=3") no-repeat 0 0 / 176px 46px !important;
   border: 0 !important; border-radius: 0 !important; box-shadow: none !important; font-family: Tahoma, Arial, sans-serif !important;
 }
 html body #alvoMob .l2-topo { position: absolute; left: 16px; top: 8px; width: 132px; }
@@ -181,3 +181,92 @@ html body #lojaWin.l2g {
 html body #lojaWin.l2g .hd { height: 20px; margin: 0 -6px 10px 0 !important; }
 html body #lojaWin.l2g .hd b { color: #e2d6b5 !important; letter-spacing: 0 !important; font-size: 11px; }
 html body #lojaWin.l2g .hd button { min-height: 16px; padding: 0 8px !important; font-size: 10px !important; }
+
+/* ==========================================================================
+   OPCOES (OptionWnd 256x480) e menu SISTEMA (SystemMenuWnd) — js/opcoes_l2.js
+   ========================================================================== */
+html body #cfg.l2opt {
+  width: 256px !important; height: 480px !important; max-height: none !important; overflow: visible !important; padding: 0 !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: 0 8px 28px rgba(0,0,0,.85) !important; z-index: 9100 !important;
+  background: url("../assets/ui/ikarustm/FrameBackLeft.png") no-repeat 0 0 / 16px 32px,
+              url("../assets/ui/ikarustm/FrameBackRight.png") no-repeat 240px 0 / 16px 32px,
+              url("../assets/ui/ikarustm/FrameBackMid.png") repeat-x 0 0 / 16px 32px !important;
+  font: 11px Tahoma, Arial, sans-serif !important; color: #c8c0b0 !important;
+}
+#cfg.l2opt .tb, #l2-sysmenu .tb { position: absolute; left: 0; top: 0; right: 0; height: 20px; cursor: grab; margin: 0; padding: 0; border: 0; }
+#cfg.l2opt .tb b, #l2-sysmenu .tb b { position: absolute; left: 12px; top: 4px; font: bold 11px Tahoma, Arial, sans-serif; color: #e2d6b5; text-shadow: 0 1px 1px #000; pointer-events: none; }
+#cfg.l2opt .tb .x, #l2-sysmenu .tb .x { position: absolute; right: 5px; top: 3px; width: 16px; height: 16px; padding: 0; border: 0; cursor: pointer;
+  background: url("../assets/ui/ikarustm/FrameCloseBtn.png") no-repeat 0 0 !important; }
+#cfg.l2opt .tb .x:hover, #l2-sysmenu .tb .x:hover { background-image: url("../assets/ui/ikarustm/frameclosebtn_over.png") !important; }
+#cfg.l2opt .abas { background-color: rgba(8,6,8,.82) !important; position: absolute; left: 0; top: 20px; width: 256px; height: 28px; background: url("../assets/ui/l2c/opt_abas.png?v=1") 0 0 / 256px 28px no-repeat; }
+#cfg.l2opt .aba { position: absolute; top: 5px; width: 74px; height: 23px; padding: 0; border: 0; cursor: pointer; font: 11px Tahoma, Arial, sans-serif; color: #a8a8a8;
+  background: url("../assets/ui/ikarustm/normal_tab.png") 0 0 / 128px 32px no-repeat; }
+#cfg.l2opt .aba.on { color: #fff; background-image: url("../assets/ui/ikarustm/normal_tab_on.png"); }
+#cfg.l2opt .pg { position: absolute; left: 0; top: 48px; width: 256px; height: 432px; background: 0 0 / 256px 432px no-repeat; background-color: rgba(8,6,8,.82); }
+#cfg.l2opt .rot { position: absolute; left: 14px; height: 14px; line-height: 14px; color: #b09b79; white-space: nowrap; }
+#cfg.l2opt .rot.tit { color: #e2d6b5; font-weight: bold; }
+#cfg.l2opt .dica { position: absolute; left: 14px; width: 228px; color: #8a8378; font-size: 10px; }
+#cfg.l2opt select {     /* ComboBox do L2 (l2ui.ComboBox1 + seta ComboBox3) */
+  -webkit-appearance: none; appearance: none; width: 125px !important; height: 17px !important; padding: 0 18px 0 4px !important; border: 0 !important; border-radius: 0 !important;
+  background: url("../assets/ui/l2c/combobox3.png?v=1") right 1px center / 15px 15px no-repeat, url("../assets/ui/l2c/combobox1.png?v=1") 0 0 / 100% 100% !important;
+  color: #e0d8c8 !important; font: 11px Tahoma, Arial, sans-serif !important; cursor: pointer;
+}
+#cfg.l2opt select option { background: #111; color: #ddd; }
+#cfg.l2opt label.ck { position: absolute; display: flex; align-items: center; gap: 5px; margin: 0 !important; padding: 0 !important; cursor: pointer; color: #c8c0b0; }
+#cfg.l2opt label.ck input { -webkit-appearance: none; appearance: none; width: 12px; height: 12px; margin: 0; cursor: pointer; background: url("../assets/ui/l2c/checkbox.png?v=1") 0 0 / 12px 12px; }
+#cfg.l2opt label.ck input:checked { background-image: url("../assets/ui/l2c/checkbox_checked.png?v=1"); }
+#cfg.l2opt input[type=range] {     /* SliderCtrl do L2 (slider_back + slider_cursor) */
+  -webkit-appearance: none; appearance: none; width: 125px !important; height: 15px; background: url("../assets/ui/l2c/slider_back.png?v=1") 0 center / 125px 5px no-repeat; cursor: pointer;
+}
+#cfg.l2opt input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 8px; height: 15px; border: 0; background: url("../assets/ui/l2c/slider_cursor.png?v=1") 0 0 / 8px 15px; }
+#cfg.l2opt input[type=range]::-moz-range-thumb { width: 8px; height: 15px; border: 0; border-radius: 0; background: url("../assets/ui/l2c/slider_cursor.png?v=1") 0 0 / 8px 15px; }
+#cfg.l2opt .vv { position: absolute; left: 236px; width: 18px; font-weight: normal; color: #b09b79; font-size: 10px; }
+#cfg.l2opt .btn {     /* Btn1 do tema */
+  position: absolute; height: 23px; width: 76px; padding: 0; border: 0; border-radius: 0; cursor: pointer;
+  background: url("../assets/ui/l2c/btn1.png?v=1") 0 0 / 100% 100% no-repeat !important; color: #d8d0c0 !important; font: 11px Tahoma, Arial, sans-serif !important;
+}
+#cfg.l2opt .btn:hover { background-image: url("../assets/ui/l2c/btn1_over.png?v=1") !important; color: #fff !important; }
+#cfg.l2opt .btn:active { background-image: url("../assets/ui/l2c/btn1_on.png?v=1") !important; }
+#cfg.l2opt .btn.ok { left: 171px; top: 402px; }
+#cfg.l2opt .btn.padrao { left: 91px; top: 402px; margin: 0 !important; }
+#cfg.l2opt .btn.largo { left: 14px; width: 228px; }
+#cfg.l2opt #cfgKeys.lista { position: absolute; left: 12px; top: 36px; width: 232px; height: 356px; overflow-y: auto; display: block !important; }
+#cfg.l2opt #cfgKeys .row { display: flex; align-items: center; height: 22px; gap: 6px; padding: 0 4px; }
+#cfg.l2opt #cfgKeys .row span { flex: 1; font-weight: normal !important; color: #c8c0b0; }
+#cfg.l2opt #cfgKeys button { height: 18px; min-width: 52px; padding: 0 6px; border: 0; border-radius: 0; cursor: pointer; color: #e0d8c8; font: 11px Tahoma, Arial, sans-serif;
+  background: url("../assets/ui/l2c/combobox1.png?v=1") 0 0 / 100% 100%; }
+
+#l2-sysmenu { position: fixed; display: none; width: 173px; height: 155px; z-index: 9200; pointer-events: auto; user-select: none; font: 11px Tahoma, Arial, sans-serif;
+  background: url("../assets/ui/ikarustm/FrameBackLeft.png") no-repeat 0 0 / 16px 32px, url("../assets/ui/ikarustm/FrameBackRight.png") no-repeat 157px 0 / 16px 32px,
+              url("../assets/ui/ikarustm/FrameBackMid.png") repeat-x 0 0 / 16px 32px; }
+#l2-sysmenu.on { display: block; }
+#l2-sysmenu .co { position: absolute; left: 0; top: 20px; width: 173px; height: 135px; background: url("../assets/ui/l2c/sysmenu_bg.png?v=1") 0 0 / 173px 135px no-repeat; }
+#l2-sysmenu .it { position: absolute; left: 0; width: 173px; height: 37px; cursor: pointer; }
+#l2-sysmenu .it i { position: absolute; left: 13px; top: 1px; width: 36px; height: 36px; background: 0 0 / 36px 36px no-repeat; }
+#l2-sysmenu .it span { position: absolute; left: 56px; top: 12px; color: #c8c0b0; }
+#l2-sysmenu .it:hover span { color: #fff; }
+
+/* ==========================================================================
+   EXPEDICAO no formato da janela de tutorial do L2 (TutorialViewerWnd: largura 310, tutorial_back1/2/3)
+   ========================================================================== */
+html body #expBox {
+  width: 310px !important; max-width: 92vw; box-sizing: border-box; padding: 8px 12px 10px !important; border-radius: 0 !important; border: 0 !important; border-top: 20px solid transparent !important;
+  box-shadow: 0 6px 20px rgba(0,0,0,.6) !important; color: #c8c0b0 !important; font: 11px/1.45 Tahoma, Arial, sans-serif !important;
+  background: url("../assets/ui/l2c/tutorial1.png?v=1") 0 0 / 100% 12px no-repeat padding-box, url("../assets/ui/l2c/tutorial3.png?v=1") 0 100% / 100% 9px no-repeat padding-box,
+              url("../assets/ui/l2c/tutorial2.png?v=1") 0 0 / 100% 15px repeat-y padding-box !important;
+  background-clip: padding-box !important; background-origin: padding-box !important;
+}
+html body #expBox::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -20px; height: 20px; pointer-events: none;
+  background: url("../assets/ui/ikarustm/FrameBackLeft.png") no-repeat 0 0 / 16px 32px, url("../assets/ui/ikarustm/FrameBackRight.png") no-repeat 100% 0 / 16px 32px,
+              url("../assets/ui/ikarustm/FrameBackMid.png") repeat-x 0 0 / 16px 32px;
+}
+html body #expBox .hd { position: absolute; left: 12px; right: 12px; top: -16px; margin: 0 !important; color: #e2d6b5 !important; font: bold 11px Tahoma, Arial, sans-serif !important; letter-spacing: 0 !important; text-transform: none; }
+html body #expBox .hd span { color: #b09b79 !important; font-weight: normal; }
+html body #expBox .bar { height: 4px !important; background: #1a1410 !important; }
+html body #expBox .bar i { height: 4px !important; background: url("../assets/ui/exported/L2UI_CH3/Texture/ps_expbar.png") 0 0 / 100% 16px !important; }
+html body #expBox button { color: #b09b79 !important; }
+html body #expBox.ok { box-shadow: 0 0 14px rgba(170,30,40,.6) !important; }
+
+/* celular deitado: a janela de Opcoes (480 px) encolhe para caber */
+@media (max-height: 520px) { html body #cfg.l2opt, #l2-sysmenu { zoom: .74; } }
