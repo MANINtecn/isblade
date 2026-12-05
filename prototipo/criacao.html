@@ -408,16 +408,8 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--l2-bg); 
         <div class="opt-card" id="cls-guardiao" hidden onclick="selectClasse('guardiao')"><span class="opt-name">Guardi&atilde;o</span><span class="opt-sub">Espada & Escudo</span></div>
         <div class="opt-card" id="cls-mago" hidden onclick="selectClasse('mago')"><span class="opt-name">Mago</span><span class="opt-sub">Cajado &middot; magia</span></div>
         <div class="opt-card" id="cls-clerico" hidden onclick="selectClasse('clerico')"><span class="opt-name">Cl&eacute;rigo</span><span class="opt-sub">Cajado &middot; cura</span></div>
-        <div class="opt-card" id="cls-l2fighter" onclick="selectClasse('l2fighter')"><span class="opt-name" id="cls-l2fighter-nome">Human Fighter</span><span class="opt-sub" id="cls-l2fighter-sub">L2 &middot; Knight no Nv 20</span></div>
-        <div class="opt-card" id="cls-l2mystic" onclick="selectClasse('l2mystic')"><span class="opt-name" id="cls-l2mystic-nome">Human Mystic</span><span class="opt-sub" id="cls-l2mystic-sub">L2 &middot; Wizard ou Cleric no Nv 20</span></div>
-        <div class="opt-card" id="cls-paladin" onclick="selectClasse('paladin')"><span class="opt-name">Paladin</span><span class="opt-sub">L2 tank &middot; teste (admin)</span></div>
-        <div class="opt-card" id="cls-darkavenger" onclick="selectClasse('darkavenger')"><span class="opt-name">Dark Avenger</span><span class="opt-sub">L2 tank &middot; teste (admin)</span></div>
-        <div class="opt-card" id="cls-templeknight" onclick="selectClasse('templeknight')"><span class="opt-name">Temple Knight</span><span class="opt-sub">L2 tank &middot; teste (admin)</span></div>
-        <div class="opt-card" id="cls-shillienknight" onclick="selectClasse('shillienknight')"><span class="opt-name">Shillien Knight</span><span class="opt-sub">L2 tank &middot; teste (admin)</span></div>
-        <div class="opt-card" id="cls-elemental" onclick="selectClasse('elemental')"><span class="opt-name">Sorcerer</span><span class="opt-sub">L2 &middot; teste (admin)</span></div>
-        <div class="opt-card" id="cls-spellsinger" onclick="selectClasse('spellsinger')"><span class="opt-name">Spellsinger</span><span class="opt-sub">L2 &middot; teste (admin)</span></div>
-        <div class="opt-card" id="cls-spellhowler" onclick="selectClasse('spellhowler')"><span class="opt-name">Spellhowler</span><span class="opt-sub">L2 &middot; teste (admin)</span></div>
-        <div class="opt-card" id="cls-bishop" onclick="selectClasse('bishop')"><span class="opt-name">Bishop</span><span class="opt-sub">L2 &middot; teste (admin)</span></div>
+        <div class="opt-card" id="cls-l2fighter" onclick="selectClasse('l2fighter')"><span class="opt-name" id="cls-l2fighter-nome">Human Fighter</span><span class="opt-sub" id="cls-l2fighter-sub">N&iacute;vel 1 &middot; luta</span></div>
+        <div class="opt-card" id="cls-l2mystic" onclick="selectClasse('l2mystic')"><span class="opt-name" id="cls-l2mystic-nome">Human Mystic</span><span class="opt-sub" id="cls-l2mystic-sub">N&iacute;vel 1 &middot; magia</span></div>
       </div>
       <div id="clsInfo" class="info"></div>
     </div>
@@ -752,13 +744,17 @@ function setupParticles(){
   scene.add(particles);
 }
 
+var loadTok = 0;      /* [05/12/2026] so o ULTIMO pedido de modelo entra na cena (antes dois pedidos seguidos deixavam um boneco parado atras do outro) */
 function loadModel(url){
+  var tok = ++loadTok;
   if(currentModel){
     pedestalGroup.remove(currentModel);
     currentModel = null;
   }
   var loader = new THREE.GLTFLoader();
   loader.load(url, function(gltf){
+    if(tok !== loadTok) return;                  /* chegou um pedido mais novo: este modelo nao entra */
+    if(currentModel){ pedestalGroup.remove(currentModel); currentModel = null; }
     var root = gltf.scene;
     root.traverse(function(c){
       if(c.isMesh){
@@ -1134,13 +1130,21 @@ var CLASSES = {
   shillienknight: { nome: 'Shillien Knight', wpn: 'shield', save: 'shillienknight', papel: 'Classe teste: o Shillien Knight do L2 (tank) com as skills nativas ate o Nv 40. So contas admin.' }/* [classes-l2] 28/11/2026 */
 };
 /* [racas 04/12/2026] cada classe do L2 e de uma raca (as de teste do admin so aparecem na raca delas); Fighter/Mystic mostram o nome da raca */
-var RACA_CLS = { paladin: 'human', darkavenger: 'human', elemental: 'human', bishop: 'human', templeknight: 'elf', spellsinger: 'elf', shillienknight: 'darkelf', spellhowler: 'darkelf' };
-var NOME_BASE = { human: ['Human Fighter', 'Human Mystic', 'Knight no Nv 20', 'Wizard ou Cleric no Nv 20'], elf: ['Elven Fighter', 'Elven Mystic', 'Elven Knight no Nv 20', 'Elven Wizard no Nv 20'], darkelf: ['Dark Fighter', 'Dark Mystic', 'Palus Knight no Nv 20', 'Dark Wizard no Nv 20'] };
+var RACA_CLS = {};      /* [05/12/2026] dono: criacao so com Fighter/Mystic da raca no Nv 1 (as classes de teste do admin sairam da tela) */
+var NOME_BASE = { human: ['Human Fighter', 'Human Mystic'], elf: ['Elven Fighter', 'Elven Mystic'], darkelf: ['Dark Fighter', 'Dark Mystic'] };
+/* caminho das profissoes de cada raca, como no L2 (so o que o jogo ja tem: servidor/server.js -> RAMO) */
+var CAMINHO = {
+  human:   ['Nv 20: Warrior, Knight ou Rogue. Nv 40: Gladiator, Warlord, Paladin, Dark Avenger, Treasure Hunter ou Hawkeye. Nv 76: 3a profissão.',
+            'Nv 20: Wizard ou Cleric. Nv 40: Sorcerer, Necromancer, Warlock, Bishop ou Prophet. Nv 76: 3a profissão.'],
+  elf:     ['Nv 20: Elven Knight. Nv 40: Temple Knight.', 'Nv 20: Elven Wizard. Nv 40: Spellsinger.'],
+  darkelf: ['Nv 20: Palus Knight. Nv 40: Shillien Knight.', 'Nv 20: Dark Wizard. Nv 40: Spellhowler.']
+};
+function textoCaminho(){ var c = CAMINHO[currentBase] || CAMINHO.human; return 'Começa no Nível 1. ' + c[ehMistico(currentClasse) ? 1 : 0]; }
 function ehMistico(id){ var c = CLASSES[id]; return !!c && c.wpn === 'staff'; }
 function classeServe(id){ return !RACA_CLS[id] || RACA_CLS[id] === currentBase; }
 function racaClasses(){
   var n = NOME_BASE[currentBase] || NOME_BASE.human, set = function(id, v){ var e = document.getElementById(id); if(e) e.textContent = v; };
-  set('cls-l2fighter-nome', n[0]); set('cls-l2mystic-nome', n[1]); set('cls-l2fighter-sub', 'L2 \u00b7 ' + n[2]); set('cls-l2mystic-sub', 'L2 \u00b7 ' + n[3]);
+  set('cls-l2fighter-nome', n[0]); set('cls-l2mystic-nome', n[1]); set('clsInfo', textoCaminho());
   Object.keys(RACA_CLS).forEach(function(k){ var e = document.getElementById('cls-' + k); if(e) e.style.display = classeServe(k) ? '' : 'none'; });
 }
 function aplicaCorpo(){                                   /* raca + Fighter/Mystic + sexo -> modelo (Humano Mystic = corpo de mistico) */
@@ -1158,7 +1162,7 @@ window.selectClasse = function(id){
   Object.keys(CLASSES).forEach(function(k){
     var el = document.getElementById('cls-' + k); if(el) el.classList.toggle('active', k === id);
   });
-  var inf = document.getElementById('clsInfo'); if(inf) inf.textContent = c.papel;
+  var inf = document.getElementById('clsInfo'); if(inf) inf.textContent = (id === 'l2fighter' || id === 'l2mystic') ? textoCaminho() : c.papel;
   if(trocouCorpo && typeof RACA_IDS !== 'undefined') aplicaCorpo();
   attachWeapon();
   playAction('idle');

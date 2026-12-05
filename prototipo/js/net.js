@@ -475,6 +475,7 @@ export const Net = (function(){
     else if(m.t === 'cargas'){ if(ctx.cargas) ctx.cargas(m); }      /* [humanos 04/12] cargas da espada (Sonic Focus) */
     else if(m.t === 'skfalha'){ if(ctx.skfalha) ctx.skfalha(m); }
     else if(m.t === 'bfim'){ if(ctx.bfim) ctx.bfim(m); }      /* [buffs 05/12] Invocation saiu ao levar dano */
+    else if(m.t === 'hpc' || m.t === 'refl'){ if(ctx.hpc) ctx.hpc(m); }      /* [05/12/2026] custo de vida da skill / dano devolvido */
     else if(m.t === 'en'){ e = remotos.get(m.v); if(e){ e.en = m.en | 0; brilho(e); } }
     else if(m.t === 'wb'){ e = remotos.get(m.v); if(e){ e.wb = m.b || ''; aplicaArma(e); } }
     else if(m.t === 'sup'){ if(ctx.suporte) ctx.suporte(m); }      /* [clerigo] escudo / purificacao / prece */
@@ -880,7 +881,8 @@ export const Net = (function(){
     if(!N.on) return; var o = { t: 'mhit', id: id, d: Math.round(d) };
     if(an){ if(an.skill){ var sk = ctx.skills(), i = -1; for(var j = 0; j < sk.length; j++) if(sk[j].name === an.skill.name){ i = j; break; } if(i >= 0){ o.k = 's'; o.i = i; if(typeof an.mc === 'number') o.mc = an.mc; } } else if(an.id && BASICOS[an.id]) o.k = 'b'; }
     send(o); };
-  N.mfx = function(id, o){ if(N.on) send({ t: 'mfx', id: id, k: o.k, x: Math.round((o.x || 0) * 100) / 100, z: Math.round((o.z || 0) * 100) / 100, s: o.s || 0 }); };      /* [puxao] efeito de skill num mob do servidor */      /* [mobs-servidor] dano num mob do servidor */
+  N.mfx = function(id, o){ if(N.on) send({ t: 'mfx', id: id, k: o.k, x: Math.round((o.x || 0) * 100) / 100, z: Math.round((o.z || 0) * 100) / 100, s: o.s || 0, so: o.so || undefined }); };
+  N.fenix = function(){ if(N.on) send({ t: 'fenix' }); };      /* [05/12/2026] Soul of the Phoenix gasto na morte por mob */      /* [puxao] efeito de skill num mob do servidor */      /* [mobs-servidor] dano num mob do servidor */
   N.mconv = function(n, txt){ if(N.on) send({ t: 'mconv', n: n, m: String(txt || '').slice(0, 160) }); };      /* [moradores] conversa */
   N.classe = function(c){ if(N.on) send({ t: 'classe', c: String(c || '') }); };      /* [classes-l2] escolha da classe no Nv 20 */
   N.mtaunt = function(r){ if(N.on) send({ t: 'mtaunt', r: r }); };

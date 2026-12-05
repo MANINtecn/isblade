@@ -1072,6 +1072,15 @@
                 "POLE"
               ],
               null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              5.0,
+              [
+                "POLE"
+              ],
+              null
             ]
           ]
         ],
@@ -1083,6 +1092,15 @@
               "pAtk",
               "add",
               7.3,
+              [
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              5.0,
               [
                 "POLE"
               ],
@@ -1102,6 +1120,15 @@
                 "POLE"
               ],
               null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              5.0,
+              [
+                "POLE"
+              ],
+              null
             ]
           ]
         ],
@@ -1113,6 +1140,15 @@
               "pAtk",
               "add",
               10.7,
+              [
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              5.0,
               [
                 "POLE"
               ],
@@ -1132,6 +1168,15 @@
                 "POLE"
               ],
               null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              5.0,
+              [
+                "POLE"
+              ],
+              null
             ]
           ]
         ],
@@ -1143,6 +1188,15 @@
               "pAtk",
               "add",
               15.1,
+              [
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              5.0,
               [
                 "POLE"
               ],
@@ -1162,6 +1216,15 @@
                 "POLE"
               ],
               null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              5.0,
+              [
+                "POLE"
+              ],
+              null
             ]
           ]
         ],
@@ -1173,6 +1236,15 @@
               "pAtk",
               "add",
               20.5,
+              [
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              5.0,
               [
                 "POLE"
               ],

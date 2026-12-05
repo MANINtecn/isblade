@@ -1544,7 +1544,8 @@
         "niveis": [
           [25, 22],
           [40, 35]
-        ]
+        ],
+        "hpCusto": 209
       },
       "unlock": 25,
       "pronta": false,

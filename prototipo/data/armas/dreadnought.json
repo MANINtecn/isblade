@@ -2206,14 +2206,142 @@
         ],
         "armas": [
           "POLE"
+        ],
+        "durBuff": 60,
+        "stNiveis": [
+          [
+            58,
+            {
+              "atkCountMax": [
+                "add",
+                1.0,
+                [
+                  "POLE"
+                ]
+              ],
+              "grupo": [
+                "set",
+                "polearm_attack"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            62,
+            {
+              "atkCountMax": [
+                "add",
+                2.0,
+                [
+                  "POLE"
+                ]
+              ],
+              "grupo": [
+                "set",
+                "polearm_attack"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            66,
+            {
+              "atkCountMax": [
+                "add",
+                3.0,
+                [
+                  "POLE"
+                ]
+              ],
+              "grupo": [
+                "set",
+                "polearm_attack"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            70,
+            {
+              "atkCountMax": [
+                "add",
+                4.0,
+                [
+                  "POLE"
+                ]
+              ],
+              "grupo": [
+                "set",
+                "polearm_attack"
+              ],
+              "ordem": [
+                "set",
+                4.0
+              ]
+            }
+          ],
+          [
+            74,
+            {
+              "atkCountMax": [
+                "add",
+                5.0,
+                [
+                  "POLE"
+                ]
+              ],
+              "grupo": [
+                "set",
+                "polearm_attack"
+              ],
+              "ordem": [
+                "set",
+                5.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 58,
-      "pronta": false,
-      "motivo": "golpe basico de lanca ja acerta todos no arco",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Fell Swoop",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 60,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "atkCountMax": [
+            "add",
+            5.0,
+            [
+              "POLE"
+            ]
+          ],
+          "grupo": [
+            "set",
+            "polearm_attack"
+          ],
+          "ordem": [
+            "set",
+            5.0
+          ]
+        },
+        "fx": "sa_mass_frenzy_ta"
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Fell Swoop",
       "fxl2": {
         "ca": [
@@ -2420,7 +2548,8 @@
         ],
         "armas": [
           "POLE"
-        ]
+        ],
+        "hpCusto": 507
       },
       "unlock": 77,
       "niveis": [
@@ -2480,11 +2609,30 @@
         ]
       },
       "unlock": 77,
-      "pronta": false,
-      "motivo": "FUSION",
+      "suporte": {
+        "tipo": "forca",
+        "nome": "Battle Force",
+        "st": {
+          "pAtk": [
+            "mul",
+            1.1
+          ],
+          "grupo": [
+            "set",
+            "BattleForce"
+          ],
+          "ordem": [
+            "set",
+            0.0
+          ]
+        },
+        "dur": 15,
+        "max": 3,
+        "raio": 12.0
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Battle Force",
       "fxl2": {
         "ca": [
@@ -2519,7 +2667,8 @@
         ],
         "armas": [
           "POLE"
-        ]
+        ],
+        "hpCusto": 340
       },
       "unlock": 78,
       "niveis": [
@@ -2667,11 +2816,14 @@
         ]
       },
       "unlock": 78,
-      "pronta": false,
-      "motivo": "COMBATPOINTHEAL",
+      "suporte": {
+        "tipo": "cpcura",
+        "cp": 1000,
+        "fx": "wh_cure_poison_ta"
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Braveheart",
       "fxl2": {
         "ca": [
@@ -2688,8 +2840,8 @@
       "cd": 1800.0,
       "dmg": 0,
       "dur": 0.28,
-      "range": 6,
-      "half": 0.3,
+      "range": 5.4,
+      "half": 3.14,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -2708,11 +2860,35 @@
         ]
       },
       "unlock": 80,
-      "pronta": false,
-      "motivo": "SIGNET",
+      "suporte": {
+        "tipo": "simbolo",
+        "nome": "Maximum Recovery",
+        "st": {
+          "regHp": [
+            "mul",
+            1.4
+          ],
+          "regCp": [
+            "mul",
+            1.4
+          ],
+          "grupo": [
+            "set",
+            "combination"
+          ],
+          "ordem": [
+            "set",
+            1.0
+          ]
+        },
+        "raio": 5.4,
+        "tick": 5,
+        "n": 24,
+        "fx": "s_u807_ta"
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Symbol of Honor",
       "fxl2": {
         "ca": [
@@ -3139,6 +3315,15 @@
                 "POLE"
               ],
               null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              5.0,
+              [
+                "POLE"
+              ],
+              null
             ]
           ]
         ],
@@ -3150,6 +3335,15 @@
               "pAtk",
               "add",
               7.3,
+              [
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              5.0,
               [
                 "POLE"
               ],
@@ -3169,6 +3363,15 @@
                 "POLE"
               ],
               null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              5.0,
+              [
+                "POLE"
+              ],
+              null
             ]
           ]
         ],
@@ -3180,6 +3383,15 @@
               "pAtk",
               "add",
               10.7,
+              [
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              5.0,
               [
                 "POLE"
               ],
@@ -3199,6 +3411,15 @@
                 "POLE"
               ],
               null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              5.0,
+              [
+                "POLE"
+              ],
+              null
             ]
           ]
         ],
@@ -3210,6 +3431,15 @@
               "pAtk",
               "add",
               15.1,
+              [
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              5.0,
               [
                 "POLE"
               ],
@@ -3229,6 +3459,15 @@
                 "POLE"
               ],
               null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              5.0,
+              [
+                "POLE"
+              ],
+              null
             ]
           ]
         ],
@@ -3240,6 +3479,15 @@
               "pAtk",
               "add",
               20.5,
+              [
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              5.0,
               [
                 "POLE"
               ],
@@ -3259,6 +3507,15 @@
                 "POLE"
               ],
               null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
+              [
+                "POLE"
+              ],
+              null
             ]
           ]
         ],
@@ -3270,6 +3527,15 @@
               "pAtk",
               "add",
               25.4,
+              [
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
               [
                 "POLE"
               ],
@@ -3289,6 +3555,15 @@
                 "POLE"
               ],
               null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
+              [
+                "POLE"
+              ],
+              null
             ]
           ]
         ],
@@ -3300,6 +3575,15 @@
               "pAtk",
               "add",
               29.0,
+              [
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
               [
                 "POLE"
               ],
@@ -3319,6 +3603,15 @@
                 "POLE"
               ],
               null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
+              [
+                "POLE"
+              ],
+              null
             ]
           ]
         ],
@@ -3330,6 +3623,15 @@
               "pAtk",
               "add",
               32.9,
+              [
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
               [
                 "POLE"
               ],
@@ -3349,6 +3651,15 @@
                 "POLE"
               ],
               null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
+              [
+                "POLE"
+              ],
+              null
             ]
           ]
         ],
@@ -3360,6 +3671,15 @@
               "pAtk",
               "add",
               37.1,
+              [
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
               [
                 "POLE"
               ],
@@ -3379,6 +3699,15 @@
                 "POLE"
               ],
               null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
+              [
+                "POLE"
+              ],
+              null
             ]
           ]
         ],
@@ -3390,6 +3719,15 @@
               "pAtk",
               "add",
               41.7,
+              [
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
               [
                 "POLE"
               ],
@@ -3409,6 +3747,15 @@
                 "POLE"
               ],
               null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
+              [
+                "POLE"
+              ],
+              null
             ]
           ]
         ],
@@ -3420,6 +3767,15 @@
               "pAtk",
               "add",
               46.6,
+              [
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
               [
                 "POLE"
               ],
@@ -3439,6 +3795,15 @@
                 "POLE"
               ],
               null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
+              [
+                "POLE"
+              ],
+              null
             ]
           ]
         ],
@@ -3450,6 +3815,15 @@
               "pAtk",
               "add",
               51.9,
+              [
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
               [
                 "POLE"
               ],
@@ -3469,6 +3843,15 @@
                 "POLE"
               ],
               null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
+              [
+                "POLE"
+              ],
+              null
             ]
           ]
         ],
@@ -3480,6 +3863,15 @@
               "pAtk",
               "add",
               57.5,
+              [
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
               [
                 "POLE"
               ],
@@ -3499,6 +3891,15 @@
                 "POLE"
               ],
               null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
+              [
+                "POLE"
+              ],
+              null
             ]
           ]
         ],
@@ -3510,6 +3911,15 @@
               "pAtk",
               "add",
               63.3,
+              [
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
               [
                 "POLE"
               ],
@@ -3529,6 +3939,15 @@
                 "POLE"
               ],
               null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
+              [
+                "POLE"
+              ],
+              null
             ]
           ]
         ],
@@ -3540,6 +3959,15 @@
               "pAtk",
               "add",
               69.5,
+              [
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
               [
                 "POLE"
               ],
@@ -3559,6 +3987,15 @@
                 "POLE"
               ],
               null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
+              [
+                "POLE"
+              ],
+              null
             ]
           ]
         ],
@@ -3570,6 +4007,15 @@
               "pAtk",
               "add",
               76.0,
+              [
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
               [
                 "POLE"
               ],
@@ -3589,6 +4035,15 @@
                 "POLE"
               ],
               null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
+              [
+                "POLE"
+              ],
+              null
             ]
           ]
         ],
@@ -3600,6 +4055,15 @@
               "pAtk",
               "add",
               82.7,
+              [
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
               [
                 "POLE"
               ],
@@ -3619,6 +4083,15 @@
                 "POLE"
               ],
               null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
+              [
+                "POLE"
+              ],
+              null
             ]
           ]
         ],
@@ -3630,6 +4103,15 @@
               "pAtk",
               "add",
               89.6,
+              [
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
               [
                 "POLE"
               ],
@@ -3649,6 +4131,15 @@
                 "POLE"
               ],
               null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
+              [
+                "POLE"
+              ],
+              null
             ]
           ]
         ],
@@ -3660,6 +4151,15 @@
               "pAtk",
               "add",
               96.6,
+              [
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
               [
                 "POLE"
               ],
@@ -3679,6 +4179,15 @@
                 "POLE"
               ],
               null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
+              [
+                "POLE"
+              ],
+              null
             ]
           ]
         ],
@@ -3690,6 +4199,15 @@
               "pAtk",
               "add",
               103.8,
+              [
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
               [
                 "POLE"
               ],
@@ -3709,6 +4227,15 @@
                 "POLE"
               ],
               null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
+              [
+                "POLE"
+              ],
+              null
             ]
           ]
         ],
@@ -3720,6 +4247,15 @@
               "pAtk",
               "add",
               111.1,
+              [
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
               [
                 "POLE"
               ],
@@ -3739,6 +4275,15 @@
                 "POLE"
               ],
               null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
+              [
+                "POLE"
+              ],
+              null
             ]
           ]
         ],
@@ -3750,6 +4295,15 @@
               "pAtk",
               "add",
               118.4,
+              [
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
               [
                 "POLE"
               ],
@@ -3769,6 +4323,15 @@
                 "POLE"
               ],
               null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
+              [
+                "POLE"
+              ],
+              null
             ]
           ]
         ],
@@ -3784,6 +4347,15 @@
                 "POLE"
               ],
               null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
+              [
+                "POLE"
+              ],
+              null
             ]
           ]
         ],
@@ -3795,6 +4367,15 @@
               "pAtk",
               "add",
               129.3,
+              [
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "atkCountMax",
+              "add",
+              10.0,
               [
                 "POLE"
               ],

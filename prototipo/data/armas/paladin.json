@@ -1216,14 +1216,107 @@
           [32, 0],
           [43, 0],
           [49, 0]
+        ],
+        "durBuff": 1200,
+        "stNiveis": [
+          [
+            24,
+            {
+              "bowWpnVuln": [
+                "mul",
+                0.84
+              ],
+              "grupo": [
+                "set",
+                "pd_up_bow"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            32,
+            {
+              "bowWpnVuln": [
+                "mul",
+                0.76
+              ],
+              "grupo": [
+                "set",
+                "pd_up_bow"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            43,
+            {
+              "bowWpnVuln": [
+                "mul",
+                0.68
+              ],
+              "grupo": [
+                "set",
+                "pd_up_bow"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            49,
+            {
+              "bowWpnVuln": [
+                "mul",
+                0.6
+              ],
+              "grupo": [
+                "set",
+                "pd_up_bow"
+              ],
+              "ordem": [
+                "set",
+                4.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 24,
-      "pronta": false,
-      "motivo": "BUFF",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Deflect Arrow",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "bowWpnVuln": [
+            "mul",
+            0.6
+          ],
+          "grupo": [
+            "set",
+            "pd_up_bow"
+          ],
+          "ordem": [
+            "set",
+            4.0
+          ]
+        },
+        "fx": "mo_war_cry_ta"
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Aumenta a defesa contra ataques de arco. Aqui: em breve (a mecanica ainda nao existe no jogo).",
       "fxl2": {
         "ca": [
@@ -1262,11 +1355,16 @@
         ]
       },
       "unlock": 40,
-      "pronta": false,
-      "motivo": "NEGATE",
+      "suporte": {
+        "tipo": "negar",
+        "grupos": [
+          "bleed"
+        ],
+        "fx": "wh_cure_poison_ta"
+      },
       "fx": "conjura",
-      "cores": "aura",
-      "som": "au_mag",
+      "cores": "cura",
+      "som": "au_cura",
       "desc": "Para o proprio sangramento. Aqui: em breve (a mecanica ainda nao existe no jogo).",
       "fxl2": {
         "ca": [
@@ -1400,7 +1498,7 @@
       "name": "Holy Strike",
       "pose": "e_s1",
       "cd": 4.0,
-      "dmg": 0,
+      "dmg": 87,
       "dur": 0.28,
       "range": 12.0,
       "half": 0.3,
@@ -1447,8 +1545,45 @@
         ]
       },
       "unlock": 46,
-      "pronta": false,
-      "motivo": "MDAM",
+      "niveis": [
+        [46, 47],
+        [46, 49],
+        [49, 51],
+        [49, 53],
+        [52, 55],
+        [52, 57],
+        [55, 59],
+        [55, 61],
+        [58, 63],
+        [58, 66],
+        [60, 67],
+        [60, 68],
+        [62, 70],
+        [62, 71],
+        [64, 72],
+        [64, 74],
+        [66, 75],
+        [66, 77],
+        [68, 78],
+        [68, 79],
+        [70, 80],
+        [70, 82],
+        [72, 83],
+        [72, 84],
+        [74, 85],
+        [74, 87]
+      ],
+      "proj": {
+        "speed": 120,
+        "width": 1.1,
+        "pierce": false,
+        "visual": "energy_bolt",
+        "escala": 1.1
+      },
+      "golpe": {
+        "e": "leve"
+      },
+      "so": "undead",
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
@@ -1502,6 +1637,7 @@
           [74, 1157],
           [74, 1170]
         ],
+        "hpCusto": 1560,
         "curaNiveis": [
           [52, 741],
           [52, 762],
@@ -1556,8 +1692,8 @@
       "cd": 8.0,
       "dmg": 0,
       "dur": 0.28,
-      "range": 6,
-      "half": 0.3,
+      "range": 6.0,
+      "half": 3.14,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -1583,13 +1719,222 @@
           [70, 40],
           [72, 40],
           [74, 40]
+        ],
+        "stNiveis": [
+          [
+            52,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            55,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            58,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            60,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            62,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            64,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            66,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            68,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            70,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            72,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            74,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 52,
-      "pronta": false,
-      "motivo": "DEBUFF",
+      "suporte": {
+        "tipo": "debuff",
+        "nome": "Sanctuary",
+        "raio": 6.0,
+        "dur": 60,
+        "st": {
+          "pAtk": [
+            "mul",
+            0.77
+          ],
+          "grupo": [
+            "set",
+            "pa_down"
+          ],
+          "ordem": [
+            "set",
+            3.0
+          ]
+        },
+        "so": "undead",
+        "fx": "ph_howl_ta"
+      },
       "fx": "conjura",
-      "cores": "aura",
+      "cores": "cura",
       "som": "au_mag",
       "desc": "Sanctuary",
       "fxl2": {
@@ -1676,7 +2021,7 @@
       "name": "Shackle",
       "pose": "e_s5",
       "cd": 8.0,
-      "dmg": 0,
+      "dmg": 5,
       "dur": 0.28,
       "range": 18.0,
       "half": 0.3,
@@ -1707,8 +2052,17 @@
         ]
       },
       "unlock": 55,
-      "pronta": false,
-      "motivo": "ROOT",
+      "proj": {
+        "speed": 120,
+        "width": 1.1,
+        "pierce": false,
+        "visual": "l2:|ph_howl_ta|",
+        "escala": 1.1
+      },
+      "cc": {
+        "e": "prende",
+        "t": 2
+      },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
@@ -1726,10 +2080,10 @@
       "name": "Banish Undead",
       "pose": "e_s6",
       "cd": 20.0,
-      "dmg": 0,
+      "dmg": 5,
       "dur": 0.28,
-      "range": 6,
-      "half": 0.3,
+      "range": 4.5,
+      "half": 3.14,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -1757,8 +2111,11 @@
         ]
       },
       "unlock": 55,
-      "pronta": false,
-      "motivo": "FEAR",
+      "cc": {
+        "e": "medo",
+        "t": 2
+      },
+      "so": "undead",
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
@@ -1776,10 +2133,10 @@
       "name": "Mass Shackling",
       "pose": "e_s7",
       "cd": 40.0,
-      "dmg": 0,
+      "dmg": 5,
       "dur": 0.28,
-      "range": 6,
-      "half": 0.3,
+      "range": 6.0,
+      "half": 3.14,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -1802,8 +2159,10 @@
         ]
       },
       "unlock": 58,
-      "pronta": false,
-      "motivo": "ROOT",
+      "cc": {
+        "e": "prende",
+        "t": 2
+      },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",

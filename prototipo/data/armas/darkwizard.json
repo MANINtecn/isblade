@@ -1267,7 +1267,8 @@
         "minLvl": 25,
         "niveis": [
           [25, 22]
-        ]
+        ],
+        "hpCusto": 131
       },
       "unlock": 25,
       "pronta": false,

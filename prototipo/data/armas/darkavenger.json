@@ -1174,14 +1174,107 @@
           [32, 0],
           [43, 0],
           [49, 0]
+        ],
+        "durBuff": 1200,
+        "stNiveis": [
+          [
+            24,
+            {
+              "bowWpnVuln": [
+                "mul",
+                0.84
+              ],
+              "grupo": [
+                "set",
+                "pd_up_bow"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            32,
+            {
+              "bowWpnVuln": [
+                "mul",
+                0.76
+              ],
+              "grupo": [
+                "set",
+                "pd_up_bow"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            43,
+            {
+              "bowWpnVuln": [
+                "mul",
+                0.68
+              ],
+              "grupo": [
+                "set",
+                "pd_up_bow"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            49,
+            {
+              "bowWpnVuln": [
+                "mul",
+                0.6
+              ],
+              "grupo": [
+                "set",
+                "pd_up_bow"
+              ],
+              "ordem": [
+                "set",
+                4.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 24,
-      "pronta": false,
-      "motivo": "BUFF",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Deflect Arrow",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "bowWpnVuln": [
+            "mul",
+            0.6
+          ],
+          "grupo": [
+            "set",
+            "pd_up_bow"
+          ],
+          "ordem": [
+            "set",
+            4.0
+          ]
+        },
+        "fx": "mo_war_cry_ta"
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Aumenta a defesa contra ataques de arco. Aqui: em breve (a mecanica ainda nao existe no jogo).",
       "fxl2": {
         "ca": [
@@ -1229,14 +1322,33 @@
           [70, 100],
           [72, 100],
           [74, 100]
+        ],
+        "curaNiveis": [
+          [40, 105],
+          [43, 113],
+          [46, 122],
+          [49, 131],
+          [52, 140],
+          [55, 150],
+          [58, 159],
+          [60, 169],
+          [62, 180],
+          [64, 190],
+          [66, 201],
+          [68, 211],
+          [70, 222],
+          [72, 232],
+          [74, 243]
         ]
       },
       "unlock": 40,
-      "pronta": false,
-      "motivo": "DRAIN",
+      "suporte": {
+        "tipo": "corpo",
+        "raio": 12.0
+      },
       "fx": "conjura",
-      "cores": "aura",
-      "som": "au_mag",
+      "cores": "sangue",
+      "som": "au_dreno",
       "desc": "Tira HP de corpos e usa para recuperar o proprio HP. Aqui: em breve (a mecanica ainda nao existe no jogo)."
     },
     {
@@ -1264,14 +1376,90 @@
           [40, 0],
           [46, 0],
           [52, 0]
+        ],
+        "durBuff": 10,
+        "stNiveis": [
+          [
+            40,
+            {
+              "reflectDam": [
+                "add",
+                200.0
+              ],
+              "grupo": [
+                "set",
+                "dmg_shield"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            46,
+            {
+              "reflectDam": [
+                "add",
+                200.0
+              ],
+              "grupo": [
+                "set",
+                "dmg_shield"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            52,
+            {
+              "reflectDam": [
+                "add",
+                200.0
+              ],
+              "grupo": [
+                "set",
+                "dmg_shield"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 40,
-      "pronta": false,
-      "motivo": "REFLECT",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Reflect Damage",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 10,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "reflectDam": [
+            "add",
+            200.0
+          ],
+          "grupo": [
+            "set",
+            "dmg_shield"
+          ],
+          "ordem": [
+            "set",
+            3.0
+          ]
+        },
+        "fx": "mo_reflect_damage_ta"
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Por um tempo devolve ao inimigo o dano recebido (menos o de skills e de ataques a distancia). Aqui: em breve (a mecanica ainda nao existe no jogo).",
       "fxl2": {
         "ca": [
@@ -1447,7 +1635,7 @@
       "dmg": 0,
       "dur": 0.28,
       "range": 18.0,
-      "half": 0.3,
+      "half": 0.6,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -1476,13 +1664,273 @@
           [70, 80],
           [72, 80],
           [74, 80]
+        ],
+        "stNiveis": [
+          [
+            43,
+            {
+              "runSpd": [
+                "mul",
+                0.7
+              ],
+              "grupo": [
+                "set",
+                "speed_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            46,
+            {
+              "runSpd": [
+                "mul",
+                0.7
+              ],
+              "grupo": [
+                "set",
+                "speed_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            49,
+            {
+              "runSpd": [
+                "mul",
+                0.7
+              ],
+              "grupo": [
+                "set",
+                "speed_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            52,
+            {
+              "runSpd": [
+                "mul",
+                0.7
+              ],
+              "grupo": [
+                "set",
+                "speed_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            55,
+            {
+              "runSpd": [
+                "mul",
+                0.7
+              ],
+              "grupo": [
+                "set",
+                "speed_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            58,
+            {
+              "runSpd": [
+                "mul",
+                0.7
+              ],
+              "grupo": [
+                "set",
+                "speed_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            60,
+            {
+              "runSpd": [
+                "mul",
+                0.7
+              ],
+              "grupo": [
+                "set",
+                "speed_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            62,
+            {
+              "runSpd": [
+                "mul",
+                0.7
+              ],
+              "grupo": [
+                "set",
+                "speed_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            64,
+            {
+              "runSpd": [
+                "mul",
+                0.7
+              ],
+              "grupo": [
+                "set",
+                "speed_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            66,
+            {
+              "runSpd": [
+                "mul",
+                0.7
+              ],
+              "grupo": [
+                "set",
+                "speed_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            68,
+            {
+              "runSpd": [
+                "mul",
+                0.7
+              ],
+              "grupo": [
+                "set",
+                "speed_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            70,
+            {
+              "runSpd": [
+                "mul",
+                0.7
+              ],
+              "grupo": [
+                "set",
+                "speed_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            72,
+            {
+              "runSpd": [
+                "mul",
+                0.7
+              ],
+              "grupo": [
+                "set",
+                "speed_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            74,
+            {
+              "runSpd": [
+                "mul",
+                0.7
+              ],
+              "grupo": [
+                "set",
+                "speed_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 43,
-      "pronta": false,
-      "motivo": "DEBUFF",
+      "suporte": {
+        "tipo": "debuff",
+        "nome": "Hamstring",
+        "raio": 18.0,
+        "dur": 30,
+        "st": {
+          "runSpd": [
+            "mul",
+            0.7
+          ],
+          "grupo": [
+            "set",
+            "speed_down"
+          ],
+          "ordem": [
+            "set",
+            3.0
+          ]
+        },
+        "um": true,
+        "fx": "ph_zero_g_ta"
+      },
       "fx": "conjura",
-      "cores": "aura",
+      "cores": "fogo",
       "som": "au_mag",
       "desc": "Hamstring",
       "fxl2": {
@@ -1498,7 +1946,7 @@
       "name": "Horror",
       "pose": "e_s3",
       "cd": 30.0,
-      "dmg": 0,
+      "dmg": 5,
       "dur": 0.28,
       "range": 18.0,
       "half": 0.3,
@@ -1532,8 +1980,17 @@
         ]
       },
       "unlock": 46,
-      "pronta": false,
-      "motivo": "FEAR",
+      "proj": {
+        "speed": 120,
+        "width": 1.1,
+        "pierce": false,
+        "visual": "sono",
+        "escala": 1.1
+      },
+      "cc": {
+        "e": "medo",
+        "t": 2
+      },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
@@ -1543,10 +2000,10 @@
       "name": "Corpse Plague",
       "pose": "e_s4",
       "cd": 20.0,
-      "dmg": 0,
+      "dmg": 1440,
       "dur": 0.28,
       "range": 12.0,
-      "half": 0.3,
+      "half": 3.14,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -1561,17 +2018,55 @@
         "reuse": 20000.0,
         "minLvl": 46,
         "niveis": [
-          [46, 35],
-          [58, 35],
-          [62, 35],
-          [70, 35]
+          [46, 930],
+          [58, 1140],
+          [62, 1320],
+          [70, 1440]
         ]
       },
       "unlock": 46,
-      "pronta": false,
-      "motivo": "POISON",
+      "niveis": [
+        [46, 930],
+        [58, 1140],
+        [62, 1320],
+        [70, 1440]
+      ],
+      "mira": true,
+      "mira_min": 3,
+      "mira_max": 12.0,
+      "raio": [
+        12.0
+      ],
+      "area": {
+        "delay": 0.6,
+        "raio": 12.0,
+        "ticks": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15,
+          18,
+          21,
+          24,
+          27
+        ],
+        "peso": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
       "fx": "conjura",
-      "cores": "aura",
+      "cores": "ventoverde",
       "som": "au_mag",
       "desc": "Corpse Plague"
     },
@@ -1650,7 +2145,7 @@
       "name": "Shackle",
       "pose": "e_s6",
       "cd": 8.0,
-      "dmg": 0,
+      "dmg": 5,
       "dur": 0.28,
       "range": 18.0,
       "half": 0.3,
@@ -1681,8 +2176,17 @@
         ]
       },
       "unlock": 55,
-      "pronta": false,
-      "motivo": "ROOT",
+      "proj": {
+        "speed": 120,
+        "width": 1.1,
+        "pierce": false,
+        "visual": "l2:|ph_howl_ta|",
+        "escala": 1.1
+      },
+      "cc": {
+        "e": "prende",
+        "t": 2
+      },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
@@ -1700,7 +2204,7 @@
       "name": "Banish Seraph",
       "pose": "e_s7",
       "cd": 16.0,
-      "dmg": 0,
+      "dmg": 5,
       "dur": 0.28,
       "range": 4.5,
       "half": 0.3,
@@ -1731,8 +2235,18 @@
         ]
       },
       "unlock": 55,
-      "pronta": false,
-      "motivo": "FEAR",
+      "proj": {
+        "speed": 120,
+        "width": 1.1,
+        "pierce": false,
+        "visual": "l2:|wh_heal_ta|",
+        "escala": 1.1
+      },
+      "cc": {
+        "e": "medo",
+        "t": 2
+      },
+      "so": "angel",
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",

@@ -8,6 +8,7 @@
    some (se nao estiver lutando) sem ninguem a `solta` m. Nasce longe (>= 9 m) dos jogadores. */
 const fs = require('fs'), path = require('path');
 const SL2 = require('./status_l2.js'), NATIVO = process.env.DANO_L2N !== '0';      /* [fase5] vida do mob do L2 = aCis (HP x bonus CON) */
+function racaMob(m){ try { return ((SL2.dados() || {}).mobs || {})[m.tipo].raca || ''; } catch(e){ return ''; } }      /* raca do aCis (undead, angel...) */
 function hpNativo(T, tipo, k){ if(!NATIVO || !T || !T.l2) return T.hp; try { return Math.max(1, Math.round(SL2.statusMob(tipo, T.l2.nivel).hpMax * (k || 1))); } catch(e){ return T.hp; } }
 const RAIZ = path.join(__dirname, '..', 'prototipo');
 const J = f => JSON.parse(fs.readFileSync(path.join(RAIZ, f), 'utf8'));
@@ -199,6 +200,8 @@ class Mundo {
   ia(m, t, dt, vivos){
     const T = m.T;
     if(m.pausaAte && t < m.pausaAte) return;                                                     /* [puxao] 23/11/2026: acabou de ser puxado: perde o fio por um instante */
+    if(m.medoAte && t < m.medoAte){ const fx = m.x - m.medoX, fz = m.z - m.medoZ; m.st = 0; m.f = Math.atan2(fx, fz); this.anda(m, fx, fz, T.speed * 1.1 * dt); return; }      /* [05/12/2026] Horror / Banish Undead: foge de quem lancou (2 s) */
+    const vk = this.velK(m, t);                                                                   /* [05/12/2026] Shackle prende (0); Hamstring deixa lento (runSpd do debuff) */
     if(m.volta){
       const vx = m.hx - m.x, vz = m.hz - m.z, vd = Math.hypot(vx, vz); m.vt += dt; m.hp = Math.min(m.max, m.hp + m.max * dt * .25);
       if(vd < .8 || m.vt > 12){ m.x = m.hx; m.z = m.hz; m.y = m.hy; m.volta = false; m.vt = 0; m.hp = m.max; m.dano.clear(); m.alvo = 0; return; }
@@ -218,8 +221,8 @@ class Mundo {
     if(m.st === 1){ if(t >= m.stT){ this.golpe(m, P, vivos, t); m.st = 2; m.stT = t + (T.rec || 1.2); } return; }
     if(m.st === 2){ if(t >= m.stT) m.st = 0; return; }
     m.f = Math.atan2(dx, dz);
-    if(T.ranged && T.keep && d < T.keep - 1){ this.anda(m, -dx, -dz, T.speed * .7 * dt); return; }        /* mago/olho: mantem distancia */
-    if(d > alc){ this.anda(m, dx, dz, Math.min(d - alc * .8, T.speed * dt)); return; }
+    if(T.ranged && T.keep && d < T.keep - 1){ this.anda(m, -dx, -dz, T.speed * .7 * vk * dt); return; }        /* mago/olho: mantem distancia */
+    if(d > alc){ this.anda(m, dx, dz, Math.min(d - alc * .8, T.speed * vk * dt)); return; }
     m.st = 1; m.stT = t + (T.wind || .8);                                                            /* prepara o golpe (o jogo mostra e da para esquivar) */
   }
   /* [chefes-marcados] 14/11/2026 (dono): chefe de campo com luta corrida e TODO golpe marcado no chao (como o Baium). Dados: dungeon.json -> mobs.<tipo>.golpes
@@ -319,6 +322,16 @@ class Mundo {
     if(/^chefe|^mini_boss/.test(m.tipo) || m.T.isMiniBoss || m.T.golpes) return { ok: false, motivo: 'imune' };
     m.st = 0; m.pausaAte = Math.max(m.pausaAte || 0, t + s); return { ok: true };
   }
+  /* [05/12/2026] prender (Shackle, Mass Shackling) e medo (Horror, Banish Undead/Seraph) do L2: 2 s certos (regra DN); chefe imune; `so` = so pega essa raca do aCis */
+  controla(Jg, id, k, s, t, so){
+    const m = this.mobs.get(id); if(!m || m.morto) return null;
+    if(Math.hypot(Jg.x - m.x, Jg.z - m.z) > 26) return null;
+    if(/^chefe|^mini_boss/.test(m.tipo) || m.T.isMiniBoss || m.T.golpes) return { ok: false, motivo: 'imune' };
+    if(so && racaMob(m) !== so) return { ok: false, motivo: 'imune' };
+    if(k === 'prende') m.presoAte = Math.max(m.presoAte || 0, t + s); else { m.medoAte = t + s; m.medoX = Jg.x; m.medoZ = Jg.z; m.st = 0; }
+    return { ok: true };
+  }
+  velK(m, t){ if(m.presoAte && t < m.presoAte) return 0; let k = 1; if(m.bL2) for(const g in m.bL2){ const b = m.bL2[g]; if(b.ate > t && b.st.runSpd && b.st.runSpd[0] === 'mul') k *= b.st.runSpd[1]; } return k; }
   taunt(Jg, r, t){ let n = 0; for(const m of this.mobs.values()){ if(m.morto || Math.hypot(m.x - Jg.x, m.z - Jg.z) > r) continue; m.foco = { id: Jg.id, ate: t + FOCO_S }; m.alvo = Jg.id; if(!m.engaj) this.engaja(m, false); n++; } return n; }
   /* quem mais bateu leva o abate */
   dono(m){ let b = 0, bd = -1; for(const [id, v] of m.dano) if(v > bd){ bd = v; b = id; } return b; }
@@ -413,6 +426,7 @@ class Mundos {
   puxa(Jg, id, x, z, t){ for(const W of this.subs) if(W.mobs.has(id)) return W.puxa(Jg, id, x, z, t); return null; }
   tauntUm(Jg, f, alc, t){ let r = null; for(const W of this.subs){ const q = W.tauntUm(Jg, f, alc, t); if(q && (!r || q.d < r.d)) r = q; } return r; }      /* [classes-l2] */
   dorme(Jg, id, s, t){ for(const W of this.subs) if(W.mobs.has(id)) return W.dorme(Jg, id, s, t); return null; }      /* [elemental] */
+  controla(Jg, id, k, s, t, so){ for(const W of this.subs) if(W.mobs.has(id)) return W.controla(Jg, id, k, s, t, so); return null; }      /* [05/12/2026] */
   taunt(Jg, r, t){ let n = 0; for(const W of this.subs) n += W.taunt(Jg, r, t); return n; }
   dono(m){ return this.subs[0].dono(m); }
   sub(mapa){ return this.subs.find(W => W.mapa === mapa) || null; }
