@@ -9418,6 +9418,11 @@ function perform(id,q){
 
 
 
+  /* [conjuracao-l2 05/12/2026] dono: 'o ataque padrao do mago (o bolt) ta rapido demais' -> escolheu o tempo de conjuracao do L2.
+     Intervalo entre os disparos do basico = hitTime da magia (aCis) x 333 / Casting Spd. do personagem (servidor, com buffs: Acumen etc.).
+     Sem a recarga (reuse) do L2 e sem prender o personagem: anda e esquiva durante a conjuracao (regra de ouro, na mira). */
+  if(L2CLS[WPN]&&(id==='sweep'||id==='thrust'||id==='spin')){var _bw=DATA.armas[WPN]&&DATA.armas[WPN].basico,_ht=_bw&&_bw.l2&&_bw.l2.hitTime;
+    if(_ht){var _agora=performance.now()/1000;if(_agora<(S.conjBasAte||0))return 'busy';var _nt=S.nat?window.natComBuffL2(S.nat):null,_cs=(_nt&&_nt.cast)||333;S.conjBasAte=_agora+_ht/1000*333/Math.max(50,_cs);}}
   if(S.guard){S.guard=false;S.gcd=.12;}
 
 

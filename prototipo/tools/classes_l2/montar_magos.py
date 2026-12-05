@@ -410,7 +410,7 @@ def classe(cid, nome, arq, ramo, basico, kit, desc_classe, lista_sons, real=Fals
     J = {'id': cid, 'name': nome, '_nota': '%s do L2 (classe teste ate o Nv %d, dono 28/11/2026). Gerado por tools/classes_l2/montar_magos.py com os numeros do aCis (%s). %s' % (nome, cap or CAP, ' > '.join(ramo), desc_classe),
          'mastery': {'xpHit': 1, 'xpSkill': 2, 'levels': [0, 30, 90, 180, 320, 520]}, 'variants': [],
          'basico': None if not basico else {'_nota': '%s do L2 vira o ataque padrao (3 golpes do combo).' % b['nome'], 'name': b['nome'], 'tipo': 'proj', 'dmg': 18, 'range': round(val(b, 'castRange') * K, 1), 'css': basico['css'], 'som': basico['som'],
-                    'proj': {'speed': 18, 'width': 0.9, 'pierce': False, 'visual': basico['visual'], 'escala': 1.3}, 'fxl2': FXL2.get(basico['id']), 'l2': {'id': basico['id'], 'power': tb[-1][1], 'niveis': tb, 'reuse': val(b, 'reuseDelay')},
+                    'proj': {'speed': 18, 'width': 0.9, 'pierce': False, 'visual': basico['visual'], 'escala': 1.3}, 'fxl2': FXL2.get(basico['id']), 'l2': {'id': basico['id'], 'power': tb[-1][1], 'niveis': tb, 'reuse': val(b, 'reuseDelay'), 'hitTime': val(b, 'hitTime')},
                     'niveis': {'sweep': {'n': 1, 'mul': 0.8}, 'thrust': {'n': 2, 'mul': 1.0}, 'spin': {'n': 3, 'mul': 1.2}}},
          'sons': sons(lista_sons), 'skills': []}
     if J['basico'] and basico['id'] in FXL2: poeFx(J['basico'], basico['id'])      # ataque padrao com o efeito nativo
