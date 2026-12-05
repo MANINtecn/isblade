@@ -17,7 +17,7 @@ const SLOT_KEYS_F = ['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10'
 const SLOT_KEYS_NUM = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '='];
 
 // Posições X exatas dos 12 slots do ShortcutWnd alinhadas à textura metálica do Lineage 2
-const SHORTCUT_SLOT_X = [21, 58, 95, 132, 174, 211, 248, 285, 327, 364, 401, 438];
+const SHORTCUT_SLOT_X = [33, 70, 107, 144, 186, 223, 260, 297, 339, 376, 413, 450]; /* [hud-l2c 05/12/2026] ShortcutWndHorizontal do xdat: 504 px = borda de 12 px + fundo de 492; casas do fundo em 21+12, passo 37 */
 
 /* [soulshot 05/12/2026] item da barra e um tiro (Soulshot/Spiritshot/Blessed de qualquer grau)? pela loja.json */
 function ehTiroL2(data) {

@@ -22,6 +22,10 @@
     box = document.createElement('div'); box.id = 'chatBox'; if(toque()) box.className = 'toq';
     box.innerHTML = '<div id="chatLog"></div><input id="chatCampo" maxlength="120" autocomplete="off" placeholder="Enter manda · # = grupo · @ = clã · Esc fecha">';
     document.body.appendChild(box); log = box.querySelector('#chatLog'); campo = box.querySelector('#chatCampo');
+    if(!toque() && document.querySelector('link[href*="hud_l2c"]')){ box.classList.add('l2n'); var ab = document.createElement('div'); ab.className = 'l2abas';      /* [hud-l2c 05/12/2026] ChatWnd nativo: abas do L2 (filtram as linhas) */
+      [['', 'Geral'], ['t', 'Comércio'], ['g', 'Grupo'], ['c', 'Clã'], ['a', 'Aliança']].forEach(function(q, i){ var b = document.createElement('b'); b.textContent = q[1]; if(!i) b.className = 'on';
+        b.addEventListener('mousedown', function(e){ e.preventDefault(); e.stopPropagation(); ab.querySelectorAll('b').forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on'); if(q[0]) box.dataset.aba = q[0]; else delete box.dataset.aba; log.scrollTop = log.scrollHeight; });
+        ab.appendChild(b); }); box.appendChild(ab); }
     ['keydown', 'keyup', 'keypress'].forEach(function(t){ campo.addEventListener(t, function(e){ e.stopPropagation(); if(t === 'keydown'){ if(e.key === 'Enter'){ e.preventDefault(); manda(); } else if(e.key === 'Escape'){ e.preventDefault(); fecha(); } } }); });
     campo.addEventListener('blur', function(){ setTimeout(function(){ if(C.aberto && document.activeElement !== campo && !campo.value) fecha(); }, 150); });
     if(toque()){ btn = document.createElement('button'); btn.id = 'chatBtn'; btn.type = 'button'; btn.textContent = 'CHAT'; btn.addEventListener('click', function(e){ e.stopPropagation(); C.aberto ? fecha() : abre(); }); document.body.appendChild(btn); }
@@ -38,13 +42,13 @@
     if(t){ var canal = ''; if(t.charAt(0) === '#'){ canal = 'g'; t = t.slice(1).trim(); } else if(t.charAt(0) === '@'){ canal = 'c'; t = t.slice(1).trim(); }      /* @ = cla */ if(t && cfg.enviar) cfg.enviar(t, canal); }
     fecha();
   }
-  function poe(html, cor){
-    monta(); var d = document.createElement('div'); d.style.color = cor; d.innerHTML = html; log.appendChild(d); linhas.push(d);
+  function poe(html, cor, c){
+    monta(); var d = document.createElement('div'); d.style.color = cor; d.dataset.c = c || ''; d.innerHTML = html; log.appendChild(d); linhas.push(d);
     while(linhas.length > MAXL){ var v = linhas.shift(); if(v.parentNode) v.parentNode.removeChild(v); }
     setTimeout(function(){ d.classList.add('velha'); }, 15000); log.scrollTop = log.scrollHeight;
   }
   C.init = function(o){ cfg = o || {}; if(document.body) monta(); else document.addEventListener('DOMContentLoaded', monta); };
-  C.recebe = function(m){ if(m.c === 's'){ C.sistema(m.m || ''); return; } var c = m.c === 'g' ? 'g' : (m.c === 'c' ? 'c' : ''); poe((c === 'g' ? '(Grupo) ' : (c === 'c' ? '(Clã) ' : '')) + '<b>' + esc(m.n || '?') + '</b>: ' + esc(m.m || ''), COR[c]); };
-  C.sistema = function(t){ poe(esc(t), COR.s); };
+  C.recebe = function(m){ if(m.c === 's'){ C.sistema(m.m || ''); return; } var c = m.c === 'g' ? 'g' : (m.c === 'c' ? 'c' : ''); poe((c === 'g' ? '(Grupo) ' : (c === 'c' ? '(Clã) ' : '')) + '<b>' + esc(m.n || '?') + '</b>: ' + esc(m.m || ''), COR[c], c); };
+  C.sistema = function(t){ poe(esc(t), COR.s, 's'); };
   C.abrir = abre;
 })();

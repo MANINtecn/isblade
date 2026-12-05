@@ -1,0 +1,129 @@
+/* ==========================================================================
+   hud_l2c.css — HUD nativa do L2 Interlude no tema CARMESIM (dono 05/12/2026)
+   Posicoes/tamanhos = interface.xdat retail; fundos gerados por tools/ui_l2/gerar_hud_carmesim.py em assets/ui/l2c/
+   (borda vertical de 12 px a esquerda = l2ui.TargetFrame* recolorida; molduras = IkarusTM do 300x).
+   Barra de atalhos: 12 slots fixos Q E R F T G 1-6 (decisao do dono), sem paginas/setas.
+   Carregado depois de l2_hud.css e mu_hud.css: so sobrescreve o visual, a logica continua em l2_hud.js / chat.js / alvo_l2.js.
+   ========================================================================== */
+
+/* ---------- StatusWnd 176x84 ---------- */
+body:not(.is-touch) #l2-status-wnd { left: 0 !important; top: 0 !important; }
+#l2-status-wnd {
+  background: transparent url("../assets/ui/l2c/status_bg.png?v=1") no-repeat 0 0 / 176px 84px !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+#l2-status-wnd .l2-st-level {
+  left: 15px !important; top: 6px !important; width: 22px !important; height: 20px !important; line-height: 20px !important;
+  font: 700 11px Tahoma, Arial, sans-serif !important; color: #ffe6a0 !important;
+}
+#l2-status-wnd .l2-st-name {
+  left: 40px !important; top: 9px !important; width: 124px !important;
+  font: 700 11px Tahoma, Arial, sans-serif !important; color: #fff !important;
+}
+#l2-status-wnd .l2-bar-track {
+  left: 16px !important; width: 150px !important; height: 12px !important; border: 0 !important; border-radius: 0 !important;
+}
+#l2-status-wnd .l2-bar-track.cp { top: 27px !important; background: url("../assets/ui/exported/L2UI_CH3/Texture/ps_cpbar_back.png") 0 0 / 100% 16px !important; }
+#l2-status-wnd .l2-bar-track.hp { top: 41px !important; background: url("../assets/ui/exported/L2UI_CH3/Texture/ps_hpbar_back.png") 0 0 / 100% 16px !important; }
+#l2-status-wnd .l2-bar-track.mp { top: 55px !important; background: url("../assets/ui/exported/L2UI_CH3/Texture/ps_mpbar_back.png") 0 0 / 100% 16px !important; }
+#l2-status-wnd .l2-bar-track.exp { top: 69px !important; height: 12px !important; background: url("../assets/ui/exported/L2UI_CH3/Texture/ps_expbar_back.png") 0 0 / 100% 16px !important; }
+#l2-status-wnd .l2-bar-fill { box-shadow: none !important; background-size: 100% 16px !important; background-position: 0 0 !important; }
+#l2-status-wnd .l2-bar-fill.cp { background-image: url("../assets/ui/exported/L2UI_CH3/Texture/ps_cpbar.png") !important; }
+#l2-status-wnd .l2-bar-fill.hp { background-image: url("../assets/ui/exported/L2UI_CH3/Texture/ps_hpbar.png") !important; }
+#l2-status-wnd .l2-bar-fill.mp { background-image: url("../assets/ui/exported/L2UI_CH3/Texture/ps_mpbar.png") !important; }
+#l2-status-wnd .l2-bar-fill.exp { background-image: url("../assets/ui/exported/L2UI_CH3/Texture/ps_expbar.png") !important; }
+#l2-status-wnd .l2-bar-track span {
+  font: 400 10px Tahoma, Arial, sans-serif !important; color: #fff !important; letter-spacing: 0 !important;
+  text-shadow: 1px 0 0 #000, -1px 0 0 #000, 0 1px 0 #000, 0 -1px 0 #000 !important;
+}
+
+/* ---------- ShortcutWndHorizontal 504x46 (12 slots fixos) ---------- */
+#l2-shortcut-wnd {
+  width: 504px !important;
+  background: transparent url("../assets/ui/l2c/shortcut_bg.png?v=2") no-repeat 0 0 / 504px 46px !important;
+  box-shadow: none !important;
+}
+
+/* ---------- MenuWnd 210x46 (4 botoes do L2 + livro de skills) ---------- */
+#l2-menu-wnd {
+  width: 210px !important; right: 0 !important; bottom: 0 !important;
+  background: transparent url("../assets/ui/l2c/menu_bg.png?v=1") no-repeat 0 0 / 210px 46px !important;
+  box-shadow: none !important;
+}
+#l2-menu-wnd .l2-mn-btn { top: 6px !important; width: 34px !important; height: 34px !important; background-size: 34px 34px !important; }
+#l2-menu-wnd .l2-mn-btn:hover { filter: brightness(1.25) !important; }
+#l2-menu-wnd .l2-mn-btn.status { left: 20px !important; background-image: url("../assets/ui/l2c/menubutton1.png?v=1") !important; }
+#l2-menu-wnd .l2-mn-btn.skill  { left: 57px !important; }
+#l2-menu-wnd .l2-mn-btn.inv    { left: 94px !important; background-image: url("../assets/ui/l2c/menubutton2.png?v=1") !important; }
+#l2-menu-wnd .l2-mn-btn.map    { left: 131px !important; background-image: url("../assets/ui/l2c/menubutton3.png?v=1") !important; }
+#l2-menu-wnd .l2-mn-btn.sys    { left: 168px !important; background-image: url("../assets/ui/l2c/menubutton4.png?v=1") !important; }
+#l2-menu-wnd .l2-mn-btn.status:active { background-image: url("../assets/ui/l2c/menubutton1_down.png?v=1") !important; }
+#l2-menu-wnd .l2-mn-btn.inv:active    { background-image: url("../assets/ui/l2c/menubutton2_down.png?v=1") !important; }
+#l2-menu-wnd .l2-mn-btn.map:active    { background-image: url("../assets/ui/l2c/menubutton3_down.png?v=1") !important; }
+#l2-menu-wnd .l2-mn-btn.sys:active    { background-image: url("../assets/ui/l2c/menubutton4_down.png?v=1") !important; }
+/* desktop: barra de atalhos encostada a esquerda do menu, no rodape (como na print aprovada) */
+body:not(.is-touch) #l2-shortcut-wnd { left: auto !important; right: 210px !important; bottom: 0 !important; transform: none !important; }
+
+/* ---------- TargetStatusWnd 176x46 (so o mob atingido pela mira: regra de ouro) ---------- */
+html body #alvoMob {
+  top: 0 !important; width: 176px !important; height: 46px !important; padding: 0 !important; box-sizing: border-box !important;
+  background: transparent url("../assets/ui/l2c/target_bg.png?v=1") no-repeat 0 0 / 176px 46px !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important; font-family: Tahoma, Arial, sans-serif !important;
+}
+html body #alvoMob .l2-topo { position: absolute; left: 16px; top: 8px; width: 132px; }
+html body #alvoMob .l2-ico, html body #alvoMob .l2-sub { display: none !important; }
+html body #alvoMob .l2-nome { font: 700 11px Tahoma, Arial, sans-serif !important; letter-spacing: 0 !important; }
+html body #alvoMob .l2-nv { font: 700 10px Tahoma, Arial, sans-serif !important; }
+html body #alvoMob .l2-fechar {
+  position: absolute; left: 133px; top: -2px; width: 15px !important; height: 15px !important;
+  background: url("../assets/ui/l2c/frameclosebtn.png?v=1") no-repeat 0 0 / 16px 16px !important;
+}
+html body #alvoMob .l2-fechar:hover { background-image: url("../assets/ui/l2c/frameclosebtn_over.png?v=1") !important; }
+html body #alvoMob .l2-trilho {
+  position: absolute !important; left: 16px; top: 26px; width: 150px; height: 6px !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  background: url("../assets/ui/exported/L2UI_CH3/Texture/hpbar_back.png") 0 0 / 100% 8px !important;
+}
+html body #alvoMob .l2-fill-hp { background: url("../assets/ui/exported/L2UI_CH3/Texture/hpbar.png") 0 0 / 100% 8px !important; box-shadow: none !important; }
+html body #alvoMob .l2-txt-hp { top: 7px !important; height: 11px !important; font: 400 9px Tahoma, Arial, sans-serif !important; color: #d8d0c0 !important; }
+
+/* ---------- ChatWnd 348x187 (desktop; no celular segue o chat compacto) ---------- */
+#chatBox.l2n {
+  left: 0 !important; bottom: 0 !important; top: auto !important; width: 348px !important; height: 187px !important;
+  background: url("../assets/ui/l2c/chat_bg.png?v=1") no-repeat 0 0 / 348px 187px; font: 11px/14px Tahoma, Arial, sans-serif !important;
+  text-shadow: 1px 1px 0 #000 !important;
+}
+#chatBox.l2n #chatLog {
+  position: absolute; left: 6px; top: 20px; width: 334px; height: 118px; max-height: none !important; overflow: hidden;
+  background: none !important; border-radius: 0 !important; display: flex; flex-direction: column;
+}
+#chatBox.l2n.on #chatLog { overflow-y: auto; pointer-events: auto; }
+#chatBox.l2n #chatLog div:first-child { margin-top: auto; }
+#chatBox.l2n #chatLog div { padding: 0 2px !important; flex-shrink: 0; }
+#chatBox.l2n #chatLog div.velha { opacity: 1 !important; }
+#chatBox.l2n #chatCampo {
+  display: block !important; position: absolute; left: 39px; top: 165px; width: 303px; height: 16px; margin: 0 !important; padding: 0 3px !important;
+  background: transparent !important; border: 0 !important; border-radius: 0 !important; color: #fff; font: 11px Tahoma, Arial, sans-serif !important; pointer-events: none;
+}
+#chatBox.l2n.on #chatCampo { pointer-events: auto; }
+#chatBox.l2n .l2abas { position: absolute; left: 23px; top: 141px; height: 23px; display: flex; pointer-events: auto; }
+#chatBox.l2n .l2abas b {
+  width: 64px; height: 23px; line-height: 22px; text-align: center; font: 400 11px Tahoma, Arial, sans-serif; color: #aaa; cursor: pointer;
+  background: url("../assets/ui/l2c/chat_aba.png?v=1") 0 0 / 64px 23px;
+}
+#chatBox.l2n .l2abas b.on { color: #fff; background-image: url("../assets/ui/l2c/chat_aba_on.png?v=1"); }
+#chatBox.l2n[data-aba="g"] #chatLog div:not([data-c="g"]):not([data-c="s"]),
+#chatBox.l2n[data-aba="c"] #chatLog div:not([data-c="c"]):not([data-c="s"]),
+#chatBox.l2n[data-aba="t"] #chatLog div:not([data-c="s"]),
+#chatBox.l2n[data-aba="a"] #chatLog div:not([data-c="s"]) { display: none; }
+
+/* ---------- Radar: aro redondo do L2 em volta do minimapa ---------- */
+body:not(.is-touch) #minimap-wrap {
+  width: 122px !important; height: 122px !important; border: 0 !important; outline: 0 !important; box-shadow: none !important;
+  background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; overflow: visible !important;
+}
+body:not(.is-touch) #minimap { position: absolute; left: 9px; top: 9px; width: 104px !important; height: 104px !important; border-radius: 50%; }
+body:not(.is-touch) #minimap-wrap::after {
+  display: block !important; content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: url("../assets/ui/l2c/radar_aro.png?v=1") 0 0 / 122px 122px no-repeat;
+}
