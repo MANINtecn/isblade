@@ -34,7 +34,9 @@ ST_BUFF = {'pAtkSpd', 'runSpd', 'pvpPhysDmg', 'pvpPhysSkillsDmg', 'rCrit', 'pAtk
 def _valor(sk, v, nivel):
     if v.startswith('#'): L = sk['tab'].get(v[1:]); return float(L[min(nivel, len(L)) - 1]) if L else None
     return float(v)
-def stats_buff(sk, nivel, debuff=False):      # buff do aCis -> {stat: [mul|add, valor] ou [mul|add, valor, [armas]]} + regras do efeito (grupo, ordem, parado, MP por tempo)
+MODO = {'h': False}      # [humanos 05/12/2026] dono: 'fechar os humanos' -> as regras novas valem para TODAS as skills das classes humanas (as outras racas seguem como estavam)
+def novo_id(sid): return sid in NOVAS_GUERREIRO or sid in (5104, 5123, 5126, 5127) or MODO['h']
+def stats_buff(sk, nivel, debuff=False, marca=False):      # buff do aCis -> {stat: [mul|add, valor] ou [mul|add, valor, [armas]]} + regras do efeito (grupo, ordem, parado, MP por tempo)
     o = {}
     if re.search(r'<effect name="Invincible"', sk['corpo']): o['invencivel'] = ['set', 1]
     for attrs, corpo in re.findall(r'<effect ([^>]*?)(?:/>|>(.*?)</effect>)', sk['corpo'], re.S):
@@ -49,24 +51,29 @@ def stats_buff(sk, nivel, debuff=False):      # buff do aCis -> {stat: [mul|add,
         cc = [_valor(sk, v, nivel) for stt, v in re.findall(r'<addMul stat="(stunVuln|rootVuln|sleepVuln|paralyzeVuln)" val="([^"]+)"', corpo or '')]
         if cc: o['resCC'] = ['add', max(cc)]      # Lionheart: resiste a stun/root/sono/paralisia (aqui o CC e deterministico: encurta a duracao nessa %)
         for op, stt, v, resto in re.findall(r'<(mul|add|sub) stat="([^"]+)" val="([^"]+)"\s*(?:/>|>(.*?)</(?:mul|add|sub)>)', corpo or '', re.S):
-            if stt not in ST_BUFF: continue
+            if stt not in ST_BUFF and not MODO['h']: continue      # [humanos 05/12] todos os status do aCis (resistencias, MP, cura recebida...): o servidor aplica os que a formula usa, a janela mostra todos
             x = _valor(sk, v, nivel)
             if x is None: continue
             if op == 'sub': op, x = 'add', -x
             k = re.search(r'<using kind="([^"]+)"', resto or '')
             o[stt] = [op, x, k.group(1).split(',')] if k else [op, x]
     if o and not set(o) <= {'parado', 'quebraDano'}:
-        novo = sk.get('id') in NOVAS_GUERREIRO or sk.get('id') in (5104, 5123, 5126, 5127)      # [05/12/2026] Vengeance: <effect self="1" name=...> (atributo antes do name) tambem tem grupo
+        novo = novo_id(sk.get('id'))      # [05/12/2026] Vengeance: <effect self="1" name=...> (atributo antes do name) tambem tem grupo
         m = re.search(r'<effect [^>]*?stackType="([^"]+)"' if novo else r'<effect name="\w+"[^>]*?stackType="([^"]+)"', sk['corpo'])
         if m: o['grupo'] = ['set', m.group(1)]
         m = re.search(r'<effect [^>]*?stackOrder="([^"]+)"' if novo else r'<effect name="\w+"[^>]*?stackOrder="([^"]+)"', sk['corpo'])
         if m: o['ordem'] = ['set', _valor(sk, m.group(1), nivel)]
-    if sk.get('id') not in NOVAS_GUERREIRO and sk.get('id') not in (5104, 5123, 5126, 5127):      # [05/12/2026] os status novos so valem para as skills das 4 linhas de guerreiro (o resto fica como estava)
+    if not novo_id(sk.get('id')):      # [05/12/2026] os status novos so valem para as skills das 4 linhas de guerreiro (o resto fica como estava)
         for k_ in list(o):
             if k_ in ST_NOVOS: del o[k_]
         if not set(o) - {'grupo', 'ordem'}: o = {}
+    if marca and MODO['h'] and not (set(o) - {'grupo', 'ordem', 'parado', 'quebraDano'}):      # [humanos 05/12] efeito do aCis sem status (Focus Chance, Mirage, Block Shield...): o buff/debuff existe (icone, tempo, grupo)
+        o['marca'] = ['set', 1]
+        m = re.search(r'<effect [^>]*?stackType="([^"]+)"', sk['corpo'])
+        if m: o['grupo'] = ['set', m.group(1)]
     # so libera buff que tem GANHO que o jogo aplica: precisao/esquiva (o combate e de mira, sem erro por sorte) e velocidade de conjuracao ficam so na janela de status
     if debuff: return o if set(o) - {'grupo', 'ordem'} else {}
+    if MODO['h']: return o if set(o) - {'grupo', 'ordem'} else {}
     ganho = 'resCC' in o or 'invencivel' in o or 'mpTempo' in o or 'fenix' in o or 'hpTempo' in o or any(k.endswith('Vuln') and v[0] == 'mul' and v[1] < 1 for k, v in o.items()) or any(k not in ('accCombat', 'rEvas', 'mAtkSpd', 'grupo', 'ordem', 'parado', 'quebraDano') and not k.endswith('Vuln') and isinstance(v[1], (int, float)) and ((v[0] == 'mul' and v[1] > 1) or (v[0] == 'add' and v[1] > 0)) for k, v in o.items())
     return o if ganho else {}
 ST_NOVOS = {'reflectSkillPhysic', 'reflectSkillMagic', 'reflectDam', 'vengeancePdam', 'bowWpnVuln', 'atkCountMax', 'maxCp', 'gainHp', 'regHp', 'regCp', 'fenix', 'hpTempo'}
@@ -106,6 +113,7 @@ def arvore(arq, classes, cap=None):      # arq pode ser varios arquivos separado
                 if int(ml) <= cap: A.setdefault(int(i), {})[int(l)] = int(ml)
     return A
 
+def alvo1(sk): return sk['set'].get('target') in ('TARGET_ONE', 'TARGET_UNDEAD')
 def skill(A, sid, nome_pose, kind, extra):
     sk = SK[sid]; niv = A.get(sid) or {1: 1}; top = max(niv)
     tabela = [[niv[l], round(val(sk, 'power', l) or 0)] for l in sorted(niv)]
@@ -118,10 +126,17 @@ def skill(A, sid, nome_pose, kind, extra):
     mhp = re.search(r'<cond[^>]*>\s*<player hp="(\d+)"', sk['corpo'])
     if mhp: s['l2']['hpAte'] = int(mhp.group(1))
     if sk['set'].get('hpConsume'): s['l2']['hpCusto'] = int(val(sk, 'hpConsume', top) or 0)      # [05/12/2026] Touch of Life / Touch of Death: paga com a propria vida (hpConsume do aCis)      # [05/12/2026] Revival (5%), Angelic Icon (30%): so sai com a vida ate essa % (ConditionPlayerHp do aCis)
-    if tipo in ('MDAM', 'DRAIN', 'PDAM', 'BLOW', 'CHARGEDAM') and kind in ('proj', 'area', 'cone', 'aura', 'melee'): s['niveis'] = tabela; s['dmg'] = tabela[-1][1]
+    if tipo in ('MDAM', 'DRAIN', 'PDAM', 'BLOW', 'CHARGEDAM', 'DEATHLINK') and kind in ('proj', 'area', 'cone', 'aura', 'melee'): s['niveis'] = tabela; s['dmg'] = tabela[-1][1]
     if tipo == 'POISON' and 'dmg' in sk['tab'] and kind == 'area':      # veneno do L2: dano por tick (DamOverTime, 10 x a cada 3 s); aqui os ticks da area levam o valor de cada tick do L2 (o resto do veneno de 30 s fica para quando houver dano continuo)
         nt = len(extra.get('ticks') or [0]); tabela = [[niv[l], int(float(sk['tab']['dmg'][min(l, len(sk['tab']['dmg'])) - 1])) * nt] for l in sorted(niv)]; s['niveis'] = tabela; s['dmg'] = tabela[-1][1]; s['l2']['niveis'] = tabela
+    if tipo in ('POISON', 'BLEED', 'DOT', 'MDOT') and kind == 'area' and (MODO['h'] or 'dmg' not in sk['tab']):      # [humanos 05/12] dano continuo do aCis (DamOverTime val x count a cada time s) nos ticks da area
+        m_ = re.search(r'<effect ([^>]*?name="(?:DamOverTime|ManaDamOverTime)"[^>]*?)/?>', sk['corpo'])
+        if m_:
+            g = dict(re.findall(r'(\w+)="([^"]+)"', m_.group(1))); nt = max(1, min(int(g.get('count', 1)), 10)); tm = int(float(g.get('time', 3)))
+            extra['ticks'] = [i * tm for i in range(nt)]
+            tabela = [[niv[l], int(round((_valor(sk, g.get('val', '0'), l) or 0) * nt))] for l in sorted(niv)]; s['niveis'] = tabela; s['dmg'] = tabela[-1][1]; s['l2']['niveis'] = tabela
     if kind == 'proj': s['proj'] = {'speed': extra.pop('speed', 16), 'width': extra.pop('width', 1.1), 'pierce': False, 'visual': extra.pop('visual'), 'escala': extra.pop('escala', 1.1)}
+    if kind == 'proj' and extra.pop('flecha', None): s['proj']['flecha'] = True
     elif kind == 'area':
         raio = round((rr or 150) * K, 1); s.update({'half': 3.14, 'mira': True, 'mira_min': 3, 'mira_max': s['range'], 'raio': [raio], 'area': {'delay': extra.pop('delay', 0.6), 'raio': raio}})
         if 'ticks' in extra: s['area']['ticks'] = extra.pop('ticks'); s['area']['peso'] = [1] * len(s['area']['ticks'])
@@ -133,10 +148,12 @@ def skill(A, sid, nome_pose, kind, extra):
     elif kind == 'melee': s['range'] = extra.pop('alcance', 3.2); s['half'] = extra.pop('abertura', 0.9); s['dur'] = 0.3
     elif kind == 'aura': s['half'] = 3.14; s['range'] = round((rr or extra.pop('rr', 200)) * K, 1); extra.pop('rr', None)
     elif kind == 'debuff':      # Howl: abaixa os status de quem esta em volta (jogador inimigo e mob), duracao do aCis
-        dur = next((int(tm) for nm, tm in sk['efeitos']), 15); st = stats_buff(sk, top, True)
-        if tipo == 'MUTE': st = {'mudo': ['set', 'fis'], 'grupo': ['set', 'silence_physical']}      # Shield Slam: sem skill fisica (PhysicalMute do aCis)
+        dur = next((int(tm) for nm, tm in sk['efeitos']), 15); st = stats_buff(sk, top, True, True)
+        if tipo == 'MUTE': st = {'mudo': ['set', 'fis'], 'grupo': ['set', 'silence_physical']} if 'PhysicalMute' in sk['corpo'] else {'mudo': ['set', 'mag'], 'grupo': ['set', 'silence']}      # Shield Slam: sem skill fisica (PhysicalMute do aCis); [humanos 05/12] Silence: sem magia
         s['suporte'] = {'tipo': 'debuff', 'nome': sk['nome'], 'raio': round((rr or 200) * K, 1), 'dur': dur, 'st': st}; s['range'] = s['suporte']['raio']; s['half'] = 3.14
-        s['l2']['stNiveis'] = [[niv[l], st if tipo == 'MUTE' else stats_buff(sk, l, True)] for l in sorted(niv)]
+        s['l2']['stNiveis'] = [[niv[l], st if tipo == 'MUTE' else stats_buff(sk, l, True, True)] for l in sorted(niv)]
+        if 'tira' in extra: s['suporte']['tira'] = extra.pop('tira'); s['suporte']['so_tira'] = True      # Warrior Bane / Mage Bane: so tira os buffs de velocidade
+        if tipo == 'CANCEL': s['suporte']['cancela'] = int(sk['set'].get('maxNegated') or 5)
         if sk['set'].get('target') == 'TARGET_ONE':      # [05/12/2026] Hamstring, Touch of Death, Shield Slam: so o alvo da mira (cone estreito ate o alcance)
             s['suporte']['um'] = True; s['suporte']['raio'] = round(max(cr or 40, 80) * K, 1) if (cr or 0) > 40 else 3.2; s['range'] = s['suporte']['raio']; s['half'] = 0.6
         if sk['set'].get('maxNegated'): s['suporte']['cancela'] = int(sk['set']['maxNegated'])      # Touch of Death: tira ate 5 buffs do alvo
@@ -159,8 +176,8 @@ def skill(A, sid, nome_pose, kind, extra):
             m_ = re.search(r'<add stat="pDef" val="([^"]+)"', sk['corpo'])
             if m_: v_ = m_.group(1); v_ = sk['tab'][v_[1:]][min(top, len(sk['tab'][v_[1:]])) - 1] if v_.startswith('#') else v_; extra['def'] = round(float(v_) / 450, 2)
         s['suporte'] = {'tipo': 'buffl2', 'nome': sk['nome'], 'alvo': alvo, 'raio': round((rr or 1000) * K, 1), 'dur': min(dur, 1200), 'atk': extra.pop('atk', 0), 'def': extra.pop('def', 0)}
-        st = stats_buff(sk, top)
-        if st: s['suporte']['st'] = st; s['l2']['stNiveis'] = [[niv[l], stats_buff(sk, l)] for l in sorted(niv)]      # o servidor pega o do nivel do personagem
+        st = stats_buff(sk, top, False, True)
+        if st: s['suporte']['st'] = st; s['l2']['stNiveis'] = [[niv[l], stats_buff(sk, l, False, True)] for l in sorted(niv)]      # o servidor pega o do nivel do personagem
         if st: s['suporte']['atk'] = 0; s['suporte']['def'] = 0      # [05/12/2026] com os status do aCis o buff entra na formula do L2; o atalho da Prece (+X% de dano / /X de dano recebido) fica so nas classes antigas
         if s['suporte']['alvo'] == 'um': s['range'] = round((cr or 400) * K, 1)
     elif kind == 'provoca':      # Aggression / Aura of Hate do L2: os mobs perto passam a atacar o tank (o servidor manda: Mundo.taunt)
@@ -171,10 +188,14 @@ def skill(A, sid, nome_pose, kind, extra):
             if st: s['suporte']['eu'] = {'st': st, 'dur': dur, 'nome': sk['nome']}
     elif kind == 'curapct':
         s['suporte'] = {'tipo': 'curapct', 'pct': tabela[-1][1]}; s['l2']['pctNiveis'] = tabela      # Battle Roar: cura % da vida (HEAL_PERCENT do aCis)
+        if sk['set'].get('target') in ('TARGET_PARTY', 'TARGET_PARTY_MEMBER') and MODO['h']: s['suporte']['alvo'] = 'grupo'; s['suporte']['raio'] = round((rr or 1000) * K, 1)      # [humanos 05/12] Benediction / Body of Avatar
         if sk['set'].get('target') == 'TARGET_ONE':      # [05/12/2026] Touch of Life: cura o aliado da mira (ou voce) + cura continua e +cura recebida (HealOverTime do aCis)
             s['suporte']['alvo'] = 'um'; s['range'] = 6; st = stats_buff(sk, top); dur = next((int(tm) * int((re.search(r'count="(\d+)"', sk['corpo']) or [0, 1])[1]) for nm, tm in sk['efeitos']), 120)
             if st: s['suporte']['st'] = st; s['suporte']['dur'] = dur; s['suporte']['nome'] = sk['nome']
-    elif kind == 'negar': s['suporte'] = {'tipo': 'negar', 'grupos': extra.pop('grupos')}      # Remedy: tira sangramento (NEGATE do aCis)
+    elif kind == 'negar':      # Remedy: tira sangramento (NEGATE do aCis); [humanos 05/12] Cure Poison / Purify / Escape Shackle
+        s['suporte'] = {'tipo': 'negar', 'grupos': extra.pop('grupos')}
+        if sk['set'].get('target') == 'TARGET_ONE': s['suporte']['alvo'] = 'um'
+        if extra.pop('solta', False): s['suporte']['solta'] = True
     elif kind == 'corpo':      # Life Scavenge: suga vida de um mob morto perto (DRAIN em TARGET_CORPSE_MOB do aCis)
         tb = sk['tab'].get('HPget') or ['0']; tabela = [[niv[l], int(float(tb[min(l, len(tb)) - 1]))] for l in sorted(niv)]
         s['suporte'] = {'tipo': 'corpo', 'raio': round((cr or 400) * K, 1)}; s['l2']['curaNiveis'] = tabela; s['range'] = s['suporte']['raio']
@@ -186,6 +207,30 @@ def skill(A, sid, nome_pose, kind, extra):
         s['suporte'] = {'tipo': 'simbolo', 'nome': e['nome'], 'st': stats_buff(e, 1), 'raio': round((rr or 180) * K, 1), 'tick': int(m_.group(2)) if m_ else 5, 'n': int(m_.group(1)) if m_ else 24}
         s['range'] = s['suporte']['raio']; s['half'] = 3.14
     elif kind == 'revive': s['suporte'] = {'tipo': 'revive', 'vida': 0.3, 'canal': 2, 'imune': 2}; s['cd'] = min(s['cd'], 120)
+    # [humanos 05/12/2026] mecanicas do aCis que faltavam (servidor/server.js -> suporteSkill)
+    elif kind == 'mpdano': s['suporte'] = {'tipo': 'mpdano', 'um': alvo1(sk), 'raio': round(((rr or 0) or (cr or 600)) * K, 1)}; s['range'] = s['suporte']['raio']; s['half'] = 0.6 if alvo1(sk) else 3.14
+    elif kind == 'mpcura': s['suporte'] = {'tipo': 'mpcura'}
+    elif kind == 'volta': s['suporte'] = {'tipo': 'volta'}
+    elif kind == 'calma': s['suporte'] = {'tipo': 'calma', 'um': alvo1(sk), 'tudo': not alvo1(sk), 'raio': round(((rr or 0) or (cr or 600)) * K, 1)}; s['range'] = s['suporte']['raio']; s['half'] = 0.7 if alvo1(sk) else 3.14
+    elif kind == 'limpa': s['suporte'] = {'tipo': 'limpa', 'alvo': 'grupo' if sk['set'].get('target') in ('TARGET_PARTY', 'TARGET_AURA', 'TARGET_AREA') else 'um', 'raio': round((rr or 1000) * K, 1)}
+    elif kind == 'equilibra': s['suporte'] = {'tipo': 'equilibra', 'raio': round((rr or 1000) * K, 1)}
+    elif kind == 'chama': s['suporte'] = {'tipo': 'chama'}; s['range'] = 40
+    elif kind == 'invoca':      # [pets 05/12/2026] Summon do aCis: servitor (npcIds por nivel da skill) ou cubic (isCubic: chance/delay/power)
+        st_ = sk['set']; vida = int(float(st_.get('summonTotalLifeTime') or 1200000)) // 1000
+        if st_.get('isCubic') == 'true': s['suporte'] = {'tipo': 'cubo', 'cid': int(st_.get('npcId') or 1), 'chance': int(st_.get('activationchance') or 30), 'delay': int(st_.get('activationtime') or 10), 'vida': vida, 'poder': tabela, 'grupo': st_.get('target') == 'TARGET_PARTY', 'raio': round((rr or 1000) * K, 1)}
+        else:
+            ids = sk['tab'].get('npcIds') or [st_.get('npcId')]
+            s['suporte'] = {'tipo': 'invoca', 'vida': vida, 'npcs': [[niv[l], int(ids[min(l, len(ids)) - 1])] for l in sorted(niv)], 'corpo': st_.get('target') == 'TARGET_CORPSE_MOB', 'raio': round(max(cr or 400, 400) * K, 1)}
+        s['range'] = 6
+    elif kind in ('petcura', 'petmp', 'petlimpa'): s['suporte'] = {'tipo': 'pet', 'k': kind[3:], 'tab': tabela}; s['range'] = round((cr or 600) * K, 1)      # Servitor Heal / Recharge / Blessing
+    elif kind == 'petbuff':      # Servitor Haste, Shields, Empowerment, Warrior/Final Servitor: buff do aCis no pet
+        dur = next((int(tm) for nm, tm in sk['efeitos']), 1200)
+        s['suporte'] = {'tipo': 'pet', 'k': 'buff', 'nome': sk['nome'], 'dur': min(dur, 1200), 'stn': [[niv[l], stats_buff(sk, l, False, True)] for l in sorted(niv)]}; s['range'] = round((cr or 600) * K, 1)
+    elif kind in ('apaga', 'trai'):      # Erase: some com o pet inimigo da mira; Betray: o pet inimigo ataca o dono (chance = power do aCis)
+        s['suporte'] = {'tipo': kind, 'chance': int(float(sk['set'].get('power') or 50)), 'raio': round((cr or 600) * K, 1), 'dur': next((int(tm) for nm, tm in sk['efeitos']), 30)}; s['range'] = s['suporte']['raio']; s['half'] = 0.6
+    elif kind == 'petdebuff':      # Mass Gloom / Mass Surrender to Fire: debuff nos pets inimigos em volta do ponto mirado
+        dur = next((int(tm) for nm, tm in sk['efeitos']), 120)
+        s['suporte'] = {'tipo': 'petdebuff', 'nome': sk['nome'], 'dur': dur, 'chance': int(float(sk['set'].get('power') or 80)), 'raio': round((rr or 200) * K, 1), 'alc': round((cr or 900) * K, 1), 'stn': [[niv[l], stats_buff(sk, l, True, True)] for l in sorted(niv)]}; s['range'] = s['suporte']['alc']
     if 'golpe' in extra: s['golpe'] = extra.pop('golpe')
     if tipo in ('PDAM', 'CHARGEDAM') and '<effect name="Stun"' in sk['corpo'] and s.get('dmg'): s['golpe'] = {'e': 'stun', 't': 2}      # Thunder Storm: dano + stun (curto e certo, regra DN: 2 s)
     if 'sono' in extra: s['sono'] = extra.pop('sono'); s['golpe'] = {'e': 'stun', 't': s['sono']}; s['dmg'] = 5
@@ -220,7 +265,8 @@ def poeFx(s, sid):
     f = FXL2.get(sid)
     if not f: return
     s['fxl2'] = {k: v for k, v in f.items()}
-    if s.get('proj') and f.get('fl'): s['proj']['visual'] = 'l2:' + '+'.join(f['fl']) + '|' + '+'.join(f.get('ta', [])) + '|' + s['proj']['visual']
+    if s.get('proj') and s['proj'].get('flecha'): pass      # arco: a flecha voa (o L2 tambem mostra a flecha)
+    elif s.get('proj') and f.get('fl'): s['proj']['visual'] = 'l2:' + '+'.join(f['fl']) + '|' + '+'.join(f.get('ta', [])) + '|' + s['proj']['visual']
     elif s.get('proj') and f.get('ta'): s['proj']['visual'] = 'l2:|' + '+'.join(f['ta']) + '|'; s['proj']['speed'] = 120      # o L2 nao tem nada voando (a magia acerta na hora): so o efeito no alvo, sem esfera inventada e sem projetil invisivel lento [02/12/2026]
     if s.get('suporte') and f.get('ta'): s['suporte']['fx'] = f['ta'][0]
 def sons(lista):     # som -> { "<som>_swing": [[arquivo, ganho, taxa, atraso]], "_hit": ..., "_boom": ... }
@@ -243,7 +289,10 @@ def auto(sid):
     sk = SK[sid]; st = sk['set']; tp = st.get('skillType'); alvo = st.get('target'); cr = val(sk, 'castRange', 1) or 0; f = FXL2.get(sid) or {}
     voa = bool(f.get('fl')); desc = DESC_L2.get(sid) or sk['nome']
     def trava(m): return 'travada', {'som': 'au_mag', 'desc': desc, 'motivo': m}
-    if 'BOW' in (st.get('weaponsAllowed') or '') and 'SWORD' not in (st.get('weaponsAllowed') or ''): return trava('arco')
+    arco = 'BOW' in (st.get('weaponsAllowed') or '') and 'SWORD' not in (st.get('weaponsAllowed') or '')
+    if arco and not MODO['h']: return trava('arco')
+    if arco and tp in ('PDAM', 'CHARGEDAM') and alvo == 'TARGET_ONE': return 'proj', {'visual': 'flecha', 'flecha': True, 'speed': 32, 'width': 0.7, 'fx': 'golpe', 'golpe': {'e': 'leve'}, 'som': 'au_golpe', 'desc': desc}      # [humanos 05/12] arco: flecha de verdade na mira, gasta flecha (servidor)
+    if arco and tp in ('PDAM', 'CHARGEDAM') and alvo in ('TARGET_AREA', 'TARGET_AURA'): return 'area', {'fx': 'golpe', 'cores': 'fogo', 'som': 'au_golpe', 'desc': desc}      # Burst Shot: chuva no ponto mirado
     if tp in ('PDAM', 'BLOW', 'CHARGEDAM', 'FATAL') and alvo == 'TARGET_ONE' and 0 < cr <= 200: return 'melee', {'fx': 'golpe', 'golpe': {'e': 'leve'}, 'som': 'au_golpe', 'desc': desc}
     if tp == 'STUN' and alvo == 'TARGET_ONE' and 0 < cr <= 200: return 'melee', {'fx': 'golpe', 'sono': 2, 'som': 'au_golpe', 'desc': desc}
     if tp in ('MDAM', 'DRAIN', 'PDAM', 'CHARGEDAM') and alvo == 'TARGET_ONE':
@@ -261,7 +310,10 @@ def auto(sid):
     if tp == 'CPDAMPERCENT': return 'cppct', {'fx': 'golpe', 'som': 'au_golpe', 'desc': desc}
     # [05/12/2026] Paladin / Dark Avenger / Duelist / Dreadnought ate o 80: controle, debuff no alvo, refletir, corpo, simbolos
     # (so as skills dessas linhas; as mesmas mecanicas liberam magos e outras classes quando o dono pedir)
-    if sid not in NOVAS_GUERREIRO: return auto_antigo(sid, sk, st, tp, alvo, cr, voa, desc, trava)
+    if not novo_id(sid): return auto_antigo(sid, sk, st, tp, alvo, cr, voa, desc, trava)
+    if MODO['h']:
+        r = auto_humanos(sid, sk, st, tp, alvo, cr, voa, desc, trava)
+        if r: return r
     SO = {'TARGET_UNDEAD': 'undead', 'TARGET_AURA_UNDEAD': 'undead'}.get(alvo) or ('angel' if sid == 450 else None)
     def com_so(ex): return dict(ex, so=SO) if SO else ex
     if tp in ('ROOT', 'FEAR') and alvo in ('TARGET_ONE', 'TARGET_UNDEAD') and (sid == 450 or (alvo == 'TARGET_ONE')):
@@ -286,6 +338,55 @@ def auto(sid):
     if tp == 'AGGDAMAGE': return 'provoca', {'fx': 'conjura', 'cores': 'fogo', 'som': 'au_mag', 'desc': desc}
     if tp == 'RESURRECT': return 'revive', {'fx': 'conjura', 'cores': 'cura', 'som': 'au_cura', 'desc': desc}
     return trava(tp or '?')
+# [humanos 05/12/2026] o resto da arvore humana (clerigos, magos, adaga): cada tipo do aCis vira uma mecanica no alvo da mira (regra de ouro: no-target, o resto 100% L2)
+TRAVA_H = {1422: 'simbolo de debuff', 1424: 'simbolo de debuff', 1419: 'canal', 1423: 'canal'}
+AREAS = ('TARGET_AREA', 'TARGET_AURA', 'TARGET_FRONT_AREA', 'TARGET_AREA_UNDEAD', 'TARGET_AURA_UNDEAD', 'TARGET_BEHIND_AREA')
+def auto_humanos(sid, sk, st, tp, alvo, cr, voa, desc, trava):
+    if sid in TRAVA_H: return trava(TRAVA_H[sid])
+    # [pets 05/12/2026] servitor/cubic do L2 simulado no servidor (servidor/pets.js): invoca, cuida do pet, apaga/trai/enfraquece o pet do inimigo
+    if tp == 'SUMMON': return 'invoca', {'fx': 'conjura', 'cores': 'aura', 'som': 'au_buff', 'desc': desc}
+    if alvo in ('TARGET_PET', 'TARGET_SUMMON', 'TARGET_OWNER_PET'):
+        if tp == 'HEAL': return 'petcura', {'fx': 'conjura', 'cores': 'cura', 'som': 'au_cura', 'desc': desc}
+        if tp == 'MANARECHARGE': return 'petmp', {'fx': 'conjura', 'cores': 'aura', 'som': 'au_cura', 'desc': desc}
+        if tp == 'NEGATE': return 'petlimpa', {'fx': 'conjura', 'cores': 'cura', 'som': 'au_cura', 'desc': desc}
+        if tp == 'BUFF' and stats_buff(sk, 1): return 'petbuff', {'fx': 'conjura', 'cores': 'aura', 'som': 'au_buff', 'desc': desc}
+        return None
+    if tp == 'ERASE': return 'apaga', {'fx': 'conjura', 'cores': 'cura', 'som': 'au_mag', 'desc': desc}
+    if tp == 'BETRAY': return 'trai', {'fx': 'conjura', 'cores': 'fogo', 'som': 'au_mag', 'desc': desc}
+    if alvo == 'TARGET_AREA_SUMMON' and tp in ('DEBUFF', 'WEAKNESS') and stats_buff(sk, 1, True, True): return 'petdebuff', {'fx': 'conjura', 'cores': 'fogo', 'som': 'au_mag', 'desc': desc}
+    SO = 'undead' if 'UNDEAD' in (alvo or '') else None
+    def com_so(ex): return dict(ex, so=SO) if SO else ex
+    cc = {'ROOT': 'prende', 'FEAR': 'medo'}.get(tp)
+    if tp in ('ROOT', 'FEAR', 'PARALYZE', 'SLEEP') and alvo in ('TARGET_ONE', 'TARGET_UNDEAD'):
+        ex = {'visual': 'sono', 'speed': 16 if voa else 120, 'cores': 'aura', 'som': 'au_mag', 'desc': desc}
+        if cc: ex['cc'] = {'e': cc, 't': 2}
+        else: ex['sono'] = 2      # paralisia / sono: sem agir 2 s (regra DN)
+        return 'proj', com_so(ex)
+    if tp in ('ROOT', 'FEAR', 'PARALYZE', 'SLEEP') and alvo in AREAS:
+        ex = {'fx': 'conjura', 'rr': 200, 'som': 'au_mag', 'desc': desc}
+        if cc: ex['cc'] = {'e': cc, 't': 2}
+        else: ex['sono'] = 2
+        return 'aura', com_so(ex)
+    if tp in ('DEBUFF', 'WEAKNESS', 'MUTE') and alvo in ('TARGET_ONE', 'TARGET_UNDEAD'): return 'debuff', com_so({'fx': 'conjura', 'cores': 'sombra', 'som': 'au_mag', 'desc': desc})
+    if tp in ('DEBUFF', 'WEAKNESS', 'MUTE') and alvo in AREAS: return 'debuff', com_so({'fx': 'conjura', 'cores': 'sombra', 'som': 'au_mag', 'desc': desc})
+    if tp == 'CANCEL': return 'debuff', {'fx': 'conjura', 'cores': 'sombra', 'som': 'au_mag', 'desc': desc}
+    if tp in ('WARRIOR_BANE', 'MAGE_BANE'): return 'debuff', {'fx': 'conjura', 'cores': 'sombra', 'som': 'au_mag', 'desc': desc, 'tira': ['speed_up', 'attack_time_down'] if tp == 'WARRIOR_BANE' else ['casting_time_down', 'mp_cost_down']}
+    if tp in ('POISON', 'BLEED', 'DOT', 'MDOT'): return 'area', {'cores': 'ventoverde' if tp == 'POISON' else ('sangue' if tp == 'BLEED' else 'sombra'), 'som': 'au_mag', 'desc': desc, 'ticks': [0]}
+    if tp in ('MDAM', 'DEATHLINK') and alvo in ('TARGET_ONE', 'TARGET_UNDEAD'): return 'proj', com_so({'visual': 'energy_bolt', 'speed': 16 if voa else 120, 'golpe': {'e': 'leve'}, 'som': 'au_mag', 'desc': desc})
+    if tp == 'MDAM' and alvo in AREAS + ('TARGET_CORPSE_MOB', 'TARGET_AREA_CORPSE_MOB'): return 'area', com_so({'som': 'au_mag', 'desc': desc})
+    if tp == 'MANADAM': return 'mpdano', {'fx': 'conjura', 'cores': 'sombra', 'som': 'au_mag', 'desc': desc}
+    if tp == 'MANAHEAL' and alvo == 'TARGET_SELF': return 'mpcura', {'fx': 'conjura', 'cores': 'aura', 'som': 'au_buff', 'desc': desc}
+    if tp == 'RECALL': return 'volta', {'fx': 'conjura', 'cores': 'aura', 'som': 'au_buff', 'desc': desc}
+    if tp in ('AGGREMOVE', 'AGGREDUCE_CHAR', 'AGGREDUCE'): return 'calma', com_so({'fx': 'conjura', 'cores': 'aura', 'som': 'au_buff', 'desc': desc})
+    if tp == 'CANCEL_DEBUFF': return 'limpa', {'fx': 'conjura', 'cores': 'cura', 'som': 'au_cura', 'desc': desc}
+    if tp == 'NEGATE':
+        ns = (st.get('negateStats') or '').upper().split()
+        return 'negar', {'fx': 'conjura', 'cores': 'cura', 'som': 'au_cura', 'desc': desc, 'grupos': [x.lower() for x in ns] or ['debuff'], 'solta': any(x in ns for x in ('ROOT', 'PARALYZE', 'SLEEP'))}
+    if tp == 'HEAL_PERCENT' and alvo in ('TARGET_ONE', 'TARGET_PARTY', 'TARGET_PARTY_MEMBER', 'TARGET_SELF', 'TARGET_ALLY'): return 'curapct', {'fx': 'conjura', 'cores': 'cura', 'som': 'au_cura', 'desc': desc}
+    if tp == 'BALANCE_LIFE': return 'equilibra', {'fx': 'conjura', 'cores': 'cura', 'som': 'au_cura', 'desc': desc}
+    if tp == 'SUMMON_FRIEND': return 'chama', {'fx': 'conjura', 'cores': 'aura', 'som': 'au_buff', 'desc': desc}
+    if tp in ('BUFF', 'REFLECT') and not st.get('maxCharges'): return 'buff', {'fx': 'conjura', 'cores': 'aura', 'som': 'au_buff', 'desc': desc}
+    return None
 NOVAS_GUERREIRO = {56, 426, 440, 458, 457, 454, 421, 112, 44, 49, 97, 403, 404, 405, 353, 368, 341, 350, 438, 46, 86, 127, 65, 103, 450, 342, 439}
 def auto_antigo(sid, sk, st, tp, alvo, cr, voa, desc, trava):      # regras de antes de 06/12 para as skills fora das 4 linhas de guerreiro
     if sid == 421: return trava('golpe basico de lanca ja acerta todos no arco')
@@ -298,7 +399,10 @@ def auto_antigo(sid, sk, st, tp, alvo, cr, voa, desc, trava):      # regras de a
     if tp == 'RESURRECT': return 'revive', {'fx': 'conjura', 'cores': 'cura', 'som': 'au_cura', 'desc': desc}
     return trava(tp or '?')
 
+HUMANOS = {'humanfighter', 'humanmystic', 'knight', 'warrior', 'rogue', 'humanwizard', 'cleric', 'bishop', 'paladin', 'darkavenger', 'gladiator', 'warlord', 'treasurehunter', 'hawkeye',
+           'necromancer', 'warlock', 'prophet', 'duelist', 'dreadnought', 'phoenixknight', 'hellknight', 'adventurer', 'sagittarius', 'archmage', 'soultaker', 'arcanalord', 'cardinal', 'hierophant', 'elemental'}
 def classe(cid, nome, arq, ramo, basico, kit, desc_classe, lista_sons, real=False, completar=False, cap=None):
+    MODO['h'] = cid in HUMANOS
     A = arvore(arq, ramo, cap)
     completar = completar or cid in FINAIS      # classes finais: kit escolhido + o resto da arvore do L2
     if completar: lista_sons = list(lista_sons) + SOM_AUTO
@@ -435,6 +539,7 @@ for cid, nome, arq, ramo, mago, desc_c in [
 
 # ---- Sorcerer (data/armas/elemental.json, feito a mao): acrescenta o resto da arvore do L2 (Human Mystic > Human Wizard > Sorcerer) ----
 def completa_json(cid, arq, ramo, cap=None):
+    MODO['h'] = cid in HUMANOS
     p = os.path.join(PROTO, 'data', 'armas', cid + '.json'); J = json.load(open(p, encoding='utf8')); A = arvore(arq, ramo, cap)
     ja = {s['l2']['id'] for s in J['skills'] if s.get('l2')} | ({J['basico']['l2']['id']} if J.get('basico') and J['basico'].get('l2') else set())
     J['skills'] = [s for s in J['skills'] if not s.get('auto')]      # refaz so as automaticas

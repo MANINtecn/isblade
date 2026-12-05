@@ -10,7 +10,7 @@ UMODEL = r"C:\TECX SOFTHOUSE\L2 IKARUS INTERCROW\ferramentas para l2\umodel_mate
 CLIENTE = r"C:\TECX SOFTHOUSE\L2 IKARUS INTERCROW\L2 IKARUS PVP 300x\Cliente Interlud 300x"
 BLENDER = r"C:\Program Files\Blender Foundation\Blender 5.1\blender.exe"
 TMP = os.path.join(os.environ.get('TEMP', '.'), 'l2mobdion'); SAIDA = os.path.join(RAIZ, 'assets', 'mobs', 'modelos')
-TAB = json.load(open(os.path.join(os.path.dirname(__file__), 'dion_l2_mobs.json'), encoding='utf8'))
+TAB = json.load(open(os.path.join(os.path.dirname(__file__), os.environ.get('MOBS_TAB') or 'dion_l2_mobs.json'), encoding='utf8'))      # MOBS_TAB=pets_l2.json: invocacoes (servitors) do L2
 MAX_TRIS = {'chefe': 6000}
 
 def candidatos_anim(base):

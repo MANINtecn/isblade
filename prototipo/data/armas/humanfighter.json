@@ -218,7 +218,7 @@
       "name": "Power Shot",
       "pose": "e_s3",
       "cd": 25.0,
-      "dmg": 0,
+      "dmg": 187,
       "dur": 0.28,
       "range": 21.0,
       "half": 0.3,
@@ -251,11 +251,31 @@
         ]
       },
       "unlock": 5,
-      "pronta": false,
-      "motivo": "arco",
-      "fx": "conjura",
+      "niveis": [
+        [5, 65],
+        [5, 71],
+        [5, 78],
+        [10, 102],
+        [10, 112],
+        [10, 122],
+        [15, 158],
+        [15, 172],
+        [15, 187]
+      ],
+      "proj": {
+        "speed": 32,
+        "width": 0.7,
+        "pierce": false,
+        "visual": "flecha",
+        "escala": 1.1,
+        "flecha": true
+      },
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_golpe",
       "desc": "Uma rajada mortal disparada com arco. Over-hit possivel. Aqui: em breve (a mecanica ainda nao existe no jogo)."
     }
   ],

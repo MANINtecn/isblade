@@ -8,6 +8,7 @@
    some (se nao estiver lutando) sem ninguem a `solta` m. Nasce longe (>= 9 m) dos jogadores. */
 const fs = require('fs'), path = require('path');
 const SL2 = require('./status_l2.js'), NATIVO = process.env.DANO_L2N !== '0';      /* [fase5] vida do mob do L2 = aCis (HP x bonus CON) */
+const CORPO_S = 7;      /* [pets 05/12/2026] o corpo fica 7 s como no L2 (corpseTime do aCis): Necromancer invoca nele; o respawn continua contando dos 2 s */
 function racaMob(m){ try { return ((SL2.dados() || {}).mobs || {})[m.tipo].raca || ''; } catch(e){ return ''; } }      /* raca do aCis (undead, angel...) */
 function hpNativo(T, tipo, k){ if(!NATIVO || !T || !T.l2) return T.hp; try { return Math.max(1, Math.round(SL2.statusMob(tipo, T.l2.nivel).hpMax * (k || 1))); } catch(e){ return T.hp; } }
 const RAIZ = path.join(__dirname, '..', 'prototipo');
@@ -171,7 +172,7 @@ class Mundo {
       for(const sp of this.L){
         const s = sp.s; let d = 1e9; for(const P of vivos) d = Math.min(d, Math.hypot(P.x - s.x, P.z - s.z));
         for(const vg of sp.v){
-          if(vg.m && vg.m.morto && t - vg.m.mT > 2){ const mo = vg.m; this.mobs.delete(mo.id); vg.m = null; vg.t = t + (s.chefe ? (s.resp || 300) : (this.M.respawn || 30)) * (.85 + Math.random() * .3); if(s.chefe && this.aviso && (s.resp || 300) >= 200) this.aviso(mo.T.name + ' foi derrotado! Volta em cerca de ' + Math.round((vg.t - t) / 60) + ' min.'); }
+          if(vg.m && vg.m.morto && t - vg.m.mT > CORPO_S){ const mo = vg.m; this.mobs.delete(mo.id); vg.m = null; vg.t = t - (CORPO_S - 2) + (s.chefe ? (s.resp || 300) : (this.M.respawn || 30)) * (.85 + Math.random() * .3); if(s.chefe && this.aviso && (s.resp || 300) >= 200) this.aviso(mo.T.name + ' foi derrotado! Volta em cerca de ' + Math.round((vg.t - t) / 60) + ' min.'); }
           if(!vg.m){ if(d < (this.M.ativa || 80) && t >= vg.t) this.nasce(sp, vg, vivos); }
           else if(!vg.m.morto && d > (this.M.solta || 110) && !vg.m.engaj){ this.mobs.delete(vg.m.id); vg.m = null; }
         }
@@ -210,7 +211,7 @@ class Mundo {
     }
     let P = null;
     if(!m.engaj){
-      if(m.agr){ for(const Q of vivos) if(Math.hypot(Q.x - m.x, Q.z - m.z) <= this.A.visao && Math.abs((Q.y || m.y) - m.y) < 4){ m.alvo = Q.id; this.engaja(m); break; } }
+      if(m.agr){ for(const Q of vivos) if(!(m.paz && m.paz[Q.id] > t) && Math.hypot(Q.x - m.x, Q.z - m.z) <= this.A.visao && Math.abs((Q.y || m.y) - m.y) < 4){ m.alvo = Q.id; this.engaja(m); break; } }
       if(!m.engaj) return;
     }
     P = this.alvoDe(m, t, vivos);
@@ -331,6 +332,11 @@ class Mundo {
     if(k === 'prende') m.presoAte = Math.max(m.presoAte || 0, t + s); else { m.medoAte = t + s; m.medoX = Jg.x; m.medoZ = Jg.z; m.st = 0; }
     return { ok: true };
   }
+  /* [humanos 05/12/2026] Peace / Veil / Trick / Bluff / Forget (aggro do aCis): o mob que mira voce esquece e volta (15 s sem te pegar de novo); f = so o da direcao da mira; tudo = qualquer mob em volta */
+  calma(Jg, r, t, f, tudo){ let n = 0; for(const m of this.mobs.values()){ if(m.morto || Math.hypot(m.x - Jg.x, m.z - Jg.z) > r) continue; if(!tudo && m.alvo !== Jg.id && !(m.foco && m.foco.id === Jg.id)) continue;
+      if(f !== null && f !== undefined){ let da = Math.abs(Math.atan2(m.x - Jg.x, m.z - Jg.z) - f); if(da > Math.PI) da = 2 * Math.PI - da; if(da > .7 && Math.hypot(m.x - Jg.x, m.z - Jg.z) > 2.5) continue; }
+      if(/^chefe|^mini_boss/.test(m.tipo) || m.T.isMiniBoss) continue; m.paz = m.paz || {}; m.paz[Jg.id] = t + 15; m.foco = null; m.alvo = 0; m.engaj = false; m.volta = true; m.vt = 0; m.st = 0; if(m.dano) m.dano.delete(Jg.id); n++; if(f !== null && f !== undefined) break; }
+    return n; }
   velK(m, t){ if(m.presoAte && t < m.presoAte) return 0; let k = 1; if(m.bL2) for(const g in m.bL2){ const b = m.bL2[g]; if(b.ate > t && b.st.runSpd && b.st.runSpd[0] === 'mul') k *= b.st.runSpd[1]; } return k; }
   taunt(Jg, r, t){ let n = 0; for(const m of this.mobs.values()){ if(m.morto || Math.hypot(m.x - Jg.x, m.z - Jg.z) > r) continue; m.foco = { id: Jg.id, ate: t + FOCO_S }; m.alvo = Jg.id; if(!m.engaj) this.engaja(m, false); n++; } return n; }
   /* quem mais bateu leva o abate */
@@ -428,6 +434,7 @@ class Mundos {
   dorme(Jg, id, s, t){ for(const W of this.subs) if(W.mobs.has(id)) return W.dorme(Jg, id, s, t); return null; }      /* [elemental] */
   controla(Jg, id, k, s, t, so){ for(const W of this.subs) if(W.mobs.has(id)) return W.controla(Jg, id, k, s, t, so); return null; }      /* [05/12/2026] */
   taunt(Jg, r, t){ let n = 0; for(const W of this.subs) n += W.taunt(Jg, r, t); return n; }
+  calma(Jg, r, t, f, tudo){ let n = 0; for(const W of this.subs) n += W.calma(Jg, r, t, f, tudo); return n; }      /* [humanos 05/12/2026] */
   dono(m){ return this.subs[0].dono(m); }
   sub(mapa){ return this.subs.find(W => W.mapa === mapa) || null; }
   snap(P, aoi){ let o = []; for(const W of this.subs) o = o.concat(W.snap(P, aoi)); return o; }

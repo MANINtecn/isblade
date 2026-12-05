@@ -8017,10 +8017,34 @@
    "para": 515552,
    "k": 1
   },
+  "assets/mobs/modelos/l2_cat_the_cat.glb": {
+   "h": "bdd5723ca7",
+   "de": 797316,
+   "para": 340432,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_cutie_cat.glb": {
+   "h": "69fd0fbe9c",
+   "de": 681616,
+   "para": 279112,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_dark_fencer.glb": {
+   "h": "49ff904aa5",
+   "de": 699064,
+   "para": 348588,
+   "k": 1
+  },
   "assets/mobs/modelos/l2_dire_wolf.glb": {
    "h": "f585226027",
    "de": 511880,
    "para": 260584,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_doll_master.glb": {
+   "h": "c8faa54404",
+   "de": 1781296,
+   "para": 771644,
    "k": 1
   },
   "assets/mobs/modelos/l2_dryad.glb": {
@@ -8057,6 +8081,12 @@
    "h": "f3bc550901",
    "de": 714212,
    "para": 376088,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_king_of_cat.glb": {
+   "h": "c5987c730c",
+   "de": 883124,
+   "para": 425944,
    "k": 1
   },
   "assets/mobs/modelos/l2_magical_weaver.glb": {
@@ -8105,6 +8135,24 @@
    "h": "f50a2fc1e9",
    "de": 696476,
    "para": 375188,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_queen_of_cat.glb": {
+   "h": "c19d3847ba",
+   "de": 1297576,
+   "para": 590772,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_silver_cat.glb": {
+   "h": "af1401c17b",
+   "de": 577680,
+   "para": 266040,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_skeleton.glb": {
+   "h": "b1a5bbde40",
+   "de": 628348,
+   "para": 322616,
    "k": 1
   },
   "assets/mobs/modelos/l2_stone_golem.glb": {

@@ -122,7 +122,7 @@ function garante(pers){
 }
 
 /* ---- loja (data/loja.json): comprar consumivel, vender equipamento, usar consumivel ---- */
-const MAX_PILHA = 999, pilhaDe = id => (ehTiro(id) ? 99999 : MAX_PILHA), precoL2 = b => Math.max(1, Math.round((b.preco || 0) * 1.15));      /* [fase5] preco de compra do L2 = preco do item x 1,15 */
+const MAX_PILHA = 999, pilhaDe = id => (ehTiro(id) || (LJ && LJ.consumiveis[id] && LJ.consumiveis[id].flecha) ? 99999 : MAX_PILHA), precoL2 = b => Math.max(1, Math.round((b.preco || 0) * 1.15));      /* [fase5] preco de compra do L2 = preco do item x 1,15 */
 function comprar(pers, loja, id, qtd){
   const inv = garante(pers); if(!inv || !LJ) return 'Loja indisponivel.';
   const lista = LJ.lojas[loja]; if(!lista || lista.indexOf(id) < 0) return 'Esse comerciante nao vende isso.';
@@ -133,7 +133,7 @@ function comprar(pers, loja, id, qtd){
     if(inv.items.length >= D.bagMax) return 'Sua mochila esta cheia.'; if(inv.adena < preco) return 'Adena insuficiente (precisa de ' + preco + ').';
     inv.adena -= preco; inv.items.push(mkItem(eb.id, 'normal')); return '';
   }
-  const c = LJ.consumiveis[id]; qtd = Math.floor(+qtd || 0); if(!c || qtd < 1 || qtd > (c.ss ? 10000 : 100)) return 'Quantidade invalida.';
+  const c = LJ.consumiveis[id]; qtd = Math.floor(+qtd || 0); if(!c || qtd < 1 || qtd > (c.ss || c.flecha ? 10000 : 100)) return 'Quantidade invalida.';
   if((inv.consum[id] || 0) + qtd > pilhaDe(id)) return 'Voce ja carrega o maximo desse item.';
   const total = c.preco * qtd; if(inv.adena < total) return 'Adena insuficiente (precisa de ' + total + ').';
   inv.adena -= total; inv.consum[id] = (inv.consum[id] || 0) + qtd; return '';
@@ -148,6 +148,7 @@ function vender(pers, uid){
 function usar(pers, J, id, agora){
   const inv = garante(pers); if(!inv || !LJ) return { erro: 'Indisponivel.' };
   const c = LJ.consumiveis[id]; if(!c) return { erro: 'Item desconhecido.' };
+  if(c.flecha) return { erro: c.nome + ': vai sozinha com o arco do mesmo grau (1 por tiro).' };      /* [arco 05/12/2026] */
   if(c.ss){      /* [soulshot 05/12/2026] como no L2: usar = ligar/desligar o uso automatico */
     if(inv.auto.indexOf(id) >= 0){ inv.auto = inv.auto.filter(k => k !== id); return { erro: '', id, nome: c.nome, ssAuto: 0 }; }
     if(!(inv.consum[id] > 0)) return { erro: 'Voce nao tem ' + c.nome + '.' };
@@ -174,6 +175,12 @@ function tiro(pers){
   if((inv.consum[id] || 0) < n){ inv.auto = inv.auto.filter(k => k !== id); return { id, n: inv.consum[id] || 0, bonus: 0, acabou: 1, nome: c.nome }; }
   inv.consum[id] -= n; const r = inv.consum[id]; if(!r){ delete inv.consum[id]; inv.auto = inv.auto.filter(k => k !== id); }
   return { id, n: r, bonus: c.bonus || 0, bless: c.ss === 'blessed', nome: c.nome, acabou: r ? 0 : 1 };
+}
+/* [arco 05/12/2026] flecha do L2: o arco gasta 1 flecha do MESMO grau por tiro (Wooden Arrow no arco sem grau, Bone no D...); sem flecha nao atira. Devolve {id, n} ou null */
+function flecha(pers){
+  const inv = pers && pers.inv, b = armaEq(pers); if(!inv || !inv.consum || !LJ || !b) return null; const g = grauDe(b);
+  const id = Object.keys(LJ.consumiveis).find(k => LJ.consumiveis[k].flecha && (LJ.consumiveis[k].grau || 'sem') === g && inv.consum[k] > 0); if(!id) return null;
+  inv.consum[id]--; const n = inv.consum[id]; if(!n) delete inv.consum[id]; return { id, n };
 }
 /* drop de tiros: o aCis nao poe soulshot nem minerio nas listas de drop; dono (05/12) pediu que caia de mob -> pacote pequeno do grau do nivel do mob */
 const GRAU_NV = [[76, 'S'], [61, 'A'], [52, 'B'], [40, 'C'], [20, 'D'], [0, 'sem']], SUF = { sem: '', D: '_d', C: '_c', B: '_b', A: '_a', S: '_s' };
@@ -302,4 +309,4 @@ function abate(pers, tipo, dif, xpDoAbate, adenaL2, rateItens){
 }
 
 function temEscudo(pers){ const inv = pers && pers.inv; return !!(inv && inv.equip && inv.equip.shield && (inv.items || []).some(i => i.uid === inv.equip.shield)); }      /* [05/12/2026] skills do aCis com weaponsAllowed SHIELD (Shield Slam, Vengeance, Physical Mirror) */
-module.exports = { armaBase, armaTipo, armaduraTipo, temEscudo, nome: id => (baseDe(id) || { name: id }).name, recarrega: carrega, garante, pedido, abate, comprar, vender, usar, encantar, encArma, armazem, tiro, garanteArm, loja: () => LJ };
+module.exports = { armaBase, armaTipo, armaduraTipo, temEscudo, nome: id => (baseDe(id) || { name: id }).name, recarrega: carrega, garante, pedido, abate, comprar, vender, usar, encantar, encArma, armazem, tiro, flecha, garanteArm, loja: () => LJ };

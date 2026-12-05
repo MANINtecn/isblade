@@ -312,11 +312,17 @@
         ]
       },
       "unlock": 7,
-      "pronta": false,
-      "motivo": "NEGATE",
+      "suporte": {
+        "tipo": "negar",
+        "grupos": [
+          "poison"
+        ],
+        "alvo": "um",
+        "fx": "wh_cure_poison_ta"
+      },
       "fx": "conjura",
-      "cores": "aura",
-      "som": "au_mag",
+      "cores": "cura",
+      "som": "au_cura",
       "desc": "Cura envenenamento. Aqui: em breve (a mecanica ainda nao existe no jogo).",
       "fxl2": {
         "ca": [
@@ -569,10 +575,10 @@
       "name": "Curse: Poison",
       "pose": "e_s6",
       "cd": 12.0,
-      "dmg": 0,
+      "dmg": 240,
       "dur": 0.28,
       "range": 18.0,
-      "half": 0.3,
+      "half": 3.14,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -587,14 +593,49 @@
         "reuse": 12000.0,
         "minLvl": 7,
         "niveis": [
-          [7, 70]
+          [7, 240]
         ]
       },
       "unlock": 7,
-      "pronta": false,
-      "motivo": "POISON",
+      "niveis": [
+        [7, 240]
+      ],
+      "mira": true,
+      "mira_min": 3,
+      "mira_max": 18.0,
+      "raio": [
+        4.5
+      ],
+      "area": {
+        "delay": 0.6,
+        "raio": 4.5,
+        "ticks": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15,
+          18,
+          21,
+          24,
+          27
+        ],
+        "peso": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
       "fx": "conjura",
-      "cores": "aura",
+      "cores": "ventoverde",
       "som": "au_mag",
       "desc": "Maldicao venenosa instantanea. Aqui: em breve (a mecanica ainda nao existe no jogo).",
       "fxl2": {
@@ -869,7 +910,7 @@
       "dmg": 0,
       "dur": 0.28,
       "range": 18.0,
-      "half": 0.3,
+      "half": 0.6,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -885,13 +926,51 @@
         "minLvl": 14,
         "niveis": [
           [14, 80]
+        ],
+        "stNiveis": [
+          [
+            14,
+            {
+              "pAtk": [
+                "mul",
+                0.83
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 14,
-      "pronta": false,
-      "motivo": "DEBUFF",
+      "suporte": {
+        "tipo": "debuff",
+        "nome": "Curse: Weakness",
+        "raio": 18.0,
+        "dur": 15,
+        "st": {
+          "pAtk": [
+            "mul",
+            0.83
+          ],
+          "grupo": [
+            "set",
+            "pa_down"
+          ],
+          "ordem": [
+            "set",
+            1.0
+          ]
+        },
+        "um": true
+      },
       "fx": "conjura",
-      "cores": "aura",
+      "cores": "sombra",
       "som": "au_mag",
       "desc": "Maldicao instantanea que reduz o P. Atk do alvo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
     },
@@ -946,7 +1025,7 @@
       "name": "Disrupt Undead",
       "pose": "e_s6",
       "cd": 4.0,
-      "dmg": 0,
+      "dmg": 36,
       "dur": 0.28,
       "range": 12.0,
       "half": 0.3,
@@ -975,8 +1054,27 @@
         ]
       },
       "unlock": 20,
-      "pronta": false,
-      "motivo": "MDAM",
+      "niveis": [
+        [20, 19],
+        [20, 21],
+        [25, 24],
+        [25, 25],
+        [30, 28],
+        [30, 30],
+        [35, 33],
+        [35, 36]
+      ],
+      "proj": {
+        "speed": 120,
+        "width": 1.1,
+        "pierce": false,
+        "visual": "l2:|wh_disrupt_undead_ta|",
+        "escala": 1.1
+      },
+      "golpe": {
+        "e": "leve"
+      },
+      "so": "undead",
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
@@ -1014,14 +1112,72 @@
         "niveis": [
           [20, 0],
           [52, 0]
+        ],
+        "durBuff": 1200,
+        "stNiveis": [
+          [
+            20,
+            {
+              "breath": [
+                "mul",
+                5.0
+              ],
+              "grupo": [
+                "set",
+                "max_breath_up"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            52,
+            {
+              "breath": [
+                "mul",
+                7.0
+              ],
+              "grupo": [
+                "set",
+                "max_breath_up"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 20,
-      "pronta": false,
-      "motivo": "BUFF",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Kiss of Eva",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "breath": [
+            "mul",
+            7.0
+          ],
+          "grupo": [
+            "set",
+            "max_breath_up"
+          ],
+          "ordem": [
+            "set",
+            3.0
+          ]
+        }
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Aumenta por um tempo o folego (tempo debaixo da agua). Aqui: em breve (a mecanica ainda nao existe no jogo)."
     },
     {
@@ -1052,14 +1208,141 @@
           [52, 0],
           [60, 0],
           [68, 0]
+        ],
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            20,
+            {
+              "cancel": [
+                "add",
+                -18.0
+              ],
+              "grupo": [
+                "set",
+                "cancel_prob_down"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            30,
+            {
+              "cancel": [
+                "add",
+                -25.0
+              ],
+              "grupo": [
+                "set",
+                "cancel_prob_down"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            44,
+            {
+              "cancel": [
+                "add",
+                -36.0
+              ],
+              "grupo": [
+                "set",
+                "cancel_prob_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            52,
+            {
+              "cancel": [
+                "add",
+                -42.0
+              ],
+              "grupo": [
+                "set",
+                "cancel_prob_down"
+              ],
+              "ordem": [
+                "set",
+                4.0
+              ]
+            }
+          ],
+          [
+            60,
+            {
+              "cancel": [
+                "add",
+                -48.0
+              ],
+              "grupo": [
+                "set",
+                "cancel_prob_down"
+              ],
+              "ordem": [
+                "set",
+                5.0
+              ]
+            }
+          ],
+          [
+            68,
+            {
+              "cancel": [
+                "add",
+                -53.0
+              ],
+              "grupo": [
+                "set",
+                "cancel_prob_down"
+              ],
+              "ordem": [
+                "set",
+                6.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 20,
-      "pronta": false,
-      "motivo": "BUFF",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Concentration",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "cancel": [
+            "add",
+            -53.0
+          ],
+          "grupo": [
+            "set",
+            "cancel_prob_down"
+          ],
+          "ordem": [
+            "set",
+            6.0
+          ]
+        },
+        "fx": "su_concentration_ta"
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Diminui por um tempo a chance de a magia ser interrompida por dano. Aqui: em breve (a mecanica ainda nao existe no jogo).",
       "fxl2": {
         "ca": [
@@ -1095,14 +1378,90 @@
           [20, 0],
           [35, 0],
           [48, 0]
+        ],
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            20,
+            {
+              "mAtkSpd": [
+                "mul",
+                1.15
+              ],
+              "grupo": [
+                "set",
+                "casting_time_down"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            35,
+            {
+              "mAtkSpd": [
+                "mul",
+                1.23
+              ],
+              "grupo": [
+                "set",
+                "casting_time_down"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            48,
+            {
+              "mAtkSpd": [
+                "mul",
+                1.3
+              ],
+              "grupo": [
+                "set",
+                "casting_time_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 20,
-      "pronta": false,
-      "motivo": "BUFF",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Acumen",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "mAtkSpd": [
+            "mul",
+            1.3
+          ],
+          "grupo": [
+            "set",
+            "casting_time_down"
+          ],
+          "ordem": [
+            "set",
+            3.0
+          ]
+        },
+        "fx": "su_acumen_ta"
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Aumenta por um tempo a velocidade de conjuracao. Aqui: em breve (a mecanica ainda nao existe no jogo).",
       "fxl2": {
         "ca": [
@@ -1365,14 +1724,56 @@
         "minLvl": 25,
         "niveis": [
           [25, 0]
+        ],
+        "durBuff": 1200,
+        "stNiveis": [
+          [
+            25,
+            {
+              "holyPower": [
+                "add",
+                20.0
+              ],
+              "grupo": [
+                "set",
+                "holy_attack"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 25,
-      "pronta": false,
-      "motivo": "BUFF",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Holy Weapon",
+        "alvo": "grupo",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "holyPower": [
+            "add",
+            20.0
+          ],
+          "grupo": [
+            "set",
+            "holy_attack"
+          ],
+          "ordem": [
+            "set",
+            1.0
+          ]
+        },
+        "fx": "wh_holy_weapon_ta"
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Da um reforco sagrado ao ataque fisico por um tempo. Pode ser usado nos membros do grupo. Aqui: em breve (a mecanica ainda nao existe no jogo).",
       "fxl2": {
         "ca": [
@@ -1467,14 +1868,74 @@
           [25, 0],
           [44, 0],
           [52, 0]
+        ],
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            25,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "critical_prob_up"
+              ]
+            }
+          ],
+          [
+            44,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "critical_prob_up"
+              ]
+            }
+          ],
+          [
+            52,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "critical_prob_up"
+              ]
+            }
+          ]
         ]
       },
       "unlock": 25,
-      "pronta": false,
-      "motivo": "BUFF",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Focus",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "marca": [
+            "set",
+            1
+          ],
+          "grupo": [
+            "set",
+            "critical_prob_up"
+          ]
+        },
+        "fx": "su_focus_ta"
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Aumenta por um tempo a chance de critico. Aqui: em breve (a mecanica ainda nao existe no jogo).",
       "fxl2": {
         "ca": [
@@ -1489,7 +1950,7 @@
       "name": "Dryad Root",
       "pose": "e_s1",
       "cd": 8.0,
-      "dmg": 0,
+      "dmg": 5,
       "dur": 0.28,
       "range": 18.0,
       "half": 0.3,
@@ -1543,8 +2004,17 @@
         ]
       },
       "unlock": 25,
-      "pronta": false,
-      "motivo": "ROOT",
+      "proj": {
+        "speed": 120,
+        "width": 1.1,
+        "pierce": false,
+        "visual": "l2:|sp_dryad_root_ta|",
+        "escala": 1.1
+      },
+      "cc": {
+        "e": "prende",
+        "t": 2
+      },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
@@ -1583,14 +2053,73 @@
           [30, 0],
           [40, 0],
           [44, 0]
+        ],
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            30,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "armor_fire"
+              ]
+            }
+          ],
+          [
+            40,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "armor_fire"
+              ]
+            }
+          ],
+          [
+            44,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "armor_fire"
+              ]
+            }
+          ]
         ]
       },
       "unlock": 30,
-      "pronta": false,
-      "motivo": "BUFF",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Resist Fire",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "marca": [
+            "set",
+            1
+          ],
+          "grupo": [
+            "set",
+            "armor_fire"
+          ]
+        }
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Aumenta por um tempo a resistencia a ataques de fogo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
     },
     {
@@ -1618,14 +2147,90 @@
           [35, 0],
           [48, 0],
           [56, 0]
+        ],
+        "durBuff": 1200,
+        "stNiveis": [
+          [
+            35,
+            {
+              "regHp": [
+                "mul",
+                1.1
+              ],
+              "grupo": [
+                "set",
+                "hp_regen_up"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            48,
+            {
+              "regHp": [
+                "mul",
+                1.15
+              ],
+              "grupo": [
+                "set",
+                "hp_regen_up"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            56,
+            {
+              "regHp": [
+                "mul",
+                1.2
+              ],
+              "grupo": [
+                "set",
+                "hp_regen_up"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 35,
-      "pronta": false,
-      "motivo": "BUFF",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Regeneration",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "regHp": [
+            "mul",
+            1.2
+          ],
+          "grupo": [
+            "set",
+            "hp_regen_up"
+          ],
+          "ordem": [
+            "set",
+            3.0
+          ]
+        },
+        "fx": "wh_regeneration_ta"
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Aumenta por um tempo a recuperacao de HP. Aqui: em breve (a mecanica ainda nao existe no jogo).",
       "fxl2": {
         "ca": [
@@ -1828,7 +2433,7 @@
       "dmg": 0,
       "dur": 0.28,
       "range": 18.0,
-      "half": 0.3,
+      "half": 0.7,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -1847,11 +2452,15 @@
         ]
       },
       "unlock": 35,
-      "pronta": false,
-      "motivo": "AGGREMOVE",
+      "suporte": {
+        "tipo": "calma",
+        "um": true,
+        "tudo": false,
+        "raio": 18.0
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Acalma o alvo e diminui a vontade dele de atacar. Aqui: em breve (a mecanica ainda nao existe no jogo)."
     },
     {
@@ -1879,14 +2488,74 @@
           [40, 0],
           [48, 0],
           [56, 0]
+        ],
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            40,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "resist_bleeding"
+              ]
+            }
+          ],
+          [
+            48,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "resist_bleeding"
+              ]
+            }
+          ],
+          [
+            56,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "resist_bleeding"
+              ]
+            }
+          ]
         ]
       },
       "unlock": 40,
-      "pronta": false,
-      "motivo": "BUFF",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Invigor",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "marca": [
+            "set",
+            1
+          ],
+          "grupo": [
+            "set",
+            "resist_bleeding"
+          ]
+        },
+        "fx": "wh_mental_shield_ta"
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Invigor",
       "fxl2": {
         "ca": [
@@ -1924,11 +2593,12 @@
         ]
       },
       "unlock": 40,
-      "pronta": false,
-      "motivo": "RECALL",
+      "suporte": {
+        "tipo": "volta"
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Return"
     },
     {
@@ -1956,14 +2626,90 @@
           [40, 0],
           [48, 0],
           [56, 0]
+        ],
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            40,
+            {
+              "accCombat": [
+                "add",
+                2.0
+              ],
+              "grupo": [
+                "set",
+                "hit_up"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            48,
+            {
+              "accCombat": [
+                "add",
+                3.0
+              ],
+              "grupo": [
+                "set",
+                "hit_up"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            56,
+            {
+              "accCombat": [
+                "add",
+                4.0
+              ],
+              "grupo": [
+                "set",
+                "hit_up"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 40,
-      "pronta": false,
-      "motivo": "BUFF",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Guidance",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "accCombat": [
+            "add",
+            4.0
+          ],
+          "grupo": [
+            "set",
+            "hit_up"
+          ],
+          "ordem": [
+            "set",
+            3.0
+          ]
+        },
+        "fx": "su_guidance_ta"
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Guidance",
       "fxl2": {
         "ca": [
@@ -2118,14 +2864,89 @@
           [40, 0],
           [48, 0],
           [56, 0]
+        ],
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            40,
+            {
+              "rShld": [
+                "mul",
+                1.3
+              ],
+              "grupo": [
+                "set",
+                "shield_prob_up"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            48,
+            {
+              "rShld": [
+                "mul",
+                1.4
+              ],
+              "grupo": [
+                "set",
+                "shield_prob_up"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            56,
+            {
+              "rShld": [
+                "mul",
+                1.5
+              ],
+              "grupo": [
+                "set",
+                "shield_prob_up"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 40,
-      "pronta": false,
-      "motivo": "BUFF",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Bless Shield",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "rShld": [
+            "mul",
+            1.5
+          ],
+          "grupo": [
+            "set",
+            "shield_prob_up"
+          ],
+          "ordem": [
+            "set",
+            3.0
+          ]
+        }
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Bless Shield"
     },
     {
@@ -2257,14 +3078,141 @@
           [56, 0],
           [64, 0],
           [72, 0]
+        ],
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            44,
+            {
+              "maxHp": [
+                "mul",
+                1.1
+              ],
+              "grupo": [
+                "set",
+                "max_hp_up"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            48,
+            {
+              "maxHp": [
+                "mul",
+                1.15
+              ],
+              "grupo": [
+                "set",
+                "max_hp_up"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            52,
+            {
+              "maxHp": [
+                "mul",
+                1.2
+              ],
+              "grupo": [
+                "set",
+                "max_hp_up"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            56,
+            {
+              "maxHp": [
+                "mul",
+                1.25
+              ],
+              "grupo": [
+                "set",
+                "max_hp_up"
+              ],
+              "ordem": [
+                "set",
+                4.0
+              ]
+            }
+          ],
+          [
+            64,
+            {
+              "maxHp": [
+                "mul",
+                1.3
+              ],
+              "grupo": [
+                "set",
+                "max_hp_up"
+              ],
+              "ordem": [
+                "set",
+                5.0
+              ]
+            }
+          ],
+          [
+            72,
+            {
+              "maxHp": [
+                "mul",
+                1.35
+              ],
+              "grupo": [
+                "set",
+                "max_hp_up"
+              ],
+              "ordem": [
+                "set",
+                6.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 44,
-      "pronta": false,
-      "motivo": "BUFF",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Blessed Body",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "maxHp": [
+            "mul",
+            1.35
+          ],
+          "grupo": [
+            "set",
+            "max_hp_up"
+          ],
+          "ordem": [
+            "set",
+            6.0
+          ]
+        },
+        "fx": "wh_bless_the_body_ta"
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Blessed Body",
       "fxl2": {
         "ca": [
@@ -2303,14 +3251,141 @@
           [56, 0],
           [62, 0],
           [70, 0]
+        ],
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            44,
+            {
+              "maxMp": [
+                "mul",
+                1.1
+              ],
+              "grupo": [
+                "set",
+                "max_mp_up"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            48,
+            {
+              "maxMp": [
+                "mul",
+                1.15
+              ],
+              "grupo": [
+                "set",
+                "max_mp_up"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            52,
+            {
+              "maxMp": [
+                "mul",
+                1.2
+              ],
+              "grupo": [
+                "set",
+                "max_mp_up"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            56,
+            {
+              "maxMp": [
+                "mul",
+                1.25
+              ],
+              "grupo": [
+                "set",
+                "max_mp_up"
+              ],
+              "ordem": [
+                "set",
+                4.0
+              ]
+            }
+          ],
+          [
+            62,
+            {
+              "maxMp": [
+                "mul",
+                1.3
+              ],
+              "grupo": [
+                "set",
+                "max_mp_up"
+              ],
+              "ordem": [
+                "set",
+                5.0
+              ]
+            }
+          ],
+          [
+            70,
+            {
+              "maxMp": [
+                "mul",
+                1.35
+              ],
+              "grupo": [
+                "set",
+                "max_mp_up"
+              ],
+              "ordem": [
+                "set",
+                6.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 44,
-      "pronta": false,
-      "motivo": "BUFF",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Blessed Soul",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "maxMp": [
+            "mul",
+            1.35
+          ],
+          "grupo": [
+            "set",
+            "max_mp_up"
+          ],
+          "ordem": [
+            "set",
+            6.0
+          ]
+        },
+        "fx": "wh_bless_the_soul_ta"
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Blessed Soul",
       "fxl2": {
         "ca": [
@@ -2426,10 +3501,10 @@
       "name": "Word of Fear",
       "pose": "e_s1",
       "cd": 20.0,
-      "dmg": 0,
+      "dmg": 5,
       "dur": 0.28,
-      "range": 6,
-      "half": 0.3,
+      "range": 6.0,
+      "half": 3.14,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -2460,8 +3535,10 @@
         ]
       },
       "unlock": 44,
-      "pronta": false,
-      "motivo": "FEAR",
+      "cc": {
+        "e": "medo",
+        "t": 2
+      },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
@@ -2474,7 +3551,7 @@
       "dmg": 0,
       "dur": 0.28,
       "range": 18.0,
-      "half": 0.3,
+      "half": 0.6,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -2502,10 +3579,15 @@
         ]
       },
       "unlock": 56,
-      "pronta": false,
-      "motivo": "ERASE",
+      "suporte": {
+        "tipo": "apaga",
+        "chance": 100,
+        "raio": 18.0,
+        "dur": 30,
+        "fx": "it_scroll_of_escape_ta"
+      },
       "fx": "conjura",
-      "cores": "aura",
+      "cores": "cura",
       "som": "au_mag",
       "desc": "Erase",
       "fxl2": {
@@ -2524,7 +3606,7 @@
       "dmg": 0,
       "dur": 0.28,
       "range": 27.0,
-      "half": 0.3,
+      "half": 0.6,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -2552,10 +3634,14 @@
         ]
       },
       "unlock": 56,
-      "pronta": false,
-      "motivo": "MANADAM",
+      "suporte": {
+        "tipo": "mpdano",
+        "um": true,
+        "raio": 27.0,
+        "fx": "su_sleep_ta"
+      },
       "fx": "conjura",
-      "cores": "aura",
+      "cores": "sombra",
       "som": "au_mag",
       "desc": "Mana Burn",
       "fxl2": {
@@ -2592,14 +3678,73 @@
           [58, 0],
           [62, 0],
           [66, 0]
+        ],
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            58,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "armor_water"
+              ]
+            }
+          ],
+          [
+            62,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "armor_water"
+              ]
+            }
+          ],
+          [
+            66,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "armor_water"
+              ]
+            }
+          ]
         ]
       },
       "unlock": 58,
-      "pronta": false,
-      "motivo": "BUFF",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Resist Aqua",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "marca": [
+            "set",
+            1
+          ],
+          "grupo": [
+            "set",
+            "armor_water"
+          ]
+        }
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Aumenta por um tempo a resistencia a ataques de agua. Aqui: em breve (a mecanica ainda nao existe no jogo)."
     },
     {
@@ -2627,14 +3772,73 @@
           [58, 0],
           [62, 0],
           [66, 0]
+        ],
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            58,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "armor_wind"
+              ]
+            }
+          ],
+          [
+            62,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "armor_wind"
+              ]
+            }
+          ],
+          [
+            66,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "armor_wind"
+              ]
+            }
+          ]
         ]
       },
       "unlock": 58,
-      "pronta": false,
-      "motivo": "BUFF",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Resist Wind",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "marca": [
+            "set",
+            1
+          ],
+          "grupo": [
+            "set",
+            "armor_wind"
+          ]
+        }
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Resist Wind"
     },
     {
@@ -2900,14 +4104,73 @@
           [58, 0],
           [66, 0],
           [74, 0]
+        ],
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            58,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "armor_holy"
+              ]
+            }
+          ],
+          [
+            66,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "armor_holy"
+              ]
+            }
+          ],
+          [
+            74,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "armor_holy"
+              ]
+            }
+          ]
         ]
       },
       "unlock": 58,
-      "pronta": false,
-      "motivo": "BUFF",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Holy Resistance",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "marca": [
+            "set",
+            1
+          ],
+          "grupo": [
+            "set",
+            "armor_holy"
+          ]
+        }
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Holy Resistance"
     },
     {
@@ -2935,14 +4198,73 @@
           [58, 0],
           [66, 0],
           [74, 0]
+        ],
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            58,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "armor_unholy"
+              ]
+            }
+          ],
+          [
+            66,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "armor_unholy"
+              ]
+            }
+          ],
+          [
+            74,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "armor_unholy"
+              ]
+            }
+          ]
         ]
       },
       "unlock": 58,
-      "pronta": false,
-      "motivo": "BUFF",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Unholy Resistance",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "marca": [
+            "set",
+            1
+          ],
+          "grupo": [
+            "set",
+            "armor_unholy"
+          ]
+        }
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Unholy Resistance"
     },
     {
@@ -2970,14 +4292,74 @@
           [60, 0],
           [64, 0],
           [68, 0]
+        ],
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            60,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "resist_poison"
+              ]
+            }
+          ],
+          [
+            64,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "resist_poison"
+              ]
+            }
+          ],
+          [
+            68,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "resist_poison"
+              ]
+            }
+          ]
         ]
       },
       "unlock": 60,
-      "pronta": false,
-      "motivo": "BUFF",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Resist Poison",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "marca": [
+            "set",
+            1
+          ],
+          "grupo": [
+            "set",
+            "resist_poison"
+          ]
+        },
+        "fx": "wh_mental_shield_ta"
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Resist Poison",
       "fxl2": {
         "ca": [

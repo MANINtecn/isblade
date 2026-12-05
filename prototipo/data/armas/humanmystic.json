@@ -287,11 +287,17 @@
         ]
       },
       "unlock": 7,
-      "pronta": false,
-      "motivo": "NEGATE",
+      "suporte": {
+        "tipo": "negar",
+        "grupos": [
+          "poison"
+        ],
+        "alvo": "um",
+        "fx": "wh_cure_poison_ta"
+      },
       "fx": "conjura",
-      "cores": "aura",
-      "som": "au_mag",
+      "cores": "cura",
+      "som": "au_cura",
       "desc": "Cura envenenamento. Aqui: em breve (a mecanica ainda nao existe no jogo).",
       "fxl2": {
         "ca": [
@@ -472,10 +478,10 @@
       "name": "Curse: Poison",
       "pose": "e_s6",
       "cd": 12.0,
-      "dmg": 0,
+      "dmg": 240,
       "dur": 0.28,
       "range": 18.0,
-      "half": 0.3,
+      "half": 3.14,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -490,14 +496,49 @@
         "reuse": 12000.0,
         "minLvl": 7,
         "niveis": [
-          [7, 70]
+          [7, 240]
         ]
       },
       "unlock": 7,
-      "pronta": false,
-      "motivo": "POISON",
+      "niveis": [
+        [7, 240]
+      ],
+      "mira": true,
+      "mira_min": 3,
+      "mira_max": 18.0,
+      "raio": [
+        4.5
+      ],
+      "area": {
+        "delay": 0.6,
+        "raio": 4.5,
+        "ticks": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15,
+          18,
+          21,
+          24,
+          27
+        ],
+        "peso": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
       "fx": "conjura",
-      "cores": "aura",
+      "cores": "ventoverde",
       "som": "au_mag",
       "desc": "Maldicao venenosa instantanea. Aqui: em breve (a mecanica ainda nao existe no jogo).",
       "fxl2": {
@@ -724,7 +765,7 @@
       "dmg": 0,
       "dur": 0.28,
       "range": 18.0,
-      "half": 0.3,
+      "half": 0.6,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -740,13 +781,51 @@
         "minLvl": 14,
         "niveis": [
           [14, 80]
+        ],
+        "stNiveis": [
+          [
+            14,
+            {
+              "pAtk": [
+                "mul",
+                0.83
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 14,
-      "pronta": false,
-      "motivo": "DEBUFF",
+      "suporte": {
+        "tipo": "debuff",
+        "nome": "Curse: Weakness",
+        "raio": 18.0,
+        "dur": 15,
+        "st": {
+          "pAtk": [
+            "mul",
+            0.83
+          ],
+          "grupo": [
+            "set",
+            "pa_down"
+          ],
+          "ordem": [
+            "set",
+            1.0
+          ]
+        },
+        "um": true
+      },
       "fx": "conjura",
-      "cores": "aura",
+      "cores": "sombra",
       "som": "au_mag",
       "desc": "Maldicao instantanea que reduz o P. Atk do alvo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
     }

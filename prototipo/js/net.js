@@ -474,6 +474,9 @@ export const Net = (function(){
     else if(m.t === 'ss'){ if(ctx.ss) ctx.ss(m); }
     else if(m.t === 'cargas'){ if(ctx.cargas) ctx.cargas(m); }      /* [humanos 04/12] cargas da espada (Sonic Focus) */
     else if(m.t === 'skfalha'){ if(ctx.skfalha) ctx.skfalha(m); }
+    else if(m.t === 'pets'){ if(ctx.pets) ctx.pets(m); }      /* [pets 05/12/2026] servitors e cubics em volta */
+    else if(m.t === 'pet'){ if(ctx.pet) ctx.pet(m); }
+    else if(m.t === 'cubo'){ if(ctx.cubo) ctx.cubo(m); }
     else if(m.t === 'bfim'){ if(ctx.bfim) ctx.bfim(m); }      /* [buffs 05/12] Invocation saiu ao levar dano */
     else if(m.t === 'hpc' || m.t === 'refl'){ if(ctx.hpc) ctx.hpc(m); }      /* [05/12/2026] custo de vida da skill / dano devolvido */
     else if(m.t === 'en'){ e = remotos.get(m.v); if(e){ e.en = m.en | 0; brilho(e); } }

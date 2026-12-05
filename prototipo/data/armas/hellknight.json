@@ -218,7 +218,7 @@
       "name": "Power Shot",
       "pose": "e_s3",
       "cd": 25.0,
-      "dmg": 0,
+      "dmg": 187,
       "dur": 0.28,
       "range": 21.0,
       "half": 0.3,
@@ -251,11 +251,31 @@
         ]
       },
       "unlock": 5,
-      "pronta": false,
-      "motivo": "arco",
-      "fx": "conjura",
+      "niveis": [
+        [5, 65],
+        [5, 71],
+        [5, 78],
+        [10, 102],
+        [10, 112],
+        [10, 122],
+        [15, 158],
+        [15, 172],
+        [15, 187]
+      ],
+      "proj": {
+        "speed": 32,
+        "width": 0.7,
+        "pierce": false,
+        "visual": "flecha",
+        "escala": 1.1,
+        "flecha": true
+      },
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_golpe",
       "desc": "Uma rajada mortal disparada com arco. Over-hit possivel. Aqui: em breve (a mecanica ainda nao existe no jogo)."
     },
     {
@@ -1358,11 +1378,24 @@
         ]
       },
       "unlock": 40,
-      "pronta": false,
-      "motivo": "SUMMON",
+      "suporte": {
+        "tipo": "invoca",
+        "vida": 1200,
+        "npcs": [
+          [40, 14799],
+          [49, 14800],
+          [58, 14801],
+          [62, 14802],
+          [66, 14803],
+          [70, 14804],
+          [74, 14805]
+        ],
+        "corpo": false,
+        "raio": 12.0
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Invoca uma Dark Panther de ataques ageis. Gasta Crystals: C-Grade e 15% do XP ganho. Aqui: em breve (a mecanica ainda nao existe no jogo)."
     },
     {
@@ -1786,7 +1819,7 @@
         "fx": "ph_zero_g_ta"
       },
       "fx": "conjura",
-      "cores": "fogo",
+      "cores": "sombra",
       "som": "au_mag",
       "desc": "Hamstring",
       "fxl2": {
@@ -2102,7 +2135,6 @@
         "e": "medo",
         "t": 2
       },
-      "so": "angel",
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
@@ -2178,9 +2210,9 @@
         "um": true,
         "fx": "at_shield_slam_ta"
       },
-      "fx": "golpe",
-      "cores": "fogo",
-      "som": "au_golpe",
+      "fx": "conjura",
+      "cores": "sombra",
+      "som": "au_mag",
       "desc": "Shield Slam",
       "fxl2": {
         "ca": [
@@ -2401,9 +2433,9 @@
         "um": true,
         "cancela": 5
       },
-      "fx": "golpe",
-      "cores": "fogo",
-      "som": "au_golpe",
+      "fx": "conjura",
+      "cores": "sombra",
+      "som": "au_mag",
       "desc": "Touch of Death",
       "fxl2": {
         "ca": [

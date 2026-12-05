@@ -1,0 +1,89 @@
+[
+ {
+  "grupo": "pet",
+  "id": 14128,
+  "nome": "Kat the Cat",
+  "mesh": "LineageMonsters.cat_the_cat_m00",
+  "tex": [
+   "LineageMonstersTex.cat_the_cat_t00"
+  ]
+ },
+ {
+  "grupo": "pet",
+  "id": 14176,
+  "nome": "Mew the Cat",
+  "mesh": "LineageMonsters.cutie_cat_m00",
+  "tex": [
+   "LineageMonstersTex.cutie_cat_t00"
+  ]
+ },
+ {
+  "grupo": "pet",
+  "id": 14220,
+  "nome": "Kai the Cat",
+  "mesh": "LineageMonsters.silver_cat_m00",
+  "tex": [
+   "LineageMonstersTex.silver_cat_t00"
+  ]
+ },
+ {
+  "grupo": "pet",
+  "id": 14251,
+  "nome": "Feline Queen",
+  "mesh": "LineageMonsters2.queen_of_cat_m00",
+  "tex": [
+   "LineageMonstersTex2.queen_of_cat_t00",
+   "LineageMonstersTex2.queen_of_cat_t01"
+  ]
+ },
+ {
+  "grupo": "pet",
+  "id": 14836,
+  "nome": "Feline King",
+  "mesh": "LineageMonsters3.king_of_cat_m00",
+  "tex": [
+   "LineageMonstersTex3.king_of_cat_t00",
+   "LineageMonstersTex3.king_of_cat_t01"
+  ]
+ },
+ {
+  "grupo": "pet",
+  "id": 14007,
+  "nome": "Reanimated Man",
+  "mesh": "LineageMonsters.skeleton_m00",
+  "tex": [
+   "LineageMonstersTex.skeleton_t00",
+   "LineageMonstersTex.skeleton_t01"
+  ]
+ },
+ {
+  "grupo": "pet",
+  "id": 14043,
+  "nome": "Corrupted Man",
+  "mesh": "LineageMonsters.zombie_m00",
+  "tex": [
+   "LineageMonstersTex.zombie_t00",
+   "LineageMonstersTex.zombie_t01"
+  ]
+ },
+ {
+  "grupo": "pet",
+  "id": 14080,
+  "nome": "Cursed Man",
+  "mesh": "LineageMonsters.doll_master_m00",
+  "tex": [
+   "LineageMonstersTex.doll_master_t00",
+   "LineageMonstersTex.doll_master_t01"
+  ]
+ },
+ {
+  "grupo": "pet",
+  "id": 14805,
+  "nome": "Dark Panther",
+  "mesh": "LineageMonsters.dark_fencer_m00",
+  "tex": [
+   "LineageMonstersTex.dark_fencer_t00",
+   "LineageMonstersTex.dark_fencer_t01"
+  ]
+ }
+]
