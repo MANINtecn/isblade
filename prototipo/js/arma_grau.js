@@ -478,18 +478,20 @@
     return 'human_fighter';
   }
 
+  /* [arma-l2 05/12/2026] dono: "troca de espada e nao troca no boneco, so no inventario". A espada padrao da mao (twohanded_sword.glb) carrega
+     DEPOIS da arma do item: a lista _orig nascia vazia e a espada padrao aparecia por cima da arma equipada. Agora a mao esconde tudo o que
+     nao for a arma do item, inclusive o que chegar depois (evento childadded do three). */
   function filhoGrau(holder, attach, url){
-    if(!holder._orig){ holder._orig = holder.children.slice(); }
-    if(holder._grauUrl === url) return;
-    holder._grauUrl = url;
-    if(holder._grau){ holder.remove(holder._grau); holder._grau = null; }
-    if(!url){
-      holder._orig.forEach(function(c){ c.visible = false; });
-      return;
+    if(!holder._vigia){
+      holder._vigia = true;
+      holder.addEventListener('childadded', function(e){ if(!holder._criando && e.child !== holder._grau) e.child.visible = false; });
     }
-    holder._orig.forEach(function(c){ c.visible = false; });
-    var g = attach(holder, null, url, { isL2: true });
-    holder._grau = g;
+    if(holder._grauUrl !== url){
+      holder._grauUrl = url;
+      if(holder._grau){ holder.remove(holder._grau); holder._grau = null; }
+      if(url){ holder._criando = true; try{ holder._grau = attach(holder, null, url, { isL2: true }); } finally { holder._criando = false; } }
+    }
+    holder.children.forEach(function(c){ if(c !== holder._grau) c.visible = false; });
   }
 
   A.aplica = function(rig, base, attach, baseEscudo){
