@@ -48,7 +48,8 @@ window.DionNpcs = (function(){
      Aqui no padrao refinado (skill estilo-fx-refinado): coluna aditiva com raios finos subindo (sem cilindro macico), circulo de chao em anel fino + disco
      suave girando devagar, cristal lapidado com Optical Lens Flare no topo e poucas luzes subindo. Anima no onBeforeRender (so quando esta na tela).
      Cor por servico: GK azul, loja ouro, ferreiro brasa, armazem esmeralda, mestre lilas. */
-  var COR = { gk: 0x5fb8ff, loja: 0xffc94a, ferreiro: 0xff8a3a, armazem: 0x4fe0a0, mestre: 0xc49bff }, TX = null;
+  var DUO = { loja: 0xff9a3a };      /* [cor 05/12] dono: 'amarelo e feio, que tal azul com laranjado': loja = coluna azul com circulo, brilho e lens flare laranja */
+  var COR = { gk: 0x5fb8ff, loja: 0x3f9bff, ferreiro: 0xff8a3a, armazem: 0x4fe0a0, mestre: 0xc49bff }, TX = null;
   function tela(n, f, m){ var c = document.createElement('canvas'); c.width = n; c.height = m || n; f(c.getContext('2d'), n, m || n); var t = new THREE.CanvasTexture(c); return t; }
   function texturas(){
     if(TX) return TX;
@@ -69,18 +70,18 @@ window.DionNpcs = (function(){
         [[.86, 3, .95], [.62, 1.6, .6]].forEach(function(q){ g.strokeStyle = 'rgba(255,255,255,' + q[2] + ')'; g.lineWidth = q[1]; g.shadowColor = 'white'; g.shadowBlur = 10; g.beginPath(); g.arc(h, h, h * q[0], 0, 6.2832); g.stroke(); });
         for(var i = 0; i < 8; i++){ var a = i / 8 * 6.2832, x = h + Math.cos(a) * h * .86, y = h + Math.sin(a) * h * .86, r = g.createRadialGradient(x, y, 0, x, y, 9); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(x - 9, y - 9, 18, 18); } })
     };
-    TX.logo = new THREE.TextureLoader().load('icons/is-labs.png'); if('SRGBColorSpace' in THREE) TX.logo.colorSpace = THREE.SRGBColorSpace; else TX.logo.encoding = THREE.sRGBEncoding;
+    TX.logo = new THREE.TextureLoader().load('icons/is-labs-npc.png?v=1'); if('SRGBColorSpace' in THREE) TX.logo.colorSpace = THREE.SRGBColorSpace; else TX.logo.encoding = THREE.sRGBEncoding;
     TX.raios.wrapS = TX.raios.wrapT = THREE.RepeatWrapping; TX.raios.repeat.set(3, 1);
     return TX;
   }
   function aditivo(o){ return Object.assign({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }, o); }
   function marcador(o, papel, alt){
-    var cor = new THREE.Color(COR[papel]), T = texturas(), ph = Math.random() * 6.28, topo = new THREE.Group(), base = alt + .95, H = alt + 1.7;
-    /* [logo 05/12/2026] dono: "todo servidor usa a logo com efeito em cima da cabeca do NPC": logo da IS Labs (icons/is-labs.png, ja recortada, sem o fundo
+    var cor = new THREE.Color(COR[papel]), cor2 = new THREE.Color(DUO[papel] || COR[papel]), T = texturas(), ph = Math.random() * 6.28, topo = new THREE.Group(), base = alt + .95, H = alt + 1.7;
+    /* [logo 05/12/2026] dono: "todo servidor usa a logo com efeito em cima da cabeca do NPC": logo da IS Labs (icons/is-labs-npc.png: a is-labs.png sem a sombra preta esfumacada em volta, letras e partes pretas internas mantidas; sem o fundo
        preto e com as sombras pretas da propria logo) no lugar do cristal; atras dela o brilho e o lens flare na cor do servico */
     var logo = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.logo, transparent: true, depthWrite: false, alphaTest: .02 })); logo.scale.set(1.1, 1.1, 1); logo.renderOrder = 6;
-    var flare = new THREE.Sprite(new THREE.SpriteMaterial(aditivo({ map: T.flare, color: cor, opacity: .8 }))); flare.scale.set(1.9, 1.9, 1); flare.position.y = -.05; flare.renderOrder = 5;
-    var halo = new THREE.Sprite(new THREE.SpriteMaterial(aditivo({ map: T.glow, color: cor, opacity: .45 }))); halo.scale.set(1.25, 1.25, 1); halo.renderOrder = 5;
+    var flare = new THREE.Sprite(new THREE.SpriteMaterial(aditivo({ map: T.flare, color: cor2, opacity: .8 }))); flare.scale.set(1.9, 1.9, 1); flare.position.y = -.05; flare.renderOrder = 5;
+    var halo = new THREE.Sprite(new THREE.SpriteMaterial(aditivo({ map: T.glow, color: cor2, opacity: .45 }))); halo.scale.set(1.25, 1.25, 1); halo.renderOrder = 5;
     topo.add(halo, flare, logo); topo.position.y = base + .1; o.group.add(topo); var casca = logo;
     /* coluna de luz: cilindro aberto, raios finos que rolam para cima, multiplicados pelo degrade que some no alto (alphaMap) */
     var raios = T.raios.clone(); raios.needsUpdate = true; raios.wrapS = raios.wrapT = THREE.RepeatWrapping; raios.repeat.set(3, 1);
@@ -88,13 +89,13 @@ window.DionNpcs = (function(){
     var coluna = new THREE.Mesh(colGeo, new THREE.MeshBasicMaterial(aditivo({ map: raios, alphaMap: T.sobe, color: cor, opacity: .55, side: THREE.DoubleSide })));
     var veu = new THREE.Mesh(colGeo, new THREE.MeshBasicMaterial(aditivo({ map: T.sobe, color: cor, opacity: .16, side: THREE.DoubleSide }))); veu.scale.set(1.04, 1, 1.04);
     coluna.renderOrder = veu.renderOrder = 3; o.group.add(veu, coluna);
-    var chao = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.9), new THREE.MeshBasicMaterial(aditivo({ map: T.anel, color: cor, opacity: .75 })));
+    var chao = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.9), new THREE.MeshBasicMaterial(aditivo({ map: T.anel, color: cor2, opacity: .75 })));
     chao.rotation.x = -Math.PI / 2; chao.position.y = .05; chao.renderOrder = 2; o.group.add(chao);
     var brilho = new THREE.Mesh(new THREE.PlaneGeometry(3, 3), new THREE.MeshBasicMaterial(aditivo({ map: T.glow, color: cor, opacity: .22 })));
     brilho.rotation.x = -Math.PI / 2; brilho.position.y = .04; brilho.renderOrder = 2; o.group.add(brilho);
     var N = 14, pos = new Float32Array(N * 3), fase = []; for(var i = 0; i < N; i++) fase.push([Math.random() * 6.28, .3 + Math.random() * .38, Math.random()]);
     var geoP = new THREE.BufferGeometry(); geoP.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    var luzes = new THREE.Points(geoP, new THREE.PointsMaterial(aditivo({ map: T.glow, color: cor, size: .13, opacity: .85 }))); luzes.frustumCulled = false; o.group.add(luzes);
+    var luzes = new THREE.Points(geoP, new THREE.PointsMaterial(aditivo({ map: T.glow, color: cor2, size: .13, opacity: .85 }))); luzes.frustumCulled = false; o.group.add(luzes);
     casca.onBeforeRender = function(){
       var t = performance.now() / 1000;
       topo.position.y = base + .1 + Math.sin(t * 1.5 + ph) * .07;

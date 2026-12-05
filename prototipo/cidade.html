@@ -812,7 +812,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/status.js?v=35"></script>
 <script src="js/l2_teleport.js?v=2"></script>
 <script src="js/l2_npcs.js?v=14"></script>
-<script src="js/dion_npcs.js?v=9"></script>
+<script src="js/dion_npcs.js?v=10"></script>
 <script src="js/dion_objetos.js?v=3"></script>
 <script src="js/portoes_dion.js?v=1"></script>
 <script src="js/horizonte.js?v=3"></script>
@@ -17629,6 +17629,8 @@ function attachL2Item(rootOrBone, boneNameOrParent, glbUrl, options, callback){
 
 
           else if(c.material.envMapIntensity !== undefined) c.material.envMapIntensity = 1.2;
+          /* [armas-l2 05/12] o export do L2 marca todas as armas com metal 0,75; sem reflexo de ambiente a textura (madeira, couro) saia preta: cajados/varinhas pretos no lobby e no jogo */
+          if(c.material.metalness > .3){ c.material.metalness = .3; c.material.roughness = Math.max(c.material.roughness || 0, .5); }
 
 
 
