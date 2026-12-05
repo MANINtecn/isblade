@@ -34,6 +34,10 @@
     mult:[[.7,.7],[.7,.7],[1,1]],opac:1,fadeOut:1.122,tam:[6.5,6.5],esc:[[.03,1.6],[.07,2.1],[.12,2.3],[.21,2.37],[.6,2.4],[1,2.41]],
     spinIni:[.125,.125],anel:true};
   var SOUL=[GLOW,SPIRITS,IGNICAO,FLASH];
+  /* [ss-impacto 05/12/2026] dono: "quando o fighter/arqueiro acerta o padrao com soulshot, tem o efeito no alvo". No cliente o soulshot so tem
+     o efeito do atacante (it_soul_shot_d_ca); o impacto no alvo usa as MESMAS pecas do L2 (clarao, ignicao, faiscas) paradas no ponto do acerto. */
+  var IMPACTO=[FLASH,IGNICAO,GLOW];
+  var IMPACTO_MAG=[FLASH,IGNICAO,MC];
   var SPIRIT=[GLOW,
     Object.assign({},SPIRITS,{tamXYZ:[[.06,.06],[.12,.16],[.12,.16]]}),
     IGNICAO,MC,MC2];
@@ -60,7 +64,7 @@
   var SUBTEX={};
   function criar(o){
     o=o||{};var k=o.escala||.04,r=rngDe(o.seed||(Math.random()*1e9)),grupo=new THREE.Group(),parts=[];
-    var lista=(o.magia?SPIRIT:SOUL).filter(function(e){return !(o.semAneis&&e.anel);});
+    var lista=(o.lista||(o.magia?SPIRIT:SOUL)).filter(function(e){return !(o.semAneis&&e.anel);});
     lista.forEach(function(e){
       for(var i=0;i<e.n;i++){
         var tex=T[e.tex],obj,mat;
@@ -129,12 +133,26 @@
     if(o.escala==null){/* osso do rig L2 esta em unidades do L2: a escala de mundo dele = metros por unidade */
       try{osso.getWorldScale(_s);var k=_s.x;o.escala=(k>.004&&k<.2)?k:.04;}catch(_){o.escala=.04;}
     }
-    while(ATIVOS.length>=3){ATIVOS[0].fx.liberar();ATIVOS.shift();}/* ataque rapido: no maximo 3 ao mesmo tempo */
+    for(var _n=0,_i=0;_i<ATIVOS.length;_i++)if(ATIVOS[_i].osso)_n++;
+    while(_n>=3){var _j=ATIVOS.findIndex(function(q){return q.osso;});ATIVOS[_j].fx.liberar();ATIVOS.splice(_j,1);_n--;}/* ataque rapido: no maximo 3 na mao ao mesmo tempo (o impacto no alvo conta a parte) */
     var fx=criar(o);scene.add(fx.grupo);
     try{osso.getWorldPosition(_v);fx.grupo.position.copy(_v);}catch(_){}
     ATIVOS.push({fx:fx,osso:osso,t0:performance.now()});
     if(!laco){laco=true;requestAnimationFrame(passo);}
   }
-  window.SSL2={carregar:carregar,criar:criar,disparar:disparar,pronto:function(){return pronto;}};
+  /* impacto no alvo: parado no ponto do acerto (x,y,z do mundo), escala em metros por unidade do L2 */
+  var IMP=[];
+  function impacto(scene,x,y,z,o){
+    if(!scene||!window.THREE)return false;
+    if(!pronto){carregar();return false;}
+    o=o||{};
+    while(IMP.length>=4){IMP[0].fx.liberar();IMP.shift();}
+    var fx=criar({lista:o.magia?IMPACTO_MAG:IMPACTO,escala:o.escala||.055});scene.add(fx.grupo);fx.grupo.position.set(x,y,z);
+    var a={fx:fx,osso:null,t0:performance.now()};IMP.push(a);ATIVOS.push(a);
+    if(!laco){laco=true;requestAnimationFrame(passo);}
+    setTimeout(function(){var i=IMP.indexOf(a);if(i>=0)IMP.splice(i,1);},Math.ceil(fx.duracao*1000)+50);
+    return true;
+  }
+  window.SSL2={carregar:carregar,criar:criar,disparar:disparar,impacto:impacto,pronto:function(){return pronto;}};
   (function pre(n){if(window.THREE){try{carregar();}catch(_){}}else if(n<40)setTimeout(function(){pre(n+1);},500);})(0);/* pre-carrega (580 KB) assim que o THREE existir */
 })();
