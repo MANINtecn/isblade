@@ -1,0 +1,31 @@
+{
+"_nota": "Som de morte nativo de cada mob do L2 (npcgrp snd3 -> MonSound <prefixo>_death); arquivos em assets/audio/<nome>.wav. Gerado em 05/12/2026.",
+"morte": {
+"l2_cursed_seer": "m_weaver_death",
+"l2_delu_lizardman_special_agent": "v_lizard_scout_death",
+"l2_delu_lizardman_supplier": "v_lizard_death",
+"l2_dion_grizzly": "grizzly_Death",
+"l2_dire_wolf": "wolf_Death",
+"l2_dryad_elder": "mandragora_b_death",
+"l2_enku_orc_champion": "orc_champ_death",
+"l2_enku_orc_shaman": "orc_shaman_death",
+"l2_goblin_raider": "goblin_Death",
+"l2_gray_wolf": "wolf_Death",
+"l2_hobgoblin": "hobgoblin_Death",
+"l2_hook_spider": "g_spider_death",
+"l2_kaboo_orc_fighter_leader": "orc_fighter_Death",
+"l2_kaboo_orc_grunt": "orc_Death",
+"l2_kracha": "orc_fighter_Death",
+"l2_lirein_elder": "sylph_death",
+"l2_lizardmen_leader_hellion": "z_lizard_matriach_death",
+"l2_monster_eye_gazer": "monster_eye_Death",
+"l2_monster_eye_searcher": "monster_eye_Death",
+"l2_ol_mahum_ranger": "ol_mahum_arc_death",
+"l2_roughly_hewn_rock_golem": "stone_golem_Death",
+"l2_spore_fungus": "walking_fungus_Death",
+"l2_tumran_bugbear": "bugbear_Death",
+"l2_watchman_of_the_plains": "m_weaver_death",
+"l2_young_red_keltir": "fox_Death",
+"l2_zombie_lord_farakelsus": "zombie_Death"
+}
+}
