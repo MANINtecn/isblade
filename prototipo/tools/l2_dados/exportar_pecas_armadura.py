@@ -10,7 +10,7 @@ CLI = r"C:\TECX SOFTHOUSE\L2 IKARUS INTERCROW\L2 IKARUS PVP 300x\Cliente Interlu
 UMODEL = r"C:\TECX SOFTHOUSE\L2 IKARUS INTERCROW\ferramentas para l2\umodel_materials.exe"
 BLENDER = r"C:\Program Files\Blender Foundation\Blender 5.1\blender.exe"
 TMP = os.path.join(os.environ.get('TEMP', '.'), 'l2_arm_tex'); MESH = os.path.join(os.environ.get('TEMP', '.'), 'l2_arm_mesh'); SAIDA = os.path.join(PROTO, 'assets', 'armaduras', 'l2')
-RACA = {'MFighter': 'human_fighter', 'FFighter': 'human_fighter_female', 'MMagic': 'magic_m', 'FMagic': 'magic_f', 'MElf': 'elf_m', 'FElf': 'elf_f'}      # Dark Elf fora: no DarkElf.ukx deste cliente so os corpos (m011) tem geometria; as pecas m001-m010 dao 'no indices' (o jogo segue com o modelo de set por grau)
+RACA = {'MFighter': 'human_fighter', 'FFighter': 'human_fighter_female', 'MMagic': 'magic_m', 'FMagic': 'magic_f', 'MElf': 'elf_m', 'FElf': 'elf_f', 'MDarkElf': 'darkelf_m', 'FDarkElf': 'darkelf_f'}      # Dark Elf: o umodel so le o corpo (m011); as pecas m000-m010 saem do leitor proprio ukx_skeletal.py (06/12)
 SLOTS = ('chest', 'legs', 'gloves', 'boots')
 for r in RACA:
     if not glob.glob(os.path.join(TMP, r.lower(), 'Shader', '*.props.txt')) and not glob.glob(os.path.join(TMP, r, 'Shader', '*.props.txt')):
@@ -29,11 +29,21 @@ def textura(pkg, shader):
         f = os.path.join(d, 'Texture', nome + '.png')
         if os.path.exists(f): return f
 def malha(pkg, nome):
+    if pkg == 'DarkElf': return malha_darkelf(nome)
     f = glob.glob(os.path.join(MESH, '**', nome + '.psk'), recursive=True)
     if not f:
         subprocess.run([UMODEL, '-path=' + CLI, '-export', '-psk', '-obj=' + nome, pkg + '.ukx', '-out=' + MESH], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         f = glob.glob(os.path.join(MESH, '**', nome + '.psk'), recursive=True)
     return f[0] if f else None
+_DE = None
+def malha_darkelf(nome):      # DarkElf.ukx: decifra a malha com o leitor proprio e grava o .psk (o umodel da 'bad LOD#0 mesh')
+    global _DE
+    f = os.path.join(MESH, 'DarkElf', nome + '.psk')
+    if os.path.exists(f): return f
+    sys.path.insert(0, AQUI); import ukx_skeletal as U
+    if _DE is None: _DE = U.Pacote(os.path.join(CLI, 'animations', 'DarkElf.ukx'))
+    if not _DE.bytes_de(nome): return None
+    os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'wb').write(U.psk(_DE, nome)); return f
 M = {x['id']: x for x in json.load(open(os.path.join(AQUI, 'mapa_itens_foco.json'), encoding='utf8'))['itens']}
 J = json.load(open(os.path.join(PROTO, 'data', 'itens.json'), encoding='utf8'))
 man, ja, falta = [], {}, []
@@ -56,11 +66,5 @@ print('pecas a converter', len(man), '| sem malha ou textura', len(falta), falta
 mf = os.path.join(MESH, 'manifesto.json'); os.makedirs(MESH, exist_ok=True); json.dump(man, open(mf, 'w', encoding='utf8'))
 r = subprocess.run([BLENDER, '-b', '--python', os.path.join(AQUI, 'blender_psk_glb.py'), '--', mf, SAIDA], capture_output=True, text=True)
 print([l for l in r.stdout.splitlines() if 'GLB_FEITOS' in l or 'ERRO' in l][:6])
-# Dark Elf: o DarkElf.ukx (identico ao do cliente original) tem as malhas de armadura que o umodel nao consegue ler; ate decifrar o formato, usa as pecas do ELFO (mesmo esqueleto), como o projeto ja fazia nos sets antigos (montar_sets.py FONTE)
-for b in J['bases']:
-    v = b.get('vest')
-    if v:
-        for de, para in (('elf_m', 'darkelf_m'), ('elf_f', 'darkelf_f')):
-            if de in v: v[para] = v[de]
 txt = json.dumps(J, ensure_ascii=False, indent=1); open(os.path.join(PROTO, 'data', 'itens.json'), 'w', encoding='utf8', newline='\n').write(txt + '\n')
 print('itens com peca vestida:', sum(1 for b in J['bases'] if b.get('vest')))
