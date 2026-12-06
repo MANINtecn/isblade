@@ -31,5 +31,5 @@ if(Test-Path $caddy){ & schtasks /Create /TN 'IS_Caddy' /TR ('"' + $caddy + '" r
 foreach($n in 'IS_Servidor', 'IS_Caddy'){ try { $t = Get-ScheduledTask -TaskName $n -ErrorAction Stop; $t.Settings.ExecutionTimeLimit = 'PT0S'; Set-ScheduledTask -InputObject $t | Out-Null; Write-Host ('sem limite de tempo: ' + $n) } catch { Write-Host ('(nao consegui tirar o limite de ' + $n + ': ' + $_.Exception.Message + ')') -ForegroundColor Yellow } }
 Write-Host ''
 Write-Host 'Pronto. Para ligar agora sem reiniciar a VPS:  schtasks /Run /TN IS_Servidor   (e IS_Caddy)' -ForegroundColor Green
-Write-Host 'Conferir: http://localhost:3000/status   e, com DNS+Caddy,  https://play.isblade.tecx.pro/status'
+Write-Host 'Conferir: http://localhost:3100/status   e, com DNS+Caddy,  https://play.isblade.tecx.pro/status'
 Write-Host ('Logs: ' + (Join-Path $dir 'servidor.log') + '  e  ' + (Join-Path $dir 'sync.log'))
