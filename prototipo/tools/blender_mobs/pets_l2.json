@@ -85,5 +85,52 @@
    "LineageMonstersTex.dark_fencer_t00",
    "LineageMonstersTex.dark_fencer_t01"
   ]
+ },
+ {
+  "grupo": "pet",
+  "id": 14295,
+  "nome": "Boxer the Unicorn",
+  "mesh": "LineageMonsters.unicorn_boxer_m00",
+  "tex": [
+   "LineageMonstersTex.unicorn_boxer_t00"
+  ]
+ },
+ {
+  "grupo": "pet",
+  "id": 14343,
+  "nome": "Mirage the Unicorn",
+  "mesh": "LineageMonsters.unicorn_mirage_m00",
+  "tex": [
+   "LineageMonstersTex.unicorn_mirage_t00"
+  ]
+ },
+ {
+  "grupo": "pet",
+  "id": 14391,
+  "nome": "Merrow the Unicorn",
+  "mesh": "LineageMonsters.blue_eye_m00",
+  "tex": [
+   "LineageMonstersTex.blue_eye_t00"
+  ]
+ },
+ {
+  "grupo": "pet",
+  "id": 14435,
+  "nome": "Unicorn Seraphim",
+  "mesh": "LineageMonsters2.angelic_unicorn_m00",
+  "tex": [
+   "LineageMonstersTex2.angelic_unicorn_t00",
+   "LineageMonstersTex2.angelic_unicorn_t01"
+  ]
+ },
+ {
+  "grupo": "pet",
+  "id": 14837,
+  "nome": "Magnus the Unicorn",
+  "mesh": "LineageMonsters3.unicorn_magnus_m00",
+  "tex": [
+   "LineageMonstersTex3.unicorn_magnus_t00",
+   "LineageMonstersTex3.unicorn_magnus_t01"
+  ]
  }
 ]

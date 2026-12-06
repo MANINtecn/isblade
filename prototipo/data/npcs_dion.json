@@ -141,7 +141,11 @@
     "darkavenger",
     "treasurehunter",
     "hawkeye",
-    "templeknight"
+    "templeknight",
+    "elvenscout",
+    "swordsinger",
+    "plainswalker",
+    "silverranger"
    ],
    "modelo": "npc_a_fighterguild_master_Mhuman",
    "alt": 2.3,
@@ -207,7 +211,10 @@
     "elemental",
     "bishop",
     "prophet",
-    "spellsinger"
+    "spellsinger",
+    "elvenoracle",
+    "elementalsummoner",
+    "elvenelder"
    ],
    "modelo": "npc_a_sanctuary_master_MHuman",
    "alt": 2.25,

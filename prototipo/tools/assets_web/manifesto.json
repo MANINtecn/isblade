@@ -8011,6 +8011,18 @@
    "para": 388920,
    "k": 1
   },
+  "assets/mobs/modelos/l2_angelic_unicorn.glb": {
+   "h": "4c8aad7171",
+   "de": 980772,
+   "para": 438976,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_blue_eye.glb": {
+   "h": "21f5013831",
+   "de": 803680,
+   "para": 353484,
+   "k": 1
+  },
   "assets/mobs/modelos/l2_bugbear.glb": {
    "h": "acdd102390",
    "de": 1115796,
@@ -8165,6 +8177,24 @@
    "h": "a212451a49",
    "de": 813288,
    "para": 428828,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_unicorn_boxer.glb": {
+   "h": "1e5a4ee7e5",
+   "de": 834440,
+   "para": 332428,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_unicorn_magnus.glb": {
+   "h": "526e2948ee",
+   "de": 960696,
+   "para": 419516,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_unicorn_mirage.glb": {
+   "h": "c899bbea38",
+   "de": 850244,
+   "para": 372648,
    "k": 1
   },
   "assets/mobs/modelos/l2_virud_lizardman.glb": {

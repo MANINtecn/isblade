@@ -1,7 +1,7 @@
 {
   "id": "elvenmystic",
   "name": "Elven Mystic",
-  "_nota": "Elven Mystic do L2 (classe teste ate o Nv 40, dono 28/11/2026). Gerado por tools/classes_l2/montar_magos.py com os numeros do aCis (Elven Mystic). Classe base elfa de magia (Nv 1-19). No Nv 20: Elven Wizard.",
+  "_nota": "Elven Mystic do L2 (classe teste ate o Nv 40, dono 28/11/2026). Gerado por tools/classes_l2/montar_magos.py com os numeros do aCis (Elven Mystic). Classe base elfa de magia (Nv 1-19). No Nv 20: Elven Wizard ou Elven Oracle.",
   "mastery": {
     "xpHit": 1,
     "xpSkill": 2,
@@ -53,7 +53,7 @@
         [14, 21]
       ],
       "reuse": 6000.0,
-      "hitTime": 4000
+      "hitTime": 4000.0
     },
     "niveis": {
       "sweep": {
@@ -288,11 +288,17 @@
         ]
       },
       "unlock": 7,
-      "pronta": false,
-      "motivo": "NEGATE",
+      "suporte": {
+        "tipo": "negar",
+        "grupos": [
+          "poison"
+        ],
+        "alvo": "um",
+        "fx": "wh_cure_poison_ta"
+      },
       "fx": "conjura",
-      "cores": "aura",
-      "som": "au_mag",
+      "cores": "cura",
+      "som": "au_cura",
       "desc": "Cura envenenamento. Aqui: em breve (a mecanica ainda nao existe no jogo).",
       "fxl2": {
         "ca": [
@@ -637,7 +643,7 @@
       "dmg": 0,
       "dur": 0.28,
       "range": 18.0,
-      "half": 0.3,
+      "half": 0.6,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -653,13 +659,51 @@
         "minLvl": 14,
         "niveis": [
           [14, 80]
+        ],
+        "stNiveis": [
+          [
+            14,
+            {
+              "pAtk": [
+                "mul",
+                0.83
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 14,
-      "pronta": false,
-      "motivo": "DEBUFF",
+      "suporte": {
+        "tipo": "debuff",
+        "nome": "Curse: Weakness",
+        "raio": 18.0,
+        "dur": 15,
+        "st": {
+          "pAtk": [
+            "mul",
+            0.83
+          ],
+          "grupo": [
+            "set",
+            "pa_down"
+          ],
+          "ordem": [
+            "set",
+            1.0
+          ]
+        },
+        "um": true
+      },
       "fx": "conjura",
-      "cores": "aura",
+      "cores": "sombra",
       "som": "au_mag",
       "desc": "Maldicao instantanea que reduz o P. Atk do alvo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
     },
@@ -670,7 +714,7 @@
       "dmg": 0,
       "dur": 0.28,
       "range": 18.0,
-      "half": 0.3,
+      "half": 0.6,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -686,13 +730,52 @@
         "minLvl": 14,
         "niveis": [
           [14, 80]
+        ],
+        "stNiveis": [
+          [
+            14,
+            {
+              "pAtkSpd": [
+                "mul",
+                0.83
+              ],
+              "grupo": [
+                "set",
+                "attack_time_up"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 14,
-      "pronta": false,
-      "motivo": "DEBUFF",
+      "suporte": {
+        "tipo": "debuff",
+        "nome": "Wind Shackle",
+        "raio": 18.0,
+        "dur": 15,
+        "st": {
+          "pAtkSpd": [
+            "mul",
+            0.83
+          ],
+          "grupo": [
+            "set",
+            "attack_time_up"
+          ],
+          "ordem": [
+            "set",
+            1.0
+          ]
+        },
+        "um": true,
+        "fx": "m_u009_c"
+      },
       "fx": "conjura",
-      "cores": "aura",
+      "cores": "sombra",
       "som": "au_mag",
       "desc": "O espirito do vento ataca e reduz a velocidade de ataque do alvo. Aqui: em breve (a mecanica ainda nao existe no jogo).",
       "fxl2": {

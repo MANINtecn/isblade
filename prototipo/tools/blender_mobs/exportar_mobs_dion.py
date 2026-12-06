@@ -13,9 +13,11 @@ TMP = os.path.join(os.environ.get('TEMP', '.'), 'l2mobdion'); SAIDA = os.path.jo
 TAB = json.load(open(os.path.join(os.path.dirname(__file__), os.environ.get('MOBS_TAB') or 'dion_l2_mobs.json'), encoding='utf8'))      # MOBS_TAB=pets_l2.json: invocacoes (servitors) do L2
 MAX_TRIS = {'chefe': 6000}
 
+ANIM_FIXA = {'blue_eye_m00': 'Unicorn_anim'}      # [elfos 05/12] Merrow the Unicorn: a malha blue_eye usa a animacao generica do unicornio
 def candidatos_anim(base):
     """o L2 nomeia a animacao pela malha (grizzly_m00 -> grizzly_anim), mas varia (_a_, sem _m00, etc.)"""
     b = base.replace('_m00', '')
+    if base in ANIM_FIXA: return [ANIM_FIXA[base]]
     return [b + '_anim', b.rsplit('_', 1)[0] + '_anim' if '_' in b else b + '_anim', b + '_Anim', b.capitalize() + '_animation', b + '_animation']   # ex.: goblin_m00 -> Goblin_animation
 
 malhas = {}
@@ -49,6 +51,7 @@ for mesh in quais:
         nm = t.split('.', 1)[1].lower(); q = pngs.get(nm) or pngs.get(nm + '_ori') or pngs.get((shaders.get(nm) or (None,))[0])      # o pacote as vezes guarda a textura como <nome>_ori; shader -> Diffuse
         if q:
             shutil.copy(q, os.path.join(d, 'material_%d.png' % k))
+            if not os.path.exists(os.path.join(d, nm + '.png')): shutil.copy(q, os.path.join(d, nm + '.png'))      # [elfos 05/12] material com o nome do shader (angelic_unicorn_t00 -> textura angelic_mirage): sem isto o montador apagava as faces
             for mt_ in shaders:                                       # o material da malha tem nome de outro shader (monster_eye_t00_02): usa a textura que o npcgrp manda
                 if mt_ != nm and mt_.rsplit('_', 1)[0] == nm: shutil.copy(q, os.path.join(d, mt_ + '.png'))      # o montador procura a textura pelo nome do material
     psk = os.path.join(d, pk, 'SkeletalMesh', mesh + '.psk')

@@ -200,6 +200,9 @@ def skill(A, sid, nome_pose, kind, extra):
         tb = sk['tab'].get('HPget') or ['0']; tabela = [[niv[l], int(float(tb[min(l, len(tb)) - 1]))] for l in sorted(niv)]
         s['suporte'] = {'tipo': 'corpo', 'raio': round((cr or 400) * K, 1)}; s['l2']['curaNiveis'] = tabela; s['range'] = s['suporte']['raio']
     elif kind == 'cpcura': s['suporte'] = {'tipo': 'cpcura', 'cp': int(float(sk['set'].get('power', 0)))}      # Braveheart: devolve CP (COMBATPOINTHEAL)
+    elif kind == 'recarga':      # [elfos 05/12] MANARECHARGE do aCis (ManaHeal): MP = poder do nivel x RECHARGE_MP_RATE de quem recebe; Recharge = aliado da mira (nao em si), Mass Recharge = grupo no raio
+        s['l2']['mpNiveis'] = tabela; grupo = sk['set'].get('target') == 'TARGET_PARTY'
+        s['suporte'] = {'tipo': 'recarga', 'alvo': 'grupo' if grupo else 'um', 'raio': round(((rr if grupo else cr) or 400) * K, 1)}; s['range'] = s['suporte']['raio']
     elif kind == 'forca':      # Battle Force: o Duelist da forca a um membro do grupo (efeito 5104 do aCis: P.Atk x1,10 por 15 s, sobe ate 3)
         e = SK[int(sk['set']['triggeredId'])]; s['suporte'] = {'tipo': 'forca', 'nome': e['nome'], 'st': stats_buff(e, 1), 'dur': 15, 'max': 3, 'raio': round((cr or 400) * K, 1)}; s['range'] = s['suporte']['raio']
     elif kind == 'simbolo':      # Symbols do 3o: marca no chao por 2 min; a cada 5 s quem e do grupo dentro do raio ganha o efeito (Signet do aCis)
@@ -329,6 +332,7 @@ def auto(sid):
     if tp == 'DRAIN' and alvo == 'TARGET_CORPSE_MOB': return 'corpo', {'fx': 'conjura', 'cores': 'sangue', 'som': 'au_dreno', 'desc': desc}
     if tp == 'POISON' and alvo == 'TARGET_AREA_CORPSE_MOB': return 'area', {'ticks': [i * 3 for i in range(10)], 'cores': 'ventoverde', 'som': 'au_mag', 'desc': desc}      # Corpse Plague: nuvem de veneno 10 x a cada 3 s no ponto mirado
     if tp == 'COMBATPOINTHEAL': return 'cpcura', {'fx': 'conjura', 'cores': 'aura', 'som': 'au_buff', 'desc': desc}
+    if tp == 'MANARECHARGE' and alvo in ('TARGET_ONE', 'TARGET_PARTY'): return 'recarga', {'fx': 'conjura', 'cores': 'aura', 'som': 'au_cura', 'desc': desc}      # [elfos 05/12] Recharge / Mass Recharge: devolve MP ao aliado (nunca a si, como no L2) ou ao grupo
     if tp == 'FUSION': return 'forca', {'fx': 'conjura', 'cores': 'aura', 'som': 'au_buff', 'desc': desc}
     if tp == 'SIGNET': return 'simbolo', {'fx': 'conjura', 'cores': 'aura', 'som': 'au_buff', 'desc': desc}
     if tp == 'BUFF' and st.get('maxCharges') and 'Buff' not in sk['corpo']: return 'carga', {'fx': 'conjura', 'cores': 'aura', 'som': 'au_buff', 'desc': desc}
@@ -401,6 +405,9 @@ def auto_antigo(sid, sk, st, tp, alvo, cr, voa, desc, trava):      # regras de a
 
 HUMANOS = {'humanfighter', 'humanmystic', 'knight', 'warrior', 'rogue', 'humanwizard', 'cleric', 'bishop', 'paladin', 'darkavenger', 'gladiator', 'warlord', 'treasurehunter', 'hawkeye',
            'necromancer', 'warlock', 'prophet', 'duelist', 'dreadnought', 'phoenixknight', 'hellknight', 'adventurer', 'sagittarius', 'archmage', 'soultaker', 'arcanalord', 'cardinal', 'hierophant', 'elemental'}
+ELFOS = {'elvenfighter', 'elvenmystic', 'elfknight', 'elvenscout', 'elvenwizard', 'elvenoracle', 'templeknight', 'swordsinger', 'plainswalker', 'silverranger', 'spellsinger', 'elementalsummoner',
+         'elvenelder', 'evastemplar', 'swordmuse', 'windrider', 'moonlightsentinel', 'mysticmuse', 'elementalmaster', 'evassaint'}      # [elfos 05/12/2026] dono: 'deixar os elfos 100%' -> mesmas regras dos humanos fechados
+HUMANOS |= ELFOS
 def classe(cid, nome, arq, ramo, basico, kit, desc_classe, lista_sons, real=False, completar=False, cap=None):
     MODO['h'] = cid in HUMANOS
     A = arvore(arq, ramo, cap)
@@ -436,7 +443,7 @@ classe('spellsinger', 'Spellsinger', 'elvenMystic', ['Elven Mystic', 'Elven Wiza
    (1265, 'proj', {'visual': 'sol', 'speed': 14, 'width': 1.5, 'escala': 1.2, 'css': '#ffd060', 'golpe': {'e': 'medio'}, 'cores': 'sol', 'som': 'sg7', 'desc': 'Sol em miniatura na mira (ate 27 m): dano alto, recarga longa.'})],
   'Elemento: agua.',
   [('sg_b', 'power_shot_cast', 'power_shot_shot', None), ('sg1', 'hydro_blast_cast', 'hydro_blast_shot', None), ('sg2', 'ice_dagger_cast', 'ice_dagger_explosion', None),
-   ('sg3', 'aqua_swirl_cast', 'aqua_swirl_explosion', None), ('sg5', 'flame_strike_cast', None, 'flame_strike_explotion'), ('sg7', 'light_burst_cast', 'light_burst_shot', None)])
+   ('sg3', 'aqua_swirl_cast', 'aqua_swirl_explosion', None), ('sg5', 'flame_strike_cast', None, 'flame_strike_explotion'), ('sg7', 'light_burst_cast', 'light_burst_shot', None)], cap=75)
 
 classe('spellhowler', 'Spellhowler', 'darkMystic', ['Dark Mystic', 'Dark Wizard', 'Spellhowler'],
   {'id': 1177, 'visual': 'wind', 'css': '#a8d4ff', 'som': 'sh_b'},
@@ -510,7 +517,7 @@ classe('templeknight', 'Temple Knight', 'elvenFighter', ['Elf Fighter', 'Elf Kni
   [AGR, HATE, (58, 'cura', {'fx': 'conjura', 'cores': 'cura', 'css': '#9dff9a', 'som': 'bp1', 'desc': 'Elemental Heal: cura voce.'}),
    (91, 'buff', {'fx': 'conjura', 'cores': 'cura', 'css': '#a8d8ff', 'som': 'tk_wc', 'desc': 'Defense Aura: mais defesa em voce.'}), (77, 'buff', {'fx': 'conjura', 'cores': 'fogo', 'css': '#ffb08a', 'som': 'tk_wc', 'desc': 'Attack Aura: mais ataque em voce.'}),
    (123, 'buff', {'fx': 'conjura', 'cores': 'aura', 'css': '#c9a6ff', 'som': 'tk_wc', 'desc': 'Spirit Barrier: mais defesa magica em voce.'}), UD],
-  'Tank elfo: segura o aggro, se cura e se protege.', SONS_TANK)
+  "Tank elfo: segura o aggro, se cura e se protege. No Nv 76: Eva's Templar.", SONS_TANK, cap=75)
 classe('shillienknight', 'Shillien Knight', 'darkFighter', ['Dark Fighter', 'Palus Knight', 'Shillien Knight'], None,
   [(223, 'melee', {'fx': 'golpe', 'css': '#d08aff', 'golpe': {'e': 'leve'}, 'som': 'fg1', 'desc': 'Sting: golpe certeiro a frente.'}),
    (105, 'proj', {'visual': 'gelo', 'speed': 17, 'css': '#b4e6ff', 'golpe': {'e': 'leve'}, 'cores': 'gelo', 'som': 'tk_fz', 'desc': 'Freezing Strike: golpe de gelo na mira (ate 18 m).'}),
@@ -523,17 +530,17 @@ classe('shillienknight', 'Shillien Knight', 'darkFighter', ['Dark Fighter', 'Pal
 WS = {'id': 1177, 'visual': 'wind', 'css': '#e8ffe0', 'som': 'bp_b'}; SOM_WS = [('bp_b', 'wind_strike_cast', 'wind_strike_explotion', None)]
 for cid, nome, arq, ramo, mago, desc_c in [
     ('humanfighter', 'Human Fighter', 'humanFighter', ['Human Fighter'], False, 'Classe base humana de luta (Nv 1-19). No Nv 20: Warrior, Knight ou Rogue.'),
-    ('elvenfighter', 'Elven Fighter', 'elvenFighter', ['Elf Fighter'], False, 'Classe base elfa de luta (Nv 1-19). No Nv 20: Elf Knight.'),
+    ('elvenfighter', 'Elven Fighter', 'elvenFighter', ['Elf Fighter'], False, 'Classe base elfa de luta (Nv 1-19). No Nv 20: Elven Knight ou Elven Scout.'),
     ('darkfighter', 'Dark Fighter', 'darkFighter', ['Dark Fighter'], False, 'Classe base dark elf de luta (Nv 1-19). No Nv 20: Palus Knight.'),
     ('humanmystic', 'Human Mystic', 'humanMystic', ['Human Mystic'], True, 'Classe base humana de magia (Nv 1-19). No Nv 20: Human Wizard ou Cleric.'),
-    ('elvenmystic', 'Elven Mystic', 'elvenMystic', ['Elven Mystic'], True, 'Classe base elfa de magia (Nv 1-19). No Nv 20: Elven Wizard.'),
+    ('elvenmystic', 'Elven Mystic', 'elvenMystic', ['Elven Mystic'], True, 'Classe base elfa de magia (Nv 1-19). No Nv 20: Elven Wizard ou Elven Oracle.'),
     ('darkmystic', 'Dark Mystic', 'darkMystic', ['Dark Mystic'], True, 'Classe base dark elf de magia (Nv 1-19). No Nv 20: Dark Wizard.'),
     ('knight', 'Knight', 'humanFighter', ['Human Fighter', 'Knight'], False, '1a profissao (Nv 20-39). No Nv 40: Paladin ou Dark Avenger.'),
-    ('elfknight', 'Elven Knight', 'elvenFighter', ['Elf Fighter', 'Elf Knight'], False, '1a profissao (Nv 20-39). No Nv 40: Temple Knight.'),
+    ('elfknight', 'Elven Knight', 'elvenFighter', ['Elf Fighter', 'Elf Knight'], False, '1a profissao (Nv 20-39). No Nv 40: Temple Knight ou Swordsinger.'),
     ('palusknight', 'Palus Knight', 'darkFighter', ['Dark Fighter', 'Palus Knight'], False, '1a profissao (Nv 20-39). No Nv 40: Shillien Knight.'),
     ('humanwizard', 'Human Wizard', 'humanMystic', ['Human Mystic', 'Human Wizard'], True, '1a profissao (Nv 20-39). No Nv 40: Sorcerer, Necromancer ou Warlock.'),
     ('cleric', 'Cleric', 'humanMystic', ['Human Mystic', 'Cleric'], True, '1a profissao (Nv 20-39). No Nv 40: Bishop ou Prophet.'),
-    ('elvenwizard', 'Elven Wizard', 'elvenMystic', ['Elven Mystic', 'Elven Wizard'], True, '1a profissao (Nv 20-39). No Nv 40: Spellsinger.'),
+    ('elvenwizard', 'Elven Wizard', 'elvenMystic', ['Elven Mystic', 'Elven Wizard'], True, '1a profissao (Nv 20-39). No Nv 40: Spellsinger ou Elemental Summoner.'),
     ('darkwizard', 'Dark Wizard', 'darkMystic', ['Dark Mystic', 'Dark Wizard'], True, '1a profissao (Nv 20-39). No Nv 40: Spellhowler.')]:
     classe(cid, nome, arq, ramo, WS if mago else None, [], desc_c, SOM_WS if mago else [], real=True, completar=True)
 
@@ -575,4 +582,23 @@ for cid, nome, arq, ramo, mago, cap, desc_c in [
     ('arcanalord', 'Arcana Lord', H_MAGO, ['Human Mystic', 'Human Wizard', 'Warlock', 'Arcana Lord'], True, 80, '3a profissao (Nv 76+). Summoner.'),
     ('cardinal', 'Cardinal', H_MAGO, ['Human Mystic', 'Cleric', 'Bishop', 'Cardinal'], True, 80, '3a profissao (Nv 76+). Healer.'),
     ('hierophant', 'Hierophant', H_MAGO, ['Human Mystic', 'Cleric', 'Prophet', 'Hierophant'], True, 80, '3a profissao (Nv 76+). Buffer.')]:
+    classe(cid, nome, arq, ramo, WS if mago else None, [], desc_c, SOM_WS if mago else [], real=True, completar=True, cap=cap)
+
+# ---- ELFOS COMPLETOS (dono 05/12/2026: 'vamos trabalhar nos elfos, deixar eles 100%'): a arvore inteira do L2 Interlude, igual aos humanos ----
+E_LUTA, E_MAGO = 'elvenFighter', 'elvenMystic'
+for cid, nome, arq, ramo, mago, cap, desc_c in [
+    ('elvenscout', 'Elven Scout', E_LUTA, ['Elf Fighter', 'Elven Scout'], False, 40, '1a profissao (Nv 20-39). No Nv 40: Plains Walker ou Silver Ranger.'),
+    ('elvenoracle', 'Elven Oracle', E_MAGO, ['Elven Mystic', 'Elven Oracle'], True, 40, '1a profissao (Nv 20-39). No Nv 40: Elven Elder.'),
+    ('swordsinger', 'Swordsinger', E_LUTA, ['Elf Fighter', 'Elf Knight', 'Sword Singer'], False, 75, 'Espada e cancoes que fortalecem o grupo (Nv 40-75). No Nv 76: Sword Muse.'),
+    ('plainswalker', 'Plains Walker', E_LUTA, ['Elf Fighter', 'Elven Scout', 'Plains Walker'], False, 75, 'Adaga, golpes pelas costas (Nv 40-75). No Nv 76: Wind Rider.'),
+    ('silverranger', 'Silver Ranger', E_LUTA, ['Elf Fighter', 'Elven Scout', 'Silver Ranger'], False, 75, 'Arqueiro elfo (Nv 40-75). No Nv 76: Moonlight Sentinel.'),
+    ('elementalsummoner', 'Elemental Summoner', E_MAGO, ['Elven Mystic', 'Elven Wizard', 'Elemental Summoner'], True, 75, 'Summoner elfo: invoca unicornios (Nv 40-75). No Nv 76: Elemental Master.'),
+    ('elvenelder', 'Elven Elder', E_MAGO, ['Elven Mystic', 'Elven Oracle', 'Elven Elder'], True, 75, "Healer elfo: cura e recupera MP (Nv 40-75). No Nv 76: Eva's Saint."),
+    ('evastemplar', "Eva's Templar", E_LUTA, ['Elf Fighter', 'Elf Knight', 'Temple Knight', "Eva's Templar"], False, 80, '3a profissao (Nv 76+). Tank.'),
+    ('swordmuse', 'Sword Muse', E_LUTA, ['Elf Fighter', 'Elf Knight', 'Sword Singer', 'Sword Muse'], False, 80, '3a profissao (Nv 76+).'),
+    ('windrider', 'Wind Rider', E_LUTA, ['Elf Fighter', 'Elven Scout', 'Plains Walker', 'Wind Rider'], False, 80, '3a profissao (Nv 76+).'),
+    ('moonlightsentinel', 'Moonlight Sentinel', E_LUTA, ['Elf Fighter', 'Elven Scout', 'Silver Ranger', 'Moonlight Sentinel'], False, 80, '3a profissao (Nv 76+). Arqueiro.'),
+    ('mysticmuse', 'Mystic Muse', E_MAGO, ['Elven Mystic', 'Elven Wizard', 'Spellsinger', 'Mystic Muse'], True, 80, '3a profissao (Nv 76+).'),
+    ('elementalmaster', 'Elemental Master', E_MAGO, ['Elven Mystic', 'Elven Wizard', 'Elemental Summoner', 'Elemental Master'], True, 80, '3a profissao (Nv 76+). Summoner.'),
+    ('evassaint', "Eva's Saint", E_MAGO, ['Elven Mystic', 'Elven Oracle', 'Elven Elder', "Eva's Saint"], True, 80, '3a profissao (Nv 76+). Healer.')]:
     classe(cid, nome, arq, ramo, WS if mago else None, [], desc_c, SOM_WS if mago else [], real=True, completar=True, cap=cap)

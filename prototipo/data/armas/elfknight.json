@@ -1,7 +1,7 @@
 {
   "id": "elfknight",
   "name": "Elven Knight",
-  "_nota": "Elven Knight do L2 (classe teste ate o Nv 40, dono 28/11/2026). Gerado por tools/classes_l2/montar_magos.py com os numeros do aCis (Elf Fighter > Elf Knight). 1a profissao (Nv 20-39). No Nv 40: Temple Knight.",
+  "_nota": "Elven Knight do L2 (classe teste ate o Nv 40, dono 28/11/2026). Gerado por tools/classes_l2/montar_magos.py com os numeros do aCis (Elf Fighter > Elf Knight). 1a profissao (Nv 20-39). No Nv 40: Temple Knight ou Swordsinger.",
   "mastery": {
     "xpHit": 1,
     "xpSkill": 2,
@@ -218,7 +218,7 @@
       "name": "Power Shot",
       "pose": "e_s3",
       "cd": 25.0,
-      "dmg": 0,
+      "dmg": 187,
       "dur": 0.28,
       "range": 21.0,
       "half": 0.3,
@@ -251,11 +251,31 @@
         ]
       },
       "unlock": 5,
-      "pronta": false,
-      "motivo": "arco",
-      "fx": "conjura",
+      "niveis": [
+        [5, 65],
+        [5, 71],
+        [5, 78],
+        [10, 102],
+        [10, 112],
+        [10, 122],
+        [15, 158],
+        [15, 172],
+        [15, 187]
+      ],
+      "proj": {
+        "speed": 32,
+        "width": 0.7,
+        "pierce": false,
+        "visual": "flecha",
+        "escala": 1.1,
+        "flecha": true
+      },
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_golpe",
       "desc": "Uma rajada mortal disparada com arco. Over-hit possivel. Aqui: em breve (a mecanica ainda nao existe no jogo)."
     },
     {
@@ -549,7 +569,7 @@
       "dmg": 0,
       "dur": 0.28,
       "range": 18.0,
-      "half": 0.3,
+      "half": 0.7,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -582,11 +602,15 @@
         ]
       },
       "unlock": 20,
-      "pronta": false,
-      "motivo": "AGGREDUCE",
+      "suporte": {
+        "tipo": "calma",
+        "um": true,
+        "tudo": false,
+        "raio": 18.0
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Encanta o inimigo e diminui a vontade dele de atacar voce. Aqui: em breve (a mecanica ainda nao existe no jogo)."
     },
     {
@@ -615,11 +639,16 @@
         ]
       },
       "unlock": 20,
-      "pronta": false,
-      "motivo": "NEGATE",
+      "suporte": {
+        "tipo": "negar",
+        "grupos": [
+          "poison"
+        ],
+        "fx": "wh_cure_poison_ta"
+      },
       "fx": "conjura",
-      "cores": "aura",
-      "som": "au_mag",
+      "cores": "cura",
+      "som": "au_cura",
       "desc": "Cura o proprio envenenamento. Aqui: em breve (a mecanica ainda nao existe no jogo).",
       "fxl2": {
         "ca": [
@@ -812,11 +841,16 @@
         ]
       },
       "unlock": 24,
-      "pronta": false,
-      "motivo": "NEGATE",
+      "suporte": {
+        "tipo": "negar",
+        "grupos": [
+          "bleed"
+        ],
+        "fx": "wh_cure_poison_ta"
+      },
       "fx": "conjura",
-      "cores": "aura",
-      "som": "au_mag",
+      "cores": "cura",
+      "som": "au_cura",
       "desc": "Cura os proprios ferimentos (sangramento). Aqui: em breve (a mecanica ainda nao existe no jogo).",
       "fxl2": {
         "ca": [
@@ -1018,7 +1052,7 @@
       "dmg": 0,
       "dur": 0.28,
       "range": 18.0,
-      "half": 0.3,
+      "half": 0.6,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -1034,13 +1068,52 @@
         "minLvl": 36,
         "niveis": [
           [36, 80]
+        ],
+        "stNiveis": [
+          [
+            36,
+            {
+              "runSpd": [
+                "mul",
+                0.7
+              ],
+              "grupo": [
+                "set",
+                "speed_down"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 36,
-      "pronta": false,
-      "motivo": "DEBUFF",
+      "suporte": {
+        "tipo": "debuff",
+        "nome": "Entangle",
+        "raio": 18.0,
+        "dur": 60,
+        "st": {
+          "runSpd": [
+            "mul",
+            0.7
+          ],
+          "grupo": [
+            "set",
+            "speed_down"
+          ],
+          "ordem": [
+            "set",
+            2.0
+          ]
+        },
+        "um": true,
+        "fx": "ph_zero_g_ta"
+      },
       "fx": "conjura",
-      "cores": "aura",
+      "cores": "sombra",
       "som": "au_mag",
       "desc": "Reduz na hora a velocidade do inimigo. Aqui: em breve (a mecanica ainda nao existe no jogo).",
       "fxl2": {

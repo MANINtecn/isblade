@@ -1274,8 +1274,8 @@ function updateHeroCard(){
   var elS = document.getElementById('gearSet'); if(elS) elS.textContent = sLabel;
 }
 /* molde do aCis da classe do personagem (raca + Fighter/Mystic), de data/l2_status.json */
-function moldeL2(c){ if(!STATUS_L2) return null; var k = c.classe || '', mago = /mystic|wizard|cleric|elemental|spellsinger|spellhowler|bishop|mago|clerico/.test(k) || c.weapon === 'staff' || c.weapon === 'book';
-  var r = /^(elven|elf|templeknight|spellsinger)/.test(k) ? 'elven' : (/^(dark|palus|shillien|spellhowler)/.test(k) && k !== 'darkavenger') ? 'dark' : (/elf_/.test(c.charType || '') && !/darkelf/.test(c.charType || '')) ? 'elven' : /darkelf/.test(c.charType || '') ? 'dark' : 'human';
+function moldeL2(c){ if(!STATUS_L2) return null; var k = c.classe || '', mago = /mystic|wizard|cleric|elemental|spellsinger|spellhowler|bishop|mago|clerico|necromancer|warlock|prophet|archmage|soultaker|arcanalord|cardinal|hierophant|oracle|elder|summoner|mysticmuse|evassaint/.test(k) || c.weapon === 'staff' || c.weapon === 'book';
+  var r = /^(elven|elf|templeknight|spellsinger|swordsinger|plainswalker|silverranger|elementalsummoner|evas|swordmuse|windrider|moonlightsentinel|mysticmuse|elementalmaster)/.test(k) ? 'elven' : (/^(dark|palus|shillien|spellhowler)/.test(k) && k !== 'darkavenger') ? 'dark' : (/elf_/.test(c.charType || '') && !/darkelf/.test(c.charType || '')) ? 'elven' : /darkelf/.test(c.charType || '') ? 'dark' : 'human';
   return STATUS_L2.classes[r + (mago ? 'Mystic' : 'Fighter')] || null; }
 
 function updateAccountInfo(){

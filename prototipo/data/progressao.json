@@ -34,6 +34,301 @@
     }
   },
   "classes": {
+    "elvenscout": {
+      "nome": "Elven Scout",
+      "arma": "elvenscout",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe elfa do L2 (arvore completa, dono 05/12/2026).",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
+    },
+    "swordsinger": {
+      "nome": "Swordsinger",
+      "arma": "swordsinger",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe elfa do L2 (arvore completa, dono 05/12/2026).",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
+    },
+    "plainswalker": {
+      "nome": "Plains Walker",
+      "arma": "plainswalker",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe elfa do L2 (arvore completa, dono 05/12/2026).",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
+    },
+    "silverranger": {
+      "nome": "Silver Ranger",
+      "arma": "silverranger",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe elfa do L2 (arvore completa, dono 05/12/2026).",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
+    },
+    "swordmuse": {
+      "nome": "Sword Muse",
+      "arma": "swordmuse",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe elfa do L2 (arvore completa, dono 05/12/2026).",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
+    },
+    "windrider": {
+      "nome": "Wind Rider",
+      "arma": "windrider",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe elfa do L2 (arvore completa, dono 05/12/2026).",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
+    },
+    "moonlightsentinel": {
+      "nome": "Moonlight Sentinel",
+      "arma": "moonlightsentinel",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe elfa do L2 (arvore completa, dono 05/12/2026).",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
+    },
+    "evastemplar": {
+      "nome": "Eva's Templar",
+      "arma": "evastemplar",
+      "armaNome": "Espada e escudo",
+      "disponivel": true,
+      "papel": "Classe elfa do L2 (arvore completa, dono 05/12/2026).",
+      "inicial": {
+        "for": 16,
+        "int": 4,
+        "agi": 8,
+        "vit": 18
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "vit",
+      "danoAttr": "for"
+    },
+    "elvenoracle": {
+      "nome": "Elven Oracle",
+      "arma": "elvenoracle",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "papel": "Classe elfa do L2 (arvore completa, dono 05/12/2026).",
+      "inicial": {
+        "for": 4,
+        "int": 20,
+        "agi": 7,
+        "vit": 9
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
+    "elementalsummoner": {
+      "nome": "Elemental Summoner",
+      "arma": "elementalsummoner",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "papel": "Classe elfa do L2 (arvore completa, dono 05/12/2026).",
+      "inicial": {
+        "for": 4,
+        "int": 21,
+        "agi": 7,
+        "vit": 8
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
+    "elvenelder": {
+      "nome": "Elven Elder",
+      "arma": "elvenelder",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "teste": "28/11/2026: classe teste do L2 ate o Nv 40 (data/armas/bishop.json, gerado por tools/classes_l2/montar_magos.py).",
+      "papel": "Classe elfa do L2 (arvore completa, dono 05/12/2026).",
+      "inicial": {
+        "for": 4,
+        "int": 20,
+        "agi": 7,
+        "vit": 9
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
+    "mysticmuse": {
+      "nome": "Mystic Muse",
+      "arma": "mysticmuse",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "papel": "Classe elfa do L2 (arvore completa, dono 05/12/2026).",
+      "inicial": {
+        "for": 4,
+        "int": 21,
+        "agi": 7,
+        "vit": 8
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
+    "elementalmaster": {
+      "nome": "Elemental Master",
+      "arma": "elementalmaster",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "papel": "Classe elfa do L2 (arvore completa, dono 05/12/2026).",
+      "inicial": {
+        "for": 4,
+        "int": 21,
+        "agi": 7,
+        "vit": 8
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
+    "evassaint": {
+      "nome": "Eva's Saint",
+      "arma": "evassaint",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "papel": "Classe elfa do L2 (arvore completa, dono 05/12/2026).",
+      "inicial": {
+        "for": 4,
+        "int": 21,
+        "agi": 7,
+        "vit": 8
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
     "warrior": {
       "nome": "Warrior",
       "arma": "warrior",

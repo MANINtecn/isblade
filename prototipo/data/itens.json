@@ -41474,6 +41474,53 @@
   }
  },
  "armaduraClasse": {
+  "elvenscout": [
+   "light"
+  ],
+  "swordsinger": [
+   "heavy",
+   "light"
+  ],
+  "plainswalker": [
+   "light"
+  ],
+  "silverranger": [
+   "light"
+  ],
+  "swordmuse": [
+   "heavy",
+   "light"
+  ],
+  "windrider": [
+   "light"
+  ],
+  "moonlightsentinel": [
+   "light"
+  ],
+  "evastemplar": [
+   "heavy"
+  ],
+  "elvenoracle": [
+   "robe",
+   "light"
+  ],
+  "elementalsummoner": [
+   "robe"
+  ],
+  "elvenelder": [
+   "robe",
+   "light"
+  ],
+  "mysticmuse": [
+   "robe"
+  ],
+  "elementalmaster": [
+   "robe"
+  ],
+  "evassaint": [
+   "robe",
+   "light"
+  ],
   "humanfighter": [
    "heavy",
    "light"
