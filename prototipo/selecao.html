@@ -1588,6 +1588,8 @@ function equipL2(c){ var p = PERS_SRV[c.id] || c, inv = p && p.inv; if(!ITENS_L2
   if((!inv || !inv.equip) && ITENS_L2.startL2 && ITENS_L2.startL2[c.classe]){ inv = { items: [], equip: {} }; ITENS_L2.startL2[c.classe].forEach(function(id, i){ var bb = baseL2(id); if(!bb || inv.equip[bb.slot]) return; inv.items.push({ uid: 'kit' + i, base: id }); inv.equip[bb.slot] = 'kit' + i; }); }      /* ainda sem inventario: o kit inicial do L2 da classe (o mesmo que o jogo entrega) */
   if(!inv || !inv.equip) return null; var it = inv.items || [];
   return { equip: inv.equip, achar: function(uid){ for(var i = 0; i < it.length; i++) if(it[i].uid === uid) return it[i]; return null; } }; }
+function arma1hL2(c){      /* [elfos 06/12] dono: a elfa (Elven Fighter) segurava a espada de 1 mao na pose de 2 maos; como no jogo (gripL2), a pose segue a ARMA equipada: espada/maca/adaga de 1 mao = Wait_1HS */
+  try { var e = equipL2(c), w = e && e.equip.weapon && e.achar(e.equip.weapon), bw = w && baseL2(w.base), a = String(bw && bw.l2 && bw.l2.arma || '').toUpperCase(); return a === 'SWORD' || a === 'BLUNT' || a === 'DAGGER'; } catch(_){ return false; } }
 function vesteL2(c){ var e = equipL2(c); return !!(e && window.ArmaduraL2 && ArmaduraL2.cobre(c.charType || c.race, e.equip, baseL2, e.achar)); }
 function modeloLobby(c, cfg){ return vesteL2(c) ? 'assets/personagens/' + (c.charType || c.race) + '.glb?v=9' : cfg.model; }
 function armaL2Lobby(c, root, fundo){      /* arma e escudo do L2 equipados: o modelo do proprio item; devolve false se nao ha arma do L2 */
@@ -1776,7 +1778,7 @@ function loadCharacter3D(){
     var mainIdleClip = clips['idle'] || gltf.animations.find(function(a){ return a.name === 'idle' || /Wait_2HS/i.test(a.name); });
     var mainHandClip = clips['idle_hand'] || gltf.animations.find(function(a){ return a.name === 'idle_hand' || /Wait_Hand/i.test(a.name); });
     var isCaster = (c.weapon === 'staff' || c.weapon === 'book' || c.classe === 'mago' || c.classe === 'clerico' || /^(elemental|spellsinger|spellhowler|bishop|l2mystic)$/.test(c.classe));
-    var is1H = (c.weapon === 'shield' || c.weapon === 'swordshield' || c.classe === 'guardiao');
+    var is1H = (c.weapon === 'shield' || c.weapon === 'swordshield' || c.classe === 'guardiao' || arma1hL2(c));
     // Mago (staff), Clérigo (staff) e Guardião (1H+escudo) usam a postura oficial de 1 mão do Lineage 2 (Wait_1HS / idle_1hs), nunca a de espada 2 mãos (Wait_2HS)
     var clipToPlay = null;
     if(c.weapon === 'none'){
@@ -1884,7 +1886,7 @@ function loadBackgroundCharacters3D(){
       var bIdleClip = bClips['idle'] || gltf.animations.find(function(a){ return a.name === 'idle' || /Wait_2HS/i.test(a.name); });
       var bHandClip = bClips['idle_hand'] || gltf.animations.find(function(a){ return a.name === 'idle_hand' || /Wait_Hand/i.test(a.name); });
       var isBgCaster = (c.weapon === 'staff' || c.weapon === 'book' || c.classe === 'mago' || c.classe === 'clerico' || /^(elemental|spellsinger|spellhowler|bishop|l2mystic)$/.test(c.classe));
-      var isBg1H = (c.weapon === 'shield' || c.weapon === 'swordshield' || c.classe === 'guardiao');
+      var isBg1H = (c.weapon === 'shield' || c.weapon === 'swordshield' || c.classe === 'guardiao' || arma1hL2(c));
       var bClip = null;
       if(c.weapon === 'none'){
         bClip = bHandClip || bClip1H || bIdleClip;
