@@ -1,0 +1,6293 @@
+{
+  "id": "ghosthunter",
+  "name": "Ghost Hunter",
+  "_nota": "Ghost Hunter do L2 (classe teste ate o Nv 80, dono 28/11/2026). Gerado por tools/classes_l2/montar_magos.py com os numeros do aCis (Dark Fighter > Assassin > Abyss Walker > Ghost Hunter). 3a profissao (Nv 76+).",
+  "mastery": {
+    "xpHit": 1,
+    "xpSkill": 2,
+    "levels": [
+      0,
+      30,
+      90,
+      180,
+      320,
+      520
+    ]
+  },
+  "variants": [],
+  "sons": {
+    "au_mag_swing": [
+      [
+        "wind_strike_cast",
+        0.6,
+        1.1
+      ]
+    ],
+    "au_mag_hit": [
+      [
+        "wind_strike_explotion",
+        0.7,
+        1
+      ]
+    ],
+    "au_cura_swing": [
+      [
+        "heal_cast",
+        0.6,
+        1.1
+      ]
+    ],
+    "au_cura_hit": [
+      [
+        "heal_shot",
+        0.7,
+        1
+      ]
+    ],
+    "au_buff_swing": [
+      [
+        "shield_cast",
+        0.6,
+        1.1
+      ]
+    ],
+    "au_buff_hit": [
+      [
+        "shield_shot",
+        0.7,
+        1
+      ]
+    ],
+    "au_golpe_swing": [
+      [
+        "power_strike_cast",
+        0.6,
+        1.1
+      ]
+    ],
+    "au_golpe_hit": [
+      [
+        "power_strike_shot",
+        0.7,
+        1
+      ]
+    ],
+    "au_dreno_swing": [
+      [
+        "drain_energy_cast",
+        0.6,
+        1.1
+      ]
+    ],
+    "au_dreno_hit": [
+      [
+        "drain_energy_shot",
+        0.7,
+        1
+      ]
+    ]
+  },
+  "skills": [
+    {
+      "name": "Power Strike",
+      "pose": "e_s1",
+      "cd": 13.0,
+      "dmg": 70,
+      "dur": 0.3,
+      "range": 3.2,
+      "half": 0.9,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill3",
+      "l2": {
+        "id": 3,
+        "tipo": "PDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 40.0,
+        "skillRadius": null,
+        "reuse": 13000.0,
+        "minLvl": 5,
+        "niveis": [
+          [5, 25],
+          [5, 27],
+          [5, 30],
+          [10, 39],
+          [10, 42],
+          [10, 46],
+          [15, 60],
+          [15, 65],
+          [15, 70]
+        ],
+        "armas": [
+          "SWORD",
+          "BLUNT",
+          "BIGBLUNT",
+          "BIGSWORD"
+        ]
+      },
+      "unlock": 5,
+      "niveis": [
+        [5, 25],
+        [5, 27],
+        [5, 30],
+        [10, 39],
+        [10, 42],
+        [10, 46],
+        [15, 60],
+        [15, 65],
+        [15, 70]
+      ],
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
+      "cores": "aura",
+      "som": "au_golpe",
+      "desc": "Concentra forca para um golpe feroz. Usada com espada ou arma de impacto. Over-hit possivel. Aqui: golpe a frente.",
+      "fxl2": {
+        "ca": [
+          "at_power_strike_cs"
+        ]
+      }
+    },
+    {
+      "name": "Mortal Blow",
+      "pose": "e_s2",
+      "cd": 11.0,
+      "dmg": 977,
+      "dur": 0.3,
+      "range": 3.2,
+      "half": 0.9,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill16",
+      "l2": {
+        "id": 16,
+        "tipo": "BLOW",
+        "alvo": "TARGET_ONE",
+        "castRange": 40.0,
+        "skillRadius": 40.0,
+        "reuse": 11000.0,
+        "minLvl": 5,
+        "niveis": [
+          [5, 73],
+          [5, 80],
+          [5, 88],
+          [10, 115],
+          [10, 126],
+          [10, 137],
+          [15, 178],
+          [15, 193],
+          [15, 210],
+          [20, 268],
+          [20, 291],
+          [20, 314],
+          [24, 367],
+          [24, 396],
+          [24, 427],
+          [28, 494],
+          [28, 531],
+          [28, 571],
+          [32, 656],
+          [32, 703],
+          [32, 752],
+          [36, 859],
+          [36, 916],
+          [36, 977]
+        ],
+        "armas": [
+          "DAGGER"
+        ]
+      },
+      "unlock": 5,
+      "niveis": [
+        [5, 73],
+        [5, 80],
+        [5, 88],
+        [10, 115],
+        [10, 126],
+        [10, 137],
+        [15, 178],
+        [15, 193],
+        [15, 210],
+        [20, 268],
+        [20, 291],
+        [20, 314],
+        [24, 367],
+        [24, 396],
+        [24, 427],
+        [28, 494],
+        [28, 531],
+        [28, 571],
+        [32, 656],
+        [32, 703],
+        [32, 752],
+        [36, 859],
+        [36, 916],
+        [36, 977]
+      ],
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
+      "cores": "aura",
+      "som": "au_golpe",
+      "desc": "Um ataque potencialmente mortal. Exige adaga. Aqui: golpe a frente.",
+      "fxl2": {
+        "ca": [
+          "at_mortal_blow_ca",
+          "at_mortal_blow_cs"
+        ]
+      }
+    },
+    {
+      "name": "Power Shot",
+      "pose": "e_s3",
+      "cd": 25.0,
+      "dmg": 865,
+      "dur": 0.28,
+      "range": 21.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill56",
+      "l2": {
+        "id": 56,
+        "tipo": "PDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 700.0,
+        "skillRadius": null,
+        "reuse": 25000.0,
+        "minLvl": 5,
+        "niveis": [
+          [5, 65],
+          [5, 71],
+          [5, 78],
+          [10, 102],
+          [10, 112],
+          [10, 122],
+          [15, 158],
+          [15, 172],
+          [15, 187],
+          [20, 239],
+          [20, 258],
+          [20, 279],
+          [24, 326],
+          [24, 352],
+          [24, 379],
+          [28, 440],
+          [28, 472],
+          [28, 507],
+          [32, 584],
+          [32, 625],
+          [32, 669],
+          [36, 763],
+          [36, 814],
+          [36, 865]
+        ],
+        "armas": [
+          "BOW"
+        ]
+      },
+      "unlock": 5,
+      "niveis": [
+        [5, 65],
+        [5, 71],
+        [5, 78],
+        [10, 102],
+        [10, 112],
+        [10, 122],
+        [15, 158],
+        [15, 172],
+        [15, 187],
+        [20, 239],
+        [20, 258],
+        [20, 279],
+        [24, 326],
+        [24, 352],
+        [24, 379],
+        [28, 440],
+        [28, 472],
+        [28, 507],
+        [32, 584],
+        [32, 625],
+        [32, 669],
+        [36, 763],
+        [36, 814],
+        [36, 865]
+      ],
+      "proj": {
+        "speed": 32,
+        "width": 0.7,
+        "pierce": false,
+        "visual": "flecha",
+        "escala": 1.1,
+        "flecha": true
+      },
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
+      "cores": "aura",
+      "som": "au_golpe",
+      "desc": "Uma rajada mortal disparada com arco. Over-hit possivel. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+    },
+    {
+      "name": "Defense Aura",
+      "pose": "e_s4",
+      "cd": 6.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill91",
+      "l2": {
+        "id": 91,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 6000.0,
+        "minLvl": 5,
+        "niveis": [
+          [5, 0],
+          [20, 0]
+        ],
+        "durBuff": 1200,
+        "stNiveis": [
+          [
+            5,
+            {
+              "pDef": [
+                "mul",
+                1.08
+              ],
+              "grupo": [
+                "set",
+                "pd_up"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            20,
+            {
+              "pDef": [
+                "mul",
+                1.12
+              ],
+              "grupo": [
+                "set",
+                "pd_up"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 5,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Defense Aura",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "pDef": [
+            "mul",
+            1.12
+          ],
+          "grupo": [
+            "set",
+            "pd_up"
+          ],
+          "ordem": [
+            "set",
+            2.0
+          ]
+        },
+        "fx": "mo_war_cry_ta"
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_buff",
+      "desc": "Aumenta a P. Def por um tempo. Aqui: em voce.",
+      "fxl2": {
+        "ca": [
+          "mo_war_cry_ca"
+        ],
+        "ta": [
+          "mo_war_cry_ta"
+        ]
+      }
+    },
+    {
+      "name": "Attack Aura",
+      "pose": "e_s5",
+      "cd": 6.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill77",
+      "l2": {
+        "id": 77,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 6000.0,
+        "minLvl": 10,
+        "niveis": [
+          [10, 0],
+          [28, 0]
+        ],
+        "durBuff": 1200,
+        "stNiveis": [
+          [
+            10,
+            {
+              "pAtk": [
+                "mul",
+                1.08
+              ],
+              "grupo": [
+                "set",
+                "pa_up"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            28,
+            {
+              "pAtk": [
+                "mul",
+                1.12
+              ],
+              "grupo": [
+                "set",
+                "pa_up"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 10,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Attack Aura",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "pAtk": [
+            "mul",
+            1.12
+          ],
+          "grupo": [
+            "set",
+            "pa_up"
+          ],
+          "ordem": [
+            "set",
+            2.0
+          ]
+        },
+        "fx": "mo_war_cry_ta"
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_buff",
+      "desc": "Aumenta o P. Atk por um tempo. Aqui: em voce.",
+      "fxl2": {
+        "ca": [
+          "mo_war_cry_ca"
+        ],
+        "ta": [
+          "mo_war_cry_ta"
+        ]
+      }
+    },
+    {
+      "name": "Drain Health",
+      "pose": "e_s6",
+      "cd": 15.0,
+      "dmg": 108,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill70",
+      "l2": {
+        "id": 70,
+        "tipo": "DRAIN",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 15000.0,
+        "minLvl": 15,
+        "niveis": [
+          [15, 20],
+          [15, 22],
+          [20, 24],
+          [20, 26],
+          [24, 28],
+          [24, 29],
+          [24, 31],
+          [28, 33],
+          [28, 34],
+          [28, 35],
+          [32, 38],
+          [32, 39],
+          [32, 40],
+          [36, 43],
+          [36, 44],
+          [36, 46],
+          [40, 49],
+          [40, 50],
+          [40, 52],
+          [43, 53],
+          [43, 55],
+          [43, 57],
+          [46, 58],
+          [46, 60],
+          [46, 61],
+          [49, 63],
+          [49, 65],
+          [49, 66],
+          [52, 68],
+          [52, 70],
+          [52, 72],
+          [55, 73],
+          [55, 75],
+          [55, 77],
+          [58, 78],
+          [58, 80],
+          [58, 82],
+          [60, 84],
+          [60, 85],
+          [62, 87],
+          [62, 89],
+          [64, 90],
+          [64, 92],
+          [66, 94],
+          [66, 96],
+          [68, 97],
+          [68, 99],
+          [70, 100],
+          [70, 102],
+          [72, 104],
+          [72, 105],
+          [74, 107],
+          [74, 108]
+        ]
+      },
+      "unlock": 15,
+      "niveis": [
+        [15, 20],
+        [15, 22],
+        [20, 24],
+        [20, 26],
+        [24, 28],
+        [24, 29],
+        [24, 31],
+        [28, 33],
+        [28, 34],
+        [28, 35],
+        [32, 38],
+        [32, 39],
+        [32, 40],
+        [36, 43],
+        [36, 44],
+        [36, 46],
+        [40, 49],
+        [40, 50],
+        [40, 52],
+        [43, 53],
+        [43, 55],
+        [43, 57],
+        [46, 58],
+        [46, 60],
+        [46, 61],
+        [49, 63],
+        [49, 65],
+        [49, 66],
+        [52, 68],
+        [52, 70],
+        [52, 72],
+        [55, 73],
+        [55, 75],
+        [55, 77],
+        [58, 78],
+        [58, 80],
+        [58, 82],
+        [60, 84],
+        [60, 85],
+        [62, 87],
+        [62, 89],
+        [64, 90],
+        [64, 92],
+        [66, 94],
+        [66, 96],
+        [68, 97],
+        [68, 99],
+        [70, 100],
+        [70, 102],
+        [72, 104],
+        [72, 105],
+        [74, 107],
+        [74, 108]
+      ],
+      "proj": {
+        "speed": 120,
+        "width": 1.1,
+        "pierce": false,
+        "visual": "sangue",
+        "escala": 1.1
+      },
+      "golpe": {
+        "e": "leve"
+      },
+      "roubo": 0.2,
+      "fx": "conjura",
+      "cores": "sangue",
+      "som": "au_dreno",
+      "desc": "Transfere HP do alvo para voce. Aqui: na mira (ate 18 m)."
+    },
+    {
+      "name": "Unlock",
+      "pose": "e_s7",
+      "cd": 120.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 1.2,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill27",
+      "l2": {
+        "id": 27,
+        "tipo": "UNLOCK",
+        "alvo": "TARGET_UNLOCKABLE",
+        "castRange": 40.0,
+        "skillRadius": null,
+        "reuse": 120000.0,
+        "minLvl": 20,
+        "niveis": [
+          [20, 30],
+          [24, 50],
+          [28, 75],
+          [32, 100],
+          [36, 100],
+          [40, 100],
+          [43, 100],
+          [46, 100],
+          [52, 100],
+          [55, 100],
+          [60, 100],
+          [64, 100],
+          [68, 100],
+          [72, 100]
+        ]
+      },
+      "unlock": 20,
+      "pronta": false,
+      "motivo": "UNLOCK",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Unlock"
+    },
+    {
+      "name": "Poison",
+      "pose": "e_s1",
+      "cd": 9.0,
+      "dmg": 1440,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 3.14,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill129",
+      "l2": {
+        "id": 129,
+        "tipo": "POISON",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 9000.0,
+        "minLvl": 20,
+        "niveis": [
+          [20, 540],
+          [49, 930],
+          [58, 1140],
+          [66, 1320],
+          [74, 1440]
+        ]
+      },
+      "unlock": 20,
+      "niveis": [
+        [20, 540],
+        [49, 930],
+        [58, 1140],
+        [66, 1320],
+        [74, 1440]
+      ],
+      "mira": true,
+      "mira_min": 3,
+      "mira_max": 18.0,
+      "raio": [
+        4.5
+      ],
+      "area": {
+        "delay": 0.6,
+        "raio": 4.5,
+        "ticks": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15,
+          18,
+          21,
+          24,
+          27
+        ],
+        "peso": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "fx": "conjura",
+      "cores": "ventoverde",
+      "som": "au_mag",
+      "desc": "Envenena o inimigo na hora. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+    },
+    {
+      "name": "Confusion",
+      "pose": "e_s2",
+      "cd": 20.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill2",
+      "l2": {
+        "id": 2,
+        "tipo": "CONFUSION",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 20000.0,
+        "minLvl": 24,
+        "niveis": [
+          [24, 80],
+          [28, 80],
+          [32, 80],
+          [36, 80],
+          [40, 80],
+          [43, 80],
+          [46, 80],
+          [49, 80],
+          [52, 80],
+          [55, 80],
+          [58, 80],
+          [60, 80],
+          [62, 80],
+          [64, 80],
+          [66, 80],
+          [68, 80],
+          [70, 80],
+          [72, 80],
+          [74, 80]
+        ]
+      },
+      "unlock": 24,
+      "pronta": false,
+      "motivo": "CONFUSION",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Deixa o inimigo confuso e faz ele trocar o alvo do ataque. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+    },
+    {
+      "name": "Bleed",
+      "pose": "e_s3",
+      "cd": 13.0,
+      "dmg": 714,
+      "dur": 0.28,
+      "range": 1.2,
+      "half": 3.14,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill96",
+      "l2": {
+        "id": 96,
+        "tipo": "BLEED",
+        "alvo": "TARGET_ONE",
+        "castRange": 40.0,
+        "skillRadius": null,
+        "reuse": 13000.0,
+        "minLvl": 24,
+        "niveis": [
+          [24, 273],
+          [32, 357],
+          [49, 462],
+          [58, 567],
+          [66, 651],
+          [70, 714]
+        ],
+        "armas": [
+          "DAGGER"
+        ]
+      },
+      "unlock": 24,
+      "niveis": [
+        [24, 273],
+        [32, 357],
+        [49, 462],
+        [58, 567],
+        [66, 651],
+        [70, 714]
+      ],
+      "mira": true,
+      "mira_min": 3,
+      "mira_max": 1.2,
+      "raio": [
+        4.5
+      ],
+      "area": {
+        "delay": 0.6,
+        "raio": 4.5,
+        "ticks": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15,
+          18
+        ],
+        "peso": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "fx": "conjura",
+      "cores": "sangue",
+      "som": "au_mag",
+      "desc": "Bleed",
+      "fxl2": {
+        "ca": [
+          "at_sting_ca",
+          "at_sting_cs"
+        ],
+        "ta": [
+          "at_sting_ta"
+        ]
+      }
+    },
+    {
+      "name": "Sting",
+      "pose": "e_s4",
+      "cd": 11.0,
+      "dmg": 609,
+      "dur": 0.3,
+      "range": 3.2,
+      "half": 0.9,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill223",
+      "l2": {
+        "id": 223,
+        "tipo": "PDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 40.0,
+        "skillRadius": null,
+        "reuse": 11000.0,
+        "minLvl": 24,
+        "niveis": [
+          [24, 41],
+          [24, 44],
+          [24, 48],
+          [28, 55],
+          [28, 59],
+          [28, 64],
+          [32, 73],
+          [32, 79],
+          [32, 84],
+          [36, 96],
+          [36, 102],
+          [36, 109],
+          [40, 123],
+          [40, 131],
+          [40, 139],
+          [43, 148],
+          [43, 157],
+          [43, 166],
+          [46, 175],
+          [46, 185],
+          [46, 196],
+          [49, 206],
+          [49, 217],
+          [49, 229],
+          [52, 241],
+          [52, 253],
+          [52, 266],
+          [55, 279],
+          [55, 292],
+          [55, 306],
+          [58, 320],
+          [58, 334],
+          [58, 349],
+          [60, 364],
+          [60, 379],
+          [62, 395],
+          [62, 410],
+          [64, 426],
+          [64, 443],
+          [66, 459],
+          [66, 475],
+          [68, 492],
+          [68, 509],
+          [70, 526],
+          [70, 542],
+          [72, 559],
+          [72, 576],
+          [74, 593],
+          [74, 609]
+        ],
+        "armas": [
+          "SWORD",
+          "DAGGER",
+          "DUAL",
+          "BIGSWORD"
+        ]
+      },
+      "unlock": 24,
+      "niveis": [
+        [24, 41],
+        [24, 44],
+        [24, 48],
+        [28, 55],
+        [28, 59],
+        [28, 64],
+        [32, 73],
+        [32, 79],
+        [32, 84],
+        [36, 96],
+        [36, 102],
+        [36, 109],
+        [40, 123],
+        [40, 131],
+        [40, 139],
+        [43, 148],
+        [43, 157],
+        [43, 166],
+        [46, 175],
+        [46, 185],
+        [46, 196],
+        [49, 206],
+        [49, 217],
+        [49, 229],
+        [52, 241],
+        [52, 253],
+        [52, 266],
+        [55, 279],
+        [55, 292],
+        [55, 306],
+        [58, 320],
+        [58, 334],
+        [58, 349],
+        [60, 364],
+        [60, 379],
+        [62, 395],
+        [62, 410],
+        [64, 426],
+        [64, 443],
+        [66, 459],
+        [66, 475],
+        [68, 492],
+        [68, 509],
+        [70, 526],
+        [70, 542],
+        [72, 559],
+        [72, 576],
+        [74, 593],
+        [74, 609]
+      ],
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
+      "cores": "aura",
+      "som": "au_golpe",
+      "desc": "Mira um ponto fraco e causa um ferimento grave que faz o inimigo sangrar por um momento. Exige espada, adaga ou duas espadas. Over-hit possivel. Aqui: golpe a frente.",
+      "fxl2": {
+        "ca": [
+          "at_sting_ca",
+          "at_sting_cs"
+        ],
+        "ta": [
+          "at_sting_ta"
+        ]
+      }
+    },
+    {
+      "name": "Ultimate Evasion",
+      "pose": "e_s5",
+      "cd": 1800.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill111",
+      "l2": {
+        "id": 111,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 1800000.0,
+        "minLvl": 28,
+        "niveis": [
+          [28, 0],
+          [55, 0]
+        ],
+        "durBuff": 30,
+        "stNiveis": [
+          [
+            28,
+            {
+              "rEvas": [
+                "add",
+                20.0
+              ],
+              "grupo": [
+                "set",
+                "avoid_up_special"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            55,
+            {
+              "rEvas": [
+                "add",
+                25.0
+              ],
+              "grupo": [
+                "set",
+                "avoid_up_special"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 28,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Ultimate Evasion",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 30,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "rEvas": [
+            "add",
+            25.0
+          ],
+          "grupo": [
+            "set",
+            "avoid_up_special"
+          ],
+          "ordem": [
+            "set",
+            2.0
+          ]
+        }
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_buff",
+      "desc": "Ultimate Evasion"
+    },
+    {
+      "name": "Rapid Shot",
+      "pose": "e_s6",
+      "cd": 10.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill99",
+      "l2": {
+        "id": 99,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 10000.0,
+        "minLvl": 32,
+        "niveis": [
+          [32, 0]
+        ],
+        "durBuff": 1200,
+        "stNiveis": [
+          [
+            32,
+            {
+              "pAtkSpd": [
+                "mul",
+                1.08,
+                [
+                  "BOW"
+                ]
+              ],
+              "grupo": [
+                "set",
+                "attack_speed_up_bow"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 32,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Rapid Shot",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "pAtkSpd": [
+            "mul",
+            1.08,
+            [
+              "BOW"
+            ]
+          ],
+          "grupo": [
+            "set",
+            "attack_speed_up_bow"
+          ],
+          "ordem": [
+            "set",
+            1.0
+          ]
+        },
+        "fx": "mo_rapid_shot_ta"
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_buff",
+      "desc": "Rapid Shot",
+      "fxl2": {
+        "ca": [
+          "mo_rapid_shot_ca"
+        ],
+        "ta": [
+          "mo_rapid_shot_ta"
+        ]
+      }
+    },
+    {
+      "name": "Power Break",
+      "pose": "e_s7",
+      "cd": 8.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.6,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill115",
+      "l2": {
+        "id": 115,
+        "tipo": "DEBUFF",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 8000.0,
+        "minLvl": 32,
+        "niveis": [
+          [32, 80],
+          [36, 80],
+          [40, 80],
+          [43, 80],
+          [46, 80],
+          [49, 80],
+          [52, 80],
+          [55, 80],
+          [58, 80],
+          [60, 80],
+          [62, 80],
+          [64, 80],
+          [66, 80],
+          [68, 80],
+          [70, 80],
+          [72, 80],
+          [74, 80]
+        ],
+        "stNiveis": [
+          [
+            32,
+            {
+              "pAtk": [
+                "mul",
+                0.8
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            36,
+            {
+              "pAtk": [
+                "mul",
+                0.8
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            40,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            43,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            46,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            49,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            52,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            55,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            58,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            60,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            62,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            64,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            66,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            68,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            70,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            72,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            74,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 32,
+      "suporte": {
+        "tipo": "debuff",
+        "nome": "Power Break",
+        "raio": 18.0,
+        "dur": 15,
+        "st": {
+          "pAtk": [
+            "mul",
+            0.77
+          ],
+          "grupo": [
+            "set",
+            "pa_down"
+          ],
+          "ordem": [
+            "set",
+            3.0
+          ]
+        },
+        "um": true
+      },
+      "fx": "conjura",
+      "cores": "sombra",
+      "som": "au_mag",
+      "desc": "Reduz na hora o P. Atk do inimigo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+    },
+    {
+      "name": "Stunning Shot",
+      "pose": "e_s1",
+      "cd": 10.0,
+      "dmg": 391,
+      "dur": 0.28,
+      "range": 27.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill101",
+      "l2": {
+        "id": 101,
+        "tipo": "PDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 900.0,
+        "skillRadius": null,
+        "reuse": 10000.0,
+        "minLvl": 36,
+        "niveis": [
+          [36, 344],
+          [36, 367],
+          [36, 391]
+        ],
+        "armas": [
+          "BOW"
+        ]
+      },
+      "unlock": 36,
+      "niveis": [
+        [36, 344],
+        [36, 367],
+        [36, 391]
+      ],
+      "proj": {
+        "speed": 32,
+        "width": 0.7,
+        "pierce": false,
+        "visual": "flecha",
+        "escala": 1.1,
+        "flecha": true
+      },
+      "golpe": {
+        "e": "stun",
+        "t": 2
+      },
+      "fx": "golpe",
+      "cores": "aura",
+      "som": "au_golpe",
+      "desc": "Stunning Shot"
+    },
+    {
+      "name": "Freezing Strike",
+      "pose": "e_s2",
+      "cd": 8.0,
+      "dmg": 65,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill105",
+      "l2": {
+        "id": 105,
+        "tipo": "MDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 8000.0,
+        "minLvl": 36,
+        "niveis": [
+          [36, 26],
+          [36, 28],
+          [40, 30],
+          [40, 31],
+          [43, 33],
+          [43, 34],
+          [46, 36],
+          [46, 37],
+          [49, 39],
+          [49, 40],
+          [52, 42],
+          [52, 43],
+          [55, 45],
+          [55, 46],
+          [58, 48],
+          [58, 49],
+          [60, 51],
+          [62, 53],
+          [64, 56],
+          [66, 58],
+          [68, 59],
+          [70, 61],
+          [72, 63],
+          [74, 65]
+        ]
+      },
+      "unlock": 36,
+      "niveis": [
+        [36, 26],
+        [36, 28],
+        [40, 30],
+        [40, 31],
+        [43, 33],
+        [43, 34],
+        [46, 36],
+        [46, 37],
+        [49, 39],
+        [49, 40],
+        [52, 42],
+        [52, 43],
+        [55, 45],
+        [55, 46],
+        [58, 48],
+        [58, 49],
+        [60, 51],
+        [62, 53],
+        [64, 56],
+        [66, 58],
+        [68, 59],
+        [70, 61],
+        [72, 63],
+        [74, 65]
+      ],
+      "proj": {
+        "speed": 120,
+        "width": 1.1,
+        "pierce": false,
+        "visual": "l2:|el_ice_bolt_ta|",
+        "escala": 1.1
+      },
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Congela o inimigo e reduz a velocidade dele na hora. Aqui: na mira (ate 18 m).",
+      "fxl2": {
+        "ca": [
+          "at_fatal_strike_ca"
+        ],
+        "ta": [
+          "el_ice_bolt_ta"
+        ]
+      }
+    },
+    {
+      "name": "Backstab",
+      "pose": "e_s3",
+      "cd": 11.0,
+      "dmg": 5479,
+      "dur": 0.3,
+      "range": 3.2,
+      "half": 0.9,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill30",
+      "l2": {
+        "id": 30,
+        "tipo": "BLOW",
+        "alvo": "TARGET_ONE",
+        "castRange": 40.0,
+        "skillRadius": null,
+        "reuse": 11000.0,
+        "minLvl": 40,
+        "niveis": [
+          [40, 1107],
+          [40, 1176],
+          [40, 1249],
+          [43, 1325],
+          [43, 1405],
+          [43, 1488],
+          [46, 1574],
+          [46, 1664],
+          [46, 1757],
+          [49, 1853],
+          [49, 1953],
+          [49, 2057],
+          [52, 2164],
+          [52, 2274],
+          [52, 2388],
+          [55, 2505],
+          [55, 2625],
+          [55, 2748],
+          [58, 2875],
+          [58, 3004],
+          [58, 3136],
+          [60, 3217],
+          [60, 3408],
+          [62, 3548],
+          [62, 3690],
+          [64, 3834],
+          [64, 3980],
+          [66, 4127],
+          [66, 4275],
+          [68, 4425],
+          [68, 4575],
+          [70, 4726],
+          [70, 4878],
+          [72, 5029],
+          [72, 5180],
+          [74, 5330],
+          [74, 5479]
+        ],
+        "armas": [
+          "DAGGER"
+        ]
+      },
+      "unlock": 40,
+      "niveis": [
+        [40, 1107],
+        [40, 1176],
+        [40, 1249],
+        [43, 1325],
+        [43, 1405],
+        [43, 1488],
+        [46, 1574],
+        [46, 1664],
+        [46, 1757],
+        [49, 1853],
+        [49, 1953],
+        [49, 2057],
+        [52, 2164],
+        [52, 2274],
+        [52, 2388],
+        [55, 2505],
+        [55, 2625],
+        [55, 2748],
+        [58, 2875],
+        [58, 3004],
+        [58, 3136],
+        [60, 3217],
+        [60, 3408],
+        [62, 3548],
+        [62, 3690],
+        [64, 3834],
+        [64, 3980],
+        [66, 4127],
+        [66, 4275],
+        [68, 4425],
+        [68, 4575],
+        [70, 4726],
+        [70, 4878],
+        [72, 5029],
+        [72, 5180],
+        [74, 5330],
+        [74, 5479]
+      ],
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
+      "cores": "aura",
+      "som": "au_golpe",
+      "desc": "Backstab"
+    },
+    {
+      "name": "Hex",
+      "pose": "e_s4",
+      "cd": 6.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.6,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill122",
+      "l2": {
+        "id": 122,
+        "tipo": "DEBUFF",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 6000.0,
+        "minLvl": 40,
+        "niveis": [
+          [40, 80],
+          [43, 80],
+          [46, 80],
+          [49, 80],
+          [52, 80],
+          [55, 80],
+          [58, 80],
+          [60, 80],
+          [62, 80],
+          [64, 80],
+          [66, 80],
+          [68, 80],
+          [70, 80],
+          [72, 80],
+          [74, 80]
+        ],
+        "stNiveis": [
+          [
+            40,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            43,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            46,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            49,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            52,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            55,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            58,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            60,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            62,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            64,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            66,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            68,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            70,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            72,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            74,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 40,
+      "suporte": {
+        "tipo": "debuff",
+        "nome": "Hex",
+        "raio": 18.0,
+        "dur": 15,
+        "st": {
+          "pDef": [
+            "mul",
+            0.77
+          ],
+          "grupo": [
+            "set",
+            "pd_down"
+          ],
+          "ordem": [
+            "set",
+            3.0
+          ]
+        },
+        "um": true
+      },
+      "fx": "conjura",
+      "cores": "sombra",
+      "som": "au_mag",
+      "desc": "Diminui na hora a P. Def do inimigo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+    },
+    {
+      "name": "Deadly Blow",
+      "pose": "e_s5",
+      "cd": 11.0,
+      "dmg": 5479,
+      "dur": 0.3,
+      "range": 3.2,
+      "half": 0.9,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill263",
+      "l2": {
+        "id": 263,
+        "tipo": "BLOW",
+        "alvo": "TARGET_ONE",
+        "castRange": 40.0,
+        "skillRadius": null,
+        "reuse": 11000.0,
+        "minLvl": 40,
+        "niveis": [
+          [40, 1107],
+          [40, 1176],
+          [40, 1249],
+          [43, 1325],
+          [43, 1405],
+          [43, 1488],
+          [46, 1574],
+          [46, 1664],
+          [46, 1757],
+          [49, 1853],
+          [49, 1953],
+          [49, 2057],
+          [52, 2164],
+          [52, 2274],
+          [52, 2388],
+          [55, 2505],
+          [55, 2625],
+          [55, 2748],
+          [58, 2875],
+          [58, 3004],
+          [58, 3136],
+          [60, 3271],
+          [60, 3408],
+          [62, 3548],
+          [62, 3690],
+          [64, 3834],
+          [64, 3980],
+          [66, 4127],
+          [66, 4275],
+          [68, 4425],
+          [68, 4575],
+          [70, 4726],
+          [70, 4878],
+          [72, 5029],
+          [72, 5180],
+          [74, 5330],
+          [74, 5479]
+        ],
+        "armas": [
+          "DAGGER"
+        ]
+      },
+      "unlock": 40,
+      "niveis": [
+        [40, 1107],
+        [40, 1176],
+        [40, 1249],
+        [43, 1325],
+        [43, 1405],
+        [43, 1488],
+        [46, 1574],
+        [46, 1664],
+        [46, 1757],
+        [49, 1853],
+        [49, 1953],
+        [49, 2057],
+        [52, 2164],
+        [52, 2274],
+        [52, 2388],
+        [55, 2505],
+        [55, 2625],
+        [55, 2748],
+        [58, 2875],
+        [58, 3004],
+        [58, 3136],
+        [60, 3271],
+        [60, 3408],
+        [62, 3548],
+        [62, 3690],
+        [64, 3834],
+        [64, 3980],
+        [66, 4127],
+        [66, 4275],
+        [68, 4425],
+        [68, 4575],
+        [70, 4726],
+        [70, 4878],
+        [72, 5029],
+        [72, 5180],
+        [74, 5330],
+        [74, 5479]
+      ],
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
+      "cores": "aura",
+      "som": "au_golpe",
+      "desc": "Deadly Blow",
+      "fxl2": {
+        "ca": [
+          "at_mortal_blow_ca",
+          "at_fatal_strike_ca",
+          "at_mortal_blow_cs"
+        ],
+        "ta": [
+          "at_fatal_strike_ta"
+        ]
+      }
+    },
+    {
+      "name": "Veil",
+      "pose": "e_s6",
+      "cd": 20.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 15.0,
+      "half": 0.7,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill106",
+      "l2": {
+        "id": 106,
+        "tipo": "AGGREMOVE",
+        "alvo": "TARGET_ONE",
+        "castRange": 500.0,
+        "skillRadius": null,
+        "reuse": 20000.0,
+        "minLvl": 43,
+        "niveis": [
+          [43, 70],
+          [46, 70],
+          [49, 70],
+          [52, 70],
+          [55, 70],
+          [58, 70],
+          [60, 70],
+          [62, 70],
+          [64, 70],
+          [66, 70],
+          [68, 70],
+          [70, 70],
+          [72, 70],
+          [74, 70]
+        ]
+      },
+      "unlock": 43,
+      "suporte": {
+        "tipo": "calma",
+        "um": true,
+        "tudo": false,
+        "raio": 15.0
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_buff",
+      "desc": "Veil"
+    },
+    {
+      "name": "Summon Treasure Key",
+      "pose": "e_s7",
+      "cd": 1200.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill419",
+      "l2": {
+        "id": 419,
+        "tipo": "EXTRACTABLE",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 1200000.0,
+        "minLvl": 46,
+        "niveis": [
+          [46, 0],
+          [58, 0],
+          [66, 0],
+          [74, 0]
+        ]
+      },
+      "unlock": 46,
+      "pronta": false,
+      "motivo": "EXTRACTABLE",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Summon Treasure Key",
+      "fxl2": {
+        "ca": [
+          "su_summon_a_ca"
+        ]
+      }
+    },
+    {
+      "name": "Trick",
+      "pose": "e_s1",
+      "cd": 30.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.7,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill11",
+      "l2": {
+        "id": 11,
+        "tipo": "AGGREDUCE_CHAR",
+        "alvo": "TARGET_ONE",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 30000.0,
+        "minLvl": 49,
+        "niveis": [
+          [49, 50],
+          [52, 50],
+          [55, 50],
+          [58, 50],
+          [60, 50],
+          [62, 50],
+          [64, 50],
+          [66, 50],
+          [68, 50],
+          [70, 50],
+          [72, 50],
+          [74, 50]
+        ],
+        "armas": [
+          "DAGGER"
+        ]
+      },
+      "unlock": 49,
+      "suporte": {
+        "tipo": "calma",
+        "um": true,
+        "tudo": false,
+        "raio": 12.0
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_buff",
+      "desc": "Trick"
+    },
+    {
+      "name": "Sand Bomb",
+      "pose": "e_s2",
+      "cd": 8.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6.0,
+      "half": 3.14,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill412",
+      "l2": {
+        "id": 412,
+        "tipo": "DEBUFF",
+        "alvo": "TARGET_AREA",
+        "castRange": 150.0,
+        "skillRadius": 200.0,
+        "reuse": 8000.0,
+        "minLvl": 55,
+        "niveis": [
+          [55, 40],
+          [58, 40],
+          [60, 40],
+          [62, 40],
+          [64, 40],
+          [66, 40],
+          [68, 40],
+          [70, 40],
+          [72, 40],
+          [74, 40]
+        ],
+        "stNiveis": [
+          [
+            55,
+            {
+              "accCombat": [
+                "add",
+                -6.0
+              ],
+              "grupo": [
+                "set",
+                "hit_down"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            58,
+            {
+              "accCombat": [
+                "add",
+                -6.0
+              ],
+              "grupo": [
+                "set",
+                "hit_down"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            60,
+            {
+              "accCombat": [
+                "add",
+                -6.0
+              ],
+              "grupo": [
+                "set",
+                "hit_down"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            62,
+            {
+              "accCombat": [
+                "add",
+                -6.0
+              ],
+              "grupo": [
+                "set",
+                "hit_down"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            64,
+            {
+              "accCombat": [
+                "add",
+                -6.0
+              ],
+              "grupo": [
+                "set",
+                "hit_down"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            66,
+            {
+              "accCombat": [
+                "add",
+                -8.0
+              ],
+              "grupo": [
+                "set",
+                "hit_down"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            68,
+            {
+              "accCombat": [
+                "add",
+                -9.0
+              ],
+              "grupo": [
+                "set",
+                "hit_down"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            70,
+            {
+              "accCombat": [
+                "add",
+                -10.0
+              ],
+              "grupo": [
+                "set",
+                "hit_down"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            72,
+            {
+              "accCombat": [
+                "add",
+                -11.0
+              ],
+              "grupo": [
+                "set",
+                "hit_down"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            74,
+            {
+              "accCombat": [
+                "add",
+                -12.0
+              ],
+              "grupo": [
+                "set",
+                "hit_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 55,
+      "suporte": {
+        "tipo": "debuff",
+        "nome": "Sand Bomb",
+        "raio": 6.0,
+        "dur": 30,
+        "st": {
+          "accCombat": [
+            "add",
+            -12.0
+          ],
+          "grupo": [
+            "set",
+            "hit_down"
+          ],
+          "ordem": [
+            "set",
+            3.0
+          ]
+        },
+        "fx": "ph_hate_ta"
+      },
+      "fx": "conjura",
+      "cores": "sombra",
+      "som": "au_mag",
+      "desc": "Sand Bomb",
+      "fxl2": {
+        "ca": [
+          "ph_hate_ca"
+        ],
+        "ta": [
+          "ph_hate_ta"
+        ]
+      }
+    },
+    {
+      "name": "Mortal Strike",
+      "pose": "e_s3",
+      "cd": 300.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill410",
+      "l2": {
+        "id": 410,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 300000.0,
+        "minLvl": 58,
+        "niveis": [
+          [58, 0],
+          [66, 0],
+          [74, 0]
+        ],
+        "armas": [
+          "DAGGER"
+        ],
+        "durBuff": 120,
+        "stNiveis": [
+          [
+            58,
+            {
+              "blowRate": [
+                "mul",
+                1.1
+              ],
+              "grupo": [
+                "set",
+                "might_mortal"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            66,
+            {
+              "blowRate": [
+                "mul",
+                1.15
+              ],
+              "grupo": [
+                "set",
+                "might_mortal"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            74,
+            {
+              "blowRate": [
+                "mul",
+                1.2
+              ],
+              "grupo": [
+                "set",
+                "might_mortal"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 58,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Mortal Strike",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 120,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "blowRate": [
+            "mul",
+            1.2
+          ],
+          "grupo": [
+            "set",
+            "might_mortal"
+          ],
+          "ordem": [
+            "set",
+            3.0
+          ]
+        },
+        "fx": "su_death_whisper_ta"
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_buff",
+      "desc": "Mortal Strike",
+      "fxl2": {
+        "ca": [
+          "su_empower_ca"
+        ],
+        "ta": [
+          "su_death_whisper_ta"
+        ]
+      }
+    },
+    {
+      "name": "Escape Shackle",
+      "pose": "e_s4",
+      "cd": 30.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill453",
+      "l2": {
+        "id": 453,
+        "tipo": "NEGATE",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 30000.0,
+        "minLvl": 60,
+        "niveis": [
+          [60, 0]
+        ]
+      },
+      "unlock": 60,
+      "suporte": {
+        "tipo": "negar",
+        "grupos": [
+          "root"
+        ],
+        "solta": true,
+        "fx": "el_aura_flare_ta"
+      },
+      "fx": "conjura",
+      "cores": "cura",
+      "som": "au_cura",
+      "desc": "Escape Shackle",
+      "fxl2": {
+        "ca": [
+          "el_aura_burn_ca"
+        ],
+        "ta": [
+          "el_aura_flare_ta"
+        ]
+      }
+    },
+    {
+      "name": "Blinding Blow",
+      "pose": "e_s5",
+      "cd": 90.0,
+      "dmg": 3653,
+      "dur": 0.3,
+      "range": 3.2,
+      "half": 0.9,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill321",
+      "l2": {
+        "id": 321,
+        "tipo": "BLOW",
+        "alvo": "TARGET_ONE",
+        "castRange": 40.0,
+        "skillRadius": null,
+        "reuse": 90000.0,
+        "minLvl": 66,
+        "niveis": [
+          [66, 2751],
+          [66, 2850],
+          [68, 2950],
+          [68, 3050],
+          [70, 3151],
+          [70, 3252],
+          [72, 3353],
+          [72, 3453],
+          [74, 3553],
+          [74, 3653]
+        ],
+        "armas": [
+          "DAGGER"
+        ]
+      },
+      "unlock": 66,
+      "niveis": [
+        [66, 2751],
+        [66, 2850],
+        [68, 2950],
+        [68, 3050],
+        [70, 3151],
+        [70, 3252],
+        [72, 3353],
+        [72, 3453],
+        [74, 3553],
+        [74, 3653]
+      ],
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
+      "cores": "aura",
+      "som": "au_golpe",
+      "desc": "Blinding Blow",
+      "fxl2": {
+        "ca": [
+          "at_mortal_blow_ca",
+          "at_fatal_strike_ca",
+          "at_mortal_blow_cs"
+        ],
+        "ta": [
+          "at_fatal_strike_ta"
+        ]
+      }
+    },
+    {
+      "name": "Lethal Blow",
+      "pose": "e_s6",
+      "cd": 15.0,
+      "dmg": 5773,
+      "dur": 0.3,
+      "range": 3.2,
+      "half": 0.9,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill344",
+      "l2": {
+        "id": 344,
+        "tipo": "BLOW",
+        "alvo": "TARGET_ONE",
+        "castRange": 40.0,
+        "skillRadius": null,
+        "reuse": 15000.0,
+        "minLvl": 76,
+        "niveis": [
+          [76, 5773]
+        ],
+        "armas": [
+          "DAGGER"
+        ]
+      },
+      "unlock": 76,
+      "niveis": [
+        [76, 5773]
+      ],
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
+      "cores": "aura",
+      "som": "au_golpe",
+      "desc": "Lethal Blow",
+      "fxl2": {
+        "ca": [
+          "at_fatal_strike_ca",
+          "at_fatal_strike_cs",
+          "at_mortal_blow_cs"
+        ],
+        "ta": [
+          "at_fatal_strike_ta"
+        ]
+      }
+    },
+    {
+      "name": "Bluff",
+      "pose": "e_s7",
+      "cd": 30.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.7,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill358",
+      "l2": {
+        "id": 358,
+        "tipo": "AGGREDUCE_CHAR",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 30000.0,
+        "minLvl": 77,
+        "niveis": [
+          [77, 60]
+        ],
+        "armas": [
+          "DAGGER"
+        ]
+      },
+      "unlock": 77,
+      "suporte": {
+        "tipo": "calma",
+        "um": true,
+        "tudo": false,
+        "raio": 18.0,
+        "fx": "at_bluff_ta"
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_buff",
+      "desc": "Bluff",
+      "fxl2": {
+        "ca": [
+          "at_bluff_ca",
+          "at_bluff_cs"
+        ],
+        "ta": [
+          "at_bluff_ta"
+        ]
+      }
+    },
+    {
+      "name": "Battle Force",
+      "pose": "e_s1",
+      "cd": 30.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill426",
+      "l2": {
+        "id": 426,
+        "tipo": "FUSION",
+        "alvo": "TARGET_PARTY_OTHER",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 30000.0,
+        "minLvl": 77,
+        "niveis": [
+          [77, 0]
+        ]
+      },
+      "unlock": 77,
+      "suporte": {
+        "tipo": "forca",
+        "nome": "Battle Force",
+        "st": {
+          "pAtk": [
+            "mul",
+            1.1
+          ],
+          "grupo": [
+            "set",
+            "BattleForce"
+          ],
+          "ordem": [
+            "set",
+            0.0
+          ]
+        },
+        "dur": 15,
+        "max": 3,
+        "raio": 12.0
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_buff",
+      "desc": "Battle Force",
+      "fxl2": {
+        "ca": [
+          "s_u806_ca",
+          "s_u806_cs"
+        ]
+      }
+    },
+    {
+      "name": "Focus Death",
+      "pose": "e_s2",
+      "cd": 120.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill355",
+      "l2": {
+        "id": 355,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 120000.0,
+        "minLvl": 78,
+        "niveis": [
+          [78, 0]
+        ],
+        "armas": [
+          "DAGGER"
+        ],
+        "durBuff": 120,
+        "stNiveis": [
+          [
+            78,
+            {
+              "blowRate": [
+                "mul",
+                1.6
+              ],
+              "cAtkPos": [
+                "mul",
+                1.9
+              ],
+              "grupo": [
+                "set",
+                "focus_dagger"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 78,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Focus Death",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 120,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "blowRate": [
+            "mul",
+            1.6
+          ],
+          "cAtkPos": [
+            "mul",
+            1.9
+          ],
+          "grupo": [
+            "set",
+            "focus_dagger"
+          ],
+          "ordem": [
+            "set",
+            1.0
+          ]
+        },
+        "fx": "mo_dash_ta"
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_buff",
+      "desc": "Focus Death",
+      "fxl2": {
+        "ca": [
+          "mo_dash_ca"
+        ],
+        "ta": [
+          "mo_dash_ta"
+        ]
+      }
+    },
+    {
+      "name": "Focus Power",
+      "pose": "e_s3",
+      "cd": 120.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill357",
+      "l2": {
+        "id": 357,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 120000.0,
+        "minLvl": 78,
+        "niveis": [
+          [78, 0]
+        ],
+        "armas": [
+          "DAGGER"
+        ],
+        "durBuff": 120,
+        "stNiveis": [
+          [
+            78,
+            {
+              "cAtkPos": [
+                "mul",
+                1.6
+              ],
+              "grupo": [
+                "set",
+                "focus_dagger"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 78,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Focus Power",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 120,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "cAtkPos": [
+            "mul",
+            1.6
+          ],
+          "grupo": [
+            "set",
+            "focus_dagger"
+          ],
+          "ordem": [
+            "set",
+            1.0
+          ]
+        },
+        "fx": "mo_dash_ta"
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_buff",
+      "desc": "Focus Power",
+      "fxl2": {
+        "ca": [
+          "mo_dash_ca"
+        ],
+        "ta": [
+          "mo_dash_ta"
+        ]
+      }
+    },
+    {
+      "name": "Counterattack",
+      "pose": "e_s4",
+      "cd": 300.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill447",
+      "l2": {
+        "id": 447,
+        "tipo": "BUFF",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 300000.0,
+        "minLvl": 79,
+        "niveis": [
+          [79, 0]
+        ],
+        "durBuff": 5,
+        "stNiveis": [
+          [
+            79,
+            {
+              "vengeancePdam": [
+                "add",
+                100.0
+              ],
+              "grupo": [
+                "set",
+                "counter_skill"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 79,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Counterattack",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 5,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "vengeancePdam": [
+            "add",
+            100.0
+          ],
+          "grupo": [
+            "set",
+            "counter_skill"
+          ],
+          "ordem": [
+            "set",
+            1.0
+          ]
+        },
+        "fx": "mo_reflect_damage_ta"
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_buff",
+      "desc": "Counterattack",
+      "fxl2": {
+        "ca": [
+          "mo_reflect_damage_ca"
+        ],
+        "ta": [
+          "mo_reflect_damage_ta"
+        ]
+      }
+    },
+    {
+      "name": "Symbol of the Assassin",
+      "pose": "e_s5",
+      "cd": 1800.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 5.4,
+      "half": 3.14,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill460",
+      "l2": {
+        "id": 460,
+        "tipo": "SIGNET",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": 180.0,
+        "reuse": 1800000.0,
+        "minLvl": 80,
+        "niveis": [
+          [80, 200]
+        ]
+      },
+      "unlock": 80,
+      "suporte": {
+        "tipo": "simbolo",
+        "nome": "Smokescreen",
+        "st": {
+          "rEvas": [
+            "add",
+            15.0
+          ],
+          "blowRate": [
+            "mul",
+            1.2
+          ],
+          "grupo": [
+            "set",
+            "combination"
+          ],
+          "ordem": [
+            "set",
+            1.0
+          ]
+        },
+        "raio": 5.4,
+        "tick": 5,
+        "n": 24,
+        "fx": "s_u807_ta"
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_buff",
+      "desc": "Symbol of the Assassin",
+      "fxl2": {
+        "ca": [
+          "s_u807_fighter_ca"
+        ],
+        "ta": [
+          "s_u807_ta"
+        ]
+      }
+    }
+  ],
+  "passivas": [
+    {
+      "id": 194,
+      "name": "Lucky",
+      "iconPng": "skill194",
+      "desc": "Lucky",
+      "unlock": 1,
+      "niveis": [
+        [
+          1,
+          1,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 1320,
+      "name": "Create Common Item",
+      "iconPng": "skill1320",
+      "desc": "Create Common Item",
+      "unlock": 1,
+      "niveis": [
+        [
+          1,
+          1,
+          []
+        ],
+        [
+          20,
+          2,
+          []
+        ],
+        [
+          28,
+          3,
+          []
+        ],
+        [
+          36,
+          4,
+          []
+        ],
+        [
+          43,
+          5,
+          []
+        ],
+        [
+          49,
+          6,
+          []
+        ],
+        [
+          55,
+          7,
+          []
+        ],
+        [
+          62,
+          8,
+          []
+        ],
+        [
+          70,
+          9,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 141,
+      "name": "Weapon Mastery",
+      "iconPng": "skill141",
+      "desc": "Weapon Mastery",
+      "unlock": 5,
+      "niveis": [
+        [
+          5,
+          1,
+          [
+            [
+              "pAtk",
+              "mul",
+              1.085,
+              null,
+              null
+            ],
+            [
+              "pAtk",
+              "add",
+              2.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          10,
+          2,
+          [
+            [
+              "pAtk",
+              "mul",
+              1.085,
+              null,
+              null
+            ],
+            [
+              "pAtk",
+              "add",
+              3.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          15,
+          3,
+          [
+            [
+              "pAtk",
+              "mul",
+              1.085,
+              null,
+              null
+            ],
+            [
+              "pAtk",
+              "add",
+              4.0,
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 142,
+      "name": "Armor Mastery",
+      "iconPng": "skill142",
+      "desc": "Armor Mastery",
+      "unlock": 5,
+      "niveis": [
+        [
+          5,
+          1,
+          [
+            [
+              "pDef",
+              "add",
+              9.0,
+              null,
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              0.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          10,
+          2,
+          [
+            [
+              "pDef",
+              "add",
+              11.0,
+              null,
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              0.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          10,
+          3,
+          [
+            [
+              "pDef",
+              "add",
+              12.0,
+              null,
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              0.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          15,
+          4,
+          [
+            [
+              "pDef",
+              "add",
+              13.0,
+              null,
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              3.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          15,
+          5,
+          [
+            [
+              "pDef",
+              "add",
+              14.0,
+              null,
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              3.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 294,
+      "name": "Shadow Sense",
+      "iconPng": "skill294",
+      "desc": "Shadow Sense",
+      "unlock": 15,
+      "niveis": [
+        [
+          15,
+          1,
+          [
+            [
+              "accCombat",
+              "add",
+              3.0,
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 113,
+      "name": "Long Shot",
+      "iconPng": "skill113",
+      "desc": "Long Shot",
+      "unlock": 20,
+      "niveis": [
+        [
+          20,
+          1,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 173,
+      "name": "Acrobatics",
+      "iconPng": "skill173",
+      "desc": "Acrobatics",
+      "unlock": 20,
+      "niveis": [
+        [
+          20,
+          1,
+          []
+        ],
+        [
+          55,
+          2,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 195,
+      "name": "Boost Breath",
+      "iconPng": "skill195",
+      "desc": "Boost Breath",
+      "unlock": 20,
+      "niveis": [
+        [
+          20,
+          1,
+          []
+        ],
+        [
+          55,
+          2,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 208,
+      "name": "Bow Mastery",
+      "iconPng": "skill208",
+      "desc": "Bow Mastery",
+      "unlock": 20,
+      "niveis": [
+        [
+          20,
+          1,
+          [
+            [
+              "pAtk",
+              "add",
+              10.3,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          20,
+          2,
+          [
+            [
+              "pAtk",
+              "add",
+              11.4,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          20,
+          3,
+          [
+            [
+              "pAtk",
+              "add",
+              27.6,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          24,
+          4,
+          [
+            [
+              "pAtk",
+              "add",
+              32.8,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          24,
+          5,
+          [
+            [
+              "pAtk",
+              "add",
+              35.6,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          24,
+          6,
+          [
+            [
+              "pAtk",
+              "add",
+              38.6,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          28,
+          7,
+          [
+            [
+              "pAtk",
+              "add",
+              45.2,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          28,
+          8,
+          [
+            [
+              "pAtk",
+              "add",
+              48.9,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          28,
+          9,
+          [
+            [
+              "pAtk",
+              "add",
+              52.7,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          32,
+          10,
+          [
+            [
+              "pAtk",
+              "add",
+              61.1,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          32,
+          11,
+          [
+            [
+              "pAtk",
+              "add",
+              65.6,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          32,
+          12,
+          [
+            [
+              "pAtk",
+              "add",
+              70.4,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          36,
+          13,
+          [
+            [
+              "pAtk",
+              "add",
+              80.9,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          36,
+          14,
+          [
+            [
+              "pAtk",
+              "add",
+              86.5,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          36,
+          15,
+          [
+            [
+              "pAtk",
+              "add",
+              92.4,
+              [
+                "BOW"
+              ],
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 209,
+      "name": "Dagger Mastery",
+      "iconPng": "skill209",
+      "desc": "Dagger Mastery",
+      "unlock": 20,
+      "niveis": [
+        [
+          20,
+          1,
+          [
+            [
+              "pAtk",
+              "add",
+              3.6,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          24,
+          2,
+          [
+            [
+              "pAtk",
+              "add",
+              6.0,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          28,
+          3,
+          [
+            [
+              "pAtk",
+              "add",
+              7.4,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          28,
+          4,
+          [
+            [
+              "pAtk",
+              "add",
+              9.0,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          32,
+          5,
+          [
+            [
+              "pAtk",
+              "add",
+              10.8,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          32,
+          6,
+          [
+            [
+              "pAtk",
+              "add",
+              12.8,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          36,
+          7,
+          [
+            [
+              "pAtk",
+              "add",
+              15.1,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          36,
+          8,
+          [
+            [
+              "pAtk",
+              "add",
+              17.6,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          40,
+          9,
+          [
+            [
+              "pAtk",
+              "add",
+              20.3,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          40,
+          10,
+          [
+            [
+              "pAtk",
+              "add",
+              21.8,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          40,
+          11,
+          [
+            [
+              "pAtk",
+              "add",
+              23.4,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          43,
+          12,
+          [
+            [
+              "pAtk",
+              "add",
+              25.0,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          43,
+          13,
+          [
+            [
+              "pAtk",
+              "add",
+              26.6,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          43,
+          14,
+          [
+            [
+              "pAtk",
+              "add",
+              28.4,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          46,
+          15,
+          [
+            [
+              "pAtk",
+              "add",
+              30.2,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          46,
+          16,
+          [
+            [
+              "pAtk",
+              "add",
+              32.1,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          46,
+          17,
+          [
+            [
+              "pAtk",
+              "add",
+              34.1,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          49,
+          18,
+          [
+            [
+              "pAtk",
+              "add",
+              36.1,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          49,
+          19,
+          [
+            [
+              "pAtk",
+              "add",
+              38.2,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          49,
+          20,
+          [
+            [
+              "pAtk",
+              "add",
+              40.4,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          52,
+          21,
+          [
+            [
+              "pAtk",
+              "add",
+              42.7,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          52,
+          22,
+          [
+            [
+              "pAtk",
+              "add",
+              45.0,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          52,
+          23,
+          [
+            [
+              "pAtk",
+              "add",
+              47.4,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          55,
+          24,
+          [
+            [
+              "pAtk",
+              "add",
+              49.9,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          55,
+          25,
+          [
+            [
+              "pAtk",
+              "add",
+              52.4,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          55,
+          26,
+          [
+            [
+              "pAtk",
+              "add",
+              55.0,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          58,
+          27,
+          [
+            [
+              "pAtk",
+              "add",
+              57.7,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          58,
+          28,
+          [
+            [
+              "pAtk",
+              "add",
+              60.4,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          58,
+          29,
+          [
+            [
+              "pAtk",
+              "add",
+              63.2,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          60,
+          30,
+          [
+            [
+              "pAtk",
+              "add",
+              66.1,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          60,
+          31,
+          [
+            [
+              "pAtk",
+              "add",
+              69.0,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          62,
+          32,
+          [
+            [
+              "pAtk",
+              "add",
+              71.9,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          62,
+          33,
+          [
+            [
+              "pAtk",
+              "add",
+              74.9,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          64,
+          34,
+          [
+            [
+              "pAtk",
+              "add",
+              78.0,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          64,
+          35,
+          [
+            [
+              "pAtk",
+              "add",
+              81.1,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          66,
+          36,
+          [
+            [
+              "pAtk",
+              "add",
+              84.2,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          66,
+          37,
+          [
+            [
+              "pAtk",
+              "add",
+              87.3,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          68,
+          38,
+          [
+            [
+              "pAtk",
+              "add",
+              90.5,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          68,
+          39,
+          [
+            [
+              "pAtk",
+              "add",
+              93.7,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          70,
+          40,
+          [
+            [
+              "pAtk",
+              "add",
+              96.8,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          70,
+          41,
+          [
+            [
+              "pAtk",
+              "add",
+              100.0,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          72,
+          42,
+          [
+            [
+              "pAtk",
+              "add",
+              103.2,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          72,
+          43,
+          [
+            [
+              "pAtk",
+              "add",
+              106.4,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          74,
+          44,
+          [
+            [
+              "pAtk",
+              "add",
+              109.6,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          74,
+          45,
+          [
+            [
+              "pAtk",
+              "add",
+              112.8,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 233,
+      "name": "Light Armor Mastery",
+      "iconPng": "skill233",
+      "desc": "Light Armor Mastery",
+      "unlock": 20,
+      "niveis": [
+        [
+          20,
+          1,
+          [
+            [
+              "pDef",
+              "add",
+              1.3,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              4.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          20,
+          2,
+          [
+            [
+              "pDef",
+              "add",
+              2.2,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              4.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          24,
+          3,
+          [
+            [
+              "pDef",
+              "add",
+              3.2,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              6.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          24,
+          4,
+          [
+            [
+              "pDef",
+              "add",
+              4.2,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              6.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          28,
+          5,
+          [
+            [
+              "pDef",
+              "add",
+              5.3,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          28,
+          6,
+          [
+            [
+              "pDef",
+              "add",
+              6.8,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          32,
+          7,
+          [
+            [
+              "pDef",
+              "add",
+              8.4,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          32,
+          8,
+          [
+            [
+              "pDef",
+              "add",
+              10.1,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          36,
+          9,
+          [
+            [
+              "pDef",
+              "add",
+              11.9,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          36,
+          10,
+          [
+            [
+              "pDef",
+              "add",
+              13.7,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          40,
+          11,
+          [
+            [
+              "pDef",
+              "add",
+              15.7,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          40,
+          12,
+          [
+            [
+              "pDef",
+              "add",
+              16.7,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          40,
+          13,
+          [
+            [
+              "pDef",
+              "add",
+              17.8,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          43,
+          14,
+          [
+            [
+              "pDef",
+              "add",
+              18.8,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          43,
+          15,
+          [
+            [
+              "pDef",
+              "add",
+              19.9,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          43,
+          16,
+          [
+            [
+              "pDef",
+              "add",
+              21.1,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          46,
+          17,
+          [
+            [
+              "pDef",
+              "add",
+              22.2,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          46,
+          18,
+          [
+            [
+              "pDef",
+              "add",
+              23.4,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          46,
+          19,
+          [
+            [
+              "pDef",
+              "add",
+              24.5,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          49,
+          20,
+          [
+            [
+              "pDef",
+              "add",
+              25.8,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          49,
+          21,
+          [
+            [
+              "pDef",
+              "add",
+              27.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          49,
+          22,
+          [
+            [
+              "pDef",
+              "add",
+              28.2,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          52,
+          23,
+          [
+            [
+              "pDef",
+              "add",
+              29.5,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          52,
+          24,
+          [
+            [
+              "pDef",
+              "add",
+              30.8,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          52,
+          25,
+          [
+            [
+              "pDef",
+              "add",
+              32.1,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          55,
+          26,
+          [
+            [
+              "pDef",
+              "add",
+              33.5,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          55,
+          27,
+          [
+            [
+              "pDef",
+              "add",
+              34.8,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          55,
+          28,
+          [
+            [
+              "pDef",
+              "add",
+              36.2,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          58,
+          29,
+          [
+            [
+              "pDef",
+              "add",
+              37.6,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          58,
+          30,
+          [
+            [
+              "pDef",
+              "add",
+              39.1,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          58,
+          31,
+          [
+            [
+              "pDef",
+              "add",
+              40.5,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          60,
+          32,
+          [
+            [
+              "pDef",
+              "add",
+              42.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          60,
+          33,
+          [
+            [
+              "pDef",
+              "add",
+              43.5,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          62,
+          34,
+          [
+            [
+              "pDef",
+              "add",
+              44.9,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          62,
+          35,
+          [
+            [
+              "pDef",
+              "add",
+              46.5,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          64,
+          36,
+          [
+            [
+              "pDef",
+              "add",
+              48.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          64,
+          37,
+          [
+            [
+              "pDef",
+              "add",
+              49.5,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          66,
+          38,
+          [
+            [
+              "pDef",
+              "add",
+              51.1,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          66,
+          39,
+          [
+            [
+              "pDef",
+              "add",
+              52.7,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          68,
+          40,
+          [
+            [
+              "pDef",
+              "add",
+              54.2,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          68,
+          41,
+          [
+            [
+              "pDef",
+              "add",
+              55.8,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          70,
+          42,
+          [
+            [
+              "pDef",
+              "add",
+              57.4,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          70,
+          43,
+          [
+            [
+              "pDef",
+              "add",
+              59.1,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          72,
+          44,
+          [
+            [
+              "pDef",
+              "add",
+              60.7,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          72,
+          45,
+          [
+            [
+              "pDef",
+              "add",
+              62.3,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          74,
+          46,
+          [
+            [
+              "pDef",
+              "add",
+              63.9,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          74,
+          47,
+          [
+            [
+              "pDef",
+              "add",
+              65.6,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "rEvas",
+              "add",
+              7.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 239,
+      "name": "Expertise S",
+      "iconPng": "skill239",
+      "desc": "Expertise S",
+      "unlock": 20,
+      "niveis": [
+        [
+          20,
+          1,
+          []
+        ],
+        [
+          40,
+          2,
+          []
+        ],
+        [
+          52,
+          3,
+          []
+        ],
+        [
+          61,
+          4,
+          []
+        ],
+        [
+          76,
+          5,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 193,
+      "name": "Critical Power",
+      "iconPng": "skill193",
+      "desc": "Critical Power",
+      "unlock": 24,
+      "niveis": [
+        [
+          24,
+          1,
+          []
+        ],
+        [
+          32,
+          2,
+          []
+        ],
+        [
+          40,
+          3,
+          []
+        ],
+        [
+          52,
+          4,
+          []
+        ],
+        [
+          64,
+          5,
+          []
+        ],
+        [
+          72,
+          6,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 198,
+      "name": "Boost Evasion",
+      "iconPng": "skill198",
+      "desc": "Boost Evasion",
+      "unlock": 24,
+      "niveis": [
+        [
+          24,
+          1,
+          [
+            [
+              "rEvas",
+              "add",
+              2.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          46,
+          2,
+          [
+            [
+              "rEvas",
+              "add",
+              3.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          58,
+          3,
+          [
+            [
+              "rEvas",
+              "add",
+              4.0,
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 169,
+      "name": "Quick Step",
+      "iconPng": "skill169",
+      "desc": "Quick Step",
+      "unlock": 28,
+      "niveis": [
+        [
+          28,
+          1,
+          [
+            [
+              "runSpd",
+              "add",
+              7.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          43,
+          2,
+          [
+            [
+              "runSpd",
+              "add",
+              11.0,
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 225,
+      "name": "Acrobatic Move",
+      "iconPng": "skill225",
+      "desc": "Acrobatic Move",
+      "unlock": 28,
+      "niveis": [
+        [
+          28,
+          1,
+          [
+            [
+              "rEvas",
+              "add",
+              4.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          43,
+          2,
+          [
+            [
+              "rEvas",
+              "add",
+              5.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          55,
+          3,
+          [
+            [
+              "rEvas",
+              "add",
+              6.0,
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 171,
+      "name": "Esprit",
+      "iconPng": "skill171",
+      "desc": "Esprit",
+      "unlock": 36,
+      "niveis": [
+        [
+          36,
+          1,
+          [
+            [
+              "regHp",
+              "add",
+              2.5,
+              null,
+              null
+            ],
+            [
+              "regMp",
+              "add",
+              1.8,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          43,
+          2,
+          [
+            [
+              "regHp",
+              "add",
+              3.0,
+              null,
+              null
+            ],
+            [
+              "regMp",
+              "add",
+              1.9,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          46,
+          3,
+          [
+            [
+              "regHp",
+              "add",
+              3.5,
+              null,
+              null
+            ],
+            [
+              "regMp",
+              "add",
+              2.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          49,
+          4,
+          [
+            [
+              "regHp",
+              "add",
+              4.0,
+              null,
+              null
+            ],
+            [
+              "regMp",
+              "add",
+              2.1,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          52,
+          5,
+          [
+            [
+              "regHp",
+              "add",
+              4.5,
+              null,
+              null
+            ],
+            [
+              "regMp",
+              "add",
+              2.2,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          62,
+          6,
+          [
+            [
+              "regHp",
+              "add",
+              5.0,
+              null,
+              null
+            ],
+            [
+              "regMp",
+              "add",
+              2.3,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          68,
+          7,
+          [
+            [
+              "regHp",
+              "add",
+              5.5,
+              null,
+              null
+            ],
+            [
+              "regMp",
+              "add",
+              2.4,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          74,
+          8,
+          [
+            [
+              "regHp",
+              "add",
+              6.0,
+              null,
+              null
+            ],
+            [
+              "regMp",
+              "add",
+              2.5,
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 1405,
+      "name": "Divine Inspiration",
+      "iconPng": "skill1405",
+      "desc": "Divine Inspiration",
+      "unlock": 52,
+      "niveis": [
+        [
+          52,
+          1,
+          []
+        ],
+        [
+          61,
+          2,
+          []
+        ],
+        [
+          76,
+          3,
+          []
+        ],
+        [
+          76,
+          4,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 328,
+      "name": "Wisdom",
+      "iconPng": "skill328",
+      "desc": "Wisdom",
+      "unlock": 76,
+      "niveis": [
+        [
+          76,
+          1,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 330,
+      "name": "Skill Mastery",
+      "iconPng": "skill330",
+      "desc": "Skill Mastery",
+      "unlock": 77,
+      "niveis": [
+        [
+          77,
+          1,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 432,
+      "name": "Assassination",
+      "iconPng": "skill432",
+      "desc": "Assassination",
+      "unlock": 78,
+      "niveis": [
+        [
+          78,
+          1,
+          [
+            [
+              "pAtk",
+              "add",
+              70.0,
+              [
+                "DAGGER"
+              ],
+              null
+            ]
+          ]
+        ]
+      ]
+    }
+  ]
+}

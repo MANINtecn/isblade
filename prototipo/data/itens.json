@@ -41569,6 +41569,9 @@
   "phoenixknight": [
    "heavy"
   ],
+  "shillientemplar": [
+   "heavy"
+  ],
   "hellknight": [
    "heavy"
   ],
@@ -41615,7 +41618,13 @@
   "warlock": [
    "robe"
   ],
+  "phantomsummoner": [
+   "robe"
+  ],
   "archmage": [
+   "robe"
+  ],
+  "stormscreamer": [
    "robe"
   ],
   "soultaker": [
@@ -41624,11 +41633,22 @@
   "arcanalord": [
    "robe"
   ],
+  "spectralmaster": [
+   "robe"
+  ],
   "cleric": [
    "robe",
    "light"
   ],
+  "shillienoracle": [
+   "robe",
+   "light"
+  ],
   "bishop": [
+   "robe",
+   "light"
+  ],
+  "shillienelder": [
    "robe",
    "light"
   ],
@@ -41644,11 +41664,19 @@
    "robe",
    "light"
   ],
+  "shilliensaint": [
+   "robe",
+   "light"
+  ],
   "hierophant": [
    "robe",
    "light"
   ],
   "warrior": [
+   "heavy",
+   "light"
+  ],
+  "bladedancer": [
    "heavy",
    "light"
   ],
@@ -41664,6 +41692,10 @@
    "heavy",
    "light"
   ],
+  "spectraldancer": [
+   "heavy",
+   "light"
+  ],
   "dreadnought": [
    "heavy",
    "light"
@@ -41671,16 +41703,31 @@
   "rogue": [
    "light"
   ],
+  "assassin": [
+   "light"
+  ],
   "treasurehunter": [
+   "light"
+  ],
+  "abysswalker": [
    "light"
   ],
   "hawkeye": [
    "light"
   ],
+  "phantomranger": [
+   "light"
+  ],
   "adventurer": [
    "light"
   ],
+  "ghosthunter": [
+   "light"
+  ],
   "sagittarius": [
+   "light"
+  ],
+  "ghostsentinel": [
    "light"
   ]
  },

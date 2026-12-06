@@ -132,5 +132,56 @@
    "LineageMonstersTex3.unicorn_magnus_t00",
    "LineageMonstersTex3.unicorn_magnus_t01"
   ]
+ },
+ {
+  "grupo": "pet",
+  "id": 14479,
+  "nome": "Summon Shadow",
+  "mesh": "LineageMonsters.shadow_m00",
+  "tex": [
+   "LineageMonstersTex.shadow_t00",
+   "LineageMonstersTex.shadow_t01"
+  ]
+ },
+ {
+  "grupo": "pet",
+  "id": 14527,
+  "nome": "Silhouette",
+  "mesh": "LineageMonsters.silhouette_m00",
+  "tex": [
+   "LineageMonstersTex.silhouette_t00",
+   "LineageMonstersTex.silhouette_t01"
+  ]
+ },
+ {
+  "grupo": "pet",
+  "id": 14575,
+  "nome": "Soulless",
+  "mesh": "LineageMonsters.shadeless_m00",
+  "tex": [
+   "LineageMonstersTex.shadeless_t00",
+   "LineageMonstersTex.shadeless_t01"
+  ]
+ },
+ {
+  "grupo": "pet",
+  "id": 14619,
+  "nome": "Nightshade",
+  "mesh": "LineageMonsters2.knight_of_shadow_m00",
+  "tex": [
+   "LineageMonstersTex2.knight_of_shadow_t00",
+   "LineageMonstersTex2.knight_of_shadow_t01"
+  ]
+ },
+ {
+  "grupo": "pet",
+  "id": 14838,
+  "nome": "Spectral Lord",
+  "mesh": "LineageMonsters3.spectral_knight_m00",
+  "tex": [
+   "LineageMonstersTex3.spectral_knight_t00",
+   "LineageMonstersTex3.spectral_knight_t01",
+   "LineageMonstersTex3.spectral_knight_t02"
+  ]
  }
 ]

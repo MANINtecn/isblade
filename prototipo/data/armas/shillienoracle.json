@@ -1,0 +1,3388 @@
+{
+  "id": "shillienoracle",
+  "name": "Shillien Oracle",
+  "_nota": "Shillien Oracle do L2 (classe teste ate o Nv 40, dono 28/11/2026). Gerado por tools/classes_l2/montar_magos.py com os numeros do aCis (Dark Mystic > Shillien Oracle). 1a profissao (Nv 20-39). No Nv 40: Shillien Elder.",
+  "mastery": {
+    "xpHit": 1,
+    "xpSkill": 2,
+    "levels": [
+      0,
+      30,
+      90,
+      180,
+      320,
+      520
+    ]
+  },
+  "variants": [],
+  "basico": {
+    "_nota": "Wind Strike do L2 vira o ataque padrao (3 golpes do combo).",
+    "name": "Wind Strike",
+    "tipo": "proj",
+    "dmg": 18,
+    "range": 18.0,
+    "css": "#e8ffe0",
+    "som": "bp_b",
+    "proj": {
+      "speed": 18,
+      "width": 0.9,
+      "pierce": false,
+      "visual": "l2:el_wind_strike_fl|el_wind_strike_ta|wind",
+      "escala": 1.3
+    },
+    "fxl2": {
+      "ca": [
+        "el_wind_strike_ca",
+        "el_wind_strike_pr"
+      ],
+      "fl": [
+        "el_wind_strike_fl"
+      ],
+      "ta": [
+        "el_wind_strike_ta"
+      ]
+    },
+    "l2": {
+      "id": 1177,
+      "power": 21,
+      "niveis": [
+        [1, 12],
+        [7, 13],
+        [7, 15],
+        [14, 18],
+        [14, 21]
+      ],
+      "reuse": 6000.0,
+      "hitTime": 4000.0
+    },
+    "niveis": {
+      "sweep": {
+        "n": 1,
+        "mul": 0.8
+      },
+      "thrust": {
+        "n": 2,
+        "mul": 1.0
+      },
+      "spin": {
+        "n": 3,
+        "mul": 1.2
+      }
+    }
+  },
+  "sons": {
+    "bp_b_swing": [
+      [
+        "wind_strike_cast",
+        0.6,
+        1.1
+      ]
+    ],
+    "bp_b_hit": [
+      [
+        "wind_strike_explotion",
+        0.7,
+        1
+      ]
+    ],
+    "au_mag_swing": [
+      [
+        "wind_strike_cast",
+        0.6,
+        1.1
+      ]
+    ],
+    "au_mag_hit": [
+      [
+        "wind_strike_explotion",
+        0.7,
+        1
+      ]
+    ],
+    "au_cura_swing": [
+      [
+        "heal_cast",
+        0.6,
+        1.1
+      ]
+    ],
+    "au_cura_hit": [
+      [
+        "heal_shot",
+        0.7,
+        1
+      ]
+    ],
+    "au_buff_swing": [
+      [
+        "shield_cast",
+        0.6,
+        1.1
+      ]
+    ],
+    "au_buff_hit": [
+      [
+        "shield_shot",
+        0.7,
+        1
+      ]
+    ],
+    "au_golpe_swing": [
+      [
+        "power_strike_cast",
+        0.6,
+        1.1
+      ]
+    ],
+    "au_golpe_hit": [
+      [
+        "power_strike_shot",
+        0.7,
+        1
+      ]
+    ],
+    "au_dreno_swing": [
+      [
+        "drain_energy_cast",
+        0.6,
+        1.1
+      ]
+    ],
+    "au_dreno_hit": [
+      [
+        "drain_energy_shot",
+        0.7,
+        1
+      ]
+    ]
+  },
+  "skills": [
+    {
+      "name": "Self Heal",
+      "pose": "e_s1",
+      "cd": 10.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1216",
+      "l2": {
+        "id": 1216,
+        "tipo": "HEAL",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 10000.0,
+        "minLvl": 1,
+        "niveis": [
+          [1, 42]
+        ],
+        "curaNiveis": [
+          [1, 42]
+        ]
+      },
+      "unlock": 1,
+      "cura": 42,
+      "suporte": {
+        "tipo": "cura",
+        "alvo": "eu",
+        "fx": "wh_heal_ta"
+      },
+      "fx": "conjura",
+      "cores": "cura",
+      "som": "au_cura",
+      "desc": "Recupera HP. Aqui: em voce.",
+      "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
+        "ta": [
+          "wh_heal_ta"
+        ]
+      }
+    },
+    {
+      "name": "Heal",
+      "pose": "e_s2",
+      "cd": 10.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1011",
+      "l2": {
+        "id": 1011,
+        "tipo": "HEAL",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 10000.0,
+        "minLvl": 7,
+        "niveis": [
+          [7, 49],
+          [7, 58],
+          [7, 67],
+          [14, 83],
+          [14, 95],
+          [14, 107],
+          [20, 121],
+          [20, 135],
+          [20, 151],
+          [25, 176],
+          [25, 185],
+          [25, 195],
+          [30, 224],
+          [30, 234],
+          [30, 245],
+          [35, 278],
+          [35, 289],
+          [35, 301]
+        ],
+        "curaNiveis": [
+          [7, 49],
+          [7, 58],
+          [7, 67],
+          [14, 83],
+          [14, 95],
+          [14, 107],
+          [20, 121],
+          [20, 135],
+          [20, 151],
+          [25, 176],
+          [25, 185],
+          [25, 195],
+          [30, 224],
+          [30, 234],
+          [30, 245],
+          [35, 278],
+          [35, 289],
+          [35, 301]
+        ]
+      },
+      "unlock": 7,
+      "cura": 301,
+      "suporte": {
+        "tipo": "cura",
+        "fx": "wh_heal_ta"
+      },
+      "fx": "conjura",
+      "cores": "cura",
+      "som": "au_cura",
+      "desc": "Recupera HP. Aqui: o aliado da mira (ate 18 m) ou voce.",
+      "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
+        "ta": [
+          "wh_heal_ta"
+        ]
+      }
+    },
+    {
+      "name": "Cure Poison",
+      "pose": "e_s3",
+      "cd": 15.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1012",
+      "l2": {
+        "id": 1012,
+        "tipo": "NEGATE",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 15000.0,
+        "minLvl": 7,
+        "niveis": [
+          [7, 0],
+          [35, 0]
+        ]
+      },
+      "unlock": 7,
+      "suporte": {
+        "tipo": "negar",
+        "grupos": [
+          "poison"
+        ],
+        "alvo": "um",
+        "fx": "wh_cure_poison_ta"
+      },
+      "fx": "conjura",
+      "cores": "cura",
+      "som": "au_cura",
+      "desc": "Cura envenenamento. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
+        "ta": [
+          "wh_cure_poison_ta"
+        ]
+      }
+    },
+    {
+      "name": "Shield",
+      "pose": "e_s4",
+      "cd": 6.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1040",
+      "l2": {
+        "id": 1040,
+        "tipo": "BUFF",
+        "alvo": "TARGET_ONE",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 6000.0,
+        "minLvl": 7,
+        "niveis": [
+          [7, 0],
+          [25, 0]
+        ],
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            7,
+            {
+              "pDef": [
+                "mul",
+                1.08
+              ],
+              "grupo": [
+                "set",
+                "pd_up"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            25,
+            {
+              "pDef": [
+                "mul",
+                1.12
+              ],
+              "grupo": [
+                "set",
+                "pd_up"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 7,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Shield",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "pDef": [
+            "mul",
+            1.12
+          ],
+          "grupo": [
+            "set",
+            "pd_up"
+          ],
+          "ordem": [
+            "set",
+            2.0
+          ]
+        },
+        "fx": "wh_shield_ta"
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_buff",
+      "desc": "Aumenta a P. Def por um tempo. Aqui: o aliado da mira (ate 12 m) ou voce.",
+      "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
+        "ta": [
+          "wh_shield_ta"
+        ]
+      }
+    },
+    {
+      "name": "Might",
+      "pose": "e_s5",
+      "cd": 6.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1068",
+      "l2": {
+        "id": 1068,
+        "tipo": "BUFF",
+        "alvo": "TARGET_ONE",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 6000.0,
+        "minLvl": 7,
+        "niveis": [
+          [7, 0],
+          [20, 0]
+        ],
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            7,
+            {
+              "pAtk": [
+                "mul",
+                1.08
+              ],
+              "grupo": [
+                "set",
+                "pa_up"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            20,
+            {
+              "pAtk": [
+                "mul",
+                1.12
+              ],
+              "grupo": [
+                "set",
+                "pa_up"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 7,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Might",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "pAtk": [
+            "mul",
+            1.12
+          ],
+          "grupo": [
+            "set",
+            "pa_up"
+          ],
+          "ordem": [
+            "set",
+            2.0
+          ]
+        },
+        "fx": "su_might_ta"
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_buff",
+      "desc": "Aumenta o P. Atk por um tempo. Aqui: o aliado da mira (ate 12 m) ou voce.",
+      "fxl2": {
+        "ca": [
+          "su_empower_ca"
+        ],
+        "ta": [
+          "su_might_ta"
+        ]
+      }
+    },
+    {
+      "name": "Curse: Poison",
+      "pose": "e_s6",
+      "cd": 12.0,
+      "dmg": 240,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 3.14,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1168",
+      "l2": {
+        "id": 1168,
+        "tipo": "POISON",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 12000.0,
+        "minLvl": 7,
+        "niveis": [
+          [7, 240]
+        ]
+      },
+      "unlock": 7,
+      "niveis": [
+        [7, 240]
+      ],
+      "mira": true,
+      "mira_min": 3,
+      "mira_max": 18.0,
+      "raio": [
+        4.5
+      ],
+      "area": {
+        "delay": 0.6,
+        "raio": 4.5,
+        "ticks": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15,
+          18,
+          21,
+          24,
+          27
+        ],
+        "peso": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "fx": "conjura",
+      "cores": "ventoverde",
+      "som": "au_mag",
+      "desc": "Maldicao venenosa instantanea. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "bl_berserker_spirit_ca"
+        ],
+        "ta": [
+          "bl_curse_poison_ta"
+        ]
+      }
+    },
+    {
+      "name": "Ice Bolt",
+      "pose": "e_s7",
+      "cd": 8.0,
+      "dmg": 13,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1184",
+      "l2": {
+        "id": 1184,
+        "tipo": "MDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 8000.0,
+        "minLvl": 7,
+        "niveis": [
+          [7, 8],
+          [7, 9],
+          [14, 11],
+          [14, 13]
+        ]
+      },
+      "unlock": 7,
+      "niveis": [
+        [7, 8],
+        [7, 9],
+        [14, 11],
+        [14, 13]
+      ],
+      "proj": {
+        "speed": 120,
+        "width": 1.1,
+        "pierce": false,
+        "visual": "l2:|el_ice_bolt_ta|",
+        "escala": 1.1
+      },
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Congela o inimigo e reduz a velocidade dele na hora. Aqui: na mira (ate 18 m).",
+      "fxl2": {
+        "ca": [
+          "el_ice_bolt_ca"
+        ],
+        "ta": [
+          "el_ice_bolt_ta"
+        ]
+      }
+    },
+    {
+      "name": "Battle Heal",
+      "pose": "e_s1",
+      "cd": 3.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1015",
+      "l2": {
+        "id": 1015,
+        "tipo": "HEAL",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 3000.0,
+        "minLvl": 14,
+        "niveis": [
+          [14, 83],
+          [14, 95],
+          [14, 107],
+          [20, 121],
+          [20, 135],
+          [20, 151],
+          [25, 176],
+          [25, 185],
+          [25, 195],
+          [30, 224],
+          [30, 234],
+          [30, 245],
+          [35, 278],
+          [35, 289],
+          [35, 301]
+        ],
+        "curaNiveis": [
+          [14, 83],
+          [14, 95],
+          [14, 107],
+          [20, 121],
+          [20, 135],
+          [20, 151],
+          [25, 176],
+          [25, 185],
+          [25, 195],
+          [30, 224],
+          [30, 234],
+          [30, 245],
+          [35, 278],
+          [35, 289],
+          [35, 301]
+        ]
+      },
+      "unlock": 14,
+      "cura": 301,
+      "suporte": {
+        "tipo": "cura",
+        "fx": "wh_heal_ta"
+      },
+      "fx": "conjura",
+      "cores": "cura",
+      "som": "au_cura",
+      "desc": "Recupera HP rapidamente. Aqui: o aliado da mira (ate 18 m) ou voce.",
+      "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
+        "ta": [
+          "wh_heal_ta"
+        ]
+      }
+    },
+    {
+      "name": "Group Heal",
+      "pose": "e_s2",
+      "cd": 25.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 30.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1027",
+      "l2": {
+        "id": 1027,
+        "tipo": "HEAL",
+        "alvo": "TARGET_PARTY",
+        "castRange": null,
+        "skillRadius": 1000.0,
+        "reuse": 25000.0,
+        "minLvl": 14,
+        "niveis": [
+          [14, 66],
+          [14, 76],
+          [14, 86],
+          [20, 97],
+          [20, 108],
+          [20, 121],
+          [25, 141],
+          [25, 148],
+          [25, 156],
+          [30, 179],
+          [30, 188],
+          [30, 196],
+          [35, 222],
+          [35, 231],
+          [35, 241]
+        ],
+        "curaNiveis": [
+          [14, 66],
+          [14, 76],
+          [14, 86],
+          [20, 97],
+          [20, 108],
+          [20, 121],
+          [25, 141],
+          [25, 148],
+          [25, 156],
+          [30, 179],
+          [30, 188],
+          [30, 196],
+          [35, 222],
+          [35, 231],
+          [35, 241]
+        ]
+      },
+      "unlock": 14,
+      "cura": 241,
+      "suporte": {
+        "tipo": "curagrupo",
+        "raio": 30.0,
+        "fx": "wh_heal_ta"
+      },
+      "fx": "conjura",
+      "cores": "cura",
+      "som": "au_cura",
+      "desc": "Recupera o HP dos membros do grupo. Aqui: voce e o seu grupo ate 30 m.",
+      "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
+        "ta": [
+          "wh_heal_ta"
+        ]
+      }
+    },
+    {
+      "name": "Vampiric Touch",
+      "pose": "e_s3",
+      "cd": 12.0,
+      "dmg": 21,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1147",
+      "l2": {
+        "id": 1147,
+        "tipo": "DRAIN",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 12000.0,
+        "minLvl": 14,
+        "niveis": [
+          [14, 18],
+          [14, 21]
+        ]
+      },
+      "unlock": 14,
+      "niveis": [
+        [14, 18],
+        [14, 21]
+      ],
+      "proj": {
+        "speed": 120,
+        "width": 1.1,
+        "pierce": false,
+        "visual": "morcegos",
+        "escala": 1.1
+      },
+      "golpe": {
+        "e": "leve"
+      },
+      "roubo": 0.4,
+      "fx": "conjura",
+      "cores": "sangue",
+      "som": "au_dreno",
+      "desc": "Absorve HP. Aqui: na mira (ate 18 m)."
+    },
+    {
+      "name": "Wind Shackle",
+      "pose": "e_s4",
+      "cd": 8.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.6,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1206",
+      "l2": {
+        "id": 1206,
+        "tipo": "DEBUFF",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 8000.0,
+        "minLvl": 14,
+        "niveis": [
+          [14, 80],
+          [20, 80],
+          [25, 80],
+          [30, 80],
+          [35, 80]
+        ],
+        "stNiveis": [
+          [
+            14,
+            {
+              "pAtkSpd": [
+                "mul",
+                0.83
+              ],
+              "grupo": [
+                "set",
+                "attack_time_up"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            20,
+            {
+              "pAtkSpd": [
+                "mul",
+                0.8
+              ],
+              "grupo": [
+                "set",
+                "attack_time_up"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            25,
+            {
+              "pAtkSpd": [
+                "mul",
+                0.8
+              ],
+              "grupo": [
+                "set",
+                "attack_time_up"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            30,
+            {
+              "pAtkSpd": [
+                "mul",
+                0.8
+              ],
+              "grupo": [
+                "set",
+                "attack_time_up"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            35,
+            {
+              "pAtkSpd": [
+                "mul",
+                0.8
+              ],
+              "grupo": [
+                "set",
+                "attack_time_up"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 14,
+      "suporte": {
+        "tipo": "debuff",
+        "nome": "Wind Shackle",
+        "raio": 18.0,
+        "dur": 15,
+        "st": {
+          "pAtkSpd": [
+            "mul",
+            0.8
+          ],
+          "grupo": [
+            "set",
+            "attack_time_up"
+          ],
+          "ordem": [
+            "set",
+            2.0
+          ]
+        },
+        "um": true,
+        "fx": "m_u009_c"
+      },
+      "fx": "conjura",
+      "cores": "sombra",
+      "som": "au_mag",
+      "desc": "O espirito do vento ataca e reduz a velocidade de ataque do alvo. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "m_u009_a"
+        ],
+        "ta": [
+          "m_u009_c"
+        ]
+      }
+    },
+    {
+      "name": "Resurrection",
+      "pose": "e_s5",
+      "cd": 120.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1016",
+      "l2": {
+        "id": 1016,
+        "tipo": "RESURRECT",
+        "alvo": "TARGET_CORPSE_PLAYER",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 120000.0,
+        "minLvl": 20,
+        "niveis": [
+          [20, 0],
+          [30, 20]
+        ]
+      },
+      "unlock": 20,
+      "suporte": {
+        "tipo": "revive",
+        "vida": 0.3,
+        "canal": 2,
+        "imune": 2,
+        "fx": "wh_resurrection_ta"
+      },
+      "fx": "conjura",
+      "cores": "cura",
+      "som": "au_cura",
+      "desc": "Ressuscita um corpo. Aqui: o aliado caido na mira.",
+      "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
+        "ta": [
+          "wh_resurrection_ta"
+        ]
+      }
+    },
+    {
+      "name": "Disrupt Undead",
+      "pose": "e_s6",
+      "cd": 4.0,
+      "dmg": 36,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1031",
+      "l2": {
+        "id": 1031,
+        "tipo": "MDAM",
+        "alvo": "TARGET_UNDEAD",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 4000.0,
+        "minLvl": 20,
+        "niveis": [
+          [20, 19],
+          [20, 21],
+          [25, 24],
+          [25, 25],
+          [30, 28],
+          [30, 30],
+          [35, 33],
+          [35, 36]
+        ]
+      },
+      "unlock": 20,
+      "niveis": [
+        [20, 19],
+        [20, 21],
+        [25, 24],
+        [25, 25],
+        [30, 28],
+        [30, 30],
+        [35, 33],
+        [35, 36]
+      ],
+      "proj": {
+        "speed": 120,
+        "width": 1.1,
+        "pierce": false,
+        "visual": "l2:|wh_disrupt_undead_ta|",
+        "escala": 1.1
+      },
+      "golpe": {
+        "e": "leve"
+      },
+      "so": "undead",
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Causa dano em monstros mortos-vivos. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "wh_sec_heal_ca"
+        ],
+        "ta": [
+          "wh_disrupt_undead_ta"
+        ]
+      }
+    },
+    {
+      "name": "Kiss of Eva",
+      "pose": "e_s7",
+      "cd": 6.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1073",
+      "l2": {
+        "id": 1073,
+        "tipo": "BUFF",
+        "alvo": "TARGET_ONE",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 6000.0,
+        "minLvl": 20,
+        "niveis": [
+          [20, 0]
+        ],
+        "durBuff": 1200,
+        "stNiveis": [
+          [
+            20,
+            {
+              "breath": [
+                "mul",
+                5.0
+              ],
+              "grupo": [
+                "set",
+                "max_breath_up"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 20,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Kiss of Eva",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "breath": [
+            "mul",
+            5.0
+          ],
+          "grupo": [
+            "set",
+            "max_breath_up"
+          ],
+          "ordem": [
+            "set",
+            2.0
+          ]
+        }
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_buff",
+      "desc": "Aumenta por um tempo o folego (tempo debaixo da agua). Aqui: em breve (a mecanica ainda nao existe no jogo)."
+    },
+    {
+      "name": "Concentration",
+      "pose": "e_s1",
+      "cd": 6.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1078",
+      "l2": {
+        "id": 1078,
+        "tipo": "BUFF",
+        "alvo": "TARGET_ONE",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 6000.0,
+        "minLvl": 20,
+        "niveis": [
+          [20, 0],
+          [30, 0]
+        ],
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            20,
+            {
+              "cancel": [
+                "add",
+                -18.0
+              ],
+              "grupo": [
+                "set",
+                "cancel_prob_down"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            30,
+            {
+              "cancel": [
+                "add",
+                -25.0
+              ],
+              "grupo": [
+                "set",
+                "cancel_prob_down"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 20,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Concentration",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "cancel": [
+            "add",
+            -25.0
+          ],
+          "grupo": [
+            "set",
+            "cancel_prob_down"
+          ],
+          "ordem": [
+            "set",
+            2.0
+          ]
+        },
+        "fx": "su_concentration_ta"
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_buff",
+      "desc": "Diminui por um tempo a chance de a magia ser interrompida por dano. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "su_empower_ca"
+        ],
+        "ta": [
+          "su_concentration_ta"
+        ]
+      }
+    },
+    {
+      "name": "Wind Walk",
+      "pose": "e_s2",
+      "cd": 6.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1204",
+      "l2": {
+        "id": 1204,
+        "tipo": "BUFF",
+        "alvo": "TARGET_ONE",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 6000.0,
+        "minLvl": 20,
+        "niveis": [
+          [20, 0],
+          [30, 0]
+        ],
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            20,
+            {
+              "runSpd": [
+                "add",
+                20.0
+              ],
+              "grupo": [
+                "set",
+                "speed_up"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            30,
+            {
+              "runSpd": [
+                "add",
+                33.0
+              ],
+              "grupo": [
+                "set",
+                "speed_up"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 20,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Wind Walk",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "runSpd": [
+            "add",
+            33.0
+          ],
+          "grupo": [
+            "set",
+            "speed_up"
+          ],
+          "ordem": [
+            "set",
+            2.0
+          ]
+        }
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_buff",
+      "desc": "Aumenta a velocidade por um tempo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+    },
+    {
+      "name": "Mental Shield",
+      "pose": "e_s3",
+      "cd": 6.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1035",
+      "l2": {
+        "id": 1035,
+        "tipo": "BUFF",
+        "alvo": "TARGET_ONE",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 6000.0,
+        "minLvl": 25,
+        "niveis": [
+          [25, 0]
+        ],
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            25,
+            {
+              "resCC": [
+                "add",
+                20.0
+              ],
+              "grupo": [
+                "set",
+                "resist_derangement"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 25,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Mental Shield",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "resCC": [
+            "add",
+            20.0
+          ],
+          "grupo": [
+            "set",
+            "resist_derangement"
+          ],
+          "ordem": [
+            "set",
+            1.0
+          ]
+        },
+        "fx": "wh_mental_shield_ta"
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_buff",
+      "desc": "Aumenta por um tempo a resistencia a prisao, sono, medo e ataques mentais. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
+        "ta": [
+          "wh_mental_shield_ta"
+        ]
+      }
+    },
+    {
+      "name": "Greater Empower",
+      "pose": "e_s4",
+      "cd": 6.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1059",
+      "l2": {
+        "id": 1059,
+        "tipo": "BUFF",
+        "alvo": "TARGET_ONE",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 6000.0,
+        "minLvl": 25,
+        "niveis": [
+          [25, 0]
+        ],
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            25,
+            {
+              "mAtk": [
+                "mul",
+                1.55
+              ],
+              "grupo": [
+                "set",
+                "ma_up"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 25,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Greater Empower",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "mAtk": [
+            "mul",
+            1.55
+          ],
+          "grupo": [
+            "set",
+            "ma_up"
+          ],
+          "ordem": [
+            "set",
+            1.0
+          ]
+        },
+        "fx": "su_empower_ta"
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_buff",
+      "desc": "Greater Empower",
+      "fxl2": {
+        "ca": [
+          "su_empower_ca"
+        ],
+        "ta": [
+          "su_empower_ta"
+        ]
+      }
+    },
+    {
+      "name": "Sleep",
+      "pose": "e_s5",
+      "cd": 10.0,
+      "dmg": 5,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1069",
+      "l2": {
+        "id": 1069,
+        "tipo": "SLEEP",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 10000.0,
+        "minLvl": 25,
+        "niveis": [
+          [25, 70],
+          [25, 70],
+          [25, 70],
+          [30, 70],
+          [30, 70],
+          [30, 70],
+          [35, 70],
+          [35, 70],
+          [35, 70]
+        ]
+      },
+      "unlock": 25,
+      "proj": {
+        "speed": 120,
+        "width": 1.1,
+        "pierce": false,
+        "visual": "l2:|su_sleep_ta|",
+        "escala": 1.1
+      },
+      "sono": 2,
+      "golpe": {
+        "e": "stun",
+        "t": 2
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Faz o alvo dormir na hora. Se o alvo ja estiver dormindo, nao tem efeito. Aqui: na mira (ate 18 m).",
+      "fxl2": {
+        "ca": [
+          "su_empower_ca"
+        ],
+        "ta": [
+          "su_sleep_ta"
+        ]
+      }
+    },
+    {
+      "name": "Focus",
+      "pose": "e_s6",
+      "cd": 6.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1077",
+      "l2": {
+        "id": 1077,
+        "tipo": "BUFF",
+        "alvo": "TARGET_ONE",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 6000.0,
+        "minLvl": 25,
+        "niveis": [
+          [25, 0]
+        ],
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            25,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "critical_prob_up"
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 25,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Focus",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "marca": [
+            "set",
+            1
+          ],
+          "grupo": [
+            "set",
+            "critical_prob_up"
+          ]
+        },
+        "fx": "su_focus_ta"
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_buff",
+      "desc": "Aumenta por um tempo a chance de critico. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "su_empower_ca"
+        ],
+        "ta": [
+          "su_focus_ta"
+        ]
+      }
+    },
+    {
+      "name": "Dryad Root",
+      "pose": "e_s7",
+      "cd": 8.0,
+      "dmg": 5,
+      "dur": 0.28,
+      "range": 18.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1201",
+      "l2": {
+        "id": 1201,
+        "tipo": "ROOT",
+        "alvo": "TARGET_ONE",
+        "castRange": 600.0,
+        "skillRadius": null,
+        "reuse": 8000.0,
+        "minLvl": 25,
+        "niveis": [
+          [25, 80],
+          [25, 80],
+          [25, 80],
+          [30, 80],
+          [30, 80],
+          [30, 80],
+          [35, 80],
+          [35, 80],
+          [35, 80]
+        ]
+      },
+      "unlock": 25,
+      "proj": {
+        "speed": 120,
+        "width": 1.1,
+        "pierce": false,
+        "visual": "l2:|sp_dryad_root_ta|",
+        "escala": 1.1
+      },
+      "cc": {
+        "e": "prende",
+        "t": 2
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Prende o inimigo na hora. Enquanto durar, ele nao pode ser preso de novo. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "sp_agility_ca"
+        ],
+        "ta": [
+          "sp_dryad_root_ta"
+        ]
+      }
+    },
+    {
+      "name": "Recharge",
+      "pose": "e_s1",
+      "cd": 12.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1013",
+      "l2": {
+        "id": 1013,
+        "tipo": "MANARECHARGE",
+        "alvo": "TARGET_ONE",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 12000.0,
+        "minLvl": 30,
+        "niveis": [
+          [30, 49],
+          [30, 52],
+          [35, 57],
+          [35, 60]
+        ],
+        "mpNiveis": [
+          [30, 49],
+          [30, 52],
+          [35, 57],
+          [35, 60]
+        ]
+      },
+      "unlock": 30,
+      "suporte": {
+        "tipo": "recarga",
+        "alvo": "um",
+        "raio": 12.0,
+        "fx": "wh_recharge_ta"
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_cura",
+      "desc": "Recharge",
+      "fxl2": {
+        "ca": [
+          "wh_sec_heal_ca"
+        ],
+        "ta": [
+          "wh_recharge_ta"
+        ]
+      }
+    },
+    {
+      "name": "Vampiric Rage",
+      "pose": "e_s2",
+      "cd": 6.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1268",
+      "l2": {
+        "id": 1268,
+        "tipo": "BUFF",
+        "alvo": "TARGET_ONE",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 6000.0,
+        "minLvl": 30,
+        "niveis": [
+          [30, 0]
+        ],
+        "durBuff": 1200,
+        "stNiveis": [
+          [
+            30,
+            {
+              "absorbDam": [
+                "add",
+                6.0
+              ],
+              "grupo": [
+                "set",
+                "vampiric_attack"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 30,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Vampiric Rage",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "absorbDam": [
+            "add",
+            6.0
+          ],
+          "grupo": [
+            "set",
+            "vampiric_attack"
+          ],
+          "ordem": [
+            "set",
+            1.0
+          ]
+        }
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_buff",
+      "desc": "Vampiric Rage"
+    },
+    {
+      "name": "Resist Wind",
+      "pose": "e_s3",
+      "cd": 6.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill1189",
+      "l2": {
+        "id": 1189,
+        "tipo": "BUFF",
+        "alvo": "TARGET_ONE",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 6000.0,
+        "minLvl": 35,
+        "niveis": [
+          [35, 0]
+        ],
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            35,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "armor_wind"
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 35,
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Resist Wind",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "marca": [
+            "set",
+            1
+          ],
+          "grupo": [
+            "set",
+            "armor_wind"
+          ]
+        }
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_buff",
+      "desc": "Resist Wind"
+    }
+  ],
+  "passivas": [
+    {
+      "id": 118,
+      "name": "Magician's Movement",
+      "iconPng": "skill118",
+      "desc": "Magician's Movement",
+      "unlock": 1,
+      "niveis": [
+        [
+          1,
+          1,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 163,
+      "name": "Spellcraft",
+      "iconPng": "skill163",
+      "desc": "Spellcraft",
+      "unlock": 1,
+      "niveis": [
+        [
+          1,
+          1,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 194,
+      "name": "Lucky",
+      "iconPng": "skill194",
+      "desc": "Lucky",
+      "unlock": 1,
+      "niveis": [
+        [
+          1,
+          1,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 214,
+      "name": "Mana Recovery",
+      "iconPng": "skill214",
+      "desc": "Mana Recovery",
+      "unlock": 1,
+      "niveis": [
+        [
+          1,
+          1,
+          [
+            [
+              "regMp",
+              "mul",
+              1.2,
+              [
+                "MAGIC"
+              ],
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 1320,
+      "name": "Create Common Item",
+      "iconPng": "skill1320",
+      "desc": "Create Common Item",
+      "unlock": 1,
+      "niveis": [
+        [
+          1,
+          1,
+          []
+        ],
+        [
+          20,
+          2,
+          []
+        ],
+        [
+          28,
+          3,
+          []
+        ],
+        [
+          36,
+          4,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 146,
+      "name": "Anti Magic",
+      "iconPng": "skill146",
+      "desc": "Anti Magic",
+      "unlock": 7,
+      "niveis": [
+        [
+          7,
+          1,
+          [
+            [
+              "mDef",
+              "add",
+              10.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          7,
+          2,
+          [
+            [
+              "mDef",
+              "add",
+              12.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          14,
+          3,
+          [
+            [
+              "mDef",
+              "add",
+              14.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          14,
+          4,
+          [
+            [
+              "mDef",
+              "add",
+              16.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          20,
+          5,
+          [
+            [
+              "mDef",
+              "add",
+              18.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          20,
+          6,
+          [
+            [
+              "mDef",
+              "add",
+              20.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          25,
+          7,
+          [
+            [
+              "mDef",
+              "add",
+              23.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          25,
+          8,
+          [
+            [
+              "mDef",
+              "add",
+              25.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          30,
+          9,
+          [
+            [
+              "mDef",
+              "add",
+              28.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          30,
+          10,
+          [
+            [
+              "mDef",
+              "add",
+              30.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          35,
+          11,
+          [
+            [
+              "mDef",
+              "add",
+              34.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          35,
+          12,
+          [
+            [
+              "mDef",
+              "add",
+              36.0,
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 244,
+      "name": "Armor Mastery",
+      "iconPng": "skill244",
+      "desc": "Armor Mastery",
+      "unlock": 7,
+      "niveis": [
+        [
+          7,
+          1,
+          [
+            [
+              "pDef",
+              "add",
+              6.7,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          14,
+          2,
+          [
+            [
+              "pDef",
+              "add",
+              8.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          14,
+          3,
+          [
+            [
+              "pDef",
+              "add",
+              9.2,
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 249,
+      "name": "Weapon Mastery",
+      "iconPng": "skill249",
+      "desc": "Weapon Mastery",
+      "unlock": 7,
+      "niveis": [
+        [
+          7,
+          1,
+          [
+            [
+              "pAtk",
+              "add",
+              1.5,
+              null,
+              null
+            ],
+            [
+              "mAtk",
+              "add",
+              1.9,
+              null,
+              null
+            ],
+            [
+              "pAtk",
+              "mul",
+              1.45,
+              null,
+              null
+            ],
+            [
+              "mAtk",
+              "mul",
+              1.17,
+              null,
+              null
+            ],
+            [
+              "mAtkSpd",
+              "mul",
+              0.7,
+              [
+                "BOW",
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "accCombat",
+              "add",
+              -9.0,
+              [
+                "BOW",
+                "POLE"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          14,
+          2,
+          [
+            [
+              "pAtk",
+              "add",
+              2.8,
+              null,
+              null
+            ],
+            [
+              "mAtk",
+              "add",
+              3.5,
+              null,
+              null
+            ],
+            [
+              "pAtk",
+              "mul",
+              1.45,
+              null,
+              null
+            ],
+            [
+              "mAtk",
+              "mul",
+              1.17,
+              null,
+              null
+            ],
+            [
+              "mAtkSpd",
+              "mul",
+              0.7,
+              [
+                "BOW",
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "accCombat",
+              "add",
+              -9.0,
+              [
+                "BOW",
+                "POLE"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          20,
+          3,
+          [
+            [
+              "pAtk",
+              "add",
+              4.5,
+              null,
+              null
+            ],
+            [
+              "mAtk",
+              "add",
+              5.7,
+              null,
+              null
+            ],
+            [
+              "pAtk",
+              "mul",
+              1.45,
+              null,
+              null
+            ],
+            [
+              "mAtk",
+              "mul",
+              1.17,
+              null,
+              null
+            ],
+            [
+              "mAtkSpd",
+              "mul",
+              0.7,
+              [
+                "BOW",
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "accCombat",
+              "add",
+              -9.0,
+              [
+                "BOW",
+                "POLE"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          25,
+          4,
+          [
+            [
+              "pAtk",
+              "add",
+              5.7,
+              null,
+              null
+            ],
+            [
+              "mAtk",
+              "add",
+              7.2,
+              null,
+              null
+            ],
+            [
+              "pAtk",
+              "mul",
+              1.45,
+              null,
+              null
+            ],
+            [
+              "mAtk",
+              "mul",
+              1.17,
+              null,
+              null
+            ],
+            [
+              "mAtkSpd",
+              "mul",
+              0.7,
+              [
+                "BOW",
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "accCombat",
+              "add",
+              -9.0,
+              [
+                "BOW",
+                "POLE"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          25,
+          5,
+          [
+            [
+              "pAtk",
+              "add",
+              6.7,
+              null,
+              null
+            ],
+            [
+              "mAtk",
+              "add",
+              8.3,
+              null,
+              null
+            ],
+            [
+              "pAtk",
+              "mul",
+              1.45,
+              null,
+              null
+            ],
+            [
+              "mAtk",
+              "mul",
+              1.17,
+              null,
+              null
+            ],
+            [
+              "mAtkSpd",
+              "mul",
+              0.7,
+              [
+                "BOW",
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "accCombat",
+              "add",
+              -9.0,
+              [
+                "BOW",
+                "POLE"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          30,
+          6,
+          [
+            [
+              "pAtk",
+              "add",
+              8.3,
+              null,
+              null
+            ],
+            [
+              "mAtk",
+              "add",
+              10.3,
+              null,
+              null
+            ],
+            [
+              "pAtk",
+              "mul",
+              1.45,
+              null,
+              null
+            ],
+            [
+              "mAtk",
+              "mul",
+              1.17,
+              null,
+              null
+            ],
+            [
+              "mAtkSpd",
+              "mul",
+              0.7,
+              [
+                "BOW",
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "accCombat",
+              "add",
+              -9.0,
+              [
+                "BOW",
+                "POLE"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          30,
+          7,
+          [
+            [
+              "pAtk",
+              "add",
+              9.5,
+              null,
+              null
+            ],
+            [
+              "mAtk",
+              "add",
+              11.9,
+              null,
+              null
+            ],
+            [
+              "pAtk",
+              "mul",
+              1.45,
+              null,
+              null
+            ],
+            [
+              "mAtk",
+              "mul",
+              1.17,
+              null,
+              null
+            ],
+            [
+              "mAtkSpd",
+              "mul",
+              0.7,
+              [
+                "BOW",
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "accCombat",
+              "add",
+              -9.0,
+              [
+                "BOW",
+                "POLE"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          35,
+          8,
+          [
+            [
+              "pAtk",
+              "add",
+              11.6,
+              null,
+              null
+            ],
+            [
+              "mAtk",
+              "add",
+              14.6,
+              null,
+              null
+            ],
+            [
+              "pAtk",
+              "mul",
+              1.45,
+              null,
+              null
+            ],
+            [
+              "mAtk",
+              "mul",
+              1.17,
+              null,
+              null
+            ],
+            [
+              "mAtkSpd",
+              "mul",
+              0.7,
+              [
+                "BOW",
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "accCombat",
+              "add",
+              -9.0,
+              [
+                "BOW",
+                "POLE"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          35,
+          9,
+          [
+            [
+              "pAtk",
+              "add",
+              13.3,
+              null,
+              null
+            ],
+            [
+              "mAtk",
+              "add",
+              16.6,
+              null,
+              null
+            ],
+            [
+              "pAtk",
+              "mul",
+              1.45,
+              null,
+              null
+            ],
+            [
+              "mAtk",
+              "mul",
+              1.17,
+              null,
+              null
+            ],
+            [
+              "mAtkSpd",
+              "mul",
+              0.7,
+              [
+                "BOW",
+                "POLE"
+              ],
+              null
+            ],
+            [
+              "accCombat",
+              "add",
+              -9.0,
+              [
+                "BOW",
+                "POLE"
+              ],
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 164,
+      "name": "Quick Recovery",
+      "iconPng": "skill164",
+      "desc": "Quick Recovery",
+      "unlock": 20,
+      "niveis": [
+        [
+          20,
+          1,
+          []
+        ],
+        [
+          30,
+          2,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 213,
+      "name": "Boost Mana",
+      "iconPng": "skill213",
+      "desc": "Boost Mana",
+      "unlock": 20,
+      "niveis": [
+        [
+          20,
+          1,
+          [
+            [
+              "maxMp",
+              "add",
+              30.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          30,
+          2,
+          [
+            [
+              "maxMp",
+              "add",
+              50.0,
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 235,
+      "name": "Robe Mastery",
+      "iconPng": "skill235",
+      "desc": "Robe Mastery",
+      "unlock": 20,
+      "niveis": [
+        [
+          20,
+          1,
+          [
+            [
+              "pDef",
+              "add",
+              7.2,
+              [
+                "MAGIC"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          20,
+          2,
+          [
+            [
+              "pDef",
+              "add",
+              8.6,
+              [
+                "MAGIC"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          25,
+          3,
+          [
+            [
+              "pDef",
+              "add",
+              11.0,
+              [
+                "MAGIC"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          25,
+          4,
+          [
+            [
+              "pDef",
+              "add",
+              12.7,
+              [
+                "MAGIC"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          30,
+          5,
+          [
+            [
+              "pDef",
+              "add",
+              15.4,
+              [
+                "MAGIC"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          30,
+          6,
+          [
+            [
+              "pDef",
+              "add",
+              17.4,
+              [
+                "MAGIC"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          35,
+          7,
+          [
+            [
+              "pDef",
+              "add",
+              20.5,
+              [
+                "MAGIC"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          35,
+          8,
+          [
+            [
+              "pDef",
+              "add",
+              22.7,
+              [
+                "MAGIC"
+              ],
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 236,
+      "name": "Light Armor Mastery",
+      "iconPng": "skill236",
+      "desc": "Light Armor Mastery",
+      "unlock": 20,
+      "niveis": [
+        [
+          20,
+          1,
+          [
+            [
+              "pDef",
+              "add",
+              5.4,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "mAtkSpd",
+              "mul",
+              1.91,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "pAtkSpd",
+              "mul",
+              1.25,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "regMp",
+              "mul",
+              1.2,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          20,
+          2,
+          [
+            [
+              "pDef",
+              "add",
+              6.3,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "mAtkSpd",
+              "mul",
+              1.91,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "pAtkSpd",
+              "mul",
+              1.25,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "regMp",
+              "mul",
+              1.2,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          25,
+          3,
+          [
+            [
+              "pDef",
+              "add",
+              7.8,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "mAtkSpd",
+              "mul",
+              1.91,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "pAtkSpd",
+              "mul",
+              1.25,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "regMp",
+              "mul",
+              1.2,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          25,
+          4,
+          [
+            [
+              "pDef",
+              "add",
+              8.8,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "mAtkSpd",
+              "mul",
+              1.91,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "pAtkSpd",
+              "mul",
+              1.25,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "regMp",
+              "mul",
+              1.2,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          30,
+          5,
+          [
+            [
+              "pDef",
+              "add",
+              10.9,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "mAtkSpd",
+              "mul",
+              1.91,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "pAtkSpd",
+              "mul",
+              1.25,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "regMp",
+              "mul",
+              1.2,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          30,
+          6,
+          [
+            [
+              "pDef",
+              "add",
+              12.5,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "mAtkSpd",
+              "mul",
+              1.91,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "pAtkSpd",
+              "mul",
+              1.25,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "regMp",
+              "mul",
+              1.2,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          35,
+          7,
+          [
+            [
+              "pDef",
+              "add",
+              15.0,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "mAtkSpd",
+              "mul",
+              1.91,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "pAtkSpd",
+              "mul",
+              1.25,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "regMp",
+              "mul",
+              1.2,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          35,
+          8,
+          [
+            [
+              "pDef",
+              "add",
+              16.9,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "mAtkSpd",
+              "mul",
+              1.91,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "pAtkSpd",
+              "mul",
+              1.25,
+              [
+                "LIGHT"
+              ],
+              null
+            ],
+            [
+              "regMp",
+              "mul",
+              1.2,
+              [
+                "LIGHT"
+              ],
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 239,
+      "name": "Expertise S",
+      "iconPng": "skill239",
+      "desc": "Expertise S",
+      "unlock": 20,
+      "niveis": [
+        [
+          20,
+          1,
+          []
+        ],
+        [
+          40,
+          2,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 228,
+      "name": "Fast Spell Casting",
+      "iconPng": "skill228",
+      "desc": "Fast Spell Casting",
+      "unlock": 25,
+      "niveis": [
+        [
+          25,
+          1,
+          [
+            [
+              "mAtkSpd",
+              "mul",
+              1.05,
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 229,
+      "name": "Fast Mana Recovery",
+      "iconPng": "skill229",
+      "desc": "Fast Mana Recovery",
+      "unlock": 25,
+      "niveis": [
+        [
+          25,
+          1,
+          [
+            [
+              "regMp",
+              "add",
+              1.1,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          35,
+          2,
+          [
+            [
+              "regMp",
+              "add",
+              1.5,
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 212,
+      "name": "Fast HP Recovery",
+      "iconPng": "skill212",
+      "desc": "Fast HP Recovery",
+      "unlock": 35,
+      "niveis": [
+        [
+          35,
+          1,
+          [
+            [
+              "regHp",
+              "add",
+              1.1,
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    }
+  ]
+}

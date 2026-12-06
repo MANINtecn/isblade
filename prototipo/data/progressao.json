@@ -350,12 +350,54 @@
       "principal": "for",
       "danoAttr": "for"
     },
+    "bladedancer": {
+      "nome": "Bladedancer",
+      "arma": "bladedancer",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe dark elf do L2 (arvore completa, dono 06/12/2026).",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
+    },
     "rogue": {
       "nome": "Rogue",
       "arma": "rogue",
       "armaNome": "Espada",
       "disponivel": true,
       "papel": "Classe humana do L2 (arvore completa, dono 04/12/2026).",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
+    },
+    "assassin": {
+      "nome": "Assassin",
+      "arma": "assassin",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe dark elf do L2 (arvore completa, dono 06/12/2026).",
       "inicial": {
         "for": 18,
         "int": 4,
@@ -434,6 +476,27 @@
       "principal": "for",
       "danoAttr": "for"
     },
+    "abysswalker": {
+      "nome": "Abyss Walker",
+      "arma": "abysswalker",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe dark elf do L2 (arvore completa, dono 06/12/2026).",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
+    },
     "hawkeye": {
       "nome": "Hawkeye",
       "arma": "hawkeye",
@@ -455,12 +518,54 @@
       "principal": "for",
       "danoAttr": "for"
     },
+    "phantomranger": {
+      "nome": "Phantom Ranger",
+      "arma": "phantomranger",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe dark elf do L2 (arvore completa, dono 06/12/2026).",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
+    },
     "duelist": {
       "nome": "Duelist",
       "arma": "duelist",
       "armaNome": "Espada",
       "disponivel": true,
       "papel": "Classe humana do L2 (arvore completa, dono 04/12/2026).",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
+    },
+    "spectraldancer": {
+      "nome": "Spectral Dancer",
+      "arma": "spectraldancer",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe dark elf do L2 (arvore completa, dono 06/12/2026).",
       "inicial": {
         "for": 18,
         "int": 4,
@@ -518,6 +623,27 @@
       "principal": "for",
       "danoAttr": "for"
     },
+    "ghosthunter": {
+      "nome": "Ghost Hunter",
+      "arma": "ghosthunter",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe dark elf do L2 (arvore completa, dono 06/12/2026).",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
+    },
     "sagittarius": {
       "nome": "Sagittarius",
       "arma": "sagittarius",
@@ -539,12 +665,54 @@
       "principal": "for",
       "danoAttr": "for"
     },
+    "ghostsentinel": {
+      "nome": "Ghost Sentinel",
+      "arma": "ghostsentinel",
+      "armaNome": "Espada",
+      "disponivel": true,
+      "papel": "Classe dark elf do L2 (arvore completa, dono 06/12/2026).",
+      "inicial": {
+        "for": 18,
+        "int": 4,
+        "agi": 10,
+        "vit": 12
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "for",
+      "danoAttr": "for"
+    },
     "phoenixknight": {
       "nome": "Phoenix Knight",
       "arma": "phoenixknight",
       "armaNome": "Espada e escudo",
       "disponivel": true,
       "papel": "Classe humana do L2 (arvore completa, dono 04/12/2026).",
+      "inicial": {
+        "for": 16,
+        "int": 4,
+        "agi": 8,
+        "vit": 18
+      },
+      "porNivel": {
+        "for": 1,
+        "int": 0,
+        "agi": 0,
+        "vit": 1
+      },
+      "principal": "vit",
+      "danoAttr": "for"
+    },
+    "shillientemplar": {
+      "nome": "Shillien Templar",
+      "arma": "shillientemplar",
+      "armaNome": "Espada e escudo",
+      "disponivel": true,
+      "papel": "Classe dark elf do L2 (arvore completa, dono 06/12/2026).",
       "inicial": {
         "for": 16,
         "int": 4,
@@ -623,6 +791,27 @@
       "principal": "int",
       "danoAttr": "int"
     },
+    "phantomsummoner": {
+      "nome": "Phantom Summoner",
+      "arma": "phantomsummoner",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "papel": "Classe dark elf do L2 (arvore completa, dono 06/12/2026).",
+      "inicial": {
+        "for": 4,
+        "int": 21,
+        "agi": 7,
+        "vit": 8
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
     "prophet": {
       "nome": "Prophet",
       "arma": "prophet",
@@ -650,6 +839,27 @@
       "armaNome": "Cajado",
       "disponivel": true,
       "papel": "Classe humana do L2 (arvore completa, dono 04/12/2026).",
+      "inicial": {
+        "for": 4,
+        "int": 21,
+        "agi": 7,
+        "vit": 8
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
+    "stormscreamer": {
+      "nome": "Storm Screamer",
+      "arma": "stormscreamer",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "papel": "Classe dark elf do L2 (arvore completa, dono 06/12/2026).",
       "inicial": {
         "for": 4,
         "int": 21,
@@ -707,12 +917,54 @@
       "principal": "int",
       "danoAttr": "int"
     },
+    "spectralmaster": {
+      "nome": "Spectral Master",
+      "arma": "spectralmaster",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "papel": "Classe dark elf do L2 (arvore completa, dono 06/12/2026).",
+      "inicial": {
+        "for": 4,
+        "int": 21,
+        "agi": 7,
+        "vit": 8
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
     "cardinal": {
       "nome": "Cardinal",
       "arma": "cardinal",
       "armaNome": "Cajado",
       "disponivel": true,
       "papel": "Classe humana do L2 (arvore completa, dono 04/12/2026).",
+      "inicial": {
+        "for": 4,
+        "int": 21,
+        "agi": 7,
+        "vit": 8
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
+    "shilliensaint": {
+      "nome": "Shillien Saint",
+      "arma": "shilliensaint",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "papel": "Classe dark elf do L2 (arvore completa, dono 06/12/2026).",
       "inicial": {
         "for": 4,
         "int": 21,
@@ -906,6 +1158,28 @@
       "disponivel": true,
       "teste": "28/11/2026: classe teste do L2 ate o Nv 40 (data/armas/bishop.json, gerado por tools/classes_l2/montar_magos.py).",
       "papel": "Cleric do L2: cura (Greater Battle Heal, Greater Heal, Group Heal), Shield, Might e Resurrection.",
+      "inicial": {
+        "for": 4,
+        "int": 20,
+        "agi": 7,
+        "vit": 9
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
+    "shillienelder": {
+      "nome": "Shillien Elder",
+      "arma": "shillienelder",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "teste": "28/11/2026: classe teste do L2 ate o Nv 40 (data/armas/bishop.json, gerado por tools/classes_l2/montar_magos.py).",
+      "papel": "Classe dark elf do L2 (arvore completa, dono 06/12/2026).",
       "inicial": {
         "for": 4,
         "int": 20,
@@ -1267,6 +1541,27 @@
       "armaNome": "Cajado",
       "disponivel": true,
       "papel": "1a profissao do L2 (Nv 20-39). No Nv 40: Bishop.",
+      "inicial": {
+        "for": 4,
+        "int": 20,
+        "agi": 7,
+        "vit": 9
+      },
+      "porNivel": {
+        "for": 0,
+        "int": 1,
+        "agi": 1,
+        "vit": 0
+      },
+      "principal": "int",
+      "danoAttr": "int"
+    },
+    "shillienoracle": {
+      "nome": "Shillien Oracle",
+      "arma": "shillienoracle",
+      "armaNome": "Cajado",
+      "disponivel": true,
+      "papel": "Classe dark elf do L2 (arvore completa, dono 06/12/2026).",
       "inicial": {
         "for": 4,
         "int": 20,

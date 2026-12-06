@@ -116,12 +116,12 @@ for v in VELHO['bases']:
 LUTA, TANK, MAGO, MAGO_BASE, CURA = ['heavy', 'light'], ['heavy'], ['robe'], ['robe', 'light'], ['robe', 'light']
 ARM_CLASSE = {}
 for c in ('humanfighter', 'elvenfighter', 'darkfighter', 'l2fighter', 'guerreiro', 'guardiao'): ARM_CLASSE[c] = LUTA
-for c in ('knight', 'elfknight', 'palusknight', 'paladin', 'darkavenger', 'templeknight', 'shillienknight', 'phoenixknight', 'hellknight', 'evastemplar'): ARM_CLASSE[c] = TANK
+for c in ('knight', 'elfknight', 'palusknight', 'paladin', 'darkavenger', 'templeknight', 'shillienknight', 'phoenixknight', 'hellknight', 'evastemplar', 'shillientemplar'): ARM_CLASSE[c] = TANK
 for c in ('humanmystic', 'elvenmystic', 'darkmystic', 'l2mystic'): ARM_CLASSE[c] = MAGO_BASE
-for c in ('humanwizard', 'elvenwizard', 'darkwizard', 'elemental', 'spellsinger', 'spellhowler', 'mago', 'necromancer', 'warlock', 'archmage', 'soultaker', 'arcanalord', 'elementalsummoner', 'mysticmuse', 'elementalmaster'): ARM_CLASSE[c] = MAGO
-for c in ('cleric', 'bishop', 'clerico', 'prophet', 'cardinal', 'hierophant', 'elvenoracle', 'elvenelder', 'evassaint'): ARM_CLASSE[c] = CURA
-for c in ('warrior', 'gladiator', 'warlord', 'duelist', 'dreadnought', 'swordsinger', 'swordmuse'): ARM_CLASSE[c] = LUTA      # [humanos 04/12] mestrias do aCis
-for c in ('rogue', 'treasurehunter', 'hawkeye', 'adventurer', 'sagittarius', 'elvenscout', 'plainswalker', 'silverranger', 'windrider', 'moonlightsentinel'): ARM_CLASSE[c] = ['light']
+for c in ('humanwizard', 'elvenwizard', 'darkwizard', 'elemental', 'spellsinger', 'spellhowler', 'mago', 'necromancer', 'warlock', 'archmage', 'soultaker', 'arcanalord', 'elementalsummoner', 'mysticmuse', 'elementalmaster', 'phantomsummoner', 'stormscreamer', 'spectralmaster'): ARM_CLASSE[c] = MAGO
+for c in ('cleric', 'bishop', 'clerico', 'prophet', 'cardinal', 'hierophant', 'elvenoracle', 'elvenelder', 'evassaint', 'shillienoracle', 'shillienelder', 'shilliensaint'): ARM_CLASSE[c] = CURA
+for c in ('warrior', 'gladiator', 'warlord', 'duelist', 'dreadnought', 'swordsinger', 'swordmuse', 'bladedancer', 'spectraldancer'): ARM_CLASSE[c] = LUTA      # [humanos 04/12] mestrias do aCis
+for c in ('rogue', 'treasurehunter', 'hawkeye', 'adventurer', 'sagittarius', 'elvenscout', 'plainswalker', 'silverranger', 'windrider', 'moonlightsentinel', 'assassin', 'abysswalker', 'phantomranger', 'ghosthunter', 'ghostsentinel'): ARM_CLASSE[c] = ['light']
 J = {'_nota': 'Itens do L2 (gerado por tools/l2_dados/gerar_itens_jogo.py a partir de tools/l2_dados/mapa_itens_foco.json; dono 29/11/2026: sem raridade, igual ao L2). '
               'stats = escala do jogo ate a fase 5 (combate pelos numeros do L2, que ja estao em l2); start = kit inicial do L2 por classe; migra = item antigo -> item do L2.',
      'rarities': {'normal': {'name': 'Normal', 'css': '#e8e2d2', 'mult': 1.0, 'affixes': 0, 'weight': 1}},

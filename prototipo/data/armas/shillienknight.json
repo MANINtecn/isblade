@@ -1,7 +1,7 @@
 {
   "id": "shillienknight",
   "name": "Shillien Knight",
-  "_nota": "Shillien Knight do L2 (classe teste ate o Nv 40, dono 28/11/2026). Gerado por tools/classes_l2/montar_magos.py com os numeros do aCis (Dark Fighter > Palus Knight > Shillien Knight). Tank dark elf: rouba vida, gela e segura o aggro.",
+  "_nota": "Shillien Knight do L2 (classe teste ate o Nv 75, dono 28/11/2026). Gerado por tools/classes_l2/montar_magos.py com os numeros do aCis (Dark Fighter > Palus Knight > Shillien Knight). Tank dark elf: rouba vida, gela e segura o aggro. No Nv 76: Shillien Templar.",
   "mastery": {
     "xpHit": 1,
     "xpSkill": 2,
@@ -239,7 +239,7 @@
       "name": "Sting",
       "pose": "e_s1",
       "cd": 11.0,
-      "dmg": 139,
+      "dmg": 609,
       "dur": 0.3,
       "range": 3.2,
       "half": 0.9,
@@ -271,7 +271,41 @@
           [36, 109],
           [40, 123],
           [40, 131],
-          [40, 139]
+          [40, 139],
+          [43, 148],
+          [43, 157],
+          [43, 166],
+          [46, 175],
+          [46, 185],
+          [46, 196],
+          [49, 206],
+          [49, 217],
+          [49, 229],
+          [52, 241],
+          [52, 253],
+          [52, 266],
+          [55, 279],
+          [55, 292],
+          [55, 306],
+          [58, 320],
+          [58, 334],
+          [58, 349],
+          [60, 364],
+          [60, 379],
+          [62, 395],
+          [62, 410],
+          [64, 426],
+          [64, 443],
+          [66, 459],
+          [66, 475],
+          [68, 492],
+          [68, 509],
+          [70, 526],
+          [70, 542],
+          [72, 559],
+          [72, 576],
+          [74, 593],
+          [74, 609]
         ],
         "armas": [
           "SWORD",
@@ -296,7 +330,41 @@
         [36, 109],
         [40, 123],
         [40, 131],
-        [40, 139]
+        [40, 139],
+        [43, 148],
+        [43, 157],
+        [43, 166],
+        [46, 175],
+        [46, 185],
+        [46, 196],
+        [49, 206],
+        [49, 217],
+        [49, 229],
+        [52, 241],
+        [52, 253],
+        [52, 266],
+        [55, 279],
+        [55, 292],
+        [55, 306],
+        [58, 320],
+        [58, 334],
+        [58, 349],
+        [60, 364],
+        [60, 379],
+        [62, 395],
+        [62, 410],
+        [64, 426],
+        [64, 443],
+        [66, 459],
+        [66, 475],
+        [68, 492],
+        [68, 509],
+        [70, 526],
+        [70, 542],
+        [72, 559],
+        [72, 576],
+        [74, 593],
+        [74, 609]
       ],
       "golpe": {
         "e": "leve"
@@ -319,7 +387,7 @@
       "name": "Freezing Strike",
       "pose": "e_s2",
       "cd": 8.0,
-      "dmg": 31,
+      "dmg": 65,
       "dur": 0.28,
       "range": 18.0,
       "half": 0.3,
@@ -340,7 +408,27 @@
           [36, 26],
           [36, 28],
           [40, 30],
-          [40, 31]
+          [40, 31],
+          [43, 33],
+          [43, 34],
+          [46, 36],
+          [46, 37],
+          [49, 39],
+          [49, 40],
+          [52, 42],
+          [52, 43],
+          [55, 45],
+          [55, 46],
+          [58, 48],
+          [58, 49],
+          [60, 51],
+          [62, 53],
+          [64, 56],
+          [66, 58],
+          [68, 59],
+          [70, 61],
+          [72, 63],
+          [74, 65]
         ]
       },
       "unlock": 1,
@@ -348,7 +436,27 @@
         [36, 26],
         [36, 28],
         [40, 30],
-        [40, 31]
+        [40, 31],
+        [43, 33],
+        [43, 34],
+        [46, 36],
+        [46, 37],
+        [49, 39],
+        [49, 40],
+        [52, 42],
+        [52, 43],
+        [55, 45],
+        [55, 46],
+        [58, 48],
+        [58, 49],
+        [60, 51],
+        [62, 53],
+        [64, 56],
+        [66, 58],
+        [68, 59],
+        [70, 61],
+        [72, 63],
+        [74, 65]
       ],
       "proj": {
         "speed": 120,
@@ -377,7 +485,7 @@
       "name": "Life Leech",
       "pose": "e_s3",
       "cd": 15.0,
-      "dmg": 26,
+      "dmg": 54,
       "dur": 0.28,
       "range": 18.0,
       "half": 0.3,
@@ -395,12 +503,40 @@
         "reuse": 15000.0,
         "minLvl": 40,
         "niveis": [
-          [40, 26]
+          [40, 26],
+          [43, 29],
+          [46, 31],
+          [49, 33],
+          [52, 36],
+          [55, 39],
+          [58, 41],
+          [60, 43],
+          [62, 45],
+          [64, 46],
+          [66, 48],
+          [68, 50],
+          [70, 51],
+          [72, 53],
+          [74, 54]
         ]
       },
       "unlock": 1,
       "niveis": [
-        [40, 26]
+        [40, 26],
+        [43, 29],
+        [46, 31],
+        [49, 33],
+        [52, 36],
+        [55, 39],
+        [58, 41],
+        [60, 43],
+        [62, 45],
+        [64, 46],
+        [66, 48],
+        [68, 50],
+        [70, 51],
+        [72, 53],
+        [74, 54]
       ],
       "proj": {
         "speed": 17,
@@ -419,7 +555,7 @@
       "name": "Drain Health",
       "pose": "e_s4",
       "cd": 15.0,
-      "dmg": 52,
+      "dmg": 108,
       "dur": 0.28,
       "range": 18.0,
       "half": 0.3,
@@ -455,7 +591,41 @@
           [36, 46],
           [40, 49],
           [40, 50],
-          [40, 52]
+          [40, 52],
+          [43, 53],
+          [43, 55],
+          [43, 57],
+          [46, 58],
+          [46, 60],
+          [46, 61],
+          [49, 63],
+          [49, 65],
+          [49, 66],
+          [52, 68],
+          [52, 70],
+          [52, 72],
+          [55, 73],
+          [55, 75],
+          [55, 77],
+          [58, 78],
+          [58, 80],
+          [58, 82],
+          [60, 84],
+          [60, 85],
+          [62, 87],
+          [62, 89],
+          [64, 90],
+          [64, 92],
+          [66, 94],
+          [66, 96],
+          [68, 97],
+          [68, 99],
+          [70, 100],
+          [70, 102],
+          [72, 104],
+          [72, 105],
+          [74, 107],
+          [74, 108]
         ]
       },
       "unlock": 1,
@@ -478,7 +648,41 @@
         [36, 46],
         [40, 49],
         [40, 50],
-        [40, 52]
+        [40, 52],
+        [43, 53],
+        [43, 55],
+        [43, 57],
+        [46, 58],
+        [46, 60],
+        [46, 61],
+        [49, 63],
+        [49, 65],
+        [49, 66],
+        [52, 68],
+        [52, 70],
+        [52, 72],
+        [55, 73],
+        [55, 75],
+        [55, 77],
+        [58, 78],
+        [58, 80],
+        [58, 82],
+        [60, 84],
+        [60, 85],
+        [62, 87],
+        [62, 89],
+        [64, 90],
+        [64, 92],
+        [66, 94],
+        [66, 96],
+        [68, 97],
+        [68, 99],
+        [70, 100],
+        [70, 102],
+        [72, 104],
+        [72, 105],
+        [74, 107],
+        [74, 108]
       ],
       "proj": {
         "speed": 17,
@@ -499,7 +703,7 @@
       "cd": 3.0,
       "dmg": 0,
       "dur": 0.28,
-      "range": 18.0,
+      "range": 24.0,
       "half": 3.14,
       "ifr": 0,
       "intr": 1,
@@ -510,7 +714,7 @@
         "id": 28,
         "tipo": "AGGDAMAGE",
         "alvo": "TARGET_ONE",
-        "castRange": 600.0,
+        "castRange": 800.0,
         "skillRadius": null,
         "reuse": 3000.0,
         "minLvl": 24,
@@ -529,13 +733,47 @@
           [36, 1021],
           [40, 1078],
           [40, 1107],
-          [40, 1136]
+          [40, 1136],
+          [43, 1166],
+          [43, 1195],
+          [43, 1224],
+          [46, 1254],
+          [46, 1283],
+          [46, 1312],
+          [49, 1342],
+          [49, 1371],
+          [49, 1400],
+          [52, 1428],
+          [52, 1457],
+          [52, 1485],
+          [55, 1513],
+          [55, 1541],
+          [55, 1568],
+          [58, 1595],
+          [58, 1621],
+          [58, 1647],
+          [60, 1672],
+          [60, 1697],
+          [62, 1721],
+          [62, 1745],
+          [64, 1768],
+          [64, 1790],
+          [66, 1811],
+          [66, 1831],
+          [68, 1851],
+          [68, 1870],
+          [70, 1888],
+          [70, 1905],
+          [72, 1921],
+          [72, 1936],
+          [74, 1950],
+          [74, 1963]
         ]
       },
       "unlock": 1,
       "suporte": {
         "tipo": "provoca",
-        "raio": 18.0,
+        "raio": 24.0,
         "um": true,
         "fx": "ph_hate_ta"
       },
@@ -576,7 +814,41 @@
         "niveis": [
           [40, 1078],
           [40, 1107],
-          [40, 1136]
+          [40, 1136],
+          [43, 1166],
+          [43, 1195],
+          [43, 1224],
+          [46, 1254],
+          [46, 1283],
+          [46, 1312],
+          [49, 1342],
+          [49, 1371],
+          [49, 1400],
+          [52, 1428],
+          [52, 1457],
+          [52, 1485],
+          [55, 1513],
+          [55, 1541],
+          [55, 1568],
+          [58, 1595],
+          [58, 1621],
+          [58, 1647],
+          [60, 1672],
+          [60, 1697],
+          [62, 1721],
+          [62, 1745],
+          [64, 1768],
+          [64, 1790],
+          [66, 1811],
+          [66, 1831],
+          [68, 1851],
+          [68, 1870],
+          [70, 1888],
+          [70, 1905],
+          [72, 1921],
+          [72, 1936],
+          [74, 1950],
+          [74, 1963]
         ]
       },
       "unlock": 1,
@@ -620,7 +892,8 @@
         "reuse": 1800000.0,
         "minLvl": 20,
         "niveis": [
-          [20, 0]
+          [20, 0],
+          [46, 0]
         ],
         "durBuff": 30,
         "stNiveis": [
@@ -648,6 +921,31 @@
                 1.0
               ]
             }
+          ],
+          [
+            46,
+            {
+              "parado": [
+                "set",
+                1
+              ],
+              "pDef": [
+                "add",
+                3600.0
+              ],
+              "mDef": [
+                "add",
+                2700.0
+              ],
+              "grupo": [
+                "set",
+                "pd_up_special"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
           ]
         ]
       },
@@ -667,11 +965,11 @@
           ],
           "pDef": [
             "add",
-            1800.0
+            3600.0
           ],
           "mDef": [
             "add",
-            1350.0
+            2700.0
           ],
           "grupo": [
             "set",
@@ -679,7 +977,7 @@
           ],
           "ordem": [
             "set",
-            1.0
+            2.0
           ]
         },
         "fx": "mo_ultimate_defence_ca"
@@ -828,7 +1126,7 @@
       "name": "Power Shot",
       "pose": "e_s3",
       "cd": 25.0,
-      "dmg": 0,
+      "dmg": 187,
       "dur": 0.28,
       "range": 21.0,
       "half": 0.3,
@@ -861,11 +1159,31 @@
         ]
       },
       "unlock": 5,
-      "pronta": false,
-      "motivo": "arco",
-      "fx": "conjura",
+      "niveis": [
+        [5, 65],
+        [5, 71],
+        [5, 78],
+        [10, 102],
+        [10, 112],
+        [10, 122],
+        [15, 158],
+        [15, 172],
+        [15, 187]
+      ],
+      "proj": {
+        "speed": 32,
+        "width": 0.7,
+        "pierce": false,
+        "visual": "flecha",
+        "escala": 1.1,
+        "flecha": true
+      },
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_golpe",
       "desc": "Uma rajada mortal disparada com arco. Over-hit possivel. Aqui: em breve (a mecanica ainda nao existe no jogo)."
     },
     {
@@ -1074,10 +1392,10 @@
       "name": "Poison",
       "pose": "e_s6",
       "cd": 9.0,
-      "dmg": 0,
+      "dmg": 1440,
       "dur": 0.28,
       "range": 18.0,
-      "half": 0.3,
+      "half": 3.14,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -1092,14 +1410,57 @@
         "reuse": 9000.0,
         "minLvl": 20,
         "niveis": [
-          [20, 70]
+          [20, 540],
+          [49, 930],
+          [58, 1140],
+          [66, 1320],
+          [74, 1440]
         ]
       },
       "unlock": 20,
-      "pronta": false,
-      "motivo": "POISON",
+      "niveis": [
+        [20, 540],
+        [49, 930],
+        [58, 1140],
+        [66, 1320],
+        [74, 1440]
+      ],
+      "mira": true,
+      "mira_min": 3,
+      "mira_max": 18.0,
+      "raio": [
+        4.5
+      ],
+      "area": {
+        "delay": 0.6,
+        "raio": 4.5,
+        "ticks": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15,
+          18,
+          21,
+          24,
+          27
+        ],
+        "peso": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
       "fx": "conjura",
-      "cores": "aura",
+      "cores": "ventoverde",
       "som": "au_mag",
       "desc": "Envenena o inimigo na hora. Aqui: em breve (a mecanica ainda nao existe no jogo)."
     },
@@ -1129,7 +1490,21 @@
           [28, 80],
           [32, 80],
           [36, 80],
-          [40, 80]
+          [40, 80],
+          [43, 80],
+          [46, 80],
+          [49, 80],
+          [52, 80],
+          [55, 80],
+          [58, 80],
+          [60, 80],
+          [62, 80],
+          [64, 80],
+          [66, 80],
+          [68, 80],
+          [70, 80],
+          [72, 80],
+          [74, 80]
         ]
       },
       "unlock": 24,
@@ -1163,7 +1538,9 @@
         "minLvl": 24,
         "niveis": [
           [24, 0],
-          [32, 0]
+          [32, 0],
+          [43, 0],
+          [49, 0]
         ],
         "durBuff": 1200,
         "stNiveis": [
@@ -1200,6 +1577,40 @@
                 2.0
               ]
             }
+          ],
+          [
+            43,
+            {
+              "bowWpnVuln": [
+                "mul",
+                0.68
+              ],
+              "grupo": [
+                "set",
+                "pd_up_bow"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            49,
+            {
+              "bowWpnVuln": [
+                "mul",
+                0.6
+              ],
+              "grupo": [
+                "set",
+                "pd_up_bow"
+              ],
+              "ordem": [
+                "set",
+                4.0
+              ]
+            }
           ]
         ]
       },
@@ -1215,7 +1626,7 @@
         "st": {
           "bowWpnVuln": [
             "mul",
-            0.76
+            0.6
           ],
           "grupo": [
             "set",
@@ -1223,7 +1634,7 @@
           ],
           "ordem": [
             "set",
-            2.0
+            4.0
           ]
         },
         "fx": "mo_war_cry_ta"
@@ -1248,7 +1659,7 @@
       "dmg": 0,
       "dur": 0.28,
       "range": 18.0,
-      "half": 0.3,
+      "half": 0.6,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -1265,14 +1676,338 @@
         "niveis": [
           [32, 80],
           [36, 80],
-          [40, 80]
+          [40, 80],
+          [43, 80],
+          [46, 80],
+          [49, 80],
+          [52, 80],
+          [55, 80],
+          [58, 80],
+          [60, 80],
+          [62, 80],
+          [64, 80],
+          [66, 80],
+          [68, 80],
+          [70, 80],
+          [72, 80],
+          [74, 80]
+        ],
+        "stNiveis": [
+          [
+            32,
+            {
+              "pAtk": [
+                "mul",
+                0.8
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            36,
+            {
+              "pAtk": [
+                "mul",
+                0.8
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            40,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            43,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            46,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            49,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            52,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            55,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            58,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            60,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            62,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            64,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            66,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            68,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            70,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            72,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            74,
+            {
+              "pAtk": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pa_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 32,
-      "pronta": false,
-      "motivo": "DEBUFF",
+      "suporte": {
+        "tipo": "debuff",
+        "nome": "Power Break",
+        "raio": 18.0,
+        "dur": 15,
+        "st": {
+          "pAtk": [
+            "mul",
+            0.77
+          ],
+          "grupo": [
+            "set",
+            "pa_down"
+          ],
+          "ordem": [
+            "set",
+            3.0
+          ]
+        },
+        "um": true
+      },
       "fx": "conjura",
-      "cores": "aura",
+      "cores": "sombra",
       "som": "au_mag",
       "desc": "Reduz na hora o P. Atk do inimigo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
     },
@@ -1298,15 +2033,39 @@
         "reuse": 20000.0,
         "minLvl": 40,
         "niveis": [
-          [40, 282]
+          [40, 282],
+          [46, 434],
+          [52, 644],
+          [58, 919],
+          [62, 1141],
+          [66, 1394],
+          [70, 1673],
+          [74, 1975]
         ]
       },
       "unlock": 40,
-      "pronta": false,
-      "motivo": "SUMMON",
+      "suporte": {
+        "tipo": "cubo",
+        "cid": 5,
+        "chance": 30,
+        "delay": 8,
+        "vida": 900,
+        "poder": [
+          [40, 282],
+          [46, 434],
+          [52, 644],
+          [58, 919],
+          [62, 1141],
+          [66, 1394],
+          [70, 1673],
+          [74, 1975]
+        ],
+        "grupo": false,
+        "raio": 30.0
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Invoca um Phantom Cubic, que diminui o P. Atk, a P. Def e a velocidade de ataque do inimigo. Gasta 2 Crystals: D-Grade. Aqui: em breve (a mecanica ainda nao existe no jogo)."
     },
     {
@@ -1316,7 +2075,7 @@
       "dmg": 0,
       "dur": 0.28,
       "range": 18.0,
-      "half": 0.3,
+      "half": 0.6,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -1331,16 +2090,737 @@
         "reuse": 6000.0,
         "minLvl": 40,
         "niveis": [
-          [40, 80]
+          [40, 80],
+          [43, 80],
+          [46, 80],
+          [49, 80],
+          [52, 80],
+          [55, 80],
+          [58, 80],
+          [60, 80],
+          [62, 80],
+          [64, 80],
+          [66, 80],
+          [68, 80],
+          [70, 80],
+          [72, 80],
+          [74, 80]
+        ],
+        "stNiveis": [
+          [
+            40,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            43,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            46,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            49,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            52,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            55,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            58,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            60,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            62,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            64,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            66,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            68,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            70,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            72,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ],
+          [
+            74,
+            {
+              "pDef": [
+                "mul",
+                0.77
+              ],
+              "grupo": [
+                "set",
+                "pd_down"
+              ],
+              "ordem": [
+                "set",
+                3.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 40,
-      "pronta": false,
-      "motivo": "DEBUFF",
+      "suporte": {
+        "tipo": "debuff",
+        "nome": "Hex",
+        "raio": 18.0,
+        "dur": 15,
+        "st": {
+          "pDef": [
+            "mul",
+            0.77
+          ],
+          "grupo": [
+            "set",
+            "pd_down"
+          ],
+          "ordem": [
+            "set",
+            3.0
+          ]
+        },
+        "um": true
+      },
+      "fx": "conjura",
+      "cores": "sombra",
+      "som": "au_mag",
+      "desc": "Diminui na hora a P. Def do inimigo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+    },
+    {
+      "name": "Summon Vampiric Cubic",
+      "pose": "e_s5",
+      "cd": 20.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill22",
+      "l2": {
+        "id": 22,
+        "tipo": "SUMMON",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 20000.0,
+        "minLvl": 43,
+        "niveis": [
+          [43, 351],
+          [49, 531],
+          [55, 773],
+          [60, 1026],
+          [64, 1264],
+          [68, 1530],
+          [72, 1822]
+        ]
+      },
+      "unlock": 43,
+      "suporte": {
+        "tipo": "cubo",
+        "cid": 2,
+        "chance": 8,
+        "delay": 15,
+        "vida": 900,
+        "poder": [
+          [43, 351],
+          [49, 531],
+          [55, 773],
+          [60, 1026],
+          [64, 1264],
+          [68, 1530],
+          [72, 1822]
+        ],
+        "grupo": false,
+        "raio": 30.0
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_buff",
+      "desc": "Summon Vampiric Cubic"
+    },
+    {
+      "name": "Corpse Plague",
+      "pose": "e_s6",
+      "cd": 20.0,
+      "dmg": 1440,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 3.14,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill103",
+      "l2": {
+        "id": 103,
+        "tipo": "POISON",
+        "alvo": "TARGET_AREA_CORPSE_MOB",
+        "castRange": 400.0,
+        "skillRadius": 400.0,
+        "reuse": 20000.0,
+        "minLvl": 46,
+        "niveis": [
+          [46, 930],
+          [58, 1140],
+          [62, 1320],
+          [70, 1440]
+        ]
+      },
+      "unlock": 46,
+      "niveis": [
+        [46, 930],
+        [58, 1140],
+        [62, 1320],
+        [70, 1440]
+      ],
+      "mira": true,
+      "mira_min": 3,
+      "mira_max": 12.0,
+      "raio": [
+        12.0
+      ],
+      "area": {
+        "delay": 0.6,
+        "raio": 12.0,
+        "ticks": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15,
+          18,
+          21,
+          24,
+          27
+        ],
+        "peso": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "fx": "conjura",
+      "cores": "ventoverde",
+      "som": "au_mag",
+      "desc": "Corpse Plague"
+    },
+    {
+      "name": "Summon Viper Cubic",
+      "pose": "e_s7",
+      "cd": 20.0,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill278",
+      "l2": {
+        "id": 278,
+        "tipo": "SUMMON",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 20000.0,
+        "minLvl": 49,
+        "niveis": [
+          [49, 531],
+          [55, 773],
+          [60, 1026],
+          [64, 1264],
+          [68, 1530],
+          [72, 1822]
+        ]
+      },
+      "unlock": 49,
+      "suporte": {
+        "tipo": "cubo",
+        "cid": 4,
+        "chance": 20,
+        "delay": 20,
+        "vida": 900,
+        "poder": [
+          [49, 531],
+          [55, 773],
+          [60, 1026],
+          [64, 1264],
+          [68, 1530],
+          [72, 1822]
+        ],
+        "grupo": false,
+        "raio": 30.0
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_buff",
+      "desc": "Summon Viper Cubic"
+    },
+    {
+      "name": "Judgment",
+      "pose": "e_s1",
+      "cd": 11.0,
+      "dmg": 1461,
+      "dur": 0.3,
+      "range": 3.2,
+      "half": 0.9,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill401",
+      "l2": {
+        "id": 401,
+        "tipo": "PDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 40.0,
+        "skillRadius": null,
+        "reuse": 11000.0,
+        "minLvl": 55,
+        "niveis": [
+          [55, 733],
+          [58, 837],
+          [60, 909],
+          [62, 984],
+          [64, 1062],
+          [66, 1140],
+          [68, 1220],
+          [70, 1301],
+          [72, 1382],
+          [74, 1461]
+        ],
+        "armas": [
+          "SWORD",
+          "BLUNT",
+          "BIGBLUNT",
+          "BIGSWORD"
+        ]
+      },
+      "unlock": 55,
+      "niveis": [
+        [55, 733],
+        [58, 837],
+        [60, 909],
+        [62, 984],
+        [64, 1062],
+        [66, 1140],
+        [68, 1220],
+        [70, 1301],
+        [72, 1382],
+        [74, 1461]
+      ],
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "golpe",
+      "cores": "aura",
+      "som": "au_golpe",
+      "desc": "Judgment",
+      "fxl2": {
+        "ca": [
+          "at_sting_ca",
+          "at_sting_cs",
+          "at_fatal_strike_ca"
+        ],
+        "ta": [
+          "at_sting_ta"
+        ]
+      }
+    },
+    {
+      "name": "Arrest",
+      "pose": "e_s2",
+      "cd": 8.0,
+      "dmg": 5,
+      "dur": 0.28,
+      "range": 4.5,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill402",
+      "l2": {
+        "id": 402,
+        "tipo": "ROOT",
+        "alvo": "TARGET_ONE",
+        "castRange": 150.0,
+        "skillRadius": null,
+        "reuse": 8000.0,
+        "minLvl": 55,
+        "niveis": [
+          [55, 70],
+          [58, 70],
+          [60, 70],
+          [62, 70],
+          [64, 70],
+          [66, 70],
+          [68, 70],
+          [70, 70],
+          [72, 70],
+          [74, 70]
+        ]
+      },
+      "unlock": 55,
+      "proj": {
+        "speed": 120,
+        "width": 1.1,
+        "pierce": false,
+        "visual": "l2:|ph_hate_ta|",
+        "escala": 1.1
+      },
+      "cc": {
+        "e": "prende",
+        "t": 2
+      },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
-      "desc": "Diminui na hora a P. Def do inimigo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Arrest",
+      "fxl2": {
+        "ca": [
+          "ph_hate_ca"
+        ],
+        "ta": [
+          "ph_hate_ta"
+        ]
+      }
+    },
+    {
+      "name": "Banish Seraph",
+      "pose": "e_s3",
+      "cd": 16.0,
+      "dmg": 5,
+      "dur": 0.28,
+      "range": 4.5,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill450",
+      "l2": {
+        "id": 450,
+        "tipo": "FEAR",
+        "alvo": "TARGET_ONE",
+        "castRange": 150.0,
+        "skillRadius": null,
+        "reuse": 16000.0,
+        "minLvl": 55,
+        "niveis": [
+          [55, 30],
+          [58, 30],
+          [60, 30],
+          [62, 30],
+          [64, 30],
+          [66, 30],
+          [68, 30],
+          [70, 30],
+          [72, 30],
+          [74, 30]
+        ]
+      },
+      "unlock": 55,
+      "proj": {
+        "speed": 120,
+        "width": 1.1,
+        "pierce": false,
+        "visual": "l2:|wh_heal_ta|",
+        "escala": 1.1
+      },
+      "cc": {
+        "e": "medo",
+        "t": 2
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Banish Seraph",
+      "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
+        "ta": [
+          "wh_heal_ta"
+        ]
+      }
+    },
+    {
+      "name": "Lightning Strike",
+      "pose": "e_s4",
+      "cd": 60.0,
+      "dmg": 108,
+      "dur": 0.28,
+      "range": 12.0,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#9fd0ff",
+      "iconPng": "skill279",
+      "l2": {
+        "id": 279,
+        "tipo": "MDAM",
+        "alvo": "TARGET_ONE",
+        "castRange": 400.0,
+        "skillRadius": null,
+        "reuse": 60000.0,
+        "minLvl": 58,
+        "niveis": [
+          [58, 82],
+          [62, 89],
+          [66, 96],
+          [70, 102],
+          [74, 108]
+        ]
+      },
+      "unlock": 58,
+      "niveis": [
+        [58, 82],
+        [62, 89],
+        [66, 96],
+        [70, 102],
+        [74, 108]
+      ],
+      "proj": {
+        "speed": 120,
+        "width": 1.1,
+        "pierce": false,
+        "visual": "l2:|pm_lightening_strike_ta|",
+        "escala": 1.1
+      },
+      "golpe": {
+        "e": "leve"
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Lightning Strike",
+      "fxl2": {
+        "ca": [
+          "at_fatal_strike_ca"
+        ],
+        "ta": [
+          "pm_lightening_strike_ta"
+        ]
+      }
     }
   ],
   "passivas": [
@@ -1383,6 +2863,31 @@
         [
           36,
           4,
+          []
+        ],
+        [
+          43,
+          5,
+          []
+        ],
+        [
+          49,
+          6,
+          []
+        ],
+        [
+          55,
+          7,
+          []
+        ],
+        [
+          62,
+          8,
+          []
+        ],
+        [
+          70,
+          9,
           []
         ]
       ]
@@ -1824,6 +3329,448 @@
               null
             ]
           ]
+        ],
+        [
+          43,
+          18,
+          [
+            [
+              "mDef",
+              "add",
+              44.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          43,
+          19,
+          [
+            [
+              "mDef",
+              "add",
+              46.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          43,
+          20,
+          [
+            [
+              "mDef",
+              "add",
+              47.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          46,
+          21,
+          [
+            [
+              "mDef",
+              "add",
+              49.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          46,
+          22,
+          [
+            [
+              "mDef",
+              "add",
+              51.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          46,
+          23,
+          [
+            [
+              "mDef",
+              "add",
+              52.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          49,
+          24,
+          [
+            [
+              "mDef",
+              "add",
+              54.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          49,
+          25,
+          [
+            [
+              "mDef",
+              "add",
+              56.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          49,
+          26,
+          [
+            [
+              "mDef",
+              "add",
+              57.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          52,
+          27,
+          [
+            [
+              "mDef",
+              "add",
+              59.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          52,
+          28,
+          [
+            [
+              "mDef",
+              "add",
+              61.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          52,
+          29,
+          [
+            [
+              "mDef",
+              "add",
+              63.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          55,
+          30,
+          [
+            [
+              "mDef",
+              "add",
+              64.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          55,
+          31,
+          [
+            [
+              "mDef",
+              "add",
+              66.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          55,
+          32,
+          [
+            [
+              "mDef",
+              "add",
+              68.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          58,
+          33,
+          [
+            [
+              "mDef",
+              "add",
+              70.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          58,
+          34,
+          [
+            [
+              "mDef",
+              "add",
+              72.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          58,
+          35,
+          [
+            [
+              "mDef",
+              "add",
+              74.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          60,
+          36,
+          [
+            [
+              "mDef",
+              "add",
+              76.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          60,
+          37,
+          [
+            [
+              "mDef",
+              "add",
+              78.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          62,
+          38,
+          [
+            [
+              "mDef",
+              "add",
+              80.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          62,
+          39,
+          [
+            [
+              "mDef",
+              "add",
+              82.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          64,
+          40,
+          [
+            [
+              "mDef",
+              "add",
+              84.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          64,
+          41,
+          [
+            [
+              "mDef",
+              "add",
+              86.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          66,
+          42,
+          [
+            [
+              "mDef",
+              "add",
+              88.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          66,
+          43,
+          [
+            [
+              "mDef",
+              "add",
+              91.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          68,
+          44,
+          [
+            [
+              "mDef",
+              "add",
+              93.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          68,
+          45,
+          [
+            [
+              "mDef",
+              "add",
+              95.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          70,
+          46,
+          [
+            [
+              "mDef",
+              "add",
+              97.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          70,
+          47,
+          [
+            [
+              "mDef",
+              "add",
+              99.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          72,
+          48,
+          [
+            [
+              "mDef",
+              "add",
+              102.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          72,
+          49,
+          [
+            [
+              "mDef",
+              "add",
+              104.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          74,
+          50,
+          [
+            [
+              "mDef",
+              "add",
+              106.0,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          74,
+          51,
+          [
+            [
+              "mDef",
+              "add",
+              108.0,
+              null,
+              null
+            ]
+          ]
         ]
       ]
     },
@@ -1847,6 +3794,11 @@
         [
           40,
           3,
+          []
+        ],
+        [
+          52,
+          4,
           []
         ]
       ]
@@ -2046,6 +3998,618 @@
               "pAtk",
               "add",
               15.1,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          43,
+          12,
+          [
+            [
+              "pAtk",
+              "add",
+              16.2,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          43,
+          13,
+          [
+            [
+              "pAtk",
+              "add",
+              17.3,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          43,
+          14,
+          [
+            [
+              "pAtk",
+              "add",
+              18.5,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          46,
+          15,
+          [
+            [
+              "pAtk",
+              "add",
+              19.8,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          46,
+          16,
+          [
+            [
+              "pAtk",
+              "add",
+              21.1,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          46,
+          17,
+          [
+            [
+              "pAtk",
+              "add",
+              22.4,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          49,
+          18,
+          [
+            [
+              "pAtk",
+              "add",
+              23.8,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          49,
+          19,
+          [
+            [
+              "pAtk",
+              "add",
+              25.3,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          49,
+          20,
+          [
+            [
+              "pAtk",
+              "add",
+              26.8,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          52,
+          21,
+          [
+            [
+              "pAtk",
+              "add",
+              28.3,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          52,
+          22,
+          [
+            [
+              "pAtk",
+              "add",
+              29.9,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          52,
+          23,
+          [
+            [
+              "pAtk",
+              "add",
+              31.6,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          55,
+          24,
+          [
+            [
+              "pAtk",
+              "add",
+              33.3,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          55,
+          25,
+          [
+            [
+              "pAtk",
+              "add",
+              35.0,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          55,
+          26,
+          [
+            [
+              "pAtk",
+              "add",
+              36.8,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          58,
+          27,
+          [
+            [
+              "pAtk",
+              "add",
+              38.6,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          58,
+          28,
+          [
+            [
+              "pAtk",
+              "add",
+              40.5,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          58,
+          29,
+          [
+            [
+              "pAtk",
+              "add",
+              42.4,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          60,
+          30,
+          [
+            [
+              "pAtk",
+              "add",
+              44.4,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          60,
+          31,
+          [
+            [
+              "pAtk",
+              "add",
+              46.4,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          62,
+          32,
+          [
+            [
+              "pAtk",
+              "add",
+              48.4,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          62,
+          33,
+          [
+            [
+              "pAtk",
+              "add",
+              50.4,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          64,
+          34,
+          [
+            [
+              "pAtk",
+              "add",
+              52.5,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          64,
+          35,
+          [
+            [
+              "pAtk",
+              "add",
+              54.6,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          66,
+          36,
+          [
+            [
+              "pAtk",
+              "add",
+              56.8,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          66,
+          37,
+          [
+            [
+              "pAtk",
+              "add",
+              58.9,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          68,
+          38,
+          [
+            [
+              "pAtk",
+              "add",
+              61.1,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          68,
+          39,
+          [
+            [
+              "pAtk",
+              "add",
+              63.3,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          70,
+          40,
+          [
+            [
+              "pAtk",
+              "add",
+              65.5,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          70,
+          41,
+          [
+            [
+              "pAtk",
+              "add",
+              67.6,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          72,
+          42,
+          [
+            [
+              "pAtk",
+              "add",
+              69.8,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          72,
+          43,
+          [
+            [
+              "pAtk",
+              "add",
+              72.0,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          74,
+          44,
+          [
+            [
+              "pAtk",
+              "add",
+              74.2,
+              [
+                "SWORD",
+                "BIGSWORD",
+                "BLUNT",
+                "BIGBLUNT"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          74,
+          45,
+          [
+            [
+              "pAtk",
+              "add",
+              76.4,
               [
                 "SWORD",
                 "BIGSWORD",
@@ -2334,6 +4898,516 @@
               null
             ]
           ]
+        ],
+        [
+          43,
+          19,
+          [
+            [
+              "pDef",
+              "add",
+              62.1,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          43,
+          20,
+          [
+            [
+              "pDef",
+              "add",
+              64.6,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          43,
+          21,
+          [
+            [
+              "pDef",
+              "add",
+              67.3,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          46,
+          22,
+          [
+            [
+              "pDef",
+              "add",
+              70.0,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          46,
+          23,
+          [
+            [
+              "pDef",
+              "add",
+              72.7,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          46,
+          24,
+          [
+            [
+              "pDef",
+              "add",
+              75.5,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          49,
+          25,
+          [
+            [
+              "pDef",
+              "add",
+              78.4,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          49,
+          26,
+          [
+            [
+              "pDef",
+              "add",
+              81.3,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          49,
+          27,
+          [
+            [
+              "pDef",
+              "add",
+              84.3,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          52,
+          28,
+          [
+            [
+              "pDef",
+              "add",
+              87.3,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          52,
+          29,
+          [
+            [
+              "pDef",
+              "add",
+              90.4,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          52,
+          30,
+          [
+            [
+              "pDef",
+              "add",
+              93.5,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          55,
+          31,
+          [
+            [
+              "pDef",
+              "add",
+              96.7,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          55,
+          32,
+          [
+            [
+              "pDef",
+              "add",
+              99.9,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          55,
+          33,
+          [
+            [
+              "pDef",
+              "add",
+              103.2,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          58,
+          34,
+          [
+            [
+              "pDef",
+              "add",
+              106.5,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          58,
+          35,
+          [
+            [
+              "pDef",
+              "add",
+              109.9,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          58,
+          36,
+          [
+            [
+              "pDef",
+              "add",
+              113.3,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          60,
+          37,
+          [
+            [
+              "pDef",
+              "add",
+              116.8,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          60,
+          38,
+          [
+            [
+              "pDef",
+              "add",
+              120.3,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          62,
+          39,
+          [
+            [
+              "pDef",
+              "add",
+              123.8,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          62,
+          40,
+          [
+            [
+              "pDef",
+              "add",
+              127.4,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          64,
+          41,
+          [
+            [
+              "pDef",
+              "add",
+              131.0,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          64,
+          42,
+          [
+            [
+              "pDef",
+              "add",
+              134.7,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          66,
+          43,
+          [
+            [
+              "pDef",
+              "add",
+              138.4,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          66,
+          44,
+          [
+            [
+              "pDef",
+              "add",
+              142.1,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          68,
+          45,
+          [
+            [
+              "pDef",
+              "add",
+              145.8,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          68,
+          46,
+          [
+            [
+              "pDef",
+              "add",
+              149.6,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          70,
+          47,
+          [
+            [
+              "pDef",
+              "add",
+              153.4,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          70,
+          48,
+          [
+            [
+              "pDef",
+              "add",
+              157.2,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          72,
+          49,
+          [
+            [
+              "pDef",
+              "add",
+              161.0,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          72,
+          50,
+          [
+            [
+              "pDef",
+              "add",
+              164.9,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          74,
+          51,
+          [
+            [
+              "pDef",
+              "add",
+              168.7,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
+        ],
+        [
+          74,
+          52,
+          [
+            [
+              "pDef",
+              "add",
+              172.6,
+              [
+                "HEAVY"
+              ],
+              null
+            ]
+          ]
         ]
       ]
     },
@@ -2352,6 +5426,16 @@
         [
           40,
           2,
+          []
+        ],
+        [
+          52,
+          3,
+          []
+        ],
+        [
+          61,
+          4,
           []
         ]
       ]
@@ -2375,6 +5459,275 @@
               null
             ]
           ]
+        ],
+        [
+          43,
+          2,
+          [
+            [
+              "regMp",
+              "add",
+              1.5,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          49,
+          3,
+          [
+            [
+              "regMp",
+              "add",
+              1.9,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          55,
+          4,
+          [
+            [
+              "regMp",
+              "add",
+              2.3,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          64,
+          5,
+          [
+            [
+              "regMp",
+              "add",
+              2.7,
+              null,
+              null
+            ]
+          ]
+        ],
+        [
+          72,
+          6,
+          [
+            [
+              "regMp",
+              "add",
+              3.1,
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 143,
+      "name": "Cubic Mastery",
+      "iconPng": "skill143",
+      "desc": "Cubic Mastery",
+      "unlock": 43,
+      "niveis": [
+        [
+          43,
+          1,
+          []
+        ],
+        [
+          55,
+          2,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 291,
+      "name": "Final Fortress",
+      "iconPng": "skill291",
+      "desc": "Final Fortress",
+      "unlock": 52,
+      "niveis": [
+        [
+          52,
+          1,
+          [
+            [
+              "pDef",
+              "add",
+              116.9,
+              null,
+              30
+            ]
+          ]
+        ],
+        [
+          55,
+          2,
+          [
+            [
+              "pDef",
+              "add",
+              129.0,
+              null,
+              30
+            ]
+          ]
+        ],
+        [
+          58,
+          3,
+          [
+            [
+              "pDef",
+              "add",
+              141.6,
+              null,
+              30
+            ]
+          ]
+        ],
+        [
+          60,
+          4,
+          [
+            [
+              "pDef",
+              "add",
+              150.4,
+              null,
+              30
+            ]
+          ]
+        ],
+        [
+          62,
+          5,
+          [
+            [
+              "pDef",
+              "add",
+              159.3,
+              null,
+              30
+            ]
+          ]
+        ],
+        [
+          64,
+          6,
+          [
+            [
+              "pDef",
+              "add",
+              168.4,
+              null,
+              30
+            ]
+          ]
+        ],
+        [
+          66,
+          7,
+          [
+            [
+              "pDef",
+              "add",
+              177.7,
+              null,
+              30
+            ]
+          ]
+        ],
+        [
+          68,
+          8,
+          [
+            [
+              "pDef",
+              "add",
+              187.0,
+              null,
+              30
+            ]
+          ]
+        ],
+        [
+          70,
+          9,
+          [
+            [
+              "pDef",
+              "add",
+              196.5,
+              null,
+              30
+            ]
+          ]
+        ],
+        [
+          72,
+          10,
+          [
+            [
+              "pDef",
+              "add",
+              206.2,
+              null,
+              30
+            ]
+          ]
+        ],
+        [
+          74,
+          11,
+          [
+            [
+              "pDef",
+              "add",
+              215.8,
+              null,
+              30
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 1405,
+      "name": "Divine Inspiration",
+      "iconPng": "skill1405",
+      "desc": "Divine Inspiration",
+      "unlock": 52,
+      "niveis": [
+        [
+          52,
+          1,
+          []
+        ],
+        [
+          61,
+          2,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 316,
+      "name": "Aegis",
+      "iconPng": "skill316",
+      "desc": "Aegis",
+      "unlock": 60,
+      "niveis": [
+        [
+          60,
+          1,
+          []
         ]
       ]
     }

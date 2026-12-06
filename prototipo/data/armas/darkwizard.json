@@ -1,7 +1,7 @@
 {
   "id": "darkwizard",
   "name": "Dark Wizard",
-  "_nota": "Dark Wizard do L2 (classe teste ate o Nv 40, dono 28/11/2026). Gerado por tools/classes_l2/montar_magos.py com os numeros do aCis (Dark Mystic > Dark Wizard). 1a profissao (Nv 20-39). No Nv 40: Spellhowler.",
+  "_nota": "Dark Wizard do L2 (classe teste ate o Nv 40, dono 28/11/2026). Gerado por tools/classes_l2/montar_magos.py com os numeros do aCis (Dark Mystic > Dark Wizard). 1a profissao (Nv 20-39). No Nv 40: Spellhowler ou Phantom Summoner.",
   "mastery": {
     "xpHit": 1,
     "xpSkill": 2,
@@ -53,7 +53,7 @@
         [14, 21]
       ],
       "reuse": 6000.0,
-      "hitTime": 4000
+      "hitTime": 4000.0
     },
     "niveis": {
       "sweep": {
@@ -288,11 +288,17 @@
         ]
       },
       "unlock": 7,
-      "pronta": false,
-      "motivo": "NEGATE",
+      "suporte": {
+        "tipo": "negar",
+        "grupos": [
+          "poison"
+        ],
+        "alvo": "um",
+        "fx": "wh_cure_poison_ta"
+      },
       "fx": "conjura",
-      "cores": "aura",
-      "som": "au_mag",
+      "cores": "cura",
+      "som": "au_cura",
       "desc": "Cura envenenamento. Aqui: em breve (a mecanica ainda nao existe no jogo).",
       "fxl2": {
         "ca": [
@@ -473,10 +479,10 @@
       "name": "Curse: Poison",
       "pose": "e_s6",
       "cd": 12.0,
-      "dmg": 0,
+      "dmg": 720,
       "dur": 0.28,
       "range": 18.0,
-      "half": 0.3,
+      "half": 3.14,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -491,16 +497,53 @@
         "reuse": 12000.0,
         "minLvl": 7,
         "niveis": [
-          [7, 70],
-          [20, 70],
-          [30, 70]
+          [7, 240],
+          [20, 540],
+          [30, 720]
         ]
       },
       "unlock": 7,
-      "pronta": false,
-      "motivo": "POISON",
+      "niveis": [
+        [7, 240],
+        [20, 540],
+        [30, 720]
+      ],
+      "mira": true,
+      "mira_min": 3,
+      "mira_max": 18.0,
+      "raio": [
+        4.5
+      ],
+      "area": {
+        "delay": 0.6,
+        "raio": 4.5,
+        "ticks": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15,
+          18,
+          21,
+          24,
+          27
+        ],
+        "peso": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
       "fx": "conjura",
-      "cores": "aura",
+      "cores": "ventoverde",
       "som": "au_mag",
       "desc": "Maldicao venenosa instantanea. Aqui: em breve (a mecanica ainda nao existe no jogo).",
       "fxl2": {
@@ -739,7 +782,7 @@
       "dmg": 0,
       "dur": 0.28,
       "range": 18.0,
-      "half": 0.3,
+      "half": 0.6,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -759,13 +802,120 @@
           [25, 80],
           [30, 80],
           [35, 80]
+        ],
+        "stNiveis": [
+          [
+            14,
+            {
+              "pAtkSpd": [
+                "mul",
+                0.83
+              ],
+              "grupo": [
+                "set",
+                "attack_time_up"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            20,
+            {
+              "pAtkSpd": [
+                "mul",
+                0.8
+              ],
+              "grupo": [
+                "set",
+                "attack_time_up"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            25,
+            {
+              "pAtkSpd": [
+                "mul",
+                0.8
+              ],
+              "grupo": [
+                "set",
+                "attack_time_up"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            30,
+            {
+              "pAtkSpd": [
+                "mul",
+                0.8
+              ],
+              "grupo": [
+                "set",
+                "attack_time_up"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ],
+          [
+            35,
+            {
+              "pAtkSpd": [
+                "mul",
+                0.8
+              ],
+              "grupo": [
+                "set",
+                "attack_time_up"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 14,
-      "pronta": false,
-      "motivo": "DEBUFF",
+      "suporte": {
+        "tipo": "debuff",
+        "nome": "Wind Shackle",
+        "raio": 18.0,
+        "dur": 15,
+        "st": {
+          "pAtkSpd": [
+            "mul",
+            0.8
+          ],
+          "grupo": [
+            "set",
+            "attack_time_up"
+          ],
+          "ordem": [
+            "set",
+            2.0
+          ]
+        },
+        "um": true,
+        "fx": "m_u009_c"
+      },
       "fx": "conjura",
-      "cores": "aura",
+      "cores": "sombra",
       "som": "au_mag",
       "desc": "O espirito do vento ataca e reduz a velocidade de ataque do alvo. Aqui: em breve (a mecanica ainda nao existe no jogo).",
       "fxl2": {
@@ -801,14 +951,73 @@
         "niveis": [
           [20, 0],
           [30, 0]
+        ],
+        "durBuff": 10800,
+        "stNiveis": [
+          [
+            20,
+            {
+              "cancel": [
+                "add",
+                -18.0
+              ],
+              "grupo": [
+                "set",
+                "cancel_prob_down"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ],
+          [
+            30,
+            {
+              "cancel": [
+                "add",
+                -25.0
+              ],
+              "grupo": [
+                "set",
+                "cancel_prob_down"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 20,
-      "pronta": false,
-      "motivo": "BUFF",
+      "suporte": {
+        "tipo": "buffl2",
+        "nome": "Concentration",
+        "alvo": "um",
+        "raio": 30.0,
+        "dur": 1200,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "cancel": [
+            "add",
+            -25.0
+          ],
+          "grupo": [
+            "set",
+            "cancel_prob_down"
+          ],
+          "ordem": [
+            "set",
+            2.0
+          ]
+        },
+        "fx": "su_concentration_ta"
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Diminui por um tempo a chance de a magia ser interrompida por dano. Aqui: em breve (a mecanica ainda nao existe no jogo).",
       "fxl2": {
         "ca": [
@@ -856,11 +1065,28 @@
         ]
       },
       "unlock": 20,
-      "pronta": false,
-      "motivo": "pet",
+      "suporte": {
+        "tipo": "pet",
+        "k": "cura",
+        "tab": [
+          [20, 145],
+          [20, 162],
+          [20, 181],
+          [25, 212],
+          [25, 222],
+          [25, 234],
+          [30, 269],
+          [30, 281],
+          [30, 294],
+          [35, 333],
+          [35, 347],
+          [35, 361]
+        ],
+        "fx": "wh_heal_ta"
+      },
       "fx": "conjura",
-      "cores": "aura",
-      "som": "au_mag",
+      "cores": "cura",
+      "som": "au_cura",
       "desc": "Recupera o HP do servo (invocacao). Aqui: em breve (a mecanica ainda nao existe no jogo).",
       "fxl2": {
         "ca": [
@@ -900,11 +1126,21 @@
         ]
       },
       "unlock": 20,
-      "pronta": false,
-      "motivo": "SUMMON",
+      "suporte": {
+        "tipo": "invoca",
+        "vida": 1200,
+        "npcs": [
+          [20, 14479],
+          [25, 14480],
+          [30, 14481],
+          [35, 14482]
+        ],
+        "corpo": false,
+        "raio": 12.0
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Invoca uma Shadow. Gasta 3 Crystals: D-Grade e 30% do XP ganho. Aqui: em breve (a mecanica ainda nao existe no jogo)."
     },
     {
@@ -1133,11 +1369,21 @@
         ]
       },
       "unlock": 20,
-      "pronta": false,
-      "motivo": "SUMMON",
+      "suporte": {
+        "tipo": "invoca",
+        "vida": 1200,
+        "npcs": [
+          [20, 14527],
+          [25, 14528],
+          [30, 14529],
+          [35, 14530]
+        ],
+        "corpo": false,
+        "raio": 12.0
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Invoca uma Silhouette, que ajuda no combate com magia de ataque. Gasta 1 Crystal: D-Grade e 90% do XP ganho. Aqui: em breve (a mecanica ainda nao existe no jogo)."
     },
     {
@@ -1230,11 +1476,22 @@
         ]
       },
       "unlock": 25,
-      "pronta": false,
-      "motivo": "pet",
+      "suporte": {
+        "tipo": "pet",
+        "k": "mp",
+        "tab": [
+          [25, 41],
+          [25, 44],
+          [30, 49],
+          [30, 52],
+          [35, 57],
+          [35, 60]
+        ],
+        "fx": "wh_heal_ta"
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_cura",
       "desc": "Recupera o MP do servo (invocacao). Aqui: em breve (a mecanica ainda nao existe no jogo).",
       "fxl2": {
         "ca": [
@@ -1272,11 +1529,13 @@
         "hpCusto": 131
       },
       "unlock": 25,
-      "pronta": false,
-      "motivo": "MANAHEAL",
+      "suporte": {
+        "tipo": "mpcura",
+        "fx": "bl_body_to_mind_ta"
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Sacrifica HP para recuperar MP. Aqui: em breve (a mecanica ainda nao existe no jogo).",
       "fxl2": {
         "ca": [
@@ -1291,10 +1550,10 @@
       "name": "Poisonous Cloud",
       "pose": "e_s1",
       "cd": 20.0,
-      "dmg": 0,
+      "dmg": 720,
       "dur": 0.28,
       "range": 15.0,
-      "half": 0.3,
+      "half": 3.14,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -1309,15 +1568,51 @@
         "reuse": 20000.0,
         "minLvl": 25,
         "niveis": [
-          [25, 35],
-          [35, 35]
+          [25, 540],
+          [35, 720]
         ]
       },
       "unlock": 25,
-      "pronta": false,
-      "motivo": "POISON",
+      "niveis": [
+        [25, 540],
+        [35, 720]
+      ],
+      "mira": true,
+      "mira_min": 3,
+      "mira_max": 15.0,
+      "raio": [
+        6.0
+      ],
+      "area": {
+        "delay": 0.6,
+        "raio": 6.0,
+        "ticks": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15,
+          18,
+          21,
+          24,
+          27
+        ],
+        "peso": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
       "fx": "conjura",
-      "cores": "aura",
+      "cores": "ventoverde",
       "som": "au_mag",
       "desc": "Ataque instantaneo de nuvem de veneno. Aqui: no ponto da mira (ate 15 m).",
       "fxl2": {
@@ -1337,7 +1632,7 @@
       "dmg": 0,
       "dur": 0.28,
       "range": 22.5,
-      "half": 0.3,
+      "half": 0.6,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -1355,13 +1650,69 @@
           [25, 80],
           [30, 80],
           [35, 80]
+        ],
+        "stNiveis": [
+          [
+            25,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "resist_poison"
+              ]
+            }
+          ],
+          [
+            30,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "resist_poison"
+              ]
+            }
+          ],
+          [
+            35,
+            {
+              "marca": [
+                "set",
+                1
+              ],
+              "grupo": [
+                "set",
+                "resist_poison"
+              ]
+            }
+          ]
         ]
       },
       "unlock": 25,
-      "pronta": false,
-      "motivo": "WEAKNESS",
+      "suporte": {
+        "tipo": "debuff",
+        "nome": "Surrender To Poison",
+        "raio": 22.5,
+        "dur": 15,
+        "st": {
+          "marca": [
+            "set",
+            1
+          ],
+          "grupo": [
+            "set",
+            "resist_poison"
+          ]
+        },
+        "um": true
+      },
       "fx": "conjura",
-      "cores": "aura",
+      "cores": "sombra",
       "som": "au_mag",
       "desc": "Diminui na hora a resistencia do inimigo a veneno. Aqui: em breve (a mecanica ainda nao existe no jogo)."
     },
@@ -1437,14 +1788,20 @@
         "niveis": [
           [30, 100],
           [35, 100]
+        ],
+        "curaNiveis": [
+          [30, 0],
+          [35, 0]
         ]
       },
       "unlock": 30,
-      "pronta": false,
-      "motivo": "DRAIN",
+      "suporte": {
+        "tipo": "corpo",
+        "raio": 12.0
+      },
       "fx": "conjura",
-      "cores": "aura",
-      "som": "au_mag",
+      "cores": "sangue",
+      "som": "au_dreno",
       "desc": "Absorve HP de um corpo para recuperar o proprio HP. Aqui: em breve (a mecanica ainda nao existe no jogo)."
     },
     {
@@ -1473,11 +1830,34 @@
         ]
       },
       "unlock": 35,
-      "pronta": false,
-      "motivo": "pet",
+      "suporte": {
+        "tipo": "pet",
+        "k": "buff",
+        "nome": "Mighty Servitor",
+        "dur": 1200,
+        "stn": [
+          [
+            35,
+            {
+              "pAtk": [
+                "mul",
+                1.08
+              ],
+              "grupo": [
+                "set",
+                "pa_up"
+              ],
+              "ordem": [
+                "set",
+                1.0
+              ]
+            }
+          ]
+        ]
+      },
       "fx": "conjura",
       "cores": "aura",
-      "som": "au_mag",
+      "som": "au_buff",
       "desc": "Aumenta por um tempo o P. Atk do servo. Aqui: o aliado da mira (ate 12 m) ou voce."
     },
     {
@@ -1487,7 +1867,7 @@
       "dmg": 0,
       "dur": 0.28,
       "range": 18.0,
-      "half": 0.3,
+      "half": 0.6,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -1503,13 +1883,51 @@
         "minLvl": 35,
         "niveis": [
           [35, 80]
+        ],
+        "stNiveis": [
+          [
+            35,
+            {
+              "runSpd": [
+                "mul",
+                0.7
+              ],
+              "grupo": [
+                "set",
+                "speed_down"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 35,
-      "pronta": false,
-      "motivo": "DEBUFF",
+      "suporte": {
+        "tipo": "debuff",
+        "nome": "Slow",
+        "raio": 18.0,
+        "dur": 60,
+        "st": {
+          "runSpd": [
+            "mul",
+            0.7
+          ],
+          "grupo": [
+            "set",
+            "speed_down"
+          ],
+          "ordem": [
+            "set",
+            2.0
+          ]
+        },
+        "um": true
+      },
       "fx": "conjura",
-      "cores": "aura",
+      "cores": "sombra",
       "som": "au_mag",
       "desc": "Reduz na hora a velocidade do inimigo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
     },
@@ -1520,7 +1938,7 @@
       "dmg": 0,
       "dur": 0.28,
       "range": 18.0,
-      "half": 0.3,
+      "half": 0.6,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -1536,13 +1954,51 @@
         "minLvl": 35,
         "niveis": [
           [35, 80]
+        ],
+        "stNiveis": [
+          [
+            35,
+            {
+              "accCombat": [
+                "add",
+                -12.0
+              ],
+              "grupo": [
+                "set",
+                "hit_down"
+              ],
+              "ordem": [
+                "set",
+                2.0
+              ]
+            }
+          ]
         ]
       },
       "unlock": 35,
-      "pronta": false,
-      "motivo": "DEBUFF",
+      "suporte": {
+        "tipo": "debuff",
+        "nome": "Curse Chaos",
+        "raio": 18.0,
+        "dur": 15,
+        "st": {
+          "accCombat": [
+            "add",
+            -12.0
+          ],
+          "grupo": [
+            "set",
+            "hit_down"
+          ],
+          "ordem": [
+            "set",
+            2.0
+          ]
+        },
+        "um": true
+      },
       "fx": "conjura",
-      "cores": "aura",
+      "cores": "sombra",
       "som": "au_mag",
       "desc": "Maldicao instantanea que reduz a precisao do inimigo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
     }

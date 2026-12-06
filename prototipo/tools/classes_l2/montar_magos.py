@@ -407,7 +407,9 @@ HUMANOS = {'humanfighter', 'humanmystic', 'knight', 'warrior', 'rogue', 'humanwi
            'necromancer', 'warlock', 'prophet', 'duelist', 'dreadnought', 'phoenixknight', 'hellknight', 'adventurer', 'sagittarius', 'archmage', 'soultaker', 'arcanalord', 'cardinal', 'hierophant', 'elemental'}
 ELFOS = {'elvenfighter', 'elvenmystic', 'elfknight', 'elvenscout', 'elvenwizard', 'elvenoracle', 'templeknight', 'swordsinger', 'plainswalker', 'silverranger', 'spellsinger', 'elementalsummoner',
          'elvenelder', 'evastemplar', 'swordmuse', 'windrider', 'moonlightsentinel', 'mysticmuse', 'elementalmaster', 'evassaint'}      # [elfos 05/12/2026] dono: 'deixar os elfos 100%' -> mesmas regras dos humanos fechados
-HUMANOS |= ELFOS
+DARKS = {'darkfighter', 'darkmystic', 'palusknight', 'darkwizard', 'shillienknight', 'spellhowler', 'assassin', 'shillienoracle', 'bladedancer', 'abysswalker', 'phantomranger', 'phantomsummoner',
+         'shillienelder', 'shillientemplar', 'spectraldancer', 'ghosthunter', 'ghostsentinel', 'stormscreamer', 'spectralmaster', 'shilliensaint'}      # [dark elf 06/12/2026] dono: 'Elfos Negros' -> mesmas regras dos humanos e elfos fechados
+HUMANOS |= ELFOS | DARKS
 def classe(cid, nome, arq, ramo, basico, kit, desc_classe, lista_sons, real=False, completar=False, cap=None):
     MODO['h'] = cid in HUMANOS
     A = arvore(arq, ramo, cap)
@@ -456,7 +458,7 @@ classe('spellhowler', 'Spellhowler', 'darkMystic', ['Dark Mystic', 'Dark Wizard'
    (1267, 'proj', {'visual': 'sombra', 'speed': 14, 'width': 1.5, 'escala': 1.2, 'css': '#b46aff', 'golpe': {'e': 'medio'}, 'cores': 'sombra', 'som': 'sh7', 'desc': 'Chama sombria na mira (ate 27 m): dano alto, recarga longa.'})],
   'Elemento: vento e sombra.',
   [('sh_b', 'wind_strike_cast', 'wind_strike_explotion', None), ('sh1', 'hurricane_cast', 'hurricane_explosion', None), ('sh2', 'vampiric_touch_cast', 'vampiric_touch_shot', None),
-   ('sh3', 'wind_strike_cast', 'fiend_wind_explotion', None), ('sh5', 'poison_cloud_cast', None, 'poison_cloud_shot'), ('sh7', 'decey_cast', 'decey_shot', None)])
+   ('sh3', 'wind_strike_cast', 'fiend_wind_explotion', None), ('sh5', 'poison_cloud_cast', None, 'poison_cloud_shot'), ('sh7', 'decey_cast', 'decey_shot', None)], cap=75)
 
 classe('bishop', 'Bishop', 'humanMystic', ['Human Mystic', 'Cleric', 'Bishop'],
   {'id': 1177, 'visual': 'wind', 'css': '#e8ffe0', 'som': 'bp_b'},
@@ -523,7 +525,7 @@ classe('shillienknight', 'Shillien Knight', 'darkFighter', ['Dark Fighter', 'Pal
    (105, 'proj', {'visual': 'gelo', 'speed': 17, 'css': '#b4e6ff', 'golpe': {'e': 'leve'}, 'cores': 'gelo', 'som': 'tk_fz', 'desc': 'Freezing Strike: golpe de gelo na mira (ate 18 m).'}),
    (289, 'proj', {'visual': 'sangue', 'speed': 17, 'css': '#ff5a8a', 'roubo': 0.4, 'cores': 'sangue', 'som': 'tk_ll', 'desc': 'Life Leech: rouba vida do alvo na mira (ate 18 m).'}),
    DRAIN, AGR, HATE, UD],
-  'Tank dark elf: rouba vida, gela e segura o aggro.', SONS_TANK)
+  "Tank dark elf: rouba vida, gela e segura o aggro. No Nv 76: Shillien Templar.", SONS_TANK, cap=75)
 
 # ---- PROGRESSAO DO L2 (dono 29/11/2026): classe base da RACA (Nv 1-19) -> 1a profissao no Nv 20 (ate o 39) -> classe final no Nv 40 ----
 # Todas as skills ativas da arvore, liberando no nivel real; o jogador as arrasta do livro (K) para a barra.
@@ -531,17 +533,17 @@ WS = {'id': 1177, 'visual': 'wind', 'css': '#e8ffe0', 'som': 'bp_b'}; SOM_WS = [
 for cid, nome, arq, ramo, mago, desc_c in [
     ('humanfighter', 'Human Fighter', 'humanFighter', ['Human Fighter'], False, 'Classe base humana de luta (Nv 1-19). No Nv 20: Warrior, Knight ou Rogue.'),
     ('elvenfighter', 'Elven Fighter', 'elvenFighter', ['Elf Fighter'], False, 'Classe base elfa de luta (Nv 1-19). No Nv 20: Elven Knight ou Elven Scout.'),
-    ('darkfighter', 'Dark Fighter', 'darkFighter', ['Dark Fighter'], False, 'Classe base dark elf de luta (Nv 1-19). No Nv 20: Palus Knight.'),
+    ('darkfighter', 'Dark Fighter', 'darkFighter', ['Dark Fighter'], False, 'Classe base dark elf de luta (Nv 1-19). No Nv 20: Palus Knight ou Assassin.'),
     ('humanmystic', 'Human Mystic', 'humanMystic', ['Human Mystic'], True, 'Classe base humana de magia (Nv 1-19). No Nv 20: Human Wizard ou Cleric.'),
     ('elvenmystic', 'Elven Mystic', 'elvenMystic', ['Elven Mystic'], True, 'Classe base elfa de magia (Nv 1-19). No Nv 20: Elven Wizard ou Elven Oracle.'),
-    ('darkmystic', 'Dark Mystic', 'darkMystic', ['Dark Mystic'], True, 'Classe base dark elf de magia (Nv 1-19). No Nv 20: Dark Wizard.'),
+    ('darkmystic', 'Dark Mystic', 'darkMystic', ['Dark Mystic'], True, 'Classe base dark elf de magia (Nv 1-19). No Nv 20: Dark Wizard ou Shillien Oracle.'),
     ('knight', 'Knight', 'humanFighter', ['Human Fighter', 'Knight'], False, '1a profissao (Nv 20-39). No Nv 40: Paladin ou Dark Avenger.'),
     ('elfknight', 'Elven Knight', 'elvenFighter', ['Elf Fighter', 'Elf Knight'], False, '1a profissao (Nv 20-39). No Nv 40: Temple Knight ou Swordsinger.'),
-    ('palusknight', 'Palus Knight', 'darkFighter', ['Dark Fighter', 'Palus Knight'], False, '1a profissao (Nv 20-39). No Nv 40: Shillien Knight.'),
+    ('palusknight', 'Palus Knight', 'darkFighter', ['Dark Fighter', 'Palus Knight'], False, '1a profissao (Nv 20-39). No Nv 40: Shillien Knight ou Bladedancer.'),
     ('humanwizard', 'Human Wizard', 'humanMystic', ['Human Mystic', 'Human Wizard'], True, '1a profissao (Nv 20-39). No Nv 40: Sorcerer, Necromancer ou Warlock.'),
     ('cleric', 'Cleric', 'humanMystic', ['Human Mystic', 'Cleric'], True, '1a profissao (Nv 20-39). No Nv 40: Bishop ou Prophet.'),
     ('elvenwizard', 'Elven Wizard', 'elvenMystic', ['Elven Mystic', 'Elven Wizard'], True, '1a profissao (Nv 20-39). No Nv 40: Spellsinger ou Elemental Summoner.'),
-    ('darkwizard', 'Dark Wizard', 'darkMystic', ['Dark Mystic', 'Dark Wizard'], True, '1a profissao (Nv 20-39). No Nv 40: Spellhowler.')]:
+    ('darkwizard', 'Dark Wizard', 'darkMystic', ['Dark Mystic', 'Dark Wizard'], True, '1a profissao (Nv 20-39). No Nv 40: Spellhowler ou Phantom Summoner.')]:
     classe(cid, nome, arq, ramo, WS if mago else None, [], desc_c, SOM_WS if mago else [], real=True, completar=True)
 
 # ---- Sorcerer (data/armas/elemental.json, feito a mao): acrescenta o resto da arvore do L2 (Human Mystic > Human Wizard > Sorcerer) ----
@@ -601,4 +603,23 @@ for cid, nome, arq, ramo, mago, cap, desc_c in [
     ('mysticmuse', 'Mystic Muse', E_MAGO, ['Elven Mystic', 'Elven Wizard', 'Spellsinger', 'Mystic Muse'], True, 80, '3a profissao (Nv 76+).'),
     ('elementalmaster', 'Elemental Master', E_MAGO, ['Elven Mystic', 'Elven Wizard', 'Elemental Summoner', 'Elemental Master'], True, 80, '3a profissao (Nv 76+). Summoner.'),
     ('evassaint', "Eva's Saint", E_MAGO, ['Elven Mystic', 'Elven Oracle', 'Elven Elder', "Eva's Saint"], True, 80, '3a profissao (Nv 76+). Healer.')]:
+    classe(cid, nome, arq, ramo, WS if mago else None, [], desc_c, SOM_WS if mago else [], real=True, completar=True, cap=cap)
+
+# ---- ELFOS NEGROS COMPLETOS (dono 06/12/2026: 'Sim, Elfos Negros'): a arvore inteira do L2 Interlude, igual aos humanos e elfos ----
+D_LUTA, D_MAGO = 'darkFighter', 'darkMystic'
+for cid, nome, arq, ramo, mago, cap, desc_c in [
+    ('assassin', 'Assassin', D_LUTA, ['Dark Fighter', 'Assassin'], False, 40, '1a profissao (Nv 20-39). No Nv 40: Abyss Walker ou Phantom Ranger.'),
+    ('shillienoracle', 'Shillien Oracle', D_MAGO, ['Dark Mystic', 'Shillien Oracle'], True, 40, '1a profissao (Nv 20-39). No Nv 40: Shillien Elder.'),
+    ('bladedancer', 'Bladedancer', D_LUTA, ['Dark Fighter', 'Palus Knight', 'Bladedancer'], False, 75, 'Espada dupla e dancas que fortalecem o grupo (Nv 40-75). No Nv 76: Spectral Dancer.'),
+    ('abysswalker', 'Abyss Walker', D_LUTA, ['Dark Fighter', 'Assassin', 'Abyss Walker'], False, 75, 'Adaga, golpes pelas costas e furtividade (Nv 40-75). No Nv 76: Ghost Hunter.'),
+    ('phantomranger', 'Phantom Ranger', D_LUTA, ['Dark Fighter', 'Assassin', 'Phantom Ranger'], False, 75, 'Arqueiro dark elf (Nv 40-75). No Nv 76: Ghost Sentinel.'),
+    ('phantomsummoner', 'Phantom Summoner', D_MAGO, ['Dark Mystic', 'Dark Wizard', 'Phantom Summoner'], True, 75, 'Summoner dark elf: invoca servitores das sombras (Nv 40-75). No Nv 76: Spectral Master.'),
+    ('shillienelder', 'Shillien Elder', D_MAGO, ['Dark Mystic', 'Shillien Oracle', 'Shillien Elder'], True, 75, 'Healer dark elf: cura e recupera MP (Nv 40-75). No Nv 76: Shillien Saint.'),
+    ('shillientemplar', 'Shillien Templar', D_LUTA, ['Dark Fighter', 'Palus Knight', 'Shillien Knight', 'Shillien Templar'], False, 80, '3a profissao (Nv 76+). Tank.'),
+    ('spectraldancer', 'Spectral Dancer', D_LUTA, ['Dark Fighter', 'Palus Knight', 'Bladedancer', 'Spectral Dancer'], False, 80, '3a profissao (Nv 76+).'),
+    ('ghosthunter', 'Ghost Hunter', D_LUTA, ['Dark Fighter', 'Assassin', 'Abyss Walker', 'Ghost Hunter'], False, 80, '3a profissao (Nv 76+).'),
+    ('ghostsentinel', 'Ghost Sentinel', D_LUTA, ['Dark Fighter', 'Assassin', 'Phantom Ranger', 'Ghost Sentinel'], False, 80, '3a profissao (Nv 76+). Arqueiro.'),
+    ('stormscreamer', 'Storm Screamer', D_MAGO, ['Dark Mystic', 'Dark Wizard', 'Spellhowler', 'Storm Screamer'], True, 80, '3a profissao (Nv 76+).'),
+    ('spectralmaster', 'Spectral Master', D_MAGO, ['Dark Mystic', 'Dark Wizard', 'Phantom Summoner', 'Spectral Master'], True, 80, '3a profissao (Nv 76+). Summoner.'),
+    ('shilliensaint', 'Shillien Saint', D_MAGO, ['Dark Mystic', 'Shillien Oracle', 'Shillien Elder', 'Shillen Saint'], True, 80, '3a profissao (Nv 76+). Healer.')]:
     classe(cid, nome, arq, ramo, WS if mago else None, [], desc_c, SOM_WS if mago else [], real=True, completar=True, cap=cap)

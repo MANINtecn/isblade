@@ -8101,6 +8101,12 @@
    "para": 425944,
    "k": 1
   },
+  "assets/mobs/modelos/l2_knight_of_shadow.glb": {
+   "h": "f1114feae3",
+   "de": 1276588,
+   "para": 601340,
+   "k": 1
+  },
   "assets/mobs/modelos/l2_magical_weaver.glb": {
    "h": "6d0b64bc34",
    "de": 472888,
@@ -8155,6 +8161,24 @@
    "para": 590772,
    "k": 1
   },
+  "assets/mobs/modelos/l2_shadeless.glb": {
+   "h": "af7b56662f",
+   "de": 1115396,
+   "para": 519020,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_shadow.glb": {
+   "h": "a46a0993c4",
+   "de": 799700,
+   "para": 364408,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_silhouette.glb": {
+   "h": "1211754afc",
+   "de": 938544,
+   "para": 381620,
+   "k": 1
+  },
   "assets/mobs/modelos/l2_silver_cat.glb": {
    "h": "af1401c17b",
    "de": 577680,
@@ -8165,6 +8189,12 @@
    "h": "b1a5bbde40",
    "de": 628348,
    "para": 322616,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_spectral_knight.glb": {
+   "h": "575d395920",
+   "de": 1705220,
+   "para": 768268,
    "k": 1
   },
   "assets/mobs/modelos/l2_stone_golem.glb": {

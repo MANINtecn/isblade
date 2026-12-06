@@ -20,7 +20,7 @@ const bonus = (k, v) => Math.floor(Math.pow(BON[k][0], Math.min(99, Math.max(0, 
 const lvMod = lv => (100 - 11 + (lv | 0)) / 100;
 
 /* classe do jogo -> molde do aCis (raca + Fighter|Mystic) */
-const MAGOS = new Set(['humanmystic', 'elvenmystic', 'darkmystic', 'humanwizard', 'elvenwizard', 'darkwizard', 'cleric', 'elemental', 'spellsinger', 'spellhowler', 'bishop', 'l2mystic', 'mago', 'clerico', 'necromancer', 'warlock', 'prophet', 'archmage', 'soultaker', 'arcanalord', 'cardinal', 'hierophant', 'elvenoracle', 'elementalsummoner', 'elvenelder', 'mysticmuse', 'elementalmaster', 'evassaint']);
+const MAGOS = new Set(['humanmystic', 'elvenmystic', 'darkmystic', 'humanwizard', 'elvenwizard', 'darkwizard', 'cleric', 'elemental', 'spellsinger', 'spellhowler', 'bishop', 'l2mystic', 'mago', 'clerico', 'necromancer', 'warlock', 'prophet', 'archmage', 'soultaker', 'arcanalord', 'cardinal', 'hierophant', 'elvenoracle', 'elementalsummoner', 'elvenelder', 'mysticmuse', 'elementalmaster', 'evassaint', 'shillienoracle', 'phantomsummoner', 'shillienelder', 'stormscreamer', 'spectralmaster', 'shilliensaint']);
 const RACA = { elvenfighter: 'elven', elfknight: 'elven', templeknight: 'elven', elvenmystic: 'elven', elvenwizard: 'elven', spellsinger: 'elven', darkfighter: 'dark', palusknight: 'dark', shillienknight: 'dark', darkmystic: 'dark', darkwizard: 'dark', spellhowler: 'dark' };
 const ehMago = classe => MAGOS.has(classe);
 const molde = classe => (RACA[classe] || 'human') + (ehMago(classe) ? 'Mystic' : 'Fighter');
