@@ -1262,12 +1262,13 @@
         closeDialog(); if(window.abrirEscolhaClasse) abrirEscolhaClasse();
       } });
       else if(n.papel === 'siege') ops.push({ label: 'Inscrição do clã na siege', action: function(renderSub){ if(window.SiegeUI) SiegeUI.abrir(renderSub, nome); } });      /* [siege 08/12] Arauto de Dion (js/siege_ui.js) */
+      else if(n.papel === 'cla') ops.push({ label: 'Assuntos do clã (fundar, evoluir)', action: function(renderSub){ if(window.ClaUI) ClaUI.abrir(renderSub, nome); } });      /* [cla-npc 08/12] Mestre de Clas (js/cla_ui.js) */
       else if(n.papel === 'treinador') ops.push({ label: 'Aprender skills', action: function(renderSub){      /* no IS BLADE a skill vem pelo nivel (nao se compra com SP) */
         renderSub('<div class="l2-html-header"><span class="l2-html-name">' + esc(nome) + '</span><span class="l2-html-sub">&lt;Skills&gt;</span></div><div class="l2-html-text">Aqui as skills chegam sozinhas quando você sobe de nível. Treine, suba e volte para me contar das suas vitórias.</div>');
       } });
       ops.push({ label: 'Sair', action: function(){ closeDialog(); } });
       var data = { id: 'dion_' + n.id, name: nome, subTitle: n.titulo, greeting: n.fala, options: ops };
-      var cores = { gk: '#00d5ff', ferreiro: '#ff9d42', armazem: '#38bdf8', loja: '#4ade80', guarda: '#e8c07a', mestre: '#f5c451', treinador: '#c9a7ff', siege: '#ff5a5a' };      /* guarda (fase 2): so a fala nativa */
+      var cores = { gk: '#00d5ff', ferreiro: '#ff9d42', armazem: '#38bdf8', loja: '#4ade80', guarda: '#e8c07a', mestre: '#f5c451', treinador: '#c9a7ff', siege: '#ff5a5a', cla: '#ff6ad5' };      /* guarda (fase 2): so a fala nativa */
       loadNpc(SCENE_REF, LOADER_REF, { data: data, modelPath: 'assets/personagens/' + n.modelo + '.glb', x: n.x, y: n.y, z: n.z, rotY: n.rot, targetH: n.alt, nameY: n.alt + 0.38,
         nameScaleX: 2.4, nameScaleY: 0.56, subColor: cores[n.papel] || '#c8c0b0', nameColor: '#f5c451', fallbackColor: 0x6b5a40,
         aoCarregar: n.armas ? function(model){ (n.armas || []).forEach(function(a){ prendeArmaNpc(model, a); }); } : null });

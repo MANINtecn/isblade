@@ -852,9 +852,12 @@ wss.on('connection', ws => {
         ranking: E.classificacao.slice(0, 10).map(c => ({ sigla: c.sigla, nome: c.nome, total: c.total, membros: c.membros, nivel: c.nivel, apto: c.apto, dentro: c.dentro })) });
     }
     else if(m.t === 'cla'){                                         /* [cla] criar / convidar / aceitar / recusar / sair / expulsar / ver */
-      const t = agora(); if(!J.pers || t - (J.claT || 0) < .3) return; J.claT = t; const k = String(m.k || ''); let erro = '';
+      const t = agora(), k = String(m.k || ''), marca = k === 'ver' ? 'claVerT' : 'claT'; if(!J.pers || t - (J[marca] || 0) < .3) return; J[marca] = t; let erro = '';      /* freio separado: abrir a janela e clicar logo em seguida nao pode ser ignorado */
       const sis = (Q, txt) => envia(Q, { t: 'chat', n: 'Sistema', m: txt, c: 's' });
       if(k === 'ver'){ enviaCla(J); return; }
+      if(k === 'criar' || k === 'subir' || k === 'tarefa' || k === 'aprender'){      /* [cla-npc] como no L2: o cla e criado e evoluido falando com o NPC */
+        const N = Admin.claDion();
+        if(J.mapa !== 'cidade' || !N || Math.hypot(J.x - N.x, J.z - N.z) > 9){ erro = 'Fale com o Mestre de Clãs, no centro de Dion.'; sis(J, erro); envia(J, { t: 'claerro', m: erro }); return; } }
       if(k === 'criar'){ erro = Clas.criar(J.pers, String(m.nome || '').slice(0, 20), String(m.sigla || '').slice(0, 6));
         if(!erro){ Contas.grava(); envia(J, { t: 'inv', inv: J.pers.inv }); avisaTag(J); sis(J, 'Clã ' + Clas.de(J.pers).nome + ' [' + Clas.de(J.pers).sigla + '] criado.'); } }
       else if(k === 'convidar'){ const C = Clas.de(J.pers), V = c.jog.get(m.to | 0);
@@ -883,7 +886,7 @@ wss.on('connection', ws => {
         erro = Clas.expulsar(J.pers, pid, id => alvoJ ? alvoJ.pers : Contas.persPorId(id));
         if(!erro){ Contas.grava(); if(alvoJ){ avisaTag(alvoJ); atualizaClaStatus(alvoJ); enviaCla(alvoJ); sis(alvoJ, 'Você foi expulso do clã.'); } for(const o of membrosOnline(C)) enviaCla(o); } }
       else erro = 'Pedido desconhecido.';
-      if(erro) sis(J, erro); else enviaCla(J);
+      if(erro){ sis(J, erro); envia(J, { t: 'claerro', m: erro }); } else enviaCla(J);
     }
     else if(m.t === 'mconv'){                                       /* [moradores] jogador conversa com um morador (Claude ou frases prontas) */
       const t = agora(); if(c.mapa !== 'cidade' || t - (J.convT || 0) < 2.5) return; J.convT = t;

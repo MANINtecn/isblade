@@ -37,7 +37,8 @@ Referência das regras nativas: aCis local (`L2 IKARUS INTERCROW\L2 INTERLUDE AC
 - **Clã nível 4**, mínimo de membros e **Insígnias do Trono** entregues. Só o clã principal precisa do nível; o aliado não.
 - Clã abaixo do nível pode entregar, mas se não chegar ao 4 até a siege fica de fora e perde o que entregou.
 
-## Níveis de clã (implementado em 08/12: `servidor/cla_nivel.js`, aba Clã)
+## Níveis de clã (implementado em 08/12: `servidor/cla_nivel.js`)
+- Fundar, subir o nível, começar tarefa e comprar skill: **só no NPC Mestre de Clãs** (centro de Dion, ao lado do Arauto; reposicionável pelo F10). A aba Clã fica com membros, convites, aliança e relatório. Sem subclass por enquanto.
 Nativo (aCis): 0→1 30k SP + 650k adena; 1→2 150k SP + 2,5M; 2→3 500k SP + Blood Mark; 3→4 1,4M SP + Alliance Manifesto (quest 501); 4→5 3,5M SP + Seal of Aspiration (quest 503). Aqui não há SP e vai só até o 5.
 - 1 e 2: adena do líder (padrão 20.000 e 100.000). 3: 250.000 + Blood Mark (alguém do clã derrota um chefe no nível 2).
 - 4: Proof of Clan Alliance curta: 10 Cursed Seer, 15 Enku Orc Shaman, 15 Delu Lizardman Supplier.

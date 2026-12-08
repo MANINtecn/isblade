@@ -49,7 +49,7 @@ window.DionNpcs = (function(){
      suave girando devagar, cristal lapidado com Optical Lens Flare no topo e poucas luzes subindo. Anima no onBeforeRender (so quando esta na tela).
      Cor por servico: GK azul, loja ouro, ferreiro brasa, armazem esmeralda, mestre lilas. */
   var DUO = { loja: 0xff9a3a };      /* [cor 05/12] dono: 'amarelo e feio, que tal azul com laranjado': loja = coluna azul com circulo, brilho e lens flare laranja */
-  var COR = { gk: 0x5fb8ff, loja: 0x3f9bff, ferreiro: 0xff8a3a, armazem: 0x4fe0a0, mestre: 0xc49bff, siege: 0xff3a4a }, TX = null;
+  var COR = { gk: 0x5fb8ff, loja: 0x3f9bff, ferreiro: 0xff8a3a, armazem: 0x4fe0a0, mestre: 0xc49bff, siege: 0xff3a4a, cla: 0xff4fd8 }, TX = null;
   function tela(n, f, m){ var c = document.createElement('canvas'); c.width = n; c.height = m || n; f(c.getContext('2d'), n, m || n); var t = new THREE.CanvasTexture(c); return t; }
   function texturas(){
     if(TX) return TX;

@@ -438,7 +438,7 @@ export const Net = (function(){
     } else if(m.t === 'mdmg'){ if(ctx.mdmg) ctx.mdmg(m);
     } else if(m.t === 'mtiro'){ if(ctx.mtiro) ctx.mtiro(m);
     } else if(m.t === 'mtele'){ if(ctx.mtele) ctx.mtele(m);            /* [chefes-marcados] marcas no chao dos golpes do chefe */
-    } else if(m.t === 'cla'){ N.cla = m.cla; N.claCfg = { nv: m.nv, adena: m.adena, max: m.max }; if(menuAberto) renderMenu();      /* [cla] */
+    } else if(m.t === 'cla'){ N.cla = m.cla; N.claCfg = { nv: m.nv, adena: m.adena, max: m.max }; if(menuAberto) renderMenu(); if(window.ClaUI) ClaUI.atualiza();      /* [cla] */
     } else if(m.t === 'clatag'){ e = remotos.get(m.id); if(e){ e.cla = m.cla || ''; if(e.tag) desenhaTag(e); }
     } else if(m.t === 'clareq'){ pedCla = { de: m.de, nome: m.nome, cla: m.cla, alianca: m.alianca ? 1 : 0, ate: Date.now() + 20000 }; ctx.banner(m.alianca ? 'CONVITE DE ALIANÇA' : 'CONVITE DE CLÃ', m.nome + ' convida você para ' + m.cla, '#ffd166'); desenhaPed();
     } else if(m.t === 'morinfo'){ if(window.Moradores) Moradores.info(m.l);      /* [moradores] */
@@ -469,6 +469,7 @@ export const Net = (function(){
     } else if(m.t === 'inv'){ if(ctx.inv) ctx.inv(m); }
     else if(m.t === 'drop'){ if(ctx.drop) ctx.drop(m); }
     else if(m.t === 'siege'){ if(window.SiegeUI) SiegeUI.msg(m); }
+    else if(m.t === 'claerro'){ if(window.ClaUI) ClaUI.erro(m.m); }
     else if(m.t === 'usou'){ if(ctx.usou) ctx.usou(m); }
     else if(m.t === 'enc'){ if(ctx.enc) ctx.enc(m); }
     else if(m.t === 'arm'){ if(ctx.arm) ctx.arm(m); }
@@ -669,12 +670,8 @@ export const Net = (function(){
       else if(a === 'convidar') send({ t: 'pinvite', to: +v | 0 });
       else if(a === 'expulsar') send({ t: 'pkick', to: +v | 0 });
       else if(a === 'sairgrupo') send({ t: 'pleave' });
-      else if(a === 'clacriar'){ var cn = document.getElementById('netClaNome'), cs = document.getElementById('netClaSigla'); send({ t: 'cla', k: 'criar', nome: cn ? cn.value : '', sigla: cs ? cs.value : '' }); }
       else if(a === 'clainv') send({ t: 'cla', k: 'convidar', to: +v | 0 });
       else if(a === 'claali') send({ t: 'cla', k: 'aliar', to: +v | 0 });
-      else if(a === 'clasubir'){ if(claConf !== 'subir'){ claConf = 'subir'; renderMenu(); return; } claConf = ''; send({ t: 'cla', k: 'subir' }); }
-      else if(a === 'clatarefa') send({ t: 'cla', k: 'tarefa' });
-      else if(a === 'claskill') send({ t: 'cla', k: 'aprender', id: +v | 0 });
       else if(a === 'claromper'){ if(claConf !== 'romper'){ claConf = 'romper'; renderMenu(); return; } claConf = ''; send({ t: 'cla', k: 'romper' }); }
       else if(a === 'claexp'){ if(claConf !== v){ claConf = v; renderMenu(); return; } claConf = ''; send({ t: 'cla', k: 'expulsar', pid: v }); }
       else if(a === 'clasair'){ if(claConf !== 'sair'){ claConf = 'sair'; renderMenu(); return; } claConf = ''; send({ t: 'cla', k: 'sair' }); }
@@ -715,13 +712,10 @@ export const Net = (function(){
     } else if(aba === 'cla'){                                          /* [cla] */
       var CL = N.cla, cf = N.claCfg || { nv: 10, adena: 2000, max: 30 }; if(pedCla && Date.now() < pedCla.ate) h += linhaPed('cla', pedCla);
       if(!CL){
-        h += '<h4>CLÃ</h4><p>Você não está em um clã. Para criar: nível ' + cf.nv + ' e ' + cf.adena + ' Adena. Ou peça um convite ao líder de um clã.</p>' +
-          '<div class="r"><input id="netClaNome" maxlength="16" placeholder="Nome do clã" onkeydown="event.stopPropagation()" onkeyup="event.stopPropagation()" style="flex:1;min-width:0;padding:8px;border-radius:6px;border:1px solid #3a3320;background:#0d1220;color:#fff;font:inherit">' +
-          '<input id="netClaSigla" maxlength="4" placeholder="SIGLA" onkeydown="event.stopPropagation()" onkeyup="event.stopPropagation()" style="width:70px;padding:8px;border-radius:6px;border:1px solid #3a3320;background:#0d1220;color:#fff;font:inherit;text-transform:uppercase"></div>' +
-          '<button class="bt" data-a="clacriar" style="margin-top:6px">CRIAR CLÃ</button>';
+        h += '<h4>CLÃ</h4><p>Você não está em um clã. Para fundar um, fale com o <b>Mestre de Clãs</b>, no centro de Dion. Ou peça um convite ao líder de um clã.</p>';
       } else {
         h += '<h4>' + esc(CL.nome) + ' [' + esc(CL.sigla) + ']</h4><p>' + CL.membros.length + '/' + cf.max + ' membros · chat do clã: comece a mensagem com <b>@</b></p>';
-        if(CL.progresso) h += claProgresso(CL.progresso, CL.souLider);
+        if(CL.progresso) h += '<p>Nível do clã: <b>' + CL.progresso.nivel + '</b> · para evoluir, fale com o <b>Mestre de Clãs</b>, no centro de Dion.</p>';
         CL.membros.slice().sort(function(a, b){ return (b.on - a.on) || (b.lider - a.lider); }).forEach(function(mb){
           h += '<div class="r"><span class="n">' + (mb.lider ? '★ ' : '') + esc(mb.nome) + ' <small>' + (mb.on ? 'online' : 'offline') + '</small></span>' +
             (CL.souLider && !mb.lider ? '<button data-a="claexp" data-v="' + esc(mb.pid) + '">' + (claConf === mb.pid ? 'CONFIRMAR' : 'EXPULSAR') + '</button>' : '') + '</div>';
@@ -890,29 +884,7 @@ export const Net = (function(){
   /* chamados pelo jogo */
   N.inv = function(k, uid, slot){ if(!N.on) return false; send({ t: 'inv', k: k, uid: uid || '', slot: slot || '' }); return true; };      /* inventario: o servidor decide */
   N.loja = function(k, o){ if(!N.on) return false; send(Object.assign({ t: 'loja', k: k }, o || {})); return true; };
-  /* [cla-nivel] nivel do cla, proximo nivel, tarefa dos niveis 4/5, reputacao e skills (o servidor valida tudo) */
-  function claProgresso(P, lider){
-    var h = '<h4>NÍVEL ' + P.nivel + ' DO CLÃ</h4>', X = P.proximo, T = P.tarefa;
-    if(P.exigeSiege && P.nivel < P.exigeSiege) h += '<p>Para a siege o clã precisa do nível <b>' + P.exigeSiege + '</b>.</p>';
-    if(X){
-      var pede = []; if(X.adena) pede.push(X.adena.toLocaleString('pt-BR') + ' Adena do líder'); if(X.prova) pede.push(X.prova + (X.temProva ? ' (conquistado)' : ' (falta)'));
-      h += '<p>Próximo: nível <b>' + X.nivel + '</b> · ' + (pede.join(' + ') || 'sem custo') + '</p>';
-      if(X.nivel === 3 && !X.temProva) h += '<p><small>O Blood Mark vem quando alguém do clã derrota um chefe.</small></p>';
-    }
-    if(T && !T.concluida){
-      h += '<p><b>' + esc(T.nome) + '</b><br><small>' + esc(T.texto) + ' Cada abate conta com pelo menos ' + P.juntos + ' membro(s) do clã por perto.</small></p>';
-      if(T.andando){ h += '<p><small>Etapa ' + T.etapa + ' de ' + T.etapas + '</small></p>'; T.alvos.forEach(function(a){ h += '<div class="r"><span class="n">' + esc(a.nome) + '</span><b>' + a.fez + '/' + a.n + '</b></div>'; }); }
-      else if(lider) h += '<button class="bt" data-a="clatarefa">COMEÇAR A TAREFA</button>';
-      else h += '<p><small>O líder precisa começar a tarefa.</small></p>';
-    }
-    if(lider && X && X.temProva) h += '<button class="bt" data-a="clasubir">' + (claConf === 'subir' ? 'CONFIRMAR: SUBIR PARA O NÍVEL ' + X.nivel : 'SUBIR O NÍVEL') + '</button>';
-    if(P.skills && P.skills.length){
-      h += '<h4>SKILLS DO CLÃ</h4><p>Reputação: <b>' + P.rep + '</b> (vem dos chefes) · cada nível custa ' + P.custoSkill + '</p>';
-      P.skills.forEach(function(s){ h += '<div class="r"><span class="n">' + esc(s.nome) + ' <small>Nv ' + s.nivel + '/' + s.max + ' · ' + (s.nivel ? '+' + s.agora + '% ' : '') + esc(s.efeito) + (s.prox && s.nivel ? ' (próx. +' + s.prox + '%)' : s.prox ? ' +' + s.prox + '%' : '') + '</small></span>' +
-        (lider && s.nivel < s.max ? '<button data-a="claskill" data-v="' + s.id + '"' + (P.rep < P.custoSkill ? ' disabled' : '') + '>APRENDER</button>' : '') + '</div>'; });
-    }
-    return h;
-  }
+  N.claPede = function(k, o){ if(!N.on) return false; send(Object.assign({ t: 'cla', k: k }, o || {})); return true; };      /* [cla-npc] janela do Mestre de Clas */
   N.siege = function(k, o){ if(!N.on) return false; send(Object.assign({ t: 'siege', k: k }, o || {})); return true; };      /* [siege] Arauto de Dion */
   N.arm = function(k, o){ if(!N.on) return false; send(Object.assign({ t: 'arm', k: k }, o || {})); return true; };
   N.usar = function(id){ if(!N.on) return false; send({ t: 'usar', id: id }); return true; };
