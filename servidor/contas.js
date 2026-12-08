@@ -224,6 +224,13 @@ const nivelInicial = () => Math.max(1, Math.min(NIVEL_MAX, ((process.env.NIVEL_I
         if(req.method === 'GET') return resp(res, 200, { rates: Rates.get(), padrao: Rates.padrao(), historico: Rates.historico(30) });
         if(req.method === 'POST'){ const b = await corpo(req), r = Rates.muda(b && b.rates, c.user); return resp(res, r.erro ? 400 : 200, Object.assign({}, r, { historico: Rates.historico(30) })); }
       }
+      if(url === '/api/admin/siege'){      /* [siege 08/12] painel do servidor: agendar, iniciar, encerrar, cancelar e configurar a siege; so conta admin */
+        const c = quem(req); if(!c) return resp(res, 401, { erro: 'Entre na conta.' });
+        if(!(opts.ehAdminConta && opts.ehAdminConta(c))) return resp(res, 403, { erro: 'So conta admin.' });
+        const Siege = require('./siege');
+        if(req.method === 'GET') return resp(res, 200, Siege.estado());
+        if(req.method === 'POST'){ const b = await corpo(req), r = Siege.comando(String(b && b.acao || ''), b, c.user); return resp(res, r.erro ? 400 : 200, r); }
+      }
       if(url === '/api/dados'){
         const c = quem(req); if(!c) return resp(res, 401, { erro: 'Entre na conta.' });
         if(req.method === 'GET') return resp(res, 200, { rev: c.dados.rev, chaves: chavesDaConta(c), user: c.user });

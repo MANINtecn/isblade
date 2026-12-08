@@ -34,6 +34,8 @@ function lerPort(){ if(PORT) return PORT; PORT = {}; try { const o = JSON.parse(
 function salvaPort(){ try { fs.mkdirSync(path.dirname(ARQ_PORT), { recursive: true }); const o = {}; for(const k of Object.keys(PORT)) if(PORT[k] !== 'fechado') o[k] = PORT[k]; fs.writeFileSync(ARQ_PORT, JSON.stringify(o, null, 1)); return null; } catch(e){ return e.message; } }
 const portoesDion = () => { const p = lerPort(), o = {}; for(const id of TODOS_PORT) o[id] = p[id] || 'fechado'; return o; };
 function difundeCidade(msg){ try { for(const cc of (CTX.canais.cidade || [])) CTX.difunde(cc, msg); } catch(e){} }
+/* [siege 08/12] a siege fecha os portoes do castelo ao comecar e ao terminar */
+function defPortoes(grupo, estado){ const ids = GRUPOS_PORT[grupo]; if(!ids || ESTADOS_PORT.indexOf(estado) < 0) return; const p = lerPort(); for(const id of ids){ if(estado === 'fechado') delete p[id]; else p[id] = estado; } salvaPort(); difundeCidade({ t: 'dion_portao', ids, estado }); }
 
 
 const DESTINOS = {
@@ -754,6 +756,14 @@ function executa(c, J, m){
       teleport(c, J, m.destino, m.x, m.z);
       break;
 
+    case 'siege': {                                       /* [siege 08/12] F10: atalho de teste (a agenda e pelo painel do site) */
+      const S = require('./siege'), op = String(m.op || 'estado');
+      if(op === 'iniciar' || op === 'encerrar'){ const r = S.comando(op, {}, J.contaChave || J.nome); sis(J, r.erro ? 'Siege: ' + r.erro : 'Siege: ' + (op === 'iniciar' ? 'iniciada.' : 'encerrada.')); break; }
+      const e = S.estado(), hora = ms => new Date(ms).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+      sis(J, 'Siege: ' + (e.andamento ? 'em andamento até ' + hora(e.andamento.fim) : e.agenda ? 'agendada para ' + hora(e.agenda.quando) : 'parada, sem agenda') + ' | castelo do ' + (e.dono ? 'clã' : 'servidor'));
+      break;
+    }
+
     case 'portao_set':
     case 'portao_lista': {                                /* [portoes-dion] F10 > Mobs > Portoes do castelo e da fortaleza */
       const p = lerPort();
@@ -836,6 +846,7 @@ module.exports = {
   executa,
   objetosDion,
   portoesDion,
+  defPortoes,
   setLevel,
   ress,
   heal,

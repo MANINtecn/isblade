@@ -30,6 +30,10 @@ nav button:disabled{opacity:.5;cursor:default}
 .nome small{display:block;color:var(--fraco);font-size:12px}
 input[type=number]{width:100%;font-family:var(--f-num);font-size:14px;background:var(--bg);color:var(--txt);border:1px solid var(--linha);border-radius:6px;padding:6px 8px}
 input[type=number].mudou{border-color:var(--ouro2)}
+input[type=datetime-local]{font-family:var(--f-num);font-size:14px;background:var(--bg);color:var(--txt);border:1px solid var(--linha);border-radius:6px;padding:6px 8px;max-width:100%}
+.sg-estado{font-size:16px;margin:0 0 4px}
+.btn.perigo{background:transparent;border-color:var(--erro);color:var(--erro)}
+[hidden]{display:none!important}
 input:focus-visible,button:focus-visible{outline:2px solid var(--ouro2);outline-offset:2px}
 .est{font-size:12px;color:var(--fraco)}
 .tag{display:inline-block;font-size:11px;border-radius:4px;padding:1px 7px;margin-right:6px}
@@ -51,13 +55,15 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--ouro2);outline-
     <span class="quem" id="quem">Conferindo o acesso…</span>
   </header>
   <nav aria-label="Seções">
-    <button type="button" aria-current="true">Rates</button>
+    <button type="button" id="aba-rates" aria-current="true">Rates</button>
+    <button type="button" id="aba-siege" aria-current="false">Siege</button>
     <button type="button" disabled title="Em breve">Regras</button>
     <button type="button" disabled title="Em breve">Eventos e avisos</button>
     <button type="button" disabled title="Em breve">Jogadores</button>
     <button type="button" disabled title="Em breve">Estado</button>
   </nav>
   <div class="caixa" id="corpo"><p class="est">Carregando…</p></div>
+  <div class="caixa" id="siege" hidden><p class="est">Carregando…</p></div>
   <div class="caixa">
     <div class="grupo"><h2>Histórico de mudanças</h2><div class="hist" id="hist">—</div></div>
   </div>
@@ -124,6 +130,61 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--ouro2);outline-
       }).catch(function(){ $('msg').className = 'msg erro'; $('msg').textContent = 'Sem resposta do servidor.'; confere(); });
     };
   }
+  /* [siege 08/12] aba Siege: agendar, iniciar, encerrar, cancelar e configurar (servidor/siege.js, rota /api/admin/siege) */
+  var HIST_RATES = null, aba = 'rates', sg = null, relogio = null;
+  function pedeSiege(corpo){
+    return fetch(base() + '/api/admin/siege', { method: corpo ? 'POST' : 'GET', headers: Object.assign({ authorization: 'Bearer ' + tk }, corpo ? { 'content-type': 'application/json' } : {}), body: corpo ? JSON.stringify(corpo) : undefined, cache: 'no-store' })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j._st = r.status; return j; }); });
+  }
+  function dataTxt(ms){ return new Date(ms).toLocaleString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); }
+  function paraCampo(ms){ var d = new Date(ms), z = function(n){ return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + 'T' + z(d.getHours()) + ':' + z(d.getMinutes()); }
+  function proximoDomingo(){ var d = new Date(); d.setHours(18, 0, 0, 0); d.setDate(d.getDate() + (7 - d.getDay()) % 7); if(d.getTime() <= Date.now()) d.setDate(d.getDate() + 7); return d.getTime(); }
+  function msgSiege(txt, tipo){ var m = $('sg-msg'); if(m){ m.className = 'msg ' + (tipo || ''); m.textContent = txt; } }
+  function desenhaSiege(){
+    var a = sg.andamento, g = sg.agenda, c = sg.cfg;
+    $('siege').innerHTML = '<div class="grupo"><h2>Castelo de Dion</h2>' +
+      '<p class="sg-estado">' + (a ? '<span class="tag t-on">em andamento</span>Termina ' + esc(dataTxt(a.fim)) : g ? '<span class="tag t-on">agendada</span>' + esc(dataTxt(g.quando)) + (g.semanal ? ' · toda semana' : '') : '<span class="tag t-off">parada</span>Nenhuma siege agendada.') + '</p>' +
+      '<p class="est">Dono do castelo: ' + (sg.dono ? 'um clã' : 'o servidor') + (a && g ? ' · próxima: ' + esc(dataTxt(g.quando)) : '') + '</p>' +
+      '<div class="acoes">' + (a ? '<button type="button" class="btn perigo" id="sg-encerrar">Encerrar agora</button>' : '<button type="button" class="btn" id="sg-iniciar">Iniciar agora</button>') +
+      (g ? '<button type="button" class="btn perigo" id="sg-cancelar">Cancelar agendamento</button>' : '') + '<span class="msg" id="sg-msg" role="status"></span></div></div>' +
+      '<div class="grupo"><h2>Agendar</h2><div class="acoes"><label for="sg-quando" class="est">Dia e horário (seu relógio)</label><input type="datetime-local" id="sg-quando" value="' + paraCampo(g ? g.quando : proximoDomingo()) + '">' +
+      '<label class="est"><input type="checkbox" id="sg-semanal"' + (!g || g.semanal ? ' checked' : '') + '> Repetir toda semana</label><button type="button" class="btn sec" id="sg-agendar">Agendar</button></div></div>' +
+      '<div class="grupo"><h2>Regras</h2>' +
+      '<div class="lin"><label class="nome" for="sg-min"><b>Mínimo de membros</b><small>clã + aliado para participar</small></label><input type="number" id="sg-min" min="1" max="35" step="1" value="' + esc(c.minMembros) + '"><span class="est"><span class="tag t-off">ainda sem efeito</span>Vale quando existir a inscrição de clãs. Padrão: 5.</span></div>' +
+      '<div class="lin"><label class="nome" for="sg-dur"><b>Duração (minutos)</b><small>L2: 120</small></label><input type="number" id="sg-dur" min="1" max="240" step="1" value="' + esc(c.duracaoMin) + '"><span class="est"><span class="tag t-on">no jogo</span>Vale para a próxima siege que começar.</span></div>' +
+      '<div class="acoes" style="margin-top:14px"><button type="button" class="btn" id="sg-config">Salvar regras</button></div></div>' +
+      '<p class="est">Nesta etapa a siege avisa os jogadores, conta o tempo e fecha os portões do castelo. Portões com vida, guardas, trono e inscrição de clãs vêm nas próximas.</p>';
+    var liga = function(id, f){ var b = $(id); if(b) b.onclick = f; };
+    liga('sg-iniciar', function(){ if(confirm('Iniciar a siege agora para todos os jogadores?')) manda({ acao: 'iniciar' }, 'Siege iniciada.'); });
+    liga('sg-encerrar', function(){ if(confirm('Encerrar a siege em andamento?')) manda({ acao: 'encerrar' }, 'Siege encerrada.'); });
+    liga('sg-cancelar', function(){ if(confirm('Cancelar o agendamento da siege?')) manda({ acao: 'cancelar' }, 'Agendamento cancelado.'); });
+    liga('sg-agendar', function(){ var q = new Date($('sg-quando').value).getTime(); if(!q){ msgSiege('Escolha o dia e o horário.', 'erro'); return; } manda({ acao: 'agendar', quando: q, semanal: $('sg-semanal').checked }, 'Agendada.'); });
+    liga('sg-config', function(){ manda({ acao: 'config', minMembros: +$('sg-min').value, duracaoMin: +$('sg-dur').value }, 'Regras salvas.'); });
+  }
+  function manda(corpo, feito){
+    msgSiege('Enviando…');
+    pedeSiege(corpo).then(function(j){
+      if(j.estado){ sg = j.estado; desenhaSiege(); hist(sg.historico); }
+      if(j._st !== 200) msgSiege(j.erro || 'Não deu certo (erro ' + j._st + ').', 'erro'); else msgSiege(feito, 'ok');
+    }).catch(function(){ msgSiege('Sem resposta do servidor.', 'erro'); });
+  }
+  function carregaSiege(){
+    pedeSiege().then(function(j){
+      if(aba !== 'siege') return;
+      if(j._st !== 200){ $('siege').innerHTML = '<p class="aviso">' + (j._st === 403 ? 'Esta conta não é admin.' : j._st === 401 ? 'Sessão expirada: entre de novo pelo login do jogo.' : j._st === 404 ? 'O servidor ainda não tem a siege (aguarde a atualização).' : 'Erro ' + j._st + ' ao ler a siege.') + '</p>'; return; }
+      sg = j; desenhaSiege(); hist(sg.historico);
+    }).catch(function(){ $('siege').innerHTML = '<p class="aviso">Não consegui falar com o servidor (' + esc(base()) + ').</p>'; });
+  }
+  function troca(nome){
+    aba = nome; $('aba-rates').setAttribute('aria-current', String(nome === 'rates')); $('aba-siege').setAttribute('aria-current', String(nome === 'siege'));
+    $('corpo').hidden = nome !== 'rates'; $('siege').hidden = nome !== 'siege';
+    clearInterval(relogio);
+    if(nome === 'siege'){ HIST_RATES = $('hist').innerHTML; carregaSiege();
+      relogio = setInterval(function(){ var f = document.activeElement; if(sg && !(f && /INPUT/.test(f.tagName))) pedeSiege().then(function(j){ if(j._st === 200 && aba === 'siege' && JSON.stringify([j.andamento, j.agenda, j.cfg, j.dono]) !== JSON.stringify([sg.andamento, sg.agenda, sg.cfg, sg.dono])){ sg = j; desenhaSiege(); hist(sg.historico); } }).catch(function(){}); }, 10000); }
+    else if(HIST_RATES !== null) $('hist').innerHTML = HIST_RATES;
+  }
+  $('aba-rates').onclick = function(){ troca('rates'); };
+  $('aba-siege').onclick = function(){ troca('siege'); };
   if(!tk){ $('quem').textContent = 'Sem login.'; $('corpo').innerHTML = '<p>Entre com uma conta admin pelo <a href="login.html" style="color:var(--ouro2)">login do jogo</a> e volte a esta página.</p>'; return; }
   pede('GET').then(function(j){
     if(j._st === 401){ $('quem').textContent = 'Sessão expirada.'; $('corpo').innerHTML = '<p>Entre de novo pelo <a href="login.html" style="color:var(--ouro2)">login do jogo</a>.</p>'; return; }

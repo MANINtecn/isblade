@@ -43,7 +43,7 @@ Referência das regras nativas: aCis local (`L2 IKARUS INTERCROW\L2 INTERLUDE AC
 - Fortaleza: regra própria, discutir depois.
 
 ## Etapas propostas (V1)
-1. Estado da siege no servidor (dono, agenda, fases) e comandos de iniciar/agendar/cancelar no painel.
+1. Estado da siege no servidor (dono, agenda, fases) e comandos de iniciar/agendar/cancelar no painel. **FEITA (08/12): `servidor/siege.js`, aba Siege em `servidor.html`, F10.**
 2. Portões com vida e dano; torres de controle.
 3. Guardas NPC de Dion.
 4. Artefato do trono, Seal of Ruler, troca de dono e fim. **Aqui já dá para testar atacando os NPCs.**

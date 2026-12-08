@@ -823,6 +823,9 @@
         '<div class="pa-mobs-linha"><label style="flex:1;min-width:240px">Qual<select id="pp-qual" style="width:100%">' + opcoesPortoes() + '</select></label></div>' +
         '<div class="pa-grid-btns"><button class="pa-btn pa-btn-gold" id="pp-abrir">🚪 Abrir</button><button class="pa-btn" id="pp-fechar">🔒 Fechar</button><button class="pa-btn" id="pp-destruir" style="border-color:#ff6b6b;color:#ff9a9a">💥 Destruir</button><button class="pa-btn" id="pp-lista">📋 Ver estado</button></div>' +
         '<div style="opacity:.65;margin-top:10px;line-height:1.5">Portao fechado barra a passagem de todos; aberto libera; destruido some e libera. O estado fica salvo no servidor. Para voltar o portao destruido, use Fechar.</div>' +
+        '<div class="pa-sec-title" style="margin:16px 0 8px;color:#ffd166">⚔️ Siege do castelo (teste)</div>' +
+        '<div class="pa-grid-btns"><button class="pa-btn pa-btn-gold" id="ps-iniciar">Iniciar siege</button><button class="pa-btn" id="ps-encerrar" style="border-color:#ff6b6b;color:#ff9a9a">Encerrar siege</button><button class="pa-btn" id="ps-estado">Ver estado</button></div>' +
+        '<div style="opacity:.65;margin-top:10px;line-height:1.5">Para agendar e mudar as regras, use o painel do site (servidor.html, aba Siege).</div>' +
         '<div style="opacity:.65;margin-top:10px;line-height:1.5">Chefes nascem 1 por spot e voltam em ~5 min. Mobs comuns voltam em ~45 s. A mensagem de resultado aparece no chat.</div>';
       var v = function(id){ return document.getElementById(id); };
       v('pm-spawn').onclick = function(){ som('click'); cmd('mob_spawn', { tipo: v('pm-tipo').value, qtd: +v('pm-qtd').value || 1, raio: +v('pm-raio').value || 5, agr: (+v('pm-agr').value || 0) / 100, fixo: v('pm-fixo').checked }); };
@@ -835,6 +838,7 @@
       v('pp-fechar').onclick = function(){ som('click'); portao('fechado'); };
       v('pp-destruir').onclick = function(){ som('click'); portao('destruido'); };
       v('pp-lista').onclick = function(){ som('click'); cmd('portao_lista', {}); };
+      ['iniciar', 'encerrar', 'estado'].forEach(function(op){ v('ps-' + op).onclick = function(){ som('click'); cmd('siege', { op: op }); }; });
       v('pm-del-mira').onclick = function(){ som('click'); var r = window.delMobMirado ? window.delMobMirado(false) : 'So funciona dentro do jogo.'; if(r && window.Chat) Chat.sistema(r); };      /* [gm 03/12] mesmo que /delmob */
       v('pm-del-desfaz').onclick = function(){ som('click'); if(window.delMobMirado) window.delMobMirado(true); };
       v('pm-remover').onclick = function(){ som('click'); cmd('mob_remover', { raio: +v('pm-rem-raio').value || 12 }); };
