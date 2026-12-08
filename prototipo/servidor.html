@@ -149,6 +149,7 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--ouro2);outline-
       (g ? '<button type="button" class="btn perigo" id="sg-cancelar">Cancelar agendamento</button>' : '') + '<span class="msg" id="sg-msg" role="status"></span></div></div>' +
       '<div class="grupo"><h2>Agendar</h2><div class="acoes"><label for="sg-quando" class="est">Dia e horário (seu relógio)</label><input type="datetime-local" id="sg-quando" value="' + paraCampo(g ? g.quando : proximoDomingo()) + '">' +
       '<label class="est"><input type="checkbox" id="sg-semanal"' + (!g || g.semanal ? ' checked' : '') + '> Repetir toda semana</label><button type="button" class="btn sec" id="sg-agendar">Agendar</button></div></div>' +
+      '<div class="grupo"><h2>Clãs do servidor</h2>' + ((sg.clas || []).length ? sg.clas.map(function(k){ return '<div class="lin"><label class="nome"><b>' + esc(k.nome) + ' [' + esc(k.sigla) + ']</b><small>líder ' + esc(k.lider) + ' · ' + k.membros + ' membro(s)' + (k.alianca ? ' · aliança ' + esc(k.alianca) : '') + ' · reputação ' + k.rep + '</small></label><select class="sg-cla" data-cla="' + esc(k.id) + '">' + [0, 1, 2, 3, 4, 5].map(function(n){ return '<option value="' + n + '"' + (n === k.nivel ? ' selected' : '') + '>Nível ' + n + '</option>'; }).join('') + '</select></div>'; }).join('') : '<p class="est">Nenhum clã criado ainda.</p>') + '</div>' +
       '<div class="grupo"><h2>Regras</h2>' +
       '<div class="lin"><label class="nome" for="sg-min"><b>Mínimo de membros</b><small>clã + aliado para participar</small></label><input type="number" id="sg-min" min="1" max="35" step="1" value="' + esc(c.minMembros) + '"><span class="est"><span class="tag t-on">no jogo</span>Padrão: 5.</span></div>' +
       '<div class="lin"><label class="nome" for="sg-dur"><b>Duração (minutos)</b><small>L2: 120</small></label><input type="number" id="sg-dur" min="1" max="240" step="1" value="' + esc(c.duracaoMin) + '"><span class="est"><span class="tag t-on">no jogo</span>Vale para a próxima siege que começar.</span></div>' +
@@ -166,6 +167,7 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--ouro2);outline-
     liga('sg-encerrar', function(){ if(confirm('Encerrar a siege em andamento?')) manda({ acao: 'encerrar' }, 'Siege encerrada.'); });
     liga('sg-cancelar', function(){ if(confirm('Cancelar o agendamento da siege?')) manda({ acao: 'cancelar' }, 'Agendamento cancelado.'); });
     liga('sg-agendar', function(){ var q = new Date($('sg-quando').value).getTime(); if(!q){ msgSiege('Escolha o dia e o horário.', 'erro'); return; } manda({ acao: 'agendar', quando: q, semanal: $('sg-semanal').checked }, 'Agendada.'); });
+    [].forEach.call(document.querySelectorAll('.sg-cla'), function(x){ x.onchange = function(){ manda({ acao: 'cla_nivel', cla: x.getAttribute('data-cla'), nivel: +x.value }, 'Nível do clã alterado.'); }; });
     liga('sg-config', function(){ manda({ acao: 'config', minMembros: +$('sg-min').value, duracaoMin: +$('sg-dur').value, dropChance: +$('sg-drop').value, fechaHoras: +$('sg-fecha').value, claSiege: +$('sg-clanv').value, claJuntos: +$('sg-juntos').value, claNv1: +$('sg-nv1').value, claNv2: +$('sg-nv2').value, claNv3: +$('sg-nv3').value }, 'Regras salvas.'); });
   }
   function manda(corpo, feito){
@@ -187,7 +189,7 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--ouro2);outline-
     $('corpo').hidden = nome !== 'rates'; $('siege').hidden = nome !== 'siege';
     clearInterval(relogio);
     if(nome === 'siege'){ HIST_RATES = $('hist').innerHTML; carregaSiege();
-      relogio = setInterval(function(){ var f = document.activeElement; if(sg && !(f && /INPUT/.test(f.tagName))) pedeSiege().then(function(j){ if(j._st === 200 && aba === 'siege' && JSON.stringify([j.andamento, j.agenda, j.cfg, j.dono]) !== JSON.stringify([sg.andamento, sg.agenda, sg.cfg, sg.dono])){ sg = j; desenhaSiege(); hist(sg.historico); } }).catch(function(){}); }, 10000); }
+      relogio = setInterval(function(){ var f = document.activeElement; if(sg && !(f && /INPUT|SELECT/.test(f.tagName))) pedeSiege().then(function(j){ if(j._st === 200 && aba === 'siege' && JSON.stringify([j.andamento, j.agenda, j.cfg, j.dono, j.clas]) !== JSON.stringify([sg.andamento, sg.agenda, sg.cfg, sg.dono, sg.clas])){ sg = j; desenhaSiege(); hist(sg.historico); } }).catch(function(){}); }, 10000); }
     else if(HIST_RATES !== null) $('hist').innerHTML = HIST_RATES;
   }
   $('aba-rates').onclick = function(){ troca('rates'); };

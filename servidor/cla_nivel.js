@@ -38,6 +38,12 @@ const CUSTO_SKILL = 500;
 const nivel = c => (c && c.nivel) | 0;
 const temProva = (c, p) => !!(c && c.provas && c.provas[p]);
 
+/* painel do dono (testes): poe o cla no nivel que quiser; tarefa e provas pendentes saem; reputacao e skills ficam (so valem no 5) */
+function definir(c, n){
+  n = Number(n); if(!c) return 'Clã não encontrado.';
+  if(!Number.isInteger(n) || n < 0 || n > NIVEL_MAX) return 'O nível do clã vai de 0 a ' + NIVEL_MAX + '.';
+  c.nivel = n; delete c.tarefa; delete c.provas; return '';
+}
 /* o que falta para o proximo nivel (null no maximo) */
 function proximo(c, cfg){
   const n = nivel(c) + 1, S = SUBIR[n]; if(!S) return null;
@@ -95,7 +101,7 @@ function aprender(c, pers, id){
 }
 /* operacoes de status no formato das passivas do server.js: [stat, 'mul', valor] */
 function ops(c){
-  const l = []; if(!c || !c.skills) return l;
+  const l = []; if(!c || !c.skills || nivel(c) < 5) return l;
   for(const id in c.skills){ const S = SKILLS[id], n = c.skills[id] | 0; if(S && n > 0) l.push([S.stat, 'mul', S.mul[Math.min(n, S.mul.length) - 1]]); }
   return l;
 }
@@ -107,4 +113,4 @@ function resumo(c, cfg){
   return { nivel: nivel(c), max: NIVEL_MAX, exigeSiege: cfg.claSiege | 0, juntos: cfg.claJuntos | 0, proximo: proximo(c, cfg), tarefa: tarefaDe(c),
     rep: c.rep | 0, custoSkill: CUSTO_SKILL, skills: nivel(c) >= 5 ? lista(c) : [] };
 }
-module.exports = { NIVEL_MAX, RAIO_JUNTOS, TAREFAS, REPUTACAO, SKILLS, CUSTO_SKILL, nivel, proximo, subir, iniciarTarefa, tarefaDe, abate, aprender, ops, resumo };
+module.exports = { definir, NIVEL_MAX, RAIO_JUNTOS, TAREFAS, REPUTACAO, SKILLS, CUSTO_SKILL, nivel, proximo, subir, iniciarTarefa, tarefaDe, abate, aprender, ops, resumo };

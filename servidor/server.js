@@ -119,7 +119,9 @@ function envia(J, o){ if(J.ws.readyState === 1) J.ws.send(JSON.stringify(o)); }
 Siege.init(process.env.DATA_DIR || path.join(__dirname, 'dados'), {
   aviso: txt => { try { const o = JSON.stringify({ t: 'anuncio', txt, novo: 1 }); for(const c of todosCanais()) for(const J of c.jog.values()) if(J.ws.readyState === 1) J.ws.send(o); } catch(e){ console.error('siege aviso:', e.message); } },
   portoes: estado => { try { Admin.defPortoes('castelo', estado); } catch(e){ console.error('siege portoes:', e.message); } },
-  cla: id => { const C = Clas.porId(id); return C && !Clas.principalDe(C) ? { nome: C.nome, sigla: C.sigla, membros: Clas.totalAlianca(C), nivel: ClaNv.nivel(C) } : null; }      /* inscrito = cla principal (ou sem alianca) */
+  cla: id => { const C = Clas.porId(id); return C && !Clas.principalDe(C) ? { nome: C.nome, sigla: C.sigla, membros: Clas.totalAlianca(C), nivel: ClaNv.nivel(C) } : null; },      /* inscrito = cla principal (ou sem alianca) */
+  clas: () => Clas.todos().map(C => { const o = Clas.aliadoDe(C) || Clas.principalDe(C); return { id: C.id, nome: C.nome, sigla: C.sigla, lider: C.membros[C.lider] || '', membros: Object.keys(C.membros).length, nivel: ClaNv.nivel(C), rep: C.rep | 0, alianca: o ? o.sigla : '' }; }),      /* [cla-nivel] lista do painel */
+  nivelCla: (id, n) => { const C = Clas.porId(id), erro = ClaNv.definir(C, n); if(!erro){ Clas.grava(); for(const o of membrosOnline(C)){ envia(o, { t: 'chat', n: 'Sistema', m: 'O clã agora é nível ' + C.nivel + '.', c: 's' }); atualizaClaStatus(o); enviaCla(o); } } return erro; }
 });
 function difunde(c, o, exceto){ const s = JSON.stringify(o); for(const J of c.jog.values()) if(J !== exceto && J.ws.readyState === 1) J.ws.send(s); }
 const info = J => ({ id: J.id, sid: J.sid, lv: J.lv || 1, nome: J.nome, raca: J.raca, cls: J.cls, arma: J.arma, en: J.en !== undefined ? (J.en | 0) : Inv.encArma(J.pers), x: r2(J.x), z: r2(J.z), f: r2(J.f), hp: J.hp, pmax: J.pmax, team: J.team || '', cla: Clas.sigla(J.pers), wb: J.wb || Inv.armaBase(J.pers) });

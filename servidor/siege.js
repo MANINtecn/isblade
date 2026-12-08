@@ -12,7 +12,7 @@ const LIM = { minMembros: [1, 35], duracaoMin: [1, 240], dropChance: [0, 100], f
 const ITEM = 'insignia_trono', VAGAS = 5, DROP_CHEFE = { miniChefe: 3, chefeCampo: 5, boss: 10 };
 const PADRAO = () => ({ dono: null, cfg: { minMembros: 5, duracaoMin: 120, dropChance: 2, fechaHoras: 42, claSiege: 4, claJuntos: 3, claNv1: 20000, claNv2: 100000, claNv3: 250000 }, insc: {}, agenda: null, andamento: null, historico: [] });
 
-let ARQ = null, E = PADRAO(), H = { aviso(){}, portoes(){}, cla(){ return null; } }, faltaAntes = null, faltaFimAntes = null;
+let ARQ = null, E = PADRAO(), H = { aviso(){}, portoes(){}, cla(){ return null; }, clas(){ return []; }, nivelCla(){ return 'Sem acesso aos clãs.'; } }, faltaAntes = null, faltaFimAntes = null;
 
 function grava(){
   if(!ARQ) return;
@@ -106,7 +106,7 @@ function tick(agora){
 
 function estado(){
   return { agora: Date.now(), dono: E.dono, cfg: Object.assign({}, E.cfg), agenda: E.agenda && Object.assign({}, E.agenda),
-    andamento: E.andamento && Object.assign({}, E.andamento), vagas: VAGAS - (E.dono ? 1 : 0), classificacao: classificacao(), fechaEm: fechaEm(), fechado: fechado(), historico: E.historico.slice(0, 20) };
+    andamento: E.andamento && Object.assign({}, E.andamento), vagas: VAGAS - (E.dono ? 1 : 0), classificacao: classificacao(), fechaEm: fechaEm(), fechado: fechado(), clas: H.clas(), historico: E.historico.slice(0, 20) };
 }
 /* acao: iniciar | encerrar | agendar {quando (ms), semanal} | cancelar | config {minMembros, duracaoMin}; devolve { ok, erro, estado } */
 function comando(acao, d, quem){
@@ -138,6 +138,9 @@ function comando(acao, d, quem){
       if(v !== E.cfg[k]) novo[k] = v;
     }
     if(Object.keys(novo).length){ anota('config: ' + Object.keys(novo).map(k => k + ' ' + E.cfg[k] + ' -> ' + novo[k]).join(', '), quem); Object.assign(E.cfg, novo); }
+  } else if(acao === 'cla_nivel'){      /* painel do dono: muda o nivel de um cla (para testar) */
+    const erro = H.nivelCla(String(d.cla || ''), d.nivel); if(erro) return falha(erro);
+    anota('nivel do cla ' + String(d.cla) + ' -> ' + Number(d.nivel), quem);
   } else return falha('Ação desconhecida.');
   grava();
   return { ok: true, estado: estado() };
@@ -148,7 +151,7 @@ const avisoEntrada = () => E.andamento ? 'Siege do castelo de Dion em andamento.
 function init(dir, hooks, semRelogio){
   ARQ = path.join(dir, 'siege.json'); E = PADRAO(); faltaAntes = faltaFimAntes = null;
   try { const o = JSON.parse(fs.readFileSync(ARQ, 'utf8')); Object.assign(E, o); E.cfg = Object.assign(PADRAO().cfg, o.cfg); if(!E.insc || typeof E.insc !== 'object') E.insc = {}; if(!Array.isArray(E.historico)) E.historico = []; } catch(e){}
-  if(hooks) H = Object.assign({ aviso(){}, portoes(){}, cla(){ return null; } }, hooks);
+  if(hooks) H = Object.assign({ aviso(){}, portoes(){}, cla(){ return null; }, clas(){ return []; }, nivelCla(){ return 'Sem acesso aos clãs.'; } }, hooks);
   if(!semRelogio) setInterval(() => { try { tick(); } catch(e){ console.error('siege:', e.message); } }, 1000).unref();
 }
 const cfg = () => Object.assign({}, E.cfg);

@@ -45,6 +45,7 @@ Nativo (aCis): 0→1 30k SP + 650k adena; 1→2 150k SP + 2,5M; 2→3 500k SP + 
 - Cada abate das tarefas exige 3 membros do clã a até 40 m. As provas (Blood Mark etc.) ficam no clã, não na mochila.
 - Reputação (só no 5): mini-chefe 50, chefe de campo 100, boss 500. Skills a 500 por nível: Clan Vitality, Clan Lifeblood, Clan Magic Protection (valores do aCis). Clan Imperium ficou de fora (só abre canal de comando).
 - No painel: nível exigido na siege, membros juntos e adena dos níveis 1 a 3.
+- No painel: lista dos clãs criados, com o nível de cada um editável (para testes).
 
 ## Em aberto
 - Valor mínimo que o dono do castelo paga.
