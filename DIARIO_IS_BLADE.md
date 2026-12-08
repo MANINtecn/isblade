@@ -43,6 +43,9 @@ Jogo de acao no navegador (Three.js). PC e celular (botoes de toque desde 31/10/
 - Dark Elf no lobby e nos sets de grau alto; luvas e botas brancas vistas na Dark Elf (classe darkfighter), nao investigado.
 - Dancas, summons e Recharge das classes de elfo negro.
 
+### Siege (regras e etapas em SIEGE.md)
+- Etapa 1 feita. O dono controla pelo painel ADMIN do l2ikarus.com (repo C:\TECX SOFTHOUSE\L2 IKARUS INTERCROW\site, aba SIEGE, SEM commit na branch l2ikarus-web em 08/12: publicar so com ordem dele); atalho de teste no F10 > Mobs.
+
 ### Pendente
 - Lixeira no inventario; slots de status; animacoes sociais do jogador; janela nativa do cla; lugar de Canal e Ranking.
 - Depois: mapear as skills essenciais de cada classe e deixa-las 100% L2 (as raras ficam travadas por decisao do dono).
@@ -5460,3 +5463,4 @@ oll), guarda com escudo/espada, combos basicos (sweep, 	hrust, spin) e uso de sk
 - [Claude] 08/12 - SIEGE: regras fechadas em SIEGE.md (V1 nativa do L2 com inscricao paga por item, domingo, 2 h, 5 vagas com o dono do castelo ocupando 1, cla 20 + aliado 15; V2 por pontos como mod para depois, ligado no painel; etapas propostas). Sem codigo ainda.
 - [Claude] 08/12 - SIEGE: minimo de 5 membros (cla + aliado) para participar, configuravel no painel (1 para testes). Confirmado no aCis (Castle.spawnSiegeGuardsOrMercenaries): castelo com dono tambem tem guardas, mais os mercenarios contratados.
 - [Claude] 08/12 - SIEGE etapa 1 (SIEGE.md): servidor/siege.js (estado em dados/siege.json; agenda avulsa ou semanal, iniciar/encerrar/cancelar, avisos no jogo, portoes do castelo fechados no inicio e no fim, sobrevive a reinicio), rota /api/admin/siege (so admin), aba Siege no painel do site (servidor.html) com minimo de membros (ainda sem efeito) e duracao, e atalho no F10 > Mobs. Testado local: 14 casos da logica, acesso 401/403/200, painel e F10 de ponta a ponta. Falta: portoes com vida, guardas, trono, inscricao. ATENCAO: o sync da VPS reinicia o servidor a cada push (a siege retoma do arquivo).
+- [Claude] 08/12 - SIEGE no painel certo (correcao: o 'painel do site' que o dono quer e o ADMIN do l2ikarus.com, nao o servidor.html): aba SIEGE no repo do site (src/assets/components/SiegeAdmin.jsx, api/_siege.js, acao 'siege' em api/admin.js, rewrite no vercel.json) e rota /api/admin/siege-site no servidor do jogo (passe assinado com a mesma chave do Jogar, escopo 'siege', uso unico). Testado local (10 casos de acesso + todos os botoes). No repo do site esta SEM commit na branch l2ikarus-web: publicar so com ordem do dono. Falta testar em producao.
