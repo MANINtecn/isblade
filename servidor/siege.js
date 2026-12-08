@@ -8,9 +8,9 @@ const fs = require('fs'), path = require('path');
 
 const SEMANA = 7 * 86400e3, MIN = 60e3;
 const AVISOS_ANTES = [1440, 60, 10, 1], AVISOS_FIM = [60, 30, 10, 5, 1];
-const LIM = { minMembros: [1, 35], duracaoMin: [1, 240], dropChance: [0, 100], fechaHoras: [0, 160], claSiege: [0, 5], claJuntos: [1, 20], claNv1: [0, 100000000], claNv2: [0, 100000000], claNv3: [0, 100000000], obraVida: [1, 500], guardaPct: [0, 100] };
+const LIM = { minMembros: [1, 35], duracaoMin: [1, 240], dropChance: [0, 100], fechaHoras: [0, 160], claSiege: [0, 5], claJuntos: [1, 20], claNv1: [0, 100000000], claNv2: [0, 100000000], claNv3: [0, 100000000], obraVida: [1, 500], guardaPct: [0, 100], seloSeg: [5, 600] };
 const ITEM = 'insignia_trono', VAGAS = 5, DROP_CHEFE = { miniChefe: 3, chefeCampo: 5, boss: 10 };
-const PADRAO = () => ({ dono: null, cfg: { minMembros: 5, duracaoMin: 120, dropChance: 2, fechaHoras: 42, claSiege: 4, claJuntos: 3, claNv1: 20000, claNv2: 100000, claNv3: 250000, obraVida: 100, guardaPct: 25 }, insc: {}, agenda: null, andamento: null, historico: [] });
+const PADRAO = () => ({ dono: null, cfg: { minMembros: 5, duracaoMin: 120, dropChance: 2, fechaHoras: 42, claSiege: 4, claJuntos: 3, claNv1: 20000, claNv2: 100000, claNv3: 250000, obraVida: 100, guardaPct: 25, seloSeg: 180 }, insc: {}, agenda: null, andamento: null, historico: [] });
 
 let ARQ = null, E = PADRAO(), H = { aviso(){}, portoes(){}, cla(){ return null; }, clas(){ return []; }, nivelCla(){ return 'Sem acesso aos clãs.'; } }, faltaAntes = null, faltaFimAntes = null;
 
@@ -67,7 +67,8 @@ function fechaInscricao(){
 }
 function inicia(origem, fim, quem){
   const agora = Date.now(), clas = fechaInscricao();
-  E.andamento = { inicio: agora, fim: fim || agora + E.cfg.duracaoMin * MIN, origem, clas, obras: {} };
+  if(E.dono && !H.cla(E.dono)) E.dono = null;      /* cla desfeito: o castelo volta para o servidor */
+  E.andamento = { inicio: agora, fim: fim || agora + E.cfg.duracaoMin * MIN, origem, clas, obras: {}, trocas: 0, aberto: origem === 'manual' && !clas.length };      /* aberto = teste sem inscritos: qualquer cla ataca */
   faltaFimAntes = null; faltaAntes = null;
   H.portoes('fechado');
   anota('siege iniciada (' + origem + '), termina ' + quandoTxt(E.andamento.fim), quem);
@@ -80,7 +81,8 @@ function encerra(motivo, quem){
   H.portoes('fechado');
   avancaAgenda(Date.now());
   anota('siege encerrada (' + motivo + ')', quem);
-  H.aviso('A siege do castelo de Dion terminou. ' + (E.dono ? 'O castelo tem um novo senhor.' : 'O castelo continua com o servidor.'));
+  const C = E.dono && H.cla(E.dono);
+  H.aviso('A siege do castelo de Dion terminou. ' + (C ? 'O castelo pertence ao clã ' + C.nome + '!' : 'O castelo continua com o servidor.'));
 }
 function tick(agora){
   agora = agora || Date.now();
@@ -138,6 +140,10 @@ function comando(acao, d, quem){
       if(v !== E.cfg[k]) novo[k] = v;
     }
     if(Object.keys(novo).length){ anota('config: ' + Object.keys(novo).map(k => k + ' ' + E.cfg[k] + ' -> ' + novo[k]).join(', '), quem); Object.assign(E.cfg, novo); }
+  } else if(acao === 'devolver'){      /* painel do dono: castelo volta para o servidor (para testar de novo) */
+    if(E.andamento) return falha('Encerre a siege antes de devolver o castelo.');
+    if(!E.dono) return falha('O castelo já é do servidor.');
+    E.dono = null; anota('castelo devolvido ao servidor', quem); H.aviso('O castelo de Dion voltou para o servidor.');
   } else if(acao === 'cla_nivel'){      /* painel do dono: muda o nivel de um cla (para testar) */
     const erro = H.nivelCla(String(d.cla || ''), d.nivel); if(erro) return falha(erro);
     anota('nivel do cla ' + String(d.cla) + ' -> ' + Number(d.nivel), quem);
@@ -161,9 +167,22 @@ const obras = () => E.andamento ? (E.andamento.obras || (E.andamento.obras = {})
 const salvaObras = ja => { const t = Date.now(); if(ja || t - tObra > 3000){ tObra = t; grava(); } };
 /* quem pode bater: clas inscritos (e o aliado deles, que chega aqui como o principal), nunca o dono do castelo. Siege iniciada na mao sem nenhum inscrito = teste: qualquer um */
 function podeAtacar(claId){
-  if(!E.andamento) return false;
-  if(E.andamento.origem === 'manual' && !(E.andamento.clas || []).length) return true;
-  return !!claId && claId !== E.dono && (E.andamento.clas || []).some(c => c.id === claId);
+  if(!E.andamento || (claId && claId === E.dono)) return false;
+  if(E.andamento.aberto) return true;
+  return !!claId && (E.andamento.clas || []).some(c => c.id === claId);
+}
+/* [etapa 4] o Selo foi gravado: lados invertem, portoes voltam com 50% da vida, torres de vida voltam e as de armadilha saem (midVictory do aCis); guardas renascem (server.js) */
+function tomar(claId, meia){
+  const A = E.andamento; if(!A || !claId || claId === E.dono) return false;
+  const C = H.cla(claId); if(!C) return false;
+  const antes = E.dono, V = antes && H.cla(antes);
+  A.clas = (A.clas || []).filter(c => c.id !== claId);
+  if(V && !A.clas.some(c => c.id === antes)) A.clas.push({ id: antes, nome: V.nome, sigla: V.sigla, total: 0 });      /* quem perdeu o castelo passa a atacar */
+  E.dono = claId; A.trocas = (A.trocas || 0) + 1; A.obras = meia(E.cfg);
+  H.portoes('fechado');
+  anota('castelo tomado por ' + C.nome + (V ? ' (era de ' + V.nome + ')' : ' (era do servidor)'));
+  H.aviso('O clã ' + C.nome + ' gravou o Selo e TOMOU o castelo de Dion!');
+  grava(); return true;
 }
 const avisa = txt => { anota(txt); H.aviso(txt); };
-module.exports = { andamento: () => E.andamento, obras, salvaObras, podeAtacar, avisa, cfg, ITEM, entregar, inscricaoDe, drop, classificacao, init, tick, estado, comando, avisoEntrada, emAndamento: () => !!E.andamento, dono: () => E.dono };
+module.exports = { tomar, andamento: () => E.andamento, obras, salvaObras, podeAtacar, avisa, cfg, ITEM, entregar, inscricaoDe, drop, classificacao, init, tick, estado, comando, avisoEntrada, emAndamento: () => !!E.andamento, dono: () => E.dono };

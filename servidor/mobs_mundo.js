@@ -212,10 +212,10 @@ class Mundo {
     }
     let P = null;
     if(!m.engaj){
-      if(m.agr){ for(const Q of vivos) if(!(m.paz && m.paz[Q.id] > t) && Math.hypot(Q.x - m.x, Q.z - m.z) <= (m.visao || this.A.visao) && Math.abs((Q.y || m.y) - m.y) < 4){ m.alvo = Q.id; this.engaja(m); break; } }
+      if(m.agr){ for(const Q of vivos) if(!(m.paz && m.paz[Q.id] > t) && !(m.poupa && m.poupa(Q)) && Math.hypot(Q.x - m.x, Q.z - m.z) <= (m.visao || this.A.visao) && Math.abs((Q.y || m.y) - m.y) < 4){ m.alvo = Q.id; this.engaja(m); break; } }
       if(!m.engaj) return;
     }
-    P = this.alvoDe(m, t, vivos);
+    P = this.alvoDe(m, t, m.poupa ? vivos.filter(q => !m.poupa(q)) : vivos);      /* [siege] guarda nao mira o cla dono do castelo */
     if(!P || Math.hypot(m.x - m.hx, m.z - m.hz) > this.A.volta || Math.hypot(P.x - m.x, P.z - m.z) > 35){      /* longe de casa ou alvo fugiu: desiste */ m.engaj = false; m.volta = true; m.vt = 0; m.st = 0; return; }
     m.alvo = P.id;
     const dx = P.x - m.x, dz = P.z - m.z, d = Math.hypot(dx, dz), alc = (T.range || 2) + .4;

@@ -469,6 +469,8 @@ export const Net = (function(){
     } else if(m.t === 'inv'){ if(ctx.inv) ctx.inv(m); }
     else if(m.t === 'drop'){ if(ctx.drop) ctx.drop(m); }
     else if(m.t === 'siege'){ if(window.SiegeUI) SiegeUI.msg(m); }
+    else if(m.t === 'trono' || m.t === 'selo'){ if(window.TronoUI) TronoUI.msg(m, N); }      /* [siege etapa 4] */
+    else if(m.t === 'canalsiege'){ if(N.mapa === 'cidade' && N.canal !== 1) N.entrar('cidade', 1); }
     else if(m.t === 'obras'){ if(ctx.obras) ctx.obras(m.l || []); }      /* [siege etapa 2] portoes e torres de pe */
     else if(m.t === 'claerro'){ if(window.ClaUI) ClaUI.erro(m.m); }
     else if(m.t === 'usou'){ if(ctx.usou) ctx.usou(m); }
@@ -922,6 +924,7 @@ export const Net = (function(){
   N.controlaMorte = function(){ return N.on && N.mapa === 'pvp'; };           /* no mapa de PvP o reaparecimento e do servidor */
   N.botCmd = function(o){ if(N.on) send(Object.assign({ t: 'bot_cmd' }, o || {})); };
   N.adminCmd = function(o){ if(N.on) send(Object.assign({ t: 'admin_cmd' }, o || {})); };
+  N.selo = function(op){ if(N.on) send({ t: 'selo', op: op }); };      /* [siege etapa 4] */
   N.setTeam = function(team){ if(N.on) send({ t: 'set_team', team: team || '' }); };
   N.focarAlvo = function(id){
     if(!id || id === 'eu'){

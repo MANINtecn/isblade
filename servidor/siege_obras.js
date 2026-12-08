@@ -44,5 +44,7 @@ function bate(vivas, cfg, id, dano){
   }
   return r;
 }
+/* castelo trocou de dono: portoes com 50%, torres de armadilha fora, torres de vida inteiras (sem registro) */
+function meia(cfg){ const v = {}; for(const o of OBRAS){ if(o.k === 'portao') v[o.id] = Math.round(max(o, cfg) / 2); else if(o.k === 'armadilha') v[o.id] = 0; } return v; }
 const perto = (J, id) => { const o = POR_ID.get(id); return !!o && Math.hypot(J.x - o.x, J.z - o.z) <= ALCANCE; };
-module.exports = { BASE, OBRAS, lista, alvo, bate, perto, vida, max };
+module.exports = { meia, BASE, OBRAS, lista, alvo, bate, perto, vida, max };

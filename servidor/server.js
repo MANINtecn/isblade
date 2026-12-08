@@ -54,6 +54,7 @@ const { Baium, baiumOk } = require('./baium');      /* [baium-servidor] a luta d
 const Moradores = require('./moradores').cria({ dir: process.env.DATA_DIR || path.join(__dirname, 'dados') });      /* [moradores] NPCs com rotina e conversa na cidade */
 const Clas = require('./clas')({ dir: process.env.DATA_DIR || path.join(__dirname, 'dados') });      /* [cla] clas simples (sigla sobre o nome, chat @) */
 const ClaNv = require('./cla_nivel');      /* [cla-nivel] niveis, tarefas, reputacao e skills de cla */
+const Trono = require('./siege_trono');       /* [siege etapa 4] Selo do Soberano no trono */
 const Guardas = require('./siege_guardas');   /* [siege etapa 3] guardas do castelo */
 const Obras = require('./siege_obras');      /* [siege etapa 2] portoes com vida e torres de controle */
 const Siege = require('./siege');      /* [siege 08/12] castelo de Dion: agenda e fases (SIEGE.md) */
@@ -127,6 +128,7 @@ Siege.init(process.env.DATA_DIR || path.join(__dirname, 'dados'), {
 });
 /* [siege etapa 2] golpe em portao/torre: so em siege, so atacante; dano pela formula do L2 contra a P.Def/M.Def da obra */
 function bateObra(c, J, id, m, t){
+  if(c.n !== 1) return;
   const vivas = Siege.obras(), mo = Obras.alvo(id); if(!vivas || !mo || c.mapa !== 'cidade' || !J.pers || !Obras.perto(J, id) || (m.k !== 's' && m.k !== 'b')) return;
   const meu = Clas.de(J.pers), P = meu && (Clas.principalDe(meu) || meu);
   if(!Siege.podeAtacar(P ? P.id : '')){ if(t - (J.obraT || 0) > 4){ J.obraT = t; envia(J, { t: 'chat', n: 'Sistema', m: 'Só os clãs inscritos na siege podem atacar o castelo.', c: 's' }); } return; }
@@ -137,9 +139,43 @@ function bateObra(c, J, id, m, t){
 }
 /* [siege etapa 3] guardas no mundo de Dion de cada canal da cidade enquanto a siege durar (castelo do servidor) */
 setInterval(() => { try {
-  const a = Siege.andamento(), cfg = Siege.cfg(), St = { id: a && !Siege.dono() ? a.inicio : 0, pct: cfg.guardaPct === undefined ? 25 : cfg.guardaPct, vivas: Siege.obras() || {}, cfg };
+  const a = Siege.andamento(), cfg = Siege.cfg(), St = { id: a ? a.inicio + (a.trocas | 0) : 0, poupa: defensor,      /* troca de dono: guardas renascem */ pct: cfg.guardaPct === undefined ? 25 : cfg.guardaPct, vivas: Siege.obras() || {}, cfg };
   for(const c of canais.cidade){ const W = c.mundo && c.mundo.sub && c.mundo.sub('dion'); if(W) Guardas.sincroniza(W, St, agora()); }
 } catch(e){ console.error('siege guardas:', e.message); } }, 1000).unref();
+/* [siege etapa 4] lado do jogador: id do cla principal; defensor = do cla dono do castelo (ou aliado) */
+function claDe(J){ const m = J && J.pers && Clas.de(J.pers), P = m && (Clas.principalDe(m) || m); return P ? P.id : ''; }
+function defensor(J){ const d = Siege.dono(); return !!d && claDe(J) === d; }
+const CASTELO = { x0: 1660, x1: 1820, z0: 370, z1: 660 };      /* area do castelo: durante a siege todo mundo que esta nela fica no canal 1 */
+const noCastelo = (x, z) => x > CASTELO.x0 && x < CASTELO.x1 && z > CASTELO.z0 && z < CASTELO.z1;
+const sisSiege = (J, m) => envia(J, { t: 'chat', n: 'Sistema', m, c: 's' });
+function seloCaiu(J, cla, motivo){
+  if(J.ws.readyState === 1){ envia(J, { t: 'selo', st: 'parou' }); sisSiege(J, 'O Selo foi interrompido: ' + motivo + '.'); }
+  const C = Clas.porId(cla); for(const c of canais.cidade) if(c.n === 1) for(const o of c.jog.values()) if(o !== J) sisSiege(o, 'O Selo do clã ' + (C ? C.nome : '?') + ' foi interrompido.');
+}
+function pedeSelo(c, J, m){
+  if(m.op === 'parar'){ const k = Trono.para(J); if(k) seloCaiu(J, k, 'você parou'); return; }
+  if(c.mapa !== 'cidade' || c.n !== 1 || !J.pers) return;
+  const meu = Clas.de(J.pers), cla = claDe(J), C = cla && Clas.porId(cla), seg = Siege.cfg().seloSeg || 180;
+  const erro = Trono.comeca(J, { siege: !!Siege.andamento(), cla, lider: !!meu && meu.id === cla && meu.lider === J.pers.id, pode: Siege.podeAtacar(cla), seg, agora: agora() });
+  if(erro){ sisSiege(J, erro); return; }
+  envia(J, { t: 'selo', st: 'conjurando', seg });
+  Siege.avisa('O clã ' + C.nome + ' começou a gravar o Selo no trono de Dion! (' + seg + ' s)');
+}
+setInterval(() => { try {
+  const r = Trono.tick(agora(), !!Siege.andamento(), J => J.ws.readyState === 1);
+  for(const q of r.cancelados) seloCaiu(q.J, q.cla, q.motivo);
+  if(r.vencedor){ const ok = Siege.tomar(r.vencedor.cla, Obras.meia); envia(r.vencedor.J, { t: 'selo', st: ok ? 'feito' : 'parou' }); }
+} catch(e){ console.error('siege trono:', e.message); } }, 250).unref();
+/* estado do trono para quem esta na cidade; e quem esta no castelo em outro canal vai para o 1 */
+setInterval(() => { try {
+  const on = !!Siege.andamento(), d = Siege.dono(), D = d && Clas.porId(d), t = agora(), A = Trono.ART;
+  const s = JSON.stringify({ t: 'trono', on: on ? 1 : 0, x: A.x, y: A.y, z: A.z, raio: A.raio, dono: D ? D.nome : '' });
+  for(const c of canais.cidade) for(const J of c.jog.values()){
+    if(J.ws.readyState !== 1) continue;
+    if(J.tronoUlt !== s && (on || J.tronoUlt !== undefined)){ J.tronoUlt = s; J.ws.send(s); }
+    if(on && c.n !== 1 && noCastelo(J.x, J.z) && t - (J.irT || 0) > 8){ J.irT = t; sisSiege(J, 'A siege acontece no canal 1: levando você para lá...'); envia(J, { t: 'canalsiege' }); }
+  }
+} catch(e){ console.error('siege canal:', e.message); } }, 700).unref();
 /* manda a lista de obras de pe para quem esta na cidade quando muda (inclui quem acabou de entrar e o fim da siege) */
 setInterval(() => { try {
   const vivas = Siege.obras(), l = vivas ? Obras.lista(vivas, Siege.cfg()) : [], s = JSON.stringify({ t: 'obras', l });
@@ -417,11 +453,12 @@ function passaProj(c, t){
 }
 
 /* [05/12/2026] controle do L2 em jogador: stun / prender (Shackle) / medo (Horror), 2 s certos (regra DN); o cliente da vitima aplica (Lionheart encurta) */
-function ccJog(c, A, V, cc, t){ if(!V || V.morto || (V.ccAte || 0) > t || V.godMode) return; const s = Math.max(.5, Math.min(2, +cc.t || 2)); difunde(c, { t: 'cc', k: cc.e === 'prende' || cc.e === 'medo' ? cc.e : 'stun', v: V.id, de: A.id, x: r2(A.x), z: r2(A.z), s }); }
+function ccJog(c, A, V, cc, t){ if(!V || V.morto || (V.ccAte || 0) > t || V.godMode) return; { const k = Trono.controle(V); if(k) seloCaiu(V, k, 'o líder foi controlado'); } const s = Math.max(.5, Math.min(2, +cc.t || 2)); difunde(c, { t: 'cc', k: cc.e === 'prende' || cc.e === 'medo' ? cc.e : 'stun', v: V.id, de: A.id, x: r2(A.x), z: r2(A.z), s }); }
 function mudoFis(A, s, t){ if(!A.bL2 || !s.l2tipo) return false; const fis = /PDAM|BLOW|CHARGEDAM|FATAL|STUN|CPDAM/.test(s.l2tipo); for(const k in A.bL2){ const b = A.bL2[k]; if(b.ate > t && b.st.mudo && (b.st.mudo[1] === 'mag' ? !fis : fis)) return true; } return false; }      /* Shield Slam: sem skill fisica; [humanos 05/12] Silence / Curse of Doom: sem magia */      /* Shield Slam: sem skill fisica */
 /* ---- mago: paralisia (espinho paralisante) e zona de espinhos no chao; data/armas/staff.json -> proj.paralisa / zona ---- */
 function paralisa(c, A, V, seg, zona){
   if((V.ccAte || 0) > agora()) return;                                     /* [clerigo] Purificacao: imune a controle */
+  { const k = Trono.controle(V); if(k) seloCaiu(V, k, 'o líder foi paralisado'); }
   const x0 = V.x, z0 = V.z; difunde(c, { t: 'cc', k: 'par', v: V.id, x: r2(x0), z: r2(z0), s: seg });      /* o cliente da vitima fica sem agir; todos veem os espinhos */
   if(!zona) return;
   setTimeout(() => {
@@ -765,6 +802,7 @@ wss.on('connection', ws => {
       }
       const mapa = MAPAS[m.mapa] ? m.mapa : 'cidade', sid = pers ? pers.id : String(m.sid || ('s' + proxId)).slice(0, 24), mate = colega(mapa, sid); const gJoin = [...grupos.values()].find(x => x.membros.has(sid));
       c = mapa === 'masmorra' ? canalMasmorra(gJoin ? gJoin.id : 0) : (mate && mate.canalRef && mate.canalRef.jog.size < (mapa === 'pvp' ? CAP_PVP : CAP)) ? mate.canalRef : canalLivre(mapa, m.canal | 0);
+      if(mapa === 'cidade' && Siege.andamento() && noCastelo(+m.x, +m.z)){ canalLivre(mapa, 1); c = canais.cidade[0]; }      /* [siege etapa 4] castelo em siege = canal 1 */
       J = { contaChave: Admins.chaveDaConta(conta), id: proxId++, ws, nome: String(m.nome || 'Heroi').slice(0, 16), raca: String(m.raca || 'fighter').slice(0, 20), cls: String(m.cls || 'fighter').slice(0, 12), arma: SKILLS[m.arma] ? m.arma : 'sword',
             sid, pers, lv: pers ? pers.level : 1, cid: pers ? pers.id : '', party: 0, canalRef: null, mapa, x: 0, z: 0, f: Math.PI, a: 'idle', ts: 1, guarda: false, pmax: pers && NATIVO ? pmaxMax(pers) : Math.max(50, Math.min(pers ? pmaxMax(pers) : 5000, m.pmax | 0 || 100)), hp: 0, morto: false, tMorte: 0, imune: 0, ultB: 0, cd: {}, abates: 0, mortes: 0, ultSt: agora(), ultChat: 0, team: '', duelo: null, pedidoDe: 0, pedidoT: 0 };
       const sp = posSpawn(c, J); J.x = sp.x; J.z = sp.z; J.f = Math.PI;
@@ -790,7 +828,10 @@ wss.on('connection', ws => {
       }
       if(typeof m.pm === 'number' && isFinite(m.pm)){ const pm = J.pers && NATIVO ? pmaxMax(J.pers) : Math.max(50, Math.min(J.pers ? pmaxMax(J.pers) : 5000, m.pm | 0)); if(pm !== J.pmax){ const cheio = J.hp >= J.pmax; J.pmax = pm; J.hp = cheio && !J.morto ? pm : Math.min(J.hp, pm); } }      /* vida maxima atual do jogo (nivel/equipamento carregam depois de entrar); limitada pelo que o personagem pode ter */
       if(typeof m.y === 'number' && isFinite(m.y)) J.y = Math.max(-5000, Math.min(5000, m.y));      /* [mapas-multi] altura no relevo (so para desenhar) */
-      if((c.mapa === 'masmorra' || abertoAqui(c, J)) && typeof m.h === 'number' && !J.morto){ const h = Math.max(0, Math.min(J.pmax, m.h | 0)); if(h <= J.hp || !(t - (J.pvpHitT || 0) < 3)) J.hp = h; }      /* [pk] logo depois de golpe de jogador so aceita vida menor (pacote atrasado nao desfaz o dano) */      /* so para a barra do grupo: na masmorra o combate e do jogo */
+      /* [siege etapa 4] Dion e zona de paz, mas no castelo em siege a vida vem do jogo (senao quem os guardas derrubam segue "vivo" e ate grava o Selo) */
+      const naSiege = c.mapa === 'cidade' && !!Siege.andamento() && noCastelo(J.x, J.z);
+      if(naSiege) J.hpSiege = true; else if(J.hpSiege && typeof m.h === 'number' && m.h > 0 && !J.morto){ J.hpSiege = false; J.hp = J.pmax; }      /* saiu do castelo de pe: volta a regra da cidade */
+      if((c.mapa === 'masmorra' || abertoAqui(c, J) || J.hpSiege) && typeof m.h === 'number' && !J.morto){ const h = Math.max(0, Math.min(J.pmax, m.h | 0)); if(h <= J.hp || !(t - (J.pvpHitT || 0) < 3)) J.hp = h; }      /* [pk] logo depois de golpe de jogador so aceita vida menor (pacote atrasado nao desfaz o dano) */      /* so para a barra do grupo: na masmorra o combate e do jogo */
       if(typeof m.f === 'number') J.f = m.f; J.a = String(m.a || 'idle').slice(0, 24); J.ts = Math.max(.2, Math.min(5, +m.ts || 1)); J.guarda = !!m.g;
       if(SKILLS[m.w] && m.w !== J.arma && !J.morto){ J.arma = m.w; }
     } else if(m.t === 'atk'){ J.pk = m.pk ? 1 : 0; ataque(c, J, m); }      /* [pk] pk = ataque forcado (Ctrl / botao PK) */
@@ -849,6 +890,7 @@ wss.on('connection', ws => {
     else if(m.t === 'mhit'){                                        /* [mobs-servidor] dano do jogador num mob do servidor */
       const W = mundoDe(c); if(!W || J.morto) return; const t = agora(); J.mhT = (J.mhT || []).filter(x => t - x[0] < 1); const mid = m.id | 0; if(J.mhT.length >= 150 || J.mhT.filter(x => x[1] === mid).length >= 15) return; J.mhT.push([t, mid]); Pets.marcaMob(J, mid, t);      /* [tufao 25/11/2026] skill de area com varios hits (Tufao: 3 por giro): ate 15 hits/s em CADA mob e 150/s no total (antes 30/s no total cortava dano com 4+ mobs em volta) */
       if(mid >= Obras.BASE){ bateObra(c, J, mid, m, t); return; }      /* [siege etapa 2] portao ou torre */
+      if(Siege.andamento() && defensor(J)){ const g = W.mobDe && W.mobDe(mid); if(g && g.guarda) return; }      /* [siege etapa 4] defensor nao bate nos proprios guardas */
       let dn = +m.d || 0, nat = false; const mo0 = NATIVO && W.mobDe ? W.mobDe(m.id | 0) : null;
       if(mo0 && mo0.T && mo0.T.l2 && !mo0.morto && (m.k === 's' || m.k === 'b')){ const r = danoMob(J, mo0, m, t); if(r){ dn = r.dano; nat = true; if(dn > 0) envia(J, { t: 'mdan', id: m.id | 0, d: dn, c: r.crit ? 1 : 0 }); } }      /* [fase5] mob do L2: dano pela formula nativa (o cliente so informa qual golpe/skill acertou) */
       const mo = W.hit(J, m.id | 0, dn, t, nat); if(mo){ abateMundo(c, W, mo); if(W.aoMatar) W.aoMatar(mo); }
@@ -990,6 +1032,7 @@ wss.on('connection', ws => {
     }
     else if(m.t === 'bot_cmd'){ Fakes.executa(c, J, m); }
     else if(m.t === 'admin_cmd'){ Admin.executa(c, J, m); }
+    else if(m.t === 'selo'){ const t = agora(); if(t - (J.seloT || 0) > .5){ J.seloT = t; pedeSelo(c, J, m); } }      /* [siege etapa 4] */
     else if(m.t === 'chat'){ const t = agora(); if(t - J.ultChat > .3){ J.ultChat = t; const txt = String(m.m || '').slice(0, 120).trim();      /* chat: geral = canal; c:'g' = grupo (em qualquer mapa) */
       if(txt && (txt.startsWith('/time') || txt.startsWith('/team'))){
         const partes = txt.split(/\s+/), arg = (partes[1] || '').toLowerCase();

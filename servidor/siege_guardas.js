@@ -38,7 +38,7 @@ function sincroniza(W, S, t){
     if(W.siegeId){ for(const m of [...W.mobs.values()]) if(m.guarda) W.mobs.delete(m.id); W.siegeId = 0; }
     if(!S.id) return 0;
     W.siegeId = S.id; let n = 0;
-    for(const g of escolhidos(S.pct)){ const m = cria(W, g); if(m){ n++; m.barra = (nx, nz) => barra(S.vivas, S.cfg, m, nx, nz); } }
+    for(const g of escolhidos(S.pct)){ const m = cria(W, g); if(m){ n++; m.poupa = S.poupa; m.barra = (nx, nz) => barra(S.vivas, S.cfg, m, nx, nz); } }
     return n;
   }
   for(const m of [...W.mobs.values()]) if(m.guarda && m.morto && t - m.mT > 4) W.mobs.delete(m.id);
