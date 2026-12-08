@@ -8,9 +8,9 @@ const fs = require('fs'), path = require('path');
 
 const SEMANA = 7 * 86400e3, MIN = 60e3;
 const AVISOS_ANTES = [1440, 60, 10, 1], AVISOS_FIM = [60, 30, 10, 5, 1];
-const LIM = { minMembros: [1, 35], duracaoMin: [1, 240], dropChance: [0, 100], fechaHoras: [0, 160] };
+const LIM = { minMembros: [1, 35], duracaoMin: [1, 240], dropChance: [0, 100], fechaHoras: [0, 160], claSiege: [0, 5], claJuntos: [1, 20], claNv1: [0, 100000000], claNv2: [0, 100000000], claNv3: [0, 100000000] };
 const ITEM = 'insignia_trono', VAGAS = 5, DROP_CHEFE = { miniChefe: 3, chefeCampo: 5, boss: 10 };
-const PADRAO = () => ({ dono: null, cfg: { minMembros: 5, duracaoMin: 120, dropChance: 2, fechaHoras: 42 }, insc: {}, agenda: null, andamento: null, historico: [] });
+const PADRAO = () => ({ dono: null, cfg: { minMembros: 5, duracaoMin: 120, dropChance: 2, fechaHoras: 42, claSiege: 4, claJuntos: 3, claNv1: 20000, claNv2: 100000, claNv3: 250000 }, insc: {}, agenda: null, andamento: null, historico: [] });
 
 let ARQ = null, E = PADRAO(), H = { aviso(){}, portoes(){}, cla(){ return null; } }, faltaAntes = null, faltaFimAntes = null;
 
@@ -33,10 +33,10 @@ function avancaAgenda(agora){
   if(!E.agenda.semanal){ E.agenda = null; return; }
   while(E.agenda.quando <= agora) E.agenda.quando += SEMANA;
 }
-/* INSCRICAO (SIEGE.md): E.insc[claPrincipal] = { total, quem: { persId: { nome, n } } }. H.cla(id) -> { nome, sigla, membros (cla + aliado) } ou null (cla desfeito / virou aliado) */
+/* INSCRICAO (SIEGE.md): E.insc[claPrincipal] = { total, quem: { persId: { nome, n } } }. H.cla(id) -> { nome, sigla, nivel (do principal), membros (cla + aliado) } ou null (cla desfeito / virou aliado) */
 function classificacao(){
   const l = [];
-  for(const id in E.insc){ const C = H.cla(id); if(C) l.push({ id, nome: C.nome, sigla: C.sigla, membros: C.membros, total: E.insc[id].total, quando: E.insc[id].quando, apto: C.membros >= E.cfg.minMembros }); }
+  for(const id in E.insc){ const C = H.cla(id); if(C) l.push({ id, nome: C.nome, sigla: C.sigla, membros: C.membros, nivel: C.nivel | 0, total: E.insc[id].total, quando: E.insc[id].quando, apto: C.membros >= E.cfg.minMembros && (C.nivel | 0) >= E.cfg.claSiege }); }
   l.sort((a, b) => (b.total - a.total) || (a.quando - b.quando));      /* empate: quem chegou antes a esse total */
   const vagas = VAGAS - (E.dono ? 1 : 0); let usadas = 0;
   for(const c of l){ c.dentro = c.apto && c.id !== E.dono && usadas < vagas; if(c.dentro) usadas++; }
@@ -151,4 +151,5 @@ function init(dir, hooks, semRelogio){
   if(hooks) H = Object.assign({ aviso(){}, portoes(){}, cla(){ return null; } }, hooks);
   if(!semRelogio) setInterval(() => { try { tick(); } catch(e){ console.error('siege:', e.message); } }, 1000).unref();
 }
-module.exports = { ITEM, entregar, inscricaoDe, drop, classificacao, init, tick, estado, comando, avisoEntrada, emAndamento: () => !!E.andamento, dono: () => E.dono };
+const cfg = () => Object.assign({}, E.cfg);
+module.exports = { cfg, ITEM, entregar, inscricaoDe, drop, classificacao, init, tick, estado, comando, avisoEntrada, emAndamento: () => !!E.andamento, dono: () => E.dono };

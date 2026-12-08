@@ -53,6 +53,7 @@ const Mobs = require('./mobs_mundo');
 const { Baium, baiumOk } = require('./baium');      /* [baium-servidor] a luta do Baium roda aqui */
 const Moradores = require('./moradores').cria({ dir: process.env.DATA_DIR || path.join(__dirname, 'dados') });      /* [moradores] NPCs com rotina e conversa na cidade */
 const Clas = require('./clas')({ dir: process.env.DATA_DIR || path.join(__dirname, 'dados') });      /* [cla] clas simples (sigla sobre o nome, chat @) */
+const ClaNv = require('./cla_nivel');      /* [cla-nivel] niveis, tarefas, reputacao e skills de cla */
 const Siege = require('./siege');      /* [siege 08/12] castelo de Dion: agenda e fases (SIEGE.md) */
 const Fakes = require('./fakes');                                                                     /* [fakes] bots de PvP (comandos /bot e painel) */
 const Admins = require('./admins')({ dir: process.env.DATA_DIR || path.join(__dirname, 'dados'), liberaTodos: process.env.AUTH === '0' });      /* [trava-admin] quem pode usar os poderes de GM */
@@ -118,7 +119,7 @@ function envia(J, o){ if(J.ws.readyState === 1) J.ws.send(JSON.stringify(o)); }
 Siege.init(process.env.DATA_DIR || path.join(__dirname, 'dados'), {
   aviso: txt => { try { const o = JSON.stringify({ t: 'anuncio', txt, novo: 1 }); for(const c of todosCanais()) for(const J of c.jog.values()) if(J.ws.readyState === 1) J.ws.send(o); } catch(e){ console.error('siege aviso:', e.message); } },
   portoes: estado => { try { Admin.defPortoes('castelo', estado); } catch(e){ console.error('siege portoes:', e.message); } },
-  cla: id => { const C = Clas.porId(id); return C && !Clas.principalDe(C) ? { nome: C.nome, sigla: C.sigla, membros: Clas.totalAlianca(C) } : null; }      /* inscrito = cla principal (ou sem alianca) */
+  cla: id => { const C = Clas.porId(id); return C && !Clas.principalDe(C) ? { nome: C.nome, sigla: C.sigla, membros: Clas.totalAlianca(C), nivel: ClaNv.nivel(C) } : null; }      /* inscrito = cla principal (ou sem alianca) */
 });
 function difunde(c, o, exceto){ const s = JSON.stringify(o); for(const J of c.jog.values()) if(J !== exceto && J.ws.readyState === 1) J.ws.send(s); }
 const info = J => ({ id: J.id, sid: J.sid, lv: J.lv || 1, nome: J.nome, raca: J.raca, cls: J.cls, arma: J.arma, en: J.en !== undefined ? (J.en | 0) : Inv.encArma(J.pers), x: r2(J.x), z: r2(J.z), f: r2(J.f), hp: J.hp, pmax: J.pmax, team: J.team || '', cla: Clas.sigla(J.pers), wb: J.wb || Inv.armaBase(J.pers) });
@@ -211,14 +212,29 @@ function enviaCla(J){
   const A = C && (Clas.aliadoDe(C) || Clas.principalDe(C));
   envia(J, { t: 'cla', nv: Clas.CRIAR_NV, adena: Clas.CRIAR_ADENA, max: C ? Clas.teto(C) : Clas.MAX, cla: C ? { nome: C.nome, sigla: C.sigla, souLider: C.lider === J.pers.id,
     alianca: A ? { nome: A.nome, sigla: A.sigla, membros: Object.keys(A.membros).length, souPrincipal: !!Clas.aliadoDe(C) } : null,
-    membros: Object.keys(C.membros).map(pid => ({ pid, nome: C.membros[pid], lider: pid === C.lider, on: on.has(pid) })), siege: relatorioSiege(J, C) } : null });
+    membros: Object.keys(C.membros).map(pid => ({ pid, nome: C.membros[pid], lider: pid === C.lider, on: on.has(pid) })), siege: relatorioSiege(J, C), progresso: ClaNv.resumo(C, Siege.cfg()) } : null });
 }
 function membrosOnline(C){ return C ? jogadoresOnline().filter(o => o.pers.cla === C.id && C.membros[o.pers.id] !== undefined) : []; }
 function avisaTag(J){ if(J.canalRef) difunde(J.canalRef, { t: 'clatag', id: J.id, cla: Clas.sigla(J.pers) }); }
+/* [cla-nivel] skills de cla mudam os status: recalcula vida maxima e manda de novo (entrar, sair, comprar skill) */
+function atualizaClaStatus(J){
+  if(!J || !J.pers) return; J._st = null;
+  if(NATIVO){ const pm = pmaxMax(J.pers); if(pm !== J.pmax){ const cheio = J.hp >= J.pmax; J.pmax = pm; J.hp = cheio && !J.morto ? pm : Math.min(J.hp, pm); } }
+  enviaProg(J);
+}
+/* [cla-nivel] abate de mob conta para o cla de quem matou: tarefas (com membros juntos), Blood Mark e reputacao de chefe */
+function claAbate(c, K, tipo, x, z){
+  const C = K && K.pers && !K.isBot ? Clas.de(K.pers) : null; if(!C) return;
+  const juntos = [...c.jog.values()].filter(P => P.pers && !P.isBot && !P.morto && P.pers.cla === C.id && (x === null || Math.hypot(P.x - x, P.z - z) <= ClaNv.RAIO_JUNTOS)).length;
+  const r = ClaNv.abate(C, tipo, Inv.categoria(tipo), juntos, Siege.cfg()); if(!r.mudou) return;
+  Clas.grava(); for(const o of membrosOnline(C)){ for(const txt of r.avisos) envia(o, { t: 'chat', n: 'Sistema', m: txt, c: 's' }); enviaCla(o); }
+}
+/* chefe de grupo (DG, Baium): conta uma vez por cla presente */
+function claChefe(c, tipo){ const feitos = new Set(); for(const P of c.jog.values()){ const C = P.pers && !P.isBot ? Clas.de(P.pers) : null; if(C && !feitos.has(C.id)){ feitos.add(C.id); claAbate(c, P, tipo, null, null); } } }
 function karmaMob(o, v){ if(o.pers && o.pers.karma > 0){ o.pers.karma = Math.max(0, o.pers.karma - Math.ceil(v / 3)); if(!o.pers.karma) envia(o, { t: 'pkmsg', m: 'Seu karma foi limpo: nome normal de novo.' }); } }
 /* abate de mob do servidor: XP para a party de quem mais bateu (membros a ate 40 m, total com bonus do L2 dividido por igual), drop para quem mais bateu */
 function abateMundo(c, W, m){
-  if(W.dg){                                                           /* [dg-servidor] DG: regra antiga: todo mundo do grupo/canal ganha o XP cheio e os drops dele (sem divisao nem bonus de party) */
+  if(W.dg){ claChefe(c, m.tipo);                                      /* [dg-servidor] DG: regra antiga: todo mundo do grupo/canal ganha o XP cheio e os drops dele (sem divisao nem bonus de party) */
     for(const P of c.jog.values()){ if(!P.pers) continue; const v = Math.max(1, Prog.xpAbate(m.dif, m.tipo, P.pers.level)); ganhaXp(P, v); premia(P, m.tipo, m.dif, v); karmaMob(P, v); } return;
   }
   const K = c.jog.get(W.dono(m)); if(!K || !K.pers) return;
@@ -227,6 +243,7 @@ function abateMundo(c, W, m){
   const f = (n > 1 ? (Mobs.BONUS_PT[Math.min(n, Mobs.BONUS_PT.length - 1)] / n) * Prog.Rates.get().RatePartyXp : 1) * bc, dif = m.dif || Mobs.dif(W.mapa);      /* [campo] pelo mapa do mundo de mobs (no canal da cidade e o 'campo') */
   for(const P of quem){ const v = Math.max(1, Math.round(Prog.xpAbate(dif, m.tipo, P.pers.level) * f)); ganhaXp(P, v); karmaMob(P, v); }
   premia(K, m.tipo, dif, Prog.xpAbate(dif, m.tipo, K.pers.level));
+  claAbate(c, K, m.tipo, m.x, m.z);
 }
 function fimDuelo(c, perdedor, vencedor, motivo){
   const t = agora(); [perdedor, vencedor].forEach(J => { if(J && J.duelo) { J.duelo.fim = t; J.duelo.reset = t + 3; } });
@@ -262,9 +279,9 @@ if(NATIVO) setInterval(() => { const t = agora(); for(const k in canais) for(con
   if(hpB > 0 && J.hp < J.pmax) curaJog(c, J, J, hpB, t);      /* [05/12/2026] Touch of Life: cura a cada 3 s (HealOverTime do aCis) */      /* Invocation: MP a cada 3 s (ManaHealOverTime do aCis) */
   J.mp = Math.min(J.mpMax, J.mp + s.mpReg * (anda ? .7 : 1.1) + mpB); J.cp = Math.min(J.cpMax, J.cp + s.cpReg * (anda ? .7 : 1.1));
   if(Math.floor(J.mp) !== antes || Math.floor(J.cp) !== cpA) envia(J, { t: 'mp', v: Math.floor(J.mp), max: J.mpMax, cp: Math.floor(J.cp), cpm: J.cpMax }); } }, 3000);      /* regenera MP e CP a cada 3 s */
-if(NATIVO) Prog.setNat(p => { const s = comPassivas(SL2.statusPers(Object.assign({}, p, { classe: p.classe || 'humanfighter' })), p.classe, p, p.level || 1), A = { pers: p }, mb = BASICO[p.classe];
+if(NATIVO) Prog.setNat(p => { const opsCla = ClaNv.ops(Clas.de(p)), s = aplicaOps(comPassivas(SL2.statusPers(Object.assign({}, p, { classe: p.classe || 'humanfighter' })), p.classe, p, p.level || 1), opsCla), A = { pers: p }, mb = BASICO[p.classe];
   const mpc = (SKILLS[p.classe] || []).map(sk => sk.l2 ? mpSkill(sk, A, sk.l2id) : 0), mpb = mb && mb.l2 && mb.l2.niveis ? mpSkill(mb.l2, A, mb.l2.id) : 0;      /* custo de MP de cada skill da barra (o cliente avisa antes de lancar) */
-  return { mpc, mpb, hp: s.hpMax, mp: s.mpMax, pa: Math.round(s.pAtk), pd: Math.round(s.pDef), ma: Math.round(s.mAtk), md: Math.round(s.mDef), spd: Math.round(s.atkSpd * s.dexB), cr: Math.round(s.rCrit * s.dexB * 10) / 10, cp: s.cpMax, crj: Math.round(s.rCrit * s.dexB * 10), acc: s.acc, eva: s.eva, cast: s.castSpd, run: s.runSpd, carga: s.carga, atr: s.atr, pen: s.pen, ac: s.atkCount || 0 }; });      /* ac = alvos extras da lanca (Polearm Mastery; o Fell Swoop soma no cliente) */      /* o cliente mostra e usa a vida maxima do L2 */
+  return { rh: opsCla.reduce((v, o) => o[0] === 'regHp' ? v * o[2] : v, 1), mpc, mpb, hp: s.hpMax, mp: s.mpMax, pa: Math.round(s.pAtk), pd: Math.round(s.pDef), ma: Math.round(s.mAtk), md: Math.round(s.mDef), spd: Math.round(s.atkSpd * s.dexB), cr: Math.round(s.rCrit * s.dexB * 10) / 10, cp: s.cpMax, crj: Math.round(s.rCrit * s.dexB * 10), acc: s.acc, eva: s.eva, cast: s.castSpd, run: s.runSpd, carga: s.carga, atr: s.atr, pen: s.pen, ac: s.atkCount || 0 }; });      /* ac = alvos extras da lanca (Polearm Mastery; o Fell Swoop soma no cliente) */      /* o cliente mostra e usa a vida maxima do L2 */
 const CLASSE_DA_ARMA = { humanfighter: 'humanfighter', elvenfighter: 'elvenfighter', darkfighter: 'darkfighter', humanmystic: 'humanmystic', elvenmystic: 'elvenmystic', darkmystic: 'darkmystic', knight: 'knight', elfknight: 'elfknight', palusknight: 'palusknight', humanwizard: 'humanwizard', cleric: 'cleric', elvenwizard: 'elvenwizard', darkwizard: 'darkwizard', sword: 'guerreiro', shield: 'guardiao', staff: 'mago', book: 'clerico', elemental: 'elemental', spellsinger: 'spellsinger', spellhowler: 'spellhowler', bishop: 'bishop', l2mystic: 'l2mystic', l2fighter: 'l2fighter', paladin: 'paladin', darkavenger: 'darkavenger', templeknight: 'templeknight', shillienknight: 'shillienknight', warrior: 'warrior', rogue: 'rogue', gladiator: 'gladiator', warlord: 'warlord', treasurehunter: 'treasurehunter', hawkeye: 'hawkeye', duelist: 'duelist', dreadnought: 'dreadnought', adventurer: 'adventurer', sagittarius: 'sagittarius', phoenixknight: 'phoenixknight', hellknight: 'hellknight', necromancer: 'necromancer', warlock: 'warlock', prophet: 'prophet', archmage: 'archmage', soultaker: 'soultaker', arcanalord: 'arcanalord', cardinal: 'cardinal', hierophant: 'hierophant', elvenscout: 'elvenscout', swordsinger: 'swordsinger', plainswalker: 'plainswalker', silverranger: 'silverranger', swordmuse: 'swordmuse', windrider: 'windrider', moonlightsentinel: 'moonlightsentinel', evastemplar: 'evastemplar', elvenoracle: 'elvenoracle', elementalsummoner: 'elementalsummoner', elvenelder: 'elvenelder', mysticmuse: 'mysticmuse', elementalmaster: 'elementalmaster', evassaint: 'evassaint', assassin: 'assassin', bladedancer: 'bladedancer', abysswalker: 'abysswalker', phantomranger: 'phantomranger', shillientemplar: 'shillientemplar', spectraldancer: 'spectraldancer', ghosthunter: 'ghosthunter', ghostsentinel: 'ghostsentinel', shillienoracle: 'shillienoracle', phantomsummoner: 'phantomsummoner', shillienelder: 'shillienelder', stormscreamer: 'stormscreamer', spectralmaster: 'spectralmaster', shilliensaint: 'shilliensaint' };      /* [humanos 04/12] arvore humana inteira */      /* [elemental] Mago Elemental: skills nativas do Sorcerer (data/armas/elemental.json) */
 /* status nativos de um jogador/bot: P.Atk, M.Atk, P.Def, M.Def, HP/MP max (L2). Guardado 4 s. */
 function statusDe(J, t){ return comBuffs(J, statusBase(J, t), t); }
@@ -273,6 +290,7 @@ function statusBase(J, t){
   try { if(J.pers && !J.isBot) s = SL2.statusPers(Object.assign({}, J.pers, { classe: J.pers.classe || CLASSE_DA_ARMA[J.arma] || 'humanfighter' })); } catch(e){ s = null; }
   if(!s) s = SL2.statusBot(CLASSE_DA_ARMA[J.arma] || 'humanfighter', J.lv || (J.pers && J.pers.level) || 1, J.grau);
   s = comPassivas(s, (J.pers && J.pers.classe) || J.arma, J.isBot ? null : J.pers, (J.pers && J.pers.level) || J.lv || 1);      /* [passivas 05/12] */
+  if(J.pers && !J.isBot) s = aplicaOps(s, ClaNv.ops(Clas.de(J.pers)));      /* [cla-nivel] */
   J._st = s; J._stT = t; return s;
 }
 /* [fase5] golpe de mob do L2 em jogador: formula nativa (P.Atk do mob / P.Def do jogador); marcas de chefe/skills do mob mantem o multiplicador do JSON */
@@ -827,9 +845,9 @@ wss.on('connection', ws => {
         else { erro = Siege.entregar(P.id, J.pers.id, J.nome, n, meu.id); if(!erro){ Inv.tirar(J.pers, Siege.ITEM, n); Contas.grava(); envia(J, { t: 'inv', inv: J.pers.inv }); ok = n + ' Insígnia(s) do Trono entregue(s) para o clã ' + P.nome + '.'; } }
       }
       const E = Siege.estado(), I = P && Siege.inscricaoDe(P.id);
-      envia(J, { t: 'siege', erro, ok, fechaEm: E.fechaEm, fechado: E.fechado, agenda: E.agenda, andamento: E.andamento, vagas: E.vagas, min: E.cfg.minMembros, tem: (J.pers.inv && J.pers.inv.consum && J.pers.inv.consum[Siege.ITEM]) | 0,
-        cla: P ? { nome: P.nome, sigla: P.sigla, membros: Clas.totalAlianca(P), sou: P === meu ? 'principal' : 'aliado', total: I ? I.total : 0, meu: I && I.quem[J.pers.id] ? I.quem[J.pers.id].n : 0 } : null,
-        ranking: E.classificacao.slice(0, 10).map(c => ({ sigla: c.sigla, nome: c.nome, total: c.total, membros: c.membros, apto: c.apto, dentro: c.dentro })) });
+      envia(J, { t: 'siege', erro, ok, fechaEm: E.fechaEm, fechado: E.fechado, agenda: E.agenda, andamento: E.andamento, vagas: E.vagas, min: E.cfg.minMembros, nvMin: E.cfg.claSiege, tem: (J.pers.inv && J.pers.inv.consum && J.pers.inv.consum[Siege.ITEM]) | 0,
+        cla: P ? { nome: P.nome, sigla: P.sigla, nivel: ClaNv.nivel(P), membros: Clas.totalAlianca(P), sou: P === meu ? 'principal' : 'aliado', total: I ? I.total : 0, meu: I && I.quem[J.pers.id] ? I.quem[J.pers.id].n : 0 } : null,
+        ranking: E.classificacao.slice(0, 10).map(c => ({ sigla: c.sigla, nome: c.nome, total: c.total, membros: c.membros, nivel: c.nivel, apto: c.apto, dentro: c.dentro })) });
     }
     else if(m.t === 'cla'){                                         /* [cla] criar / convidar / aceitar / recusar / sair / expulsar / ver */
       const t = agora(); if(!J.pers || t - (J.claT || 0) < .3) return; J.claT = t; const k = String(m.k || ''); let erro = '';
@@ -841,8 +859,15 @@ wss.on('connection', ws => {
         if(!C) erro = 'Você não está em um clã.'; else if(C.lider !== J.pers.id) erro = 'Só o líder convida.'; else if(!V || !V.pers) erro = 'Jogador não encontrado.'; else if(Clas.de(V.pers)) erro = V.nome + ' já está em um clã.';
         else { V.claInv = { id: C.id, ate: t + 20 }; envia(V, { t: 'clareq', de: J.id, nome: J.nome, cla: C.nome + ' [' + C.sigla + ']' }); sis(J, 'Convite de clã enviado para ' + V.nome + '.'); } }
       else if(k === 'aceitar'){ const I = J.claInv; J.claInv = null; if(!I || t > I.ate) erro = 'O convite expirou.'; else { const C = Clas.porId(I.id); erro = Clas.entrar(C, J.pers);
-        if(!erro){ Contas.grava(); avisaTag(J); for(const o of membrosOnline(C)){ enviaCla(o); sis(o, J.nome + ' entrou no clã.'); } } } }
+        if(!erro){ Contas.grava(); avisaTag(J); atualizaClaStatus(J); for(const o of membrosOnline(C)){ enviaCla(o); sis(o, J.nome + ' entrou no clã.'); } } } }
       else if(k === 'recusar'){ J.claInv = null; J.aliInv = null; return; }
+      else if(k === 'subir' || k === 'tarefa' || k === 'aprender'){      /* [cla-nivel] so o lider; quem valida e cla_nivel.js */
+        const C = Clas.de(J.pers), id = m.id | 0;
+        erro = k === 'subir' ? ClaNv.subir(C, J.pers, Siege.cfg()) : k === 'tarefa' ? ClaNv.iniciarTarefa(C, J.pers) : ClaNv.aprender(C, J.pers, id);
+        if(!erro){ Clas.grava(); Contas.grava();
+          const txt = k === 'subir' ? 'O clã subiu para o nível ' + ClaNv.nivel(C) + '!' : k === 'tarefa' ? 'Tarefa do clã iniciada: ' + ClaNv.tarefaDe(C).nome + '.' : 'O clã aprendeu ' + ClaNv.SKILLS[id].nome + '.';
+          if(k === 'subir') envia(J, { t: 'inv', inv: J.pers.inv });
+          for(const o of membrosOnline(C)){ sis(o, txt); if(k === 'aprender') atualizaClaStatus(o); enviaCla(o); } } }
       else if(k === 'aliar'){ const C = Clas.de(J.pers), V = c.jog.get(m.to | 0), D2 = V && V.pers ? Clas.de(V.pers) : null;      /* [siege] convite de alianca: lider -> lider, os dois no mesmo canal (como no L2) */
         if(!C || C.lider !== J.pers.id) erro = 'Só o líder convida para a aliança.'; else if(!D2 || D2.lider !== V.pers.id) erro = 'Escolha o líder de outro clã.';
         else { erro = Clas.podeAliar(C, D2); if(!erro){ V.aliInv = { id: C.id, ate: t + 20 }; envia(V, { t: 'clareq', de: J.id, nome: J.nome, cla: C.nome + ' [' + C.sigla + ']', alianca: 1 }); sis(J, 'Convite de aliança enviado para ' + V.nome + '.'); } } }
@@ -851,10 +876,10 @@ wss.on('connection', ws => {
         else { const P2 = Clas.porId(I.id); erro = Clas.aliar(P2, meu); if(!erro) for(const o of membrosOnline(P2).concat(membrosOnline(meu))){ enviaCla(o); sis(o, 'Aliança formada: ' + P2.nome + ' e ' + meu.nome + '.'); } } }
       else if(k === 'romper'){ const meu = Clas.de(J.pers), outro = meu && (Clas.aliadoDe(meu) || Clas.principalDe(meu)); erro = Clas.romper(J.pers);
         if(!erro) for(const o of membrosOnline(meu).concat(membrosOnline(outro))){ enviaCla(o); sis(o, 'A aliança foi desfeita.'); } }
-      else if(k === 'sair'){ const C = Clas.de(J.pers); erro = Clas.sair(J.pers); if(!erro){ Contas.grava(); avisaTag(J); enviaCla(J); sis(J, 'Você saiu do clã.'); for(const o of membrosOnline(C)){ enviaCla(o); sis(o, J.nome + ' saiu do clã.'); } } }
+      else if(k === 'sair'){ const C = Clas.de(J.pers); erro = Clas.sair(J.pers); if(!erro){ Contas.grava(); avisaTag(J); atualizaClaStatus(J); enviaCla(J); sis(J, 'Você saiu do clã.'); for(const o of membrosOnline(C)){ enviaCla(o); sis(o, J.nome + ' saiu do clã.'); } } }
       else if(k === 'expulsar'){ const C = Clas.de(J.pers), pid = String(m.pid || '').slice(0, 40), alvoJ = jogadoresOnline().find(o => o.pers.id === pid);
         erro = Clas.expulsar(J.pers, pid, id => alvoJ ? alvoJ.pers : Contas.persPorId(id));
-        if(!erro){ Contas.grava(); if(alvoJ){ avisaTag(alvoJ); enviaCla(alvoJ); sis(alvoJ, 'Você foi expulso do clã.'); } for(const o of membrosOnline(C)) enviaCla(o); } }
+        if(!erro){ Contas.grava(); if(alvoJ){ avisaTag(alvoJ); atualizaClaStatus(alvoJ); enviaCla(alvoJ); sis(alvoJ, 'Você foi expulso do clã.'); } for(const o of membrosOnline(C)) enviaCla(o); } }
       else erro = 'Pedido desconhecido.';
       if(erro) sis(J, erro); else enviaCla(J);
     }
@@ -903,6 +928,7 @@ wss.on('connection', ws => {
         const B = c.baium; if(!B || J.morto) return; const t = agora(); J.bhT = (J.bhT || []).filter(x => t - x < 1); if(J.bhT.length >= 30) return; J.bhT.push(t);
         if(B.hit(+m.d || 0, +m.gd || 6, !!m.l) && B.chave !== 'duelo'){                                    /* morreu: recompensa (item garantido + adena) para quem esta na luta; o Baium nao da XP */
           for(const P of c.jog.values()){ if(!P.pers) continue; const v = Math.max(1, Prog.xpAbate(B.dif, 'boss', P.pers.level)); premia(P, 'boss', B.dif, v); }
+          claChefe(c, 'boss');
         }
       }
       else if(k === 'parry'){ if(c.baium) c.baium.parry(J.id); }

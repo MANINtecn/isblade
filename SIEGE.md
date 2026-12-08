@@ -33,10 +33,21 @@ Referência das regras nativas: aCis local (`L2 IKARUS INTERCROW\L2 INTERLUDE AC
 - Não pontuar abate nem tentativa de conjuração.
 - No painel: escolher Siege V1 ou V2. Só começar depois da V1 pronta.
 
+## Requisitos para participar (08/12)
+- **Clã nível 4**, mínimo de membros e **Insígnias do Trono** entregues. Só o clã principal precisa do nível; o aliado não.
+- Clã abaixo do nível pode entregar, mas se não chegar ao 4 até a siege fica de fora e perde o que entregou.
+
+## Níveis de clã (implementado em 08/12: `servidor/cla_nivel.js`, aba Clã)
+Nativo (aCis): 0→1 30k SP + 650k adena; 1→2 150k SP + 2,5M; 2→3 500k SP + Blood Mark; 3→4 1,4M SP + Alliance Manifesto (quest 501); 4→5 3,5M SP + Seal of Aspiration (quest 503). Aqui não há SP e vai só até o 5.
+- 1 e 2: adena do líder (padrão 20.000 e 100.000). 3: 250.000 + Blood Mark (alguém do clã derrota um chefe no nível 2).
+- 4: Proof of Clan Alliance curta: 10 Cursed Seer, 15 Enku Orc Shaman, 15 Delu Lizardman Supplier.
+- 5: Pursuit of Clan Ambition curta: 30 Roughly Hewn Rock Golem + 30 Tumran Bugbear, depois o Lizardmen Leader Hellion.
+- Cada abate das tarefas exige 3 membros do clã a até 40 m. As provas (Blood Mark etc.) ficam no clã, não na mochila.
+- Reputação (só no 5): mini-chefe 50, chefe de campo 100, boss 500. Skills a 500 por nível: Clan Vitality, Clan Lifeblood, Clan Magic Protection (valores do aCis). Clan Imperium ficou de fora (só abre canal de comando).
+- No painel: nível exigido na siege, membros juntos e adena dos níveis 1 a 3.
+
 ## Em aberto
 - Valor mínimo que o dono do castelo paga.
-- Exigir nível de clã (L2: nível 4; hoje não temos nível de clã). O dono perguntou em 08/12; falta decidir se criamos níveis de clã.
-- O dono falou em "moeda" ao descrever a entrega: confirmar se o item continua Insígnia do Trono.
 - F10 virar o `//admin` do L2 (criar item e NPC por ID, comandos e menu de siege).
 - Benefícios do dono (imposto das lojas, coroa, tiara).
 - Calendário de entrega e anúncio; horário do domingo.

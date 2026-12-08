@@ -52,5 +52,5 @@ module.exports = function(opts){
     if(c.membros[alvoId] === undefined) return 'Não é do seu clã.'; delete c.membros[alvoId]; const p = achaPers(alvoId); if(p) delete p.cla; grava(); return '';
   }
   const sigla = pers => { const c = de(pers); return c ? c.sigla : ''; };
-  return { de, criar, entrar, sair, expulsar, sigla, porId: id => DB.clas[id] || null, aliar, podeAliar, romper, aliadoDe, principalDe, teto, totalAlianca, CRIAR_NV, CRIAR_ADENA, MAX, MAX_ALIADO };
+  return { grava, de, criar, entrar, sair, expulsar, sigla, porId: id => DB.clas[id] || null, aliar, podeAliar, romper, aliadoDe, principalDe, teto, totalAlianca, CRIAR_NV, CRIAR_ADENA, MAX, MAX_ALIADO };
 };
