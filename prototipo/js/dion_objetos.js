@@ -11,15 +11,15 @@ window.DionObjetos = (function(){
       var m = new THREE.Mesh(colunaCidade.geometry, colunaCidade.material); m.position.set(o.x, o.y, o.z); m.renderOrder = 5; m.name = 'FEIXE_DION'; colunaCidade.parent.add(m);
       vivos[o.uid] = { m: m, tipo: o.tipo }; ligaAnim();
     } else if(o.tipo === 'npc_siege'){      /* [siege 08/12] Arauto de Dion: o GM posiciona pelo F10 */
-      var a = window.DionNpcs && DionNpcs.coloca ? DionNpcs.coloca({ id: 'siege', nome: 'Arauto de Dion', titulo: 'Siege', papel: 'siege', modelo: 'npc_a_chamberlain_MHuman', alt: 1.78, x: o.x, y: o.y, z: o.z, rot: o.rot || 0,
+      var a = window.DionNpcs && DionNpcs.coloca ? DionNpcs.coloca({ id: 'siege', nome: 'Arauto de Dion', titulo: 'Siege', papel: 'siege', modelo: 'npc_a_chamberlain_MHuman', alt: 2.3, x: o.x, y: o.y, z: o.z, rot: o.rot || 0,
         fala: 'O castelo de Dion ainda não tem um senhor digno. Junte as Insígnias do Trono dos monstros e traga-as em nome do seu clã.' }) : null;
       if(!a) return false; vivos[o.uid] = { npc: a, tipo: o.tipo, siege: 1 };
     } else if(o.tipo === 'npc_cla'){      /* [cla-npc 08/12] Mestre de Clas: onde se funda e se evolui o cla */
-      var k = window.DionNpcs && DionNpcs.coloca ? DionNpcs.coloca({ id: 'cla', nome: 'Mestre de Clãs', titulo: 'Clã', papel: 'cla', modelo: 'npc_a_casino_MHuman', alt: 1.8, x: o.x, y: o.y, z: o.z, rot: o.rot || 0,
+      var k = window.DionNpcs && DionNpcs.coloca ? DionNpcs.coloca({ id: 'cla', nome: 'Mestre de Clãs', titulo: 'Clã', papel: 'cla', modelo: 'npc_a_casino_MHuman', alt: 2.3, x: o.x, y: o.y, z: o.z, rot: o.rot || 0,
         fala: 'Um guerreiro sozinho vence batalhas; um clã vence guerras. Funde o seu aqui, e volte para torná-lo maior.' }) : null;
       if(!k) return false; vivos[o.uid] = { npc: k, tipo: o.tipo, siege: 1 };
     } else if(/^npc_/.test(o.tipo)){
-      if(window.DionNpcs && DionNpcs.ativo && DionNpcs.substitui[o.tipo.slice(4)]){ vivos[o.uid] = { tipo: o.tipo, oculto: true }; return true; }      /* [dion-nativos 03/12] o nativo de Dion faz o servico (Trisha, Poitan, Holvas/Aldo, Traders) */
+      if(!o.gm && window.DionNpcs && DionNpcs.ativo && DionNpcs.substitui[o.tipo.slice(4)]){ vivos[o.uid] = { tipo: o.tipo, oculto: true }; return true; }      /* [dion-nativos 03/12] o nativo de Dion faz o servico (Trisha, Poitan, Holvas/Aldo, Traders) */
       var h = L2Npcs.criar(o.tipo.slice(4), o.x, o.y, o.z, o.rot || 0); if(!h) return false; vivos[o.uid] = { npc: h, tipo: o.tipo };
     }
     return true;

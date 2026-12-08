@@ -1144,6 +1144,20 @@
       if(m > 1e-4 && a.tam) it.scale.multiplyScalar(a.tam / m);
     }, undefined, function(e){ console.warn('arma do NPC', a.url, e); });
   }
+  /* [08/12] altura medida DE PE (malha ja animada): a pose crua do modelo dava NPCs ate 20% menores que o jogador */
+  function ajustaEmPe(group, model, alvo, pedestal){
+    var v = new THREE.Vector3();
+    function mede(){
+      var lo = 1e9, hi = -1e9; group.updateMatrixWorld(true);
+      model.traverse(function(m){
+        if(!m.isSkinnedMesh || !m.applyBoneTransform) return; var p = m.geometry.attributes.position, passo = Math.max(1, Math.floor(p.count / 600));
+        for(var i = 0; i < p.count; i += passo){ v.fromBufferAttribute(p, i); m.applyBoneTransform(i, v); v.applyMatrix4(m.matrixWorld); if(v.y < lo) lo = v.y; if(v.y > hi) hi = v.y; }
+      });
+      return hi > lo ? { lo: lo, h: hi - lo } : null;
+    }
+    var a = mede(); if(!a) return; var f = alvo / a.h; if(f < 0.75 || f > 1.35) return;
+    model.scale.multiplyScalar(f); var b = mede(); if(b) model.position.y += group.position.y + pedestal - b.lo;
+  }
   function loadNpc(scene, gltfLoader, config){
     var group = new THREE.Group();
     group.position.set(config.x, config.y || 0, config.z);
@@ -1201,15 +1215,18 @@
       // Animation Mixer
       if(gltf.animations && gltf.animations.length > 0){
         var mixer = new THREE.AnimationMixer(model);
-        var idleClip = THREE.AnimationClip.findByName(gltf.animations, 'idle') ||
-                       THREE.AnimationClip.findByName(gltf.animations, 'wait') ||
-                       THREE.AnimationClip.findByName(gltf.animations, 'Wait_Hand') ||
-                       THREE.AnimationClip.findByName(gltf.animations, 'idle_hand') ||
-                       gltf.animations[0];
+        /* [08/12] 'idle' com duracao zero e uma pose quebrada em varios modelos (Terry, Rollant e Somak apareciam deitados; outros ficavam congelados): so valem clipes com duracao */
+        var uteis = gltf.animations.filter(function(c){ return c.duration > 0.1; });
+        var idleClip = THREE.AnimationClip.findByName(uteis, 'idle') ||
+                       THREE.AnimationClip.findByName(uteis, 'wait') ||
+                       THREE.AnimationClip.findByName(uteis, 'Wait_Hand') ||
+                       THREE.AnimationClip.findByName(uteis, 'idle_hand') ||
+                       uteis[0] || gltf.animations[0];
         if(idleClip){
           var action = mixer.clipAction(idleClip);
           action.play();
           npcObj.mixer = mixer;
+          if(config.targetH) try { mixer.update(0.01); ajustaEmPe(group, model, config.targetH, config.pedestalY || 0); } catch(e){ console.warn('NPC altura', config.data.name, e); }
         }
       }
     }, undefined, function(err){

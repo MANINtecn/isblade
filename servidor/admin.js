@@ -795,7 +795,7 @@ function executa(c, J, m){
         const tipo = String(m.tipo || ''); if(TIPOS_OBJ.indexOf(tipo) < 0){ sis(J, 'Objetos: tipo desconhecido (' + tipo + ').'); break; }
         const uid = a.reduce((q, o) => Math.max(q, o.uid | 0), 0) + 1, rot = typeof m.rot === 'number' ? m.rot : (typeof J.f === 'number' ? J.f : 0);
         const px = (typeof m.x === 'number' && typeof m.z === 'number' && Math.hypot(m.x - J.x, m.z - J.z) < 12) ? m.x : J.x, pz = (px === m.x) ? m.z : J.z, py = (px === m.x && typeof m.y === 'number') ? m.y : (typeof J.y === 'number' ? J.y : -45);      /* o GM pode pedir um ponto ate 12 m dele (a frente) */
-        const o = { uid, tipo, x: CTX.r2(px), z: CTX.r2(pz), y: CTX.r2(py), rot: CTX.r2(rot) };
+        const o = { uid, tipo, x: CTX.r2(px), z: CTX.r2(pz), y: CTX.r2(py), rot: CTX.r2(rot), gm: 1 };      /* gm: colocado agora pelo GM, aparece mesmo tendo NPC nativo com o mesmo servico */
         if(NPC_UNICO[tipo]){      /* [siege/cla] so um de cada: o novo substitui o anterior (ou o padrao) */
           const velhos = a.filter(q => q.tipo === tipo).map(q => q.uid).concat(NPC_UNICO[tipo].uid);
           for(let i = a.length - 1; i >= 0; i--) if(a[i].tipo === tipo) a.splice(i, 1);

@@ -137,6 +137,32 @@ window.MapaVivo = (function(){
     });
     return resto.concat(out);
   }
+  /* [chamas 08/12] as chamas do L2 vieram como placa opaca (fundo preto) e parada: viram luz somada (o preto some) e a labareda treme por conta propria (so temos um quadro da textura) */
+  var CHAMA = { value: 0 }, RE_CHAMA = /Default_Flame|fire_glow/i;
+  function chamas(raiz){
+    var feitas = new Map();
+    raiz.traverse(function(o){
+      if(!o.isMesh || Array.isArray(o.material) || !o.material || !RE_CHAMA.test(o.material.name || '')) return;
+      var a = o.material, m = feitas.get(a);
+      if(!m){
+        m = new THREE.MeshBasicMaterial({ map: a.map, color: /glow/i.test(a.name) ? 0xff9a3c : 0xffffff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false }); m.name = a.name;
+        m.onBeforeCompile = function(sh){
+          sh.uniforms.uChama = CHAMA;
+          sh.fragmentShader = 'uniform float uChama;\n' + sh.fragmentShader.replace('#include <map_fragment>', [
+            '#ifdef USE_MAP',
+            '  vec2 uvC = vMapUv; float alto = clamp(1.0 - fract(uvC.y), 0.0, 1.0);',
+            '  uvC.x += (sin(uvC.y * 17.0 + uChama * 11.0) * 0.045 + sin(uvC.y * 31.0 - uChama * 17.0) * 0.022) * alto;',
+            '  uvC.y += sin(uvC.x * 13.0 + uChama * 9.0) * 0.028 * alto;',
+            '  diffuseColor *= texture2D(map, uvC);',
+            '  diffuseColor.rgb *= 0.9 + 0.1 * sin(uChama * 13.0) + 0.06 * sin(uChama * 29.0);',
+            '#endif'].join('\n'));
+        };
+        m.customProgramCacheKey = function(){ return 'chama-l2'; };
+        feitas.set(a, m);
+      }
+      o.material = m; o.renderOrder = 4; o.onBeforeRender = function(){ CHAMA.value = (performance.now() % 100000) / 1000; };
+    });
+  }
   function carrega(M){
     M.estado = 1; var tk = ++M.tok, base = 'assets/maps/' + M.C.pasta + '/';
     baixa(M).then(function(B){
@@ -148,6 +174,7 @@ window.MapaVivo = (function(){
         B.glb = null;                                                                     /* bytes do GLB nao precisam mais ficar na memoria */
         if(M.tok !== tk || M.estado !== 1){ libera(g.scene); return; }
         lg(M, 'leu o GLB em ' + Math.round(performance.now() - t0) + ' ms');
+        try { chamas(g.scene); } catch(e){ console.warn('[chamas]', e); }
         var fila = [], vistos = new Map(), dup = 0, tot = 0, lamb = new Map();
         g.scene.traverse(function(o){ if(o.isMesh){ o.castShadow = false; o.receiveShadow = !opt.baixa; o.visible = false; (Array.isArray(o.material) ? o.material : [o.material]).forEach(function(m){ m.side = THREE.DoubleSide; }); fila.push(o);
           /* o three cria UMA textura por referencia do GLB (mesma imagem usada em varios materiais = varias subidas para a placa); junta as repetidas */
