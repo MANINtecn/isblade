@@ -11,6 +11,44 @@ Jogo de acao no navegador (Three.js). PC e celular (botoes de toque desde 31/10/
 
 ---
 
+## PASSAGEM DE BASTAO - ONDE ESTAMOS (08/12/2026) - ler ANTES de qualquer trabalho numa sessao nova ou no Projects
+
+### Regras do dono (valem sempre)
+- Responder em portugues do Brasil. O dono e o Icaro (Ikarus).
+- Regra de ouro: combate no-target (estilo Dragon Nest); todo o resto 100% como no L2 Interlude (numeros do aCis; icones, efeitos, animacoes e poses do cliente). Nada inventado.
+- Fazer so o que foi pedido; mexer em servidor, cliente ou dados fora do pedido so depois de perguntar.
+- Registrar tudo neste diario, no formato "- [Claude] DD/MM - ...". Outros agentes (Gemini) editam o repositorio: conferir git status/diff antes de commitar e nao levar arquivos soltos de terceiros no commit.
+- Commits SEM linha de co-autoria nem "Generated with".
+- Skill pronta = icone + animacao por raca + efeito + som + dados + teste por raca + diario.
+- Conferir fim de linha (CRLF) ao editar com Python; um diff gigante esconde a mudanca.
+- GLB trocado em assets/ (origem): rodar tools/assets_web/otimizar.mjs e verificar.mjs (REGRAS_ASSETS_WEB.md).
+- Nunca atrasar dash, esquiva, bloqueio ou hitbox por otimizacao. Nao comentar direitos do L2/NCsoft se ele nao perguntar.
+- Comandos para a VPS: sempre PowerShell, como administrador.
+
+### Producao
+- Cliente: Vercel publica o branch main de MANINtecn/isblade. Servidor do jogo: VPS Windows em C:\IS-sync, porta 3100 (a 3000/5050 e do robo Papaleguas PDV, que tem de continuar no ar), Caddy como proxy; tarefas IS_Servidor, IS_Sync, IS_Caddy. O sync faz git reset --hard origin/main a cada 5 min.
+
+### O que so existe NA MAQUINA DO DONO (sessao na nuvem nao alcanca)
+- Cliente L2 em "C:\TECX SOFTHOUSE\L2 IKARUS INTERCROW\L2 IKARUS PVP 300x\Cliente Interlud 300x", umodel, Blender 5.1 (e o MCP do Blender). Extracao de modelos, texturas, animacoes e efeitos precisa de sessao LOCAL nesta pasta.
+
+### Feito por ultimo (05 a 08/12)
+- Arvores completas do L2: humanos, elfos e elfos negros.
+- Dark Elf com a armadura real do L2 (leitor proprio tools/l2_dados/ukx_skeletal.py; o umodel nao le o DarkElf.ukx).
+- Pose 1HS para espada/maca/adaga de 1 mao (lobby e jogo); impacto do Soulshot nos mobs do servidor; musica so dentro de Dion; VPS na porta 3100. Ultimo commit de codigo: 12e89a0.
+
+### Falta confirmar no jogo (feito, mas nao testado de ponta a ponta)
+- Impacto do Soulshot num acerto real em mob com o tiro ligado.
+- Limites da musica de Dion (x 1470-1740, z -215 a 55), ouvindo.
+- Pose 1HS no ataque e na corrida, e nos humanos e elfos.
+- Dark Elf no lobby e nos sets de grau alto; luvas e botas brancas vistas na Dark Elf (classe darkfighter), nao investigado.
+- Dancas, summons e Recharge das classes de elfo negro.
+
+### Pendente
+- Lixeira no inventario; slots de status; animacoes sociais do jogador; janela nativa do cla; lugar de Canal e Ranking.
+- Depois: mapear as skills essenciais de cada classe e deixa-las 100% L2 (as raras ficam travadas por decisao do dono).
+
+---
+
 ## 0. CLASSES DO L2 - MAPA DAS SKILLS E ONDE MEXER (ler antes de mexer em qualquer skill do L2)
 
 FOCO ATUAL (dono, 29/11/2026): deixar 100% fieis ao L2 as 8 classes principais: os 4 magos (Sorcerer, Spellsinger, Spellhowler e o healer Bishop) e os 4 tanks (Paladin, Dark Avenger, Temple Knight, Shillien Knight). As outras classes vem depois, pelo mesmo caminho.
@@ -5415,3 +5453,4 @@ oll), guarda com escudo/espada, combos basicos (sweep, 	hrust, spin) e uso de sk
 - [Claude] 06/12 - Dark Elf (M e F) com a armadura de verdade do L2: o DarkElf.ukx guarda as pecas m000-m010 num formato que o umodel nao le (dava 'bad LOD#0 mesh'), por isso o jogo vestia pecas do ELFO (pele clara, botas flutuando, pedacos faltando). Decifrei o formato e criei prototipo/tools/l2_dados/ukx_skeletal.py (le o .ukx, decodifica SkinningData/SkinPoints/SoftIndices e grava .psk; conferido contra o umodel no m011: pontos, faces, uv e pesos identicos). exportar_pecas_armadura.py agora gera as pecas darkelf_m/darkelf_f (444 GLBs, com as texturas do Dark Elf) e a copia das pecas do elfo foi removida; itens.json aponta para elas; assets_web otimizado e verificado. Testado em jogo (cidade, M e F): pele azul, peitoral/calca/luvas/botas encaixados. Nao testado: lobby e os sets de grau superior em todos os angulos. Servidor/VPS sem mudanca; o sync da VPS puxa sozinho (<=5 min).
 - [Claude] 06/12 - (1) Pose da arma no jogo (cidade.html, gripL2): espada, maca e adaga de 1 mao caiam na pose de duas espadas; agora usam a pose nativa 1HS (parado, corrida, golpes), como no lobby. (2) Impacto do Soulshot no alvo: os mobs do servidor (Dion inteira) saiam de damageMob pelo ramo m.srv ANTES do codigo do estouro, entao o efeito nunca aparecia; o ramo agora dispara o impacto do L2 (SSL2) e o som no acerto do ataque padrao. O efeito em si foi conferido na cena (aparece); o acerto real em mob nao foi reproduzido localmente.
 - [Claude] 06/12 - Musica so dentro da cidade (cidade.html, Musica.init lugar): em Dion toca nt_dion apenas na area da cidade (x 1470-1740, z -215 a 55, medida pelos NPCs de Dion com folga); fora dela e nos campos fica em silencio (antes tocava curuma/fortress etc.). Limites ajustaveis no mesmo trecho.
+- [Claude] 08/12 - Diario atualizado com a secao PASSAGEM DE BASTAO (no topo) para o dono poder continuar o projeto numa sessao nova ou no Projects.
