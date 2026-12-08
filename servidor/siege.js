@@ -8,9 +8,9 @@ const fs = require('fs'), path = require('path');
 
 const SEMANA = 7 * 86400e3, MIN = 60e3;
 const AVISOS_ANTES = [1440, 60, 10, 1], AVISOS_FIM = [60, 30, 10, 5, 1];
-const LIM = { minMembros: [1, 35], duracaoMin: [1, 240], dropChance: [0, 100], fechaHoras: [0, 160], claSiege: [0, 5], claJuntos: [1, 20], claNv1: [0, 100000000], claNv2: [0, 100000000], claNv3: [0, 100000000], obraVida: [1, 500] };
+const LIM = { minMembros: [1, 35], duracaoMin: [1, 240], dropChance: [0, 100], fechaHoras: [0, 160], claSiege: [0, 5], claJuntos: [1, 20], claNv1: [0, 100000000], claNv2: [0, 100000000], claNv3: [0, 100000000], obraVida: [1, 500], guardaPct: [0, 100] };
 const ITEM = 'insignia_trono', VAGAS = 5, DROP_CHEFE = { miniChefe: 3, chefeCampo: 5, boss: 10 };
-const PADRAO = () => ({ dono: null, cfg: { minMembros: 5, duracaoMin: 120, dropChance: 2, fechaHoras: 42, claSiege: 4, claJuntos: 3, claNv1: 20000, claNv2: 100000, claNv3: 250000, obraVida: 100 }, insc: {}, agenda: null, andamento: null, historico: [] });
+const PADRAO = () => ({ dono: null, cfg: { minMembros: 5, duracaoMin: 120, dropChance: 2, fechaHoras: 42, claSiege: 4, claJuntos: 3, claNv1: 20000, claNv2: 100000, claNv3: 250000, obraVida: 100, guardaPct: 25 }, insc: {}, agenda: null, andamento: null, historico: [] });
 
 let ARQ = null, E = PADRAO(), H = { aviso(){}, portoes(){}, cla(){ return null; }, clas(){ return []; }, nivelCla(){ return 'Sem acesso aos clãs.'; } }, faltaAntes = null, faltaFimAntes = null;
 
@@ -166,4 +166,4 @@ function podeAtacar(claId){
   return !!claId && claId !== E.dono && (E.andamento.clas || []).some(c => c.id === claId);
 }
 const avisa = txt => { anota(txt); H.aviso(txt); };
-module.exports = { obras, salvaObras, podeAtacar, avisa, cfg, ITEM, entregar, inscricaoDe, drop, classificacao, init, tick, estado, comando, avisoEntrada, emAndamento: () => !!E.andamento, dono: () => E.dono };
+module.exports = { andamento: () => E.andamento, obras, salvaObras, podeAtacar, avisa, cfg, ITEM, entregar, inscricaoDe, drop, classificacao, init, tick, estado, comando, avisoEntrada, emAndamento: () => !!E.andamento, dono: () => E.dono };

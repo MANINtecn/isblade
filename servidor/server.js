@@ -54,6 +54,7 @@ const { Baium, baiumOk } = require('./baium');      /* [baium-servidor] a luta d
 const Moradores = require('./moradores').cria({ dir: process.env.DATA_DIR || path.join(__dirname, 'dados') });      /* [moradores] NPCs com rotina e conversa na cidade */
 const Clas = require('./clas')({ dir: process.env.DATA_DIR || path.join(__dirname, 'dados') });      /* [cla] clas simples (sigla sobre o nome, chat @) */
 const ClaNv = require('./cla_nivel');      /* [cla-nivel] niveis, tarefas, reputacao e skills de cla */
+const Guardas = require('./siege_guardas');   /* [siege etapa 3] guardas do castelo */
 const Obras = require('./siege_obras');      /* [siege etapa 2] portoes com vida e torres de controle */
 const Siege = require('./siege');      /* [siege 08/12] castelo de Dion: agenda e fases (SIEGE.md) */
 const Fakes = require('./fakes');                                                                     /* [fakes] bots de PvP (comandos /bot e painel) */
@@ -134,6 +135,11 @@ function bateObra(c, J, id, m, t){
   if(r.caiu){ if(r.caiu.porta) Admin.defPortao(r.caiu.porta, 'destruido'); Siege.avisa(r.aviso); }
   Siege.salvaObras(!!r.caiu);
 }
+/* [siege etapa 3] guardas no mundo de Dion de cada canal da cidade enquanto a siege durar (castelo do servidor) */
+setInterval(() => { try {
+  const a = Siege.andamento(), cfg = Siege.cfg(), St = { id: a && !Siege.dono() ? a.inicio : 0, pct: cfg.guardaPct === undefined ? 25 : cfg.guardaPct, vivas: Siege.obras() || {}, cfg };
+  for(const c of canais.cidade){ const W = c.mundo && c.mundo.sub && c.mundo.sub('dion'); if(W) Guardas.sincroniza(W, St, agora()); }
+} catch(e){ console.error('siege guardas:', e.message); } }, 1000).unref();
 /* manda a lista de obras de pe para quem esta na cidade quando muda (inclui quem acabou de entrar e o fim da siege) */
 setInterval(() => { try {
   const vivas = Siege.obras(), l = vivas ? Obras.lista(vivas, Siege.cfg()) : [], s = JSON.stringify({ t: 'obras', l });
@@ -252,6 +258,7 @@ function claChefe(c, tipo){ const feitos = new Set(); for(const P of c.jog.value
 function karmaMob(o, v){ if(o.pers && o.pers.karma > 0){ o.pers.karma = Math.max(0, o.pers.karma - Math.ceil(v / 3)); if(!o.pers.karma) envia(o, { t: 'pkmsg', m: 'Seu karma foi limpo: nome normal de novo.' }); } }
 /* abate de mob do servidor: XP para a party de quem mais bateu (membros a ate 40 m, total com bonus do L2 dividido por igual), drop para quem mais bateu */
 function abateMundo(c, W, m){
+  if(m.guarda) return;                                                /* [siege etapa 3] guarda nao da XP, drop, insignia nem tarefa */
   if(W.dg){ claChefe(c, m.tipo);                                      /* [dg-servidor] DG: regra antiga: todo mundo do grupo/canal ganha o XP cheio e os drops dele (sem divisao nem bonus de party) */
     for(const P of c.jog.values()){ if(!P.pers) continue; const v = Math.max(1, Prog.xpAbate(m.dif, m.tipo, P.pers.level)); ganhaXp(P, v); premia(P, m.tipo, m.dif, v); karmaMob(P, v); } return;
   }

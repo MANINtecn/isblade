@@ -58,7 +58,7 @@ Nativo (aCis): 0→1 30k SP + 650k adena; 1→2 150k SP + 2,5M; 2→3 500k SP + 
 ## Etapas propostas (V1)
 1. Estado da siege no servidor (dono, agenda, fases) e comandos de iniciar/agendar/cancelar no painel. **FEITA (08/12): `servidor/siege.js`, aba Siege no painel admin do l2ikarus.com (onde o dono controla; também em `servidor.html`) e atalho no F10.**
 2. Portões com vida e dano; torres de controle. **FEITA (08/12): `servidor/siege_obras.js`. Vida e defesa do aCis (externos 253.200, demais 126.600, torres 10.000; ajustável em % no painel). Muralhas só com golem (não temos). Só clãs inscritos atacam (siege manual sem inscritos: qualquer um, para teste). As torres ainda não têm efeito: o renascimento dos defensores entra na etapa 4. Torres usam um cristal provisório (sem o modelo do L2).**
-3. Guardas NPC de Dion.
+3. Guardas NPC de Dion. **FEITA (08/12): `servidor/siege_guardas.js`, dados em `prototipo/data/siege_guardas.json` (`tools/siege/gerar_guardas.py`, aCis). 360 posições nativas; o painel escolhe quantos % nascem (padrão 25 = 92). Sem XP nem drop, não renascem, só com castelo do servidor. Pendente: guardas com castelo de clã (grupo próprio + mercenários) entra com a etapa 4; cada canal da cidade tem os seus guardas, e a siege precisa de um canal só (decidir na etapa 4).**
 4. Artefato do trono, Seal of Ruler, troca de dono e fim. **Aqui já dá para testar atacando os NPCs.**
 5. Clã de 20, aliança com um clã de 15. **FEITA (08/12): `servidor/clas.js`, aba Clã do menu.**
 6. Item da siege: drop, NPC de entrega, classificação dos 5. **FEITA (08/12): Insígnia do Trono, Arauto de Dion (posicionável no F10 > Mobs > objetos), prazo de entrega e relatório do líder na aba Clã.**

@@ -188,6 +188,7 @@ class Mundo {
   }
   anda(m, dx, dz, k){
     const d = Math.hypot(dx, dz) || 1, nx = m.x + dx / d * k, nz = m.z + dz / d * k, h = this.G.chao(nx, nz, m.y);
+    if(m.barra && m.barra(nx, nz)) return false;      /* [siege] portao fechado barra o guarda */
     if(h !== null && Math.abs(h - m.y) <= PASSO){ m.x = nx; m.z = nz; m.y = h; return true; }
     const hx = this.G.chao(nx, m.z, m.y); if(hx !== null && Math.abs(hx - m.y) <= PASSO){ m.x = nx; m.y = hx; return true; }      /* desliza na parede */
     const hz = this.G.chao(m.x, nz, m.y); if(hz !== null && Math.abs(hz - m.y) <= PASSO){ m.z = nz; m.y = hz; return true; }
@@ -211,7 +212,7 @@ class Mundo {
     }
     let P = null;
     if(!m.engaj){
-      if(m.agr){ for(const Q of vivos) if(!(m.paz && m.paz[Q.id] > t) && Math.hypot(Q.x - m.x, Q.z - m.z) <= this.A.visao && Math.abs((Q.y || m.y) - m.y) < 4){ m.alvo = Q.id; this.engaja(m); break; } }
+      if(m.agr){ for(const Q of vivos) if(!(m.paz && m.paz[Q.id] > t) && Math.hypot(Q.x - m.x, Q.z - m.z) <= (m.visao || this.A.visao) && Math.abs((Q.y || m.y) - m.y) < 4){ m.alvo = Q.id; this.engaja(m); break; } }
       if(!m.engaj) return;
     }
     P = this.alvoDe(m, t, vivos);

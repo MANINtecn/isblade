@@ -1291,6 +1291,7 @@
         aoCarregar: n.armas ? function(model){ (n.armas || []).forEach(function(a){ prendeArmaNpc(model, a); }); } : null });
       return npcs[npcs.length - 1];
     },
+    armaEm: prendeArmaNpc,      /* [siege etapa 3] arma na mao dos guardas */
     tipos: ['clarissa', 'altran', 'mammon', 'wilford', 'galladucci'],
     criar: function(tipo, x, y, z, rotY){
       if(!SCENE_REF || !LOADER_REF || !DEFS[tipo]) return null;
