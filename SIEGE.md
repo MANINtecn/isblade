@@ -17,11 +17,14 @@ Referência das regras nativas: aCis local (`L2 IKARUS INTERCROW\L2 INTERLUDE AC
 | Troca de dono no meio | Como no L2: lados invertem, guardas renascem, portões voltam com 50% da vida |
 | Vitória | Quem for o dono quando o tempo acabar; sem inscritos, a siege é cancelada |
 | Caminho e defesa | Portões e muralhas, torres de vida e de armadilha, guardas e mercenários, bandeira (base) dos atacantes, renascimento dos atacantes em 10 s |
+| Guardas com castelo tomado | Continuam, como no L2: quem ataca um castelo com dono também enfrenta guardas (grupo próprio no aCis, `pc_siege_warfare_start`), mais os mercenários que o dono contratar |
 
 ### Clã e aliança (nosso servidor)
 - Clã: no máximo **20** membros (hoje o código permite 30).
 - Aliança: clã principal + **um** clã aliado com no máximo **15**. Total de 35 por vaga.
 - O aliado soma o item para o clã principal. Mais alianças só quando houver outros castelos.
+- **Mínimo para participar: 5 membros**, somando clã e aliado (ex.: 3 + 2). Contam os membros do clã, não quem está online.
+- O mínimo é **configurável no painel** (dá para pôr 1 e testar com um clã de uma pessoa só).
 
 ## V2 — Siege por pontos (mod para depois, ligado pelo painel)
 - Tomar o trono continua igual (conjuração de 180 s).
