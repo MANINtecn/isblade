@@ -41,6 +41,8 @@ function lerPort(){ if(PORT) return PORT; PORT = {}; try { const o = JSON.parse(
 function salvaPort(){ try { fs.mkdirSync(path.dirname(ARQ_PORT), { recursive: true }); const o = {}; for(const k of Object.keys(PORT)) if(PORT[k] !== 'fechado') o[k] = PORT[k]; fs.writeFileSync(ARQ_PORT, JSON.stringify(o, null, 1)); return null; } catch(e){ return e.message; } }
 const portoesDion = () => { const p = lerPort(), o = {}; for(const id of TODOS_PORT) o[id] = p[id] || 'fechado'; return o; };
 function difundeCidade(msg){ try { for(const cc of (CTX.canais.cidade || [])) CTX.difunde(cc, msg); } catch(e){} }
+/* [siege etapa 2] um portao so (destruido no ataque) */
+function defPortao(id, estado){ if(TODOS_PORT.indexOf(id) < 0 || ESTADOS_PORT.indexOf(estado) < 0) return; const p = lerPort(); if(estado === 'fechado') delete p[id]; else p[id] = estado; salvaPort(); difundeCidade({ t: 'dion_portao', ids: [id], estado }); }
 /* [siege 08/12] a siege fecha os portoes do castelo ao comecar e ao terminar */
 function defPortoes(grupo, estado){ const ids = GRUPOS_PORT[grupo]; if(!ids || ESTADOS_PORT.indexOf(estado) < 0) return; const p = lerPort(); for(const id of ids){ if(estado === 'fechado') delete p[id]; else p[id] = estado; } salvaPort(); difundeCidade({ t: 'dion_portao', ids, estado }); }
 
@@ -862,6 +864,7 @@ module.exports = {
   claDion,
   portoesDion,
   defPortoes,
+  defPortao,
   setLevel,
   ress,
   heal,

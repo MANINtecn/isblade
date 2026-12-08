@@ -57,7 +57,7 @@ Nativo (aCis): 0→1 30k SP + 650k adena; 1→2 150k SP + 2,5M; 2→3 500k SP + 
 
 ## Etapas propostas (V1)
 1. Estado da siege no servidor (dono, agenda, fases) e comandos de iniciar/agendar/cancelar no painel. **FEITA (08/12): `servidor/siege.js`, aba Siege no painel admin do l2ikarus.com (onde o dono controla; também em `servidor.html`) e atalho no F10.**
-2. Portões com vida e dano; torres de controle.
+2. Portões com vida e dano; torres de controle. **FEITA (08/12): `servidor/siege_obras.js`. Vida e defesa do aCis (externos 253.200, demais 126.600, torres 10.000; ajustável em % no painel). Muralhas só com golem (não temos). Só clãs inscritos atacam (siege manual sem inscritos: qualquer um, para teste). As torres ainda não têm efeito: o renascimento dos defensores entra na etapa 4. Torres usam um cristal provisório (sem o modelo do L2).**
 3. Guardas NPC de Dion.
 4. Artefato do trono, Seal of Ruler, troca de dono e fim. **Aqui já dá para testar atacando os NPCs.**
 5. Clã de 20, aliança com um clã de 15. **FEITA (08/12): `servidor/clas.js`, aba Clã do menu.**

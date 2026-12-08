@@ -1296,7 +1296,7 @@ window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 
 import { Guardiao } from './js/guardiao.js?v=52';
-import { Net } from './js/net.js?v=81';
+import { Net } from './js/net.js?v=82';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -11746,6 +11746,32 @@ function mob3dAnim(m,dt){
   if(dd<45){m._ad=(m._ad||0)+dt;m._af=(m._af||0)+1;var cada=dd<18?1:(dd<32?2:4);if(m._af>=cada||m.dead){m.mixer.update(m._ad);m._ad=0;m._af=0;}}
 }
 function mobPorId(id){for(var i=0;i<MOBS.length;i++)if(MOBS[i].nid===id)return MOBS[i];return null;}
+/* >>> CLAUDE [siege etapa 2] 08/12: portoes e torres de controle (servidor/siege_obras.js). Entram em MOBS como alvos parados do servidor (srv): golpes, skills e numeros de dano
+   ja funcionam neles. Portao: so a barra de vida e o nome (a peca do portao ja esta no mapa). Torre: pedestal e cristal (nao temos o modelo do L2). a = [id, tipo, nome, x, z, y, vida, max, raio] */
+function obraCria(a){
+  var tipo=a[1],torre=tipo!=='portao',cor=tipo==='vida'?0x58ffb0:tipo==='armadilha'?0xff4a6a:0xffc46a,T='obra_'+tipo;
+  if(!DGD.mobs[T])DGD.mobs[T]={name:a[2],css:'#c8a060',size:1,hp:1,speed:0,dmg:0};
+  var m=mkMobBoneco(T,a[3],a[4]);m.g.children.slice().forEach(function(c){m.g.remove(c);c.traverse(function(n){if(n.geometry)n.geometry.dispose();if(n.material&&n.material.dispose)n.material.dispose();});});
+  m.T={name:a[2],size:torre?1.6:2,l2:{},css:'#c8a060'};m.nid=a[0];m.net=true;m.srv=true;m.obra=tipo;m.x=m.tx=a[3];m.z=m.tz=a[4];m.ty=a[5];m.face=0;m.r=a[8];m.agr=false;
+  if(torre){
+    var base=new THREE.Mesh(new THREE.CylinderGeometry(.55,.8,1.1,8),new THREE.MeshStandardMaterial({color:0x4a4038,roughness:.9}));base.position.y=.55;m.g.add(base);
+    var cristal=new THREE.Mesh(new THREE.OctahedronGeometry(.45,0),new THREE.MeshStandardMaterial({color:cor,emissive:cor,emissiveIntensity:1.1,roughness:.25,metalness:.2}));cristal.scale.set(1,1.9,1);cristal.position.y=2.25;m.g.add(cristal);
+    var halo=new THREE.Mesh(new THREE.OctahedronGeometry(.68,0),new THREE.MeshBasicMaterial({color:cor,transparent:true,opacity:.22,depthWrite:false,blending:THREE.AdditiveBlending}));halo.scale.set(1,1.8,1);halo.position.y=2.25;m.g.add(halo);m.cristal=cristal;m.halo=halo;
+  }
+  var cv=document.createElement('canvas');cv.width=640;cv.height=96;var c=cv.getContext('2d');c.font='bold 46px system-ui,Segoe UI,sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=8;c.strokeStyle='rgba(0,0,0,.92)';c.strokeText(a[2],320,50);c.fillStyle='#'+('000000'+cor.toString(16)).slice(-6);c.fillText(a[2],320,50);
+  var tag=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthTest:false}));tag.renderOrder=22;tag.scale.set(3.4,.51,1);tag.position.set(0,.46,0);m.bar.add(tag);
+  MOBS.push(m);return m;
+}
+function obraSnap(L){
+  var vistos={};
+  L.forEach(function(a){vistos[a[0]]=1;var m=mobPorId(a[0])||obraCria(a);m.hp=a[6];m.max=a[7];m.fg.scale.x=Math.max(.001,m.hp/(m.max||1));});
+  MOBS.slice().forEach(function(m){if(m.obra&&!vistos[m.nid])removeMob(m);});
+}
+function obraAtualiza(m,dt){
+  m.t=(m.t||0)+dt;var y=getGroundHeight(m.x,m.z,m.ty);if(Math.abs(y-m.ty)>3)y=m.ty;m.g.position.set(m.x,y,m.z);m.bar.position.set(m.x,y+(m.obra==='portao'?4.2:4.1),m.z);m.bar.quaternion.copy(camera.quaternion);
+  if(m.cristal){m.cristal.rotation.y+=dt*.8;m.cristal.position.y=m.halo.position.y=2.25+Math.sin(m.t*1.6)*.12;m.halo.rotation.y-=dt*.5;}
+}
+/* <<< CLAUDE [siege etapa 2] */
 function mobSrvSnap(L){
   var vistos={};
   L.forEach(function(a){
@@ -11756,7 +11782,7 @@ function mobSrvSnap(L){
     m.fg.scale.x=Math.max(.001,m.hp/(m.max||1));
     if(a[9]&&!m.dead){m.dead=true;m.deadT=0;try{morteMob(m);}catch(_){}if(m._euT&&performance.now()/1000-m._euT<15){try{Expedicao.ev('abate');}catch(_){}}}
   });
-  MOBS.slice().forEach(function(m){if(m.srv&&!vistos[m.nid]&&!m.dead)removeMob(m);});
+  MOBS.slice().forEach(function(m){if(m.srv&&!m.obra&&!vistos[m.nid]&&!m.dead)removeMob(m);});
 }
 /* >>> CLAUDE [pets 05/12/2026] servitors e cubics do L2 (servidor/pets.js). O servidor manda `pets`: p = [id, dono, tipo, x, z, y, face, hp, max, estado, morto, nome, nivel], q = [dono, cubic].
    Aqui so se desenha: o pet usa o mesmo codigo dos mobs (modelo do L2 de data/l2_pets.json), mas fica FORA da lista MOBS (nao vira alvo da mira nem do clique). */
@@ -12345,6 +12371,7 @@ function updateMobs(dt){
 
 
     var m=MOBS[i],T=m.T;
+    if(m.obra){obraAtualiza(m,dt);continue;}/* [siege etapa 2] */
     if(m.srv){mobSrvAtualiza(m,dt);continue;}/* [mob3d-cidade] */
 
 
@@ -18725,7 +18752,7 @@ Net.init({
   suporte:suporteRecebe,alvoSuporte:alvoSuporte,/* [clerigo] fase 2 */
   curaFx:function(m,x,z){if(m&&m.fx&&m.fx!=='l2'&&window.L2FX&&L2FX.tem(m.fx)){try{L2FX.toca(m.fx,{x:x,y:(window.fxChao?fxChao(x,z):0)+1,z:z});SFX.play('bp1_hit');}catch(_){}return;}/* [l2fx] cura com o efeito nativo */if(m&&m.fx==='l2'&&window.ElementalFX&&ElementalFX.pronto){try{ElementalFX.cura(x,z,(m.q|0)>=150);SFX.play('bp1_hit');}catch(_){}return;}/* [classes-l2] cura do Bishop */if(m&&m.de&&window.ClerigoFX&&ClerigoFX.pronto)try{ClerigoFX.cura(x,z,(m.q|0)>=40);SFX.play('c_s1_hit');}catch(_){}},livroRemoto:function(r,on){livroNoRig(r,false);},/* [clerigo] sem livro */
   getY:function(){return S.py||0;},alturaRemota:function(y){return y;},chaoRemoto:function(x,z){return getGroundHeight(x,z);},/* [pagina-unica] outros jogadores no relevo do mundo */
-  ms:mobSrvSnap,pets:petSrvSnap,pet:petMsg,cubo:cuboFx,/* [pets] */mfxr:mobSrvFxRes,mdmg:mobSrvDano,mtiro:mobSrvTiro,mtele:mobSrvTele,/* [chefes-marcados] *//* [mob3d-cidade] mobs do servidor no campo */
+  obras:obraSnap,ms:mobSrvSnap,pets:petSrvSnap,pet:petMsg,cubo:cuboFx,/* [pets] */mfxr:mobSrvFxRes,mdmg:mobSrvDano,mtiro:mobSrvTiro,mtele:mobSrvTele,/* [chefes-marcados] *//* [mob3d-cidade] mobs do servidor no campo */
   armaRemota:function(rig,b){try{ArmaGrau.aplica(rig,b?baseOf(b):null,attachL2Item);}catch(_){}},/* [graus] arma do grau nos outros jogadores */
   inv:invDoServidor,drop:dropRecebido,usou:usouRecebido,curaSrv:curaDoServidor,enc:encRecebido,ss:ssRecebido,cargas:cargasRecebidas,skfalha:skFalhaRecebida,bfim:buffFimRecebido,hpc:hpcRecebido,arm:function(m){try{Loja.armazem(m);}catch(_){}},/* [inventario-servidor] */
   THREE:THREE,scene:scene,camera:function(){return camera;},getS:function(){return S;},getVrm:function(){return vrm;},getWPN:function(){return WPN;},

@@ -54,6 +54,7 @@ const { Baium, baiumOk } = require('./baium');      /* [baium-servidor] a luta d
 const Moradores = require('./moradores').cria({ dir: process.env.DATA_DIR || path.join(__dirname, 'dados') });      /* [moradores] NPCs com rotina e conversa na cidade */
 const Clas = require('./clas')({ dir: process.env.DATA_DIR || path.join(__dirname, 'dados') });      /* [cla] clas simples (sigla sobre o nome, chat @) */
 const ClaNv = require('./cla_nivel');      /* [cla-nivel] niveis, tarefas, reputacao e skills de cla */
+const Obras = require('./siege_obras');      /* [siege etapa 2] portoes com vida e torres de controle */
 const Siege = require('./siege');      /* [siege 08/12] castelo de Dion: agenda e fases (SIEGE.md) */
 const Fakes = require('./fakes');                                                                     /* [fakes] bots de PvP (comandos /bot e painel) */
 const Admins = require('./admins')({ dir: process.env.DATA_DIR || path.join(__dirname, 'dados'), liberaTodos: process.env.AUTH === '0' });      /* [trava-admin] quem pode usar os poderes de GM */
@@ -123,6 +124,21 @@ Siege.init(process.env.DATA_DIR || path.join(__dirname, 'dados'), {
   clas: () => Clas.todos().map(C => { const o = Clas.aliadoDe(C) || Clas.principalDe(C); return { id: C.id, nome: C.nome, sigla: C.sigla, lider: C.membros[C.lider] || '', membros: Object.keys(C.membros).length, nivel: ClaNv.nivel(C), rep: C.rep | 0, alianca: o ? o.sigla : '' }; }),      /* [cla-nivel] lista do painel */
   nivelCla: (id, n) => { const C = Clas.porId(id), erro = ClaNv.definir(C, n); if(!erro){ Clas.grava(); for(const o of membrosOnline(C)){ envia(o, { t: 'chat', n: 'Sistema', m: 'O clã agora é nível ' + C.nivel + '.', c: 's' }); atualizaClaStatus(o); enviaCla(o); } } return erro; }
 });
+/* [siege etapa 2] golpe em portao/torre: so em siege, so atacante; dano pela formula do L2 contra a P.Def/M.Def da obra */
+function bateObra(c, J, id, m, t){
+  const vivas = Siege.obras(), mo = Obras.alvo(id); if(!vivas || !mo || c.mapa !== 'cidade' || !J.pers || !Obras.perto(J, id) || (m.k !== 's' && m.k !== 'b')) return;
+  const meu = Clas.de(J.pers), P = meu && (Clas.principalDe(meu) || meu);
+  if(!Siege.podeAtacar(P ? P.id : '')){ if(t - (J.obraT || 0) > 4){ J.obraT = t; envia(J, { t: 'chat', n: 'Sistema', m: 'Só os clãs inscritos na siege podem atacar o castelo.', c: 's' }); } return; }
+  const n = NATIVO ? danoMob(J, mo, m, t) : null, dn = n ? n.dano : Math.max(0, Math.min(2500, +m.d || 0)), r = Obras.bate(vivas, Siege.cfg(), id, dn); if(!r) return;
+  envia(J, { t: 'mdan', id, d: r.dano, c: n && n.crit ? 1 : 0 });
+  if(r.caiu){ if(r.caiu.porta) Admin.defPortao(r.caiu.porta, 'destruido'); Siege.avisa(r.aviso); }
+  Siege.salvaObras(!!r.caiu);
+}
+/* manda a lista de obras de pe para quem esta na cidade quando muda (inclui quem acabou de entrar e o fim da siege) */
+setInterval(() => { try {
+  const vivas = Siege.obras(), l = vivas ? Obras.lista(vivas, Siege.cfg()) : [], s = JSON.stringify({ t: 'obras', l });
+  for(const c of canais.cidade) for(const J of c.jog.values()) if(J.ws.readyState === 1 && J.obrasUlt !== s && (l.length || J.obrasUlt !== undefined)){ J.obrasUlt = s; J.ws.send(s); }
+} catch(e){ console.error('siege obras:', e.message); } }, 400).unref();
 function difunde(c, o, exceto){ const s = JSON.stringify(o); for(const J of c.jog.values()) if(J !== exceto && J.ws.readyState === 1) J.ws.send(s); }
 const info = J => ({ id: J.id, sid: J.sid, lv: J.lv || 1, nome: J.nome, raca: J.raca, cls: J.cls, arma: J.arma, en: J.en !== undefined ? (J.en | 0) : Inv.encArma(J.pers), x: r2(J.x), z: r2(J.z), f: r2(J.f), hp: J.hp, pmax: J.pmax, team: J.team || '', cla: Clas.sigla(J.pers), wb: J.wb || Inv.armaBase(J.pers) });
 
@@ -825,6 +841,7 @@ wss.on('connection', ws => {
     }
     else if(m.t === 'mhit'){                                        /* [mobs-servidor] dano do jogador num mob do servidor */
       const W = mundoDe(c); if(!W || J.morto) return; const t = agora(); J.mhT = (J.mhT || []).filter(x => t - x[0] < 1); const mid = m.id | 0; if(J.mhT.length >= 150 || J.mhT.filter(x => x[1] === mid).length >= 15) return; J.mhT.push([t, mid]); Pets.marcaMob(J, mid, t);      /* [tufao 25/11/2026] skill de area com varios hits (Tufao: 3 por giro): ate 15 hits/s em CADA mob e 150/s no total (antes 30/s no total cortava dano com 4+ mobs em volta) */
+      if(mid >= Obras.BASE){ bateObra(c, J, mid, m, t); return; }      /* [siege etapa 2] portao ou torre */
       let dn = +m.d || 0, nat = false; const mo0 = NATIVO && W.mobDe ? W.mobDe(m.id | 0) : null;
       if(mo0 && mo0.T && mo0.T.l2 && !mo0.morto && (m.k === 's' || m.k === 'b')){ const r = danoMob(J, mo0, m, t); if(r){ dn = r.dano; nat = true; if(dn > 0) envia(J, { t: 'mdan', id: m.id | 0, d: dn, c: r.crit ? 1 : 0 }); } }      /* [fase5] mob do L2: dano pela formula nativa (o cliente so informa qual golpe/skill acertou) */
       const mo = W.hit(J, m.id | 0, dn, t, nat); if(mo){ abateMundo(c, W, mo); if(W.aoMatar) W.aoMatar(mo); }

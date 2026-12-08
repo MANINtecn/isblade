@@ -8,9 +8,9 @@ const fs = require('fs'), path = require('path');
 
 const SEMANA = 7 * 86400e3, MIN = 60e3;
 const AVISOS_ANTES = [1440, 60, 10, 1], AVISOS_FIM = [60, 30, 10, 5, 1];
-const LIM = { minMembros: [1, 35], duracaoMin: [1, 240], dropChance: [0, 100], fechaHoras: [0, 160], claSiege: [0, 5], claJuntos: [1, 20], claNv1: [0, 100000000], claNv2: [0, 100000000], claNv3: [0, 100000000] };
+const LIM = { minMembros: [1, 35], duracaoMin: [1, 240], dropChance: [0, 100], fechaHoras: [0, 160], claSiege: [0, 5], claJuntos: [1, 20], claNv1: [0, 100000000], claNv2: [0, 100000000], claNv3: [0, 100000000], obraVida: [1, 500] };
 const ITEM = 'insignia_trono', VAGAS = 5, DROP_CHEFE = { miniChefe: 3, chefeCampo: 5, boss: 10 };
-const PADRAO = () => ({ dono: null, cfg: { minMembros: 5, duracaoMin: 120, dropChance: 2, fechaHoras: 42, claSiege: 4, claJuntos: 3, claNv1: 20000, claNv2: 100000, claNv3: 250000 }, insc: {}, agenda: null, andamento: null, historico: [] });
+const PADRAO = () => ({ dono: null, cfg: { minMembros: 5, duracaoMin: 120, dropChance: 2, fechaHoras: 42, claSiege: 4, claJuntos: 3, claNv1: 20000, claNv2: 100000, claNv3: 250000, obraVida: 100 }, insc: {}, agenda: null, andamento: null, historico: [] });
 
 let ARQ = null, E = PADRAO(), H = { aviso(){}, portoes(){}, cla(){ return null; }, clas(){ return []; }, nivelCla(){ return 'Sem acesso aos clãs.'; } }, faltaAntes = null, faltaFimAntes = null;
 
@@ -67,7 +67,7 @@ function fechaInscricao(){
 }
 function inicia(origem, fim, quem){
   const agora = Date.now(), clas = fechaInscricao();
-  E.andamento = { inicio: agora, fim: fim || agora + E.cfg.duracaoMin * MIN, origem, clas };
+  E.andamento = { inicio: agora, fim: fim || agora + E.cfg.duracaoMin * MIN, origem, clas, obras: {} };
   faltaFimAntes = null; faltaAntes = null;
   H.portoes('fechado');
   anota('siege iniciada (' + origem + '), termina ' + quandoTxt(E.andamento.fim), quem);
@@ -155,4 +155,15 @@ function init(dir, hooks, semRelogio){
   if(!semRelogio) setInterval(() => { try { tick(); } catch(e){ console.error('siege:', e.message); } }, 1000).unref();
 }
 const cfg = () => Object.assign({}, E.cfg);
-module.exports = { cfg, ITEM, entregar, inscricaoDe, drop, classificacao, init, tick, estado, comando, avisoEntrada, emAndamento: () => !!E.andamento, dono: () => E.dono };
+/* [etapa 2] portoes e torres: a vida fica em andamento.obras (sobrevive a reinicio; gravada no maximo a cada 3 s) */
+let tObra = 0;
+const obras = () => E.andamento ? (E.andamento.obras || (E.andamento.obras = {})) : null;
+const salvaObras = ja => { const t = Date.now(); if(ja || t - tObra > 3000){ tObra = t; grava(); } };
+/* quem pode bater: clas inscritos (e o aliado deles, que chega aqui como o principal), nunca o dono do castelo. Siege iniciada na mao sem nenhum inscrito = teste: qualquer um */
+function podeAtacar(claId){
+  if(!E.andamento) return false;
+  if(E.andamento.origem === 'manual' && !(E.andamento.clas || []).length) return true;
+  return !!claId && claId !== E.dono && (E.andamento.clas || []).some(c => c.id === claId);
+}
+const avisa = txt => { anota(txt); H.aviso(txt); };
+module.exports = { obras, salvaObras, podeAtacar, avisa, cfg, ITEM, entregar, inscricaoDe, drop, classificacao, init, tick, estado, comando, avisoEntrada, emAndamento: () => !!E.andamento, dono: () => E.dono };

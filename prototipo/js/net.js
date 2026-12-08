@@ -469,6 +469,7 @@ export const Net = (function(){
     } else if(m.t === 'inv'){ if(ctx.inv) ctx.inv(m); }
     else if(m.t === 'drop'){ if(ctx.drop) ctx.drop(m); }
     else if(m.t === 'siege'){ if(window.SiegeUI) SiegeUI.msg(m); }
+    else if(m.t === 'obras'){ if(ctx.obras) ctx.obras(m.l || []); }      /* [siege etapa 2] portoes e torres de pe */
     else if(m.t === 'claerro'){ if(window.ClaUI) ClaUI.erro(m.m); }
     else if(m.t === 'usou'){ if(ctx.usou) ctx.usou(m); }
     else if(m.t === 'enc'){ if(ctx.enc) ctx.enc(m); }
