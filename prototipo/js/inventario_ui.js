@@ -203,7 +203,7 @@
         pergaminho_volta: { name: 'Pergaminho de Retorno', ico: 'pergaminho_volta', id: 'pergaminho_volta' }
       };
       var ldC = (E.lojaDados && E.lojaDados.consumiveis) || {}, ssAuto = E.ssAuto || [];      /* [soulshot 05/12/2026] todos os tiros (grau, Blessed) vem da loja.json */
-      Object.keys(ldC).forEach(function(k){ if(ldC[k].ss) consumDefs[k] = { name: ldC[k].nome, ico: k, id: k, ss: 1 }; });
+      Object.keys(ldC).forEach(function(k){ if(ldC[k].ss || ldC[k].siege) consumDefs[k] = { name: ldC[k].nome, ico: k, id: k, ss: ldC[k].ss ? 1 : 0 }; });      /* [siege] a Insignia do Trono tambem aparece na mochila */
       for(var cKey in consumDefs){
         var qtd = consums[cKey];
         if(qtd !== undefined && qtd > 0){

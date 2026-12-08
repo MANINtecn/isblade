@@ -1,6 +1,6 @@
 # SIEGE do castelo de Dion — regras e plano
 
-Definido com o dono em 08/12/2026. Nada programado ainda.
+Definido com o dono em 08/12/2026. Situação de cada etapa no fim do arquivo.
 Referência das regras nativas: aCis local (`L2 IKARUS INTERCROW\L2 INTERLUDE ACIS`: `Siege.java`, `siege.properties`, `castles.xml`).
 
 ## V1 — Siege nativa do L2 (fazer primeiro)
@@ -10,7 +10,7 @@ Referência das regras nativas: aCis local (`L2 IKARUS INTERCROW\L2 INTERLUDE AC
 | Dono inicial | O servidor (guardas NPC), até um clã tomar o castelo |
 | Dia | Domingo; o dono do jogo agenda, inicia ou cancela pelo painel |
 | Duração | 2 horas |
-| Inscrição | Entregar o item da siege (nome a definir; drop de mob). Entram os que mais entregarem |
+| Inscrição | Entregar a **Insígnia do Trono** no NPC de Siege (cai de qualquer mob, 2%, ajustável no painel). Entram os que mais entregarem; quem fica de fora **perde** o que entregou. Entrega durante a semana, somando; fecha 42 h antes (sexta à meia-noite para domingo 18h, ajustável) ou quando a siege começar |
 | Vagas | 5 clãs/alianças. Com castelo tomado: o dono ocupa 1 (também paga) e sobram 4 |
 | Trono | Líder do clã conjura Seal of Ruler no artefato: 180 s |
 | Interrupção | Como no aCis: dano comum NÃO interrompe (a skill não é mágica); morte e controle (atordoar etc.) param |
@@ -34,10 +34,10 @@ Referência das regras nativas: aCis local (`L2 IKARUS INTERCROW\L2 INTERLUDE AC
 - No painel: escolher Siege V1 ou V2. Só começar depois da V1 pronta.
 
 ## Em aberto
-- Nome do item (sugestões: Selo de Dion, Insígnia do Trono, Marca do Senhor).
-- Devolver o item a quem não ficar entre os 5 (proposta: sim).
 - Valor mínimo que o dono do castelo paga.
-- Exigir nível de clã (L2: nível 4; hoje não temos nível de clã).
+- Exigir nível de clã (L2: nível 4; hoje não temos nível de clã). O dono perguntou em 08/12; falta decidir se criamos níveis de clã.
+- O dono falou em "moeda" ao descrever a entrega: confirmar se o item continua Insígnia do Trono.
+- F10 virar o `//admin` do L2 (criar item e NPC por ID, comandos e menu de siege).
 - Benefícios do dono (imposto das lojas, coroa, tiara).
 - Calendário de entrega e anúncio; horário do domingo.
 - Fortaleza: regra própria, discutir depois.
@@ -47,8 +47,8 @@ Referência das regras nativas: aCis local (`L2 IKARUS INTERCROW\L2 INTERLUDE AC
 2. Portões com vida e dano; torres de controle.
 3. Guardas NPC de Dion.
 4. Artefato do trono, Seal of Ruler, troca de dono e fim. **Aqui já dá para testar atacando os NPCs.**
-5. Clã de 20, aliança com um clã de 15.
-6. Item da siege: drop, NPC de entrega, classificação dos 5.
+5. Clã de 20, aliança com um clã de 15. **FEITA (08/12): `servidor/clas.js`, aba Clã do menu.**
+6. Item da siege: drop, NPC de entrega, classificação dos 5. **FEITA (08/12): Insígnia do Trono, Arauto de Dion (posicionável no F10 > Mobs > objetos), prazo de entrega e relatório do líder na aba Clã.**
 7. Benefícios do dono do castelo.
 8. Fakes entrando em clã e atacando o castelo (hoje só fazem PvP, sem clã) e teste de carga (até 175 jogadores).
 

@@ -799,7 +799,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/arma_grau.js?v=52"></script><script src="js/armadura_l2.js?v=2"></script>
 <script src="js/expedicao.js?v=6"></script>
 <script src="js/modo_camera.js?v=1"></script>
-<script src="js/inventario_ui.js?v=43"></script>
+<script src="js/inventario_ui.js?v=44"></script>
 <script src="js/skills_ui.js?v=42"></script>
 <script src="js/moradores.js?v=2"></script>
 <script src="js/solo_detalhe.js?v=3"></script>
@@ -813,15 +813,16 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/status.js?v=37"></script>
 <script src="js/opcoes_l2.js?v=2"></script>
 <script src="js/l2_teleport.js?v=2"></script>
-<script src="js/l2_npcs.js?v=14"></script>
-<script src="js/dion_npcs.js?v=10"></script>
+<script src="js/siege_ui.js?v=1"></script>
+<script src="js/l2_npcs.js?v=15"></script>
+<script src="js/dion_npcs.js?v=11"></script>
 <script src="js/marca_alvo.js?v=1"></script>
 <script src="js/levelup_l2.js?v=1"></script>
-<script src="js/dion_objetos.js?v=3"></script>
+<script src="js/dion_objetos.js?v=4"></script>
 <script src="js/portoes_dion.js?v=1"></script>
 <script src="js/horizonte.js?v=3"></script>
 <script src="js/painel_bots.js?v=7"></script>
-<script src="js/painel_admin.js?v=14"></script>
+<script src="js/painel_admin.js?v=15"></script>
 <script src="js/ui_janelas.js?v=1"></script>
 </head>
 
@@ -1294,7 +1295,7 @@ window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 
 import { Guardiao } from './js/guardiao.js?v=52';
-import { Net } from './js/net.js?v=78';
+import { Net } from './js/net.js?v=79';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -13350,6 +13351,7 @@ function dropRecebido(m){if(m&&(m.adena>0||(m.itens&&m.itens.length)))try{Expedi
   var R=ITM.rarities;
   if(m.adena>0){som('moeda');try{Chat.sistema('Você obteve '+m.adena+' Adena.');}catch(_){}}
   (m.itens||[]).forEach(function(it,i){if(!baseOf(it.base)||!R[it.rar])return;setTimeout(function(){SFX.drop(it.rar);banner('DROP: '+baseOf(it.base).name.toUpperCase(),R[it.rar].name+'  -  '+statTxt(it.stats),R[it.rar].css);try{Chat.sistema('Você obteve '+baseOf(it.base).name+' ('+R[it.rar].name+').');}catch(_){}},i*1600);});
+  (m.cons||[]).forEach(function(c){if(c.id==='insignia_trono'){som('moeda');try{Chat.sistema('Você obteve '+c.qtd+' Insígnia do Trono.');}catch(_){}}});/* [siege] */
   if(m.cheia)sysMsg('Mochila cheia: descarte um item para receber loot');
 }
 

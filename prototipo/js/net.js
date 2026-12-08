@@ -440,7 +440,7 @@ export const Net = (function(){
     } else if(m.t === 'mtele'){ if(ctx.mtele) ctx.mtele(m);            /* [chefes-marcados] marcas no chao dos golpes do chefe */
     } else if(m.t === 'cla'){ N.cla = m.cla; N.claCfg = { nv: m.nv, adena: m.adena, max: m.max }; if(menuAberto) renderMenu();      /* [cla] */
     } else if(m.t === 'clatag'){ e = remotos.get(m.id); if(e){ e.cla = m.cla || ''; if(e.tag) desenhaTag(e); }
-    } else if(m.t === 'clareq'){ pedCla = { de: m.de, nome: m.nome, cla: m.cla, ate: Date.now() + 20000 }; ctx.banner('CONVITE DE CLÃ', m.nome + ' convida você para ' + m.cla, '#ffd166'); desenhaPed();
+    } else if(m.t === 'clareq'){ pedCla = { de: m.de, nome: m.nome, cla: m.cla, alianca: m.alianca ? 1 : 0, ate: Date.now() + 20000 }; ctx.banner(m.alianca ? 'CONVITE DE ALIANÇA' : 'CONVITE DE CLÃ', m.nome + ' convida você para ' + m.cla, '#ffd166'); desenhaPed();
     } else if(m.t === 'morinfo'){ if(window.Moradores) Moradores.info(m.l);      /* [moradores] */
     } else if(m.t === 'mor'){ if(window.Moradores) Moradores.snap(m.m);
     } else if(m.t === 'mfala'){ if(window.Moradores) Moradores.fala(m.n, m.m);
@@ -468,6 +468,7 @@ export const Net = (function(){
     } else if(m.t === 'partyfim'){ N.grupo = null; ctx.sysMsg(m.m === 'expulso' ? 'Você foi expulso do grupo' : (m.m === 'dissolvido' ? 'O grupo foi desfeito' : 'Você saiu do grupo')); renderParty(); renderMenu();
     } else if(m.t === 'inv'){ if(ctx.inv) ctx.inv(m); }
     else if(m.t === 'drop'){ if(ctx.drop) ctx.drop(m); }
+    else if(m.t === 'siege'){ if(window.SiegeUI) SiegeUI.msg(m); }
     else if(m.t === 'usou'){ if(ctx.usou) ctx.usou(m); }
     else if(m.t === 'enc'){ if(ctx.enc) ctx.enc(m); }
     else if(m.t === 'arm'){ if(ctx.arm) ctx.arm(m); }
@@ -670,6 +671,8 @@ export const Net = (function(){
       else if(a === 'sairgrupo') send({ t: 'pleave' });
       else if(a === 'clacriar'){ var cn = document.getElementById('netClaNome'), cs = document.getElementById('netClaSigla'); send({ t: 'cla', k: 'criar', nome: cn ? cn.value : '', sigla: cs ? cs.value : '' }); }
       else if(a === 'clainv') send({ t: 'cla', k: 'convidar', to: +v | 0 });
+      else if(a === 'claali') send({ t: 'cla', k: 'aliar', to: +v | 0 });
+      else if(a === 'claromper'){ if(claConf !== 'romper'){ claConf = 'romper'; renderMenu(); return; } claConf = ''; send({ t: 'cla', k: 'romper' }); }
       else if(a === 'claexp'){ if(claConf !== v){ claConf = v; renderMenu(); return; } claConf = ''; send({ t: 'cla', k: 'expulsar', pid: v }); }
       else if(a === 'clasair'){ if(claConf !== 'sair'){ claConf = 'sair'; renderMenu(); return; } claConf = ''; send({ t: 'cla', k: 'sair' }); }
       else if(a === 'aceitar') aceitar(v);
@@ -683,7 +686,7 @@ export const Net = (function(){
     if(window.UIJanelas) UIJanelas.notificar('net_menu', menuAberto);
   }
   function aceitar(tipo){
-    if(tipo === 'cla' && pedCla){ send({ t: 'cla', k: 'aceitar' }); pedCla = null; desenhaPed(); return; }
+    if(tipo === 'cla' && pedCla){ send({ t: 'cla', k: pedCla.alianca ? 'aceitar_alianca' : 'aceitar' }); pedCla = null; desenhaPed(); return; }
     if(tipo === 'duelo' && pedDuelo){ send({ t: 'duelok' }); pedDuelo = null; } else if(tipo === 'grupo' && pedGrupo){ send({ t: 'pok' }); pedGrupo = null; } else if(tipo === 'dg' && pedDg){ var kd = pedDg.key; pedDg = null; if(ctx.irDg) ctx.irDg(kd); }
   }
   function recusar(tipo){
@@ -721,6 +724,12 @@ export const Net = (function(){
         });
         if(CL.souLider){ var LC = perto(30).filter(function(o){ return !o.e.cla; }); h += '<h4>CONVIDAR</h4>'; if(!LC.length) h += '<p>Ninguém sem clã por perto (até 30 m).</p>';
           LC.forEach(function(o){ h += '<div class="r"><span class="n">' + esc(o.e.nome) + ' <small>' + Math.round(o.d) + ' m</small></span><button data-a="clainv" data-v="' + o.e.id + '">CONVIDAR</button></div>'; }); }
+        if(CL.alianca) h += '<h4>ALIANÇA</h4><p>' + (CL.alianca.souPrincipal ? 'Seu clã é o principal. Aliado: ' : 'Seu clã é aliado de ') + '<b>' + esc(CL.alianca.nome) + ' [' + esc(CL.alianca.sigla) + ']</b> (' + CL.alianca.membros + ' membros). Na siege, o aliado soma para o principal.</p>' +
+          (CL.souLider ? '<button class="bt" data-a="claromper">' + (claConf === 'romper' ? 'CONFIRMAR: ROMPER ALIANÇA' : 'ROMPER ALIANÇA') + '</button>' : '');
+        else if(CL.souLider){ var LA = perto(30).filter(function(o){ return o.e.cla && o.e.cla !== CL.sigla; }); h += '<h4>ALIANÇA</h4>'; if(!LA.length) h += '<p>Para convidar, o líder do outro clã precisa estar por perto (até 30 m). O aliado pode ter até 15 membros.</p>';
+          LA.forEach(function(o){ h += '<div class="r"><span class="n">' + esc(o.e.nome) + ' <small>[' + esc(o.e.cla) + '] ' + Math.round(o.d) + ' m</small></span><button data-a="claali" data-v="' + o.e.id + '">ALIAR</button></div>'; }); }
+        if(CL.siege){ var SG = CL.siege; h += '<h4>SIEGE: ENTREGAS DA SEMANA</h4><p>Total <b>' + SG.total + '</b> Insígnias · líder <b>' + SG.lider + '</b> · membros <b>' + SG.membros + '</b> · aliança <b>' + SG.alianca + '</b></p>';
+          SG.quem.forEach(function(q){ h += '<div class="r"><span class="n">' + (q.lider ? '★ ' : '') + esc(q.nome) + (q.aliado ? ' <small>aliado</small>' : '') + '</span><b>' + q.n + '</b></div>'; }); }
         h += '<button class="bt" data-a="clasair" style="margin-top:8px">' + (claConf === 'sair' ? 'CONFIRMAR: SAIR DO CLÃ' : 'SAIR DO CLÃ') + '</button>';
       }
     } else if(aba === 'rank'){                                         /* [ranking] top 10 (pagina completa: ranking.html) */
@@ -792,7 +801,7 @@ export const Net = (function(){
     if(!pedEl) return; var t = Date.now(), tipo = '', p = null;
     if(pedCla && t < pedCla.ate){ tipo = 'cla'; p = pedCla; } else if(pedGrupo && t < pedGrupo.ate){ tipo = 'grupo'; p = pedGrupo; } else if(pedDuelo && t < pedDuelo.ate){ tipo = 'duelo'; p = pedDuelo; } else if(pedDg && t < pedDg.ate){ tipo = 'dg'; p = pedDg; }
     if(!p){ pedEl.style.display = 'none'; pedEl._h = ''; return; }
-    var seg = Math.max(0, Math.ceil((p.ate - t) / 1000)), h = '<b>' + esc(p.nome) + '</b> ' + (tipo === 'cla' ? 'convidou você para o clã <b>' + esc(p.cla) + '</b>' : tipo === 'grupo' ? 'convidou você para o <b>grupo</b>' : (tipo === 'dg' ? 'entrou na <b>dungeon</b>: entre junto com o grupo?' : 'desafiou você para um <b>duelo</b>')) + '<small>expira em <span id="netPedS"></span> s</small><div class="a"><button class="ok" data-a="sim" data-v="' + tipo + '">' + (tipo === 'dg' ? 'ENTRAR' : 'ACEITAR') + '</button><button class="no" data-a="nao" data-v="' + tipo + '">' + (tipo === 'dg' ? 'DEPOIS' : 'RECUSAR') + '</button></div>';
+    var seg = Math.max(0, Math.ceil((p.ate - t) / 1000)), h = '<b>' + esc(p.nome) + '</b> ' + (tipo === 'cla' ? (p.alianca ? 'convidou o seu clã para a aliança <b>' : 'convidou você para o clã <b>') + esc(p.cla) + '</b>' : tipo === 'grupo' ? 'convidou você para o <b>grupo</b>' : (tipo === 'dg' ? 'entrou na <b>dungeon</b>: entre junto com o grupo?' : 'desafiou você para um <b>duelo</b>')) + '<small>expira em <span id="netPedS"></span> s</small><div class="a"><button class="ok" data-a="sim" data-v="' + tipo + '">' + (tipo === 'dg' ? 'ENTRAR' : 'ACEITAR') + '</button><button class="no" data-a="nao" data-v="' + tipo + '">' + (tipo === 'dg' ? 'DEPOIS' : 'RECUSAR') + '</button></div>';
     if(pedEl._h !== h){ pedEl._h = h; pedEl.innerHTML = h; } pedEl.style.display = 'block'; var sp = document.getElementById('netPedS'); if(sp) sp.textContent = seg;
   }
   function atualizaAlvo(){
@@ -877,6 +886,7 @@ export const Net = (function(){
   /* chamados pelo jogo */
   N.inv = function(k, uid, slot){ if(!N.on) return false; send({ t: 'inv', k: k, uid: uid || '', slot: slot || '' }); return true; };      /* inventario: o servidor decide */
   N.loja = function(k, o){ if(!N.on) return false; send(Object.assign({ t: 'loja', k: k }, o || {})); return true; };
+  N.siege = function(k, o){ if(!N.on) return false; send(Object.assign({ t: 'siege', k: k }, o || {})); return true; };      /* [siege] Arauto de Dion */
   N.arm = function(k, o){ if(!N.on) return false; send(Object.assign({ t: 'arm', k: k }, o || {})); return true; };
   N.usar = function(id){ if(!N.on) return false; send({ t: 'usar', id: id }); return true; };
   N.chat = function(txt, c){ if(N.on) send({ t: 'chat', m: String(txt).slice(0, 120), c: c || '' }); return N.on; };      /* chat: '' geral, 'g' grupo */

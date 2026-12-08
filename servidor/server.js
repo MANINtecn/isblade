@@ -65,6 +65,7 @@ function ganhaXp(J, v){
 function premia(J, tipo, dif, xp){                                   /* adena (e itens do chefe) no abate: o servidor sorteia, guarda e avisa */
   if(tipo === 'boss' || /^chefe_/.test(tipo)) J.pers.chefes = (J.pers.chefes | 0) + 1;      /* [ranking] chefes derrotados (Baium, chefes de DG e de campo) */
   const r = Inv.abate(J.pers, tipo, dif, xp, Prog.adenaAbate(dif, tipo), NATIVO ? (+Prog.Rates.get().RateDropItems || 0) : undefined); if(!r) return; Contas.grava();      /* [l2-xp] adena do L2 (faixa e chance do mob) x RateDropAdena */
+  const insig = Siege.drop(Inv.categoria(tipo)); if(insig && Inv.dar(J.pers, Siege.ITEM, insig)){ r.cons = (r.cons || []).concat({ id: Siege.ITEM, qtd: insig }); Contas.grava(); }      /* [siege] Insignia do Trono: qualquer mob */
   envia(J, { t: 'drop', adena: r.adena, itens: r.itens, cons: r.cons || [], cheia: r.cheia ? 1 : 0 }); envia(J, { t: 'inv', inv: J.pers.inv });
 }
 function avisaEnc(c, J){ const e = Inv.encArma(J.pers); if(e !== (J.enV | 0)){ J.enV = e; difunde(c, { t: 'en', v: J.id, en: e }, J); }
@@ -116,7 +117,8 @@ setInterval(() => { const s = leAnuncio(); if(s === ANUNCIO) return; ANUNCIO = s
 function envia(J, o){ if(J.ws.readyState === 1) J.ws.send(JSON.stringify(o)); }
 Siege.init(process.env.DATA_DIR || path.join(__dirname, 'dados'), {
   aviso: txt => { try { const o = JSON.stringify({ t: 'anuncio', txt, novo: 1 }); for(const c of todosCanais()) for(const J of c.jog.values()) if(J.ws.readyState === 1) J.ws.send(o); } catch(e){ console.error('siege aviso:', e.message); } },
-  portoes: estado => { try { Admin.defPortoes('castelo', estado); } catch(e){ console.error('siege portoes:', e.message); } }
+  portoes: estado => { try { Admin.defPortoes('castelo', estado); } catch(e){ console.error('siege portoes:', e.message); } },
+  cla: id => { const C = Clas.porId(id); return C && !Clas.principalDe(C) ? { nome: C.nome, sigla: C.sigla, membros: Clas.totalAlianca(C) } : null; }      /* inscrito = cla principal (ou sem alianca) */
 });
 function difunde(c, o, exceto){ const s = JSON.stringify(o); for(const J of c.jog.values()) if(J !== exceto && J.ws.readyState === 1) J.ws.send(s); }
 const info = J => ({ id: J.id, sid: J.sid, lv: J.lv || 1, nome: J.nome, raca: J.raca, cls: J.cls, arma: J.arma, en: J.en !== undefined ? (J.en | 0) : Inv.encArma(J.pers), x: r2(J.x), z: r2(J.z), f: r2(J.f), hp: J.hp, pmax: J.pmax, team: J.team || '', cla: Clas.sigla(J.pers), wb: J.wb || Inv.armaBase(J.pers) });
@@ -188,12 +190,28 @@ function mundoDe(c){
   }
   return c.mundo;
 }
+/* [siege] relatorio de entregas da semana, para o lider (do principal ou do aliado): quanto cada um depositou, separado em lider, membros e alianca */
+function relatorioSiege(J, C){
+  if(C.lider !== J.pers.id) return null;
+  const P = Clas.principalDe(C) || C, I = Siege.inscricaoDe(P.id), r = { total: I ? I.total : 0, lider: 0, membros: 0, alianca: 0, quem: [] };
+  const quem = I ? Object.assign({}, I.quem) : {};
+  const A = Clas.aliadoDe(P);
+  for(const X of [P, A]) if(X) for(const pid in X.membros) if(!quem[pid]) quem[pid] = { nome: X.membros[pid], n: 0, cla: X.id };      /* quem nao depositou nada tambem aparece */
+  for(const pid in quem){
+    const q = quem[pid], aliado = q.cla !== P.id, lider = pid === P.lider;
+    r[lider ? 'lider' : aliado ? 'alianca' : 'membros'] += q.n; r.quem.push({ nome: q.nome, n: q.n, aliado, lider });
+  }
+  r.quem.sort((a, b) => (b.n - a.n) || a.nome.localeCompare(b.nome));
+  return r;
+}
 /* [cla] estado do cla para o jogador; sigla nova para quem esta no mesmo canal */
 const jogadoresOnline = () => { const l = []; for(const c of todosCanais()) for(const J of c.jog.values()) if(J.pers) l.push(J); return l; };
 function enviaCla(J){
   if(!J || !J.pers) return; const C = Clas.de(J.pers), on = new Set(jogadoresOnline().map(o => o.pers.id));
-  envia(J, { t: 'cla', nv: Clas.CRIAR_NV, adena: Clas.CRIAR_ADENA, max: Clas.MAX, cla: C ? { nome: C.nome, sigla: C.sigla, souLider: C.lider === J.pers.id,
-    membros: Object.keys(C.membros).map(pid => ({ pid, nome: C.membros[pid], lider: pid === C.lider, on: on.has(pid) })) } : null });
+  const A = C && (Clas.aliadoDe(C) || Clas.principalDe(C));
+  envia(J, { t: 'cla', nv: Clas.CRIAR_NV, adena: Clas.CRIAR_ADENA, max: C ? Clas.teto(C) : Clas.MAX, cla: C ? { nome: C.nome, sigla: C.sigla, souLider: C.lider === J.pers.id,
+    alianca: A ? { nome: A.nome, sigla: A.sigla, membros: Object.keys(A.membros).length, souPrincipal: !!Clas.aliadoDe(C) } : null,
+    membros: Object.keys(C.membros).map(pid => ({ pid, nome: C.membros[pid], lider: pid === C.lider, on: on.has(pid) })), siege: relatorioSiege(J, C) } : null });
 }
 function membrosOnline(C){ return C ? jogadoresOnline().filter(o => o.pers.cla === C.id && C.membros[o.pers.id] !== undefined) : []; }
 function avisaTag(J){ if(J.canalRef) difunde(J.canalRef, { t: 'clatag', id: J.id, cla: Clas.sigla(J.pers) }); }
@@ -798,6 +816,21 @@ wss.on('connection', ws => {
       if(m.k === 'prende' || m.k === 'medo'){ if(typeof W.controla !== 'function') return; const r = W.controla(J, m.id | 0, m.k, Math.max(.5, Math.min(2, +m.s || 2)), t, typeof m.so === 'string' ? m.so : ''); if(r) envia(J, { t: 'mfxr', k: m.k, id: m.id | 0, ok: r.ok ? 1 : 0, mt: r.motivo || '' }); return; }      /* [05/12/2026] Shackle / Horror */
       const r = W.puxa(J, m.id | 0, +m.x || 0, +m.z || 0, t); if(r) envia(J, { t: 'mfxr', k: 'puxa', id: m.id | 0, ok: r.ok ? 1 : 0, mt: r.motivo || '' });
     }
+    else if(m.t === 'siege'){                                       /* [siege] Arauto de Dion: ver a inscricao e entregar a Insignia do Trono */
+      const t = agora(), k = m.k === 'entregar' ? 'entregar' : 'ver', marca = 'sgT_' + k; if(!J.pers || t - (J[marca] || 0) < .3) return; J[marca] = t;      /* freio por tipo: entregar logo apos abrir nao pode ser ignorado */
+      const meu = Clas.de(J.pers), P = meu && (Clas.principalDe(meu) || meu);      /* quem e aliado soma para o principal */
+      let erro = '', ok = '';
+      if(k === 'entregar'){
+        const N = Admin.arautoDion(), tem = (J.pers.inv && J.pers.inv.consum && J.pers.inv.consum[Siege.ITEM]) | 0, n = Math.min(tem, Math.max(0, Math.floor(+m.n || 0) || tem));
+        if(J.mapa !== 'cidade' || !N || Math.hypot(J.x - N.x, J.z - N.z) > 9) erro = 'Fale com o Arauto de Dion para entregar.';
+        else if(!P) erro = 'Você precisa estar em um clã para entregar.'; else if(!n) erro = 'Você não tem nenhuma Insígnia do Trono.';
+        else { erro = Siege.entregar(P.id, J.pers.id, J.nome, n, meu.id); if(!erro){ Inv.tirar(J.pers, Siege.ITEM, n); Contas.grava(); envia(J, { t: 'inv', inv: J.pers.inv }); ok = n + ' Insígnia(s) do Trono entregue(s) para o clã ' + P.nome + '.'; } }
+      }
+      const E = Siege.estado(), I = P && Siege.inscricaoDe(P.id);
+      envia(J, { t: 'siege', erro, ok, fechaEm: E.fechaEm, fechado: E.fechado, agenda: E.agenda, andamento: E.andamento, vagas: E.vagas, min: E.cfg.minMembros, tem: (J.pers.inv && J.pers.inv.consum && J.pers.inv.consum[Siege.ITEM]) | 0,
+        cla: P ? { nome: P.nome, sigla: P.sigla, membros: Clas.totalAlianca(P), sou: P === meu ? 'principal' : 'aliado', total: I ? I.total : 0, meu: I && I.quem[J.pers.id] ? I.quem[J.pers.id].n : 0 } : null,
+        ranking: E.classificacao.slice(0, 10).map(c => ({ sigla: c.sigla, nome: c.nome, total: c.total, membros: c.membros, apto: c.apto, dentro: c.dentro })) });
+    }
     else if(m.t === 'cla'){                                         /* [cla] criar / convidar / aceitar / recusar / sair / expulsar / ver */
       const t = agora(); if(!J.pers || t - (J.claT || 0) < .3) return; J.claT = t; const k = String(m.k || ''); let erro = '';
       const sis = (Q, txt) => envia(Q, { t: 'chat', n: 'Sistema', m: txt, c: 's' });
@@ -809,7 +842,15 @@ wss.on('connection', ws => {
         else { V.claInv = { id: C.id, ate: t + 20 }; envia(V, { t: 'clareq', de: J.id, nome: J.nome, cla: C.nome + ' [' + C.sigla + ']' }); sis(J, 'Convite de clã enviado para ' + V.nome + '.'); } }
       else if(k === 'aceitar'){ const I = J.claInv; J.claInv = null; if(!I || t > I.ate) erro = 'O convite expirou.'; else { const C = Clas.porId(I.id); erro = Clas.entrar(C, J.pers);
         if(!erro){ Contas.grava(); avisaTag(J); for(const o of membrosOnline(C)){ enviaCla(o); sis(o, J.nome + ' entrou no clã.'); } } } }
-      else if(k === 'recusar'){ J.claInv = null; return; }
+      else if(k === 'recusar'){ J.claInv = null; J.aliInv = null; return; }
+      else if(k === 'aliar'){ const C = Clas.de(J.pers), V = c.jog.get(m.to | 0), D2 = V && V.pers ? Clas.de(V.pers) : null;      /* [siege] convite de alianca: lider -> lider, os dois no mesmo canal (como no L2) */
+        if(!C || C.lider !== J.pers.id) erro = 'Só o líder convida para a aliança.'; else if(!D2 || D2.lider !== V.pers.id) erro = 'Escolha o líder de outro clã.';
+        else { erro = Clas.podeAliar(C, D2); if(!erro){ V.aliInv = { id: C.id, ate: t + 20 }; envia(V, { t: 'clareq', de: J.id, nome: J.nome, cla: C.nome + ' [' + C.sigla + ']', alianca: 1 }); sis(J, 'Convite de aliança enviado para ' + V.nome + '.'); } } }
+      else if(k === 'aceitar_alianca'){ const I = J.aliInv; J.aliInv = null; const meu = Clas.de(J.pers);
+        if(!I || t > I.ate) erro = 'O convite expirou.'; else if(!meu || meu.lider !== J.pers.id) erro = 'Só o líder aceita a aliança.';
+        else { const P2 = Clas.porId(I.id); erro = Clas.aliar(P2, meu); if(!erro) for(const o of membrosOnline(P2).concat(membrosOnline(meu))){ enviaCla(o); sis(o, 'Aliança formada: ' + P2.nome + ' e ' + meu.nome + '.'); } } }
+      else if(k === 'romper'){ const meu = Clas.de(J.pers), outro = meu && (Clas.aliadoDe(meu) || Clas.principalDe(meu)); erro = Clas.romper(J.pers);
+        if(!erro) for(const o of membrosOnline(meu).concat(membrosOnline(outro))){ enviaCla(o); sis(o, 'A aliança foi desfeita.'); } }
       else if(k === 'sair'){ const C = Clas.de(J.pers); erro = Clas.sair(J.pers); if(!erro){ Contas.grava(); avisaTag(J); enviaCla(J); sis(J, 'Você saiu do clã.'); for(const o of membrosOnline(C)){ enviaCla(o); sis(o, J.nome + ' saiu do clã.'); } } }
       else if(k === 'expulsar'){ const C = Clas.de(J.pers), pid = String(m.pid || '').slice(0, 40), alvoJ = jogadoresOnline().find(o => o.pers.id === pid);
         erro = Clas.expulsar(J.pers, pid, id => alvoJ ? alvoJ.pers : Contas.persPorId(id));

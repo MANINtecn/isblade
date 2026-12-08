@@ -122,7 +122,7 @@ function garante(pers){
 }
 
 /* ---- loja (data/loja.json): comprar consumivel, vender equipamento, usar consumivel ---- */
-const MAX_PILHA = 999, pilhaDe = id => (ehTiro(id) || (LJ && LJ.consumiveis[id] && LJ.consumiveis[id].flecha) ? 99999 : MAX_PILHA), precoL2 = b => Math.max(1, Math.round((b.preco || 0) * 1.15));      /* [fase5] preco de compra do L2 = preco do item x 1,15 */
+const MAX_PILHA = 999, pilhaDe = id => (ehTiro(id) || (LJ && LJ.consumiveis[id] && LJ.consumiveis[id].flecha) || (LJ && LJ.consumiveis[id] && LJ.consumiveis[id].siege) ? 99999 : MAX_PILHA), precoL2 = b => Math.max(1, Math.round((b.preco || 0) * 1.15));      /* [fase5] preco de compra do L2 = preco do item x 1,15 */
 function comprar(pers, loja, id, qtd){
   const inv = garante(pers); if(!inv || !LJ) return 'Loja indisponivel.';
   const lista = LJ.lojas[loja]; if(!lista || lista.indexOf(id) < 0) return 'Esse comerciante nao vende isso.';
@@ -148,6 +148,7 @@ function vender(pers, uid){
 function usar(pers, J, id, agora){
   const inv = garante(pers); if(!inv || !LJ) return { erro: 'Indisponivel.' };
   const c = LJ.consumiveis[id]; if(!c) return { erro: 'Item desconhecido.' };
+  if(c.siege) return { erro: c.nome + ': entregue ao Arauto de Dion para inscrever o seu clã na siege.' };      /* [siege] */
   if(c.flecha) return { erro: c.nome + ': vai sozinha com o arco do mesmo grau (1 por tiro).' };      /* [arco 05/12/2026] */
   if(c.ss){      /* [soulshot 05/12/2026] como no L2: usar = ligar/desligar o uso automatico */
     if(inv.auto.indexOf(id) >= 0){ inv.auto = inv.auto.filter(k => k !== id); return { erro: '', id, nome: c.nome, ssAuto: 0 }; }
@@ -309,4 +310,7 @@ function abate(pers, tipo, dif, xpDoAbate, adenaL2, rateItens){
 }
 
 function temEscudo(pers){ const inv = pers && pers.inv; return !!(inv && inv.equip && inv.equip.shield && (inv.items || []).some(i => i.uid === inv.equip.shield)); }      /* [05/12/2026] skills do aCis com weaponsAllowed SHIELD (Shield Slam, Vengeance, Physical Mirror) */
-module.exports = { armaBase, armaTipo, armaduraTipo, temEscudo, nome: id => (baseDe(id) || { name: id }).name, recarrega: carrega, garante, pedido, abate, comprar, vender, usar, encantar, encArma, armazem, tiro, flecha, garanteArm, loja: () => LJ };
+/* [siege 08/12] poe n itens empilhaveis na mochila (devolve quantos couberam) e tira (devolve false se nao tem) */
+function dar(pers, id, n){ const inv = garante(pers); if(!inv || !LJ || !LJ.consumiveis[id] || !(n > 0)) return 0; const tem = inv.consum[id] || 0, cabe = Math.min(pilhaDe(id) - tem, Math.floor(n)); if(cabe > 0) inv.consum[id] = tem + cabe; return Math.max(0, cabe); }
+function tirar(pers, id, n){ const inv = garante(pers); if(!inv || !(n > 0) || (inv.consum[id] || 0) < n) return false; inv.consum[id] -= n; if(!inv.consum[id]) delete inv.consum[id]; return true; }
+module.exports = { dar, tirar, categoria, armaBase, armaTipo, armaduraTipo, temEscudo, nome: id => (baseDe(id) || { name: id }).name, recarrega: carrega, garante, pedido, abate, comprar, vender, usar, encantar, encArma, armazem, tiro, flecha, garanteArm, loja: () => LJ };

@@ -49,7 +49,7 @@ window.DionNpcs = (function(){
      suave girando devagar, cristal lapidado com Optical Lens Flare no topo e poucas luzes subindo. Anima no onBeforeRender (so quando esta na tela).
      Cor por servico: GK azul, loja ouro, ferreiro brasa, armazem esmeralda, mestre lilas. */
   var DUO = { loja: 0xff9a3a };      /* [cor 05/12] dono: 'amarelo e feio, que tal azul com laranjado': loja = coluna azul com circulo, brilho e lens flare laranja */
-  var COR = { gk: 0x5fb8ff, loja: 0x3f9bff, ferreiro: 0xff8a3a, armazem: 0x4fe0a0, mestre: 0xc49bff }, TX = null;
+  var COR = { gk: 0x5fb8ff, loja: 0x3f9bff, ferreiro: 0xff8a3a, armazem: 0x4fe0a0, mestre: 0xc49bff, siege: 0xff3a4a }, TX = null;
   function tela(n, f, m){ var c = document.createElement('canvas'); c.width = n; c.height = m || n; f(c.getContext('2d'), n, m || n); var t = new THREE.CanvasTexture(c); return t; }
   function texturas(){
     if(TX) return TX;
@@ -109,6 +109,13 @@ window.DionNpcs = (function(){
     o.destaque = topo;
   }
   D.DESTAQUE = COR;
+  /* [siege 08/12] NPC colocado em tempo real (Arauto de Dion): mesmo assentamento no chao e destaque dos nativos */
+  D.coloca = function(n){
+    var c = Object.assign({}, n, { y: chaoPerto(n.x, n.z, n.y) }), o = L2Npcs.criarNativo(c); if(!o) return null;
+    o._yL2 = n.y; D.lista.push(o); if(COR[n.papel]) try { marcador(o, n.papel, n.alt || 2.2); } catch(e){ console.warn('[destaque npc]', e); }
+    [1500, 5000].forEach(function(t){ setTimeout(reassenta, t); }); return o;
+  };
+  D.tira = function(o){ var i = D.lista.indexOf(o); if(i >= 0) D.lista.splice(i, 1); L2Npcs.remover(o); };
   D.mestreDe = function(classe){ var n = dados && dados.npcs.filter(function(q){ return q.papel === 'mestre' && (q.classes || []).indexOf(classe) >= 0; })[0]; return n ? { nome: n.nome, titulo: n.titulo, x: n.x + DX, z: n.z } : null; };      /* [troca-no-npc] qual mestre de Dion cuida dessa classe */
   function nasce(){
     if(!pronto()) return; clearInterval(timer); timer = null;

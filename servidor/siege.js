@@ -8,10 +8,11 @@ const fs = require('fs'), path = require('path');
 
 const SEMANA = 7 * 86400e3, MIN = 60e3;
 const AVISOS_ANTES = [1440, 60, 10, 1], AVISOS_FIM = [60, 30, 10, 5, 1];
-const LIM = { minMembros: [1, 35], duracaoMin: [1, 240] };
-const PADRAO = () => ({ dono: null, cfg: { minMembros: 5, duracaoMin: 120 }, agenda: null, andamento: null, historico: [] });
+const LIM = { minMembros: [1, 35], duracaoMin: [1, 240], dropChance: [0, 100], fechaHoras: [0, 160] };
+const ITEM = 'insignia_trono', VAGAS = 5, DROP_CHEFE = { miniChefe: 3, chefeCampo: 5, boss: 10 };
+const PADRAO = () => ({ dono: null, cfg: { minMembros: 5, duracaoMin: 120, dropChance: 2, fechaHoras: 42 }, insc: {}, agenda: null, andamento: null, historico: [] });
 
-let ARQ = null, E = PADRAO(), H = { aviso(){}, portoes(){} }, faltaAntes = null, faltaFimAntes = null;
+let ARQ = null, E = PADRAO(), H = { aviso(){}, portoes(){}, cla(){ return null; } }, faltaAntes = null, faltaFimAntes = null;
 
 function grava(){
   if(!ARQ) return;
@@ -32,13 +33,46 @@ function avancaAgenda(agora){
   if(!E.agenda.semanal){ E.agenda = null; return; }
   while(E.agenda.quando <= agora) E.agenda.quando += SEMANA;
 }
+/* INSCRICAO (SIEGE.md): E.insc[claPrincipal] = { total, quem: { persId: { nome, n } } }. H.cla(id) -> { nome, sigla, membros (cla + aliado) } ou null (cla desfeito / virou aliado) */
+function classificacao(){
+  const l = [];
+  for(const id in E.insc){ const C = H.cla(id); if(C) l.push({ id, nome: C.nome, sigla: C.sigla, membros: C.membros, total: E.insc[id].total, quando: E.insc[id].quando, apto: C.membros >= E.cfg.minMembros }); }
+  l.sort((a, b) => (b.total - a.total) || (a.quando - b.quando));      /* empate: quem chegou antes a esse total */
+  const vagas = VAGAS - (E.dono ? 1 : 0); let usadas = 0;
+  for(const c of l){ c.dentro = c.apto && c.id !== E.dono && usadas < vagas; if(c.dentro) usadas++; }
+  return l;
+}
+/* prazo (dono 08/12): junta de segunda a sexta. As entregas fecham 'fechaHoras' antes da siege agendada (42 h antes de domingo 18h = sexta a meia-noite); 0 = so quando comecar */
+const fechaEm = () => E.agenda ? E.agenda.quando - E.cfg.fechaHoras * 3600e3 : 0;
+const fechado = agora => !!E.andamento || (!!E.agenda && (agora || Date.now()) >= fechaEm());
+function entregar(claId, persId, nome, n, doCla){
+  if(E.andamento) return 'A siege já começou: as inscrições estão fechadas.';
+  if(fechado()) return 'As entregas desta siege fecharam ' + quandoTxt(fechaEm()) + '.';
+  n = Math.floor(+n || 0); if(!claId || n < 1) return 'Nada para entregar.';
+  const r = E.insc[claId] || (E.insc[claId] = { total: 0, quem: {}, quando: 0 }), q = r.quem[persId] || (r.quem[persId] = { nome, n: 0 });
+  r.total += n; r.quando = Date.now(); q.nome = nome; q.n += n; q.cla = doCla || claId;      /* de qual cla veio (principal ou aliado), para o relatorio do lider */ grava(); return '';
+}
+const inscricaoDe = claId => E.insc[claId] || null;
+/* quantas Insignias o mob solta (0 = nada): comum pela chance do painel; mini-chefe e chefes dao um punhado garantido */
+function drop(categoria, sorte){
+  if(!(E.cfg.dropChance > 0)) return 0;
+  if(DROP_CHEFE[categoria]) return DROP_CHEFE[categoria];
+  return (sorte === undefined ? Math.random() : sorte) * 100 < E.cfg.dropChance ? 1 : 0;
+}
+/* no comeco da siege: define quem entra; o que foi entregue e consumido, tambem de quem ficou de fora (decisao do dono) */
+function fechaInscricao(){
+  const l = classificacao(), dentro = l.filter(c => c.dentro).map(c => ({ id: c.id, nome: c.nome, sigla: c.sigla, total: c.total }));
+  E.insc = {};
+  return dentro;
+}
 function inicia(origem, fim, quem){
-  const agora = Date.now();
-  E.andamento = { inicio: agora, fim: fim || agora + E.cfg.duracaoMin * MIN, origem };
+  const agora = Date.now(), clas = fechaInscricao();
+  E.andamento = { inicio: agora, fim: fim || agora + E.cfg.duracaoMin * MIN, origem, clas };
   faltaFimAntes = null; faltaAntes = null;
   H.portoes('fechado');
   anota('siege iniciada (' + origem + '), termina ' + quandoTxt(E.andamento.fim), quem);
-  H.aviso('A SIEGE do castelo de Dion COMEÇOU! Termina ' + quandoTxt(E.andamento.fim) + '.');
+  anota('clas na siege: ' + (clas.map(c => c.sigla + ' (' + c.total + ')').join(', ') || 'nenhum'), quem);
+  H.aviso('A SIEGE do castelo de Dion COMEÇOU! Termina ' + quandoTxt(E.andamento.fim) + '.' + (clas.length ? ' Atacam: ' + clas.map(c => c.nome).join(', ') + '.' : ''));
 }
 function encerra(motivo, quem){
   if(!E.andamento) return;
@@ -60,7 +94,9 @@ function tick(agora){
   const falta = E.agenda.quando - agora;
   if(falta <= 0){
     const fim = E.agenda.quando + E.cfg.duracaoMin * MIN;
-    if(agora < fim) inicia('agenda', fim);                       /* servidor reiniciou no meio: entra com o tempo que sobrou */
+    /* regra do dono: siege marcada sem nenhum cla apto e cancelada (as Insignias entregues continuam valendo); o "Iniciar agora" do admin comeca de qualquer jeito, para teste */
+    if(agora < fim && classificacao().some(c => c.dentro)) inicia('agenda', fim);                       /* servidor reiniciou no meio: entra com o tempo que sobrou */
+    else if(agora < fim){ anota('siege cancelada: nenhum cla inscrito'); H.aviso('A siege do castelo de Dion foi cancelada: nenhum clã se inscreveu.'); }
     else anota('siege de ' + quandoTxt(E.agenda.quando) + ' perdida (servidor desligado)');
     avancaAgenda(agora); grava(); return;
   }
@@ -70,7 +106,7 @@ function tick(agora){
 
 function estado(){
   return { agora: Date.now(), dono: E.dono, cfg: Object.assign({}, E.cfg), agenda: E.agenda && Object.assign({}, E.agenda),
-    andamento: E.andamento && Object.assign({}, E.andamento), historico: E.historico.slice(0, 20) };
+    andamento: E.andamento && Object.assign({}, E.andamento), vagas: VAGAS - (E.dono ? 1 : 0), classificacao: classificacao(), fechaEm: fechaEm(), fechado: fechado(), historico: E.historico.slice(0, 20) };
 }
 /* acao: iniciar | encerrar | agendar {quando (ms), semanal} | cancelar | config {minMembros, duracaoMin}; devolve { ok, erro, estado } */
 function comando(acao, d, quem){
@@ -98,7 +134,7 @@ function comando(acao, d, quem){
     for(const k in LIM){
       if(d[k] === undefined) continue;
       const v = Number(d[k]);
-      if(!Number.isInteger(v) || v < LIM[k][0] || v > LIM[k][1]) return falha(k + ' tem que ser um número inteiro de ' + LIM[k][0] + ' a ' + LIM[k][1] + '.');
+      if(!(k === 'dropChance' ? isFinite(v) : Number.isInteger(v)) || v < LIM[k][0] || v > LIM[k][1]) return falha(k + ' tem que ser um número de ' + LIM[k][0] + ' a ' + LIM[k][1] + '.');
       if(v !== E.cfg[k]) novo[k] = v;
     }
     if(Object.keys(novo).length){ anota('config: ' + Object.keys(novo).map(k => k + ' ' + E.cfg[k] + ' -> ' + novo[k]).join(', '), quem); Object.assign(E.cfg, novo); }
@@ -111,8 +147,8 @@ const avisoEntrada = () => E.andamento ? 'Siege do castelo de Dion em andamento.
 
 function init(dir, hooks, semRelogio){
   ARQ = path.join(dir, 'siege.json'); E = PADRAO(); faltaAntes = faltaFimAntes = null;
-  try { const o = JSON.parse(fs.readFileSync(ARQ, 'utf8')); Object.assign(E, o); E.cfg = Object.assign(PADRAO().cfg, o.cfg); if(!Array.isArray(E.historico)) E.historico = []; } catch(e){}
-  if(hooks) H = Object.assign({ aviso(){}, portoes(){} }, hooks);
+  try { const o = JSON.parse(fs.readFileSync(ARQ, 'utf8')); Object.assign(E, o); E.cfg = Object.assign(PADRAO().cfg, o.cfg); if(!E.insc || typeof E.insc !== 'object') E.insc = {}; if(!Array.isArray(E.historico)) E.historico = []; } catch(e){}
+  if(hooks) H = Object.assign({ aviso(){}, portoes(){}, cla(){ return null; } }, hooks);
   if(!semRelogio) setInterval(() => { try { tick(); } catch(e){ console.error('siege:', e.message); } }, 1000).unref();
 }
-module.exports = { init, tick, estado, comando, avisoEntrada, emAndamento: () => !!E.andamento, dono: () => E.dono };
+module.exports = { ITEM, entregar, inscricaoDe, drop, classificacao, init, tick, estado, comando, avisoEntrada, emAndamento: () => !!E.andamento, dono: () => E.dono };

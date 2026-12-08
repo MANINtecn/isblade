@@ -152,6 +152,8 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--ouro2);outline-
       '<div class="grupo"><h2>Regras</h2>' +
       '<div class="lin"><label class="nome" for="sg-min"><b>Mínimo de membros</b><small>clã + aliado para participar</small></label><input type="number" id="sg-min" min="1" max="35" step="1" value="' + esc(c.minMembros) + '"><span class="est"><span class="tag t-off">ainda sem efeito</span>Vale quando existir a inscrição de clãs. Padrão: 5.</span></div>' +
       '<div class="lin"><label class="nome" for="sg-dur"><b>Duração (minutos)</b><small>L2: 120</small></label><input type="number" id="sg-dur" min="1" max="240" step="1" value="' + esc(c.duracaoMin) + '"><span class="est"><span class="tag t-on">no jogo</span>Vale para a próxima siege que começar.</span></div>' +
+      '<div class="lin"><label class="nome" for="sg-drop"><b>Chance da Insígnia (%)</b><small>em qualquer mob</small></label><input type="number" id="sg-drop" min="0" max="100" step="0.1" value="' + esc(c.dropChance) + '"><span class="est"><span class="tag t-on">no jogo</span>Padrão: 2. Use 100 para testar.</span></div>' +
+      '<div class="lin"><label class="nome" for="sg-fecha"><b>Entregas fecham (horas antes)</b><small>42 = sexta à meia-noite</small></label><input type="number" id="sg-fecha" min="0" max="160" step="1" value="' + esc(c.fechaHoras) + '"><span class="est"><span class="tag t-on">no jogo</span>0 = só quando a siege começar.</span></div>' +
       '<div class="acoes" style="margin-top:14px"><button type="button" class="btn" id="sg-config">Salvar regras</button></div></div>' +
       '<p class="est">Nesta etapa a siege avisa os jogadores, conta o tempo e fecha os portões do castelo. Portões com vida, guardas, trono e inscrição de clãs vêm nas próximas.</p>';
     var liga = function(id, f){ var b = $(id); if(b) b.onclick = f; };
@@ -159,7 +161,7 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--ouro2);outline-
     liga('sg-encerrar', function(){ if(confirm('Encerrar a siege em andamento?')) manda({ acao: 'encerrar' }, 'Siege encerrada.'); });
     liga('sg-cancelar', function(){ if(confirm('Cancelar o agendamento da siege?')) manda({ acao: 'cancelar' }, 'Agendamento cancelado.'); });
     liga('sg-agendar', function(){ var q = new Date($('sg-quando').value).getTime(); if(!q){ msgSiege('Escolha o dia e o horário.', 'erro'); return; } manda({ acao: 'agendar', quando: q, semanal: $('sg-semanal').checked }, 'Agendada.'); });
-    liga('sg-config', function(){ manda({ acao: 'config', minMembros: +$('sg-min').value, duracaoMin: +$('sg-dur').value }, 'Regras salvas.'); });
+    liga('sg-config', function(){ manda({ acao: 'config', minMembros: +$('sg-min').value, duracaoMin: +$('sg-dur').value, dropChance: +$('sg-drop').value, fechaHoras: +$('sg-fecha').value }, 'Regras salvas.'); });
   }
   function manda(corpo, feito){
     msgSiege('Enviando…');

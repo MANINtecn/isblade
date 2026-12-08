@@ -22,10 +22,13 @@ const fs = require('fs'), path = require('path');
 let CTX = null;
 /* [gm] objetos de Dion colocados pelo GM (NPCs e feixe de luz): dados/dion_objetos.json, em coordenadas do MUNDO da cidade */
 const ARQ_OBJ = path.join(process.env.DATA_DIR || path.join(__dirname, 'dados'), 'dion_objetos.json');
-const TIPOS_OBJ = ['npc_clarissa', 'npc_altran', 'npc_mammon', 'npc_wilford', 'npc_galladucci', 'feixe'];
+const TIPOS_OBJ = ['npc_clarissa', 'npc_altran', 'npc_mammon', 'npc_wilford', 'npc_galladucci', 'feixe', 'npc_siege'];
 function lerObj(){ try { const a = JSON.parse(fs.readFileSync(ARQ_OBJ, 'utf8')); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
 function salvaObj(a){ try { fs.mkdirSync(path.dirname(ARQ_OBJ), { recursive: true }); fs.writeFileSync(ARQ_OBJ, JSON.stringify(a, null, 1)); return null; } catch(e){ return e.message; } }
-const objetosDion = () => lerObj();
+/* [siege 08/12] Arauto de Dion (NPC da siege): enquanto o GM nao posicionar o dele, fica no padrao, na praca ao lado da Gatekeeper. So existe um */
+const ARAUTO_PADRAO = { uid: 'siege_padrao', tipo: 'npc_siege', x: 1483.5, y: -30.4, z: -156.5, rot: 0 };
+const arautoDion = () => lerObj().find(o => o.tipo === 'npc_siege') || ARAUTO_PADRAO;
+const objetosDion = () => { const l = lerObj(); return l.some(o => o.tipo === 'npc_siege') ? l : l.concat(ARAUTO_PADRAO); };
 /* [portoes-dion] 23/11/2026: estado dos portoes/portas do castelo (ids 1-9) e da fortaleza (17-28) de Dion = L2ServerObjectID do mapa. Arquivo dados/dion_portoes.json {id: 'fechado'|'aberto'|'destruido'} (so os que nao estao fechados). */
 const ARQ_PORT = path.join(process.env.DATA_DIR || path.join(__dirname, 'dados'), 'dion_portoes.json');
 const GRUPOS_PORT = { castelo: [1, 2, 3, 4, 5, 6, 7, 8, 9], forte: [17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28] }, TODOS_PORT = GRUPOS_PORT.castelo.concat(GRUPOS_PORT.forte), ESTADOS_PORT = ['fechado', 'aberto', 'destruido'];
@@ -786,13 +789,19 @@ function executa(c, J, m){
         const tipo = String(m.tipo || ''); if(TIPOS_OBJ.indexOf(tipo) < 0){ sis(J, 'Objetos: tipo desconhecido (' + tipo + ').'); break; }
         const uid = a.reduce((q, o) => Math.max(q, o.uid | 0), 0) + 1, rot = typeof m.rot === 'number' ? m.rot : (typeof J.f === 'number' ? J.f : 0);
         const px = (typeof m.x === 'number' && typeof m.z === 'number' && Math.hypot(m.x - J.x, m.z - J.z) < 12) ? m.x : J.x, pz = (px === m.x) ? m.z : J.z, py = (px === m.x && typeof m.y === 'number') ? m.y : (typeof J.y === 'number' ? J.y : -45);      /* o GM pode pedir um ponto ate 12 m dele (a frente) */
-        const o = { uid, tipo, x: CTX.r2(px), z: CTX.r2(pz), y: CTX.r2(py), rot: CTX.r2(rot) }; a.push(o);
+        const o = { uid, tipo, x: CTX.r2(px), z: CTX.r2(pz), y: CTX.r2(py), rot: CTX.r2(rot) };
+        if(tipo === 'npc_siege'){      /* [siege] so um Arauto: o novo substitui o anterior (ou o padrao) */
+          const velhos = a.filter(q => q.tipo === 'npc_siege').map(q => q.uid).concat(ARAUTO_PADRAO.uid);
+          for(let i = a.length - 1; i >= 0; i--) if(a[i].tipo === 'npc_siege') a.splice(i, 1);
+          difundeCidade({ t: 'dion_obj_del', uids: velhos });
+        }
+        a.push(o);
         const er = salvaObj(a); difundeCidade({ t: 'dion_obj_add', o });
         sis(J, 'Objetos: ' + tipo + ' #' + uid + ' em (' + o.x + ', ' + o.z + ')' + (er ? ' - ATENCAO: NAO salvou (' + er + ' em ' + ARQ_OBJ + ')' : ' - salvo (' + a.length + ' no arquivo)'));
       } else if(acao === 'obj_remover'){
         const raio = Math.max(1, Math.min(400, +m.raio || 6)), fica = [], vai = [];
         for(const o of a) (Math.hypot(o.x - J.x, o.z - J.z) <= raio ? vai : fica).push(o);
-        if(vai.length){ const er = salvaObj(fica); difundeCidade({ t: 'dion_obj_del', uids: vai.map(o => o.uid) }); if(er) sis(J, 'Objetos: nao salvou (' + er + ')'); }
+        if(vai.length){ const er = salvaObj(fica); difundeCidade({ t: 'dion_obj_del', uids: vai.map(o => o.uid) }); if(er) sis(J, 'Objetos: nao salvou (' + er + ')'); if(vai.some(o => o.tipo === 'npc_siege')) difundeCidade({ t: 'dion_obj_add', o: ARAUTO_PADRAO }); }
         sis(J, 'Objetos: ' + vai.length + ' removido(s) num raio de ' + raio + ' m.');
       } else sis(J, 'Objetos de Dion: ' + a.length + ' | ' + a.slice(0, 10).map(o => '#' + o.uid + ' ' + o.tipo.replace('npc_', '') + ' (' + o.x + ',' + o.z + ')').join(' | ') + ' | arquivo ' + ARQ_OBJ);
       break;
@@ -845,6 +854,7 @@ module.exports = {
   comando,
   executa,
   objetosDion,
+  arautoDion,
   portoesDion,
   defPortoes,
   setLevel,

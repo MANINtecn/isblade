@@ -4,12 +4,16 @@
    Uso: DionObjetos.msg(m) (chamado pelo js/net.js). Coordenadas = mundo da cidade (Dion fica em x ~1500). */
 window.DionObjetos = (function(){
   var D = {}, vivos = {}, fila = [], timer = null, anim = false;
-  function pronto(){ return !!(window.THREE && window.L2Npcs && L2Npcs.tipos && window.colunaCidade && colunaCidade.parent); }
+  function pronto(){ return !!(window.THREE && window.L2Npcs && L2Npcs.tipos && window.colunaCidade && colunaCidade.parent && window.__DION_PRONTO); }
   function cria(o){
     if(vivos[o.uid]) return true;
     if(o.tipo === 'feixe'){
       var m = new THREE.Mesh(colunaCidade.geometry, colunaCidade.material); m.position.set(o.x, o.y, o.z); m.renderOrder = 5; m.name = 'FEIXE_DION'; colunaCidade.parent.add(m);
       vivos[o.uid] = { m: m, tipo: o.tipo }; ligaAnim();
+    } else if(o.tipo === 'npc_siege'){      /* [siege 08/12] Arauto de Dion: o GM posiciona pelo F10 */
+      var a = window.DionNpcs && DionNpcs.coloca ? DionNpcs.coloca({ id: 'siege', nome: 'Arauto de Dion', titulo: 'Siege', papel: 'siege', modelo: 'npc_a_chamberlain_MHuman', alt: 1.78, x: o.x, y: o.y, z: o.z, rot: o.rot || 0,
+        fala: 'O castelo de Dion ainda não tem um senhor digno. Junte as Insígnias do Trono dos monstros e traga-as em nome do seu clã.' }) : null;
+      if(!a) return false; vivos[o.uid] = { npc: a, tipo: o.tipo, siege: 1 };
     } else if(/^npc_/.test(o.tipo)){
       if(window.DionNpcs && DionNpcs.ativo && DionNpcs.substitui[o.tipo.slice(4)]){ vivos[o.uid] = { tipo: o.tipo, oculto: true }; return true; }      /* [dion-nativos 03/12] o nativo de Dion faz o servico (Trisha, Poitan, Holvas/Aldo, Traders) */
       var h = L2Npcs.criar(o.tipo.slice(4), o.x, o.y, o.z, o.rot || 0); if(!h) return false; vivos[o.uid] = { npc: h, tipo: o.tipo };
@@ -19,7 +23,7 @@ window.DionObjetos = (function(){
   function tira(uid){
     var v = vivos[uid]; if(!v) return;
     if(v.m && v.m.parent) v.m.parent.remove(v.m);
-    if(v.npc && window.L2Npcs) L2Npcs.remover(v.npc);
+    if(v.npc && v.siege && window.DionNpcs && DionNpcs.tira) DionNpcs.tira(v.npc); else if(v.npc && window.L2Npcs) L2Npcs.remover(v.npc);
     delete vivos[uid];
   }
   function ligaAnim(){                                  /* o feixe gira so no eixo vertical para ficar de frente para a camera (o desenho original faz isso so na coluna da vila) */
