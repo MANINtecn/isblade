@@ -146,6 +146,10 @@ setInterval(() => { try {
 function claDe(J){ const m = J && J.pers && Clas.de(J.pers), P = m && (Clas.principalDe(m) || m); return P ? P.id : ''; }
 function defensor(J){ const d = Siege.dono(); return !!d && claDe(J) === d; }
 const CASTELO = { x0: 1660, x1: 1820, z0: 370, z1: 660 };      /* area do castelo: durante a siege todo mundo que esta nela fica no canal 1 */
+const RESP_ATACANTE = 10;      /* AttackerRespawn do aCis (10000 ms) */
+const DONO_SPAWN = [[1673.9, 539.5, -2.2], [1686.5, 539.8, -2.2], [1678.1, 544.3, -2.2], [1676.5, 535.4, -2.2]];      /* castles.xml, spawn OWNER do castelo de Dion (20514;160368;-1993 e mais 3) no nosso mapa */
+const noSiege = (c, J) => c.mapa === 'cidade' && c.n === 1 && !!Siege.andamento() && noCastelo(J.x, J.z);
+function ladoSiege(J){ if(!J.pers) return ''; if(defensor(J)) return 'd'; return Siege.podeAtacar(claDe(J)) ? 'a' : ''; }      /* d = clã dono e aliado; a = clãs atacantes (como no L2, os atacantes ficam do mesmo lado contra os defensores) */
 const noCastelo = (x, z) => x > CASTELO.x0 && x < CASTELO.x1 && z > CASTELO.z0 && z < CASTELO.z1;
 const sisSiege = (J, m) => envia(J, { t: 'chat', n: 'Sistema', m, c: 's' });
 function seloCaiu(J, cla, motivo){
@@ -169,7 +173,7 @@ setInterval(() => { try {
 /* estado do trono para quem esta na cidade; e quem esta no castelo em outro canal vai para o 1 */
 setInterval(() => { try {
   const on = !!Siege.andamento(), d = Siege.dono(), D = d && Clas.porId(d), t = agora(), A = Trono.ART;
-  const s = JSON.stringify({ t: 'trono', on: on ? 1 : 0, x: A.x, y: A.y, z: A.z, raio: A.raio, dono: D ? D.nome : '' });
+  const s = JSON.stringify({ t: 'trono', on: on ? 1 : 0, x: A.x, y: A.y, z: A.z, raio: A.raio, area: [CASTELO.x0, CASTELO.x1, CASTELO.z0, CASTELO.z1], dono: D ? D.nome : '' });
   for(const c of canais.cidade) for(const J of c.jog.values()){
     if(J.ws.readyState !== 1) continue;
     if(J.tronoUlt !== s && (on || J.tronoUlt !== undefined)){ J.tronoUlt = s; J.ws.send(s); }
@@ -225,6 +229,7 @@ function podeFerir(c, A, V, t){
     if(A.party && A.party === V.party) return false;
     return true; /* [fakes] bots em modo pvp podem sempre lutar */
   }
+  if(noSiege(c, A) && noSiege(c, V)){ const la = ladoSiege(A), lv = ladoSiege(V); if(la && lv) return la !== lv; }      /* [siege etapa 4b] castelo em siege: defensores x atacantes se ferem sem flag nem karma; mesmo lado, nunca; quem nao participa nao entra na briga */
   if(abertoAqui(c, A) && abertoAqui(c, V) && !emDuelo(A, V, t)){ if(A.party && A.party === V.party) return false; return temKarma(V) || temFlag(V, t) || !!A.pk; }      /* [pk] */
   const d = A.duelo; return !!(d && d.com === V.id && V.duelo && V.duelo.com === A.id && t >= d.inicio && !d.fim);   /* cidade: so no duelo ja comecado */
 }
@@ -831,7 +836,7 @@ wss.on('connection', ws => {
       /* [siege etapa 4] Dion e zona de paz, mas no castelo em siege a vida vem do jogo (senao quem os guardas derrubam segue "vivo" e ate grava o Selo) */
       const naSiege = c.mapa === 'cidade' && !!Siege.andamento() && noCastelo(J.x, J.z);
       if(naSiege) J.hpSiege = true; else if(J.hpSiege && typeof m.h === 'number' && m.h > 0 && !J.morto){ J.hpSiege = false; J.hp = J.pmax; }      /* saiu do castelo de pe: volta a regra da cidade */
-      if((c.mapa === 'masmorra' || abertoAqui(c, J) || J.hpSiege) && typeof m.h === 'number' && !J.morto){ const h = Math.max(0, Math.min(J.pmax, m.h | 0)); if(h <= J.hp || !(t - (J.pvpHitT || 0) < 3)) J.hp = h; }      /* [pk] logo depois de golpe de jogador so aceita vida menor (pacote atrasado nao desfaz o dano) */      /* so para a barra do grupo: na masmorra o combate e do jogo */
+      if((c.mapa === 'masmorra' || abertoAqui(c, J) || J.hpSiege) && typeof m.h === 'number' && !J.morto){ const h = Math.max(0, Math.min(J.pmax, m.h | 0)); if(h <= J.hp || !(t - (J.pvpHitT || 0) < 3)) J.hp = h; if(J.hpSiege && J.hp <= 0 && !J.morto){ J.morto = true; J.tMorte = t; J.mortes = (J.mortes | 0) + 1; difunde(c, { t: 'die', v: J.id, a: 0, nv: J.nome, na: 'guarda' }); } }      /* [siege] caiu nos guardas do castelo: a vida vem do jogo, entao o servidor passa a saber que morreu e controla o reaparecimento */      /* [pk] logo depois de golpe de jogador so aceita vida menor (pacote atrasado nao desfaz o dano) */      /* so para a barra do grupo: na masmorra o combate e do jogo */
       if(typeof m.f === 'number') J.f = m.f; J.a = String(m.a || 'idle').slice(0, 24); J.ts = Math.max(.2, Math.min(5, +m.ts || 1)); J.guarda = !!m.g;
       if(SKILLS[m.w] && m.w !== J.arma && !J.morto){ J.arma = m.w; }
     } else if(m.t === 'atk'){ J.pk = m.pk ? 1 : 0; ataque(c, J, m); }      /* [pk] pk = ataque forcado (Ctrl / botao PK) */
@@ -1107,7 +1112,9 @@ setInterval(() => {
   for(const c of todosCanais()){
     for(const J of c.jog.values()){
       const eP = estadoPk(J, t), kP = J.pers ? J.pers.karma | 0 : 0; if(eP !== J.stPk || kP !== J.kPk){ J.stPk = eP; J.kPk = kP; envia(J, { t: 'pkst', st: eP, karma: kP }); }      /* [pk] meu estado */
-      if(J.morto && !MAPAS[c.mapa].aberto && t - J.tMorte >= RESP_S){ const sp = posSpawn(c, J); J.x = sp.x; J.z = sp.z; J.hp = J.pmax; J.morto = false; J.cargas = 0; J.bL2 = null; J.imune = t + 2; cpCheio(J); difunde(c, { t: 'resp', id: J.id, x: r2(J.x), z: r2(J.z), hp: J.hp }); }
+      const lSg = J.morto && c.mapa === 'cidade' && noSiege(c, J) ? (ladoSiege(J) || 'n') : '';      /* [siege etapa 4c] morreu no castelo durante a siege: atacante volta em 10 s na cidade; defensor volta em 4 s no patio do castelo (restart points do aCis) */
+      if(lSg === 'a' && !J.resAviso){ J.resAviso = true; sisSiege(J, 'Você reaparecerá na cidade em ' + RESP_ATACANTE + ' s.'); }
+      if(J.morto && !MAPAS[c.mapa].aberto && t - J.tMorte >= (lSg === 'a' ? RESP_ATACANTE : RESP_S)){ J.resAviso = false; let sp = posSpawn(c, J), yR; if(lSg === 'd'){ const q = DONO_SPAWN[Math.floor(Math.random() * DONO_SPAWN.length)]; sp = { x: q[0], z: q[1] }; yR = q[2]; } J.x = sp.x; J.z = sp.z; J.hp = J.pmax; J.morto = false; J.cargas = 0; J.bL2 = null; J.imune = t + 2; cpCheio(J); difunde(c, { t: 'resp', id: J.id, x: r2(J.x), z: r2(J.z), y: yR, hp: J.hp }); }
       const d = J.duelo;
       if(d){
         const V = c.jog.get(d.com);

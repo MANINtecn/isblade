@@ -42,6 +42,8 @@ window.TronoUI = (function(){
     if(m.t === 'trono'){ if(!m.on){ est = null; cast = null; tira(); } else { est = m; } liga(); }
     else if(m.t === 'selo'){ cast = m.st === 'conjurando' ? { t0: performance.now(), seg: m.seg } : null; if(m.st === 'feito' && window.banner) try { banner('CASTELO TOMADO', 'Dion pertence ao seu clã', '#ffd166'); } catch(e){} liga(); }
   };
+  /* morreu no castelo durante a siege: o reaparecimento e do servidor (atacante 10 s na cidade, defensor no patio do castelo) */
+  D.morteSiege = function(){ var S = window.S; if(!est || !est.on || !est.area || !S) return false; var a = est.area; return S.px > a[0] && S.px < a[1] && S.pz > a[2] && S.pz < a[3]; };
   D.estado = function(){ return { trono: est, objeto: !!obj, conjurando: !!cast, perto: perto() }; };
   return D;
 })();

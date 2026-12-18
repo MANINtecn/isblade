@@ -428,7 +428,7 @@ export const Net = (function(){
     } else if(m.t === 'die'){
       if(m.v === N.id) ctx.sysMsg(m.na + ' derrotou voce'); else { e = remotos.get(m.v); if(e){ e.morto = true; e.curA = ''; if(e.tag) desenhaTag(e); } ctx.sysMsg(m.na + ' derrotou ' + m.nv); }
     } else if(m.t === 'resp'){
-      if(m.id === N.id){ ctx.meResp(m.x, m.z, m.hp / (m.pm || N.eu.pmax || 100), !!m.keep); }
+      if(m.id === N.id){ ctx.meResp(m.x, m.z, m.hp / (m.pm || N.eu.pmax || 100), !!m.keep, m.y); }
       else { e = remotos.get(m.id); if(e){ e.morto = false; e.hp = m.hp; e.curA = ''; if(!m.keep){ e.x = e.tx = m.x; e.z = e.tz = m.z; } if(e.tag) desenhaTag(e); } }
     } else if(m.t === 'duelreq'){
       pedDuelo = { de: m.de, nome: m.nome, ate: Date.now() + 15000 }; pedido = pedDuelo; ctx.banner('DESAFIO DE DUELO', m.nome + ' desafia voce', '#ffd166'); desenhaPed();
@@ -921,7 +921,7 @@ export const Net = (function(){
   N.attr = function(v){ if(!N.on) return false; send({ t: 'attr', v: v }); return true; };               /* distribuir pontos (servidor valida) */
   N.attrReset = function(){ if(!N.on) return false; send({ t: 'attrreset' }); return true; };         /* reset de pontos, sempre gratis */               /* servidor decide o ganho */
   N.rolou = function(){ if(N.on) send({ t: 'roll' }); };
-  N.controlaMorte = function(){ return N.on && N.mapa === 'pvp'; };           /* no mapa de PvP o reaparecimento e do servidor */
+  N.controlaMorte = function(){ return N.on && (N.mapa === 'pvp' || !!(window.TronoUI && TronoUI.morteSiege())); };           /* no mapa de PvP o reaparecimento e do servidor */
   N.botCmd = function(o){ if(N.on) send(Object.assign({ t: 'bot_cmd' }, o || {})); };
   N.adminCmd = function(o){ if(N.on) send(Object.assign({ t: 'admin_cmd' }, o || {})); };
   N.selo = function(op){ if(N.on) send({ t: 'selo', op: op }); };      /* [siege etapa 4] */

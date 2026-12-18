@@ -820,7 +820,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/marca_alvo.js?v=1"></script>
 <script src="js/levelup_l2.js?v=1"></script>
 <script src="js/dion_objetos.js?v=6"></script>
-<script src="js/trono_ui.js?v=1"></script>
+<script src="js/trono_ui.js?v=2"></script>
 <script src="js/portoes_dion.js?v=1"></script>
 <script src="js/horizonte.js?v=3"></script>
 <script src="js/painel_bots.js?v=7"></script>
@@ -1297,7 +1297,7 @@ window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 
 import { Guardiao } from './js/guardiao.js?v=52';
-import { Net } from './js/net.js?v=83';
+import { Net } from './js/net.js?v=84';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -18791,8 +18791,8 @@ Net.init({
     if(S.php<=0&&!S.pdead){S.pdead=true;S.pdT=0;S.anim=null;S.buf=null;S.guard=false;SFX.play('playerDie');try{Voz.tocar('death');}catch(_){}banner('VOCE CAIU','Reaparece em instantes...','#ff4d6d');if(clipsOn())playClip(vrm,'death',{once:true,speed:.9,fade:.1,hold:99});try{if(document.exitPointerLock)document.exitPointerLock();}catch(_){}}
     renderHud();
   },
-  meResp:function(x,z,ratio,keep){SUP.bL2={};buffsHud();/* [buffs 05/12] morreu = perde os buffs (L2) */
-    S.php=Math.max(1,Math.round(S.pmax*ratio));if(!keep){S.px=x;S.pz=z;if(x>800&&x<2250&&window.MapaVivo&&MapaVivo.on){var _spd=MapaVivo.spawn('dion');if(_spd){S.py=_spd[2];S.vx=0;S.vz=0;}}}/* [dion] reaparece na praca de Dion com a altura certa */S.pdead=false;S.stun=0;S.anim=null;S.rollT=-1;S.guard=false;S.buf=null;flip.rotation.x=0;flip.position.y=1.1;if(vrm&&vrm.drv)vrm.drv.hold=0;renderHud();
+  meResp:function(x,z,ratio,keep,yR){SUP.bL2={};buffsHud();/* [buffs 05/12] morreu = perde os buffs (L2) */
+    S.php=Math.max(1,Math.round(S.pmax*ratio));if(!keep){S.px=x;S.pz=z;MUNDO_ULT=[x,z];/* [siege] teleporte longo: sem isto a trava de mundo devolve o jogador para onde ele morreu */if(x>800&&x<2250&&window.MapaVivo&&MapaVivo.on){var _spd=MapaVivo.spawn('dion');if(_spd){S.py=_spd[2];S.vx=0;S.vz=0;}}}/* [dion] reaparece na praca de Dion com a altura certa */if(typeof yR==='number'){S.py=yR;S.vx=0;S.vz=0;}/* [siege] patio do castelo: altura do restart point */S.pdead=false;S.stun=0;S.anim=null;S.rollT=-1;S.guard=false;S.buf=null;flip.rotation.x=0;flip.position.y=1.1;if(vrm&&vrm.drv)vrm.drv.hold=0;renderHud();
   },
   onEntrou:function(m){if(m.mapa==='pvp'){S.px=m.eu.x;S.pz=m.eu.z;S.face=m.eu.f;S.vx=0;S.vz=0;S.anim=null;S.pdead=false;S.php=S.pmax;renderHud();}}
 });
