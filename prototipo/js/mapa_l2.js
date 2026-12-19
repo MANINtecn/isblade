@@ -67,13 +67,38 @@ window.MapaL2 = (function(){
     return { s: s, dist: Math.round(Math.sqrt(dx * dx + dz * dz)), dir: direcao(dx, dz), ideal: !!best };
   }
 
+  /* ---------------- destino marcado (alfinete) e guia de direcao ---------------- */
+  var pin = null, modoPin = false, guiaG = null;
+  try { var _pj = JSON.parse(localStorage.getItem('isblade.mapa_pin') || 'null'); if(_pj && isFinite(_pj.x) && isFinite(_pj.z)) pin = { x: +_pj.x, z: +_pj.z }; } catch(_){}
+  function poePin(x, z){ pin = { x: x, z: z }; try { localStorage.setItem('isblade.mapa_pin', JSON.stringify(pin)); } catch(_){} sis('Destino marcado no mapa. A seta em volta do seu personagem aponta o caminho.'); }
+  function limpaPin(msg){ if(!pin) return; pin = null; try { localStorage.removeItem('isblade.mapa_pin'); } catch(_){} if(msg) sis('Destino removido.'); }
+  function sis(t){ try { if(window.Chat && Chat.sistema) Chat.sistema(t); } catch(_){} }
+  function distPin(P){ if(!pin || !P) return null; var dx = pin.x - P.x, dz = pin.z - P.z; return { dx: dx, dz: dz, d: Math.sqrt(dx * dx + dz * dz) }; }
+  /* circulo no chao em volta do personagem com uma seta que aponta sempre para o destino (como o guia de missao do L2) */
+  function guia(THREE, scene, S, agora){
+    if(!pin){ if(guiaG) guiaG.visible = false; return; }
+    if(!S || typeof S.px !== 'number' || S.px < 800){ if(guiaG) guiaG.visible = false; return; }
+    var dx = pin.x + 1500 - S.px, dz = pin.z - S.pz, d = Math.sqrt(dx * dx + dz * dz);
+    if(d < 6){ limpaPin(false); sis('Você chegou ao destino marcado.'); if(guiaG) guiaG.visible = false; return; }
+    if(!guiaG){
+      guiaG = new THREE.Group(); guiaG.renderOrder = 998;
+      var mat = new THREE.MeshBasicMaterial({ color: 0xffe9a0, transparent: true, opacity: .8, depthTest: false, depthWrite: false, side: THREE.DoubleSide });
+      var ring = new THREE.Mesh(new THREE.RingGeometry(1.32, 1.4, 64), mat); ring.rotation.x = -Math.PI / 2; ring.renderOrder = 998; guiaG.add(ring);
+      var sh = new THREE.Shape(); sh.moveTo(0, 2.55); sh.lineTo(.62, 1.62); sh.lineTo(.2, 1.7); sh.lineTo(.2, 1.5); sh.lineTo(-.2, 1.5); sh.lineTo(-.2, 1.7); sh.lineTo(-.62, 1.62); sh.closePath();
+      var ar = new THREE.Mesh(new THREE.ShapeGeometry(sh), mat.clone()); ar.material.color.set(0xfff4c8); ar.material.opacity = .95; ar.rotation.x = -Math.PI / 2; ar.renderOrder = 999; guiaG.add(ar);
+      scene.add(guiaG);
+    }
+    guiaG.visible = true; guiaG.position.set(S.px, (S.py || 0) + 0.12, S.pz); guiaG.rotation.y = Math.atan2(-dx, -dz);
+    var pul = 1 + Math.sin(agora / 260) * .04; guiaG.scale.set(pul, 1, pul);
+  }
+
   /* ---------------- janela ---------------- */
   function monta(){
     if(el) return;
     el = document.createElement('div'); el.id = 'mapa-l2'; el.className = 'ui';
     el.innerHTML = '<div class="mp-tb"><b>Mapa — Dion</b><button type="button" class="mp-x" title="Fechar"></button></div>' +
       '<div class="mp-co"><div class="mp-abas"><button type="button" class="ab on" data-a="regiao">Região</button><button type="button" class="ab" data-a="vila">Vila</button><span class="esp"></span>' +
-      '<button type="button" class="zm eu" title="Centralizar em você"></button><button type="button" class="zm out" title="Diminuir"></button><button type="button" class="zm in" title="Ampliar"></button></div>' +
+      '<button type="button" class="zm pin" title="Marcar destino: clique aqui e depois no mapa (botão direito remove)"></button><button type="button" class="zm eu" title="Centralizar em você"></button><button type="button" class="zm out" title="Diminuir"></button><button type="button" class="zm in" title="Ampliar"></button></div>' +
       '<div class="mp-vp"><canvas></canvas><div class="mp-tip"></div></div>' +
       '<div class="mp-leg"></div><div class="mp-info"></div></div>';
     document.body.appendChild(el);
@@ -84,6 +109,9 @@ window.MapaL2 = (function(){
     el.querySelector('.zm.in').addEventListener('click', function(){ zoom(1.35); });
     el.querySelector('.zm.out').addEventListener('click', function(){ zoom(1 / 1.35); });
     el.querySelector('.zm.eu').addEventListener('click', function(){ centraEu(); });
+    var bp = el.querySelector('.zm.pin');
+    bp.addEventListener('click', function(){ modoPin = !modoPin; bp.classList.toggle('on', modoPin); vp.classList.toggle('mira', modoPin); });
+    vp.addEventListener('contextmenu', function(e){ e.preventDefault(); limpaPin(true); });
     // legenda
     var leg = el.querySelector('.mp-leg'), h = '';
     D.faixas.forEach(function(f){ h += '<span><i style="background:' + f.cor + '"></i>' + (f.b >= 99 ? f.a + '+' : f.a + '-' + f.b) + '</span>'; });
@@ -97,7 +125,14 @@ window.MapaL2 = (function(){
       if(arr){ var dx = e.clientX - arr.x, dy = e.clientY - arr.y; if(Math.abs(dx) + Math.abs(dy) > 2) arr.mov = true; var v = view[aba]; v.ix = arr.ix - dx / v.k; v.iy = arr.iy - dy / v.k; tip.style.display = 'none'; return; }
       dica(e);
     });
-    var solta = function(){ arr = null; vp.classList.remove('arr'); };
+    var solta = function(e){
+      if(arr && !arr.mov && modoPin && e && e.type === 'pointerup'){
+        var r = vp.getBoundingClientRect(), v = view[aba], ix = v.ix + (e.clientX - r.left - W / 2) / v.k, iy = v.iy + (e.clientY - r.top - H / 2) / v.k, R = D.regiao, x, z;
+        if(aba === 'vila'){ var u = vilaUn(ix, iy); x = u[0]; z = u[1]; } else { x = R.x0 + ix / R.n * (R.x1 - R.x0); z = R.z0 + iy / R.n * (R.z1 - R.z0); }
+        poePin(x, z); modoPin = false; el.querySelector('.zm.pin').classList.remove('on'); vp.classList.remove('mira');
+      }
+      arr = null; vp.classList.remove('arr');
+    };
     vp.addEventListener('pointerup', solta); vp.addEventListener('pointercancel', solta); vp.addEventListener('pointerleave', function(){ tip.style.display = 'none'; });
     vp.addEventListener('wheel', function(e){ e.preventDefault(); var r = vp.getBoundingClientRect(); zoom(e.deltaY < 0 ? 1.18 : 1 / 1.18, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
     if(window.L2Drag && L2Drag.makeDraggable) L2Drag.makeDraggable(el, { id: 'mapa', storageKey: 'isblade.pos_l2_mapa', width: 568, height: 500, defaultPos: function(){ return { x: Math.max(0, (innerWidth - 568) / 2), y: 50 }; },
@@ -204,6 +239,14 @@ window.MapaL2 = (function(){
         if(q[0] < -40 || q[1] < -10 || q[0] > W + 40 || q[1] > H + 10) return; texto(c, r.t, q[0], q[1] + 1, '#f6ecd0', aba === 'vila' ? 11 : 10);
       });
     }
+    // destino marcado
+    if(pin){
+      var dq = S.apply(null, proj(pin.x, pin.z)), dd = distPin(P);
+      if(dq[0] > -20 && dq[1] > -20 && dq[0] < W + 20 && dq[1] < H + 20){
+        c.save(); c.shadowColor = 'rgba(0,0,0,.85)'; c.shadowBlur = 4; c.drawImage(IMG.pin, dq[0] - 12, dq[1] - 23, 24, 24); c.restore();
+        texto(c, 'Destino' + (dd && P.dentro ? ' · ' + Math.round(dd.d) + ' m' : ''), dq[0], dq[1] + 8, '#fff0b0', 11);
+      }
+    }
     // jogador
     if(P && P.dentro){
       var pq = S.apply(null, proj(P.x, P.z)), px = pq[0], py = pq[1], tt = performance.now() / 1000;
@@ -216,6 +259,7 @@ window.MapaL2 = (function(){
     if(P && P.dentro){
       var h = 'Você: <b>' + Math.round(P.x) + ', ' + Math.round(P.z) + '</b> &nbsp;·&nbsp; nível <b>' + P.nv + '</b>';
       if(rec){ var s = rec.s; h += '<br>' + (rec.ideal ? 'Para o seu nível: ' : 'Próxima área acima do seu nível: ') + '<b>' + esc(s.mob) + '</b> (Nv ' + s.nv + ') — <span class="dir">' + rec.dir + '</span>, ' + rec.dist + ' m'; }
+      var dp = distPin(P); if(dp) h += '<br>Destino marcado: <b>' + Math.round(dp.d) + ' m</b> — <span class="dir">' + direcao(dp.dx, dp.dz) + '</span>';
       info.innerHTML = h;
     } else info.innerHTML = 'Você está fora de Dion (masmorra, arena ou outro mapa): o mapa mostra só a região de Dion.';
     if(aba === 'vila' && P && P.dentro){ var vv = imgVila(P.x, P.z); if(vv[0] < 0 || vv[0] > 640 || vv[1] < 0 || vv[1] > 640) info.innerHTML += '<br>Você está fora da vila: veja a aba Região.'; }
@@ -285,12 +329,17 @@ window.MapaL2 = (function(){
     c.setTransform(1, 0, 0, 1, 0, 0);
     // cone de visao (radar_arrow nativo) e marca do jogador
     var hd = mm.rot ? 0 : P.h;
-        seta(c, R, R, hd, 1.9);
+        if(pin){
+      var qd = distPin(P), ax = qd.dx * u, az = qd.dz * u, ra = ang; var rx = ax * Math.cos(ra) - az * Math.sin(ra), rz = ax * Math.sin(ra) + az * Math.cos(ra), rl = Math.sqrt(rx * rx + rz * rz), lim = R - 14;
+      if(rl > lim){ rx *= lim / rl; rz *= lim / rl; }
+      c.save(); c.shadowColor = 'rgba(0,0,0,.9)'; c.shadowBlur = 3; c.drawImage(IMG.pin, R + rx - 9, R + rz - 17, 18, 18); c.restore();
+    }
+    seta(c, R, R, hd, 1.9);
     c.restore();
     // N do radar (nativo): sobre o aro, na direcao do norte
     var na = ang; c.drawImage(IMG.n, R + Math.sin(na) * (R - 9) - 8, R - Math.cos(na) * (R - 9) - 8, 16, 16);
     return true;
   }
   carrega();
-  return { abre: abre, fecha: fecha, alterna: alterna, radar: radar, pronto: function(){ return pronto; }, recomenda: function(){ return recomenda(eu()); }, _dados: function(){ return D; } };
+  return { guia: guia, abre: abre, fecha: fecha, alterna: alterna, radar: radar, pronto: function(){ return pronto; }, recomenda: function(){ return recomenda(eu()); }, _dados: function(){ return D; } };
 })();

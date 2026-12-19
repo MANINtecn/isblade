@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="css/l2_hud.css?v=46">
 <link rel="stylesheet" href="css/mu_hud.css?v=35">
 <link rel="stylesheet" href="css/hud_l2c.css?v=10">
-<link rel="stylesheet" href="css/mapa_l2.css?v=2">
+<link rel="stylesheet" href="css/mapa_l2.css?v=3">
 <link rel="stylesheet" href="css/hud_clean.css?v=7">
 
 
@@ -814,7 +814,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/status.js?v=37"></script>
 <script src="js/opcoes_l2.js?v=3"></script>
 <script src="js/l2_teleport.js?v=6"></script>
-<script src="js/mapa_l2.js?v=7"></script>
+<script src="js/mapa_l2.js?v=8"></script>
 <script src="js/siege_ui.js?v=2"></script>
 <script src="js/cla_ui.js?v=1"></script>
 <script src="js/l2_npcs.js?v=19"></script>
@@ -16917,6 +16917,7 @@ function frame2(dt,T){
 
 
   pmark.position.set(S.px, (S.py || 0) + 0.06, S.pz);
+  try{if(window.MapaL2&&MapaL2.guia)MapaL2.guia(THREE,scene,S,performance.now());}catch(_){}/* [mapa-l2] guia do destino marcado */
 
 
 
