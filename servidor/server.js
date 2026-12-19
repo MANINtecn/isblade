@@ -788,8 +788,9 @@ const srv = http.createServer((req, res) => {
 const IA_SEGREDO = require('crypto').randomBytes(16).toString('hex');
 const daIA = info => !!info.req && info.req.headers['x-ia'] === IA_SEGREDO && /^(127\.0\.0\.1|::1|::ffff:127\.0\.0\.1)$/.test(info.req.socket.remoteAddress || '');
 const wss = new WebSocketServer({ server: srv, path: '/ws', maxPayload: 16384, verifyClient: info => origemOk(info.origin) || daIA(info) });
-wss.on('connection', ws => {
+wss.on('connection', (ws, req) => {
   let J = null, c = null, msgs = 0;
+  const raIp = String((req && req.socket && req.socket.remoteAddress) || ''), ehLocal = /^(::1|127\.|::ffff:127\.)/.test(raIp), ipCli = String((ehLocal && req.headers['x-forwarded-for']) || raIp).split(',')[0].trim();      /* [19/12] IP real (so confia no proxy local) */
   const lim = setInterval(() => { msgs = 0; }, 1000);
   ws.isAlive = true; ws.on('pong', () => { ws.isAlive = true; });
   ws.on('message', buf => {
@@ -804,12 +805,20 @@ wss.on('connection', ws => {
         conta = Contas.validaToken(m.tk); pers = conta && Array.isArray(conta.pers) ? conta.pers.find(p => p.id === String(m.cid || '')) : null;
         if(!pers){ try { ws.send(JSON.stringify({ t: 'erro', m: conta ? 'Personagem invalido.' : 'Entre na conta.' })); } catch (e) {} return ws.close(); }
         for(const cc of todosCanais()) for(const o of cc.jog.values()) if(o.cid === pers.id){ try { o.ws.send(JSON.stringify({ t: 'erro', m: 'Este personagem entrou em outro lugar.' })); } catch (e) {} o.ws.close(); }      /* um personagem, uma conexao */
+        if(!/^(::1|127\.|::ffff:127\.)/.test(ipCli) && !Admins.ehAdmin(Admins.chaveDaConta(conta))){      /* [19/12] dono: criar conta e livre, mas NAO se abre mais de um jogo por pessoa: outra conta no mesmo IP e recusada (a mesma conta trocando de personagem derruba a sessao antiga) */
+          const mesma = Admins.chaveDaConta(conta);
+          for(const cc of todosCanais()) for(const o of cc.jog.values()){
+            if(o.ipCli !== ipCli || o.isBot) continue;
+            if(o.contaChave === mesma){ try { o.ws.send(JSON.stringify({ t: 'erro', m: 'Voce entrou com outro personagem.' })); } catch (e) {} o.ws.close(); }
+            else { try { ws.send(JSON.stringify({ t: 'erro', m: 'Ja existe outro jogo aberto deste lugar. E permitido um jogo por pessoa.' })); } catch (e) {} return ws.close(); }
+          }
+        }
         m.nome = pers.name; m.raca = pers.charType; m.cls = /magic/.test(pers.charType) ? 'magic' : 'fighter';
       }
       const mapa = MAPAS[m.mapa] ? m.mapa : 'cidade', sid = pers ? pers.id : String(m.sid || ('s' + proxId)).slice(0, 24), mate = colega(mapa, sid); const gJoin = [...grupos.values()].find(x => x.membros.has(sid));
       c = mapa === 'masmorra' ? canalMasmorra(gJoin ? gJoin.id : 0) : (mate && mate.canalRef && mate.canalRef.jog.size < (mapa === 'pvp' ? CAP_PVP : CAP)) ? mate.canalRef : canalLivre(mapa, m.canal | 0);
       if(mapa === 'cidade' && Siege.andamento() && noCastelo(+m.x, +m.z)){ canalLivre(mapa, 1); c = canais.cidade[0]; }      /* [siege etapa 4] castelo em siege = canal 1 */
-      J = { contaChave: Admins.chaveDaConta(conta), id: proxId++, ws, nome: String(m.nome || 'Heroi').slice(0, 16), raca: String(m.raca || 'fighter').slice(0, 20), cls: String(m.cls || 'fighter').slice(0, 12), arma: SKILLS[m.arma] ? m.arma : 'sword',
+      J = { contaChave: Admins.chaveDaConta(conta), ipCli, id: proxId++, ws, nome: String(m.nome || 'Heroi').slice(0, 16), raca: String(m.raca || 'fighter').slice(0, 20), cls: String(m.cls || 'fighter').slice(0, 12), arma: SKILLS[m.arma] ? m.arma : 'sword',
             sid, pers, lv: pers ? pers.level : 1, cid: pers ? pers.id : '', party: 0, canalRef: null, mapa, x: 0, z: 0, f: Math.PI, a: 'idle', ts: 1, guarda: false, pmax: pers && NATIVO ? pmaxMax(pers) : Math.max(50, Math.min(pers ? pmaxMax(pers) : 5000, m.pmax | 0 || 100)), hp: 0, morto: false, tMorte: 0, imune: 0, ultB: 0, cd: {}, abates: 0, mortes: 0, ultSt: agora(), ultChat: 0, team: '', duelo: null, pedidoDe: 0, pedidoT: 0 };
       const sp = posSpawn(c, J); J.x = sp.x; J.z = sp.z; J.f = Math.PI;
       if((mapa === 'cidade' || MAPAS[mapa].aberto) && typeof m.x === 'number' && typeof m.z === 'number' && Math.abs(m.x) < 3000 && Math.abs(m.z) < 3000){ J.x = m.x; J.z = m.z; }      /* na cidade o jogador ja esta no mundo: a posicao inicial e a dele */
