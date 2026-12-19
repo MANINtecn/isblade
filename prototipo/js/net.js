@@ -466,7 +466,8 @@ export const Net = (function(){
     } else if(m.t === 'prec'){ ctx.sysMsg(m.nome + ' recusou o convite de grupo');
     } else if(m.t === 'party'){ var tinha = N.grupo; N.grupo = m; if(m.dg && m.lider !== N.sid) puxar(m.dg.key, m.dg.id, m.dg.canal); if(!tinha) ctx.sysMsg('Você entrou no grupo (' + m.m.length + ' membros)'); renderParty(); renderMenu();
     } else if(m.t === 'partyfim'){ N.grupo = null; ctx.sysMsg(m.m === 'expulso' ? 'Você foi expulso do grupo' : (m.m === 'dissolvido' ? 'O grupo foi desfeito' : 'Você saiu do grupo')); renderParty(); renderMenu();
-    } else if(m.t === 'inv'){ if(ctx.inv) ctx.inv(m); }
+    } else if(m.t === 'inv'){ if(ctx.inv) ctx.inv(m);
+    } else if(m.t === 'gkok'){ if(window.__gkOk) window.__gkOk(m.dest); }
     else if(m.t === 'drop'){ if(ctx.drop) ctx.drop(m); }
     else if(m.t === 'siege'){ if(window.SiegeUI) SiegeUI.msg(m); }
     else if(m.t === 'trono' || m.t === 'selo'){ if(window.TronoUI) TronoUI.msg(m, N); }      /* [siege etapa 4] */

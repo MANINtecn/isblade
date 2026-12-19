@@ -150,7 +150,7 @@ class Jogador {
     } else {
       const A = ABERTO[mapa] || ABERTO.curuma;
       this.x = A.spawn[0] + (Math.random() - .5) * 4; this.z = A.spawn[1] + (Math.random() - .5) * 4;
-      const G = Mobs.grade(mapa), h0 = (SPOTS[Mobs.CFG[mapa].spots] && SPOTS[Mobs.CFG[mapa].spots].spots[0].h) || 0;
+      const G = Mobs.grade(mapa), h0 = (SPOTS[Mobs.CFG[mapa].spots] && SPOTS[Mobs.CFG[mapa].spots].spots[0] && SPOTS[Mobs.CFG[mapa].spots].spots[0].h) || 0;
       this.y = (G && G.chao(this.x, this.z, h0)) || h0; this.fazendo = 'caçando';
     }
     const ws = this.ws = new WebSocket(WSURL, { headers: { 'x-ia': process.env.IA_SEGREDO || '' } });      /* segredo: o servidor que me ligou aceita sem Origin */

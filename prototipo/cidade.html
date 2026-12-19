@@ -812,10 +812,10 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/agua_l2.js?v=1"></script>
 <script src="js/status.js?v=37"></script>
 <script src="js/opcoes_l2.js?v=2"></script>
-<script src="js/l2_teleport.js?v=2"></script>
+<script src="js/l2_teleport.js?v=3"></script>
 <script src="js/siege_ui.js?v=2"></script>
 <script src="js/cla_ui.js?v=1"></script>
-<script src="js/l2_npcs.js?v=18"></script>
+<script src="js/l2_npcs.js?v=19"></script>
 <script src="js/dion_npcs.js?v=12"></script>
 <script src="js/marca_alvo.js?v=1"></script>
 <script src="js/levelup_l2.js?v=1"></script>
@@ -1298,7 +1298,7 @@ window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 
 import { Guardiao } from './js/guardiao.js?v=52';
-import { Net } from './js/net.js?v=84';
+import { Net } from './js/net.js?v=85';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -3992,9 +3992,10 @@ fetch('assets/talking_island/village_data_threejs.json?v=' + Date.now())
 
   .then(function(entities) {
 
-    l2TotalBuildings = entities.length;
-
-    updateL2Loading('Carregando arquitetura da vila: 0/' + l2TotalBuildings + ' prédios...');
+    /* [18/12/2026] dono: a vila antiga de Talking Island pesava e prendia gente. Fora de ?talking=1 nao monta os 112 predios (o mundo e Dion). */
+    if(!/[?&]talking=1/.test(location.search)){ entities = []; l2LoadedBuildings = 1; }
+    l2TotalBuildings = entities.length || 1;
+    updateL2Loading(entities.length ? ('Carregando arquitetura da vila: 0/' + l2TotalBuildings + ' prédios...') : 'Carregando Dion...');
 
 
 
@@ -4686,7 +4687,7 @@ function mundoTick(dt){
   if(window.MapaVivo&&MapaVivo.on)MapaVivo.tick(S.px,S.pz);
   if(window.AguaDion)AguaDion.tick(Math.min(.1,(typeof dt==='number'&&dt>0)?dt:.016));/* [agua-dion] */if(window.PortoesDion)PortoesDion.tick(Math.min(.1,(typeof dt==='number'&&dt>0)?dt:.016));/* [portoes-dion] */
   if(window.Lagos)Lagos.tick(dt);
-  if(r!==MUNDO_REG.aviso&&MUNDO_REG.t>.35&&r!==4){MUNDO_REG.aviso=r;var _id=MapaVivo.porRegiao(r),_C=_id&&MapaVivo.CFG[_id];if(_C){banner(_C.nome.toUpperCase(),'Niveis '+_C.niveis+': os monstros mais fortes ficam longe da entrada','#f5c451');try{Chat.sistema('Você entrou em: '+_C.nome);}catch(_){}}else if(d>100){try{Chat.sistema('Você entrou em: Campo de Talking Island');}catch(_){}}}/* [pagina-unica] o mapa ja esta no mundo: so avisa */
+  if(r!==MUNDO_REG.aviso&&MUNDO_REG.t>.35&&r!==4){MUNDO_REG.aviso=r;var _id=MapaVivo.porRegiao(r),_C=_id&&MapaVivo.CFG[_id];if(_C){banner(_C.nome.toUpperCase(),'Niveis '+_C.niveis+': os monstros mais fortes ficam longe da entrada','#f5c451');try{Chat.sistema('Você entrou em: '+_C.nome);}catch(_){}}else if(d>100){try{Chat.sistema('Você entrou em: Arredores de Dion');}catch(_){}}}/* [pagina-unica] o mapa ja esta no mundo: so avisa */
   if(r===4&&!MUNDO_REG.torre&&MUNDO_REG.t>.35){MUNDO_REG.torre=true;openPortalMenu();}
 }
 /* [pagina-unica] pode ir de (x0,z0) para (x,z)? mapa carregado = parede do walkgrid; terreno = encosta; regiao de mapa ainda carregando = espera na borda */

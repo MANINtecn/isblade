@@ -481,33 +481,33 @@
               <span class="l2-html-sub">&lt;Teleporte Dimensional&gt;</span>
             </div>
             <div class="l2-html-text">
-              Escolha seu destino. A taxa de Adena cobrada é destinada à manutenção do fluxo místico do portal.
+              Escolha seu destino. A taxa é cobrada em Adena; a viagem pela Torre é gratuita.
             </div>
             <div class="l2-html-divider"></div>
             <table class="l2-html-table">
               <tr>
                 <td><a class="l2-html-link" data-dest="dungeon"><span class="l2-html-bullet">◆</span>Torre da Insolência (Masmorra)</a></td>
-                <td class="l2-price">10,000 <span class="l2-price-tag">Adena</span></td>
+                <td class="l2-price">Grátis</td>
               </tr>
               <tr>
                 <td><a class="l2-html-link" data-dest="duel"><span class="l2-html-bullet">◆</span>Salão do Imperador Baium (Duelo)</a></td>
-                <td class="l2-price">15,000 <span class="l2-price-tag">Adena</span></td>
+                <td class="l2-price">Grátis</td>
               </tr>
               <tr>
                 <td><a class="l2-html-link" data-dest="pvp"><span class="l2-html-bullet">◆</span>Arena de Guerra PvP (Livre)</a></td>
-                <td class="l2-price">5,000 <span class="l2-price-tag">Adena</span></td>
+                <td class="l2-price">Grátis</td>
               </tr>
               <tr>
                 <td><a class="l2-html-link" data-dest="cruma"><span class="l2-html-bullet">◆</span>Torre de Cruma (Nv 1-15)</a></td>
-                <td class="l2-price">3,000 <span class="l2-price-tag">Adena</span></td>
+                <td class="l2-price">2,300 <span class="l2-price-tag">Adena</span></td>
               </tr>
               <tr>
-                <td><a class="l2-html-link" data-dest="fortress"><span class="l2-html-bullet">◆</span>Fortaleza (Nv 15-30)</a></td>
-                <td class="l2-price">4,000 <span class="l2-price-tag">Adena</span></td>
+                <td><a class="l2-html-link" data-dest="fortress"><span class="l2-html-bullet">◆</span>Fortaleza da Resistência (Nv 15-30)</a></td>
+                <td class="l2-price">1,700 <span class="l2-price-tag">Adena</span></td>
               </tr>
               <tr>
                 <td><a class="l2-html-link" data-dest="pantano"><span class="l2-html-bullet">◆</span>Pântano Flamejante (Nv 30-45)</a></td>
-                <td class="l2-price">6,000 <span class="l2-price-tag">Adena</span></td>
+                <td class="l2-price">6,800 <span class="l2-price-tag">Adena</span></td>
               </tr>
             </table>
           `;
@@ -520,6 +520,13 @@
               playSound('metalClick.ogg');
               var dest = l.getAttribute('data-dest');
               closeDialog();
+              /* [18/12] o servidor cobra a taxa (teleports.xml do aCis) e responde gkok; sem servidor (offline) vai direto */
+              if(window.Net && Net.on && Net.loja){ Net.loja('gk', { dest: dest }); return; }
+              window.__gkOk(dest);
+            });
+          });
+          window.__gkOk = function(dest){
+            {
               if(dest === 'dungeon'){
                 if(window.openPortalMenu){ window.openPortalMenu(); }
                 else if(window.L2Teleport){ window.L2Teleport.teleportTo('Torre da Insolência (Masmorra)', 'arena.html?mode=dungeon&go=normal'); }
@@ -537,8 +544,8 @@
               } else if(dest === 'pantano'){
                 if(window.irArea) window.irArea('pantano');
               }
-            });
-          });
+            }
+          };
         }
       },
       {

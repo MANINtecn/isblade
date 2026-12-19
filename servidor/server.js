@@ -109,7 +109,7 @@ function posSpawn(c, J){
     const a = Math.random() * 6.283, r = Math.sqrt(Math.random()) * 9.5;
     return { x: r2(Math.sin(a) * r), z: r2(Math.cos(a) * r) };
   }
-  const s = MAPAS.cidade.spawn, a = Math.random() * 6.283, r = Math.random() * s.r; return { x: s.x + Math.sin(a) * r, z: s.z + Math.cos(a) * r };
+  const s = (MAPAS[c.mapa] && MAPAS[c.mapa].spawn) || MAPAS.cidade.spawn, a = Math.random() * 6.283, r = Math.random() * s.r; return { x: s.x + Math.sin(a) * r, z: s.z + Math.cos(a) * r };      /* [18/12] masmorra nascia na praca de Dion (spawn da cidade): mobs/Baium nao viam o jogador */
 }
 /* [anuncio] aviso do servidor (manutencao, eventos): o dono edita <DATA_DIR>/anuncio.txt na VPS (uma linha; vazio = sem aviso).
    Ao mudar, todos os conectados recebem na hora; quem entra depois recebe ao conectar. Confere o arquivo a cada 10 s. */
@@ -146,7 +146,8 @@ setInterval(() => { try {
 function claDe(J){ const m = J && J.pers && Clas.de(J.pers), P = m && (Clas.principalDe(m) || m); return P ? P.id : ''; }
 function defensor(J){ const d = Siege.dono(); return !!d && claDe(J) === d; }
 const CASTELO = { x0: 1660, x1: 1820, z0: 370, z1: 660 };      /* area do castelo: durante a siege todo mundo que esta nela fica no canal 1 */
-const RESP_ATACANTE = 10;      /* AttackerRespawn do aCis (10000 ms) */
+const RESP_ATACANTE = 10;
+const GK_PRECO = { cruma: 2300, fortress: 1700, pantano: 6800, dungeon: 0, duel: 0, pvp: 0 };      /* Cruma Tower 2300 e Fortress of Resistance 1700 (teleports.xml, Gatekeeper de Dion); Blazing Swamp 6800 (idem, Goddard); modos da Torre gratis */      /* AttackerRespawn do aCis (10000 ms) */
 const DONO_SPAWN = [[1673.9, 539.5, -2.2], [1686.5, 539.8, -2.2], [1678.1, 544.3, -2.2], [1676.5, 535.4, -2.2]];      /* castles.xml, spawn OWNER do castelo de Dion (20514;160368;-1993 e mais 3) no nosso mapa */
 const noSiege = (c, J) => c.mapa === 'cidade' && c.n === 1 && !!Siege.andamento() && noCastelo(J.x, J.z);
 function ladoSiege(J){ if(!J.pers) return ''; if(defensor(J)) return 'd'; return Siege.podeAtacar(claDe(J)) ? 'a' : ''; }      /* d = clã dono e aliado; a = clãs atacantes (como no L2, os atacantes ficam do mesmo lado contra os defensores) */
@@ -853,15 +854,21 @@ wss.on('connection', ws => {
       envia(J, { t: 'inv', inv: J.pers.inv, erro: erro || undefined }); envia(J, { t: 'arm', arm: Inv.garanteArm(conta) });
     }
     else if(m.t === 'loja'){                                         /* comprar consumivel / vender equipamento (data/loja.json) */
-      const t = agora(); if(t - (J.lojaT || 0) < .15 || !J.pers) return; J.lojaT = t; let erro = '', aviso = '';
+      const t = agora(); if(t - (J.lojaT || 0) < .15 || !J.pers) return; J.lojaT = t; let erro = '', aviso = '', gkOk = '';
       if(m.k === 'comprar'){ const id = String(m.id || '').slice(0, 32), q = m.qtd | 0; erro = Inv.comprar(J.pers, String(m.loja || '').slice(0, 32), id, q); if(!erro) aviso = Inv.loja().consumiveis[id] ? 'Você comprou ' + q + 'x ' + Inv.loja().consumiveis[id].nome + '.' : 'Você comprou ' + Inv.nome(id) + '.'; }
       else if(m.k === 'encantar'){                                   /* ferreiro Altran */
         const r = Inv.encantar(J.pers, String(m.uid || '').slice(0, 64)); erro = r.erro;
         if(!erro){ aviso = r.ok ? 'Encantamento bem-sucedido: ' + r.nome + ' +' + r.nivel + '.' : 'O encantamento falhou e ' + r.nome + ' +' + r.nivel + ' se quebrou.'; Contas.grava(); envia(J, { t: 'enc', ok: r.ok ? 1 : 0, nivel: r.nivel, nome: r.nome, slot: r.slot }); avisaEnc(c, J); }
       }
       else if(m.k === 'vender'){ const r = Inv.vender(J.pers, String(m.uid || '').slice(0, 64)); erro = r.erro; if(!erro) aviso = 'Item vendido por ' + r.valor + ' Adena.'; }
+      else if(m.k === 'gk'){                                         /* Gatekeeper: cobra a taxa em Adena (precos do teleports.xml do aCis; os modos da Torre sao gratis) */
+        const dst = String(m.dest || '').slice(0, 16), preco = GK_PRECO[dst];
+        if(preco === undefined) erro = 'Destino desconhecido.';
+        else if(J.pers.inv.adena < preco) erro = 'Adena insuficiente (precisa de ' + preco + ').';
+        else { J.pers.inv.adena -= preco; gkOk = dst; if(preco) aviso = 'Você pagou ' + preco + ' Adena ao Gatekeeper.'; }
+      }
       else erro = 'Pedido desconhecido.';
-      if(!erro) Contas.grava(); envia(J, { t: 'inv', inv: J.pers.inv, erro: erro || undefined, aviso: aviso || undefined });
+      if(!erro) Contas.grava(); envia(J, { t: 'inv', inv: J.pers.inv, erro: erro || undefined, aviso: aviso || undefined }); if(gkOk) envia(J, { t: 'gkok', dest: gkOk });
     }
     else if(m.t === 'usar'){                                         /* consumivel: o servidor gasta, confere a recarga e devolve o efeito */
       if(!J.pers) return; const r = Inv.usar(J.pers, J, String(m.id || '').slice(0, 24), agora());

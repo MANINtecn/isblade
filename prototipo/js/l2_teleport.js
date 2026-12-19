@@ -9,13 +9,13 @@
   'use strict';
 
   var TIPS = [
-    "Dica: Bloquear com o Escudo [Espaço] reduz até 80% do dano de ataques frontais.",
-    "Dica: Acertar golpes recupera Estamina (+4 no ataque básico, +6 nas skills).",
-    "Dica: Chefes com a barra de guarda quebrada ficam atordoados e vulneráveis a combos aéreos (+40% dano).",
-    "Dica: No celular, o Soft-Lock busca automaticamente o inimigo mais próximo em cone frontal ao atacar.",
+    "Dica: Segure o botão de guarda para bloquear; com estamina o bloqueio é forte, sem ela é fraco.",
+    "Dica: A esquiva perfeita, no instante do golpe do inimigo, devolve parte da estamina.",
+    "Dica: Acertando o chefe até quebrar a barra de guarda dele, ele cambaleia e fica vulnerável por alguns segundos.",
+    "Dica: No celular, jogue com o aparelho deitado e arraste o dedo no lado esquerdo da tela para andar.",
     "Dica: Armas encantadas acima de +3 adquirem brilho mágico e dano extra, mas podem se quebrar em cristais!",
-    "Lore: A Gatekeeper Clarissa manipula as correntes arcanas de Talking Island com as bênçãos de Einhasad.",
-    "Lore: O Ferreiro Altran domina as antigas técnicas anãs de forja e têmpera de aço de Aden.",
+    "Lore: As Gatekeepers de Dion abrem a porta do espaço e do tempo para quem não tem tempo de ir a pé.",
+    "Lore: Os ferreiros de Dion forjam e reparam armas e armaduras para os aventureiros.",
     "Lore: O misterioso Mammon só aceita negociar com aqueles que possuem as lendárias Ancient Adena."
   ];
 
