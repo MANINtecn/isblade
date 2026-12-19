@@ -476,7 +476,7 @@ var RACE_DATA = {
     name: 'Humano Guerreiro (M)',
     title: 'Human Fighter Male',
     deity: 'Aden &middot; Força Inabalável',
-    model: 'assets/personagens/human_fighter_nograde.glb?v=2',
+    model: 'assets/personagens/human_fighter_nograde.glb?v=3',
     imperialModel: 'assets/personagens/human_fighter_imperial.glb?v=2',
     stats: { str: 40, dex: 30, con: 43, int: 21, wit: 11, men: 25 },
     lore: '"Os Guerreiros Humanos possuem extraordinária força física e equilíbrio inabalável. Dominam montantes de duas mãos e escudos colossais, liderando as frentes de batalha de Aden."',
@@ -906,25 +906,7 @@ function attachWeapon(){
   }
   shieldObj = null;
 
-  if(currentClasse === 'mago' || currentClasse === 'clerico' || /^(elemental|spellsinger|spellhowler|bishop|l2mystic)$/.test(currentClasse) || currentWeapon === 'staff'){
-    // Mago e Clérigo: Cajado nativo oficial do L2 (cedar_staff.glb) na mão direita, mão esquerda 100% vazia (sem livro)
-    if(wpBone){
-      weaponObj = attachL2Item(wpBone, null, 'assets/personagens/cedar_staff.glb');
-    }
-  } else if(currentClasse === 'guardiao' || currentWeapon === 'shield' || currentWeapon === 'swordshield'){
-    // Guardião: Espada de 1 mão (gladius.glb) na direita e Escudo (round_shield.glb) no braço esquerdo
-    if(wpBone){
-      weaponObj = attachL2Item(wpBone, null, 'assets/personagens/gladius.glb');
-    }
-    if(shdBone){
-      shieldObj = attachL2Item(shdBone, null, 'assets/personagens/round_shield.glb');
-    }
-  } else {
-    // Guerreiro: Espada de duas mãos nativa (twohanded_sword.glb)
-    if(wpBone){
-      weaponObj = attachL2Item(wpBone, null, 'assets/personagens/twohanded_sword.glb');
-    }
-  }
+  /* [19/12/2026] dono: no L2 nativo a criacao NAO mostra arma nem escudo (o personagem aparece de maos vazias): nada e anexado aqui. */
 }
 
 var currentAction = null;
@@ -933,15 +915,15 @@ window.playAction = function(name){
   var targetName = name;
 
   if(name === 'idle'){
-    targetName = (currentWeapon === 'none') ? 'idle_hand' : (is1H ? 'idle_1hs' : 'idle');
+    targetName = 'idle_hand';
   } else if(name === 'guard'){
     targetName = is1H ? 'guard_1hs' : 'guard';
   } else if(name === 'run'){
-    targetName = (currentWeapon === 'none') ? 'run_hand' : 'run';
+    targetName = 'run_hand';
   } else if(name === 'walk'){
-    targetName = (currentWeapon === 'none') ? 'walk_hand' : 'walk';
+    targetName = 'walk_hand';
   } else if(name === 'slash1' || name === 'slash2' || name === 'slash4'){
-    if(currentWeapon === 'none' || currentClasse === 'mago' || currentClasse === 'clerico' || /^(elemental|spellsinger|spellhowler|bishop|l2mystic)$/.test(currentClasse)) targetName = 'punch';
+    if(true || currentClasse === 'mago' || currentClasse === 'clerico' || /^(elemental|spellsinger|spellhowler|bishop|l2mystic)$/.test(currentClasse)) targetName = 'punch';
   }
 
   if(!mixer || !clips) return;
