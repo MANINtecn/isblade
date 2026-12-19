@@ -69,6 +69,19 @@ for (cx, cy), lst in capas.items():
     for h, nw in lst[1:] if (cx % 2 == 0 and cy % 2 == 0) else lst:
         d = extras.setdefault((I, J), [])
         if all(abs(h - q[0]) >= 25 for q in d): d.append((h, nw))
+# [ponte do castelo 18/12/2026] dono: parede invisivel na entrada da ponte (x 1740-1752, z 374 e 387). A celula de camada unica do tabuleiro (-41) herdava, na aresta, a bandeira da camada MAIS BAIXA
+# da vizinha (o fundo do fosso, com N/S fechado) e a aresta ficava bloqueada, embora a vizinha TENHA uma camada de tabuleiro na mesma altura e aberta. Agora a aresta abre se alguma camada da
+# vizinha, a menos de 25 uu da altura da celula, aceita a entrada (aCis: pode sair se a camada de la deixa entrar). Tolerancia larga so para celulas de camada unica; celula com andares exige altura praticamente igual (6 uu).
+_ab = 0
+for (_I, _J) in np.argwhere(bloq_n):
+    if _J == 0 or (_I, _J - 1) not in extras or not Nf[_I, :, _J, 0].any(): continue
+    _tol = 6 if (_I, _J) in extras else 80
+    if any(abs(h_ - int(h0[_I, _J])) < _tol and (nw_ & 4) for h_, nw_ in extras[(_I, _J - 1)]): BZ[_I, N - 1 - _J] = False; _ab += 1
+for (_I, _J) in np.argwhere(bloq_x):
+    if _I >= N - 1 or (_I + 1, _J) not in extras or not Ef[_I, 1, _J, :].any(): continue
+    _tol = 6 if (_I, _J) in extras else 80
+    if any(abs(h_ - int(h0[_I, _J])) < _tol and (nw_ & 2) for h_, nw_ in extras[(_I + 1, _J)]): BX[_I, N - 1 - _J] = False; _ab += 1
+print('arestas de ponte/camada abertas:', _ab)
 # alturas base de celulas multicamada: a mais baixa; extras acima dela
 def y_jogo(h_uu): return (h_uu - GEO_UU - OZ) / 50.0 * K      # geodata - GEO_UU: encosta nas malhas (ver escala.py)
 counts = np.ones((N, N), np.int32)                            # [I, iz]

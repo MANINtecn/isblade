@@ -34,7 +34,7 @@
   var alvoAtualObj = null;
 
   var DESTINOS = {
-    cidade: { nome: 'Talking Island (Cidade)', x: 0, z: 6 },
+    cidade: { nome: 'Dion (Cidade)', x: 0, z: 6 },        /* x,z so valem na vila antiga (?talking=1); em Dion vale cidadePos() */
     arena: { nome: 'Arena PvP (Coliseu)', x: -28.4, z: -53.85 },
     curuma: { nome: 'Torre de Cruma', x: -53.7, z: -42.7 },
     fortress: { nome: 'Fortaleza', x: -51.0, z: 51.5 },
@@ -436,7 +436,7 @@
         <div class="pa-section">
           <div class="pa-sec-title">🌀 Teleporte Rápido</div>
           <div class="pa-grid-btns">
-            <button class="pa-btn" data-tp="cidade">Talking Island</button>
+            <button class="pa-btn" data-tp="cidade">Dion (praça)</button>
             <button class="pa-btn" data-tp="arena">Arena PvP</button>
             <button class="pa-btn" data-tp="curuma">Torre Cruma</button>
             <button class="pa-btn" data-tp="fortress">Fortaleza</button>
@@ -927,6 +927,17 @@
       return;
     }
 
+    /* [18/12/2026] dono: o botao "Talking Island" levava para a vila antiga (0, 6). O mundo agora e Dion: Cidade = praca de Dion e as areas vao ao ponto de nascer do proprio mapa (MapaVivo);
+       sem o mapa carregado, recarrega a cidade ja nele (?local=). Sem esse caminho (cidade antiga, ?talking=1) fica o ponto antigo. */
+    var _mv = null;
+    try { if(window.MapaVivo && MapaVivo.on && !/[?&]talking=1/.test(location.search)) _mv = MapaVivo.spawn(dKey === 'cidade' ? 'dion' : dKey); } catch(_){}
+    if(!_mv && !/[?&]talking=1/.test(location.search) && window.MapaVivo && MapaVivo.on && dKey !== 'cidade'){ var _r = 'cidade.html?local=' + dKey; if(window.L2Teleport && L2Teleport.teleportTo){ L2Teleport.teleportTo(dest.nome, _r); } else { window.location.href = _r; } return; }
+    if(_mv && typeof S !== 'undefined' && window.L2Teleport && L2Teleport.warpLocal){
+      L2Teleport.warpLocal(dKey === 'cidade' ? 'Dion' : dest.nome, function(){
+        S.px = _mv[0]; S.pz = _mv[1]; S.py = _mv[2]; S.vx = 0; S.vz = 0; window.MUNDO_ULT = [S.px, S.pz];
+      });
+      return;
+    }
     if(window.L2Teleport && L2Teleport.warpLocal && typeof S !== 'undefined'){
       L2Teleport.warpLocal(dest.nome, function(){
         S.px = dest.x; S.pz = dest.z;
