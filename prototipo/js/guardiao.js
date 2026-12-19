@@ -145,7 +145,7 @@ export const Guardiao = (function(){
   var natTodos = null;
   function nativosL2(THREE){                                           /* os 114 clipes nativos do L2 (Humano M); um download so, dividido com anexarNativos */
     var loader = window.L2Cache ? window.L2Cache.loader() : (window._l2GltfLoader = window._l2GltfLoader || new THREE.GLTFLoader());
-    return natTodos || (natTodos = new Promise(function(ok){ loader.load('assets/personagens/human_fighter_nograde.glb?v=2', function(g){ ok(g.animations || []); }, undefined, function(){ ok([]); }); }));
+    return natTodos || (natTodos = new Promise(function(ok){ loader.load('assets/personagens/human_fighter_nograde.glb?v=4', function(g){ ok(g.animations || []); }, undefined, function(){ ok([]); }); }));
   }
   var wCache = {};
   G.anexarGuerreiro = function(rig, THREE){

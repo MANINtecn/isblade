@@ -7,10 +7,10 @@ export const Net = (function(){
   var tEnv = 0, tVis = 0, tHud = 0, reconectar = 0, desligado = false, pedido = null, hudEl = null, MAXV = 30, jaAvisou = false;
   var HERO = {
     human_fighter: 'human_fighter.glb?v=7', fighter: 'human_fighter.glb?v=7', starter: 'human_fighter.glb?v=7',
-    human_m: 'human_fighter_nograde.glb?v=2', human_f: 'human_fighter_female_nograde.glb?v=2',
+    human_m: 'human_fighter_nograde.glb?v=4', human_f: 'human_fighter_female_nograde.glb?v=2',
     imperial: 'human_fighter_imperial.glb?v=7', human_fighter_imperial: 'human_fighter_imperial.glb?v=7',
-    human_fighter_brigandine: 'human_fighter_brigandine.glb?v=2', human_fighter_fullplate: 'human_fighter_fullplate.glb?v=2',
-    human_fighter_doom: 'human_fighter_doom.glb?v=2', human_fighter_nograde: 'human_fighter_nograde.glb?v=2',
+    human_fighter_brigandine: 'human_fighter_brigandine.glb?v=4', human_fighter_fullplate: 'human_fighter_fullplate.glb?v=4',
+    human_fighter_doom: 'human_fighter_doom.glb?v=4', human_fighter_nograde: 'human_fighter_nograde.glb?v=4',
     human_fighter_female: 'human_fighter_female.glb?v=7', human_fighter_female_nograde: 'human_fighter_female_nograde.glb?v=2',
     elf_f: 'elf_f_nograde.glb?v=2', elf_f_nograde: 'elf_f_nograde.glb?v=2', elf_f_brigandine: 'elf_f_brigandine.glb?v=2',
     elf_f_fullplate: 'elf_f_fullplate.glb?v=2', elf_f_doom: 'elf_f_doom.glb?v=2', elf_f_tallum: 'elf_f_tallum.glb?v=2',

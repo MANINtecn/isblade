@@ -658,6 +658,75 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--l2-bg); 
   .slot-action-btn.del { border-color:rgba(239,68,68,.45); }
 }
 /* <<< CLAUDE [lobby-limpo] */
+/* >>> CLAUDE [lobby-nativo] 19/12/2026 - lobby como o nativo do L2 Interlude no tema carmesim: cena so com o personagem selecionado, lista de 7 vagas a direita, janelinha nome/classe/nivel e botoes nativos embaixo */
+.ui-layer { display:block; padding:0; }
+.lb-win {
+  position:absolute; pointer-events:auto;
+  background:rgba(8,8,10,.94);
+  border-style:solid; border-width:12px;
+  border-image:var(--lb-menu, none) 14 fill stretch;
+  box-shadow:0 10px 30px rgba(0,0,0,.7);
+}
+.lb-list { right:28px; top:50%; transform:translateY(-62%); width:262px; padding:4px 2px; }
+.lb-slots { display:flex; flex-direction:column; gap:5px; }
+.lb-slot {
+  position:relative; height:50px; padding:6px 12px 6px 14px; cursor:pointer;
+  display:grid; grid-template-columns:1fr auto; grid-template-rows:1fr 1fr; align-items:center; column-gap:8px;
+  border-style:solid; border-width:10px;
+  border-image:var(--lb-btn, none) 12 fill stretch;
+  filter:brightness(.82); transition:filter .12s;
+}
+.lb-slot:hover { filter:brightness(1.1); }
+.lb-slot.active { filter:brightness(1.35) drop-shadow(0 0 5px rgba(190,28,42,.75)); }
+.lb-slot-name { grid-column:1; grid-row:1; font-size:12px; font-weight:bold; color:#e8e0d0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-shadow:0 1px 1px #000; align-self:end; }
+.lb-slot-sub  { grid-column:1; grid-row:2; font-size:10px; color:#9d958a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; align-self:start; }
+.lb-slot-lv   { grid-column:2; grid-row:1 / span 2; font-size:11px; font-weight:bold; color:#d3b3a6; text-shadow:0 1px 1px #000; }
+.lb-slot.active .lb-slot-name { color:#fff; }
+.lb-slot.empty { filter:brightness(.55); }
+.lb-slot.empty:hover { filter:brightness(.8); }
+.lb-slot.empty .lb-slot-name { grid-row:1 / span 2; align-self:center; color:#8a8378; font-weight:normal; }
+
+.lb-info { left:28px; bottom:26px; width:250px; padding:6px 8px; }
+.lb-info-name { font-size:16px; font-weight:bold; color:#fff; text-shadow:0 1px 2px #000; padding:2px 4px 6px; border-bottom:1px solid rgba(160,160,170,.25); margin-bottom:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.lb-info-row { display:flex; justify-content:space-between; gap:10px; font-size:11px; padding:2px 4px; }
+.lb-info-k { color:#9d958a; }
+.lb-info-v { color:#e8e0d0; font-weight:bold; text-align:right; }
+
+.lb-buttons { position:absolute; right:28px; bottom:26px; width:262px; pointer-events:auto; display:flex; flex-direction:column; gap:6px; }
+.lb-btn-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.lb-btn {
+  display:flex; align-items:center; justify-content:center; height:36px; cursor:pointer; text-decoration:none;
+  font-family:'Tahoma',Arial,sans-serif; font-size:12px; font-weight:bold; color:#d8d0c2; text-shadow:0 1px 1px #000;
+  background:transparent; border-style:solid; border-width:10px; border-image:var(--lb-btn, none) 12 fill stretch;
+  filter:brightness(.9); transition:filter .12s; padding:0;
+}
+.lb-btn:hover { filter:brightness(1.3); color:#fff; }
+.lb-btn:active { filter:brightness(.7); transform:translateY(1px); }
+.lb-danger { color:#e0a8a8; }
+.lb-start { height:48px; font-size:15px; letter-spacing:.08em; color:#fff; filter:brightness(1.1) drop-shadow(0 0 6px rgba(190,28,42,.55)); }
+
+/* modais e botoes comuns no carmesim */
+.modal-box { border-image:var(--lb-menu, none) 14 fill stretch; border-width:12px; }
+.modal-title { font-family:'Tahoma',Arial,sans-serif; font-size:14px; color:#e8e0d0; text-shadow:0 1px 2px #000; letter-spacing:.04em; }
+.modal-name { color:#fff; }
+.l2-btn, .btn-secondary { background:url('assets/ui/ikarustm/Btn1_normal.png') no-repeat center / 100% 100%; }
+.l2-btn:hover, .btn-secondary:hover { background-image:url('assets/ui/ikarustm/btn1_normal_over.png'); }
+.l2-btn:active, .btn-secondary:active { background-image:url('assets/ui/ikarustm/Btn1_normalOn.png'); }
+
+@media (max-height:520px) and (orientation:landscape) {
+  .lb-list { right:calc(10px + env(safe-area-inset-right)); top:8px; transform:none; width:210px; padding:0; }
+  .lb-slot { height:34px; padding:2px 8px; border-width:8px; }
+  .lb-slot-sub { display:none; }
+  .lb-slot-name { grid-row:1 / span 2; align-self:center; font-size:11px; }
+  .lb-info { left:calc(10px + env(safe-area-inset-left)); bottom:8px; width:180px; }
+  .lb-buttons { right:calc(10px + env(safe-area-inset-right)); bottom:8px; width:210px; gap:4px; }
+  .lb-btn { height:30px; font-size:11px; border-width:8px; }
+  .lb-start { height:36px; font-size:13px; }
+}
+.modal-actions .l2-btn, .modal-actions .l2-btn:hover, .modal-actions .l2-btn:active { background:transparent; border:10px solid; border-image:var(--lb-btn, none) 12 fill stretch; height:36px; min-width:96px; padding:0; filter:brightness(.9); }
+.modal-actions .l2-btn:hover { filter:brightness(1.3); }
+.modal-actions .l2-btn:active { filter:brightness(.7); }
+/* <<< CLAUDE [lobby-nativo] */
 </style>
   <!-- >>> CLAUDE [pwa] 2026-10-28 -->
   <link rel="manifest" href="manifest.json">
@@ -678,14 +747,13 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--l2-bg); 
 <div id="modal-backdrop">
   <div class="modal-box">
     <button class="modal-close-btn" onclick="closeDeleteModal()" title="Fechar"></button>
-    <div class="modal-title">◆ EXCLUIR PERSONAGEM ◆</div>
+    <div class="modal-title">Excluir personagem</div>
     <div class="modal-desc">
-      Tem certeza de que deseja deletar <span class="modal-name" id="delCharName">Ícaro</span>?<br>
-      Esta ação é permanente e não poderá ser revertida.
+      Deseja excluir o personagem <span class="modal-name" id="delCharName">-</span>?
     </div>
     <div class="modal-actions">
-      <button class="l2-btn" onclick="closeDeleteModal()">Cancelar</button>
-      <button class="l2-btn l2-btn-danger" onclick="confirmDelete()">Confirmar Exclusão</button>
+      <button class="l2-btn" onclick="closeDeleteModal()">Não</button>
+      <button class="l2-btn l2-btn-danger" onclick="confirmDelete()">Sim</button>
     </div>
   </div>
 </div>
@@ -694,11 +762,11 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--l2-bg); 
 <div id="rename-modal-backdrop">
   <div class="modal-box">
     <button class="modal-close-btn" onclick="closeRenameModal()" title="Fechar"></button>
-    <div class="modal-title">◆ RENOMEAR PERSONAGEM ◆</div>
+    <div class="modal-title">Renomear personagem</div>
     <div class="modal-desc">
       Digite um novo nome exclusivo para <span class="modal-name" id="renameCharOldName">Nome</span>:
     </div>
-    <input type="text" id="renameInput" maxlength="16" placeholder="Novo nome único..." style="width:100%; box-sizing:border-box; padding:8px 12px; background:#0c0f16; border:1px solid #c89e3a; color:#fff; font-family:'Tahoma',sans-serif; font-size:13px; font-weight:bold; outline:none; text-align:center;">
+    <input type="text" id="renameInput" maxlength="16" placeholder="Novo nome único..." style="width:100%; box-sizing:border-box; padding:8px 12px; background:#0a0a0c; border:1px solid #7a1f28; color:#fff; font-family:'Tahoma',sans-serif; font-size:13px; font-weight:bold; outline:none; text-align:center;">
     <div id="renameFeedback" style="font-size:11px; min-height:16px; font-weight:bold; color:#ef4444; transition:all .2s;"></div>
     <div class="modal-actions">
       <button class="l2-btn" onclick="closeRenameModal()">Cancelar</button>
@@ -712,113 +780,28 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--l2-bg); 
 </div>
 
 <div class="ui-layer">
-  <!-- Header -->
-  <header class="header">
-    <div class="logo-box">
-      <div class="logo-title">
-        <img src="icons/is-labs.png" alt="IS Labs" style="height:36px;width:auto;vertical-align:middle;margin-right:10px">
-        L2 IKARUS <span>&middot; THE CHAOTIC CHRONICLE</span>
-      </div>
-      <div class="logo-sub">
-        <span>Lineage II Interlude &middot; Seleção de Personagens</span>
-        <span class="server-badge">&#9679; SERVIDOR ADEN ONLINE</span>
-      </div>
+  <!-- Janela da lista de personagens (nativa do lobby L2, tema carmesim) -->
+  <aside class="lb-win lb-list" aria-label="Personagens">
+    <div class="lb-slots" id="slotListContainer"><!-- preenchido via JavaScript --></div>
+  </aside>
+
+  <!-- Janelinha nativa: so nome, classe e nivel do personagem selecionado -->
+  <section class="lb-win lb-info" aria-live="polite">
+    <div class="lb-info-name" id="heroName">-</div>
+    <div class="lb-info-row"><span class="lb-info-k">Classe</span><span class="lb-info-v" id="heroRace">-</span></div>
+    <div class="lb-info-row"><span class="lb-info-k">N&iacute;vel</span><span class="lb-info-v" id="heroLevel">-</span></div>
+  </section>
+
+  <!-- Botoes nativos: Iniciar, Criar, Excluir, Renomear, Sair -->
+  <nav class="lb-buttons">
+    <button class="lb-btn lb-start" onclick="enterGame()" title="Entrar no mundo">Iniciar</button>
+    <div class="lb-btn-grid">
+      <a href="criacao.html" class="lb-btn">Criar</a>
+      <button class="lb-btn lb-danger" onclick="openDeleteModal()">Excluir</button>
+      <button class="lb-btn" onclick="openRenameModal(null)">Renomear</button>
+      <button class="lb-btn" onclick="Conta.sair()" title="Sair da conta">Sair</button>
     </div>
-    <div class="top-actions">
-      <div class="account-pill">
-        <span class="account-user">👤 <span id="accountUser">Jogador</span></span>
-        <button class="l2-logout-btn" onclick="Conta.sair()" title="Trocar de Conta">Sair</button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Middle -->
-  <div class="main-content">
-    <!-- Left Hero Card -->
-    <aside class="left-panel">
-      <div class="hero-header">
-        <div class="hero-name" id="heroName">Ícaro</div>
-        <div class="hero-subline">
-          <span class="hero-title" id="heroTitle">Guardião</span>
-          <span class="hero-bullet">&bull;</span>
-          <span class="hero-race" id="heroRace">Humano Guerreiro</span>
-        </div>
-        <div class="hero-meta">
-          <span class="hero-level" id="heroLevel">Lv. 1</span>
-          <span class="hero-loc" id="heroLoc">Dion</span>
-        </div>
-      </div>
-
-      <!-- Gauges de Status L2 -->
-      <div class="l2-panel-header"><span class="l2-title-icon">◆</span> VITAIS &bull; STATUS</div>
-      <div class="l2-gauges">
-        <div class="gauge-row">
-          <span class="gauge-tag" style="color:var(--cp-color)">CP</span>
-          <div class="gauge-track"><div class="gauge-fill fill-cp" id="bar-cp" style="width:100%"></div></div>
-          <span class="gauge-val" id="val-cp">184 / 184</span>
-        </div>
-        <div class="gauge-row">
-          <span class="gauge-tag" style="color:var(--hp-color)">HP</span>
-          <div class="gauge-track"><div class="gauge-fill fill-hp" id="bar-hp" style="width:100%"></div></div>
-          <span class="gauge-val" id="val-hp">332 / 332</span>
-        </div>
-        <div class="gauge-row">
-          <span class="gauge-tag" style="color:var(--mp-color)">MP</span>
-          <div class="gauge-track"><div class="gauge-fill fill-mp" id="bar-mp" style="width:100%"></div></div>
-          <span class="gauge-val" id="val-mp">178 / 178</span>
-        </div>
-        <div class="gauge-row">
-          <span class="gauge-tag" style="color:var(--exp-color)">EXP</span>
-          <div class="gauge-track"><div class="gauge-fill fill-exp" id="bar-exp" style="width:0%"></div></div>
-          <span class="gauge-val" id="val-exp">0.0%</span>
-        </div>
-      </div>
-
-      <!-- 6 Atributos Clássicos Lineage 2 -->
-      <div class="l2-panel-header"><span class="l2-title-icon">◆</span> ATRIBUTOS DE RAÇA &bull; L2</div>
-      <div class="attr-grid">
-        <div class="attr-item"><span class="attr-label">STR (Força)</span><span class="attr-num" id="l2-stat-str">40</span></div>
-        <div class="attr-item"><span class="attr-label">INT (Inteligência)</span><span class="attr-num" id="l2-stat-int">21</span></div>
-        <div class="attr-item"><span class="attr-label">DEX (Destreza)</span><span class="attr-num" id="l2-stat-dex">30</span></div>
-        <div class="attr-item"><span class="attr-label">WIT (Espírito)</span><span class="attr-num" id="l2-stat-wit">11</span></div>
-        <div class="attr-item"><span class="attr-label">CON (Constituição)</span><span class="attr-num" id="l2-stat-con">43</span></div>
-        <div class="attr-item"><span class="attr-label">MEN (Mentalidade)</span><span class="attr-num" id="l2-stat-men">25</span></div>
-      </div>
-
-      <div class="l2-panel-header"><span class="l2-title-icon">◆</span> EQUIPAMENTO INICIAL</div>
-      <div style="display:flex; flex-direction:column; gap:4px;">
-        <div class="gear-badge" id="gearWeapon">⚔️ Dragon Slayer (Espada 2M)</div>
-        <div class="gear-badge" id="gearSet">🛡️ Traje Trainee de Iniciante</div>
-      </div>
-    </aside>
-
-    <!-- Right Slots List -->
-    <aside class="right-panel">
-      <div class="l2-panel-header"><span class="l2-title-icon">◆</span> PERSONAGENS CRIADOS <small id="slotCounter" style="color:var(--l2-gold)">1 / 7</small></div>
-      <div class="slot-list" id="slotListContainer">
-        <!-- Preenchido via JavaScript -->
-      </div>
-    </aside>
-  </div>
-
-  <!-- Drag hint -->
-  <div class="drag-hint">
-    <span>Arrastar Mouse</span> Girar Personagem 3D &bull; <span>Scroll</span> Zoom
-  </div>
-
-  <!-- Footer Actions -->
-  <footer class="footer-bar">
-    <div class="left-actions">
-      <a href="criacao.html" class="l2-btn"><span class="txt-d">➕ Criar Novo Personagem</span><span class="txt-m">Novo</span></a>
-      <button class="l2-btn l2-btn-danger" onclick="openDeleteModal()"><span class="txt-d">🗑️ Excluir</span><span class="txt-m">Excluir</span></button>
-      <button class="l2-btn mobile-only" onclick="document.body.classList.toggle('ficha-open')">📋 <span class="txt-m">Ficha</span></button>
-    </div>
-    <div>
-      <button class="l2-start-btn" onclick="enterGame()" title="Entrar no Mundo de Aden">
-        <span class="l2-start-text">START</span>
-      </button>
-    </div>
-  </footer>
+  </nav>
 </div>
 
 <script src="lib/three.min.js"></script>
@@ -871,7 +854,7 @@ var RACE_CONFIG = {
   human_fighter: {
     name: 'Humano Guerreiro',
     title: 'Guerreiro de Aden (M)',
-    model: 'assets/personagens/human_fighter_nograde.glb?v=2',
+    model: 'assets/personagens/human_fighter_nograde.glb?v=4',
     icon: '⚔️',
     stats: { str:40, dex:30, con:43, int:21, wit:11, men:25 },
     lore: 'Lutador nobre e balanceado, mestre no manejo de montantes colossais e escudos de torre.'
@@ -1001,8 +984,8 @@ function loadCharactersFromStorage(){
   }
 
   // Se nao houver nenhum personagem salvo, cria o primeiro automaticamente (Default Ícaro)
-  if(!characters || characters.length === 0){      /* MMO: o servidor e quem cria; conta sem personagem vai direto criar o primeiro */
-    location.replace('criacao.html'); return;
+  if(!characters || characters.length === 0){      /* lobby nativo: conta sem personagem mostra o lobby vazio (lista com vagas livres + Criar) */
+    characters = []; activeCharId = null; return;
   }
 
   // Deteccao e resolucao automatica de duplicados historicos (ex: duas "Lyra")
@@ -1077,11 +1060,11 @@ window.confirmRename = function(){
   var newName = (inp && inp.value.trim()) || '';
 
   if(!newName){
-    fb.textContent = '⚠️ Digite um nome para o herói.';
+    fb.textContent = 'Digite um nome para o personagem.';
     return;
   }
   if(newName.length < 2){
-    fb.textContent = '⚠️ O nome deve ter pelo menos 2 caracteres.';
+    fb.textContent = 'O nome deve ter pelo menos 2 caracteres.';
     return;
   }
 
@@ -1091,13 +1074,13 @@ window.confirmRename = function(){
   });
 
   if(alreadyExists){
-    fb.textContent = '❌ Já existe um guerreiro com o nome "' + newName + '"!';
+    fb.textContent = 'Já existe um personagem com o nome "' + newName + '".';
     return;
   }
 
   var alvo = renameTargetCharId;
   Conta.api('POST', '/api/personagens/renomear', { id: alvo, name: newName }, function(cod, j){
-    if(cod !== 200){ fb.textContent = '❌ ' + ((j && j.erro) || 'Não consegui falar com o servidor.'); return; }
+    if(cod !== 200){ fb.textContent = ((j && j.erro) || 'Não consegui falar com o servidor.'); return; }
     characters = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
     if(alvo === activeCharId) localStorage.setItem('isblade.player_name', newName);
     renderSlots();
@@ -1111,10 +1094,6 @@ window.confirmRename = function(){
 
 window.openDeleteModalForId = function(e, id){
   if(e) e.stopPropagation();
-  if(characters.length <= 1){
-    alert('Você deve manter pelo menos um personagem criado no jogo!');
-    return;
-  }
   activeCharId = id;
   localStorage.setItem(ACTIVE_KEY, activeCharId);
   renderSlots();
@@ -1123,62 +1102,35 @@ window.openDeleteModalForId = function(e, id){
   openDeleteModal();
 };
 
-// Renderiza a lista de slots
+// Renderiza a lista de slots (7 vagas, como o lobby nativo do L2)
 function renderSlots(){
   var container = document.getElementById('slotListContainer');
   if(!container) return;
   container.innerHTML = '';
 
   var maxSlots = 7;
-  for(var i=0; i<characters.length; i++){
+  var hover = function(){ try { sfxHover.currentTime = 0; sfxHover.play().catch(function(){}); } catch(_){} };
+  for(var i=0; i<maxSlots; i++){
     var c = characters[i];
-    var cfg = RACE_CONFIG[c.charType] || RACE_CONFIG[c.race] || RACE_CONFIG.human_fighter;
-    var isActive = (c.id === activeCharId);
-
     var card = document.createElement('div');
-    card.className = 'slot-card' + (isActive ? ' active' : '');
-    card.setAttribute('data-id', c.id);
-    card.onmouseenter = function(){
-      try { sfxHover.currentTime = 0; sfxHover.play().catch(function(){}); } catch(_){}
-    };
-    card.onclick = (function(id){
-      return function(){ selectCharacter(id); };
-    })(c.id);
-
-    card.innerHTML =
-      '<div class="slot-icon">' + cfg.icon + '</div>' +
-      '<div class="slot-info">' +
-        '<div class="slot-row-top">' +
-          '<span class="slot-name">' + escapeHtml(c.name) + '</span>' +
-          '<span class="slot-badge">Nv. ' + (c.level || 1) + '</span>' +
-        '</div>' +
-        '<div class="slot-row-bot">' +
-          '<span class="slot-class">' + cfg.name + '</span>' +
-          '<span class="slot-sep">&bull;</span>' +
-          '<span class="slot-loc">' + ((c.location && c.location !== 'Talking Island') ? c.location : 'Dion') + '</span>' +
-        '</div>' +
-      '</div>' +
-      '<div class="slot-actions">' +
-        '<button class="slot-action-btn" title="Renomear Personagem" onclick="openRenameModal(event, \'' + c.id + '\')">✏️</button>' +
-        (characters.length > 1 ? '<button class="slot-action-btn del" title="Excluir Personagem" onclick="openDeleteModalForId(event, \'' + c.id + '\')">🗑️</button>' : '') +
-      '</div>';
+    card.onmouseenter = hover;
+    if(c){
+      var cfg = RACE_CONFIG[c.charType] || RACE_CONFIG[c.race] || RACE_CONFIG.human_fighter;
+      card.className = 'lb-slot' + (c.id === activeCharId ? ' active' : '');
+      card.setAttribute('data-id', c.id);
+      card.onclick = (function(id){ return function(){ selectCharacter(id); }; })(c.id);
+      card.innerHTML =
+        '<span class="lb-slot-name">' + escapeHtml(c.name) + '</span>' +
+        '<span class="lb-slot-sub">' + escapeHtml(cfg.name) + '</span>' +
+        '<span class="lb-slot-lv">Nv. ' + (c.level || 1) + '</span>';
+    } else {
+      card.className = 'lb-slot empty';
+      card.innerHTML = '<span class="lb-slot-name">Vaga livre</span>';
+      if(i === characters.length) card.onclick = function(){ window.location.href = 'criacao.html'; };
+      else card.style.cursor = 'default';
+    }
     container.appendChild(card);
   }
-
-  // Se tiver espaco para mais slots, exibe botao criar
-  if(characters.length < maxSlots){
-    var emptySlot = document.createElement('div');
-    emptySlot.className = 'slot-empty';
-    emptySlot.innerHTML = '➕ Criar Novo Personagem (Slot ' + (characters.length + 1) + ')';
-    emptySlot.onmouseenter = function(){
-      try { sfxHover.currentTime = 0; sfxHover.play().catch(function(){}); } catch(_){}
-    };
-    emptySlot.onclick = function(){ window.location.href = 'criacao.html'; };
-    container.appendChild(emptySlot);
-  }
-
-  var counter = document.getElementById('slotCounter');
-  if(counter) counter.textContent = characters.length + ' / ' + maxSlots;
 }
 
 function escapeHtml(str){
@@ -1206,13 +1158,13 @@ function selectCharacter(id){
 
 function updateHeroCard(){
   var c = getActiveChar();
-  if(!c) return;
+  if(!c){ ['heroName','heroRace','heroLevel'].forEach(function(i){ var e = document.getElementById(i); if(e) e.textContent = '-'; }); return; }
 
   var cfg = RACE_CONFIG[c.charType] || RACE_CONFIG[c.race] || RACE_CONFIG.human_fighter;
 
   var elName = document.getElementById('heroName'); if(elName) elName.textContent = c.name;
   var elTitle = document.getElementById('heroTitle'); if(elTitle) elTitle.textContent = cfg.title;
-  var elLevel = document.getElementById('heroLevel'); if(elLevel) elLevel.textContent = 'Lv. ' + (c.level || 1);
+  var elLevel = document.getElementById('heroLevel'); if(elLevel) elLevel.textContent = (c.level || 1);
   var elRace = document.getElementById('heroRace'); if(elRace) elRace.textContent = cfg.name;
   var elLoc = document.getElementById('heroLoc'); if(elLoc) elLoc.textContent = ((c.location && c.location !== 'Talking Island') ? c.location : 'Dion');
   var elLore = document.getElementById('heroLore'); if(elLore) elLore.textContent = '"' + cfg.lore + '"';
@@ -1297,11 +1249,7 @@ window.setDestination = function(dest){
 window.openDeleteModal = function(){
   var c = getActiveChar();
   if(!c) return;
-  if(characters.length <= 1){
-    alert('Você deve manter pelo menos um personagem criado no jogo!');
-    return;
-  }
-  document.getElementById('delCharName').textContent = c.name + ' (Lv. ' + (c.level || 1) + ')';
+  document.getElementById('delCharName').textContent = c.name + ' (Nv. ' + (c.level || 1) + ')';
   document.getElementById('modal-backdrop').style.display = 'flex';
 };
 
@@ -1311,7 +1259,6 @@ window.closeDeleteModal = function(){
 
 window.confirmDelete = function(){
   closeDeleteModal();
-  if(characters.length <= 1) return;
 
   var idx = -1;
   for(var i=0; i<characters.length; i++){
@@ -1323,7 +1270,7 @@ window.confirmDelete = function(){
     if(cod !== 200){ alert((j && j.erro) || 'Não consegui apagar: sem conexão com o servidor.'); return; }
     ['isblade.inv','isblade.skillSel','isblade.mastery','isblade.dgbest','isblade.custom_slots_v5','isblade.hotbar_keys','isblade.hotbar_init'].forEach(function(k){try{localStorage.removeItem(k + '.' + apagado);}catch(_){}});
     characters = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    if(!characters.length){ location.replace('criacao.html'); return; }
+    if(!characters.length){ activeCharId = null; try { localStorage.removeItem(ACTIVE_KEY); } catch(_){} renderSlots(); updateHeroCard(); loadCharacter3D(); return; }
     activeCharId = characters[Math.max(0, idx - 1)].id;
     saveCharactersToStorage();
     renderSlots();
@@ -1424,7 +1371,6 @@ function init3D(){
   scene.add(fillLight);
 
   buildCathedralEnvironment();
-  buildParticles();
   setupControls();
   window.addEventListener('resize', onResize);
 
@@ -1437,118 +1383,14 @@ function buildCathedralEnvironment(){
   activeHeroGroup = new THREE.Group();
   bgCharactersGroup = new THREE.Group();
 
-  // 1. Chão de Pedra Templo L2 (com textura real de lajes góticas)
-  var floorTex = new THREE.TextureLoader().load('assets/cathedral_stone_floor.jpg');
-  floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping;
-  floorTex.repeat.set(16, 16);
-  var floorGeo = new THREE.PlaneGeometry(60, 60);
-  var floorMat = new THREE.MeshStandardMaterial({
-    map: floorTex,
-    color: 0x222a3a,
-    roughness: 0.85,
-    metalness: 0.15
-  });
-  var floor = new THREE.Mesh(floorGeo, floorMat);
-  floor.rotation.x = -Math.PI / 2;
-  floor.position.y = -0.22;
-  floor.receiveShadow = true;
-  templeFloorGroup.add(floor);
-
-  // Texturas de pedra para o Altar / Dais de Einhasad
-  var daisTex = new THREE.TextureLoader().load('assets/cathedral_stone_floor.jpg');
-  daisTex.wrapS = daisTex.wrapT = THREE.RepeatWrapping;
-  daisTex.repeat.set(4, 4);
-
-  var midDaisTex = new THREE.TextureLoader().load('assets/cathedral_stone_floor.jpg');
-  midDaisTex.wrapS = midDaisTex.wrapT = THREE.RepeatWrapping;
-  midDaisTex.repeat.set(2, 2);
-
-  // Anel decorativo de lajes polidas
-  var slabRingGeo = new THREE.RingGeometry(3.6, 6.2, 48);
-  var slabRingMat = new THREE.MeshStandardMaterial({
-    map: floorTex,
-    color: 0x242e40,
-    roughness: 0.72,
-    metalness: 0.3
-  });
-  var slabRing = new THREE.Mesh(slabRingGeo, slabRingMat);
-  slabRing.rotation.x = -Math.PI / 2;
-  slabRing.position.y = -0.218;
-  slabRing.receiveShadow = true;
-  templeFloorGroup.add(slabRing);
-
-  // 2. Grande Altar/Dais Inferior
-  var lowerDaisGeo = new THREE.CylinderGeometry(3.6, 3.85, 0.22, 64);
-  var lowerDaisMat = new THREE.MeshStandardMaterial({
-    map: daisTex,
-    color: 0x323e52,
-    roughness: 0.75,
-    metalness: 0.25
-  });
-  var lowerDais = new THREE.Mesh(lowerDaisGeo, lowerDaisMat);
-  lowerDais.position.y = -0.11;
-  lowerDais.receiveShadow = true;
-  templeFloorGroup.add(lowerDais);
-
-  // Borda Dourada do Dais
-  var lowerRimGeo = new THREE.TorusGeometry(3.7, 0.04, 16, 64);
-  var goldMat = new THREE.MeshStandardMaterial({ color: 0xf5c451, roughness: 0.25, metalness: 0.9, emissive: 0x553800 });
-  var lowerRim = new THREE.Mesh(lowerRimGeo, goldMat);
-  lowerRim.rotation.x = Math.PI / 2;
-  lowerRim.position.y = 0.002;
-  templeFloorGroup.add(lowerRim);
-
-  // 3. Dais Central do Herói Ativo (gira suavemente no grupo ativo)
-  var midDaisGeo = new THREE.CylinderGeometry(1.65, 1.85, 0.12, 48);
-  var midDaisMat = new THREE.MeshStandardMaterial({
-    map: midDaisTex,
-    color: 0x3b4a62,
-    roughness: 0.65,
-    metalness: 0.35
-  });
-  var midDais = new THREE.Mesh(midDaisGeo, midDaisMat);
-  midDais.position.y = 0.06;
-  midDais.receiveShadow = true;
-  activeHeroGroup.add(midDais);
-
-  var midRimGeo = new THREE.TorusGeometry(1.72, 0.035, 16, 64);
-  var midRim = new THREE.Mesh(midRimGeo, goldMat);
-  midRim.rotation.x = Math.PI / 2;
-  midRim.position.y = 0.122;
-  activeHeroGroup.add(midRim);
-
-  // Glifo central emissivo da Runa Sagrada de Einhasad
-  var sealTex = new THREE.TextureLoader().load('assets/fx/portal_floor_seal.png');
-  var runicGeo = new THREE.PlaneGeometry(3.1, 3.1);
-  var runicMat = new THREE.MeshBasicMaterial({
-    map: sealTex,
-    color: 0x5aa9ff,
-    transparent: true,
-    opacity: 0.8,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-    side: THREE.DoubleSide
-  });
-  var runic = new THREE.Mesh(runicGeo, runicMat);
-  runic.rotation.x = -Math.PI / 2;
-  runic.position.y = 0.125;
-  activeHeroGroup.add(runic);
-
-  // 4. Luzes Atmosféricas e Tochas Góticas do Templo
-  var torchCoords = [
-    { x: -3.6, y: 1.5, z:  0.8 },
-    { x:  3.6, y: 1.5, z:  0.8 },
-    { x: -4.8, y: 1.8, z: -2.4 },
-    { x:  4.8, y: 1.8, z: -2.4 }
-  ];
+  // Sem pedestal: o personagem fica em pe no cenario do fundo, so com a sombra projetada
+  var shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: 0.35 }));
+  shadowPlane.rotation.x = -Math.PI / 2;
+  shadowPlane.position.y = -0.01;
+  shadowPlane.receiveShadow = true;
+  templeFloorGroup.add(shadowPlane);
 
   brazierLights = [];
-  torchCoords.forEach(function(pt){
-    var torchLight = new THREE.PointLight(0xff9433, 2.2, 7.5);
-    torchLight.position.set(pt.x, pt.y, pt.z);
-    templeFloorGroup.add(torchLight);
-    brazierLights.push(torchLight);
-  });
 
   scene.add(templeFloorGroup);
   scene.add(activeHeroGroup);
@@ -1714,7 +1556,7 @@ function createNameplateSprite(name, level, className){
 
 function loadCharacter3D(){
   var c = getActiveChar();
-  if(!c) return;
+  if(!c){ if(currentModel && activeHeroGroup){ activeHeroGroup.remove(currentModel); } currentModel = null; weaponObj = null; shieldObj = null; mixer = null; return; }
   if(!lobbyL2Pronto){ pedeLobbyL2(); return; }      /* [itens-l2] espera itens.json + equipamento do servidor */
 
   var cfg = RACE_CONFIG[c.charType] || RACE_CONFIG[c.race] || RACE_CONFIG.human_fighter;
@@ -1801,6 +1643,10 @@ function loadCharacter3D(){
 
 function loadBackgroundCharacters3D(){
   if(!bgCharactersGroup) return;
+  /* lobby nativo do L2: so o personagem selecionado fica em cena; os outros ficam so na lista */
+  while(bgCharactersGroup.children.length > 0) bgCharactersGroup.remove(bgCharactersGroup.children[0]);
+  bgMixers = [];
+  return;
 
   // Limpa heróis anteriores do fundo
   while(bgCharactersGroup.children.length > 0){
@@ -1914,7 +1760,7 @@ function setupControls(){
   var canvas = document.getElementById('webgl');
 
   window.addEventListener('pointerdown', function(e){
-    if(e.target.closest('button') || e.target.closest('a') || e.target.closest('#cntchip') || e.target.closest('.left-panel') || e.target.closest('.right-panel') || e.target.closest('.header') || e.target.closest('.footer-bar') || e.target.closest('#modal-backdrop') || e.target.closest('#rename-modal-backdrop')) return;
+    if(e.target.closest('button') || e.target.closest('a') || e.target.closest('#cntchip') || e.target.closest('.lb-win') || e.target.closest('.lb-buttons') || e.target.closest('.left-panel') || e.target.closest('.right-panel') || e.target.closest('.header') || e.target.closest('.footer-bar') || e.target.closest('#modal-backdrop') || e.target.closest('#rename-modal-backdrop')) return;
     isDragging = true;
     dragMoved = false;
     prevX = e.clientX;
@@ -1963,7 +1809,7 @@ function setupControls(){
 /* [lobby-limpo] camera afastada: personagem inteiro visivel, mais ainda em tela larga e baixa (celular deitado) */
 function enquadra(){
   var asp = innerWidth / Math.max(1, innerHeight), baixa = innerHeight < 520;
-  camera.position.set(0, baixa ? 1.05 : 1.25, baixa ? 6.2 : (asp > 1.5 ? 5.7 : 4.6));
+  camera.position.set(0, baixa ? 1.3 : 1.6, baixa ? 6.2 : 5.6);
 }
 function onResize(){
   enquadra();
@@ -2009,6 +1855,23 @@ function animate(){
   renderer.render(scene, camera);
 }
 
+function lbRecorta(url, v){
+  var im = new Image();
+  im.onload = function(){
+    try {
+      var c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+      var x = c.getContext('2d'); x.drawImage(im, 0, 0);
+      var px = x.getImageData(0, 0, c.width, c.height).data, x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
+      for(var y = 0; y < c.height; y++) for(var xx = 0; xx < c.width; xx++) if(px[(y * c.width + xx) * 4 + 3] > 8){ if(xx < x0) x0 = xx; if(xx > x1) x1 = xx; if(y < y0) y0 = y; if(y > y1) y1 = y; }
+      var o = document.createElement('canvas'); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1;
+      o.getContext('2d').drawImage(c, x0, y0, o.width, o.height, 0, 0, o.width, o.height);
+      document.documentElement.style.setProperty(v, 'url(' + o.toDataURL('image/png') + ')');
+    } catch(e){ console.warn('lobby: textura nativa nao recortada', e); }
+  };
+  im.src = url;
+}
+lbRecorta('assets/ui/ikarustm/lobby_menuback.png', '--lb-menu');
+lbRecorta('assets/ui/ikarustm/lobby_startbtnback.png', '--lb-btn');
 window.addEventListener('DOMContentLoaded', function(){
   loadCharactersFromStorage();
   updateAccountInfo();
