@@ -568,7 +568,7 @@ function spawnTimes(opts){
       distBase = 7.5; // Times a 15m de distância, perfeitamente posicionados dentro do Coliseu
     }
   } else if(canal.mapa === 'cidade'){
-    // Campo aberto ao sul de Talking Island
+    // Campo aberto ao sul de Dion
     cx = (typeof opts.x === 'number' && Math.abs(opts.x) > 40) ? opts.x : 0;
     cz = (typeof opts.z === 'number' && opts.z > 70) ? opts.z : 105;
     distBase = 24.0;

@@ -34,7 +34,7 @@
   var alvoAtualObj = null;
 
   var DESTINOS = {
-    cidade: { nome: 'Dion (Cidade)', x: 0, z: 6 },        /* x,z so valem na vila antiga (?talking=1); em Dion vale cidadePos() */
+    cidade: { nome: 'Dion (Cidade)', x: 1572, z: -42 },
     arena: { nome: 'Arena PvP (Coliseu)', x: -28.4, z: -53.85 },
     curuma: { nome: 'Torre de Cruma', x: -53.7, z: -42.7 },
     fortress: { nome: 'Fortaleza', x: -51.0, z: 51.5 },

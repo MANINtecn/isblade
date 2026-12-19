@@ -48,12 +48,12 @@ function defPortoes(grupo, estado){ const ids = GRUPOS_PORT[grupo]; if(!ids || E
 
 
 const DESTINOS = {
-  cidade: { nome: 'Dion (Cidade)', x: 1572, z: -42 },
-  arena: { nome: 'Arena PvP (Coliseu)', x: -28.4, z: -53.85 },
-  curuma: { nome: 'Torre de Cruma', x: -53.7, z: -42.7 },
-  fortress: { nome: 'Fortaleza', x: -51.0, z: 51.5 },
-  pantano: { nome: 'Pântano Flamejante', x: 51.1, z: 43.4 },
-  baium: { nome: 'Salão de Baium', x: -28.4, z: -53.85 }
+  cidade: { nome: 'Dion (Cidade)', x: 1572, z: -42 },      /* [19/12] as demais areas nao tem x/z aqui: o cliente resolve o ponto pelo mapa (MapaVivo) e o servidor so confere quando ele manda a posicao */
+  arena: { nome: 'Arena PvP (Coliseu)' },
+  curuma: { nome: 'Torre de Cruma' },
+  fortress: { nome: 'Fortaleza' },
+  pantano: { nome: 'Pântano Flamejante' },
+  baium: { nome: 'Salão de Baium' }
 };
 
 /* Kits Oficiais de Equipamento por Grau Lineage 2 */
@@ -597,9 +597,11 @@ function teleport(c, J, destNome, xCustom, zCustom){
     nomeDest = d.nome;
   }
 
-  J.x = tx;
-  J.z = tz;
-  CTX.difunde(c, { t: 'resp', id: J.id, x: J.x, z: J.z, hp: J.hp, pm: J.pmax, keep: 0 });
+  if(typeof tx === 'number' && typeof tz === 'number'){      /* so grava posicao quando ha ponto certo (Dion ou coordenada digitada); areas: o cliente manda a posicao dele */
+    J.x = tx;
+    J.z = tz;
+    CTX.difunde(c, { t: 'resp', id: J.id, x: J.x, z: J.z, hp: J.hp, pm: J.pmax, keep: 0 });
+  }
   CTX.envia(J, { t: 'admin_teleport', destino: destNome, x: tx, z: tz });
   sis(J, `🌀 [ADMIN] Teleportado para ${nomeDest}!`);
 }
