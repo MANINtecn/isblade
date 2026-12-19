@@ -788,7 +788,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/elemental_fx.js?v=14"></script>
 <script src="js/guerreiro_fx.js?v=28"></script>
 <script src="js/l2_cache.js?v=1"></script>
-<script src="js/remote_vis.js?v=3"></script>
+<script src="js/remote_vis.js?v=4"></script>
 <script src="js/diag_off.js?v=1"></script>
 <script src="js/perf_log.js?v=5"></script>
 <script src="js/mira_toque.js?v=1"></script>
@@ -1196,6 +1196,8 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
   </div>
 
   <label><span>Estilo da Interface<small>Lineage 2: interface oficial 1:1 com barras e janelas do L2. Clean: interface translúcida compacta.</small></span><select id="cfgHud" style="margin-left:10px;padding:6px;background:#050a18;color:#fff;border:1px solid #2b3a63;border-radius:6px"><option value="classica">Lineage 2 (Oficial)</option><option value="clean">Clean (Compacta)</option></select></label>
+
+  <label><span>Mostrar alcance das skills no chão<small>Desenha no chão a área que a sua skill vai acertar (e a das skills de inimigos que voam), como o aviso dos chefes. Desligue quando já estiver acostumado.</small></span><input type="checkbox" id="cfgTelegrafo" checked></label>
 
   <h3 style="margin-top:14px">GRAFICOS</h3>
 
@@ -9598,7 +9600,7 @@ function castSkill(i){
 
 
 
-  S.anim=mkAnim(sk.pose,dmg,null,false,sk);if(alvoMira)S.anim.alvo=alvoMira;/* [mira] */
+  S.anim=mkAnim(sk.pose,dmg,null,false,sk);if(alvoMira)S.anim.alvo=alvoMira;/* [mira] */if(window.RemoteVis&&RemoteVis.meu){try{RemoteVis.meu(sk,S.px,S.pz,S.face,alvoMira);}catch(_){}}/* [telegrafo] alcance da skill no chao */
 
   /* >>> CLAUDE [guardiao] 2026-10-27 — efeitos de antes do golpe (carga, voo do escudo) */ Guardiao.aoCastar(sk); /* <<< CLAUDE [guardiao] */
 

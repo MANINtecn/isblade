@@ -14,6 +14,7 @@
     /* faixa (retangulo) e cone (triangulo) apontam para +Z do plano; losango = area em volta do lutador. Bordas retas, miolo mais fraco que a borda (le-se o contorno) */
     tex.faixa = canvasTex(function(g){ var d = g.createLinearGradient(0, 0, 0, 128); d.addColorStop(0, 'rgba(255,255,255,.95)'); d.addColorStop(.5, 'rgba(255,255,255,.28)'); d.addColorStop(1, 'rgba(255,255,255,.1)'); g.fillStyle = d; g.fillRect(0, 0, 128, 128); g.strokeStyle = 'rgba(255,255,255,1)'; g.lineWidth = 6; g.strokeRect(3, 3, 122, 122); });
     tex.cone = canvasTex(function(g){ var d = g.createLinearGradient(0, 128, 0, 0); d.addColorStop(0, 'rgba(255,255,255,.08)'); d.addColorStop(1, 'rgba(255,255,255,.95)'); g.fillStyle = d; g.beginPath(); g.moveTo(64, 2); g.lineTo(126, 126); g.lineTo(2, 126); g.closePath(); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 5; g.stroke(); });
+    tex.circulo = canvasTex(function(g){ var d = g.createRadialGradient(64, 64, 2, 64, 64, 63); d.addColorStop(0, 'rgba(255,255,255,.10)'); d.addColorStop(.82, 'rgba(255,255,255,.34)'); d.addColorStop(.93, 'rgba(255,255,255,.95)'); d.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = d; g.fillRect(0, 0, 128, 128); });
     tex.losango = canvasTex(function(g){ var d = g.createRadialGradient(64, 64, 4, 64, 64, 64); d.addColorStop(0, 'rgba(255,255,255,.08)'); d.addColorStop(.8, 'rgba(255,255,255,.45)'); d.addColorStop(1, 'rgba(255,255,255,.95)'); g.fillStyle = d; g.beginPath(); g.moveTo(64, 2); g.lineTo(126, 64); g.lineTo(64, 126); g.lineTo(2, 64); g.closePath(); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 5; g.stroke(); });
   }
   function init(THREE_, cena_, altFn){
@@ -33,14 +34,51 @@
   }
   /* e = jogador remoto (x, z, team, arma), sk = skill (range, half, suporte, proj, area), f = direcao do golpe */
   function aviso(e, sk, f){
-    if(!T || !sk || sk.suporte || sk.proj || sk.area) return;
+    if(!T || !sk || sk.suporte || sk.area) return;
     if(window.Net && Net.hostil && !Net.hostil(e)) return;      /* aliado/grupo/mesmo time: sem marca */
+    if(sk.proj){ if(ON) meu(sk, e.x, e.z, f, null, COR); return; }      /* [telegrafo] skill que voa de inimigo: faixa vermelha ate o alcance */
     var r = +sk.range || 0, h = +sk.half || 0; if(r < .5) return;
     if(h >= 3){ var d = r * 2; marca(e.x, e.z, Math.PI / 4, d * .72, d * .72, 'losango', true); return; }      /* area em volta do lutador: losango (quadrado girado) */
     var larg = Math.max(1.2, Math.min(r * 2 * Math.tan(Math.min(h, 1.4)), r * 2.2));
     marca(e.x, e.z, f, r, larg, h < .5 ? 'faixa' : 'cone', false);
   }
+  /* [telegrafo 19/12] ALCANCE DAS SKILLS NO CHAO (pedido do dono): o jogo nao tem target, entao a skill mostra no chao onde vai acertar, como o aviso dos chefes.
+     Forma por tipo: faixa (proj / half pequeno), cone, circulo em volta de quem lanca (half >= 3) ou circulo no ponto mirado (area). Cor = a da skill (css). Dura ate o golpe cair.
+     Liga/desliga em CONFIGURACOES ("Mostrar alcance das skills no chao", salvo em isblade.telegrafo). */
+  var ON = true, poolM = [], iM = 0;
+  try { ON = localStorage.getItem('isblade.telegrafo') !== '0'; } catch(_){}
+  function ligado(v){ if(v === undefined) return ON; ON = !!v; try { localStorage.setItem('isblade.telegrafo', ON ? '1' : '0'); } catch(_){} var c = document.getElementById('cfgTelegrafo'); if(c) c.checked = ON; return ON; }
+  function ligaCheckbox(){ var c = document.getElementById('cfgTelegrafo'); if(!c) return; c.checked = ON; c.addEventListener('change', function(){ ligado(c.checked); }); }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ligaCheckbox); else setTimeout(ligaCheckbox, 0);
+  function marcaM(x, z, f, comp, larg, forma, centrado, cor, dur){
+    if(!poolM.length){ for(var i = 0; i < 6; i++){ var q = new T.Mesh(geo, new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide })); q.visible = false; q.frustumCulled = false; q.renderOrder = 4; q.userData = { t: 1, dur: .6 }; cena.add(q); poolM.push(q); } }
+    var m = poolM[iM++ % poolM.length], y = (alt ? alt(x, z) : 0) + .1;
+    m.geometry = centrado ? geoC : geo; m.material.map = tex[forma]; m.material.color.setHex(cor); m.material.needsUpdate = true;
+    m.position.set(x, y, z); m.rotation.set(0, f, 0); m.scale.set(larg, 1, comp);
+    m.userData.t = 0; m.userData.dur = dur; m.visible = true; m.material.opacity = .7;
+  }
+  /* sk = skill do JSON da arma; (x, z, f) = quem lanca; mira = {x,z} do ponto mirado (skill de area); cor opcional (inimigo = vermelho) */
+  function meu(sk, x, z, f, mira, cor){
+    if(!ON || !T || !sk || sk.suporte) return;
+    var c = cor; if(c === undefined){ c = parseInt(String(sk.css || '#ffd166').slice(1), 16); if(!(c >= 0)) c = 0xffd166; }
+    var dur = Math.max(.45, Math.min(1.6, ((+sk.dur || 1) * (+sk.hitk || .5)) || .7));
+    if(sk.area && sk.area.raio){ var P = mira && typeof mira.x === 'number' ? mira : { x: x + Math.sin(f) * Math.min(+sk.range || 8, 8), z: z + Math.cos(f) * Math.min(+sk.range || 8, 8) }, d = sk.area.raio * 2; marcaM(P.x, P.z, 0, d, d, 'circulo', true, c, Math.max(dur, +sk.area.delay || .8)); return; }
+    var r = +sk.range || 0, h = +sk.half || 0; if(r < .5) return;
+    if(sk.proj){ var w = Math.max(1, +sk.proj.width || 1.2); marcaM(x, z, f, r, w, 'faixa', false, c, dur); return; }
+    if(h >= 3){ var dd = r * 2; marcaM(x, z, 0, dd, dd, 'circulo', true, c, dur); return; }
+    var larg = Math.max(1.2, Math.min(r * 2 * Math.tan(Math.min(h, 1.4)), r * 2.2));
+    marcaM(x, z, f, r, larg, h < .5 ? 'faixa' : 'cone', false, c, dur);
+  }
+  function tickM(dt){
+    for(var i = 0; i < poolM.length; i++){
+      var m = poolM[i]; if(!m.visible) continue;
+      m.userData.t += dt / m.userData.dur; var u = m.userData.t;
+      if(u >= 1){ m.visible = false; m.material.opacity = 0; continue; }
+      m.material.opacity = u < .75 ? .55 + .15 * Math.sin(u * 14) : .6 * (1 - (u - .75) / .25);      /* pulsa ate o golpe e some */
+    }
+  }
   function tick(dt){
+    tickM(dt);
     for(var i = 0; i < pool.length; i++){
       var m = pool[i]; if(!m.visible) continue;
       m.userData.t += dt / DUR; var u = m.userData.t;
@@ -66,5 +104,5 @@
       if(n > 32) clearInterval(iv);
     }, 250);
   }
-  window.RemoteVis = { init: init, aviso: aviso, tick: tick, cota: cota, limpaAquecimento: limpaAquecimento };
+  window.RemoteVis = { init: init, meu: meu, ligado: ligado, aviso: aviso, tick: tick, cota: cota, limpaAquecimento: limpaAquecimento };
 })();
