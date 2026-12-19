@@ -3,7 +3,7 @@
   position: fixed; left: 60px; top: 50px; width: 568px; display: none; z-index: 9060; color: #c8c0b0; user-select: none; -webkit-user-select: none;
   font: 11px Tahoma, Arial, sans-serif; box-shadow: 0 10px 34px rgba(0,0,0,.88);
 }
-#mapa-l2.on { display: block; }
+#mapa-l2.on { display: block; pointer-events: auto; }
 #mapa-l2 .mp-tb {
   position: relative; height: 20px; cursor: move;
   background: url("../assets/ui/ikarustm/FrameBackLeft.png") no-repeat 0 0 / 16px 32px,

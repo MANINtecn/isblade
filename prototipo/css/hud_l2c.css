@@ -119,13 +119,13 @@ html body #alvoMob .l2-txt-hp { top: 7px !important; height: 11px !important; fo
 
 /* ---------- Radar: aro redondo do L2 em volta do minimapa ---------- */
 body:not(.is-touch) #minimap-wrap {
-  width: 122px !important; height: 122px !important; border: 0 !important; outline: 0 !important; box-shadow: none !important;
+  width: 160px !important; height: 160px !important; border: 0 !important; outline: 0 !important; box-shadow: none !important;
   background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; overflow: visible !important;
 }
-body:not(.is-touch) #minimap { position: absolute; left: 9px; top: 9px; width: 104px !important; height: 104px !important; border-radius: 50%; }
+body:not(.is-touch) #minimap { position: absolute; left: 12px; top: 12px; width: 136px !important; height: 136px !important; border-radius: 50%; }
 body:not(.is-touch) #minimap-wrap::after {
   display: block !important; content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: url("../assets/ui/l2c/radar_aro.png?v=1") 0 0 / 122px 122px no-repeat;
+  background: url("../assets/ui/l2c/radar_aro_limpo.png?v=1") 0 0 / 160px 160px no-repeat;
 }
 
 /* ==========================================================================

@@ -285,8 +285,7 @@ window.MapaL2 = (function(){
     c.setTransform(1, 0, 0, 1, 0, 0);
     // cone de visao (radar_arrow nativo) e marca do jogador
     var hd = mm.rot ? 0 : P.h;
-    c.save(); c.translate(R, R); c.rotate(hd); c.globalAlpha = .34; c.drawImage(IMG.arrow, -78, -78, 156, 156); c.restore();
-    seta(c, R, R, hd, 1.9);
+        seta(c, R, R, hd, 1.9);
     c.restore();
     // N do radar (nativo): sobre o aro, na direcao do norte
     var na = ang; c.drawImage(IMG.n, R + Math.sin(na) * (R - 9) - 8, R - Math.cos(na) * (R - 9) - 8, 16, 16);
