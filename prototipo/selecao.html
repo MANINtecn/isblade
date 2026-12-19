@@ -1337,19 +1337,20 @@ function init3D(){
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   scene = new THREE.Scene();
-  scene.background = new THREE.TextureLoader().load('assets/l2_native_lobby_bg.jpg?v=46');
-  scene.fog = new THREE.FogExp2(0x121b2d, 0.010);
+  /* [lobby-nativo 19/12/2026] dono: o lobby tem que ser o do L2 (maps/Lobby.unr, sala do castelo de Gludio), nao uma foto de fundo. O mapa vem de assets/maps/lobby/ (tools/lobby) */
+  scene.background = new THREE.Color(0x0b0810);
+  scene.fog = new THREE.Fog(0x463341, 0, 160);      /* ZoneInfo2 do mapa: neblina (70,51,65), 0 a 4000 uu */
 
-  camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 100);
+  camera = new THREE.PerspectiveCamera(LOBBY_FOV, innerWidth / innerHeight, 0.05, 400);
   enquadra();
 
   clock = new THREE.Clock();
 
-  // Iluminação da Catedral L2
-  var ambLight = new THREE.AmbientLight(0x4a658a, 1.3);
+  // Iluminacao: ambiente da zona do castelo + tochas do mapa (carregaLobbyNativo) + luz de frente no heroi
+  var ambLight = new THREE.AmbientLight(0x9a8a96, 0.95);
   scene.add(ambLight);
 
-  var dirLight = new THREE.DirectionalLight(0xfff1cf, 2.6);
+  var dirLight = new THREE.DirectionalLight(0xffd9a8, 1.1);
   dirLight.position.set(2.5, 5.0, 3.2);
   dirLight.castShadow = true;
   dirLight.shadow.mapSize.width = 2048;
@@ -1360,15 +1361,12 @@ function init3D(){
   dirLight.shadow.camera.right = 3;
   dirLight.shadow.camera.top = 3.5;
   dirLight.shadow.camera.bottom = -1;
-  scene.add(dirLight);
-
-  var rimLight = new THREE.DirectionalLight(0x60adff, 0.75);
+  var rimLight = new THREE.DirectionalLight(0xffb070, 0.45);
   rimLight.position.set(-3.5, 3.5, -3.5);
-  scene.add(rimLight);
 
-  var fillLight = new THREE.PointLight(0xf5c451, 1.4, 7);
-  fillLight.position.set(0, 0.3, 2.0);
-  scene.add(fillLight);
+  var fillLight = new THREE.PointLight(0xffc890, 0.9, 9);
+  fillLight.position.set(0, 1.2, 3.0);
+  heroLuzes = [dirLight, rimLight, fillLight];
 
   buildCathedralEnvironment();
   setupControls();
@@ -1383,6 +1381,10 @@ function buildCathedralEnvironment(){
   activeHeroGroup = new THREE.Group();
   bgCharactersGroup = new THREE.Group();
 
+  /* o heroi fica no palco nativo: standGroup = ponto do tapete (raycast no chao do mapa), luzes e sombra seguem junto */
+  standGroup = new THREE.Group();
+  scene.add(standGroup);
+  heroLuzes.forEach(function(l){ standGroup.add(l); if(l.isDirectionalLight){ standGroup.add(l.target); } });
   // Sem pedestal: o personagem fica em pe no cenario do fundo, so com a sombra projetada
   var shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: 0.35 }));
   shadowPlane.rotation.x = -Math.PI / 2;
@@ -1392,10 +1394,42 @@ function buildCathedralEnvironment(){
 
   brazierLights = [];
 
-  scene.add(templeFloorGroup);
-  scene.add(activeHeroGroup);
+  standGroup.add(templeFloorGroup);
+  standGroup.add(activeHeroGroup);
   scene.add(bgCharactersGroup);
+  carregaLobbyNativo();
 }
+
+/* ---- Lobby nativo do L2 (Lobby.unr): mapa 3D + camera e palco do proprio mapa ---- */
+var LOBBY_ESC = 0.76, LOBBY_FOV = 42, LOBBY = null, lobbyMapa = null, lobbyZoom = 0, lobbyTochas = [], standGroup = null, heroLuzes = [], standPos = new THREE.Vector3(), camBase = new THREE.Vector3(), camFrente = new THREE.Vector3(0, 0, 1);
+function carregaLobbyNativo(){
+  fetch('assets/maps/lobby/lobby.json?v=1').then(function(r){ return r.json(); }).then(function(j){
+    LOBBY = j;
+    var c = j.camera_selecao; camBase.set(c.pos[0], c.pos[1], c.pos[2]); camFrente.set(c.frente[0], c.frente[1], c.frente[2]).normalize();
+    standPos.set(j.tapete_centro[0], j.tapete_centro[1], j.tapete_centro[2]);
+    enquadra();
+    if(lobbyMapa) posicionaPalco();
+    /* tochas do mapa: luz quente de fogo (Light + Default_Flame01 do castelo) */
+    (j.tochas || []).forEach(function(p, i){
+      var l = new THREE.PointLight(0xffa850, 1.1, 14); l.position.set(p[0], p[1] + 0.8, p[2]); scene.add(l); lobbyTochas.push({ l: l, fase: i * 1.7 });
+    });
+  }).catch(function(e){ console.warn('[lobby] lobby.json', e); });
+  gltfLoader.load('assets/maps/lobby/lobby.glb?v=1', function(g){
+    lobbyMapa = g.scene;
+    lobbyMapa.traverse(function(o){ if(o.isMesh){ o.receiveShadow = true; o.frustumCulled = false; var m = o.material; if(m && m.map){ m.map.anisotropy = 4; } if(m){ m.side = THREE.DoubleSide; if(/flame_final|fire_glow|light001_shader/i.test(m.name)){ m.blending = THREE.AdditiveBlending; m.transparent = true; m.depthWrite = false; m.alphaTest = 0; m.emissive = new THREE.Color(0xffffff); m.emissiveMap = m.map; m.color.setHex(0x000000); o.renderOrder = 2; } } } });
+    scene.add(lobbyMapa);
+    if(LOBBY) posicionaPalco();
+  }, undefined, function(e){ console.warn('[lobby] lobby.glb', e); });
+}
+function posicionaPalco(){      /* o heroi pisa no chao do mapa (raycast) no centro do tapete e olha para a camera */
+  var rc = new THREE.Raycaster(new THREE.Vector3(standPos.x, standPos.y + 6, standPos.z), new THREE.Vector3(0, -1, 0), 0, 30);
+  var hits = rc.intersectObject(lobbyMapa, true), y = standPos.y;
+  for(var i = 0; i < hits.length; i++){ if(hits[i].face && hits[i].face.normal.y > 0.5 && hits[i].point.y < standPos.y + 3.2){ y = hits[i].point.y; break; } }
+  standPos.y = y; standGroup.position.copy(standPos);
+  heroBaseYaw = Math.atan2(camBase.x - standPos.x, camBase.z - standPos.z);
+  activeHeroGroup.rotation.y = heroBaseYaw;
+}
+var heroBaseYaw = 0;
 
 function buildParticles(){
   var count = 90;
@@ -1572,8 +1606,8 @@ function loadCharacter3D(){
   gltfLoader.load(modeloLobby(c, cfg), function(gltf){
     var root = gltf.scene;
     var targetH = (c.charType === 'dwarf_f' || c.race === 'dwarf_f') ? 1.65 : ((c.charType === 'orc_m' || c.race === 'orc_m') ? 2.5 : 2.25);
-    root.scale.setScalar(targetH / 42.78);
-    root.position.set(0, 0.12, 0);
+    root.scale.setScalar(targetH / 42.78 * LOBBY_ESC);      /* escala do lobby nativo: 1 uu do L2 = 2/50 do mapa (humano ~1,7 do mapa, como as portas e tochas do castelo) */
+    root.position.set(0, 0, 0);
 
     root.traverse(function(child){
       if(child.isMesh){
@@ -1802,14 +1836,15 @@ function setupControls(){
   });
 
   window.addEventListener('wheel', function(e){
-    camera.position.z = Math.max(2.6, Math.min(7.0, camera.position.z + e.deltaY * 0.003));
+    lobbyZoom = Math.max(-1.5, Math.min(4.0, lobbyZoom - e.deltaY * 0.004)); enquadra();
   }, { passive:true });
 }
 
 /* [lobby-limpo] camera afastada: personagem inteiro visivel, mais ainda em tela larga e baixa (celular deitado) */
 function enquadra(){
-  var asp = innerWidth / Math.max(1, innerHeight), baixa = innerHeight < 520;
-  camera.position.set(0, baixa ? 1.3 : 1.6, baixa ? 6.2 : 5.6);
+  /* camera NATIVA do mapa (InterpolationPoint0 / Char_Select_Warp); a roda do mouse so aproxima/afasta ao longo do eixo dela */
+  camera.position.copy(camBase).addScaledVector(camFrente, lobbyZoom);
+  camera.lookAt(camera.position.clone().add(camFrente));
 }
 function onResize(){
   enquadra();
@@ -1828,9 +1863,9 @@ function animate(){
     bgMixers[i].update(dt);
   }
 
-  // Rotacao suave do dais do heroi ativo
-  if(!isDragging && activeHeroGroup){
-    activeHeroGroup.rotation.y += dt * 0.12;
+  // (o heroi fica parado de frente para a camera, como no L2; o mouse gira)
+  for(var t = 0; t < lobbyTochas.length; t++){      // tremida do fogo das tochas
+    lobbyTochas[t].l.intensity = 1.1 + Math.sin(time * 9.0 + lobbyTochas[t].fase) * 0.22 + (Math.random() - 0.5) * 0.18;
   }
 
   // Efeito cintilante de fogo nos braseiros
