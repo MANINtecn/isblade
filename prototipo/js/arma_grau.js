@@ -740,10 +740,10 @@
     },
     human_fighter: {
       naked: 'assets/personagens/human_fighter.glb?v=9',
-      sem:   'assets/personagens/human_fighter_nograde.glb?v=2',
-      D:     'assets/personagens/human_fighter_brigandine.glb?v=2',
-      C:     'assets/personagens/human_fighter_fullplate.glb?v=2',
-      B:     'assets/personagens/human_fighter_doom.glb?v=2',
+      sem:   'assets/personagens/human_fighter_nograde.glb?v=3',
+      D:     'assets/personagens/human_fighter_brigandine.glb?v=3',
+      C:     'assets/personagens/human_fighter_fullplate.glb?v=3',
+      B:     'assets/personagens/human_fighter_doom.glb?v=3',
       A:     'assets/personagens/human_fighter_imperial.glb?v=2',
       S:     'assets/personagens/human_fighter_imperial.glb?v=2'
     },
