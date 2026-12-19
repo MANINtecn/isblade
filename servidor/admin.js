@@ -433,59 +433,46 @@ function darKit(c, J, grauKey, targetId){
   inv.items = inv.items || [];
   inv.equip = inv.equip || {};
 
-  // Determina o tipo de arma da classe do alvo
-  let tipoArma = 'sword';
-  const armaAtual = alvo.arma || (alvo.pers && alvo.pers.classe) || '';
-  if(armaAtual.includes('clerigo') || armaAtual.includes('healer') || armaAtual === 'book') tipoArma = 'book';
-  else if(armaAtual.includes('guardiao') || armaAtual.includes('tank') || armaAtual === 'shield' || inv.equip.shield) tipoArma = 'shield';
-  else if(armaAtual.includes('mago') || armaAtual.includes('magic') || armaAtual === 'staff' || /elemental|spellsinger|spellhowler|bishop|l2mystic|mystic|wizard|cleric/.test(armaAtual)) tipoArma = 'staff';
-
-  const wpnBase = kit.armas[tipoArma] || kit.armas.sword;
-  const shdBase = (tipoArma === 'shield') ? (kit.armas.escudo || 'shield_guardian') : null;
-
-  // Cria ou equipa as peças do Set
-  const pecasSlots = ['helmet', 'chest', 'legs', 'gloves', 'boots'];
-  const genUid = () => 'k' + crypto.randomBytes(5).toString('hex');
-
-  pecasSlots.forEach((slot) => {
-    const baseId = kit.set[slot];
-    if(baseId){
-      let item = inv.items.find(i => i && i.base === baseId);
-      if(!item){
-        item = { uid: genUid(), base: baseId, rar: 'raro', en: 0, stats: {} };
-        inv.items.push(item);
-      }
-      inv.equip[slot] = item.uid;
-    } else if(slot === 'legs'){
-      // Set inteiriço (Full-body): desocupa a calça
-      delete inv.equip.legs;
-    }
-  });
-
-  // Cria ou equipa a Arma com o encantamento do Grau
-  let wpnItem = inv.items.find(i => i && i.base === wpnBase);
-  if(!wpnItem){
-    wpnItem = { uid: genUid(), base: wpnBase, rar: 'epico', en: kit.en, stats: {} };
-    inv.items.push(wpnItem);
-  } else {
-    wpnItem.en = kit.en;
+  /* [19/12/2026] KIT POR CLASSE (auditoria do F10): arma, escudo e armadura vem dos DADOS da classe do personagem (data/armas/<classe>.json e itens.json), nao mais por texto do id:
+     arco/adaga/dual/lanca para quem vive dessa arma, escudo para os tanks, cajado para os magos, 1 mao para o resto; armadura do tipo que a classe usa (armaduraClasse) no grau pedido. */
+  const RAIZ = path.join(__dirname, '..', 'prototipo', 'data');
+  if(!darKit._it){ try { darKit._it = JSON.parse(fs.readFileSync(path.join(RAIZ, 'itens.json'), 'utf8')); } catch(e){ darKit._it = { bases: [], armaduraClasse: {}, bagMax: 80 }; } }
+  const ITD = darKit._it, classe = String((alvo.pers && alvo.pers.classe) || '').toLowerCase();
+  let skillsCls = []; try { skillsCls = JSON.parse(fs.readFileSync(path.join(RAIZ, 'armas', classe + '.json'), 'utf8')).skills || []; } catch(e){}
+  const cont = {}; for(const s of skillsCls) for(const a of ((s.l2 && s.l2.armas) || [])) cont[a] = (cont[a] || 0) + 1;
+  const tipoArm = ((ITD.armaduraClasse || {})[classe] || ['light'])[0];                 /* heavy | light | robe */
+  const ehMago = tipoArm === 'robe';
+  let wTipo = 'SWORD'; const precisaEscudo = !!cont.SHIELD;
+  if(!ehMago) for(const t of ['BOW', 'DUAL', 'POLE', 'DAGGER']) if((cont[t] || 0) >= 3){ wTipo = t; break; }
+  const gKit = (kit.grau === 'sem' ? 'sem' : kit.grau), ruim = /Monster|Shadow|Traveler|Temporary|Kamex|Apprentice|Bone/i;
+  const melhor = (lista, chave) => lista.reduce((m, x) => (!m || chave(x) > chave(m)) ? x : m, null);
+  const okGrau = x => (x.grau || 'sem') === gKit && (x.preco || 0) > 0 && !ruim.test((x.name || '') + (x.desc || ''));
+  let wItem;
+  if(ehMago) wItem = melhor(ITD.bases.filter(x => x.slot === 'weapon' && okGrau(x) && /cajado \(mago\)/.test((x.l2 && x.l2.tipo) || '')), x => (x.l2.mAtk || 0));
+  else wItem = melhor(ITD.bases.filter(x => x.slot === 'weapon' && okGrau(x) && x.l2 && x.l2.arma === wTipo && !/mago/.test(x.l2.tipo || '')), x => (x.l2.pAtk || 0));
+  const sItem = precisaEscudo ? melhor(ITD.bases.filter(x => x.slot === 'shield' && okGrau(x)), x => (x.stats && x.stats.defesa) || 0) : null;
+  const pecas = {}; let inteira = false;
+  for(const slot of ['chest', 'helmet', 'gloves', 'boots', 'legs']){
+    if(slot === 'legs' && inteira) continue;
+    const it = melhor(ITD.bases.filter(x => x.slot === slot && ((slot === 'chest' || slot === 'legs') ? x.tipo === tipoArm : true) && okGrau(x)), x => (x.l2 && x.l2.pDef) || (x.stats && x.stats.defesa) || 0);
+    if(it){ pecas[slot] = it; if(slot === 'chest' && it.full) inteira = true; }
   }
-  inv.equip.weapon = wpnItem.uid;
+  const genUid = () => 'k' + crypto.randomBytes(5).toString('hex');
+  const bagMax = ITD.bagMax || 80;
+  const poe = (it, en) => {
+    let r = inv.items.find(i => i && i.base === it.id);
+    if(!r){ if(inv.items.length >= bagMax) return null; r = { uid: genUid(), base: it.id, rar: 'normal', stats: {} }; inv.items.push(r); }
+    if(en !== undefined) r.en = en; return r;
+  };
+  for(const slot of ['helmet', 'chest', 'legs', 'gloves', 'boots']){ if(pecas[slot]){ const r = poe(pecas[slot]); if(r) inv.equip[slot] = r.uid; } else delete inv.equip[slot]; }
+  const wpnBase = wItem ? wItem.id : null, wpnItem = wItem ? poe(wItem, kit.en) : null;
+  if(wpnItem) inv.equip.weapon = wpnItem.uid;
+  if(sItem){ const r = poe(sItem); if(r) inv.equip.shield = r.uid; } else delete inv.equip.shield;
   alvo.en = kit.en;
   alvo.enV = kit.en;
   alvo.wb = wpnBase;
-
-  // Cria ou equipa o Escudo se for Guardião
-  if(shdBase){
-    let shdItem = inv.items.find(i => i && i.base === shdBase);
-    if(!shdItem){
-      shdItem = { uid: genUid(), base: shdBase, rar: 'raro', en: 0, stats: {} };
-      inv.items.push(shdItem);
-    }
-    inv.equip.shield = shdItem.uid;
-  } else {
-    delete inv.equip.shield;
-  }
+  const nomeKit = `${classe || '?'} · ${wTipo}${ehMago ? '(cajado)' : ''}${precisaEscudo ? ' + escudo' : ''} · ${tipoArm}`;
+  if(CTX.Inv && CTX.Inv.garante) CTX.Inv.garante(alvo.pers);      /* normaliza ANTES de mandar o inventario */
 
   // Recalcula HP máximo
   if(CTX.pmaxMax){
@@ -504,7 +491,7 @@ function darKit(c, J, grauKey, targetId){
   CTX.difunde(c, { t: 'wb', v: alvo.id, b: wpnBase });
   CTX.difunde(c, { t: 'ent_update', id: alvo.id, lv: alvo.lv, hp: alvo.hp, pmax: alvo.pmax, en: alvo.en, wb: wpnBase });
 
-  broadcastSis(c, `👑 [ADMIN] Kit ${kit.nome} equipado com sucesso em ${alvo.nome}! (+${kit.en})`);
+  broadcastSis(c, `👑 [ADMIN] Kit ${kit.nome} equipado em ${alvo.nome}: ${nomeKit} (+${kit.en})`);
 }
 
 /* 7. God Mode (Invulnerabilidade) */
