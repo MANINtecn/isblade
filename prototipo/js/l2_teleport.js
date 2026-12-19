@@ -94,19 +94,7 @@
     }
     .l2-tp-bar-wrap {
       width: min(340px, 80vw);
-      height: 4px;
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 3px;
-      overflow: hidden;
       margin-bottom: 24px;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
-    }
-    .l2-tp-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #00d5ff, #f5c451);
-      box-shadow: 0 0 12px #00d5ff;
-      transition: width 0.7s cubic-bezier(0.1, 0.7, 0.1, 1);
     }
     .l2-tp-tip {
       font-size: 12px;
@@ -127,6 +115,7 @@
     var st = document.createElement('style');
     st.textContent = CSS;
     document.head.appendChild(st);
+    if(!document.querySelector('link[href*="barra_l2.css"]')){ var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = 'css/barra_l2.css?v=1'; document.head.appendChild(lk); }
 
     dom = document.createElement('div');
     dom.id = 'l2-tp-screen';
@@ -139,7 +128,7 @@
       <div class="l2-tp-title">DOBRANDO O ESPAÇO DIMENSIONAL</div>
       <div class="l2-tp-dest" id="l2-tp-dest-text">DESTINO</div>
       <div class="l2-tp-bar-wrap">
-        <div class="l2-tp-bar-fill" id="l2-tp-bar"></div>
+        <div class="l2b-trilho"><div class="l2b-vao"><i class="l2b-fill" id="l2-tp-bar"></i></div></div>
       </div>
       <div class="l2-tp-tip" id="l2-tp-tip-text">...</div>
     `;

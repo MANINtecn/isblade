@@ -1,0 +1,12 @@
+/* Barra de progresso no estilo L2: moldura bronze com friso dourado e losangos nas pontas, vao escuro com divisorias, enchimento azul do calibre nativo (mpbar). Unica barra do jogo: carregando, cidade, arena e teleporte usam estas classes. */
+.l2b-trilho{position:relative;box-sizing:border-box;width:100%;padding:4px;background:linear-gradient(#2b2218,#120e0a 55%,#1d160f);border:1px solid #05040a;border-radius:2px;
+  box-shadow:0 0 0 1px #8a6d2f,0 0 0 2px #1a130a,0 6px 26px rgba(0,0,0,.65),0 0 34px rgba(61,143,214,.12),inset 0 1px 0 rgba(255,211,107,.35)}
+.l2b-trilho:before,.l2b-trilho:after{content:"";position:absolute;top:50%;width:9px;height:9px;margin-top:-4.5px;background:linear-gradient(135deg,#ffd36b,#8a6d2f 60%,#3a2a10);transform:rotate(45deg);box-shadow:0 0 6px rgba(224,169,63,.5)}
+.l2b-trilho:before{left:-12px}.l2b-trilho:after{right:-12px}
+.l2b-vao{position:relative;height:16px;overflow:hidden;background:linear-gradient(#17141a,#312c31 40%,#24202a);box-shadow:inset 0 1px 3px #000,inset 0 0 0 1px #000}
+.l2b-vao:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 24px,rgba(0,0,0,.28) 24px 25px)}
+.l2b-fill{position:relative;display:block;height:100%;width:0;background:linear-gradient(#8fb2e6 0 1px,#5f86d6 1px 3px,#3d63b8 3px 7px,#294594 7px 11px,#1c3270 11px);transition:width .25s;box-shadow:0 0 10px rgba(110,160,255,.55)}
+.l2b-fill:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);background-size:220% 100%;animation:l2bBrilho 2.2s linear infinite}
+.l2b-fill:after{content:"";position:absolute;right:0;top:0;bottom:0;width:3px;background:linear-gradient(#fff,#bcd6ff 50%,#fff);box-shadow:0 0 8px 2px rgba(160,200,255,.85)}
+@keyframes l2bBrilho{from{background-position:120% 0}to{background-position:-120% 0}}
+.l2b-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 11px 'Cinzel',serif;letter-spacing:.08em;color:#ffe9a8;text-shadow:0 1px 3px #000,0 0 6px #000;z-index:2}
