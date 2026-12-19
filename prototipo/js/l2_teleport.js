@@ -115,7 +115,7 @@
     var st = document.createElement('style');
     st.textContent = CSS;
     document.head.appendChild(st);
-    if(!document.querySelector('link[href*="barra_l2.css"]')){ var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = 'css/barra_l2.css?v=3'; document.head.appendChild(lk); }
+    if(!document.querySelector('link[href*="barra_l2.css"]')){ var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = 'css/barra_l2.css?v=4'; document.head.appendChild(lk); }
 
     dom = document.createElement('div');
     dom.id = 'l2-tp-screen';
