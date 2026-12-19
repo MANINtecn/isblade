@@ -797,7 +797,7 @@ wss.on('connection', ws => {
     try { tratar(buf); } catch (e) { console.error('ERRO em mensagem:', e && e.stack || e); }
   });
   const tratar = buf => {
-    if(++msgs > 80) return; let m; try { m = JSON.parse(buf); } catch (e) { return; }
+    if(++msgs > 80) return; let m; try { m = JSON.parse(buf); } catch (e) { return; } if(!m || typeof m !== 'object') return;
     if(m.t === 'join' && !J){
       let pers = null, conta = null;
       if(AUTH){
