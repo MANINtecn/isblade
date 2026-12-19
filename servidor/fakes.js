@@ -17,10 +17,10 @@
 const NOMES_BOTS = [
   'SirKael', 'ShadowBlade', 'Valkyrie', 'BloodHunter', 'Khadgar',
   'Raven', 'IronClad', 'Slayer', 'StormRider', 'Nightfall',
-  'BladeDancer', 'AbyssWalker', 'SpellSinger', 'Titan', 'Destroyer',
-  'GhostSentinel', 'Hawkeye', 'SilverRanger', 'Paladin', 'DarkAvenger',
-  'TreasureHunter', 'PlainsWalker', 'SoulBreaker', 'Warlock', 'PhantomSummoner',
-  'Dreadnought', 'GrandKhavatari', 'Doomcryer', 'Hierophant', 'EvaSaint',
+  'Zephyr', 'Obsidian', 'Vortex', 'Titan', 'Destroyer',
+  'Falkor', 'Corvo', 'Tempest', 'Aurelius', 'Dagon',
+  'Ember', 'Sirocco', 'Grimm', 'Wyvern', 'Morrigan',
+  'Bastion', 'Ragnar', 'Doomwing', 'Solaris', 'Evander',
   'Aries', 'Kronos', 'Artemis', 'Balthazar', 'Mordred'
 ];
 
@@ -74,6 +74,44 @@ CLASSES_MAP.staff = CLASSES_MAP.mago;
 CLASSES_MAP.healer = CLASSES_MAP.clerigo;
 CLASSES_MAP.curandeiro = CLASSES_MAP.clerigo;
 CLASSES_MAP.book = CLASSES_MAP.clerigo;
+
+/* [bots-l2] classes nativas do L2: o id e' o mesmo de data/armas/<id>.json (vira bot.arma); aqui so o corpo e o tipo de arma 3D (os mesmos ja usados pelos bots) */
+const L2_BOTS = {};
+(function(){
+  const mk = (raca, tipo, ids) => ids.split(' ').forEach(id => { L2_BOTS[id] = { raca, tipo }; });
+  mk('human_m', 'sword', 'humanfighter warrior rogue gladiator warlord treasurehunter hawkeye duelist dreadnought adventurer sagittarius');
+  mk('human_m', 'shield', 'knight paladin darkavenger phoenixknight hellknight');
+  mk('magic_m', 'staff', 'humanmystic humanwizard cleric elemental bishop necromancer warlock prophet archmage soultaker arcanalord cardinal hierophant');
+  mk('elf_f', 'sword', 'elvenfighter elvenscout swordsinger plainswalker silverranger swordmuse windrider moonlightsentinel');
+  mk('elf_f', 'shield', 'elfknight templeknight evastemplar');
+  mk('elf_f', 'staff', 'elvenmystic elvenwizard spellsinger elvenoracle elementalsummoner elvenelder mysticmuse elementalmaster evassaint');
+  mk('darkelf_f', 'sword', 'darkfighter assassin bladedancer abysswalker phantomranger spectraldancer ghosthunter ghostsentinel');
+  mk('darkelf_f', 'shield', 'palusknight shillienknight shillientemplar');
+  mk('darkelf_f', 'staff', 'darkmystic darkwizard spellhowler shillienoracle phantomsummoner shillienelder stormscreamer spectralmaster shilliensaint');
+})();
+const L2_CURANDEIROS = new Set('cleric bishop cardinal prophet hierophant elvenoracle elvenelder evassaint shillienoracle shillienelder shilliensaint'.split(' '));
+/* papel de cada skill do json (suporte.tipo / proj / area): 'dano' | 'cura' (um alvo) | 'cura_eu' | 'curag' (grupo) | 'revive' | 'buff' | '' (ignora: invocar, pet, debuff, cubic...) */
+function papelSk(sk){
+  const st = sk.suporte && sk.suporte.tipo, al = sk.l2 && sk.l2.alvo;
+  if(st === 'revive') return 'revive';
+  if(st === 'curagrupo') return 'curag';
+  if(st === 'cura') return al === 'TARGET_SELF' ? 'cura_eu' : 'cura';
+  if(st === 'buffl2') return 'buff';
+  if(st) return '';
+  if(al === 'TARGET_UNDEAD' || sk.so) return '';
+  return (sk.proj || sk.area || sk.linha || sk.dmg > 0) ? 'dano' : '';
+}
+const L2_KIT = {};      /* id -> [{ papel, range, minLvl }] na ordem do json (o indice e' o mesmo que o servidor usa em atk.i) */
+try {
+  const fsK = require('fs'), pathK = require('path'), dirK = pathK.join(__dirname, '..', 'prototipo', 'data', 'armas');
+  for(const id in L2_BOTS){ const j = JSON.parse(fsK.readFileSync(pathK.join(dirK, id + '.json'), 'utf8')); L2_KIT[id] = (j.skills || []).map(sk => ({ papel: papelSk(sk), range: +sk.range || 3, minLvl: (sk.l2 && sk.l2.minLvl) || 99 })); }
+} catch(e) { console.warn('[bots-l2] sem kits:', e.message); }
+/* kit do bot no nivel lv: indices por papel (so skills que o nivel ja libera) */
+function kitL2(id, lv){
+  const k = { dano: [], cura: [], cura_eu: [], curag: [], revive: [], buff: [] }, L = L2_KIT[id] || [];
+  L.forEach((s, i) => { if(s.papel && s.minLvl <= lv) k[s.papel].push(i); });
+  return k;
+}
 
 const COMBOS_BASICOS = ['sweep', 'thrust', 'spin'];
 const sorteio = a => a[Math.floor(Math.random() * a.length)];
@@ -294,7 +332,10 @@ function spawnBots(opts){
   const modo = opts.modo || 'pvp'; // 'pvp', 'inimigo', 'treino'
   const lv = Math.max(1, Math.min(85, opts.lv || 40));
   const team = (opts.team === 'A' || opts.team === 'B') ? opts.team : '';
-  const classeDesejada = (opts.classe || '').toLowerCase().trim();
+  /* [19/12] dono: os botoes do F10/TVT (guerreiro, guardiao, mago, clerigo) criavam as classes do prototipo antigo; agora sorteiam classes NATIVAS do L2 do mesmo papel */
+  const PAPEL_L2 = { guerreiro: 'humanfighter,warrior,gladiator,hawkeye,treasurehunter,elvenfighter,swordsinger,darkfighter,assassin', guardiao: 'knight,paladin,darkavenger,elfknight,templeknight,palusknight,shillienknight',
+    mago: 'humanwizard,elemental,spellsinger,darkwizard,spellhowler,necromancer,archmage,warlock', clerigo: 'cleric,bishop,elvenoracle,shillienoracle,prophet,cardinal', healer: 'cleric,bishop,elvenoracle,shillienoracle,prophet,cardinal', curandeiro: 'cleric,bishop,elvenoracle,shillienoracle,prophet,cardinal' };
+  const classeDesejada = PAPEL_L2[(opts.classe || '').toLowerCase().trim()] || (opts.classe || '').toLowerCase().trim();
   const comHealer = !!opts.comHealer;
 
   let criados = 0;
@@ -303,7 +344,13 @@ function spawnBots(opts){
 
     // Escolha da Persona (Classe + Raça + Arma)
     let persona;
-    if(classeDesejada && CLASSES_MAP[classeDesejada]){
+    let idL2;
+    if(classeDesejada){ const ls = classeDesejada.split(',').map(x => x.trim()); idL2 = ls[i % ls.length]; }
+    else { const pap = comHealer && i < 3 ? ['clerigo', 'guardiao', 'mago'][i] : ['guerreiro', 'guardiao', 'mago', 'clerigo', 'guerreiro', 'guerreiro'][i % 6], ls = PAPEL_L2[pap].split(','); idL2 = ls[Math.floor(Math.random() * ls.length)]; }      /* [19/12] sem classe escolhida: mistura de classes L2 (nunca mais as do prototipo) */      /* 'paladin,bishop,spellsinger' = time misto, um por vez */
+    if(idL2 && L2_BOTS[idL2]){      /* [bots-l2] classe nativa do L2: a arma do bot = id da classe (kit e pose vem de data/armas/<id>.json) */
+      const b = L2_BOTS[idL2];
+      persona = { raca: b.raca, cls: L2_CURANDEIROS.has(idL2) ? 'clerigo' : (b.tipo === 'staff' ? 'magic' : 'fighter'), arma: idL2, tipo: b.tipo, l2: true };
+    } else if(classeDesejada && CLASSES_MAP[classeDesejada]){
       persona = sorteio(CLASSES_MAP[classeDesejada]);
     } else if(comHealer && i === 0){
       // 1º bot do time é sempre o Healer / Clérigo (Livro Astral)
@@ -318,7 +365,11 @@ function spawnBots(opts){
       persona = sorteio(RACAS_BASE);
     }
 
-    const setup = setupPorNivel(persona.raca, persona.arma, lv);
+    const setup = setupPorNivel(persona.raca, persona.tipo || persona.arma, lv);
+    if(persona.l2){      /* [bots-l2] kit nativo do nivel + vida do L2 da classe */
+      setup.kit = kitL2(persona.arma, lv); setup.skills = [].concat(setup.kit.dano, setup.kit.cura, setup.kit.cura_eu, setup.kit.curag, setup.kit.revive, setup.kit.buff);
+      try { setup.hpBase = require('./status_l2.js').statusBot(persona.arma, lv, setup.grau).hpMax || setup.hpBase; } catch(e) { /* mantem a vida do tipo */ }
+    }
     const nomeBase = nomeDisponivel();
     const nome = team ? (team === 'A' ? 'Azul_' : 'Verm_') + nomeBase : nomeBase;
 
@@ -369,6 +420,9 @@ function spawnBots(opts){
       raca: setup.raca,
       cls: persona.cls,
       arma: persona.arma,
+      tipoArma: persona.tipo || persona.arma,      /* 'sword' | 'shield' | 'staff' | 'book' (tipo de arma 3D; para classes L2 a arma e' o id da classe) */
+      l2: persona.l2 ? setup.kit : null,           /* [bots-l2] kit por papel (indices de data/armas/<id>.json) */
+      tBuff: 0, nBuff: 0,
       wb: setup.wb,
       en: setup.en,
       grau: setup.grau,
@@ -698,6 +752,61 @@ function buscaAlvo(bot, c, t){
   return melhor;
 }
 
+/* ---- [bots-l2] IA com o kit nativo do L2 ---- */
+const prontaL2 = (bot, i, t) => !bot.cd[bot.arma + i] || t >= bot.cd[bot.arma + i];
+const sorteiaProntas = (bot, lista, t, dist) => { const k = L2_KIT[bot.arma] || []; const p = lista.filter(i => prontaL2(bot, i, t) && (dist === undefined || dist <= k[i].range + 0.3)); return p.length ? sorteio(p) : -1; };
+/* lanca a skill i do kit: o servidor (ataque -> suporteSkill/areaSkill/criaProj) cuida de efeito, recarga e dano; aqui so a mira/aliado */
+function lancaSk(c, bot, i, t, alvo){
+  const m = { k: 's', i, f: bot.f, p: 1 };
+  if(alvo){ m.al = alvo.id; m.x = alvo.x; m.z = alvo.z; }
+  bot.tAtk = t + 0.95; bot.tSkill = t + 1.2 + Math.random() * 1.2;
+  ataqueBot(c, bot, m);
+}
+/* skill de ataque / buff na luta (retorna true se lancou algo) */
+function lancaL2(c, bot, alvo, dist, t, usaSkill){
+  const K = bot.l2;
+  if(t > bot.tBuff && bot.nBuff < K.buff.length){ const i = K.buff[bot.nBuff++]; bot.tBuff = t + 1.3; if(prontaL2(bot, i, t)){ lancaSk(c, bot, i, t, bot); return true; } }      /* buffs do kit: 1 vez cada, no inicio da luta */
+  if(!usaSkill) return false;
+  const i = sorteiaProntas(bot, K.dano, t, dist);
+  if(i < 0) return false;
+  lancaSk(c, bot, i, t, alvo); bot.tSkill = t + 1.8 + Math.random() * 1.6;
+  return true;
+}
+/* curandeiro L2 (Cleric/Bishop/Oracle/Saint...): ressuscita, cura a si e ao aliado mais ferido pelo kit; retorna true se agiu neste tick */
+function healerL2(c, bot, t, dt){
+  const K = bot.l2; if(!K) return false;
+  let perseguidor = null, dMin = 4.5;
+  for(const I of c.jog.values()){ if(I.morto || I.hp <= 0 || (bot.team && I.team === bot.team)) continue; if(CTX.aliadoDe && CTX.aliadoDe(c, bot, I, t)) continue; const d = Math.hypot(I.x - bot.x, I.z - bot.z); if(d < dMin){ dMin = d; perseguidor = I; } }
+  if(perseguidor){      /* inimigo colado: foge para o aliado mais perto (ou para longe do inimigo) */
+    let alvoF = null, dF = 999;
+    for(const W of c.jog.values()){ if(W === bot || W.morto || W.hp <= 0 || W.cls === 'clerigo') continue; if((bot.team && W.team === bot.team) || (CTX.aliadoDe && CTX.aliadoDe(c, bot, W, t))){ const d = Math.hypot(W.x - bot.x, W.z - bot.z); if(d < dF){ dF = d; alvoF = W; } } }
+    const vx = alvoF ? alvoF.x - bot.x : bot.x - perseguidor.x, vz = alvoF ? alvoF.z - bot.z : bot.z - perseguidor.z, vd = Math.hypot(vx, vz) || 1;
+    bot.f = r2(Math.atan2(vx, vz)); bot.a = 'run'; bot.guarda = false; bot.x = r2(bot.x + vx / vd * 5.8 * dt); bot.z = r2(bot.z + vz / vd * 5.8 * dt);
+    return true;
+  }
+  const alcance = i => ((L2_KIT[bot.arma] || [])[i] || { range: 12 }).range;
+  /* 1. ressurreicao em aliado caido ate 14 m */
+  let caido = null, dC = 14;
+  for(const W of c.jog.values()){ if(W === bot || !W.morto || W.hp > 0) continue; if(bot.team && W.team && bot.team !== W.team) continue; if(CTX.aliadoDe && !CTX.aliadoDe(c, bot, W, t)) continue; const d = Math.hypot(W.x - bot.x, W.z - bot.z); if(d < dC){ dC = d; caido = W; } }
+  if(caido && t > bot.tAtk){ const i = sorteiaProntas(bot, K.revive, t, dC); if(i >= 0){ bot.f = r2(Math.atan2(caido.x - bot.x, caido.z - bot.z)); lancaSk(c, bot, i, t, caido); bot.tAtk = t + 2.5; return true; } }
+  /* 2. cura propria < 65% */
+  if(bot.hp < bot.pmax * 0.65 && t > bot.tAtk){ const i = sorteiaProntas(bot, K.cura_eu.concat(K.cura), t); if(i >= 0){ lancaSk(c, bot, i, t, bot); bot.tAtk = t + 1.0; return true; } }
+  /* 3. aliado mais ferido (< 85%) ate 36 m; 2+ feridos perto = cura em grupo */
+  let ferido = null, pMin = 0.85, nFer = 0;
+  for(const W of c.jog.values()){ if(W.morto || W.hp <= 0) continue; if(bot.team && W.team && bot.team !== W.team) continue; if(CTX.aliadoDe && !CTX.aliadoDe(c, bot, W, t)) continue; const d = Math.hypot(W.x - bot.x, W.z - bot.z), pc = W.hp / (W.pmax || 1); if(pc < 0.85 && d < 18) nFer++; if(pc < pMin && d < 36){ pMin = pc; ferido = W; } }
+  if(!ferido) return false;
+  const dx = ferido.x - bot.x, dz = ferido.z - bot.z, dist = Math.hypot(dx, dz) || 0.001; bot.f = r2(Math.atan2(dx, dz));
+  if(dist > 12){ bot.a = 'run'; const k = Math.min(dist - 8, 6.2 * dt); bot.x = r2(bot.x + dx / dist * k); bot.z = r2(bot.z + dz / dist * k); return true; }
+  if(t > bot.tAtk){
+    let i = nFer >= 2 ? sorteiaProntas(bot, K.curag, t) : -1;
+    if(i < 0) i = sorteiaProntas(bot, K.cura, t, dist);
+    if(i < 0 && ferido === bot) i = sorteiaProntas(bot, K.cura_eu, t);
+    if(i >= 0){ lancaSk(c, bot, i, t, ferido); bot.tAtk = t + 0.9 + Math.random() * 0.3; return true; }
+    return false;      /* tudo em recarga: volta a lutar (skill de dano / ataque basico) */
+  }
+  bot.a = 'idle'; return true;
+}
+
 /* Laço de IA dos bots (chamado no tick do server.js) */
 function tick(t, dt){
   if(!CTX || bots.size === 0) return;
@@ -758,8 +867,8 @@ function tick(t, dt){
       // Um jogador humano não continua batendo suicida com 10% de HP; ele desengaja e busca suporte!
       const hpPct = (bot.hp || 0) / (bot.pmax || 1);
       const isHealer = bot.arma === 'book' || bot.cls === 'clerigo';
-      const isGuardiao = bot.arma === 'shield';
-      const isMago = bot.arma === 'staff';
+      const isGuardiao = bot.tipoArma === 'shield';
+      const isMago = bot.tipoArma === 'staff';
 
       if(hpPct < 0.28 && bot.iaTipo === 'humano' && !isHealer && bot.ordem !== 'avancar'){
         if(t > bot.tRecuo){
@@ -792,7 +901,8 @@ function tick(t, dt){
       }
 
       // IA DEDICADA DE CLÉRIGO / HEALER (LIVRO ASTRAL)
-      if(isHealer){
+      if(isHealer && bot.l2 && healerL2(c, bot, t, dt)) continue;      /* [bots-l2] curandeiro nativo do L2: cura/ressuscita pelo kit da classe */
+      if(isHealer && !bot.l2){
         // Instinto de Sobrevivência & Fuga Tática do Healer:
         // Se um inimigo estiver colado no curandeiro (< 4.2m), ele NÃO fica parado apanhando!
         let perseguidor = null;
@@ -821,7 +931,7 @@ function tick(t, dt){
           let protetor = null;
           let menorDistP = 999;
           for(const W of c.jog.values()){
-            if(W === bot || W.morto || W.hp <= 0 || W.arma === 'book') continue;
+            if(W === bot || W.morto || W.hp <= 0 || W.arma === 'book' || W.cls === 'clerigo') continue;
             if((bot.team && W.team === bot.team) || (CTX.aliadoDe && CTX.aliadoDe(c, bot, W, t))){
               const d = Math.hypot(W.x - bot.x, W.z - bot.z);
               if(d < menorDistP){ menorDistP = d; protetor = W; }
@@ -1111,10 +1221,16 @@ function tick(t, dt){
           const temSkills = bot.skills && bot.skills.length > 0;
           const usaSkill = temSkills && t > bot.tSkill && Math.random() < 0.55;
 
-          if(isHealerCombat){
+          if(isHealerCombat && !bot.l2){
             // Ataque de luz do clérigo
             bot.a = 'c_s1';
             ataqueBot(c, bot, { k: 'b', id: 'thrust', f: bot.f });
+          } else if(bot.l2 && lancaL2(c, bot, alvo, dist, t, usaSkill)){
+            /* [bots-l2] skill nativa lancada (buff, ataque do kit) */
+          } else if(bot.l2){
+            const golpe = COMBOS_BASICOS[(bot.combo++) % COMBOS_BASICOS.length];
+            bot.a = bot.combo % 2 ? 'slash1' : 'slash2';
+            ataqueBot(c, bot, { k: 'b', id: golpe, f: bot.f });
           } else if(usaSkill){
             // Filtra skills que não estão em cooldown no servidor
             const skillsProntas = bot.skills.filter(i => {
