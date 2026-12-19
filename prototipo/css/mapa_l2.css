@@ -1,0 +1,61 @@
+/* mapa_l2.css — Mapa (Alt+M) e botoes do radar no tema carmesim da HUD do L2. Logica em js/mapa_l2.js. */
+#mapa-l2 {
+  position: fixed; left: 60px; top: 50px; width: 568px; display: none; z-index: 9060; color: #c8c0b0; user-select: none; -webkit-user-select: none;
+  font: 11px Tahoma, Arial, sans-serif; box-shadow: 0 10px 34px rgba(0,0,0,.88);
+}
+#mapa-l2.on { display: block; }
+#mapa-l2 .mp-tb {
+  position: relative; height: 20px; cursor: move;
+  background: url("../assets/ui/ikarustm/FrameBackLeft.png") no-repeat 0 0 / 16px 32px,
+              url("../assets/ui/ikarustm/FrameBackRight.png") no-repeat 100% 0 / 16px 32px,
+              url("../assets/ui/ikarustm/FrameBackMid.png") repeat-x 0 0 / 16px 32px;
+}
+#mapa-l2 .mp-tb b { position: absolute; left: 12px; top: 3px; font-weight: 400; color: #e2d6b5; letter-spacing: .2px; }
+#mapa-l2 .mp-x {
+  position: absolute; right: 5px; top: 3px; width: 16px; height: 16px; border: 0; padding: 0; cursor: pointer;
+  background: url("../assets/ui/ikarustm/FrameCloseBtn.png") no-repeat 0 0;
+}
+#mapa-l2 .mp-x:hover { background-image: url("../assets/ui/ikarustm/frameclosebtn_over.png"); }
+#mapa-l2 .mp-x:active { background-image: url("../assets/ui/ikarustm/FrameCloseOnBtn.png"); }
+#mapa-l2 .mp-co { background: #0c0a0a; border: 1px solid #54504e; border-top: 0; padding: 6px 7px 7px; }
+#mapa-l2 .mp-abas { display: flex; align-items: center; gap: 4px; height: 24px; }
+#mapa-l2 .mp-abas button.ab {
+  width: 74px; height: 23px; border: 0; padding: 0; cursor: pointer; color: #b8b0a0; font: 11px Tahoma, Arial, sans-serif;
+  background: url("../assets/ui/l2c/btn1.png?v=1") 0 0 / 100% 100% no-repeat;
+}
+#mapa-l2 .mp-abas button.ab:hover { background-image: url("../assets/ui/l2c/btn1_over.png?v=1"); color: #fff; }
+#mapa-l2 .mp-abas button.ab.on { background-image: url("../assets/ui/l2c/btn1_on.png?v=1"); color: #fff; }
+#mapa-l2 .mp-abas .esp { flex: 1; }
+#mapa-l2 .mp-abas .zm { width: 20px; height: 20px; border: 0; padding: 0; cursor: pointer; background-size: 20px 20px; background-color: transparent; }
+#mapa-l2 .mp-abas .zm.in { background-image: url("../assets/mapa/mapbutton_zoomin1.png"); }
+#mapa-l2 .mp-abas .zm.in:hover { background-image: url("../assets/mapa/mapbutton_zoomin1_over.png"); }
+#mapa-l2 .mp-abas .zm.out { background-image: url("../assets/mapa/mapbutton_zoomout1.png"); }
+#mapa-l2 .mp-abas .zm.out:hover { background-image: url("../assets/mapa/mapbutton_zoomout1_over.png"); }
+#mapa-l2 .mp-abas .zm.eu { background-image: url("../assets/mapa/mapicon_mark.png"); background-size: 18px 18px; background-repeat: no-repeat; background-position: center; }
+#mapa-l2 .mp-vp { position: relative; width: 552px; height: 410px; margin-top: 3px; border: 1px solid #3c3836; background: #14100d; overflow: hidden; cursor: grab; touch-action: none; }
+#mapa-l2 .mp-vp.arr { cursor: grabbing; }
+#mapa-l2 canvas { display: block; width: 552px; height: 410px; }
+#mapa-l2 .mp-tip {
+  position: absolute; display: none; max-width: 230px; padding: 4px 7px; pointer-events: none; z-index: 3;
+  background: rgba(10,8,8,.94); border: 1px solid #6a6462; color: #d8d0c0; line-height: 1.35;
+}
+#mapa-l2 .mp-tip b { color: #e2d6b5; font-weight: 700; }
+#mapa-l2 .mp-leg { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 9px; margin-top: 6px; min-height: 16px; }
+#mapa-l2 .mp-leg i { display: inline-block; width: 11px; height: 11px; margin-right: 4px; vertical-align: -2px; border: 1px solid rgba(255,255,255,.45); border-radius: 50%; }
+#mapa-l2 .mp-leg label { cursor: pointer; display: inline-flex; align-items: center; gap: 4px; color: #b8b0a0; }
+#mapa-l2 .mp-leg input { appearance: none; -webkit-appearance: none; width: 12px; height: 12px; margin: 0; cursor: pointer; background: url("../assets/ui/l2c/checkbox.png") 0 0 / 12px 12px no-repeat; }
+#mapa-l2 .mp-leg input:checked { background-image: url("../assets/ui/l2c/checkbox_checked.png"); }
+#mapa-l2 .mp-info { margin-top: 5px; padding: 4px 7px; min-height: 28px; background: #151111; border: 1px solid #2f2a29; color: #cfc7b6; line-height: 1.4; }
+#mapa-l2 .mp-info b { color: #e8c76a; font-weight: 700; }
+#mapa-l2 .mp-info .dir { color: #ff8a98; }
+
+/* radar: botoes ao lado do aro (zoom, norte fixo/gira, mapa) */
+#minimap-wrap .mm-b { position: absolute; left: -17px; width: 16px; height: 16px; padding: 0; border: 0; cursor: pointer; background-color: transparent; background-repeat: no-repeat; background-position: center; background-size: 16px 16px; opacity: .88; z-index: 2; }
+#minimap-wrap .mm-b:hover { opacity: 1; filter: brightness(1.25); }
+#minimap-wrap .mm-b.in { top: 16px; background-image: url("../assets/mapa/mapbutton_zoomin1.png"); }
+#minimap-wrap .mm-b.out { top: 35px; background-image: url("../assets/mapa/mapbutton_zoomout1.png"); }
+#minimap-wrap .mm-b.rot { top: 54px; background-image: url("../assets/mapa/radar_n.png"); background-size: 14px 14px; }
+#minimap-wrap .mm-b.rot.fix { filter: grayscale(1) brightness(.8); }
+#minimap-wrap .mm-b.map { top: 73px; background-image: url("../assets/ui/l2c/menubutton3.png?v=1"); background-size: 16px 16px; }
+body.is-touch #minimap-wrap .mm-b { display: none; }
+@media (max-width: 640px) { #mapa-l2 { left: 4px !important; width: calc(100vw - 8px); max-width: 568px; } #mapa-l2 .mp-vp, #mapa-l2 canvas { width: 100%; } }

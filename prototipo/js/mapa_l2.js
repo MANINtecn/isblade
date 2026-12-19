@@ -1,0 +1,297 @@
+/* mapa_l2.js — Mapa de Dion (Alt+M, botao do mapa do menu) e radar (minimapa) no tema carmesim do L2.
+   Dados: data/mapa_dion.json (gerado por tools/dion/gerar_mapa_dion.py a partir dos spawns e NPCs reais); imagens em assets/mapa/.
+   Convencao: coordenadas "Dion local" (x, z); mundo = x + 1500. Norte = -z (para cima no mapa), leste = +x.
+   API: MapaL2.alterna(), MapaL2.abre(), MapaL2.fecha(), MapaL2.radar() (chamado por updateCityMinimap em cidade.html). */
+window.MapaL2 = (function(){
+  'use strict';
+  var A = 'assets/mapa/', V = '?v=1';
+  var D = null, IMG = {}, pronto = false, carregando = false;
+  var el = null, cv = null, cx2 = null, vp = null, tip = null, info = null, loopId = 0, aberto = false;
+  var aba = 'regiao';
+  var view = { regiao: { ix: 512, iy: 512, k: 0.42 }, vila: { ix: 320, iy: 300, k: 0.85 } };
+  var opt = { zonas: true, npcs: true }, hits = [], W = 552, H = 410, dpr = 1, centrou = false;
+  var ICO = 18, NOME_ICO = { gatekeeper: 'Gatekeeper (teleporte)', templo: 'Templo', ferreiro: 'Ferreiro', orc: 'Guilda dos Orcs', armas: 'Armas e Armaduras',
+    guerreiro: 'Guilda dos Guerreiros', armazem: 'Armazém', mercearia: 'Mercearia', darkelf: 'Guilda dos Elfos Negros' };
+  var RAIOS = [70, 120, 200, 350], mm = { z: 1, rot: true };
+  try { var q = JSON.parse(localStorage.getItem('isblade.radar') || '{}'); if(typeof q.z === 'number') mm.z = Math.max(0, Math.min(3, q.z | 0)); if(q.rot === false) mm.rot = false; } catch(_){}
+  function salvaMM(){ try { localStorage.setItem('isblade.radar', JSON.stringify(mm)); } catch(_){} }
+
+  /* ---------------- dados ---------------- */
+  function carrega(cb){
+    if(pronto){ cb && cb(); return; }
+    if(carregando){ if(cb) (carrega._f = carrega._f || []).push(cb); return; }
+    carregando = true; if(cb) (carrega._f = carrega._f || []).push(cb);
+    fetch('data/mapa_dion.json' + V).then(function(r){ return r.json(); }).then(function(d){
+      D = d; var falta = 0, lista = { base: D.regiao.img, zon: D.regiao.zonas, vila: D.vila.img, ico: A + 'icones.png', arrow: A + 'radar_arrow.png', n: A + 'radar_n.png', pin: A + 'mapicon_mark.png' };
+      Object.keys(lista).forEach(function(k){ falta++; var i = new Image(); i.onload = i.onerror = function(){ if(--falta === 0){ pronto = true; try { mascaraVila(); } catch(_){} (carrega._f || []).forEach(function(f){ try { f(); } catch(_){} }); carrega._f = []; } }; i.src = lista[k] + V; IMG[k] = i; });
+    }).catch(function(e){ carregando = false; try { console.warn('mapa_l2: dados nao carregaram', e); } catch(_){} });
+  }
+
+  /* a vila nativa vira um recorte com borda suave, para entrar por cima do terreno (mapa em zoom e radar) */
+  function mascaraVila(){
+    var o = document.createElement('canvas'); o.width = o.height = 640; var c = o.getContext('2d'); c.drawImage(IMG.vila, 0, 0);
+    c.globalCompositeOperation = 'destination-in'; var g = c.createRadialGradient(330, 300, 150, 330, 300, 300); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(.62, 'rgba(0,0,0,.9)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = g; c.fillRect(0, 0, 640, 640); IMG.vilaM = o;
+  }
+  /* desenha a vila no referencial em unidades de Dion (origem = ponto 0,0 do chamador); u = px de tela por unidade */
+  function vilaEm(c, u){
+    if(!IMG.vilaM) return; var C = D.vila; c.save(); c.translate((0 - C.bx) / C.ax * u, (0 - C.bz) / C.az * u); c.scale(u / C.ax, u / C.az); c.drawImage(IMG.vilaM, 0, 0); c.restore();
+  }
+
+  /* ---------------- jogador ---------------- */
+  function eu(){
+    var S = window.S; if(!S || typeof S.px !== 'number') return null;
+    var x = S.px - 1500, z = S.pz;
+    var dentro = D && x > D.regiao.x0 - 20 && x < D.regiao.x1 + 20 && z > D.regiao.z0 - 20 && z < D.regiao.z1 + 20;
+    var h = 0, c = window.camera;
+    try { if(c && c.getWorldDirection){ var v = c.getWorldDirection(new c.position.constructor()); h = Math.atan2(v.x, -v.z); } } catch(_){}
+    return { x: x, z: z, h: h, dentro: !!dentro, nv: S.lvl || 1 };
+  }
+  function imgReg(x, z){ var R = D.regiao; return [(x - R.x0) / (R.x1 - R.x0) * R.n, (z - R.z0) / (R.z1 - R.z0) * R.n]; }
+  function vilaUn(px, py){ var C = D.vila; return [(px - C.bx) / C.ax, (py - C.bz) / C.az]; }
+  function imgVila(x, z){ var C = D.vila; return [C.ax * x + C.bx, C.az * z + C.bz]; }
+  function proj(x, z){ return aba === 'vila' ? imgVila(x, z) : imgReg(x, z); }
+  var BUSSOLA = ['Norte', 'Nordeste', 'Leste', 'Sudeste', 'Sul', 'Sudoeste', 'Oeste', 'Noroeste'];
+  function direcao(dx, dz){ var a = Math.atan2(dx, -dz); if(a < 0) a += Math.PI * 2; return BUSSOLA[Math.round(a / (Math.PI / 4)) % 8]; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* spot recomendado para o nivel do jogador: o mais proximo com nivel entre nv-3 e nv+2; senao o mais proximo acima */
+  function recomenda(p){
+    if(!D || !p) return null; var best = null, bd = 1e12, alt = null, ad = 1e12;
+    D.spots.forEach(function(s){
+      var d = (s.x - p.x) * (s.x - p.x) + (s.z - p.z) * (s.z - p.z);
+      if(s.nv >= p.nv - 3 && s.nv <= p.nv + 2){ if(d < bd){ bd = d; best = s; } }
+      else if(s.nv > p.nv + 2){ if(d < ad){ ad = d; alt = s; } }
+    });
+    var s = best || alt; if(!s) return null; var dx = s.x - p.x, dz = s.z - p.z;
+    return { s: s, dist: Math.round(Math.sqrt(dx * dx + dz * dz)), dir: direcao(dx, dz), ideal: !!best };
+  }
+
+  /* ---------------- janela ---------------- */
+  function monta(){
+    if(el) return;
+    el = document.createElement('div'); el.id = 'mapa-l2'; el.className = 'ui';
+    el.innerHTML = '<div class="mp-tb"><b>Mapa — Dion</b><button type="button" class="mp-x" title="Fechar"></button></div>' +
+      '<div class="mp-co"><div class="mp-abas"><button type="button" class="ab on" data-a="regiao">Região</button><button type="button" class="ab" data-a="vila">Vila</button><span class="esp"></span>' +
+      '<button type="button" class="zm eu" title="Centralizar em você"></button><button type="button" class="zm out" title="Diminuir"></button><button type="button" class="zm in" title="Ampliar"></button></div>' +
+      '<div class="mp-vp"><canvas></canvas><div class="mp-tip"></div></div>' +
+      '<div class="mp-leg"></div><div class="mp-info"></div></div>';
+    document.body.appendChild(el);
+    vp = el.querySelector('.mp-vp'); cv = el.querySelector('canvas'); cx2 = cv.getContext('2d'); tip = el.querySelector('.mp-tip'); info = el.querySelector('.mp-info');
+    ['pointerdown', 'keydown', 'wheel', 'click'].forEach(function(ev){ el.addEventListener(ev, function(e){ e.stopPropagation(); }, ev === 'wheel' ? { passive: true } : false); });
+    el.querySelector('.mp-x').addEventListener('click', fecha);
+    el.querySelectorAll('.ab').forEach(function(b){ b.addEventListener('click', function(){ trocaAba(b.getAttribute('data-a')); }); });
+    el.querySelector('.zm.in').addEventListener('click', function(){ zoom(1.35); });
+    el.querySelector('.zm.out').addEventListener('click', function(){ zoom(1 / 1.35); });
+    el.querySelector('.zm.eu').addEventListener('click', function(){ centraEu(); });
+    // legenda
+    var leg = el.querySelector('.mp-leg'), h = '';
+    D.faixas.forEach(function(f){ h += '<span><i style="background:' + f.cor + '"></i>' + (f.b >= 99 ? f.a + '+' : f.a + '-' + f.b) + '</span>'; });
+    h += '<label><input type="checkbox" data-o="zonas" checked>Faixas de nível</label><label><input type="checkbox" data-o="npcs" checked>NPCs</label>';
+    leg.innerHTML = h;
+    leg.querySelectorAll('input').forEach(function(i){ i.addEventListener('change', function(){ opt[i.getAttribute('data-o')] = i.checked; }); });
+    // pan / zoom
+    var arr = null;
+    vp.addEventListener('pointerdown', function(e){ arr = { x: e.clientX, y: e.clientY, ix: view[aba].ix, iy: view[aba].iy, mov: false }; vp.classList.add('arr'); try { vp.setPointerCapture(e.pointerId); } catch(_){} });
+    vp.addEventListener('pointermove', function(e){
+      if(arr){ var dx = e.clientX - arr.x, dy = e.clientY - arr.y; if(Math.abs(dx) + Math.abs(dy) > 2) arr.mov = true; var v = view[aba]; v.ix = arr.ix - dx / v.k; v.iy = arr.iy - dy / v.k; tip.style.display = 'none'; return; }
+      dica(e);
+    });
+    var solta = function(){ arr = null; vp.classList.remove('arr'); };
+    vp.addEventListener('pointerup', solta); vp.addEventListener('pointercancel', solta); vp.addEventListener('pointerleave', function(){ tip.style.display = 'none'; });
+    vp.addEventListener('wheel', function(e){ e.preventDefault(); var r = vp.getBoundingClientRect(); zoom(e.deltaY < 0 ? 1.18 : 1 / 1.18, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+    if(window.L2Drag && L2Drag.makeDraggable) L2Drag.makeDraggable(el, { id: 'mapa', storageKey: 'isblade.pos_l2_mapa', width: 568, height: 500, defaultPos: function(){ return { x: Math.max(0, (innerWidth - 568) / 2), y: 50 }; },
+      canDrag: function(e){ return !!(e.target && e.target.closest && e.target.closest('.mp-tb') && !e.target.closest('button')); } });
+  }
+  function limites(){ return aba === 'vila' ? [0.55, 4] : [0.4, 4.5]; }
+  function zoom(f, sx, sy){
+    var v = view[aba], L = limites(), nk = Math.max(L[0], Math.min(L[1], v.k * f)); if(sx == null){ sx = W / 2; sy = H / 2; }
+    var wx = v.ix + (sx - W / 2) / v.k, wy = v.iy + (sy - H / 2) / v.k; v.k = nk; v.ix = wx - (sx - W / 2) / nk; v.iy = wy - (sy - H / 2) / nk;
+  }
+  function centraEu(){
+    var p = eu(); if(!p || !p.dentro) return; var q = proj(p.x, p.z), v = view[aba]; v.ix = q[0]; v.iy = q[1];
+    if(aba === 'regiao' && v.k < 1.1) v.k = 1.1; if(aba === 'vila' && v.k < 1) v.k = 1;
+  }
+  function trocaAba(a){ aba = a; el.querySelectorAll('.ab').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-a') === a); }); if(a === 'vila'){ var p = eu(); if(p && p.dentro){ var q = imgVila(p.x, p.z); if(q[0] > 0 && q[0] < 640 && q[1] > 0 && q[1] < 640){ view.vila.ix = q[0]; view.vila.iy = q[1]; } } } }
+  function ajustaCanvas(){
+    var w = Math.round(vp.clientWidth) || 552, h = Math.round(vp.clientHeight) || 410; dpr = Math.min(2, window.devicePixelRatio || 1);
+    if(w !== W || h !== H || cv.width !== Math.round(w * dpr)){ W = w; H = h; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  }
+
+  /* ---------------- desenho do mapa ---------------- */
+  function texto(c, t, x, y, cor, tam, alin){
+    c.font = (tam >= 12 ? '700 ' : '700 ') + (tam || 11) + 'px Tahoma, Arial, sans-serif'; c.textAlign = alin || 'center'; c.textBaseline = 'middle';
+    c.lineWidth = 3; c.strokeStyle = 'rgba(8,5,4,.88)'; c.lineJoin = 'round'; c.strokeText(t, x, y); c.fillStyle = cor || '#f0e6c8'; c.fillText(t, x, y);
+  }
+  function icone(c, nome, x, y, s){
+    var i = D.icones.indexOf(nome); if(i < 0) return; s = s || ICO;
+    c.save(); c.shadowColor = 'rgba(0,0,0,.7)'; c.shadowBlur = 3; c.drawImage(IMG.ico, i * 18, 0, 18, 18, x - s / 2, y - s / 2, s, s); c.restore();
+  }
+  function seta(c, x, y, ang, t){
+    c.save(); c.translate(x, y); c.rotate(ang); var s = t || 1;
+    c.beginPath(); c.moveTo(0, -11 * s); c.lineTo(7.5 * s, 8 * s); c.lineTo(0, 4 * s); c.lineTo(-7.5 * s, 8 * s); c.closePath();
+    c.fillStyle = '#d4283e'; c.strokeStyle = '#fff3d6'; c.lineWidth = 1.6; c.shadowColor = 'rgba(0,0,0,.8)'; c.shadowBlur = 4; c.fill(); c.stroke(); c.restore();
+  }
+  function desenha(){
+    if(!pronto || !cv) return; ajustaCanvas();
+    var c = cx2, v = view[aba], k = v.k, P = eu(); hits = [];
+    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.fillStyle = '#16110e'; c.fillRect(0, 0, W, H);
+    var tx = W / 2 - v.ix * k, ty = H / 2 - v.iy * k;
+    c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+    var S = function(ix, iy){ return [tx + ix * k, ty + iy * k]; };
+    if(aba === 'regiao'){
+      c.drawImage(IMG.base, tx, ty, 1024 * k, 1024 * k);
+      if(k >= 0.55){ var o0 = imgReg(0, 0), uk = k * 1024 / (D.regiao.x1 - D.regiao.x0); c.save(); c.translate(tx + o0[0] * k, ty + o0[1] * k); vilaEm(c, uk); c.restore(); }
+      if(opt.zonas) c.drawImage(IMG.zon, tx, ty, 1024 * k, 1024 * k);
+    } else {
+      c.drawImage(IMG.vila, tx, ty, 640 * k, 640 * k);
+    }
+    // rotulos de faixa de nivel (regiao)
+    var ocup = [];
+    function livre(x, y, w, h){ for(var i = 0; i < ocup.length; i++){ var o = ocup[i]; if(Math.abs(o[0] - x) < (o[2] + w) / 2 && Math.abs(o[1] - y) < (o[3] + h) / 2) return false; } ocup.push([x, y, w, h]); return true; }
+    var rec = recomenda(P && P.dentro ? P : null);
+    // chefes e locais primeiro (ganham prioridade nos rotulos)
+    if(aba === 'regiao'){
+      D.chefes.forEach(function(b){
+        var q = S.apply(null, imgReg(b.x, b.z)), x = q[0], y = q[1]; if(x < -20 || y < -20 || x > W + 20 || y > H + 20) return;
+        c.save(); c.translate(x, y); c.rotate(Math.PI / 4); c.fillStyle = '#b0182c'; c.strokeStyle = '#ffe9c2'; c.lineWidth = 1.5; c.shadowColor = 'rgba(0,0,0,.8)'; c.shadowBlur = 4; c.fillRect(-5, -5, 10, 10); c.strokeRect(-5, -5, 10, 10); c.restore();
+        livre(x, y, 14, 14); var t = b.nome + ' (Nv ' + b.nivel + ')'; if(k >= 0.45 && livre(x, y - 14, t.length * 6, 12)) texto(c, t, x, y - 14, '#ff9aa6', 11);
+        hits.push({ x: x, y: y, r: 9, h: '<b>' + esc(b.nome) + '</b><br>Chefe — Nv ' + b.nivel });
+      });
+      D.locais.forEach(function(l){
+        var q = S.apply(null, imgReg(l.x, l.z)), x = q[0], y = q[1]; if(x < -20 || y < -20 || x > W + 20 || y > H + 20) return;
+        c.save(); c.shadowColor = 'rgba(0,0,0,.8)'; c.shadowBlur = 3; c.drawImage(IMG.pin, x - 9, y - 17, 18, 18); c.restore(); livre(x, y - 8, 18, 18);
+        if(livre(x, y + 8, l.nome.length * 6.4, 12)) texto(c, l.nome, x, y + 9, '#ffe3a0', 11);
+      });
+      // cidade
+      var cq = S.apply(null, imgReg(105, -80));
+      if(k < 1.0){ livre(cq[0], cq[1], 80, 40); texto(c, 'Vila de Dion', cq[0], cq[1] - 30 * Math.max(k / .42, 1) * .6, '#ffe9b0', 12); }
+    }
+    // faixas: rotulos
+    if(aba === 'regiao' && opt.zonas){
+      var lista = D.zonas.slice().sort(function(a, b){ return b.spawns - a.spawns; });
+      lista.forEach(function(z){
+        var min = z.faixa <= 3 ? 1 : (k < 0.8 ? 16 : k < 1.4 ? 7 : 2); if(z.spawns < min) return;
+        var q = S.apply(null, imgReg(z.x, z.z)), x = q[0], y = q[1]; if(x < 10 || y < 8 || x > W - 10 || y > H - 8) return;
+        var t = z.nome, w = t.length * 6.6 + 14; if(!livre(x, y, w, 14)) return;
+        var rc = rec && Math.abs(rec.s.x - z.x) < 120 && Math.abs(rec.s.z - z.z) < 120 && z.mobs.some(function(m){ return m.nivel === rec.s.nv; });
+        c.save(); c.fillStyle = z.cor; c.strokeStyle = rc ? '#fff3b0' : 'rgba(0,0,0,.75)'; c.lineWidth = rc ? 2 : 1.2; c.beginPath(); c.arc(x - w / 2 + 5, y, 4.2, 0, 7); c.fill(); c.stroke(); c.restore();
+        texto(c, t, x + 4, y, rc ? '#fff3b0' : '#f5ecd2', 11);
+        hits.push({ x: x, y: y, r: w / 2, h: '<b>' + esc(z.nome) + '</b> — ' + z.spawns + ' ponto' + (z.spawns > 1 ? 's' : '') + ' de caça<br>' + z.mobs.map(function(m){ return esc(m.nome) + ' (Nv ' + m.nivel + ')'; }).join('<br>') });
+      });
+    }
+    // NPCs
+    if(opt.npcs){
+      var mostraIc = aba === 'vila' ? k >= 0.0 : k >= 0.55, grupos = [];
+      D.npcs.forEach(function(n){
+        if(aba === 'regiao' && !n.icone) return;
+        var q = S.apply(null, proj(n.x, n.z)), x = q[0], y = q[1]; if(x < -20 || y < -20 || x > W + 20 || y > H + 20) return;
+        if(aba === 'regiao'){ if(!mostraIc) return; var g = null; for(var i = 0; i < grupos.length; i++){ if(grupos[i].ic === n.icone && Math.abs(grupos[i].x - x) < 14 && Math.abs(grupos[i].y - y) < 14){ g = grupos[i]; break; } } if(g){ g.l.push(n); return; } grupos.push({ ic: n.icone, x: x, y: y, l: [n] }); }
+        else {
+          c.save(); c.beginPath(); c.arc(x, y, n.icone ? 2.8 : 2.2, 0, 7); c.fillStyle = n.icone ? '#ffd86a' : 'rgba(210,200,180,.85)'; c.strokeStyle = 'rgba(0,0,0,.85)'; c.lineWidth = 1.3; c.fill(); c.stroke(); c.restore();
+          hits.push({ x: x, y: y, r: 7, h: '<b>' + esc(n.nome) + '</b>' + (n.titulo ? '<br>' + esc(n.titulo) : '') });
+        }
+      });
+      grupos.forEach(function(g){
+        if(k < 0.55) return;                       // mapa inteiro: so o nome da vila
+        hits.push({ x: g.x, y: g.y, r: 10, h: '<b>' + esc(NOME_ICO[g.ic]) + '</b><br>' + g.l.map(function(n){ return esc(n.nome) + (n.titulo ? ' — ' + esc(n.titulo) : ''); }).join('<br>') });
+      });
+    }
+    // rotulos em portugues da vila nativa (o texto em ingles foi apagado da imagem)
+    if(D.rotulos_vila && ((aba === 'vila') || (aba === 'regiao' && k >= 1.0)) && opt.npcs){
+      D.rotulos_vila.forEach(function(r){
+        var q = aba === 'vila' ? S(r.x, r.y) : (function(){ var u = vilaUn(r.x, r.y), m = imgReg(u[0], u[1]); return S(m[0], m[1]); })();
+        if(q[0] < -40 || q[1] < -10 || q[0] > W + 40 || q[1] > H + 10) return; texto(c, r.t, q[0], q[1] + 1, '#f6ecd0', aba === 'vila' ? 11 : 10);
+      });
+    }
+    // jogador
+    if(P && P.dentro){
+      var pq = S.apply(null, proj(P.x, P.z)), px = pq[0], py = pq[1], tt = performance.now() / 1000;
+      if(px > -30 && py > -30 && px < W + 30 && py < H + 30){
+        c.save(); c.beginPath(); c.arc(px, py, 11 + (tt * 9 % 10), 0, 7); c.strokeStyle = 'rgba(255,90,110,' + (0.7 - (tt * 9 % 10) / 16).toFixed(2) + ')'; c.lineWidth = 2; c.stroke(); c.restore();
+        seta(c, px, py, P.h, 1.05);
+      }
+    }
+    // linha de informacoes
+    if(P && P.dentro){
+      var h = 'Você: <b>' + Math.round(P.x) + ', ' + Math.round(P.z) + '</b> &nbsp;·&nbsp; nível <b>' + P.nv + '</b>';
+      if(rec){ var s = rec.s; h += '<br>' + (rec.ideal ? 'Para o seu nível: ' : 'Próxima área acima do seu nível: ') + '<b>' + esc(s.mob) + '</b> (Nv ' + s.nv + ') — <span class="dir">' + rec.dir + '</span>, ' + rec.dist + ' m'; }
+      info.innerHTML = h;
+    } else info.innerHTML = 'Você está fora de Dion (masmorra, arena ou outro mapa): o mapa mostra só a região de Dion.';
+    if(aba === 'vila' && P && P.dentro){ var vv = imgVila(P.x, P.z); if(vv[0] < 0 || vv[0] > 640 || vv[1] < 0 || vv[1] > 640) info.innerHTML += '<br>Você está fora da vila: veja a aba Região.'; }
+  }
+  function dica(e){
+    var r = vp.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, ach = null;
+    for(var i = hits.length - 1; i >= 0; i--){ var h = hits[i], dx = h.x - x, dy = h.y - y; if(dx * dx + dy * dy <= h.r * h.r){ ach = h; break; } }
+    if(!ach){ tip.style.display = 'none'; return; }
+    tip.innerHTML = ach.h; tip.style.display = 'block'; var tw = tip.offsetWidth, th = tip.offsetHeight;
+    tip.style.left = Math.min(W - tw - 4, x + 14) + 'px'; tip.style.top = Math.max(2, Math.min(H - th - 4, y + 12)) + 'px';
+  }
+
+  /* ---------------- abrir / fechar ---------------- */
+  function loop(){ if(!aberto) return; desenha(); loopId = setTimeout(function(){ requestAnimationFrame(loop); }, 66); }
+  function abre(){
+    carrega(function(){
+      monta(); try { document.exitPointerLock(); } catch(_){}
+      el.classList.add('on'); aberto = true; if(window.L2Drag && L2Drag.restore) L2Drag.restore('mapa'); if(window.L2Drag && L2Drag.bringToFront) L2Drag.bringToFront(el);
+      if(!centrou){ centrou = true; centraEu(); view.regiao.k = Math.max(view.regiao.k, 0.55); var P = eu(); if(!(P && P.dentro)){ view.regiao.ix = 512; view.regiao.iy = 512; view.regiao.k = 0.42; } }
+      clearTimeout(loopId); loop();
+    });
+  }
+  function fecha(){ if(!el) return; el.classList.remove('on'); aberto = false; clearTimeout(loopId); }
+  function alterna(){ if(aberto) fecha(); else abre(); }
+  document.addEventListener('keydown', function(e){
+    if(e.altKey && e.code === 'KeyM' && !e.ctrlKey && !e.metaKey){
+      var t = e.target; if(t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && !e.altKey) return;
+      e.preventDefault(); e.stopImmediatePropagation(); alterna();
+    }
+  }, true);
+  function registraJanela(){
+    if(window.UIJanelas && UIJanelas.registrar) UIJanelas.registrar({ id: 'mapa_l2', nome: 'Mapa', prioridade: 62, el: function(){ return el; }, aberta: function(){ return aberto; }, fechar: fecha });
+    else setTimeout(registraJanela, 800);
+  }
+  registraJanela();
+
+  /* ---------------- radar (minimapa redondo do L2) ---------------- */
+  var rc = null, rctx = null, botoes = false;
+  function botoesRadar(){
+    if(botoes) return; var w = document.getElementById('minimap-wrap'); if(!w) return; botoes = true;
+    function b(cls, tit, f){ var x = document.createElement('button'); x.type = 'button'; x.className = 'mm-b ' + cls; x.title = tit; x.addEventListener('click', function(e){ e.stopPropagation(); f(x); }); x.addEventListener('pointerdown', function(e){ e.stopPropagation(); }); w.appendChild(x); return x; }
+    b('in', 'Ampliar radar', function(){ mm.z = Math.max(0, mm.z - 1); salvaMM(); });
+    b('out', 'Diminuir radar', function(){ mm.z = Math.min(RAIOS.length - 1, mm.z + 1); salvaMM(); });
+    var br = b('rot', 'Radar: gira com a câmera / norte fixo', function(x){ mm.rot = !mm.rot; x.classList.toggle('fix', !mm.rot); salvaMM(); }); br.classList.toggle('fix', !mm.rot);
+    b('map', 'Mapa (Alt+M)', function(){ alterna(); });
+  }
+  function radar(){
+    rc = rc || document.getElementById('minimap'); if(!rc) return false;
+    botoesRadar(); if(!pronto){ carrega(); return true; }
+    if(!rctx){ rc.width = 208; rc.height = 208; rctx = rc.getContext('2d'); }
+    var c = rctx, S = 208, R = S / 2, P = eu(), un = RAIOS[mm.z];
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, S, S);
+    c.save(); c.beginPath(); c.arc(R, R, R - 1, 0, 7); c.clip(); c.fillStyle = '#17120f'; c.fillRect(0, 0, S, S);
+    if(!P || !P.dentro){ c.fillStyle = 'rgba(200,190,170,.75)'; c.font = '700 13px Tahoma'; c.textAlign = 'center'; c.fillText('Sem mapa', R, R + 4); c.restore(); return true; }
+    var u = R / un, ang = mm.rot ? -P.h : 0, ip = imgReg(P.x, P.z), kimg = u / (D.regiao.n / (D.regiao.x1 - D.regiao.x0));
+    c.translate(R, R); c.rotate(ang);
+    c.save(); c.scale(kimg, kimg); c.imageSmoothingQuality = 'high'; c.drawImage(IMG.base, -ip[0], -ip[1], 1024, 1024); c.restore();
+    c.save(); c.translate(-P.x * u, -P.z * u); vilaEm(c, u); c.restore();
+    c.save(); c.scale(kimg, kimg); c.globalAlpha = .55; c.drawImage(IMG.zon, -ip[0], -ip[1], 1024, 1024); c.restore();
+    var raio2 = (un * 1.15) * (un * 1.15);
+    D.chefes.forEach(function(b){ var dx = b.x - P.x, dz = b.z - P.z; if(dx * dx + dz * dz > raio2) return; c.save(); c.translate(dx * u, dz * u); c.rotate(Math.PI / 4); c.fillStyle = '#b0182c'; c.strokeStyle = '#ffe9c2'; c.lineWidth = 1; c.fillRect(-3.5, -3.5, 7, 7); c.strokeRect(-3.5, -3.5, 7, 7); c.restore(); });
+    if(un <= 120 && D.rotulos_vila) D.rotulos_vila.forEach(function(r){
+      var uu = vilaUn(r.x, r.y), dx = uu[0] - P.x, dz = uu[1] - P.z; if(dx * dx + dz * dz > raio2) return;
+      c.save(); c.translate(dx * u, dz * u); c.rotate(-ang); texto(c, r.t, 0, 0, '#f6ecd0', 9); c.restore();
+    });
+    c.rotate(-ang);   // volta ao referencial da tela
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    // cone de visao (radar_arrow nativo) e marca do jogador
+    var hd = mm.rot ? 0 : P.h;
+    c.save(); c.translate(R, R); c.rotate(hd); c.globalAlpha = .34; c.drawImage(IMG.arrow, -78, -78, 156, 156); c.restore();
+    seta(c, R, R, hd, 1.9);
+    c.restore();
+    // N do radar (nativo): sobre o aro, na direcao do norte
+    var na = ang; c.drawImage(IMG.n, R + Math.sin(na) * (R - 9) - 8, R - Math.cos(na) * (R - 9) - 8, 16, 16);
+    return true;
+  }
+  carrega();
+  return { abre: abre, fecha: fecha, alterna: alterna, radar: radar, pronto: function(){ return pronto; }, recomenda: function(){ return recomenda(eu()); }, _dados: function(){ return D; } };
+})();

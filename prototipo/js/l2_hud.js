@@ -215,7 +215,7 @@ export const L2Hud = {
         <button type="button" class="l2-mn-btn status" id="l2BtnStatus" title="Status do Personagem (C)"></button>
         <button type="button" class="l2-mn-btn skill" id="l2BtnSkill" title="Habilidades & Magias (K)"></button>
         <button type="button" class="l2-mn-btn inv" id="l2BtnInv" title="Inventário (I)"></button>
-        <button type="button" class="l2-mn-btn map" id="l2BtnMap" title="Menu de Ações / Party (X)"></button>
+        <button type="button" class="l2-mn-btn map" id="l2BtnMap" title="Mapa (Alt+M)"></button>
         <button type="button" class="l2-mn-btn sys" id="l2BtnSys" title="Opções e Configurações (O)"></button>
       `;
       document.body.appendChild(mnWnd);
@@ -244,7 +244,8 @@ export const L2Hud = {
     };
     var bMap = document.getElementById('l2BtnMap');
     if (bMap) bMap.onclick = function() {
-      if (window.Net && Net.alterna) Net.alterna();
+      if (window.MapaL2) MapaL2.alterna();
+      else if (window.Net && Net.alterna) Net.alterna();
       else {
         var netBtn = document.getElementById('netBtn');
         if (netBtn) netBtn.click();
