@@ -943,7 +943,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 
 
 
-<div id="lockhint" class="ui">Clique na tela para mirar com o mouse<small>Esc ou Alt (segurar) libera o mouse &middot; M: mapa &middot; Tab: modo clique &middot; PgUp: 1a pessoa &middot; PgDn: 3a pessoa</small></div>
+<div id="lockhint" class="ui">Clique na tela para mirar com o mouse<small>Esc ou Alt (segurar) libera o mouse &middot; M: mapa &middot; PgUp: 1a pessoa &middot; PgDn: 3a pessoa</small></div>
 
 
 
@@ -975,7 +975,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 
 
 
-<div id="msg" class="ui">Mouse gira a camera e mira (mira no centro) &middot; clique esquerdo (segure): ataque &middot; WASD: mover &middot; Espaco: pular &middot; C (segurar): guarda/parry &middot; Shift: esquivar &middot; Q E R F T Z: skills &middot; PgUp/PgDn: 1a/3a pessoa &middot; M: mapa &middot; Tab: modo clique &middot; Alt (segurar): mouse livre &middot; V: cone &middot; B: reguas</div>
+<div id="msg" class="ui">Mouse gira a camera e mira (mira no centro) &middot; clique esquerdo (segure): ataque &middot; WASD: mover &middot; Espaco: pular &middot; C (segurar): guarda/parry &middot; Shift: esquivar &middot; Q E R F T Z: skills &middot; PgUp/PgDn: 1a/3a pessoa &middot; M: mapa &middot; Alt (segurar): mouse livre &middot; V: cone &middot; B: reguas</div>
 
 
 
@@ -15284,7 +15284,6 @@ window.addEventListener('keydown',function(e){
   else if(k==='c'){try{document.exitPointerLock();}catch(_){}if(window.abreAcoesL2)abreAcoesL2();else abreStatusL2();}else if(k==='u'){try{document.exitPointerLock();}catch(_){}abreStatusL2();}/* [status] Character Status (C) */
 
   else if(k==='m'&&!e.ctrlKey&&!e.metaKey){if(window.MapaL2)MapaL2.alterna();}/* [mapa-l2] M abre o mapa (como no L2) */
-  else if(k==='tab'){e.preventDefault();NAV.mode=NAV.mode==='dn'?'click':'dn';applyMode();}/* [mapa-l2] o modo clique/mira saiu do M e foi para o Tab */
 
   else if(k==='v')showRange=!showRange;
 
