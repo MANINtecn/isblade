@@ -16,9 +16,19 @@
   .dica{min-height:150px;margin:30px 0 26px;display:flex;flex-direction:column;justify-content:center;transition:opacity .45s}
   .dica small{font-size:11px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;font-weight:600}
   .dica p{margin-top:10px;font-size:clamp(17px,3.6vw,24px);color:var(--ink);font-weight:300;line-height:1.5}
-  .trilho{height:14px;border-radius:999px;background:#0b0d17;border:1px solid var(--edge);overflow:hidden;box-shadow:0 0 30px rgba(61,143,214,.15)}
-  .trilho i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--azul),var(--azul-2),var(--gold-2));transition:width .25s}
-  .info{display:flex;justify-content:space-between;margin-top:10px;font-size:12.5px;color:var(--ink-2);letter-spacing:.04em}
+  /* [barra L2] moldura bronze com friso dourado e vao escuro; enchimento azul do calibre nativo (mpbar: #294594, brilho #637994 no topo), cantos retos */
+  .trilho{position:relative;padding:4px;background:linear-gradient(#2b2218,#120e0a 55%,#1d160f);border:1px solid #05040a;border-radius:2px;
+    box-shadow:0 0 0 1px #8a6d2f,0 0 0 2px #1a130a,0 6px 26px rgba(0,0,0,.65),0 0 34px rgba(61,143,214,.12),inset 0 1px 0 rgba(255,211,107,.35)}
+  .trilho:before,.trilho:after{content:"";position:absolute;top:50%;width:9px;height:9px;margin-top:-4.5px;background:linear-gradient(135deg,#ffd36b,#8a6d2f 60%,#3a2a10);transform:rotate(45deg);box-shadow:0 0 6px rgba(224,169,63,.5)}
+  .trilho:before{left:-12px}.trilho:after{right:-12px}
+  .vao{position:relative;height:16px;overflow:hidden;background:linear-gradient(#17141a,#312c31 40%,#24202a);box-shadow:inset 0 1px 3px #000,inset 0 0 0 1px #000}
+  .vao:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 24px,rgba(0,0,0,.28) 24px 25px)}
+  .trilho i{position:relative;display:block;height:100%;width:0;background:linear-gradient(#8fb2e6 0 1px,#5f86d6 1px 3px,#3d63b8 3px 7px,#294594 7px 11px,#1c3270 11px);transition:width .25s;box-shadow:0 0 10px rgba(110,160,255,.55)}
+  .trilho i:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);background-size:220% 100%;animation:brilho 2.2s linear infinite}
+  .trilho i:after{content:"";position:absolute;right:0;top:0;bottom:0;width:3px;background:linear-gradient(#fff,#bcd6ff 50%,#fff);box-shadow:0 0 8px 2px rgba(160,200,255,.85)}
+  @keyframes brilho{from{background-position:120% 0}to{background-position:-120% 0}}
+  .info{display:flex;justify-content:space-between;margin-top:12px;font-size:12.5px;color:var(--ink-2);letter-spacing:.04em}
+  #pct{color:var(--gold-2);font-weight:600;font-family:'Cinzel',serif;letter-spacing:.08em}
   .pula{margin-top:22px;font-size:12px;color:var(--ink-3);display:none}.pula a{border-bottom:1px solid var(--edge)}
 </style>
 <script src="js/giro.js?v=1"></script>
@@ -29,7 +39,7 @@
   <h1 style="font-size:clamp(34px,8vw,62px);margin:10px 0 0">L2 IKARUS</h1>
   <div class="box">
     <div class="dica" id="dica"><small id="dn">Dica 1</small><p id="dt"></p></div>
-    <div class="trilho"><i id="barra"></i></div>
+    <div class="trilho"><div class="vao"><i id="barra"></i></div></div>
     <div class="info"><span id="etapa">Preparando…</span><span><span id="info2"></span> &nbsp; <span id="pct">0%</span></span></div>
     <p class="pula" id="pula">Demorando? <a href="selecao.html">Entrar mesmo assim</a> (o resto carrega durante o jogo) &nbsp;·&nbsp; <a href="#" id="limpa">Limpar o cache do jogo e tentar de novo</a><br><small id="diag"></small></p>
   </div>
@@ -39,20 +49,21 @@
 (function(){
   if(!Conta.logado() && !Conta.convidado()){ location.replace('login.html'); return; }
   Conta.liberaFluxo();                                                /* a partir daqui esta aba pode abrir lobby, cidade e arena */
+  /* dicas conferidas com o jogo em 18/12/2026: teclas = cidade.html (I inventario, K skills, C status, X menu de acoes, O opcoes, E interagir) e numeros = data/armas/shield.json */
   var DICAS = [
     'Um toque no Shift é uma ESQUIVA. Continue segurando para CORRER; correr gasta estamina aos poucos.',
-    'Esquive no instante do golpe do inimigo: a ESQUIVA PERFEITA devolve estamina.',
-    'Segure C para bloquear. Com estamina o bloqueio é forte; sem ela, fraco.',
-    'Abra a árvore de skills (S) e arraste cada skill para o slot que quiser. Em Opções (O) você escolhe a tecla de cada slot.',
-    'A Fortaleza Égide do Guardião é uma cúpula que gira, machuca quem está dentro e ainda cura você.',
-    'A Corrente de Puxão traz os inimigos comuns até você. Chefes nunca são puxados.',
-    'Nas dungeons o relógio corre: derrube a meta de inimigos e o chefe antes do tempo acabar. Se acabar, você é expulso.',
-    'Vença a DG Hard no 2º andar da torre: a porta do Baium, no 3º andar, se abre sozinha.',
-    'Na cidade, chegue perto do portal e aperte E para escolher entre Dungeon, Duelo contra o Baium ou PvP.',
+    'Esquive no instante do golpe do inimigo: a ESQUIVA PERFEITA devolve parte da estamina.',
+    'As skills ficam nos slots da barra, nas teclas Q, E, R, F, T, G e 1 a 6. Abra Habilidades (K) e arraste cada skill para o slot que quiser.',
+    'Em Opções (O) você escolhe a tecla de cada slot da barra de atalhos.',
+    'A Fortaleza Egide do Guardião crava o escudo no chão e ergue uma zona de 6 m por 8 s: lá dentro você recebe metade do dano e recupera 10% do dano que causa como vida.',
+    'A Corrente de Puxão do Guardião lança correntes num cone de 45° até 14 m e puxa os inimigos comuns até você. Chefes nunca são puxados.',
+    'Nas dungeons o relógio corre: derrube a meta de inimigos e todos os chefes antes do tempo acabar. Se acabar, você é expulso.',
+    'Limpe a DG Hard no 2º andar da torre e suba a escada: a porta do Baium, no 3º andar, se abre.',
+    'Na cidade, chegue perto do portal da torre e aperte E para escolher entre Dungeon, Duelo contra o Baium ou PvP.',
     'Cada personagem tem inventário, skills e maestria próprios. Crie mais de um e experimente estilos diferentes.',
-    'Pule com Espaço para subir degraus altos e escapar de ataques de área.',
-    'Aperte P para abrir o menu: desafie alguém para um duelo sem risco de morte ou convide amigos para o seu grupo.',
-    'Troque de arma com X, mas só fora de combate.',
+    'Pule com Espaço para passar por obstáculos baixos e degraus.',
+    'Aperte X para abrir o Menu de Ações: desafie alguém para um duelo (ninguém morre) ou convide amigos para o seu grupo de até 6 jogadores.',
+    'Abra o Inventário (I) e clique numa arma ou armadura para equipar. Trocar de arma só é possível fora de combate.',
     'No celular, jogue com o aparelho deitado e arraste o dedo no lado esquerdo da tela para andar.',
     'Sua conta guarda tudo: entre de qualquer aparelho para continuar de onde parou.'
   ];
