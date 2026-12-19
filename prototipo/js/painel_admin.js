@@ -388,10 +388,10 @@
             <button class="pa-btn" data-lv="52">Nv 52 (B)</button>
             <button class="pa-btn" data-lv="61">Nv 61 (A)</button>
             <button class="pa-btn" data-lv="76">Nv 76 (S)</button>
-            <button class="pa-btn" data-lv="85">Nv 85 (Hero)</button>
+            <button class="pa-btn" data-lv="99">Nv 99 (maximo)</button>
           </div>
           <div class="pa-slider-row">
-            <input type="range" id="pa-slider-lv" min="1" max="85" value="40">
+            <input type="range" id="pa-slider-lv" min="1" max="99" value="40">
             <div class="pa-val-box" id="pa-txt-lv">Nv 40</div>
             <button class="pa-btn pa-btn-gold" id="pa-btn-aplicar-lv" style="padding: 6px 14px;">⚡ Aplicar Nível</button>
           </div>
@@ -465,7 +465,7 @@
       </div>
 
       <div class="pa-footer">
-        <span>Comandos: <b>//setlevel [1-85]</b> &middot; <b>//setkit [NG/D/C/B/A]</b> &middot; <b>//setnick</b> &middot; <b>//setsex</b></span>
+        <span>Comandos: <b>//setlevel [1-99]</b> &middot; <b>//setkit [NG/D/C/B/A]</b> &middot; <b>//setnick</b> &middot; <b>//setsex</b></span>
         <span>Atalho: <b>[F10]</b></span>
       </div>
     `;

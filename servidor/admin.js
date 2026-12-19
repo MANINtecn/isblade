@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path');
 /* ==========================================================================
    ADMIN / GM POWERS - IS BLADE (17/11/2026)
    Sistema completo de administração e controle de jogo (GM):
-   - Definir Nível (//setlevel [1-85], //lvl [1-85]) em Mim ou no Target
+   - Definir Nível (//setlevel [1-99], //lvl [1-99]) em Mim ou no Target
    - Ressurreição Instantânea (//ress, //res) em Mim ou no Target
    - Cura Total (//heal) em Mim ou no Target
    - Trocar Nick (//setnick [novo_nome], //nick) em Mim ou no Target
@@ -242,7 +242,7 @@ function obterAlvo(c, J, idOuNome){
 /* 1. Definir Nível */
 function setLevel(c, J, lvNum, targetId){
   if(!CTX || !J) return;
-  const lv = Math.max(1, Math.min(85, parseInt(lvNum, 10) || 1));
+  const lv = Math.max(1, Math.min(99, parseInt(lvNum, 10) || 1));
   const alvo = obterAlvo(c, J, targetId);
 
   if(alvo.isBot){
@@ -695,7 +695,7 @@ function comando(c, J, txt){
       break;
 
     default:
-      sis(J, 'Comandos Admin: //setlevel [1-85] | //ress | //heal | //setkit [NG/D/C/B/A/S] | //setnick [nome] | //setsex [M/F] | //god | //kill | //adena [qtd] | //enchant [4-16] | //speed [1-4] | //teleport [cidade|arena|curuma|fortress|pantano|baium] | //admin');
+      sis(J, 'Comandos Admin: //setlevel [1-99] | //ress | //heal | //setkit [NG/D/C/B/A/S] | //setnick [nome] | //setsex [M/F] | //god | //kill | //adena [qtd] | //enchant [4-16] | //speed [1-4] | //teleport [cidade|arena|curuma|fortress|pantano|baium] | //admin');
       break;
   }
 }
