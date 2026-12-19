@@ -19,7 +19,7 @@
     menu.innerHTML = '<div class="tb"><b>Sistema</b><button type="button" class="x" title="Fechar"></button></div><div class="co"></div>';
     var co = menu.querySelector('.co');
     [[5, 'Opções', function(){ fechaMenu(); if(window.toggleCfg) toggleCfg(true); }],
-     [6, 'Reiniciar', function(){ fechaMenu(); var b = $('cfgSelectChar'); if(b) b.click(); }],
+     [6, 'Trocar personagem', function(){ fechaMenu(); var b = $('cfgSelectChar'); if(b) b.click(); }],
      [7, 'Sair', function(){ fechaMenu(); var b = $('cfgLogout'); if(b) b.click(); }]].forEach(function(it, i){
       var r = el('div', 'it', '<i style="background-image:url(\'' + I + 'systemicon' + it[0] + '.png\')"></i><span>' + it[1] + '</span>');
       r.style.top = (8 + i * 37) + 'px'; r.dataset.n = it[0];

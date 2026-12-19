@@ -398,7 +398,7 @@ export const Net = (function(){
     var e; if(m.t !== 's'){ N.hist.push(m.t + ' ' + JSON.stringify(m).slice(0, 90)); if(N.hist.length > 60) N.hist.shift(); }
     if(m.t === 'w'){
       N.adm = !!m.adm;      /* [trava-admin] o servidor diz se esta conta e' super admin (F10/F8/B so abrem para ela; o servidor tambem recusa os comandos) */
-      N.on = true; N.tentando = false; N.id = m.id; if(m.sid) N.sid = m.sid; if(m.prog && ctx.prog) ctx.prog(m.prog, true); N.grupo = m.grp || null; N.eu = m.eu; N.canal = m.canal; N.mapa = m.mapa; N.duelo = null; jaAvisou = false;
+      N.on = true; N.tentando = false; if(perdido){ perdido = false; tentativas = 0; avisoNet(false); } N.id = m.id; if(m.sid) N.sid = m.sid; if(m.prog && ctx.prog) ctx.prog(m.prog, true); N.grupo = m.grp || null; N.eu = m.eu; N.canal = m.canal; N.mapa = m.mapa; N.duelo = null; jaAvisou = false;
       m.jog.forEach(addRemoto); ctx.onEntrou(m); atualizaHud(); ctx.sysMsg((m.mapa === 'pvp' ? 'Arena PvP' : 'Cidade') + ' - canal ' + m.canal + (m.eu.team ? ' - Time ' + (m.eu.team === 'A' ? 'Azul' : 'Vermelho') : ''));
     } else if(m.t === 's'){
       var vistos = {}; m.p.forEach(function(p){
@@ -821,11 +821,35 @@ export const Net = (function(){
   }
 
   /* ---------- conexao ---------- */
+  var perdido = false, tentativas = 0, bannerEl = null, tBanner = 0;
+  function avisoNet(perdeu){
+    try {
+      if(!bannerEl){
+        var st = document.createElement('style');
+        st.textContent = '#net-banner{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483000;min-width:300px;max-width:92vw;padding:10px 20px 10px 46px;box-sizing:border-box;border-radius:6px;font:600 14px "Segoe UI",system-ui,sans-serif;letter-spacing:.02em;color:#fbe9e9;text-align:center;pointer-events:none;background:linear-gradient(#2a0d12,#14070a);border:1px solid #5a5a60;box-shadow:0 0 0 1px #05050a,0 8px 30px rgba(0,0,0,.75),0 0 24px rgba(200,40,55,.35),inset 0 1px 0 rgba(255,255,255,.08);transition:opacity .35s,transform .35s}'
+          + '#net-banner:before{content:"";position:absolute;left:16px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#ff4b57;animation:netgira 1s linear infinite}'
+          + '#net-banner.ok{background:linear-gradient(#0f2a17,#07140b);box-shadow:0 0 0 1px #05050a,0 8px 30px rgba(0,0,0,.75),0 0 24px rgba(60,200,110,.35)}#net-banner.ok:before{animation:none;border-color:#4ade80;border-top-color:#4ade80;width:10px;height:10px;margin-top:-5px;left:19px;background:#4ade80}'
+          + '#net-banner small{display:block;font-weight:400;font-size:11.5px;opacity:.8;margin-top:2px}@keyframes netgira{to{transform:rotate(360deg)}}';
+        document.head.appendChild(st);
+        bannerEl = document.createElement('div'); bannerEl.id = 'net-banner'; bannerEl.style.opacity = '0'; document.body.appendChild(bannerEl);
+      }
+      clearTimeout(tBanner);
+      if(perdeu){
+        bannerEl.className = ''; bannerEl.style.opacity = '1'; bannerEl.style.transform = 'translateX(-50%)';
+        bannerEl.innerHTML = 'Conexão perdida. Reconectando ao servidor...<small>Tentativa ' + Math.max(1, tentativas) + ' · reconecta sozinho</small>';
+      } else {
+        bannerEl.className = 'ok'; bannerEl.style.opacity = '1'; bannerEl.innerHTML = 'Reconectado ao servidor';
+        tBanner = setTimeout(function(){ bannerEl.style.opacity = '0'; }, 2500);
+      }
+    } catch(e){}
+  }
+  window.addEventListener('online', function(){ if(perdido && !N.on && !desligado){ tentativas = 0; conectar(); } });
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden && perdido && !N.on && !desligado && !N.tentando){ tentativas = 0; conectar(); } });
   function conectar(){
     if(desligado) return;
     if(reconectar){ clearTimeout(reconectar); reconectar = 0; }
     N.tentando = true; atualizaHud(); var s;
-    try { s = new WebSocket(urlServidor()); } catch(e){ N.tentando = false; return; }
+    try { s = new WebSocket(urlServidor()); } catch(e){ N.tentando = false; if(perdido){ if(reconectar) clearTimeout(reconectar); tentativas++; avisoNet(true); reconectar = setTimeout(function(){ if(!N.on && !desligado) conectar(); }, Math.min(8000, 1000 + tentativas * 1000)); } return; }
     ws = s;
     s.onopen = function(){
       if(reconectar){ clearTimeout(reconectar); reconectar = 0; }
@@ -835,15 +859,17 @@ export const Net = (function(){
     s.onclose = function(){
       var estava = N.on; N.on = false; N.tentando = false; remotos.forEach(function(e, id){ removeRemoto(id); }); remotos.clear(); N.duelo = null; N.alvo = 0; N.grupo = null; desenhaAlvo(); atualizaHud();
       if(ws !== s) return;
-      if(estava){
-        ctx.sysMsg('Conexão perdida. Reconectando ao servidor...');
+      if(estava || perdido){      /* [19/12] conexao perdida: aviso NA FRENTE da tela e tenta de novo ate voltar (antes tentava 1 vez so) */
+        if(!perdido){ perdido = true; tentativas = 0; }
+        avisoNet(true);
         if(reconectar) clearTimeout(reconectar);
+        var espera = Math.min(8000, 1000 + tentativas * 1000); tentativas++;
         reconectar = setTimeout(function(){
           if(!N.on && !desligado){
-            console.log('Net: tentando reconectar...');
+            console.log('Net: tentando reconectar (' + tentativas + ')...');
             conectar();
           }
-        }, 2000);
+        }, espera);
       } else if(!jaAvisou){
         jaAvisou = true;
         console.log('Net: sem servidor online (jogo segue sozinho).');
@@ -873,7 +899,7 @@ export const Net = (function(){
     fetch(u, { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d){ N.canais = d.canais || []; if(menuAberto && aba === 'canal') renderMenu(); }).catch(function(){});
   }
   N.entrar = function(mapa, canal){ if(!ctx || desligado) return; N.sair(); N.mapaAlvo = mapa; N.canalAlvo = (canal | 0) || (mapa === 'masmorra' ? 0 : canalPreferido(mapa)); conectar(); };
-  N.sair = function(){ if(reconectar){ clearTimeout(reconectar); reconectar = 0; } if(ws){ var s = ws; ws = null; try { s.close(); } catch(e){} } N.on = false; N.grupo = null; remotos.forEach(function(e, id){ removeRemoto(id); }); remotos.clear(); N.duelo = null; atualizaHud(); renderParty(); };
+  N.sair = function(){ perdido = false; if(bannerEl) bannerEl.style.opacity = '0'; if(reconectar){ clearTimeout(reconectar); reconectar = 0; } if(ws){ var s = ws; ws = null; try { s.close(); } catch(e){} } N.on = false; N.grupo = null; remotos.forEach(function(e, id){ removeRemoto(id); }); remotos.clear(); N.duelo = null; atualizaHud(); renderParty(); };
   N.tick = function(dt){
     if(!ctx || !N.on) return; tEnv += dt; tHud += dt;
     if(tEnv >= 1 / 12){
