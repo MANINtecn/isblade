@@ -163,7 +163,8 @@ const nivelInicial = () => Math.max(1, Math.min(NIVEL_MAX, ((process.env.NIVEL_I
   async function http(req, res, url){
     cors(req, res);
     if(req.method === 'OPTIONS'){ res.writeHead(204); return res.end(); }
-    const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').toString().split(',')[0].trim();
+    const ra = (req.socket.remoteAddress || '').toString(), proxyLocal = /^(::1|127\.|::ffff:127\.)/.test(ra);      /* [19/12] so confia no x-forwarded-for quando vem do proxy da propria maquina (Caddy); direto da internet o cabecalho e ignorado */
+    const ip = ((proxyLocal && req.headers['x-forwarded-for']) || ra).toString().split(',')[0].trim();
     if(!limite(ip, 'g', 60, 60e3)) return resp(res, 429, { erro: 'Muitos pedidos. Espere um minuto.' });
     try {
       if(url === '/api/conta/criar' && req.method === 'POST'){
@@ -172,7 +173,9 @@ const nivelInicial = () => Math.max(1, Math.min(NIVEL_MAX, ((process.env.NIVEL_I
         if(senha.length < 6 || senha.length > 64) return resp(res, 400, { erro: 'Senha: 6 a 64 caracteres' });
         if(!limite(ip, 'c', 10, 3600e3)) return resp(res, 429, { erro: 'Muitas contas criadas deste lugar. Tente mais tarde.' });
         if(DB.contas[user]) return resp(res, 409, { erro: 'Esse usuario ja existe. Escolha outro ou entre.' });
-        const sal = crypto.randomBytes(16).toString('hex'), c = DB.contas[user] = { user, sal, hash: hashSenha(senha, sal), tokens: [], criada: Date.now(), dados: { rev: 0, chaves: {} } };
+        const MAXIP = +process.env.CONTAS_POR_IP || 1;      /* [19/12] dono: uma conta por pessoa (por IP; CONTAS_POR_IP muda o limite, ex. em teste) */
+        if(ip && !/^(::1|127\.|::ffff:127\.)/.test(ip) && Object.values(DB.contas).filter(x => x.ipCriacao === ip).length >= MAXIP) return resp(res, 403, { erro: 'Ja existe uma conta criada deste lugar. E permitida uma conta por pessoa.' });
+        const sal = crypto.randomBytes(16).toString('hex'), c = DB.contas[user] = { user, sal, hash: hashSenha(senha, sal), tokens: [], ipCriacao: ip, criada: Date.now(), dados: { rev: 0, chaves: {} } };
         c.pers = []; const token = novoToken(c); grava(); return resp(res, 200, { token, user, rev: 0, chaves: chavesDaConta(c) });
       }
       if(url === '/api/conta/entrar' && req.method === 'POST'){

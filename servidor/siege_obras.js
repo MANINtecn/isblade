@@ -8,9 +8,9 @@ const BASE = 900000, ALCANCE = 26;
 const portao = (id, porta, nome, x, y, z, hp) => ({ id: BASE + id, k: 'portao', porta, nome, x, y, z, hp, pDef: 644, mDef: 518, r: 3.6 });
 const torre = (id, tipo, nome, x, y, z) => ({ id: BASE + id, k: tipo, nome, x, y, z, hp: 10000, pDef: 837, mDef: 674, r: 1.6 });
 const OBRAS = [
-  portao(1, 1, 'Portão externo', 1748.3, -41.1, 392.2, 253200), portao(2, 2, 'Portão externo', 1743.0, -41.1, 392.2, 253200),
-  portao(5, 5, 'Portão interno', 1738.6, -30.8, 494.0, 126600), portao(6, 6, 'Portão interno', 1733.8, -30.8, 494.0, 126600),
-  portao(7, 7, 'Portão do muro de trás', 1783.0, -25.4, 583.6, 126600), portao(8, 8, 'Porta da torre', 1769.5, -11.7, 589.5, 126600), portao(9, 9, 'Portão do muro de trás', 1729.2, -25.4, 632.4, 126600),
+  portao(1, 1, 'Portão externo', 1748.3, -41.1, 392.2, 126600), portao(2, 2, 'Portão externo', 1743.0, -41.1, 392.2, 126600),
+  portao(5, 5, 'Portão interno', 1738.6, -30.8, 494.0, 63300), portao(6, 6, 'Portão interno', 1733.8, -30.8, 494.0, 63300),
+  portao(7, 7, 'Portão do muro de trás', 1783.0, -25.4, 583.6, 63300), portao(8, 8, 'Porta da torre', 1769.5, -11.7, 589.5, 63300), portao(9, 9, 'Portão do muro de trás', 1729.2, -25.4, 632.4, 63300),
   torre(21, 'vida', 'Torre de Vida', 1744.7, -25.4, 402.5), torre(22, 'vida', 'Torre de Vida', 1733.6, -25.5, 630.8), torre(23, 'vida', 'Torre de Vida', 1736.2, -24.1, 570.9),
   torre(24, 'armadilha', 'Torre de Armadilhas', 1737.9, -32.8, 611.1), torre(25, 'armadilha', 'Torre de Armadilhas', 1784.8, -25.7, 588.6)
 ];
