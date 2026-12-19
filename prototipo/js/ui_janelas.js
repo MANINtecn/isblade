@@ -557,6 +557,9 @@
   }
 
   // API Global Exposta
+  /* qualquer funcao aberta (inventario, mapa, NPC, opcoes...) solta o mouse sozinha; ao fechar a ultima, a mira volta */
+  setInterval(function(){ try { if(document.pointerLockElement && temJanelaAberta()) liberarMouse(); } catch(e){} }, 150);
+
   window.UIJanelas = {
     registrar: function(cfg){ JANELAS.push(cfg); },
     obterJanelasAbertas: obterJanelasAbertas,

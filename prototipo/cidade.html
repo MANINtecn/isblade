@@ -828,7 +828,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/horizonte.js?v=3"></script>
 <script src="js/painel_bots.js?v=8"></script>
 <script src="js/painel_admin.js?v=18"></script>
-<script src="js/ui_janelas.js?v=1"></script>
+<script src="js/ui_janelas.js?v=2"></script>
 <link rel="stylesheet" href="css/barra_l2.css?v=4">
 </head>
 
@@ -10120,7 +10120,7 @@ var NAV={mode:'dn',view:'tp',locked:false,tpDist:7.5};
 
 
 
-if(/[?&](anim|selftest|cast|front|calm)=/.test(location.search))NAV.mode='click';
+
 
 
 
@@ -15411,7 +15411,7 @@ gc.addEventListener('pointerdown',function(e){
 
 
 
-      try{gc.requestPointerLock();}catch(_){}
+      try{if(!(window.UIJanelas&&UIJanelas.temJanelaAberta()))gc.requestPointerLock();}catch(_){}
 
 
 

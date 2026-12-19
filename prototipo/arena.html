@@ -499,7 +499,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/l2_teleport.js"></script>
 <script src="js/painel_bots.js?v=8"></script>
 <script src="js/painel_admin.js?v=15"></script>
-<script src="js/ui_janelas.js?v=1"></script>
+<script src="js/ui_janelas.js?v=2"></script>
 <link rel="stylesheet" href="css/barra_l2.css?v=4">
 </head>
 
@@ -562,7 +562,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 
 <div id="xhair" class="ui"><i class="r"></i><i class="d"></i><i class="t1"></i><i class="t2"></i><i class="t3"></i><i class="t4"></i><span id="xdist"></span></div>
 
-<div id="lockhint" class="ui">Clique na tela para mirar com o mouse<small>Esc libera o mouse &middot; PgUp: 1a pessoa &middot; PgDn: 3a pessoa &middot; M: modo clique</small></div>
+<div id="lockhint" class="ui">Clique na tela para mirar com o mouse<small>Esc ou Alt (segurar) libera o mouse &middot; PgUp: 1a pessoa &middot; PgDn: 3a pessoa</small></div>
 
 <div id="chain" class="ui"></div>
 
@@ -578,7 +578,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 
 <div id="sysmsg" class="ui"><h4>SISTEMA</h4><p></p></div>
 
-<div id="msg" class="ui">Mouse gira a camera e mira (mira no centro) &middot; clique esquerdo (segure): ataque &middot; WASD: mover &middot; Espaco: pular &middot; C (segurar): guarda/parry &middot; Shift: esquivar &middot; Q E R F T Z: skills &middot; PgUp/PgDn: 1a/3a pessoa &middot; M: modo clique &middot; V: cone &middot; B: reguas</div>
+<div id="msg" class="ui">Mouse gira a camera e mira (mira no centro) &middot; clique esquerdo (segure): ataque &middot; WASD: mover &middot; Espaco: pular &middot; C (segurar): guarda/parry &middot; Shift: esquivar &middot; Q E R F T Z: skills &middot; PgUp/PgDn: 1a/3a pessoa &middot; V: cone &middot; B: reguas</div>
 
 <div id="pbars" class="ui">
 
@@ -660,7 +660,6 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
     <button id="cfgBtnInv" type="button" class="l2-cfg-btn sub" title="Abrir Inventário (I)">🎒 INVENTÁRIO (I)</button>
     <button id="cfgBtnSkills" type="button" class="l2-cfg-btn sub" title="Abrir Habilidades (K)"><img src="assets/ui/menubutton_skill.png" width="16" height="16" style="vertical-align:middle;margin-right:4px;border-radius:2px;"> SKILLS (K)</button>
     <button id="cfgBtnStatus" type="button" class="l2-cfg-btn sub" title="Abrir Status do Personagem (U)">👤 STATUS (U)</button>
-    <button id="cfgBtnMap" type="button" class="l2-cfg-btn sub" title="Alternar Modo de Mira / Mouse (M)">🎯 MIRA / MOUSE (M)</button>
   </div>
 
   <label><span>Estilo da Interface<small>Lineage 2: interface oficial 1:1 com barras e janelas do L2. Clean: interface translúcida compacta.</small></span><select id="cfgHud" style="margin-left:10px;padding:6px;background:#050a18;color:#fff;border:1px solid #2b3a63;border-radius:6px"><option value="classica">Lineage 2 (Oficial)</option><option value="clean">Clean (Compacta)</option></select></label>
@@ -4711,7 +4710,7 @@ var keys={},joy=null,cam={yaw:0,pitch:.62,dist:15},tgt=null;
 
 var NAV={mode:'dn',view:'tp',locked:false,tpDist:7.5};
 
-if(/[?&](anim|selftest|cast|front|calm)=/.test(location.search))NAV.mode='click';
+
 
 if(/[?&]view=fp/.test(location.search))NAV.view='fp';
 
@@ -7861,7 +7860,7 @@ function buildPad(){
   var bInv=$('#cfgBtnInv');if(bInv)bInv.addEventListener('click',function(e){e.stopPropagation();if(typeof toggleInv==='function')toggleInv();else{var ib=$('#invBtn');if(ib)ib.click();}});
   var bSk=$('#cfgBtnSkills');if(bSk)bSk.addEventListener('click',function(e){e.stopPropagation();if(typeof toggleSk==='function')toggleSk();else{var sb=$('#skBtn');if(sb)sb.click();}});
   var bSt=$('#cfgBtnStatus');if(bSt)bSt.addEventListener('click',function(e){e.stopPropagation();if(window.Status&&Status.toggle)Status.toggle();});
-  var bMp=$('#cfgBtnMap');if(bMp)bMp.addEventListener('click',function(e){e.stopPropagation();if(typeof NAV!=='undefined'&&NAV.mode){NAV.mode=NAV.mode==='dn'?'click':'dn';if(typeof applyMode==='function')applyMode();}});
+  var bMp=$('#cfgBtnMap');if(bMp)bMp.addEventListener('click',function(e){e.stopPropagation();});
   var cq=$('#cfgQual');if(cq){cq.value=QUAL.nivel;cq.addEventListener('change',function(){QUAL.escolher(cq.value);});}var cat=$('#cfgAtualizar');if(cat)cat.addEventListener('click',function(){cat.textContent='Atualizando...';cat.disabled=true;if(window.ISPWA&&ISPWA.atualizar)ISPWA.atualizar();else location.reload();});/* [qualidade] */
   var cb2=$('#cfgBloom');cb2.checked=BLOOM.on;cb2.addEventListener('change',function(){BLOOM.on=cb2.checked;try{localStorage.setItem('isblade.bloom',BLOOM.on?'1':'0');}catch(_){}});
 
@@ -8114,7 +8113,7 @@ window.addEventListener('keydown',function(e){
 
   else if(k==='u'){if(window.Status)Status.toggle();}/* [nivel] tela de status */
 
-  else if(k==='m'){NAV.mode=NAV.mode==='dn'?'click':'dn';applyMode();}
+
 
   else if(k==='v')showRange=!showRange;
 
