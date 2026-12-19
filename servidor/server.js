@@ -805,14 +805,6 @@ wss.on('connection', (ws, req) => {
         conta = Contas.validaToken(m.tk); pers = conta && Array.isArray(conta.pers) ? conta.pers.find(p => p.id === String(m.cid || '')) : null;
         if(!pers){ try { ws.send(JSON.stringify({ t: 'erro', m: conta ? 'Personagem invalido.' : 'Entre na conta.' })); } catch (e) {} return ws.close(); }
         for(const cc of todosCanais()) for(const o of cc.jog.values()) if(o.cid === pers.id){ try { o.ws.send(JSON.stringify({ t: 'erro', m: 'Este personagem entrou em outro lugar.' })); } catch (e) {} o.ws.close(); }      /* um personagem, uma conexao */
-        if(!/^(::1|127\.|::ffff:127\.)/.test(ipCli) && !Admins.ehAdmin(Admins.chaveDaConta(conta))){      /* [19/12] dono: criar conta e livre, mas NAO se abre mais de um jogo por pessoa: outra conta no mesmo IP e recusada (a mesma conta trocando de personagem derruba a sessao antiga) */
-          const mesma = Admins.chaveDaConta(conta);
-          for(const cc of todosCanais()) for(const o of cc.jog.values()){
-            if(o.ipCli !== ipCli || o.isBot) continue;
-            if(o.contaChave === mesma){ try { o.ws.send(JSON.stringify({ t: 'erro', m: 'Voce entrou com outro personagem.' })); } catch (e) {} o.ws.close(); }
-            else { try { ws.send(JSON.stringify({ t: 'erro', m: 'Ja existe outro jogo aberto deste lugar. E permitido um jogo por pessoa.' })); } catch (e) {} return ws.close(); }
-          }
-        }
         m.nome = pers.name; m.raca = pers.charType; m.cls = /magic/.test(pers.charType) ? 'magic' : 'fighter';
       }
       const mapa = MAPAS[m.mapa] ? m.mapa : 'cidade', sid = pers ? pers.id : String(m.sid || ('s' + proxId)).slice(0, 24), mate = colega(mapa, sid); const gJoin = [...grupos.values()].find(x => x.membros.has(sid));
