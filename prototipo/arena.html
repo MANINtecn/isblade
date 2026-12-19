@@ -5703,7 +5703,7 @@ function grpSnap(sn){/* convidado: aplica o estado dos mobs */
 }
 function grpBossSnap(b){/* convidado: espelha o chefe */
   if(!BOSS_ON)return;
-  S.ex=b.ex;S.ez=b.ez;S.eh=b.eh;S.maxhp=b.mx;S.hp=b.hp;if(b.ey!==undefined)S.ey=b.ey;/* [baium-servidor] o chefe lancado sobe */
+  S._bx=b.ex;S._bz=b.ez;S._bh=b.eh;if(S._bi===undefined||Math.hypot(b.ex-S.ex,b.ez-S.ez)>6){S.ex=b.ex;S.ez=b.ez;S.eh=b.eh;S._bi=1;}/* [19/12] suaviza o chefe do servidor (10 Hz) em vez de pular */S.maxhp=b.mx;S.hp=b.hp;if(b.ey!==undefined)S.ey=b.ey;/* [baium-servidor] o chefe lancado sobe */
   var A0=ATK[b.ak]||null;
   if(S.en.state!==b.st){
     if(A0){A0.key=b.ak;S.en.atk=A0;}/* [baium-fx] a chave escolhe a animacao certa (bossOnState) */
@@ -8757,7 +8757,7 @@ function frame2(dt,T){
 
   if(boss){
 
-    var esp=Math.hypot(S.ex-S.pex,S.ez-S.pez)/Math.max(dt,.001);S.pex=S.ex;S.pez=S.ez;
+    if(DG.srvBoss&&S._bx!==undefined){var kk=1-Math.exp(-dt*20);S.ex+=(S._bx-S.ex)*kk;S.ez+=(S._bz-S.ez)*kk;var dh=S._bh-S.eh;dh=Math.atan2(Math.sin(dh),Math.cos(dh));S.eh+=dh*kk;}/* [19/12] interpolacao do chefe do servidor */var esp=Math.hypot(S.ex-S.pex,S.ez-S.pez)/Math.max(dt,.001);S.pex=S.ex;S.pez=S.ez;
 
     var dashing=E.state==='strike'&&atk&&atk.dash;
 
@@ -9593,9 +9593,9 @@ function loadBaium(cb){
 
   texT01.colorSpace=THREE.SRGBColorSpace;
 
-  var mat0=new THREE.MeshStandardMaterial({map:texT00,roughness:.65,metalness:.25,skinning:true});
+  texT00.flipY=false;texT01.flipY=false;texT00.anisotropy=texT01.anisotropy=8;/* [19/12] UV do GLB e glTF: com flipY o corpo amostrava a parte preta da textura */var mat0=new THREE.MeshStandardMaterial({map:texT00,roughness:.7,metalness:0,side:THREE.DoubleSide,skinning:true});
 
-  var mat1=new THREE.MeshStandardMaterial({map:texT01,roughness:.65,metalness:.25,skinning:true});
+  var mat1=new THREE.MeshStandardMaterial({map:texT01,roughness:.7,metalness:0,side:THREE.DoubleSide,skinning:true});
 
 
 

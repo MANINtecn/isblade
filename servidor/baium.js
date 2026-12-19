@@ -78,7 +78,8 @@ class Baium {
       } });
     }
   }
-  tryLaunch(){ if(this.dead) return; if(!this.air){ this.air = true; this.evy = 7.5; this.airHits = 0; this.setEstado('stagger', 99); } else if(this.airHits < 6) this.evy = Math.max(this.evy, 3.2); this.airHits++; }
+  tryLaunch(){ if(this.dead) return; if(!this.air && this.t < (this.noLaunchAte || 0)) return;      /* [19/12] sem juggle eterno: 4 s sem novo lancamento depois de pousar (o Baium nao atacava nunca com skills de lancar em sequencia) */
+    if(!this.air){ this.air = true; this.evy = 7.5; this.airHits = 0; this.setEstado('stagger', 99); } else if(this.airHits < 6) this.evy = Math.max(this.evy, 3.2); this.airHits++; }
   hitGauge(gd, launch){
     const E = this.E; this.gT = 3;
     if(E.state === 'stagger' || this.air){ if(launch) this.tryLaunch(); return; }
@@ -107,7 +108,7 @@ class Baium {
     if(this.dead) return;
     const alvo = this.alvo(vivos); if(!alvo || !this.ativo(vivos)) return;
     const E = this.E; E.t += dt;
-    if(this.air){ this.evy -= 16 * dt; this.ey += this.evy * dt; if(this.ey <= 0){ this.ey = 0; this.air = false; this.evy = 0; this.setEstado('stagger', 1.0); } return; }
+    if(this.air){ this.evy -= 16 * dt; this.ey += this.evy * dt; if(this.ey <= 0){ this.ey = 0; this.air = false; this.evy = 0; this.noLaunchAte = this.t + 4; this.setEstado('stagger', 1.0); } return; }
     const dx = alvo.x - this.ex, dz = alvo.z - this.ez, d = Math.hypot(dx, dz), want = Math.atan2(dx, dz), f = fwd(this.eh);
     if(E.state === 'idle'){
       this.turnTo(want, 3.6, dt);
