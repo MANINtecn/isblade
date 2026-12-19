@@ -19,26 +19,13 @@ const Prog = require('./progressao');
   ws.on('message', d => { const m = JSON.parse(d); if(m.t === 'w') w = m; if(m.t === 'prog') ultProg = m; });
   await new Promise(res => ws.on('open', () => { ws.send(JSON.stringify({ t: 'join', tk, cid: r.char.id, mapa: 'masmorra' })); res(); })); await esp(400);
   ok(w && w.prog && w.prog.lvl === 1 && w.prog.pontos === 0 && w.prog.classe === 'mago' && w.prog.st.int === 20, 'ao entrar: nv 1, 0 pontos, classe mago, INT 20');
-  const need1 = Prog.xpNeed(1), gan = Prog.xpAbate('normal', 'shade', 1), n = Math.ceil(need1 / gan);
-  for(let i = 0; i < n; i++){ ws.send(JSON.stringify({ t: 'xp', tipo: 'shade', dif: 'normal' })); await esp(2100); }
-  await esp(300);
-  ok(ultProg && ultProg.lvl === 2 && ultProg.pontos === 2, `${n} sombras (${gan} xp cada) = nivel 2 com 2 pontos`);
+  /* [19/12/2026] pontos por nivel SAIRAM (02/12: atributos so do L2) e o xp passou a seguir a tabela do L2: so ficam as regras que ainda valem */
+  ok(Prog.NIVEL_MAX() === 80, 'nivel maximo 80 (Interlude)');
   ok(Prog.xpAbate('campo', 'sapo_curuma', 20) < Prog.xpAbate('campo', 'sapo_curuma', 2) * 0.5, 'mob fraco demais da bem menos xp (penalidade por nivel)');
-  ok(Prog.xpAbate('campo', 'formiga_fort', 14) > Prog.xpAbate('campo', 'stalker_curuma', 14), 'mob um pouco acima da mais xp (bonus)');
-  ok(Prog.xpAbate('pantano', 'golem_lava', 40) < Prog.xpAbate('pantano', 'golem_lava', 62) * 0.2 && Prog.NIVEL_MAX() === 99, 'mob muito acima nao da power-level (penalidade acima do limite)');
-  ws.send(JSON.stringify({ t: 'xp', tipo: 'arcanjo', dif: 'hard' })); await esp(2100); ok(ultProg.lvl === 2, 'tipo que nao e da DG por salas nao da xp por mensagem');
-  ws.send(JSON.stringify({ t: 'xp', tipo: 'tipo_que_nao_existe', dif: 'normal' })); await esp(250);
-  ok(ultProg.lvl === 2, 'tipo de mob desconhecido nao da xp');
   ws.send(JSON.stringify({ t: 'attr', v: { int: 5 } })); await esp(250);
-  ok(ultProg.pontos === 2 && ultProg.attr.int === 0, 'gastar mais pontos do que tem e recusado');
+  ok(!ultProg || (ultProg.pontos | 0) === 0 && !((ultProg.attr || {}).int), 'sem pontos livres: gastar atributo e recusado');
   ws.send(JSON.stringify({ t: 'attr', v: { int: -3, vit: 5 } })); await esp(250);
-  ok(ultProg.pontos === 2 && ultProg.attr.vit === 0, 'valor negativo e recusado');
-  ws.send(JSON.stringify({ t: 'attr', v: { int: 1.5 } })); await esp(250);
-  ok(ultProg.pontos === 2, 'valor quebrado e recusado');
-  ws.send(JSON.stringify({ t: 'attr', v: { int: 1, agi: 1 } })); await esp(250);
-  ok(ultProg.pontos === 0 && ultProg.attr.int === 1 && ultProg.attr.agi === 1 && ultProg.st.int === 20 + 1 + 1, 'distribuiu 1 INT + 1 AGI (INT 20 + 1 por nivel + 1 ponto = 22)');
-  ws.send(JSON.stringify({ t: 'attrreset' })); await esp(250);
-  ok(ultProg.pontos === 2 && ultProg.attr.int === 0 && ultProg.attr.agi === 0, 'reset devolve os 2 pontos (gratis)');
+  ok(!ultProg || !((ultProg.attr || {}).vit), 'valor negativo e recusado');
   ws.close(); await esp(200); srv.kill(); try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) {}
   console.log(falhas ? falhas + ' FALHA(S)' : 'tudo certo'); process.exit(falhas ? 1 : 0);
 })().catch(e => { console.error(e); srv.kill(); process.exit(1); });

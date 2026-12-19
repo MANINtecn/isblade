@@ -376,6 +376,7 @@
             <button class="pa-btn" data-kit="C" style="border-color:#ffd36a; color:#ffd36a;">🟡 Grau C (Nv 40 · +7 Vívido)</button>
             <button class="pa-btn" data-kit="B" style="border-color:#5aa9ff; color:#93c5fd;">🔵 Grau B (Nv 52 · +10 Púrpura)</button>
             <button class="pa-btn pa-btn-gold" data-kit="A" style="border-color:#ffd700; color:#ffd700;">🟣 Grau A (Nv 61+ · Tallum / DS +16)</button>
+            <button class="pa-btn pa-btn-gold" data-kit="S" style="border-color:#ff7a59; color:#ff9d84;">🔴 Grau S (Nv 76+ · +16)</button>
           </div>
         </div>
 
@@ -388,10 +389,10 @@
             <button class="pa-btn" data-lv="52">Nv 52 (B)</button>
             <button class="pa-btn" data-lv="61">Nv 61 (A)</button>
             <button class="pa-btn" data-lv="76">Nv 76 (S)</button>
-            <button class="pa-btn" data-lv="99">Nv 99 (maximo)</button>
+            <button class="pa-btn" data-lv="80">Nv 80 (maximo)</button>
           </div>
           <div class="pa-slider-row">
-            <input type="range" id="pa-slider-lv" min="1" max="99" value="40">
+            <input type="range" id="pa-slider-lv" min="1" max="80" value="40">
             <div class="pa-val-box" id="pa-txt-lv">Nv 40</div>
             <button class="pa-btn pa-btn-gold" id="pa-btn-aplicar-lv" style="padding: 6px 14px;">⚡ Aplicar Nível</button>
           </div>
@@ -465,7 +466,7 @@
       </div>
 
       <div class="pa-footer">
-        <span>Comandos: <b>//setlevel [1-99]</b> &middot; <b>//setkit [NG/D/C/B/A]</b> &middot; <b>//setnick</b> &middot; <b>//setsex</b></span>
+        <span>Comandos: <b>//setlevel [1-80]</b> &middot; <b>//setkit [NG/D/C/B/A/S]</b> &middot; <b>//setnick</b> &middot; <b>//setsex</b></span>
         <span>Atalho: <b>[F10]</b></span>
       </div>
     `;

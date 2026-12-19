@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path');
 /* ==========================================================================
    ADMIN / GM POWERS - IS BLADE (17/11/2026)
    Sistema completo de administração e controle de jogo (GM):
-   - Definir Nível (//setlevel [1-99], //lvl [1-99]) em Mim ou no Target
+   - Definir Nível (//setlevel [1-80], //lvl [1-80]) em Mim ou no Target
    - Ressurreição Instantânea (//ress, //res) em Mim ou no Target
    - Cura Total (//heal) em Mim ou no Target
    - Trocar Nick (//setnick [novo_nome], //nick) em Mim ou no Target
@@ -160,6 +160,9 @@ const KITS_GRAU = {
   }
 };
 
+/* [19/12] Grau S: jogadores usam as pecas de grau S de itens.json; bots reaproveitam o set A */
+KITS_GRAU.S = Object.assign({}, KITS_GRAU.A, { grau: 'S', nome: 'Grau S (Nv 76+ · +16)', minLv: 76 });
+
 /* Mapeamento de Sexo por Raça (Lineage 2) */
 const MAPA_SEXO = {
   // Masculino -> Feminino
@@ -242,7 +245,7 @@ function obterAlvo(c, J, idOuNome){
 /* 1. Definir Nível */
 function setLevel(c, J, lvNum, targetId){
   if(!CTX || !J) return;
-  const lv = Math.max(1, Math.min(99, parseInt(lvNum, 10) || 1));
+  const lv = Math.max(1, Math.min(80, parseInt(lvNum, 10) || 1));
   const alvo = obterAlvo(c, J, targetId);
 
   if(alvo.isBot){
@@ -393,7 +396,7 @@ function setSexo(c, J, targetId, sexoDesejado){
 function darKit(c, J, grauKey, targetId){
   if(!CTX || !J) return;
   const gNorm = String(grauKey || 'C').toUpperCase();
-  const kitKey = (gNorm === 'NO-GRADE' || gNorm === 'SEM' || gNorm === 'NG') ? 'sem' : ((gNorm === 'S' || gNorm === 'A') ? 'A' : (KITS_GRAU[gNorm] ? gNorm : 'C'));
+  const kitKey = (gNorm === 'NO-GRADE' || gNorm === 'SEM' || gNorm === 'NG') ? 'sem' : (KITS_GRAU[gNorm] ? gNorm : 'C');
   const kit = KITS_GRAU[kitKey] || KITS_GRAU.C;
   const alvo = obterAlvo(c, J, targetId);
 
@@ -468,6 +471,11 @@ function darKit(c, J, grauKey, targetId){
   const wpnBase = wItem ? wItem.id : null, wpnItem = wItem ? poe(wItem, kit.en) : null;
   if(wpnItem) inv.equip.weapon = wpnItem.uid;
   if(sItem){ const r = poe(sItem); if(r) inv.equip.shield = r.uid; } else delete inv.equip.shield;
+  /* municao do grau: flecha (arco), Soulshot (lutador) ou Spiritshot (mago) */
+  { const suf = kit.grau === 'sem' ? '' : '_' + String(kit.grau).toLowerCase(); if(!inv.consum || typeof inv.consum !== 'object') inv.consum = {};
+    const dar = id => { if(!(inv.consum[id] >= 1000)) inv.consum[id] = 1000; };
+    if(wTipo === 'BOW' && !ehMago) dar('flecha' + suf);
+    dar((ehMago ? 'spiritshot' : 'soulshot') + suf); }
   alvo.en = kit.en;
   alvo.enV = kit.en;
   alvo.wb = wpnBase;
@@ -695,7 +703,7 @@ function comando(c, J, txt){
       break;
 
     default:
-      sis(J, 'Comandos Admin: //setlevel [1-99] | //ress | //heal | //setkit [NG/D/C/B/A/S] | //setnick [nome] | //setsex [M/F] | //god | //kill | //adena [qtd] | //enchant [4-16] | //speed [1-4] | //teleport [cidade|arena|curuma|fortress|pantano|baium] | //admin');
+      sis(J, 'Comandos Admin: //setlevel [1-80] | //ress | //heal | //setkit [NG/D/C/B/A/S] | //setnick [nome] | //setsex [M/F] | //god | //kill | //adena [qtd] | //enchant [4-16] | //speed [1-4] | //teleport [cidade|arena|curuma|fortress|pantano|baium] | //admin');
       break;
   }
 }

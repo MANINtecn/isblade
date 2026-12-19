@@ -497,7 +497,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/ceu_l2.js?v=6"></script>
 <script src="js/status.js?v=37"></script>
 <script src="js/l2_teleport.js"></script>
-<script src="js/painel_bots.js?v=7"></script>
+<script src="js/painel_bots.js?v=8"></script>
 <script src="js/painel_admin.js?v=15"></script>
 <script src="js/ui_janelas.js?v=1"></script>
 </head>
@@ -3246,6 +3246,11 @@ function zonasTick(dt){
 function ccRecebe(m){try{
   if(m.k==='par'){MagoFX2.paralisia(m.x,m.z,1.8,m.s);if(window.Net&&m.v===Net.id&&!(SUP.ccAte>performance.now()/1000)){S.stun=Math.max(S.stun,m.s);floatText('PARALISADO','#6dff98',26,'p');}}
   else if(m.k==='zona')MagoFX2.zona(m.x,m.z,m.r,m.d,m.tk);
+  else if(m.k==='solta'){if(window.Net&&m.v===Net.id){S.stun=0;SUP.presoAte=0;floatText('LIVRE','#9dff9a',22,'p');}}/* [humanos 05/12/2026] Escape Shackle / Purify */
+  else if(m.k==='stun'||m.k==='prende'||m.k==='medo'){/* [05/12/2026] controle do L2 no PvP (2 s certos): stun e medo = sem agir; prender = sem andar (ainda bate e usa skill) */
+    var nowc=performance.now()/1000;if(window.Net&&m.v===Net.id&&!(SUP.ccAte>nowc)){var rcc=Math.max(0,1-bStL2('resCC').add/100);
+      if(m.k==='prende'){SUP.presoAte=Math.max(SUP.presoAte||0,nowc+m.s*rcc);floatText('PRESO','#9fd0ff',26,'p');}
+      else{S.stun=Math.max(S.stun,m.s);floatText(m.k==='medo'?'MEDO':'ATORDOADO',m.k==='medo'?'#c79bff':'#ffc83a',26,'p');}}}
 }catch(_){}}
 function updateProj(dt){
   if(window.MagoFX)MagoFX.tick(dt);if(window.MagoFX2)MagoFX2.tick(dt);if(window.ClerigoFX)ClerigoFX.tick(dt);if(window.ElementalFX)ElementalFX.tick(dt);if(window.L2FX)L2FX.tick(dt);if(window.GuerreiroFX)GuerreiroFX.tick(dt);/* [guerreiro] */zonasTick(dt);
@@ -4496,7 +4501,7 @@ function supFiltra(d){/* dano de mob no PvE: Prece (defesa) e Escudo Astral */
 /* >>> CLAUDE [regen] 10/11/2026: regeneracao natural de vida estilo L2 (pedido do dono): fora de combate ~1%/s andando e ~3%/s parado; 6 s depois de levar ou dar golpe, nada. */
 var REGEN={ult:-1,comb:0,acc:0};
 function regenTick(dt){
-  var now=performance.now()/1000,rdt=Math.min(.5,Math.max(0,now-(REGEN.t||now)));REGEN.t=now;if(SUP.ccAte>now&&S.stun>0)S.stun=0;/* [clerigo] Purificacao: imune a controle */if(S.php<REGEN.ult-.01)REGEN.comb=now;REGEN.ult=S.php;
+  var now=performance.now()/1000,rdt=Math.min(.5,Math.max(0,now-(REGEN.t||now)));REGEN.t=now;if(S.stun>(REGEN.stun0||0)+.01){var rc=bStL2('resCC').add;if(rc>0)S.stun=(REGEN.stun0||0)+(S.stun-(REGEN.stun0||0))*Math.max(0,1-rc/100);}REGEN.stun0=S.stun;/* [warlord 05/12] Lionheart: o stun/sono que chega dura menos (resCC %) */if(SUP.ccAte>now&&S.stun>0)S.stun=0;/* [clerigo] Purificacao: imune a controle */if(S.php<REGEN.ult-.01)REGEN.comb=now;REGEN.ult=S.php;
   if(S.pdead||S.php<=0||S.php>=S.pmax||now-REGEN.comb<6)return;
   var anda=Math.hypot(S.vx||0,S.vz||0)>.3;REGEN.acc+=S.pmax*(anda?.01:.03)*rdt;/* relogio real: nao depende do fps */
   if(REGEN.acc>=1){var q=Math.floor(REGEN.acc);REGEN.acc-=q;S.php=Math.min(S.pmax,S.php+q);REGEN.ult=S.php;try{renderHud();}catch(_){}}
@@ -4907,7 +4912,10 @@ function doAct(type,arg){
 /* >>> CLAUDE [pulo] Espaco pula; a guarda virou a skill universal 'C' (segurar). Nao pula parado em skill/rolagem/atordoado/guardando; custa 8 de estamina. */
 var JUMP_V=12,JUMP_G=34,JUMP_COST=5;
 /* >>> CLAUDE [corrida] Shift: esquiva NA HORA ao apertar; continuar segurando (> SPRINT_HOLD s) = correr; segurar (> SPRINT_HOLD s) = correr mais rapido, gastando estamina aos poucos. Ajustar aqui. */
-var SPRINT_HOLD=.35,SPRINT_MULT=1.855,SPRINT_DRAIN=7,SPRINT_MIN=12;
+var SPRINT_HOLD=.35,SPRINT_MULT=2.1,SPRINT_DRAIN=7,SPRINT_MIN=12,DASH_T=.28,DASH_BURST=.75;/* [dash 28/11/2026] estilo Dragon Nest: arrancada (DASH_T s, ate ~2,85x = 17,7 m/s) que assenta na corrida (2,1x = 13 m/s); camera abre e linhas de velocidade */
+function dashInicio(){try{if(window.spark)spark(S.px,.25,S.pz,1.8,0xf4efe6,.3);}catch(_){}S.shake=Math.max(S.shake||0,.08);}
+function dashVisual(dt){S.dashK=(S.dashK||0)+((S.sprint?1:0)-(S.dashK||0))*Math.min(1,dt*(S.sprint?9:5));var dk=S.dashT>0?S.dashT/DASH_T:0,fb=camera.userData.fovBase||camera.fov;if(!camera.userData.fovBase)camera.userData.fovBase=fb;var fv=fb+7*S.dashK+5*dk;if(Math.abs(camera.fov-fv)>.02){camera.fov=fv;camera.updateProjectionMatrix();}var el=document.getElementById('dashLinhas');if(!el){el=document.createElement('div');el.id='dashLinhas';el.style.cssText='position:fixed;inset:-10%;pointer-events:none;z-index:3;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.8) 0deg .5deg,transparent .5deg 6deg);-webkit-mask:radial-gradient(circle at 50% 50%,transparent 38%,#000 78%);mask:radial-gradient(circle at 50% 50%,transparent 38%,#000 78%)';document.body.appendChild(el);}var op=Math.min(.6,.35*S.dashK+.3*dk);if(Math.abs((+el.style.opacity||0)-op)>.01){el.style.opacity=op.toFixed(2);}if(op>.01)el.style.transform='rotate('+(Math.random()*6).toFixed(1)+'deg)';}
+function penCorrida(){var p=S.nat&&S.nat.pen;return p&&p.armadura?Math.pow(.84,p.armadura):1;}
 /* <<< CLAUDE [corrida] */
 function jumpH(){return (Torre.on)?Torre.altura:S.jy;}
 function doJump(){
@@ -5730,7 +5738,51 @@ function mobSrvSnap(L){
   });
   MOBS.slice().forEach(function(m){if(m.srv&&!vistos[m.nid]&&!m.dead)removeMob(m);});
 }
-function mobSrvDano(m){if(S.pdead)return;playerTakeHit({dmg:m.dmg,cost:m.cost||24,parry:!!m.parry,aoe:!!m.aoe,interrupt:!!m.interrupt,stun:m.stun||0,onParry:function(){}});}
+/* >>> [chefes-marcados] portado da cidade: marcas de golpe dos mobs do servidor (mtele) */
+var TELES=[];
+function teleGeo(k,a,b){
+  if(k==='rect'){var g=new THREE.PlaneGeometry(b,a);g.translate(0,-a/2,0);return g;}
+  if(k==='cone')return new THREE.CircleGeometry(a,Math.max(2,Math.round(b*4)),-Math.PI/2-b,b*2);
+  return new THREE.CircleGeometry(a,6);
+}
+function teleDentro(q,px,pz,mg){
+  var dx=px-q[1],dz=pz-q[2],d=Math.hypot(dx,dz),ang=q[3],a=q[4],b=q[5];
+  if(q[0]==='hex')return d<=a*.92+mg;
+  if(q[0]==='cone'){if(d>a+mg)return false;if(d<1)return true;var df=Math.atan2(dx,dz)-ang;while(df>Math.PI)df-=6.2832;while(df<-Math.PI)df+=6.2832;return Math.abs(df)<=b+mg/d;}
+  var s=Math.sin(ang),c=Math.cos(ang),fr=dx*s+dz*c,la=dx*c-dz*s;return fr>=-.6-mg&&fr<=a+mg&&Math.abs(la)<=b/2+mg;
+}
+function teleSome(p){scene.remove(p.g);p.geo.dispose();p.ed.geometry.dispose();p.ed.material.dispose();p.base.material.dispose();p.fill.material.dispose();var i=TELES.indexOf(p);if(i>=0)TELES.splice(i,1);}
+function mobSrvTele(e){
+  if(!e||!e.L)return;
+  e.L.forEach(function(q){
+    var k=q[0],x=q[1],z=q[2],ys=q[3],ang=q[4],a=q[5],b=q[6];
+    if(Math.hypot(x-S.px,z-S.pz)>80)return;
+    var geo=teleGeo(k,a,b),G=new THREE.Group();
+    function mk(cor,ord,dy){var m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:cor,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));m.rotation.x=-Math.PI/2;m.position.y=dy;m.renderOrder=ord;G.add(m);return m;}
+    var base=mk(0xff3a1a,3,0),fill=mk(0xffb030,4,.012);
+    var ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:0xffe2a0,transparent:true,opacity:0,depthWrite:false,toneMapped:false}));ed.rotation.x=-Math.PI/2;ed.position.y=.024;ed.renderOrder=5;G.add(ed);
+    /* altura: o ponto mais alto do chao debaixo da marca (em ladeira a marca fica um pouco acima, mas nunca enterrada) */
+    var y=ys||0;/* arena: altura vem do servidor */
+    G.position.set(x,y+.14,z);G.rotation.y=ang;G.visible=false;scene.add(G);
+    TELES.push({g:G,geo:geo,base:base,fill:fill,ed:ed,k:k,id:e.id,d:q[7]||0,dur:Math.max(.2,q[8]||.8),t:0});
+  });
+}
+function teleTick(dt){
+  for(var i=TELES.length-1;i>=0;i--){
+    var p=TELES[i];p.t+=dt;var u=(p.t-p.d)/p.dur;
+    if(u<0)continue;
+    if(u<1){var mo=mobPorId(p.id);if(!mo||mo.dead){teleSome(p);continue;}/* chefe caiu antes do golpe: a marca some */
+      p.g.visible=true;p.base.material.opacity=.2+.12*u;p.ed.material.opacity=.95;p.fill.material.opacity=.34+.3*u;
+      if(p.k==='rect')p.fill.scale.set(1,Math.max(.001,u),1);else p.fill.scale.set(Math.max(.001,u),Math.max(.001,u),1);}
+    else{var v=(u-1)*p.dur/.2;if(v>=1){teleSome(p);continue;}/* estouro: clarao curto na hora do dano */
+      p.fill.scale.set(1,1,1);p.fill.material.color.setHex(0xfff0c8);p.fill.material.opacity=.85*(1-v);p.base.material.opacity=.3*(1-v);p.ed.material.opacity=1-v;}
+  }
+}
+/* <<< CLAUDE [chefes-marcados] */
+function mobSrvDano(m){if(S.pdead)return;if(m.z&&!teleDentro(m.z,S.px,S.pz,.35))return;/* [chefes-marcados] golpe marcado: so pega quem esta dentro da marca */playerTakeHit({dmg:m.dmg,cost:m.cost||24,parry:!!m.parry,aoe:!!m.aoe,interrupt:!!m.interrupt,stun:m.stun||0,onParry:function(){}});}
+/* <<< [chefes-marcados] */
+function mobSrvFxRes(m){try{var mo=MOBS.filter(function(x){return x.nid===m.id;})[0];if(!mo)return;floatText(m.ok?(m.k==='dorme'?'DORMINDO':m.k==='prende'?'PRESO':m.k==='medo'?'MEDO':'PUXADO'):(m.mt==='imune'?'IMUNE':'RESISTIU'),m.ok?'#ffc83a':'#c8d0e0',20,{x:mo.x,z:mo.z,y:2.8*((mo.T&&mo.T.size)||1)*(mo.esc||1)});}catch(_){}}/* [puxao] resultado do servidor */
+function mobSrvDano(m){if(S.pdead)return;if(m.z&&!teleDentro(m.z,S.px,S.pz,.35))return;/* [chefes-marcados] golpe marcado: so pega quem esta dentro da marca */playerTakeHit({dmg:m.dmg,cost:m.cost||24,parry:!!m.parry,aoe:!!m.aoe,interrupt:!!m.interrupt,stun:m.stun||0,onParry:function(){}});}
 function mobSrvTiro(e){/* projetil angular (cristal) do mob a distancia ate o alvo; o dano chega depois como mdmg */
   var mo=mobPorId(e.id);if(!mo)return;var cor=parseInt(((mo.T&&mo.T.css)||'#43d9ff').slice(1),16);
   var g=new THREE.Mesh(new THREE.OctahedronGeometry(.22,0),new THREE.MeshBasicMaterial({color:cor}));g.scale.set(.7,.7,1.8);scene.add(g);
@@ -5846,16 +5898,29 @@ function wOf(k){return ITM.rarities[k].weight*((k==='normal'||!DG.run)?1:DIFF().
 
 /* acerto de area do jogador (golpes padrao e skills de contato); chamado de applyHit */
 
+/* [hits-cabal 23/11/2026] golpes que caem DEPOIS de o jogador ser liberado (ex.: Chuva de Escudos: os escudos pousam ~0,3 a 0,6 s depois do gesto): continuam saindo no tempo certo,
+   a partir do ponto e da direcao em que a skill foi lancada (o jogador ja pode andar; nada e perdido e nao ha skill por cima de skill). */
+function hitsDepois(an){
+  var o={px:S.px,pz:S.pz,face:S.face},sk=an.skill,n=an.hitList.length,i0=an.hi,esp=an.hitList.slice(i0);
+  esp.forEach(function(hh,k){setTimeout(function(){
+    if(S.pdead)return;var sv={px:S.px,pz:S.pz,face:S.face};S.px=o.px;S.pz=o.pz;S.face=o.face;
+    try{applyHit({id:an.id,dmg:hh.dmg,sk:null,perfect:false,skill:sk,part:i0+k+1,parts:n,alvo:an.alvo,p0:an.p0,ss:an.ss});}catch(e){console.warn('[hits]',e);}finally{S.px=sv.px;S.pz=sv.pz;S.face=sv.face;}
+  },Math.max(0,(hh.t-an.tt)*1000));});
+  an.hi=n;
+}
+/* [dano-tela 24/11/2026] altura onde os numeros do mob nascem. CHEFE (esc 3 e size 3): o calculo antigo (2,2 x size x esc ~ 21 m) jogava os numeros a ~10.000 px ACIMA da tela, e so mob comum mostrava dano. Agora chefe usa a altura REAL do modelo (m.topH, medida ao criar): 70% dela (peito/cabeca) para o numero e 100% para o total. */
+function numY(m,k){var g=m.g?m.g.position.y:0;if(m.topH&&m.esc>1)return g+Math.max(2.4,Math.min(7,m.topH*(k>3?.95:.55)));return g+k*((m.T&&m.T.size)||1);}
 function distSeg(px,pz,ax,az,bx,bz){var vx=bx-ax,vz=bz-az,L=vx*vx+vz*vz,t=L?clamp(((px-ax)*vx+(pz-az)*vz)/L,0,1):0;return Math.hypot(px-ax-vx*t,pz-az-vz*t);}/* [caminho] distancia ate o trecho percorrido */
 function hitMobs(an,rng,half){
 
   if(!MOBS.length||an.noRange)return 0;
 
-  var n=0,full=half>=3.1;
+  var n=0,full=half>=3.1,capL=0,LISTA=MOBS;
+  if(!an.skill&&S.nat&&armaTipoL2()==='POLE'){capL=1+(S.nat.ac|0)+(bStL2('atkCountMax').add|0);LISTA=MOBS.slice().sort(function(a,b){return Math.hypot(a.x-S.px,a.z-S.pz)-Math.hypot(b.x-S.px,b.z-S.pz);});}/* [05/12/2026] lanca do L2: acerta 1 + Polearm Mastery (5/10) + Fell Swoop (1-5) alvos, os mais perto */
 
-  MOBS.forEach(function(m){
+  LISTA.forEach(function(m){
 
-    if(m.dead)return;
+    if(m.dead||(capL&&n>=capL))return;
 
     var dx=m.x-S.px,dz=m.z-S.pz,reach=Math.hypot(dx,dz)-m.r*.6;
 
@@ -7494,7 +7559,7 @@ function initInv(){
 
   /* >>> CLAUDE [arma] a arma escolhida na criacao do personagem manda: equipa o item dela (cria se faltar). Antes o kit inicial (espada) sobrescrevia o Guardiao. */
   if(WPN!=='none'&&!/[?&]wpn=/.test(location.search)){
-    var _cur=baseOf(findItem(INV.equip.weapon).base).weapon;
+    var _fw=findItem(INV.equip.weapon),_cur=_fw&&baseOf(_fw.base)?baseOf(_fw.base).weapon:null;      /* [19/12] sem arma equipada valida no inventario: nao quebra a entrada */
     if(_cur!==WPN){
       if(WPN==='shield'){
         var _swd=INV.items.filter(function(i){return i.base==='gladius';})[0];
@@ -8516,10 +8581,10 @@ function frame2(dt,T){
 
     /* [corrida] segurou Shift: corre se ha estamina, nao esta guardando nem usando skill; so volta a correr soltando e apertando de novo */
     var segurando=S.shiftDown&&(performance.now()-S.shiftT)>=SPRINT_HOLD*1000;
-    if(segurando&&!S.guard&&!an0&&S.st>(S.sprint?0:SPRINT_MIN)){S.sprint=true;S.st=Math.max(0,S.st-SPRINT_DRAIN*dt);S.stDelay=Math.max(S.stDelay,.5);if(S.st<=0){S.shiftDown=false;S.sprint=false;}}else S.sprint=false;
-    var spd=(paradoL2()?0:1)*(S.guard?3.0:RUN*corridaL2())*mv.m*(an0?MOVE_CAST:1)*(S.sprint?SPRINT_MULT:1)*(window._adminSpeedMult||1);
+    if(S.dashT>0)S.dashT-=dt;if(segurando&&!S.guard&&!an0&&S.st>(S.sprint?0:SPRINT_MIN)){if(!S.sprint){S.dashT=DASH_T;dashInicio();}S.sprint=true;S.st=Math.max(0,S.st-SPRINT_DRAIN*dt);S.stDelay=Math.max(S.stDelay,.5);if(S.st<=0){S.shiftDown=false;S.sprint=false;}}else S.sprint=false;
+    var spd=(paradoL2()?0:1)*(S.guard?3.0:RUN*corridaL2())*penCorrida()*mv.m*(an0?MOVE_CAST:1)*(S.sprint?SPRINT_MULT+(S.dashT>0?DASH_BURST*S.dashT/DASH_T:0):1)*(window._adminSpeedMult||1);try{dashVisual(dt);}catch(_){}
 
-    tvx=mv.x*spd;tvz=mv.z*spd;
+    tvx=mv.x*spd;tvz=mv.z*spd;if(S.sprint&&S.dashT>DASH_T*.75&&mv.m>.1){S.vx=tvx;S.vz=tvz;}/* [dash] arrancada instantanea */
 
     if(!S.guard&&!an0){var tf=Math.atan2(mv.x,mv.z);S.face+=clamp(angDiff(S.face,tf),-13*dt,13*dt);}
 
@@ -8686,7 +8751,7 @@ function frame2(dt,T){
 
     }else if(!an.hit&&an.tt>=an.hitT){an.hit=true;applyHit(an);}
 
-    if(an.tt>=an.total)S.anim=null;
+    if(an.tt>=an.total){if(an.hitList&&an.hi<an.hitList.length)hitsDepois(an);S.anim=null;}
 
   }else if(an){
 
@@ -9775,7 +9840,7 @@ function spotNasce(sp,vg){
   MOBS.push(m);vg.m=m;
 }
 function spotTick(dt){
-  tirosTick(dt);if(MOBSRV)return;/* [mobs-servidor] */
+  tirosTick(dt);teleTick(dt);/* [chefes-marcados] */if(MOBSRV)return;/* [mobs-servidor] */
   if(!SPOTS||!Torre.on||!DG.on)return;
   SPOTS.t-=dt;if(SPOTS.t>0)return;SPOTS.t=.5;
   var M=SPOTS.M,now=performance.now()/1000;
@@ -9882,7 +9947,7 @@ Net.init({
   suporte:suporteRecebe,alvoSuporte:alvoSuporte,/* [clerigo] fase 2 */
   curaFx:function(m,x,z){if(m&&m.fx&&m.fx!=='l2'&&window.L2FX&&L2FX.tem(m.fx)){try{L2FX.toca(m.fx,{x:x,y:(window.fxChao?fxChao(x,z):0)+1,z:z});SFX.play('bp1_hit');}catch(_){}return;}/* [l2fx] cura com o efeito nativo */if(m&&m.fx==='l2'&&window.ElementalFX&&ElementalFX.pronto){try{ElementalFX.cura(x,z,(m.q|0)>=150);SFX.play('bp1_hit');}catch(_){}return;}/* [classes-l2] cura do Bishop */if(m&&m.de&&window.ClerigoFX&&ClerigoFX.pronto)try{ClerigoFX.cura(x,z,(m.q|0)>=40);SFX.play('c_s1_hit');}catch(_){}},livroRemoto:function(r,on){livroNoRig(r,false);},/* [clerigo] sem livro */
   armaRemota:function(rig,b){try{ArmaGrau.aplica(rig,b?baseOf(b):null,attachL2Item);}catch(_){}},/* [graus] arma do grau nos outros jogadores */
-  ms:mobSrvSnap,mdmg:mobSrvDano,mtiro:mobSrvTiro,dgs:dgsRecebe,/* [mobs-servidor] [dg-servidor] */
+  ms:mobSrvSnap,mdmg:mobSrvDano,mtiro:mobSrvTiro,mtele:mobSrvTele,mfxr:mobSrvFxRes,dgs:dgsRecebe,/* [mobs-servidor] [dg-servidor] */
   getY:function(){return Torre.on?Torre.y:undefined;},alturaRemota:function(y){return Torre.on?y-Torre.baseY:0;},chaoRemoto:function(x,z){return 0;},/* [mapas-multi] arena baium chao fixo em 0 */
   inv:invDoServidor,drop:dropRecebido,usou:usouRecebido,curaSrv:curaDoServidor,enc:encRecebido,ss:ssRecebido,cargas:cargasRecebidas,skfalha:skFalhaRecebida,bfim:buffFimRecebido,hpc:hpcRecebido,arm:function(m){try{Loja.armazem(m);}catch(_){}},/* [inventario-servidor] */
   THREE:THREE,scene:scene,camera:function(){return camera;},getS:function(){return S;},getVrm:function(){return vrm;},getWPN:function(){return WPN;},

@@ -549,6 +549,14 @@
               <button type="button" class="pb-opt-btn" data-classe="mago">🧙 Mago</button>
               <button type="button" class="pb-opt-btn" data-classe="clerigo">✝️ Healer</button>
             </div>
+            <div class="pb-opts-row">
+              <select id="pb-classe-l2" style="width:100%;padding:5px;background:#10151f;color:#dfe6f2;border:1px solid #2a3550;border-radius:4px" title="Classe nativa do Lineage 2 (usa as skills dela)">
+                <option value="">ou escolha uma classe do L2...</option>
+                <optgroup label="Humano"><option value="humanfighter">Human Fighter</option><option value="warrior">Warrior</option><option value="gladiator">Gladiator</option><option value="warlord">Warlord</option><option value="rogue">Rogue</option><option value="treasurehunter">Treasure Hunter</option><option value="hawkeye">Hawkeye</option><option value="knight">Knight</option><option value="paladin">Paladin</option><option value="darkavenger">Dark Avenger</option><option value="humanwizard">Human Wizard</option><option value="necromancer">Necromancer</option><option value="warlock">Warlock</option><option value="cleric">Cleric</option><option value="bishop">Bishop</option><option value="prophet">Prophet</option></optgroup>
+                <optgroup label="Elfo"><option value="elvenfighter">Elven Fighter</option><option value="swordsinger">Swordsinger</option><option value="plainswalker">Plains Walker</option><option value="silverranger">Silver Ranger</option><option value="elfknight">Elven Knight</option><option value="templeknight">Temple Knight</option><option value="elvenwizard">Elven Wizard</option><option value="spellsinger">Spellsinger</option><option value="elementalsummoner">Elemental Summoner</option><option value="elvenoracle">Elven Oracle</option><option value="elvenelder">Elven Elder</option></optgroup>
+                <optgroup label="Elfo Negro"><option value="darkfighter">Dark Fighter</option><option value="assassin">Assassin</option><option value="bladedancer">Blade Dancer</option><option value="abysswalker">Abyss Walker</option><option value="phantomranger">Phantom Ranger</option><option value="palusknight">Palus Knight</option><option value="shillienknight">Shillien Knight</option><option value="darkwizard">Dark Wizard</option><option value="spellhowler">Spellhowler</option><option value="phantomsummoner">Phantom Summoner</option><option value="shillienoracle">Shillien Oracle</option><option value="shillienelder">Shillien Elder</option></optgroup>
+              </select>
+            </div>
 
             <!-- IA TATICA -->
             <div class="pb-label" style="margin-top:2px;">
@@ -666,9 +674,17 @@
         elModal.querySelectorAll('[data-classe]').forEach(function(x){ x.classList.remove('ativo'); });
         b.classList.add('ativo');
         estado.classe = b.getAttribute('data-classe');
+        var sl = elModal.querySelector('#pb-classe-l2'); if(sl) sl.value = '';
         sincronizarUI();
       };
     });
+    var selL2 = elModal.querySelector('#pb-classe-l2');
+    if(selL2) selL2.onchange = function(){
+      elModal.querySelectorAll('[data-classe]').forEach(function(x){ x.classList.remove('ativo'); });
+      estado.classe = selL2.value;
+      if(!selL2.value){ var t = elModal.querySelector('[data-classe=""]'); if(t) t.classList.add('ativo'); }
+      sincronizarUI();
+    };
 
     // IA
     elModal.querySelectorAll('[data-ia]').forEach(function(b){
