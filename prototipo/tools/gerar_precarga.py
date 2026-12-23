@@ -24,7 +24,7 @@ try: WEB = json.load(open('tools/assets_web/manifesto.json', encoding='utf-8'))[
 except Exception: WEB = {}
 for i in itens:
     w = WEB.get(i['u'].split('?')[0])
-    if w and not w.get('manter') and os.path.exists('assets_web/' + i['u'].split('?')[0][7:]): i['u'] = 'assets_web/' + i['u'].split('?')[0][7:] + '?h=' + w['h']; i['b'] = w['para']
+    if w and not w.get('manter') and os.path.exists('assets_web/' + i['u'].split('?')[0][7:]): i['u'] = 'assets_web/' + i['u'].split('?')[0][7:] + '?h=' + w['h'] + ('x' if w.get('x') else ''); i['b'] = w['para']
 for i in itens: i['e'] = 0 if ('/baium/' in i['u'] or 'Talibrac' in i['u']) else 1      # e=1: essencial (lobby e cidade); e=0: so a dungeon/arena, baixa na hora
 itens.sort(key=lambda x: (-x['e'], x['b']))                                                  # essenciais primeiro, os menores antes (a barra anda logo)
 tot = sum(i['b'] for i in itens if i['e'])

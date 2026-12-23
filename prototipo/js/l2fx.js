@@ -12,13 +12,17 @@
   function leve(){ return !!(window.QUAL && (QUAL.nivel === 'baixa' || QUAL.touch)); }
   F.init = function(THREE_, cena_){
     if(T) return; T = THREE_; cena = cena_;
-    fetch('data/fx_l2.json?v=3').then(function(r){ return r.json(); }).then(function(j){ DB = j; TEXEXT = j._tex || {}; refina(DB); F.pronto = true; }).catch(function(e){ console.warn('L2FX: sem data/fx_l2.json', e); });
+    fetch('data/fx_l2.json?v=4').then(function(r){ return r.json(); }).then(function(j){ DB = j; TEXEXT = j._tex || {}; refina(DB); F.pronto = true; }).catch(function(e){ console.warn('L2FX: sem data/fx_l2.json', e); });
   };
   /* ACABAMENTO sobre o efeito nativo (refinar, nao substituir): o emissor do L2 fica, so muda o que fica estranho no nosso voo (mais lento que o FlyingTime do L2).
      Hurricane (dono 02/12/2026: "deveria ser melhor visivelmente do que o Twister"): os aneis FlowIn nasciam inclinados ao acaso e ficavam para tras
      encolhendo 4 s (elipses gigantes); agora ficam deitados, presos ao redemoinho e se fechando sem parar (puxam o ar para dentro), e ganha o rastro de
      vento do Twister maior (o Hurricane e o Twister evoluido). */
   function refina(D){
+    /* seta-guia das missoes (Canvas.DrawQuestArrow: e_u088_a guia, e_u088_b chegada): regras do Unreal que as skills nao usam aqui -> so nestes dois.
+       malha com o material dela, opaca (o alfa da textura e mascara de brilho) e sem a cor da particula (UseParticleColor desligado); giro Y = pitch e Z = roll; VelocityScale (sobe e desce) */
+    ['e_u088_a', 'e_u088_b'].forEach(function(n){ (D[n] || []).forEach(function(E){ E._ue = true; if(E.classe === 'MeshEmitter' && E.UseMeshBlendMode !== false){ E._opaca = true; delete E.ColorMultiplierRange; } }); });
+    ['el_wind_strike_fl', 'el_wind_strike_ta', 'el_prominence_fl', 'el_ice_dagger_fl', 's_u806_fl'].forEach(function(n){ (D[n] || []).forEach(function(E){ if(E.classe === 'MeshEmitter') E._ue = true; }); });      /* o que voa ROLA em torno da linha do voo (Z do UE = roll); antes tombava de lado e girava em volta de si [dono 23/12/2026] */
     var h = D.el_hurricane_fl, tw = D.el_twister_fl; if(!h) return;
     h.forEach(function(E){
       if(E.Name === 'FlowIn'){ E.StartVelocityRange = { X: { Min: 0, Max: 0 }, Y: { Min: 0, Max: 0 }, Z: { Min: -0.08, Max: -0.08 } }; E.RespawnDeadParticles = true; E.AutomaticInitialSpawning = true;
@@ -30,6 +34,12 @@
       if(s){ s = JSON.parse(JSON.stringify(s)); s.StartSizeRange = { X: { Min: 24, Max: 24 }, Y: { Min: 90, Max: 90 }, Z: { Min: 90, Max: 90 } }; s.Opacity = 0.75; s.ColorMultiplierRange = { X: { Min: 0.7, Max: 0.7 }, Y: { Min: 0.85, Max: 0.85 }, Z: { Min: 1, Max: 1 } }; h.push(s); } }
   }
   F._vivos = function(){ return vivos; };      /* depuracao */
+  /* true quando malhas e texturas do efeito ja baixaram (sem isto a peca opaca aparece preta no primeiro instante); a primeira chamada comeca a baixar */
+  F.carregado = function(nome){
+    if(!DB || !DB[nome]) return false; var ok = true, ve = function(n){ var t = tex(n); if(t && !(t.image && t.image.complete !== false && t.image.width)) ok = false; };
+    DB[nome].forEach(function(E){ if(E.Texture) ve(E.Texture.ref); if(E.StaticMesh){ var m = MALHA[E.StaticMesh.ref]; if(!m){ malha(E.StaticMesh.ref, function(){}); ok = false; } else if(!m.pronta) ok = false; else (m.grupos || []).forEach(function(g){ if(g.tex) ve(g.tex); }); } });
+    return ok;
+  };
   F.tem = function(nome){ return !!(DB && DB[nome]); };
   function tex(n){
     if(!n) return null; if(TX[n]) return TX[n];
@@ -94,6 +104,7 @@
     /* efeito que VOA (ShotActions do skill.usk, preso ao projetil): no L2 o corpo do projetil acompanha o voo. Emissor que nasce de uma vez
        (max <= 4, sem repetir ou com rajada inicial) vai junto do projetil; so o que solta particulas sem parar (rastro) fica para tras no mundo. [02/12/2026 dono: skill que voa tem que voar] */
     if(ef.o.voa && !this.relativo && E.CoordinateSystem !== 2){ var mx0 = E.MaxParticles != null ? E.MaxParticles : 10; if(mx0 <= 4 || E.RespawnDeadParticles === false || E.AutomaticInitialSpawning === false) this.relativo = true; }
+    if(ef.o.preso) this.relativo = true;      /* o cliente reposiciona o efeito a cada quadro */
     this.malha = E.classe === 'MeshEmitter';
     if(this.malha){ var self = this; this.objs = []; if(E.StaticMesh) malha(E.StaticMesh.ref, function(m){ self.mm = m; }); }
     else if(E.classe === 'VertMeshEmitter'){ var s2 = this; this.vmal = true; this.objs = []; if(E.VertexMesh) vmalha(E.VertexMesh.ref, function(m){ s2.vm = m.J; }); }
@@ -122,7 +133,7 @@
     p.perda = ue(rv(E.VelocityLossRange)).map(Math.abs);
     var sz = rv(E.StartSizeRange || { X: { Min: 100, Max: 100 } }); if(E.UniformSize || !E.StartSizeRange || !E.StartSizeRange.Y) sz[1] = sz[2] = sz[0]; p.sz = sz;
     var cw = E.SpinCCWorCW ? E.SpinCCWorCW[0] : 0.5, dir = Math.random() < cw ? -1 : 1;
-    p.r0 = rv(E.StartSpinRange).map(function(x){ return x * 6.2832; }); p.rs = rv(E.SpinsPerSecondRange).map(function(x){ return x * 6.2832 * dir; });
+    p.r0 = rv(E.StartSpinRange).map(function(x){ return x * 6.2832; }); p.rs = rv(E.SpinsPerSecondRange).map(function(x, i){ return x * 6.2832 * (E._ue ? (Math.random() >= (E.SpinCCWorCW ? E.SpinCCWorCW[i] : 0.5) ? -1 : 1) : dir); });      /* _ue: sentido por eixo, so inverte quando o sorteio passa de SpinCCWorCW */
     p.cm = E.ColorMultiplierRange ? rv(E.ColorMultiplierRange) : [1, 1, 1];
     p.rev = E.UseRevolution ? rv(E.RevolutionsPerSecondRange) : null;
     var su = E.TextureUSubdivisions || 1, sv = E.TextureVSubdivisions || 1, s0 = E.SubdivisionStart || 0, s1 = E.SubdivisionEnd != null ? E.SubdivisionEnd : su * sv;
@@ -132,6 +143,7 @@
   };
   Emissor.prototype.tick = function(dt, parando){
     if(this.inativo) return false; var E = this.E; this.t += dt;
+    if(this.ef.o.preso){ if(this.mesh && !this.mesh.parent) cena.add(this.mesh); if(this.objs) this.objs.forEach(function(ob0){ if(!ob0.parent) cena.add(ob0); }); }      /* a varredura do aquecimento (RemoteVis.limpaAquecimento) tira da cena o que nasce perto do jogador nos primeiros 8 s */
     if(this.t >= this.atraso && !parando){
       if(this.repete || this.feitos < this.max){ this.acc += this.ritmo * dt; while(this.acc >= 1 && this.P.length < this.max && (this.repete || this.feitos < this.max)){ this.acc -= 1; this.nasce(); } if(this.acc > this.max) this.acc = 0; }
     }
@@ -142,7 +154,9 @@
       p.v[0] += acel[0] * dt; p.v[1] += acel[1] * dt; p.v[2] += acel[2] * dt;
       if(p.perda){ p.v[0] -= p.v[0] * p.perda[0] * dt; p.v[1] -= p.v[1] * p.perda[1] * dt; p.v[2] -= p.v[2] * p.perda[2] * dt; }
       if(E.MaxAbsVelocity){ var mx = ue(E.MaxAbsVelocity).map(Math.abs); for(var j = 0; j < 3; j++) if(mx[j] > 0) p.v[j] = Math.max(-mx[j], Math.min(mx[j], p.v[j])); }
-      p.l[0] += p.v[0] * dt; p.l[1] += p.v[1] * dt; p.l[2] += p.v[2] * dt;
+      var vs = E._ue && E.UseVelocityScale ? ue(curva(E.VelocityScale, (p.t / p.vida * ((E.VelocityScaleRepeats || 0) + 1)) % 1, 'RelativeVelocity', [1, 1, 1])) : null;
+      if(vs){ p.l[0] += p.v[0] * vs[0] / K * dt; p.l[1] += p.v[1] * vs[1] / K * dt; p.l[2] += p.v[2] * vs[2] / K * dt; }
+      else { p.l[0] += p.v[0] * dt; p.l[1] += p.v[1] * dt; p.l[2] += p.v[2] * dt; }
       if(p.rev && p.rev[2]){ var ang = p.rev[2] * 6.2832 * dt, c = Math.cos(ang), s = Math.sin(ang), x = p.l[0], z = p.l[2]; if(this.relativo){ p.l[0] = x * c - z * s; p.l[2] = x * s + z * c; } else { var o = this.ef.origem(); x -= o[0]; z -= o[2]; p.l[0] = o[0] + x * c - z * s; p.l[2] = o[2] + x * s + z * c; } }
     }
     var n = this.P.length;
@@ -158,6 +172,7 @@
       while(this.objs.length < n){ var mats = this.mm.grupos.map(function(gq){ var st = (self.E.UseMeshBlendMode && gq.bl === 0) ? 'alfa' : estilo(self.E.DrawStyle);
           if(st === 'alfa' && TEXEXT[gq.tex] === 'jpg') st = 'soma';      /* textura sem alfa: soma de luz */
           var mb = new T.MeshBasicMaterial({ map: tex(gq.tex), transparent: true, depthWrite: false, side: self.E.RenderTwoSided === false ? T.FrontSide : T.DoubleSide, blending: st === 'alfa' ? T.NormalBlending : st === 'escurece' ? T.CustomBlending : T.AdditiveBlending, alphaTest: st === 'alfa' && gq.op ? 0.02 : 0 });
+          if(self.E._opaca){ mb.transparent = false; mb.depthWrite = true; mb.alphaTest = 0; mb.blending = T.NormalBlending; }
           if(st === 'escurece'){ mb.blendSrc = T.ZeroFactor; mb.blendDst = T.OneMinusSrcColorFactor; }      /* Darken do Unreal (DrawStyle 5) tambem nas malhas: o redemoinho do Prominence escurece o fundo */
           return mb; });
         var ob = new T.Mesh(this.mm.geo, mats.length ? mats : new T.MeshBasicMaterial()); ob.frustumCulled = false; ob.renderOrder = 6; cena.add(ob); this.objs.push(ob); }
@@ -165,7 +180,8 @@
         var o = this.objs[m]; if(m >= n){ o.visible = false; continue; } o.visible = true; var q2 = this.P[m], u2 = q2.t / q2.vida, w2 = this.relativo ? this.ef.paraMundo(q2.l) : q2.l, c2 = this.cor(q2, u2), t2 = this.tamM(q2, u2);
         var lim = 6 / Math.max(1e-3, (this.mm.geo.boundingSphere ? this.mm.geo.boundingSphere.radius : 50) * K);      /* teto de 6 m de raio (malha gigante envolvia a camera) */
         o.position.set(w2[0], w2[1], w2[2]); o.scale.set(Math.min(lim, t2[0]) * K, Math.min(lim, t2[2]) * K, Math.min(lim, t2[1]) * K);
-        o.rotation.set(q2.r0[1] + q2.rs[1] * q2.t, (this.ef.yaw || 0) + q2.r0[0] + q2.rs[0] * q2.t, q2.r0[2] + q2.rs[2] * q2.t, 'YXZ');
+        if(E._ue) o.rotation.set(q2.r0[2] + q2.rs[2] * q2.t, (this.ef.yaw || 0) - q2.r0[0] - q2.rs[0] * q2.t, q2.r0[1] + q2.rs[1] * q2.t, 'YZX');
+        else o.rotation.set(q2.r0[1] + q2.rs[1] * q2.t, (this.ef.yaw || 0) + q2.r0[0] + q2.rs[0] * q2.t, q2.r0[2] + q2.rs[2] * q2.t, 'YXZ');
         var mt = Array.isArray(o.material) ? o.material : [o.material]; mt.forEach(function(mm){ if(mm.color){ var adit = mm.blending === T.AdditiveBlending || mm.blending === T.CustomBlending; mm.color.setRGB(c2[0] * (adit ? c2[3] : 1), c2[1] * (adit ? c2[3] : 1), c2[2] * (adit ? c2[3] : 1)); mm.opacity = adit ? 1 : c2[3]; } });
       }
     }
@@ -210,7 +226,7 @@
     if(this.dura && this.t > this.dura) this.parando = true;
     if(this.o.segue && !this.o.segue.parent){ this.parando = true; if(this.o.voa && !this.someu){ this.someu = true; this.em.forEach(function(e){ if(e.relativo) e.P.length = 0; }); } }      /* projetil acertou: o corpo some (o efeito do alvo assume), o rastro termina sozinho */
     var vivo = false, self = this; this.em.forEach(function(e){ if(e.tick(dt, self.parando)) vivo = true; });
-    if(!vivo || this.t > 40){ this.em.forEach(function(e){ e.solta(); }); return true; } return false;
+    if(!vivo || (this.t > 40 && !this.o.preso)){ this.em.forEach(function(e){ e.solta(); }); return true; } return false;
   };
   F.toca = function(nome, o){
     if(!F.pronto || !DB[nome] || !T) return null; o = o || {};

@@ -1,0 +1,67 @@
+"""Sons NATIVOS das skills dos magos (dono 23/12/2026: 'os magos no L2 tem seus sons de conjuracao').
+Le system/skillsoundgrp.dat do cliente: cada skill tem 3 sons (cast = ao comecar a conjurar, shot = ao soltar, explosion = no alvo)
+e 2 vozes por raca/sexo (a que conjura e a que solta). Saida:
+  data/sons_skills_l2.json   { skills: { id: [cast, shot, exp, voz_conjura, voz_solta] } }   (voz = indice da lista `vozes`, 14 nomes por raca)
+  assets/audio/<som>.wav      (os que faltavam, de SkillSound*.uax)
+  assets/vozes/conjura/<voz>.ogg  (chrsound.uax)
+Uso (na pasta prototipo):  python tools/classes_l2/sons_skills_l2.py"""
+import os, json, glob, struct, subprocess, tempfile, imageio_ffmpeg
+AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(os.path.dirname(AQUI))
+fonte = open(os.path.join(AQUI, 'mapa_fx_cliente.py'), encoding='utf8').read().split('# ---- skillgrp')[0]; exec(fonte)
+UMODEL = r"C:\TECX SOFTHOUSE\L2 IKARUS INTERCROW\ferramentas para l2\umodel_materials.exe"
+g = dat413(os.path.join(CLI, 'system', 'skillsoundgrp.dat')); n = struct.unpack_from('<I', g)[0]; o = 4; T = {}
+def s(o):
+    L = struct.unpack_from('<I', g, o)[0]; return g[o + 4:o + 4 + L].decode('utf-16le').rstrip('\0'), o + 4 + L
+for _ in range(n):
+    sid, nv = struct.unpack_from('<II', g, o); o += 8; som = []
+    for _b in range(3):
+        a = []
+        for _k in range(3): x, o = s(o); a.append(x)
+        o += 24; som.append(a)
+    v = []
+    for _k in range(30): x, o = s(o); v.append(x)
+    o += 8
+    if sid not in T or nv == 1: T[sid] = (som[0], v[:14], v[15:29])
+assert len(g) - o < 40, 'estrutura do skillsoundgrp nao bateu'
+ids = set()
+MAGOS = []
+for f in glob.glob(os.path.join(RAIZ, 'data', 'armas', '*.json')):
+    j = json.load(open(f, encoding='utf8')); b = (j.get('basico') or {}).get('l2') or {}
+    if not b.get('id'): continue
+    MAGOS.append(j.get('id')); ids.add(b['id'])
+    for k in j.get('skills', []):
+        if (k.get('l2') or {}).get('id'): ids.add(k['l2']['id'])
+VOZ = []; S = {}; WAV = {}; OGG = {}
+def voz(l):
+    l = [x.split('.')[-1].lower() for x in l]
+    if not any(l): return -1
+    if l not in VOZ: VOZ.append(l)
+    for x in l:
+        if x: OGG[x] = 1
+    return VOZ.index(l)
+for i in sorted(ids):
+    if i not in T: print('sem som no cliente:', i); continue
+    a, c, h = T[i]; q = []
+    for x in a:
+        m = x.split('.')[-1].lower(); q.append(m)
+        if m: WAV[m] = x.split('.')[0]
+    S[str(i)] = q + [voz(c), voz(h)]
+json.dump({'_nota': 'skillsoundgrp.dat do cliente; gerado por tools/classes_l2/sons_skills_l2.py', 'vozes': VOZ, 'skills': S}, open(os.path.join(RAIZ, 'data', 'sons_skills_l2.json'), 'w', encoding='utf8', newline='\n'), separators=(',', ':'))
+TMP = os.path.join(tempfile.gettempdir(), 'l2sons'); os.makedirs(TMP, exist_ok=True); FF = imageio_ffmpeg.get_ffmpeg_exe()
+def pacote(p):
+    if not glob.glob(os.path.join(TMP, '**', p.lower(), '**', '*.wav'), recursive=True) and not glob.glob(os.path.join(TMP, p, '**', '*.wav'), recursive=True):
+        arq = [x for x in os.listdir(os.path.join(CLI, 'sounds')) if x.lower() == p.lower() + '.uax'][0]
+        subprocess.run([UMODEL, '-path=' + os.path.join(CLI, 'sounds'), '-export', '-sounds', arq, '-out=' + TMP], check=True, stdout=subprocess.DEVNULL)
+tem = {x.lower() for x in os.listdir(os.path.join(RAIZ, 'assets', 'audio'))}
+falta = {m: p for m, p in WAV.items() if m + '.wav' not in tem}
+for p in sorted({x.lower() for x in falta.values()} | {'chrsound'}): pacote(p)
+ARQ = {os.path.basename(f).lower()[:-4]: f for f in glob.glob(os.path.join(TMP, '**', '*.wav'), recursive=True)}
+def conv(a, b, extra): subprocess.run([FF, '-y', '-loglevel', 'error', '-i', a, '-ac', '1'] + extra + [b], check=True)
+for m in sorted(falta):
+    if m in ARQ: conv(ARQ[m], os.path.join(RAIZ, 'assets', 'audio', m + '.wav'), ['-ar', '22050', '-c:a', 'pcm_s16le'])
+    else: print('som nao achado:', m, falta[m])
+d = os.path.join(RAIZ, 'assets', 'vozes', 'conjura'); os.makedirs(d, exist_ok=True)
+for m in sorted(OGG):
+    if m in ARQ: conv(ARQ[m], os.path.join(d, m + '.ogg'), ['-ar', '24000', '-c:a', 'libvorbis', '-q:a', '3'])
+    else: print('voz nao achada:', m)
+print('magos', len(MAGOS), 'skills', len(S), 'listas de voz', len(VOZ), 'sons novos', len(falta), 'vozes', len(OGG), round(sum(os.path.getsize(os.path.join(d, x)) for x in os.listdir(d)) / 1e6, 2), 'MB')

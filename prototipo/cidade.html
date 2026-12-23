@@ -780,12 +780,12 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/conta.js?v=5"></script><script>Conta.fluxo();</script>
 <script src="js/mobile.js?v=44"></script>
 <script src="js/qualidade.js?v=3"></script>
-<script src="js/voz.js?v=1"></script><script src="js/dano_tela.js?v=9"></script><script src="js/ss_l2.js?v=3"></script>
+<script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=1"></script><script src="js/dano_tela.js?v=9"></script><script src="js/ss_l2.js?v=3"></script>
 <script src="js/aura_chefe.js?v=2"></script>
 <script src="js/mago_fx.js?v=4"></script>
 <script src="js/mago_fx2.js?v=1"></script>
 <script src="js/clerigo_fx.js?v=9"></script>
-<script src="js/l2fx.js?v=13"></script>
+<script src="js/l2fx.js?v=15"></script>
 <script src="js/elemental_fx.js?v=14"></script>
 <script src="js/guerreiro_fx.js?v=28"></script>
 <script src="js/l2_cache.js?v=1"></script>
@@ -814,7 +814,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/status.js?v=37"></script>
 <script src="js/opcoes_l2.js?v=3"></script>
 <script src="js/l2_teleport.js?v=6"></script>
-<script src="js/mapa_l2.js?v=9"></script>
+<script src="js/mapa_l2.js?v=10"></script>
 <script src="js/siege_ui.js?v=2"></script>
 <script src="js/cla_ui.js?v=1"></script>
 <script src="js/l2_npcs.js?v=19"></script>
@@ -6067,7 +6067,7 @@ function arcoBasicoIni(id){var an=S.anim;if(!an)return false;if(!flechaDoArco())
   var pm=pontoMira({mira_min:2,mira_max:15});S.face=pm.ang;an.skill={name:'Flecha',range:15,proj:{speed:32,width:.7,flecha:true},css:'#f0e2b8',pose:'arco',half:.3};an.clerB=1;return true;}
 function elementalBasicoIni(id){/* [elemental] Aura Bolt: cada golpe do combo dispara uma esfera de aura (data/armas/elemental.json -> basico) */
   var w=(DATA.armas[WPN]&&DATA.armas[WPN].basico)||null,an=S.anim;if(!w||!w.proj||!an)return;var nv=w.niveis[id]||{};
-  an.skill={name:w.name||'Aura Bolt',range:w.range,proj:w.proj,css:w.css||'#c9a6ff',pose:w.som||'e_b',half:.3};an.clerB=1;an.dmg=(w.l2&&w.l2.niveis)?Math.round(poderSkill({niveis:w.l2.niveis})*(.92+Math.random()*.16)):Math.round(an.dmg*(nv.mul||1));/* [classes-l2] ataque padrao = magia do L2: poder do nivel (Wind Strike 12-21), nao o golpe do cajado */
+  an.skill={idL2:w.l2&&w.l2.id,name:w.name||'Aura Bolt',range:w.range,proj:w.proj,css:w.css||'#c9a6ff',pose:w.som||'e_b',half:.3};an.clerB=1;an.dmg=(w.l2&&w.l2.niveis)?Math.round(poderSkill({niveis:w.l2.niveis})*(.92+Math.random()*.16)):Math.round(an.dmg*(nv.mul||1));/* [classes-l2] ataque padrao = magia do L2: poder do nivel (Wind Strike 12-21), nao o golpe do cajado */
 }
 function clerigoBasicoIni(id){/* Lamina de Luz: cada golpe do combo dispara uma lamina (data/armas/book.json -> basico) */
   var w=(DATA.armas.book&&DATA.armas.book.basico)||null,an=S.anim;if(!w||!an)return;var nv=w.niveis[id]||{};
@@ -6691,6 +6691,12 @@ function mkAnim(pose,dmg,sk,perfect,skill){
 
 
 
+/* [conjuracao-l2 23/12/2026] barrinha, sons e voz nativos dos magos (js/conjura_l2.js); o tempo do golpe nao muda */
+var _cjV=null;
+function conjNat(sk,fase){return !!(window.ConjuraL2&&wpnCaster()&&ConjuraL2.trata(sk,fase));}
+function conjIni(){try{if(window.ConjuraL2&&wpnCaster())ConjuraL2.inicio(S.anim);}catch(e){console.warn('[conjura]',e);}}
+function conjTela(){var y=0;try{y=getGroundHeight(S.px,S.pz,S.py);}catch(_){}_cjV=(_cjV||new THREE.Vector3()).set(S.px,Math.max(y,S.py||0)+2.25,S.pz).project(camera);return _cjV.z>1?null:[(_cjV.x+1)/2*innerWidth,(1-_cjV.y)/2*innerHeight];}
+setInterval(function(){try{if(window.ConjuraL2&&wpnCaster())ConjuraL2.prepara(DATA.armas[WPN]);}catch(_){}},3000);
 function playerLoco(){
 
 
@@ -8907,7 +8913,7 @@ function skillSwingFx(an){
 
 
 
-  SFX.skill(an.skill.som||an.skill.pose,'swing');if(!REMOTEFX)try{Voz.tocar('skill');}catch(_){}
+  if(!(!REMOTEFX&&conjNat(an.skill,'swing'))){SFX.skill(an.skill.som||an.skill.pose,'swing');if(!REMOTEFX)try{Voz.tocar('skill');}catch(_){}}
 
 
 
@@ -9507,7 +9513,7 @@ function perform(id,q){
   S.anim=mkAnim(id,dmg,sk,perfect,null);
   if(WPN==='staff'&&window.MagoFX&&MagoFX.basico&&S.anim.clipMode&&(id==='sweep'||id==='thrust'||id==='spin')&&vrm&&vrm.mCast)magoBasicoIni(id);/* [mago] */
   if(WPN==='book'&&S.anim&&S.anim.clipMode&&(id==='sweep'||id==='thrust'||id==='spin'))clerigoBasicoIni(id);/* [clerigo] */
-  if(L2CLS[WPN]&&S.anim&&S.anim.clipMode&&(id==='sweep'||id==='thrust'||id==='spin'))elementalBasicoIni(id);/* [classes-l2] ataque padrao de projetil */
+  if(L2CLS[WPN]&&S.anim&&S.anim.clipMode&&(id==='sweep'||id==='thrust'||id==='spin')){elementalBasicoIni(id);conjIni();}/* [classes-l2] ataque padrao de projetil */
   if(L2LUTA[WPN]&&gripL2()==='Bow'&&S.anim&&(id==='sweep'||id==='thrust'||id==='spin')){if(!arcoBasicoIni(id)){S.anim=null;return;}}/* [arco 05/12/2026] arco do L2: o basico e uma flecha */
   /* >>> CLAUDE [guardiao] 2026-10-28 */ if(WPN==='shield')Guardiao.aoAtacar(S.anim); /* <<< CLAUDE [guardiao] */
 
@@ -9592,7 +9598,7 @@ function castSkill(i){
 
 
 
-  S.anim=mkAnim(sk.pose,dmg,null,false,sk);if(alvoMira)S.anim.alvo=alvoMira;/* [mira] */if(window.RemoteVis&&RemoteVis.meu){try{RemoteVis.meu(sk,S.px,S.pz,S.face,alvoMira);}catch(_){}}/* [telegrafo] alcance da skill no chao */
+  S.anim=mkAnim(sk.pose,dmg,null,false,sk);conjIni();if(alvoMira)S.anim.alvo=alvoMira;/* [mira] */if(window.RemoteVis&&RemoteVis.meu){try{RemoteVis.meu(sk,S.px,S.pz,S.face,alvoMira);}catch(_){}}/* [telegrafo] alcance da skill no chao */
 
   /* >>> CLAUDE [guardiao] 2026-10-27 — efeitos de antes do golpe (carga, voo do escudo) */ Guardiao.aoCastar(sk); /* <<< CLAUDE [guardiao] */
 
@@ -9923,7 +9929,7 @@ function applyHit(an){Net.atacou(an);REGEN.comb=performance.now()/1000;if(an.ski
 
 
 
-  if(an.skill){SFX.skill(an.skill.som||an.skill.pose,'hit');skillHitFx(an,S.ex,S.ez);}else{SFX.play(big?'hitBig':'hit');if(an.ss)SFX.play('soulshot_hit');}
+  if(an.skill){if(!conjNat(an.skill,'hit'))SFX.skill(an.skill.som||an.skill.pose,'hit');skillHitFx(an,S.ex,S.ez);}else{SFX.play(big?'hitBig':'hit');if(an.ss)SFX.play('soulshot_hit');}
   if(an.ss&&!an.skill){try{if(window.Brilho&&Brilho.soulshotImpacto)Brilho.soulshotImpacto();var ssY=(S.py||0)+1.8;if(!ssImpacto(hx,ssY,hz,1)){burst(hx,ssY,hz,18,wpnCaster()?0x38e1ff:0x52d4ff,3.5);spark(hx,ssY,hz,3.0,0xffffff,.25);}}catch(_){}}
 
 
@@ -12108,7 +12114,7 @@ function damageMob(m,dmg,an){
 
 
 
-  if(an.skill){SFX.skill(an.skill.som||an.skill.pose,'hit');skillHitFx(an,m.x,m.z);}else{SFX.play('hit');if(an.ss)SFX.play('soulshot_hit');}
+  if(an.skill){if(!conjNat(an.skill,'hit'))SFX.skill(an.skill.som||an.skill.pose,'hit');skillHitFx(an,m.x,m.z);}else{SFX.play('hit');if(an.ss)SFX.play('soulshot_hit');}
   if(an.ss&&!an.skill){try{if(window.Brilho&&Brilho.soulshotImpacto)Brilho.soulshotImpacto();var ssY=ssChao(m)+1.4*m.T.size;/* [ss-impacto] altura do chao do mob (Dion fica em y -46: no y fixo o impacto saia 48 m acima, fora da tela) */if(!ssImpacto(m.x,ssY,m.z,m.T.size)){burst(m.x,ssY,m.z,18,wpnCaster()?0x38e1ff:0x52d4ff,3.5);spark(m.x,ssY,m.z,3.0,0xffffff,.25);}}catch(_){}}
 
 
@@ -16689,7 +16695,7 @@ function frame2(dt,T){
 
 
   if(S.stDelay>0)S.stDelay-=dt;else S.st=Math.min(stMax(),S.st+stRegen()*(S.guard?.3:1)*(1+ST.estamina/100)*dt);
-  regenTick(dt);/* [regen] */if(!S.pdead)painelMorte(false);
+  regenTick(dt);/* [regen] */if(window.ConjuraL2)ConjuraL2.tick(S.anim,conjTela);if(!S.pdead)painelMorte(false);
 
 
 

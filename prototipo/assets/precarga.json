@@ -1,5 +1,5 @@
 {
-"total": 33100439,
+"total": 33130191,
 "itens": [
 {
 "u": "assets/audio/heavy_swing.wav",
@@ -382,13 +382,13 @@
 "e": 1
 },
 {
-"u": "assets_web/personagens/dragon_slayer.glb?h=a61135b47c",
-"b": 202976,
+"u": "assets_web/personagens/dragon_slayer.glb?h=a61135b47cx",
+"b": 224080,
 "e": 1
 },
 {
-"u": "assets_web/personagens/dwarf_m.glb?h=3fe7ec73b3",
-"b": 849704,
+"u": "assets_web/personagens/dwarf_m.glb?h=3fe7ec73b3x",
+"b": 852160,
 "e": 1
 },
 {
@@ -437,18 +437,18 @@
 "e": 1
 },
 {
-"u": "assets_web/personagens/darkelf_m.glb?h=80617a4f09",
-"b": 1063588,
+"u": "assets_web/personagens/darkelf_m.glb?h=80617a4f09x",
+"b": 1067284,
 "e": 1
 },
 {
-"u": "assets_web/personagens/human_fighter_imperial.glb?h=8fd2c3e013",
-"b": 903276,
+"u": "assets_web/personagens/human_fighter_imperial.glb?h=8fd2c3e013x",
+"b": 904884,
 "e": 1
 },
 {
-"u": "assets_web/personagens/darkelf_f.glb?h=1059188e6a",
-"b": 1115420,
+"u": "assets_web/personagens/darkelf_f.glb?h=1059188e6ax",
+"b": 1116308,
 "e": 1
 },
 {

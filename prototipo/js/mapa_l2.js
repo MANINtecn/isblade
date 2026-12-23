@@ -70,26 +70,22 @@ window.MapaL2 = (function(){
   /* ---------------- destino marcado (alfinete) e guia de direcao ---------------- */
   var pin = null, modoPin = false, guiaG = null;
   try { var _pj = JSON.parse(localStorage.getItem('isblade.mapa_pin') || 'null'); if(_pj && isFinite(_pj.x) && isFinite(_pj.z)) pin = { x: +_pj.x, z: +_pj.z }; } catch(_){}
-  function poePin(x, z){ pin = { x: x, z: z }; try { localStorage.setItem('isblade.mapa_pin', JSON.stringify(pin)); } catch(_){} sis('Destino marcado no mapa. A seta em volta do seu personagem aponta o caminho.'); }
+  function poePin(x, z){ pin = { x: x, z: z }; try { localStorage.setItem('isblade.mapa_pin', JSON.stringify(pin)); } catch(_){} sis('Destino marcado no mapa. A flecha acima do seu personagem aponta o caminho.'); }
   function limpaPin(msg){ if(!pin) return; pin = null; try { localStorage.removeItem('isblade.mapa_pin'); } catch(_){} if(msg) sis('Destino removido.'); }
   function sis(t){ try { if(window.Chat && Chat.sistema) Chat.sistema(t); } catch(_){} }
   function distPin(P){ if(!pin || !P) return null; var dx = pin.x - P.x, dz = pin.z - P.z; return { dx: dx, dz: dz, d: Math.sqrt(dx * dx + dz * dz) }; }
-  /* circulo no chao em volta do personagem com uma seta que aponta sempre para o destino (como o guia de missao do L2) */
+  /* seta-guia NATIVA das missoes do L2 (engine.dll, Canvas.DrawQuestArrow): efeito LineageEffect.e_u088_a preso ao personagem, a 0,75 da altura de colisao acima do centro dele,
+     girado para o destino; a 128 uu (6,4 m) do destino ele some e entra o e_u088_b (chegada). */
+  var guiaFx = null, ALT = 23 * 1.75 * .05;
+  function tiraGuia(){ if(guiaFx){ guiaFx.para(); guiaFx.ef.em.forEach(function(e){ e.P.length = 0; }); guiaFx = null; } }
   function guia(THREE, scene, S, agora){
-    if(!pin){ if(guiaG) guiaG.visible = false; return; }
-    if(!S || typeof S.px !== 'number' || S.px < 800){ if(guiaG) guiaG.visible = false; return; }
-    var dx = pin.x + 1500 - S.px, dz = pin.z - S.pz, d = Math.sqrt(dx * dx + dz * dz);
-    if(d < 6){ limpaPin(false); sis('Você chegou ao destino marcado.'); if(guiaG) guiaG.visible = false; return; }
-    if(!guiaG){
-      guiaG = new THREE.Group(); guiaG.renderOrder = 998;
-      var mat = new THREE.MeshBasicMaterial({ color: 0xffe9a0, transparent: true, opacity: .8, depthTest: false, depthWrite: false, side: THREE.DoubleSide });
-      var ring = new THREE.Mesh(new THREE.RingGeometry(1.32, 1.4, 64), mat); ring.rotation.x = -Math.PI / 2; ring.renderOrder = 998; guiaG.add(ring);
-      var sh = new THREE.Shape(); sh.moveTo(0, 2.55); sh.lineTo(.62, 1.62); sh.lineTo(.2, 1.7); sh.lineTo(.2, 1.5); sh.lineTo(-.2, 1.5); sh.lineTo(-.2, 1.7); sh.lineTo(-.62, 1.62); sh.closePath();
-      var ar = new THREE.Mesh(new THREE.ShapeGeometry(sh), mat.clone()); ar.material.color.set(0xfff4c8); ar.material.opacity = .95; ar.rotation.x = -Math.PI / 2; ar.renderOrder = 999; guiaG.add(ar);
-      scene.add(guiaG);
-    }
-    guiaG.visible = true; guiaG.position.set(S.px, (S.py || 0) + 0.12, S.pz); guiaG.rotation.y = Math.atan2(-dx, -dz);
-    var pul = 1 + Math.sin(agora / 260) * .04; guiaG.scale.set(pul, 1, pul);
+    if(!pin || !S || typeof S.px !== 'number' || S.px < 800){ tiraGuia(); return; }
+    if(!window.L2FX || !L2FX.pronto || !window.__skillsQuentes) return;      /* so depois do aquecimento das skills: ele tira da cena tudo o que nasceu durante a carga */
+    if(!guiaG){ guiaG = new THREE.Object3D(); scene.add(guiaG); }
+    var dx = pin.x + 1500 - S.px, dz = pin.z - S.pz;
+    guiaG.position.set(S.px, (S.py || 0) + ALT, S.pz); guiaG.userData.face = Math.atan2(dx, dz); guiaG.updateMatrixWorld();
+    if(Math.sqrt(dx * dx + dz * dz) < 6.4){ tiraGuia(); L2FX.toca('e_u088_b', { segue: guiaG, preso: true, face: guiaG.userData.face, dura: 1.6 }); limpaPin(false); sis('Você chegou ao destino marcado.'); return; }
+    if(!guiaFx && L2FX.carregado('e_u088_a') && L2FX.carregado('e_u088_b')) guiaFx = L2FX.toca('e_u088_a', { segue: guiaG, preso: true, face: guiaG.userData.face });
   }
 
   /* ---------------- janela ---------------- */

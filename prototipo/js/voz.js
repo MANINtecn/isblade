@@ -107,6 +107,6 @@
     var src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = b; g.gain.value = v; src.playbackRate.value = 1 + (Math.random() - .5) * .08;
     src.connect(g); g.connect(ctx.destination); src.start(0); mult[k] = agora; return true;
   }
-  window.Voz = { mob: mob, mobCarregar: mobCarregar, _dbg: function(){ return { PS: !!PS, pult: pult, pacum: pacum, bufs: Object.keys(pbufs).map(function(k){ return k.slice(-16) + ':' + (pbufs[k] === 1 ? 'carregando' : 'ok'); }) }; }, passo: passo, iniciar: iniciar, tocar: tocar, conjunto: function(){ return conj; }, pronto: function(){ return pronto; }, MAPA: MAPA };
+  window.Voz = { _ctx: audio, _vol: vol, mob: mob, mobCarregar: mobCarregar, _dbg: function(){ return { PS: !!PS, pult: pult, pacum: pacum, bufs: Object.keys(pbufs).map(function(k){ return k.slice(-16) + ':' + (pbufs[k] === 1 ? 'carregando' : 'ok'); }) }; }, passo: passo, iniciar: iniciar, tocar: tocar, conjunto: function(){ return conj; }, pronto: function(){ return pronto; }, MAPA: MAPA };
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();

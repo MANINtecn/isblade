@@ -33,7 +33,7 @@ const IGNORA = /(^|\/)(raw_|test_|extracted|umodel)|backup|_antes_|baium_export|
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 process.chdir(RAIZ);
 const SAIDA = 'assets_web', ARQ_JSON = 'tools/assets_web/manifesto.json', ARQ_JS = 'js/assets_manifesto.js';      // fora de assets_web/: la o cache e de 1 ano
-const args = process.argv.slice(2), TUDO = args.includes('--tudo'), pedidos = args.filter(a => !a.startsWith('--')).map(a => a.replace(/\\/g, '/'));
+const args = process.argv.slice(2), TUDO = args.includes('--tudo'), REFAZER = args.includes('--refazer'), pedidos = args.filter(a => !a.startsWith('--')).map(a => a.replace(/\\/g, '/'));
 
 const ORIGEM_FORA_DO_GIT = ['assets/armaduras/l2'];      // [04/12] origem fora do git POR DESENHO (gerada por tools/l2_dados/exportar_pecas_armadura.py); sem isto parecia 'origem apagada' e a entrega era removida
 function lista() {                  // so o que vai para o repositorio (rastreado ou novo e nao ignorado pelo .gitignore) + a origem fora do git acima
@@ -41,6 +41,7 @@ function lista() {                  // so o que vai para o repositorio (rastread
   const extra = []; for (const d of ORIGEM_FORA_DO_GIT) if (fs.existsSync(d)) for (const f of fs.readdirSync(d)) extra.push(d + '/' + f);
   return [...new Set(o.split('\0').concat(extra))].filter(f => /\.glb$/i.test(f) && !IGNORA.test(f) && fs.existsSync(f)).sort();
 }
+const chaveUrl = v => v.h + (v.x ? 'x' : '');
 const mb = b => (b / 1048576).toFixed(1);
 async function texturasWebp(doc) {    // PNG/JPEG embutidos -> WebP (com teto de tamanho); so troca se ficar menor
   let n = 0;
@@ -49,7 +50,7 @@ async function texturasWebp(doc) {    // PNG/JPEG embutidos -> WebP (com teto de
     if (!img || !/image\/(png|jpeg)/.test(mime)) continue;
     let s = sharp(img); const md = await s.metadata();
     if (Math.max(md.width || 0, md.height || 0) > TETO_TEXTURA) s = s.resize(TETO_TEXTURA, TETO_TEXTURA, { fit: 'inside' });
-    const out = await s.webp({ quality: QUALIDADE_WEBP, alphaQuality: 90, effort: 5 }).toBuffer();
+    const out = await s.webp({ quality: QUALIDADE_WEBP, alphaQuality: 90, effort: 5, exact: true }).toBuffer();      // exact: nas texturas do L2 o alfa costuma ser mascara de brilho; sem isto o WebP apaga a cor onde o alfa e 0 (roupa listrada, 23/12)
     if (out.length >= img.length) continue;
     t.setImage(new Uint8Array(out)).setMimeType('image/webp');
     if (t.getURI()) t.setURI(t.getURI().replace(/\.(png|jpe?g)$/i, '.webp'));
@@ -97,7 +98,7 @@ let feitos = 0, pulados = 0, falhas = [];
 for (const src of alvo) {
   const bytes = fs.readFileSync(src), h = createHash('sha1').update(bytes).digest('hex').slice(0, 10);
   const dst = SAIDA + '/' + src.slice('assets/'.length), ant = man.arquivos[src];
-  if (!TUDO && ant && ant.h === h && (ant.manter || fs.existsSync(dst))) { pulados++; continue; }
+  if (!TUDO && !(REFAZER && pedidos.length) && ant && ant.h === h && (ant.manter || fs.existsSync(dst))) { pulados++; continue; }
   try {
     const doc = await io.readBinary(new Uint8Array(bytes));
     doc.setLogger({ debug() {}, info() {}, warn() {}, error(m) { console.error(m); } });
@@ -118,7 +119,7 @@ for (const src of alvo) {
       console.log('  = ' + src + '  (sem ganho, fica a origem)');
     } else {
       fs.mkdirSync(path.dirname(dst), { recursive: true }); fs.writeFileSync(dst, out);
-      man.arquivos[src] = ktx ? { h, de: bytes.length, para: out.byteLength, k: 1 } : { h, de: bytes.length, para: out.byteLength };
+      man.arquivos[src] = ktx ? { h, de: bytes.length, para: out.byteLength, k: 1 } : { h, de: bytes.length, para: out.byteLength, x: 1 };      // x = WebP com a cor inteira: muda o ?h= (a entrega tem cache de 1 ano)
       console.log('  ' + mb(bytes.length).padStart(6) + ' -> ' + mb(out.byteLength).padStart(5) + ' MB  ' + (ktx ? '[KTX2] ' : '') + (podados ? '[-' + podados + ' anims] ' : '') + src);
     }
     feitos++;
@@ -137,7 +138,7 @@ fs.mkdirSync(SAIDA, { recursive: true });
 const ord = {}; for (const k of Object.keys(man.arquivos).sort()) ord[k] = man.arquivos[k];
 man.arquivos = ord;
 fs.writeFileSync(ARQ_JSON, JSON.stringify(man, null, 1) + '\n');
-const m = {}, kk = {}; for (const [k, v] of Object.entries(ord)) if (!v.manter) { m[k] = v.h; if (v.k) kk[k] = 1; }
+const m = {}, kk = {}; for (const [k, v] of Object.entries(ord)) if (!v.manter) { m[k] = chaveUrl(v); if (v.k) kk[k] = 1; }
 fs.writeFileSync(ARQ_JS, '/* GERADO por tools/assets_web/otimizar.mjs - nao editar a mao */\nwindow.ASSETS_WEB=' + JSON.stringify({ m, k: kk }) + ';\n');
 
 // a tela de carregamento (assets/precarga.json) tem de baixar a MESMA URL que o jogo vai pedir; a lista de arquivos nao muda aqui (isso e do tools/gerar_precarga.py)
@@ -145,7 +146,7 @@ try {
   const PRE = 'assets/precarga.json', txt = fs.readFileSync(PRE, 'utf8'), nl = txt.includes(String.fromCharCode(13, 10)) ? String.fromCharCode(13, 10) : String.fromCharCode(10), pj = JSON.parse(txt);
   for (const i of pj.itens) {
     const q = i.u.indexOf('?'), cam = q < 0 ? i.u : i.u.slice(0, q), org = cam.startsWith(SAIDA + '/') ? 'assets/' + cam.slice(SAIDA.length + 1) : cam, w = ord[org];
-    if (w && !w.manter) { i.u = SAIDA + '/' + org.slice(7) + '?h=' + w.h; i.b = w.para; }
+    if (w && !w.manter) { i.u = SAIDA + '/' + org.slice(7) + '?h=' + chaveUrl(w); i.b = w.para; }
     else if (cam !== org) { i.u = org; i.b = fs.statSync(org).size; }                       // deixou de ter entrega: volta para a origem
   }
   pj.total = pj.itens.reduce((t, i) => t + (i.e ? i.b : 0), 0);
