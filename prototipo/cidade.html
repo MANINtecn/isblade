@@ -814,7 +814,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/status.js?v=37"></script>
 <script src="js/opcoes_l2.js?v=3"></script>
 <script src="js/l2_teleport.js?v=6"></script>
-<script src="js/mapa_l2.js?v=10"></script>
+<script src="js/mapa_l2.js?v=11"></script>
 <script src="js/siege_ui.js?v=2"></script>
 <script src="js/cla_ui.js?v=1"></script>
 <script src="js/l2_npcs.js?v=19"></script>
@@ -11770,12 +11770,24 @@ function mob3dTocar(m,nome,o){
   var p=m.acoes[m.cur];a.reset();a.setLoop(o.uma?THREE.LoopOnce:THREE.LoopRepeat,Infinity);a.clampWhenFinished=!!o.uma;a.timeScale=o.vel||1;a.enabled=true;a.setEffectiveWeight(1);
   if(p&&p!==a)a.crossFadeFrom(p,o.fade===undefined?.15:o.fade,false);a.play();m.cur=nome;
 }
+/* [passeio 23/12/2026] mob parado tem vida como no L2: anda devagar (estado 3 do servidor, clipe `walk`) e faz os gestos nativos (SpWait01/Social01-02 = gesto1-3) a cada 10-40 s
+   (MinMonsterAnimation/MaxMonsterAnimation do aCis). Os clipes foram importados a 24 quadros/s e o L2 usa 30: MOB_FPS poe parado, andar e gesto na velocidade do L2. */
+var MOB_FPS=1.25;
+function mobParado(m,dt){
+  var g=/^gesto/.test(m.cur||'')&&m.acoes[m.cur];if(g&&g.isRunning())return;
+  if(m._gt===undefined)m._gt=Math.random()*30;
+  if((m._gt-=dt)<=0){m._gt=10+Math.random()*30;var L=['gesto1','gesto2','gesto3'].filter(function(n){return m.acoes[n];});
+    if(L.length&&!m.alvoId){mob3dTocar(m,L[Math.random()*L.length|0],{uma:true,fade:.25,vel:MOB_FPS});return;}}
+  mob3dTocar(m,'wait',{vel:MOB_FPS,fade:.25});
+}
 function mob3dAnim(m,dt){
   if(!m.mixer)return;var mv=Math.hypot(m.x-(m._px===undefined?m.x:m._px),m.z-(m._pz===undefined?m.z:m._pz))>dt*.4;m._px=m.x;m._pz=m.z;
   if(m.dead)mob3dTocar(m,'death',{uma:true,fade:.1});
   else if(m.state==='windup')mob3dTocar(m,'atkwait');
   else if(m.state==='recover'){if(m.cur!=='atk'){var cl=m.acoes.atk&&m.acoes.atk.getClip();mob3dTocar(m,'atk',{uma:true,fade:.08,vel:cl?mobClamp(cl.duration/Math.max(.5,m.T.rec*.85),1,2.6):1});}}
-  else mob3dTocar(m,mv?'run':'wait',{vel:mv?mobClamp(m.T.speed/2.6,.8,1.8):1});
+  else if(m.passeia||(mv&&m.srv&&!m.alvoId))mob3dTocar(m,m.acoes.walk?'walk':'run',{vel:MOB_FPS,fade:.25});
+  else if(mv)mob3dTocar(m,'run',{vel:mobClamp(m.T.speed/2.6,.8,1.8)});
+  else mobParado(m,dt);
   /* [perf] LOD de animacao: perto = todo quadro; medio (>18 m) = 1 a cada 2; longe (>32 m) = 1 a cada 4 (o dt acumulado mantem a velocidade) */
   var dd=Math.hypot(m.x-S.px,m.z-S.pz);
   if(dd<45){m._ad=(m._ad||0)+dt;m._af=(m._af||0)+1;var cada=dd<18?1:(dd<32?2:4);if(m._af>=cada||m.dead){m.mixer.update(m._ad);m._ad=0;m._af=0;}}
@@ -11813,7 +11825,7 @@ function mobSrvSnap(L){
     var id=a[0],m=mobPorId(id);vistos[id]=1;
     if(!m){if(a[9]||!DGD.mobs[a[1]]){if(!DGD.mobs[a[1]]&&a[1].indexOf('guarda_')===0)guardaDados();return;}var md=DGD.mobs[a[1]].modelo;if(md&&!MOB3D.cache[md]){mob3dCarregar([a[1]]);return;}/* so nasce com o modelo 3D (nada de boneco provisorio) */
       m=mkMob(a[1],a[2],a[3]);preSomMob(m);m.nid=id;m.net=true;m.srv=true;m.x=a[2];m.z=a[3];m.face=a[5];MOBS.push(m);}
-    m.tx=a[2];m.tz=a[3];m.ty=a[4];m.tf=a[5];m.hp=a[6];m.max=a[7];m.state=a[8]===1?'windup':(a[8]===2?'recover':'chase');m.agr=!!a[10];
+    m.tx=a[2];m.tz=a[3];m.ty=a[4];m.tf=a[5];m.hp=a[6];m.max=a[7];m.state=a[8]===1?'windup':(a[8]===2?'recover':'chase');m.passeia=a[8]===3;m.agr=!!a[10];m.alvoId=a[11];
     m.fg.scale.x=Math.max(.001,m.hp/(m.max||1));
     if(a[9]&&!m.dead){m.dead=true;m.deadT=0;try{morteMob(m);}catch(_){}if(m._euT&&performance.now()/1000-m._euT<15){try{Expedicao.ev('abate');}catch(_){}}}
   });

@@ -17,6 +17,10 @@ for f in glob.glob(os.path.join(ACIS, 'classes', '*.xml')):
     cls[n]['runSpd'] = g('runSpd'); cls[n]['hpReg'] = 1.5      # hpRegen nao vem no xml da classe: padrao do CreatureTemplate (1.5)
 D = json.load(open(os.path.join(RAIZ, 'data', 'dungeon.json'), encoding='utf8'))['mobs']
 ids = {m['l2']['id']: k for k, m in D.items() if m.get('l2')}
+# [23/12/2026] passivas de forca do mob (skills 4408 HP, 4410 P.Atk, 4411 M.Atk, 4412 P.Def, 4413 M.Def, 4414 tipo de armadura): o aCis aplica no Npc; tabelas lidas do xml
+PASS = {4408: ('hp', 'maxhp'), 4410: ('pAtk', 'pAtk'), 4411: ('mAtk', 'mAtk'), 4412: ('pDef', 'pDef'), 4413: ('mDef', 'mDef'), 4414: ('pDef', 'pdef')}
+_sk = ''.join(open(f, encoding='utf8').read() for f in glob.glob(os.path.join(ACIS, 'skills', '*.xml')))
+PTAB = {i: [float(x) for x in re.search(r'<table name="#%s">([^<]+)<' % v[1], re.search(r'<skill id="%d".*?</skill>' % i, _sk, re.S).group(0)).group(1).split()] for i, v in PASS.items()}
 RACAS = ['dummy', 'undead', 'mcreatures', 'beasts', 'animals', 'plants', 'humanoid', 'spirit', 'angel', 'demon', 'dragons', 'giants', 'insects', 'fairie']      # ordem do enum NpcRace do aCis; os nomes batem com os stats pAtk-<raca>
 mobs, porNivel = {}, {}
 for f in glob.glob(os.path.join(ACIS, 'npcs', '*.xml')):
@@ -31,7 +35,12 @@ for f in glob.glob(os.path.join(ACIS, 'npcs', '*.xml')):
         s = {k: round(g(k) or 0, 2) for k in ('hp', 'mp', 'pAtk', 'pDef', 'mAtk', 'mDef', 'atkSpd', 'crit', 'str', 'con', 'dex', 'int', 'wit', 'men')}; s['nivel'] = int(g('level'))
         rc = re.search(r'<skill id="4416" level="(\d+)"', b)      # [04/12/2026] raca do mob no aCis (NpcRace = nivel da skill 4416): Detect Weakness / Eye of Hunter dao +P.Atk contra a raca
         if rc and int(rc.group(1)) < len(RACAS): s['raca'] = RACAS[int(rc.group(1))]
-        if int(m.group(1)) in ids: mobs[ids[int(m.group(1))]] = s
+        if int(m.group(1)) in ids:
+            q = mobs[ids[int(m.group(1))]] = dict(s); q['walkSpd'] = g('walkSpd') or 0      # passeio dos mobs parados
+            for i, l in re.findall(r'<skill id="(\d+)" level="(\d+)"', b):
+                if int(i) in PASS: k = PASS[int(i)][0]; q[k] = round(q[k] * PTAB[int(i)][int(l) - 1], 2)
+            c = re.search(r'<ai [^>]*?clan="([^"]+)"[^>]*?clanRange="(\d+)"', b)      # so quem e do mesmo cla ajuda (AttackableAI.onEvtAttacked)
+            if c: q['cla'] = c.group(1).split(';'); q['claR'] = int(c.group(2))
         if monstro: porNivel.setdefault(s['nivel'], []).append(s)
 med = {}
 for lv, L in sorted(porNivel.items()):

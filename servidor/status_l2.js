@@ -97,7 +97,7 @@ function statusBot(classe, lv, grau){
 function statusMob(tipo, nivelPadrao){
   let m = N.mobs[tipo], lv = m && m.nivel; if(!m){ lv = nivelPadrao || 1; m = N.porNivel[Math.min(85, Math.max(1, lv))] || N.porNivel[20]; }
   const lm = lvMod(lv), i = bonus('int', m.int);
-  return { lv, mob: true, hpMax: Math.round(m.hp * bonus('con', m.con)), pAtk: m.pAtk * bonus('str', m.str) * lm, mAtk: m.mAtk * lm * lm * i * i, pDef: m.pDef * lm, mDef: m.mDef * bonus('men', m.men) * lm, atkSpd: m.atkSpd, rCrit: m.crit || 4, dexB: bonus('dex', m.dex) };
+  return { lv, mob: true, hpMax: Math.round(m.hp * bonus('con', m.con)), pAtk: m.pAtk * bonus('str', m.str) * lm, mAtk: m.mAtk * lm * lm * i * i, pDef: m.pDef * lm, mDef: m.mDef * bonus('men', m.men) * lm, atkSpd: m.atkSpd, rCrit: m.crit || 4, dexB: bonus('dex', m.dex), cla: m.cla || null, claR: (m.claR || 0) * .03, andar: (m.walkSpd || 0) * .05 };      /* claR: alcance do pedido de ajuda (escala 0,03 das skills) */
 }
 
 /* dano */

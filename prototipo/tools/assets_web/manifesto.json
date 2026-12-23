@@ -10835,75 +10835,75 @@
    "k": 1
   },
   "assets/mobs/modelos/anjo.glb": {
-   "h": "2b6a983976",
-   "de": 1358608,
-   "para": 567844,
+   "h": "fb75192a81",
+   "de": 1439776,
+   "para": 622644,
    "k": 1
   },
   "assets/mobs/modelos/aranha_curuma.glb": {
-   "h": "bd55e41a76",
-   "de": 652516,
-   "para": 374556,
+   "h": "94cf4cf1e9",
+   "de": 789592,
+   "para": 439544,
    "k": 1
   },
   "assets/mobs/modelos/arcanjo.glb": {
-   "h": "fd7da45c91",
-   "de": 2259500,
-   "para": 1184500,
+   "h": "cb6957fcc2",
+   "de": 3055324,
+   "para": 1523644,
    "k": 1
   },
   "assets/mobs/modelos/basilisco_fort.glb": {
-   "h": "0a20ebcace",
-   "de": 1296632,
-   "para": 450772,
+   "h": "34e93b9459",
+   "de": 1409632,
+   "para": 496160,
    "k": 1
   },
   "assets/mobs/modelos/cao.glb": {
-   "h": "43d340a444",
-   "de": 525488,
-   "para": 280532,
+   "h": "d225f3d0ff",
+   "de": 602528,
+   "para": 318864,
    "k": 1
   },
   "assets/mobs/modelos/cavaleiro.glb": {
-   "h": "087b8951b5",
-   "de": 1370464,
-   "para": 616488,
+   "h": "f9c6fd9389",
+   "de": 1527444,
+   "para": 686600,
    "k": 1
   },
   "assets/mobs/modelos/chefe_blazing.glb": {
-   "h": "07a50615ac",
-   "de": 1928116,
-   "para": 895644,
+   "h": "18e39dbc3f",
+   "de": 2157964,
+   "para": 1010548,
    "k": 1
   },
   "assets/mobs/modelos/chefe_curuma.glb": {
-   "h": "e8144fe690",
-   "de": 1155532,
-   "para": 451512,
+   "h": "837ed6e327",
+   "de": 1502772,
+   "para": 576368,
    "k": 1
   },
   "assets/mobs/modelos/chefe_fort.glb": {
-   "h": "04b87812f6",
-   "de": 1518816,
-   "para": 626344,
+   "h": "4101b0685f",
+   "de": 1643212,
+   "para": 697384,
    "k": 1
   },
   "assets/mobs/modelos/comandante.glb": {
-   "h": "24a16e222c",
-   "de": 1366540,
-   "para": 633344,
+   "h": "48ea76b465",
+   "de": 1720900,
+   "para": 780364,
    "k": 1
   },
   "assets/mobs/modelos/erinia.glb": {
-   "h": "9c5b4a8916",
-   "de": 1259392,
-   "para": 592220,
+   "h": "89d6dbb2f7",
+   "de": 1415032,
+   "para": 658860,
    "k": 1
   },
   "assets/mobs/modelos/esqueleto.glb": {
-   "h": "9cb2921d5b",
-   "de": 1273272,
-   "para": 552424,
+   "h": "87433d65df",
+   "de": 1539440,
+   "para": 632080,
    "k": 1
   },
   "assets/mobs/modelos/fantasma.glb": {
@@ -10913,21 +10913,21 @@
    "k": 1
   },
   "assets/mobs/modelos/formiga_fort.glb": {
-   "h": "b98d4e6a80",
-   "de": 583236,
-   "para": 325620,
+   "h": "ca4a8b6988",
+   "de": 694816,
+   "para": 374532,
    "k": 1
   },
   "assets/mobs/modelos/golem_lava.glb": {
-   "h": "802d5e328d",
-   "de": 913068,
-   "para": 322652,
+   "h": "8e7a9e6f41",
+   "de": 994944,
+   "para": 358308,
    "k": 1
   },
   "assets/mobs/modelos/guarda_real.glb": {
-   "h": "9509a030cd",
-   "de": 843476,
-   "para": 388920,
+   "h": "85e7905b5f",
+   "de": 913196,
+   "para": 428808,
    "k": 1
   },
   "assets/mobs/modelos/l2_angelic_unicorn.glb": {
@@ -10943,9 +10943,9 @@
    "k": 1
   },
   "assets/mobs/modelos/l2_bugbear.glb": {
-   "h": "acdd102390",
-   "de": 1115796,
-   "para": 515552,
+   "h": "c8f624e764",
+   "de": 1280316,
+   "para": 583740,
    "k": 1
   },
   "assets/mobs/modelos/l2_cat_the_cat.glb": {
@@ -10967,9 +10967,9 @@
    "k": 1
   },
   "assets/mobs/modelos/l2_dire_wolf.glb": {
-   "h": "f585226027",
-   "de": 511880,
-   "para": 260584,
+   "h": "e2c107851f",
+   "de": 603588,
+   "para": 298184,
    "k": 1
   },
   "assets/mobs/modelos/l2_doll_master.glb": {
@@ -10979,39 +10979,39 @@
    "k": 1
   },
   "assets/mobs/modelos/l2_dryad.glb": {
-   "h": "c0962595ed",
-   "de": 1118348,
-   "para": 427016,
+   "h": "6f2c3f5022",
+   "de": 1190444,
+   "para": 464596,
    "k": 1
   },
   "assets/mobs/modelos/l2_fox.glb": {
-   "h": "760b34ab78",
-   "de": 435224,
-   "para": 228976,
+   "h": "f6f72d951f",
+   "de": 519796,
+   "para": 262848,
    "k": 1
   },
   "assets/mobs/modelos/l2_giant_spider.glb": {
-   "h": "79b0ebd306",
-   "de": 858228,
-   "para": 411560,
+   "h": "687a9aac6d",
+   "de": 1004720,
+   "para": 469912,
    "k": 1
   },
   "assets/mobs/modelos/l2_goblin.glb": {
-   "h": "7caaa313ee",
-   "de": 480124,
-   "para": 250736,
+   "h": "6ae4865cde",
+   "de": 578300,
+   "para": 281460,
    "k": 1
   },
   "assets/mobs/modelos/l2_grizzly.glb": {
-   "h": "36b9b2d626",
-   "de": 722992,
-   "para": 262308,
+   "h": "dfd3e63fc9",
+   "de": 790956,
+   "para": 289512,
    "k": 1
   },
   "assets/mobs/modelos/l2_hobgoblin.glb": {
-   "h": "f3bc550901",
-   "de": 714212,
-   "para": 376088,
+   "h": "c4cb4e1def",
+   "de": 844632,
+   "para": 429000,
    "k": 1
   },
   "assets/mobs/modelos/l2_king_of_cat.glb": {
@@ -11039,39 +11039,39 @@
    "k": 1
   },
   "assets/mobs/modelos/l2_ol_mahum_archer.glb": {
-   "h": "00608aac63",
-   "de": 693436,
-   "para": 352772,
+   "h": "1e430a3368",
+   "de": 820508,
+   "para": 398856,
    "k": 1
   },
   "assets/mobs/modelos/l2_orc.glb": {
-   "h": "26e8d055c9",
-   "de": 557072,
-   "para": 279532,
+   "h": "419bf2dede",
+   "de": 658784,
+   "para": 318592,
    "k": 1
   },
   "assets/mobs/modelos/l2_orc_archer.glb": {
-   "h": "baed9fa846",
-   "de": 739244,
-   "para": 405640,
+   "h": "ad8e4f7578",
+   "de": 860384,
+   "para": 463176,
    "k": 1
   },
   "assets/mobs/modelos/l2_orc_champion.glb": {
-   "h": "78cb2e34b9",
-   "de": 1077480,
-   "para": 399176,
+   "h": "60ce635ae8",
+   "de": 1137212,
+   "para": 432544,
    "k": 1
   },
   "assets/mobs/modelos/l2_orc_fighter.glb": {
-   "h": "828700e45c",
-   "de": 628536,
-   "para": 339976,
+   "h": "c63f946d64",
+   "de": 702644,
+   "para": 381672,
    "k": 1
   },
   "assets/mobs/modelos/l2_orc_shaman.glb": {
-   "h": "f50a2fc1e9",
-   "de": 696476,
-   "para": 375188,
+   "h": "8af78e32dd",
+   "de": 762336,
+   "para": 396004,
    "k": 1
   },
   "assets/mobs/modelos/l2_queen_of_cat.glb": {
@@ -11117,15 +11117,15 @@
    "k": 1
   },
   "assets/mobs/modelos/l2_stone_golem.glb": {
-   "h": "03d36894cc",
-   "de": 1335784,
-   "para": 329248,
+   "h": "dc322e87c6",
+   "de": 1414692,
+   "para": 359376,
    "k": 1
   },
   "assets/mobs/modelos/l2_sylph.glb": {
-   "h": "a212451a49",
-   "de": 813288,
-   "para": 428828,
+   "h": "ae602d4127",
+   "de": 950272,
+   "para": 487832,
    "k": 1
   },
   "assets/mobs/modelos/l2_unicorn_boxer.glb": {
@@ -11147,15 +11147,15 @@
    "k": 1
   },
   "assets/mobs/modelos/l2_virud_lizardman.glb": {
-   "h": "8460e99253",
-   "de": 638556,
-   "para": 323488,
+   "h": "c3302c6c92",
+   "de": 697888,
+   "para": 361044,
    "k": 1
   },
   "assets/mobs/modelos/l2_virud_lizardman_scout.glb": {
-   "h": "c53713d14e",
-   "de": 792156,
-   "para": 380284,
+   "h": "796e0f32d9",
+   "de": 1102184,
+   "para": 501904,
    "k": 1
   },
   "assets/mobs/modelos/l2_walking_fungus.glb": {
@@ -11165,39 +11165,39 @@
    "k": 1
   },
   "assets/mobs/modelos/l2_wolf.glb": {
-   "h": "f294b91b53",
-   "de": 531848,
-   "para": 258784,
+   "h": "12b7f0e0a2",
+   "de": 683532,
+   "para": 293344,
    "k": 1
   },
   "assets/mobs/modelos/l2_zenta_lizardman_matriarch.glb": {
-   "h": "ff3d822ed0",
-   "de": 1521788,
-   "para": 587764,
+   "h": "409bf5190b",
+   "de": 1621252,
+   "para": 640060,
    "k": 1
   },
   "assets/mobs/modelos/l2_zombie.glb": {
-   "h": "0b68205316",
-   "de": 571744,
-   "para": 258972,
+   "h": "b52404b7cc",
+   "de": 663944,
+   "para": 298904,
    "k": 1
   },
   "assets/mobs/modelos/lamina.glb": {
-   "h": "3fda36eea4",
-   "de": 1592856,
-   "para": 579364,
+   "h": "bf33238e78",
+   "de": 1704876,
+   "para": 644884,
    "k": 1
   },
   "assets/mobs/modelos/magmagoil.glb": {
-   "h": "199d40eae4",
-   "de": 624512,
-   "para": 198468,
+   "h": "3456372214",
+   "de": 666584,
+   "para": 219136,
    "k": 1
   },
   "assets/mobs/modelos/ol_mahum_fort.glb": {
-   "h": "7ced03b512",
-   "de": 661176,
-   "para": 340364,
+   "h": "0721f64f43",
+   "de": 794768,
+   "para": 387084,
    "k": 1
   },
   "assets/mobs/modelos/olho_fort.glb": {
@@ -11207,15 +11207,15 @@
    "k": 1
   },
   "assets/mobs/modelos/overlord.glb": {
-   "h": "0054a7e45b",
-   "de": 1095288,
-   "para": 424412,
+   "h": "a1aa15e05d",
+   "de": 1312652,
+   "para": 507700,
    "k": 1
   },
   "assets/mobs/modelos/salamandra_fogo.glb": {
-   "h": "6a563523c8",
-   "de": 479224,
-   "para": 269656,
+   "h": "3d8ea0c33a",
+   "de": 569216,
+   "para": 311848,
    "k": 1
   },
   "assets/mobs/modelos/sapo_curuma.glb": {
@@ -11225,33 +11225,33 @@
    "k": 1
   },
   "assets/mobs/modelos/stakato_curuma.glb": {
-   "h": "f357e92744",
-   "de": 716948,
-   "para": 371860,
+   "h": "1de426be21",
+   "de": 1037556,
+   "para": 509104,
    "k": 1
   },
   "assets/mobs/modelos/stalker_curuma.glb": {
-   "h": "c17eefc475",
-   "de": 1182932,
-   "para": 432000,
+   "h": "996fb2ab1e",
+   "de": 1226788,
+   "para": 465400,
    "k": 1
   },
   "assets/mobs/modelos/vidente.glb": {
-   "h": "fe91b595a4",
-   "de": 1406664,
-   "para": 552916,
+   "h": "441fbc9156",
+   "de": 1585688,
+   "para": 618140,
    "k": 1
   },
   "assets/mobs/modelos/wyrm_fogo.glb": {
-   "h": "dd93c28c12",
-   "de": 1564120,
-   "para": 611788,
+   "h": "0558a9619d",
+   "de": 1709484,
+   "para": 679332,
    "k": 1
   },
   "assets/mobs/modelos/xama.glb": {
-   "h": "f5d826b413",
-   "de": 747256,
-   "para": 401660,
+   "h": "1067f12441",
+   "de": 967512,
+   "para": 505812,
    "k": 1
   },
   "assets/personagens/bastard_sword.glb": {

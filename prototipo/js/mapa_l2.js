@@ -70,13 +70,13 @@ window.MapaL2 = (function(){
   /* ---------------- destino marcado (alfinete) e guia de direcao ---------------- */
   var pin = null, modoPin = false, guiaG = null;
   try { var _pj = JSON.parse(localStorage.getItem('isblade.mapa_pin') || 'null'); if(_pj && isFinite(_pj.x) && isFinite(_pj.z)) pin = { x: +_pj.x, z: +_pj.z }; } catch(_){}
-  function poePin(x, z){ pin = { x: x, z: z }; try { localStorage.setItem('isblade.mapa_pin', JSON.stringify(pin)); } catch(_){} sis('Destino marcado no mapa. A flecha acima do seu personagem aponta o caminho.'); }
+  function poePin(x, z){ pin = { x: x, z: z }; try { localStorage.setItem('isblade.mapa_pin', JSON.stringify(pin)); } catch(_){} sis('Destino marcado no mapa. A seta em volta do seu personagem aponta o caminho.'); }
   function limpaPin(msg){ if(!pin) return; pin = null; try { localStorage.removeItem('isblade.mapa_pin'); } catch(_){} if(msg) sis('Destino removido.'); }
   function sis(t){ try { if(window.Chat && Chat.sistema) Chat.sistema(t); } catch(_){} }
   function distPin(P){ if(!pin || !P) return null; var dx = pin.x - P.x, dz = pin.z - P.z; return { dx: dx, dz: dz, d: Math.sqrt(dx * dx + dz * dz) }; }
   /* seta-guia NATIVA das missoes do L2 (engine.dll, Canvas.DrawQuestArrow): efeito LineageEffect.e_u088_a preso ao personagem, a 0,75 da altura de colisao acima do centro dele,
      girado para o destino; a 128 uu (6,4 m) do destino ele some e entra o e_u088_b (chegada). */
-  var guiaFx = null, ALT = 23 * 1.75 * .05;
+  var guiaFx = null, ALT = 1.0;      /* dono 23/12: na cintura (no L2 fica acima, a 0,75 da colisao; estava na cabeca) */
   function tiraGuia(){ if(guiaFx){ guiaFx.para(); guiaFx.ef.em.forEach(function(e){ e.P.length = 0; }); guiaFx = null; } }
   function guia(THREE, scene, S, agora){
     if(!pin || !S || typeof S.px !== 'number' || S.px < 800){ tiraGuia(); return; }

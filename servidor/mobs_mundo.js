@@ -11,6 +11,8 @@ const SL2 = require('./status_l2.js'), NATIVO = process.env.DANO_L2N !== '0';   
 const CORPO_S = 7;      /* [pets 05/12/2026] o corpo fica 7 s como no L2 (corpseTime do aCis): Necromancer invoca nele; o respawn continua contando dos 2 s */
 function racaMob(m){ try { return ((SL2.dados() || {}).mobs || {})[m.tipo].raca || ''; } catch(e){ return ''; } }      /* raca do aCis (undead, angel...) */
 function hpNativo(T, tipo, k){ if(!NATIVO || !T || !T.l2) return T.hp; try { return Math.max(1, Math.round(SL2.statusMob(tipo, T.l2.nivel).hpMax * (k || 1))); } catch(e){ return T.hp; } }
+function stMob(m){ return m._st || (m._st = SL2.statusMob(m.tipo, m.T.l2 && m.T.l2.nivel)); }      /* o mesmo cache do server.js (statusMob) */
+const SEM_ANDAR = { magmagoil: 1 };      /* o modelo nao tem animacao de andar */
 const RAIZ = path.join(__dirname, '..', 'prototipo');
 const J = f => JSON.parse(fs.readFileSync(path.join(RAIZ, f), 'utf8'));
 const CFG = {                                                   /* mapa do servidor -> spots.json e walkgrid (mesmo do cliente: arena.html MAPAS_ABERTOS) */
@@ -181,9 +183,14 @@ class Mundo {
     for(const m of this.mobs.values()) if(!m.morto) this.ia(m, t, dt, vivos);
   }
   porId(jog, id){ return jog.find(P => P.id === id) || null; }
+  /* [mobs-l2 23/12/2026] aCis (AttackableAI.onEvtAttacked): mob do L2 que APANHA chama so os parados do MESMO cla a clanRange; quem nao tem cla (Keltir, lobo, urso) luta sozinho */
+  chama(m){
+    const s = stMob(m); if(!s.cla) return;
+    for(const o of this.mobs.values()) if(o !== m && !o.morto && !o.engaj && !o.volta && Math.hypot(o.x - m.x, o.z - m.z) <= s.claR && Math.abs(o.y - m.y) < 4){ const c = o.T.l2 && stMob(o).cla; if(c && c.some(x => s.cla.includes(x))){ o.alvo = m.alvo; this.engaja(o, false); } }
+  }
   engaja(m, ajuda){
-    if(m.morto || (m.engaj && !m.volta)) return; m.engaj = true; m.volta = false; m.st = 0;
-    if(ajuda === false) return;
+    if(m.morto || (m.engaj && !m.volta)) return; m.engaj = true; m.volta = false; m.st = 0; m.dest = null;
+    if(ajuda === false || (NATIVO && m.T.l2)) return;      /* mob do L2: ajuda so pelo cla, em `chama` */
     for(const o of this.mobs.values()) if(o !== m && !o.morto && !o.engaj && !o.volta && Math.hypot(o.x - m.x, o.z - m.z) <= this.A.ajuda) this.engaja(o, false);
   }
   anda(m, dx, dz, k){
@@ -199,6 +206,17 @@ class Mundo {
     if(m.alvo){ const P = this.porId(vivos, m.alvo); if(P) return P; }
     let b = null, bd = 1e9; for(const P of vivos){ const d = Math.hypot(P.x - m.x, P.z - m.z); if(d < bd){ bd = d; b = P; } } return b;
   }
+  /* [passeio 23/12/2026] (Icaro: 'os mobs ficam parados, nao tem vida') aCis, AttackableAI.thinkActive: a cada segundo, 1 chance em 30 (RandomWalkRate) de ANDAR ate um ponto a ate
+     200 unidades (MaxDriftRange = 10 m) de onde nasceu, na walkSpd do mob (escala 0,05 = a do personagem). Chefe e guarda nao passeiam (setNoRndWalk). O snap manda estado 3 = passeando. */
+  passeia(m, dt, vk){
+    if(!m.dest){
+      if(m.chefe || m.barra || m.T.golpes || m.T.isMiniBoss || SEM_ANDAR[m.T.modelo] || Math.random() * 30 >= dt) return;
+      m.dest = [m.hx + (Math.random() * 2 - 1) * 10, m.hz + (Math.random() * 2 - 1) * 10];      /* Location.setUsingRandomOffset */
+    }
+    const v = Math.min(m.T.speed || 2.6, NATIVO && m.T.l2 ? stMob(m).andar : (m.T.speed || 2.6) * .5) * vk, dx = m.dest[0] - m.x, dz = m.dest[1] - m.z, d = Math.hypot(dx, dz), x0 = m.x, z0 = m.z; if(!(v > 0) || d < .15){ m.dest = null; return; }
+    if(!this.anda(m, dx, dz, Math.min(d, v * dt)) || Math.hypot(m.x - x0, m.z - z0) < Math.min(d, v * dt) * .3){ m.dest = null; return; }      /* parede ou degrau: para ali */
+    m.f = Math.atan2(dx, dz);
+  }
   ia(m, t, dt, vivos){
     const T = m.T;
     if(m.pausaAte && t < m.pausaAte) return;                                                     /* [puxao] 23/11/2026: acabou de ser puxado: perde o fio por um instante */
@@ -213,14 +231,15 @@ class Mundo {
     let P = null;
     if(!m.engaj){
       if(m.agr){ for(const Q of vivos) if(!(m.paz && m.paz[Q.id] > t) && !(m.poupa && m.poupa(Q)) && Math.hypot(Q.x - m.x, Q.z - m.z) <= (m.visao || this.A.visao) && Math.abs((Q.y || m.y) - m.y) < 4){ m.alvo = Q.id; this.engaja(m); break; } }
-      if(!m.engaj) return;
+      if(!m.engaj){ this.passeia(m, dt, vk); return; }
     }
+    m.dest = null;
     P = this.alvoDe(m, t, m.poupa ? vivos.filter(q => !m.poupa(q)) : vivos);      /* [siege] guarda nao mira o cla dono do castelo */
     if(!P || Math.hypot(m.x - m.hx, m.z - m.hz) > this.A.volta || Math.hypot(P.x - m.x, P.z - m.z) > 35){      /* longe de casa ou alvo fugiu: desiste */ m.engaj = false; m.volta = true; m.vt = 0; m.st = 0; return; }
     m.alvo = P.id;
     const dx = P.x - m.x, dz = P.z - m.z, d = Math.hypot(dx, dz), alc = (T.range || 2) + .4;
     if(T.golpes){ this.iaChefe(m, P, vivos, t, dt, dx, dz, d); return; }                              /* [chefes-marcados] chefe com golpes marcados no chao */
-    if(m.st === 1){ if(t >= m.stT){ this.golpe(m, P, vivos, t); m.st = 2; m.stT = t + (T.rec || 1.2); } return; }
+    if(m.st === 1){ if(t >= m.stT){ this.golpe(m, P, vivos, t); m.st = 2; m.stT = t + (NATIVO && T.l2 ? Math.max(.3, SL2.intervaloGolpe(stMob(m)) - (T.wind || .8)) : T.rec || 1.2); } return; }      /* mob do L2: um golpe a cada 500000 / Atk. Spd. (aCis) */
     if(m.st === 2){ if(t >= m.stT) m.st = 0; return; }
     m.f = Math.atan2(dx, dz);
     if(T.ranged && T.keep && d < T.keep - 1){ this.anda(m, -dx, -dz, T.speed * .7 * vk * dt); return; }        /* mago/olho: mantem distancia */
@@ -297,6 +316,7 @@ class Mundo {
     if(m.T.armor) d = Math.max(1, Math.round(d * .85));
     m.hp = Math.max(0, m.hp - d); m.dano.set(Jg.id, (m.dano.get(Jg.id) || 0) + d);
     if(!m.engaj || m.volta){ m.volta = false; m.alvo = Jg.id; this.engaja(m); }
+    if(NATIVO && m.T.l2) this.chama(m);
     if(m.hp <= 0){ m.morto = true; m.mT = t; m.st = 0; return m; }
     return null;
   }
@@ -346,7 +366,7 @@ class Mundo {
     const o = [];
     for(const m of this.mobs.values()){
       if(Math.abs(m.x - P.x) > aoi || Math.abs(m.z - P.z) > aoi) continue;
-      o.push([m.id, m.tipo, Math.round(m.x * 10) / 10, Math.round(m.z * 10) / 10, Math.round(m.y * 10) / 10, Math.round(m.f * 10) / 10, Math.round(m.hp), m.max, m.st, m.morto ? 1 : 0, m.agr ? 1 : 0, m.alvo || 0]);
+      o.push([m.id, m.tipo, Math.round(m.x * 10) / 10, Math.round(m.z * 10) / 10, Math.round(m.y * 10) / 10, Math.round(m.f * 10) / 10, Math.round(m.hp), m.max, m.dest && !m.engaj && !m.volta ? 3 : m.st, m.morto ? 1 : 0, m.agr ? 1 : 0, m.alvo || 0]);
     }
     return o;
   }
