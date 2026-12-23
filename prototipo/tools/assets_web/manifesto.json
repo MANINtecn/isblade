@@ -10136,27 +10136,27 @@
    "k": 1
   },
   "assets/maps/lobby/darkelf.glb": {
-   "h": "b1dbb789a0",
-   "de": 7890748,
-   "para": 4329756,
+   "h": "c223f249bf",
+   "de": 8193152,
+   "para": 4348084,
    "k": 1
   },
   "assets/maps/lobby/dwarf.glb": {
-   "h": "8de21187ab",
-   "de": 6638096,
-   "para": 3852972,
+   "h": "ee738e6297",
+   "de": 6746940,
+   "para": 3865448,
    "k": 1
   },
   "assets/maps/lobby/elf.glb": {
-   "h": "527ebe3442",
-   "de": 9513744,
-   "para": 5208888,
+   "h": "36f19dea28",
+   "de": 10554680,
+   "para": 5259020,
    "k": 1
   },
   "assets/maps/lobby/human.glb": {
-   "h": "c85e16b369",
-   "de": 12036800,
-   "para": 6826860,
+   "h": "48ae748e80",
+   "de": 13182520,
+   "para": 6884884,
    "k": 1
   },
   "assets/maps/lobby/lobby.glb": {
@@ -10166,9 +10166,9 @@
    "k": 1
   },
   "assets/maps/lobby/orc.glb": {
-   "h": "ee16f572ef",
-   "de": 5983348,
-   "para": 3551304,
+   "h": "4352b3962c",
+   "de": 6157960,
+   "para": 3565480,
    "k": 1
   },
   "assets/maps/lobby/salao.glb": {

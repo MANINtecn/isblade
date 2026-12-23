@@ -45,6 +45,19 @@ def flags_textura(cam):      # bMasked / bAlphaTexture direto do .utx: textura c
                         except Exception: pass
             except Exception as ex: print('sem flags', pac, ex)
     return _flag[pac].get(os.path.splitext(os.path.basename(cam))[0].lower())
+def balanco():               # StaticMesh.bSwayObject / Frequency dos .usx: o que o vento balanca (engine.dll: ate MaxSwayAngle = 1 grau, meia volta a cada Frequency / 0,05 quadros)
+    c = 'raw/balanco.json'
+    if os.path.exists(c): return json.load(open(c))
+    out = {}; arqs = {f.lower(): f for f in os.listdir(CLI + '/StaticMeshes')}; usa = {caminho(pk, pk.propriedades(e).get('StaticMesh', 0)).split('.')[0].lower() for e in pk.exports if e['classe'] == 'StaticMeshActor' and e['tam'] > 0}
+    for pac in usa:
+        f = arqs.get(pac + '.usx')
+        if not f: continue
+        b = open(CLI + '/StaticMeshes/' + f, 'rb').read(); b = b[28:] if b[:2] == b'L\0' else b; k = b[0] ^ 0xC1; t = 'raw/_b%d.usx' % os.getpid(); open(t, 'wb').write(bytes(x ^ k for x in b) if k else b); q = Pacote(t); os.remove(t)
+        for e in q.exports:
+            if e['classe'] == 'StaticMesh' and e['tam'] > 0:
+                p = q.propriedades(e)
+                if p.get('bSwayObject'): out[e['nome'].lower()] = p.get('Frequency', 1.)
+    json.dump(out, open(c, 'w')); return out
 def material(nome):          # -> (png, modo) ; modo: 'opaco' | 'recorte' | 'soma' | 'transp'
     m = mats.get(nome.lower()); cand = [m.get('Diffuse'), m.get('Texture'), m.get('Opacity'), m.get('Emissive')] if m else []
     cand += [nome, re.sub(r'_\d+$', '', nome), re.sub(r'(_a)?\d*$', '', nome)]
@@ -95,7 +108,7 @@ for e in pk.exports:
     p = pk.propriedades(e)
     if p.get('bDeleteMe') or p.get('bPendingDelete') or p.get('bHidden') or 'StaticMesh' not in p or 'Location' not in p: continue
     ATORES.append((pk.nome_ref(p['StaticMesh']).lower(), p))
-cache = {}
+BAL = balanco(); cache = {}
 def malha(nm):
     if nm not in cache:
         pr = ler_gltf(arq[nm]); U = []
@@ -159,12 +172,13 @@ class Glb:
         if chave in s.us: return s.us[chave]
         b = io.BytesIO(); im.save(b, 'PNG') if alfa_ else im.save(b, 'JPEG', quality=q)
         s.im.append({'bufferView': s.view(b.getvalue()), 'mimeType': 'image/png' if alfa_ else 'image/jpeg'}); s.tx.append({'source': len(s.im) - 1, 'sampler': 1 if grampo else 0}); s.us[chave] = len(s.tx) - 1; return s.us[chave]
-    def prim(s, nome, pos, uv, cor, idx, ti, modo):
+    def prim(s, nome, pos, uv, cor, idx, ti, modo, bal=None):
         m = {'name': nome + '|' + modo, 'pbrMetallicRoughness': {'metallicFactor': 0, 'roughnessFactor': 1}, 'doubleSided': True, 'extensions': {'KHR_materials_unlit': {}}}
         if ti is not None: m['pbrMetallicRoughness']['baseColorTexture'] = {'index': ti}
         if modo == 'recorte': m['alphaMode'] = 'MASK'; m['alphaCutoff'] = .5
         s.mt.append(m); s.tri += len(idx) // 3; at = {'POSITION': s.acc(pos.astype(np.float32), 5126, 'VEC3', 34962, mm=True), 'TEXCOORD_0': s.acc(uv.astype(np.float32), 5126, 'VEC2', 34962)}
         if cor is not None: c = np.full((len(cor), 4), 255, np.uint8); c[:, :3] = np.clip(cor * 127.5, 0, 255); at['COLOR_0'] = s.acc(c, 5121, 'VEC4', 34962, norm=True)
+        if bal is not None and bal[:, 3].any(): at['_BAL'] = s.acc(bal.astype(np.float32), 5126, 'VEC4', 34962)      # pe do objeto (x, y, z) e meia volta do balanco em segundos; -1 = gira (palcos.json: gira)
         s.pr.append({'attributes': at, 'indices': s.acc(idx.astype(np.uint32).reshape(-1), 5125, 'SCALAR', 34963), 'material': len(s.mt) - 1})
     def salva(s, cam):
         g = {'asset': {'version': '2.0', 'generator': 'montar_palcos.py'}, 'extensionsUsed': ['KHR_materials_unlit'], 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0, 'name': 'PALCO'}], 'meshes': [{'primitives': s.pr}], 'materials': s.mt,
@@ -183,9 +197,9 @@ def monta(nome):
             if dist - r > 10000 or r / dist < .012: continue
             if math.acos(max(-1, min(1, v @ f / dist))) - math.asin(min(1, r / dist)) < math.radians(48): return True
         return False
-    def poe(mat, P, uv, cor, idx, dist=0):
+    def poe(mat, P, uv, cor, idx, dist=0, bal=(0, 0, 0, 0)):
         LONGE[mat] = min(LONGE.get(mat, 1e9), dist)      # objeto mais perto das cameras: decide o tamanho da textura
-        t = T.setdefault(mat, [[], [], [], [], 0]); t[0].append(P); t[1].append(uv); t[2].append(cor); t[3].append(idx.astype(np.uint32) + t[4]); t[4] += len(P)
+        t = T.setdefault(mat, [[], [], [], [], 0, []]); t[5].append(np.tile(np.array(bal, float), (len(P), 1))); t[0].append(P); t[1].append(uv); t[2].append(cor); t[3].append(idx.astype(np.uint32) + t[4]); t[4] += len(P)
     for nm, p in ATORES:
         dentro = 'Gludio_Castle' in str(p.get('Group')) or math.dist(p['Location'], o) < 3000
         if salao and not dentro: continue
@@ -194,7 +208,7 @@ def monta(nome):
         U, r = malha(nm); e = np.array(p.get('DrawScale3D') or (1, 1, 1), float) * p.get('DrawScale', 1.); loc = np.array(p['Location'])
         if not ve(loc, r * abs(e).max()): continue
         M = matriz_ue(*(p.get('Rotation') or (0, 0, 0))); pre = np.array(p.get('PrePivot') or (0, 0, 0)); n = sum(len(u[0]) for u in U)
-        sol, L = visibilidade(p['StaticMeshInstance'], n) if 'StaticMeshInstance' in p else (None, {}); k = 0; ninst += 1; brilha = p.get('bUnlit')
+        sol, L = visibilidade(p['StaticMeshInstance'], n) if 'StaticMeshInstance' in p else (None, {}); k = 0; ninst += 1; bal = (*conv(loc[None], o)[0], -1 if p.get('bFixedRotationDir') and p.get('RotationRate') else BAL.get(nm, 0) / .05 / 60); brilha = p.get('bUnlit')
         for v, nn, uv, idx, mat in U:
             m = len(v); k += m
             if not m or not len(idx) or mat.lower().startswith(IGNORA): continue
@@ -203,7 +217,7 @@ def monta(nome):
             else:
                 cor = np.full((m, 3), ZONA if salao else AMB) + luz_fixa({a: b[k - m:k] for a, b in L.items()}, P, N) * (S.get('luz', 1.))
                 if not salao: cor += (SOL * np.clip(N @ DSOL, 0, 1) * (sol[HORA][k - m:k] if sol else 1.))[:, None]
-            poe(mat, conv(P, o), uv, cor, idx, 0 if salao else max(0, min(np.linalg.norm(loc - c) for c, _ in cams) - r * abs(e).max()))
+            poe(mat, conv(P, o), uv, cor, idx, 0 if salao else max(0, min(np.linalg.norm(loc - c) for c, _ in cams) - r * abs(e).max()), bal)
     for q in BSP:            # paredes e pisos finais do mapa (BSP compilado)
         mt = q['mat']; V, B = q['v'], q['base']; meio = V.mean(0); perto_ = math.dist(meio, o) < 3000
         if mt.lower().startswith(IGN_BRUSH) or q['flags'] & 1 or salao != (perto_ and salao) or math.dist(meio, o) > 12000: continue
@@ -223,7 +237,7 @@ def monta(nome):
             else: P = V; idx = np.array([[0, i, i + 1] for i in range(1, len(V) - 1)]).reshape(-1); cor = np.full((len(P), 3), 120 / 255. + 140 / 255. * max(n @ DSOL, 0))
             poe('bsp_' + mt, conv(P, o), np.stack([((P - B) @ tu) / w, ((P - B) @ tv) / h], 1), cor, idx)
     G = Glb(); sem = []
-    for mat, (P, uv, cor, idx, _) in sorted(T.items()):
+    for mat, (P, uv, cor, idx, _, bal) in sorted(T.items()):
         bsp = mat.startswith('bsp_'); c, modo = material(mat[4:] if bsp else mat); ti = None
         if re.search('water', mat, re.I): modo = 'transp'
         if c:
@@ -231,7 +245,7 @@ def monta(nome):
             if modo == 'recorte' and not tem: modo = 'opaco'
             im = im.convert('RGBA' if tem else 'RGB'); lado = TEXMAX if LONGE[mat] < 500 else 256 if LONGE[mat] < 2200 else 128; im.thumbnail((lado, lado), Image.LANCZOS); ti = G.imagem(im, tem, chave=(c, tem, lado))
         else: sem.append(mat)
-        G.prim(mat, np.concatenate(P), np.concatenate(uv), np.concatenate(cor), np.concatenate(idx), ti, modo)
+        G.prim(mat, np.concatenate(P), np.concatenate(uv), np.concatenate(cor), np.concatenate(idx), ti, modo, np.concatenate(bal))
     if not salao:            # chao: quadrado fino perto do palco + grande para o fundo
         cx, cy = S['centro'][:2]; perto, longe = 640., 9000.; pq = lambda x, y: abs(x - cx0) < perto and abs(y - cy0) < perto
         cx0 = TX0 + round((cx - TX0) / 64) * 64; cy0 = TY0 + round((cy - TY0) / 64) * 64

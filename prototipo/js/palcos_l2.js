@@ -24,14 +24,29 @@
     var cv = document.createElement('canvas'); cv.width = cv.height = 64; var x = cv.getContext('2d'), g = x.createRadialGradient(32, 32, 2, 32, 32, 31); g.addColorStop(0, 'rgba(0,0,0,.8)'); g.addColorStop(.35, 'rgba(0,0,0,.66)'); g.addColorStop(.7, 'rgba(0,0,0,.24)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64);
     var tsomb = new T.CanvasTexture(cv);
     A.sombra = function(){ var m = new T.Mesh(new T.PlaneGeometry(1.35, 1.35), new T.MeshBasicMaterial({ map: tsomb, transparent: true, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); m.rotation.x = -Math.PI / 2; m.position.y = 0.02; m.renderOrder = 1; return m; };
-    A.dadosProntos = fetch('assets/maps/lobby/palcos.json?v=1').then(function(r){ return r.json(); }).then(function(j){ A.dados = j; return j; });
+    A.dadosProntos = fetch('assets/maps/lobby/palcos.json?v=2').then(function(r){ return r.json(); }).then(function(j){ A.dados = j; return j; });
 
+    /* o que se mexe, como no cliente: StaticMesh.bSwayObject (arvores e capim) inclina ate 1 grau a partir do pe, em vaivem de meia volta = Frequency / 0,05 quadros (engine.dll);
+       catavento = RotationRate do ator no mapa. Tudo no vertice (_bal = pe do objeto + meia volta em s; -1 = gira), sem objeto a mais na cena. A direcao do vento e escolha nossa: o mapa nao traz. */
+    var uT = { value: 0 }, eixos = {};
+    function mexe(mt, nome){
+      var gi = eixos[nome] || (eixos[nome] = { value: new T.Vector4(0, 1, 0, 0) }), g = A.dados.palcos[nome].gira; if(g) gi.value.fromArray(g);
+      mt.onBeforeCompile = function(s){
+        s.uniforms.uT = uT; s.uniforms.uGira = gi;
+        s.vertexShader = 'attribute vec4 _bal; uniform float uT; uniform vec4 uGira; float acaso(float n){ return fract(sin(n) * 43758.5453); }\n' + s.vertexShader.replace('#include <project_vertex>', [
+          'vec4 mundo = modelMatrix * vec4(transformed, 1.0); vec3 rp = mundo.xyz - _bal.xyz;',
+          'if(_bal.w > 0.0){ float sd = acaso(dot(_bal.xz, vec2(12.9898, 78.233))), f = uT / _bal.w + sd * 2.0, a = sin(3.14159265 * f) * 0.0174533, y = (acaso(floor(f) + sd * 91.7) - 0.5) * abs(a); mundo.xyz += cross(vec3(0.6, 0.0, -0.8), rp) * a + cross(vec3(0.0, 1.0, 0.0), rp) * y; }',
+          'else if(_bal.w < 0.0){ float a = uT * uGira.w, c = cos(a); mundo.xyz = _bal.xyz + rp * c + cross(uGira.xyz, rp) * sin(a) + uGira.xyz * dot(uGira.xyz, rp) * (1.0 - c); }',
+          'vec4 mvPosition = viewMatrix * mundo; gl_Position = projectionMatrix * mvPosition;'].join('\n'));
+      };
+      mt.customProgramCacheKey = function(){ return 'palco_mexe'; };
+    }
     function prepara(raiz, nome){
       var c = [], f = [];
       raiz.traverse(function(m){
         if(!m.isMesh) return; m.matrixAutoUpdate = false; var mt = m.material, p = (mt.name || '').split('|'), modo = p[1]; crua(mt.map); mt.toneMapped = false; mt.side = T.DoubleSide;
         if(mt.map) mt.map.anisotropy = modo === 'chao' ? 8 : 2;
-        mt.color.setScalar(mt.vertexColors ? 2 : 1);
+        mt.color.setScalar(mt.vertexColors ? 2 : 1); if(m.geometry.attributes._bal) mexe(mt, nome);
         if(modo === 'soma'){ mt.blending = T.AdditiveBlending; mt.transparent = true; mt.depthWrite = false; mt.fog = false; mt.color.setScalar(1); m.renderOrder = 3; f.push(mt); }
         if(modo === 'transp'){ mt.transparent = true; mt.opacity = .7; mt.depthWrite = false; m.renderOrder = 2; }
         if(/warter|water|fall_|waterfall/i.test(p[0]) && !/stone|rock/i.test(p[0]) && mt.map) c.push(mt.map);
@@ -52,7 +67,7 @@
       }
       A.dadosProntos.then(function(){
         if(cache[nome]) return poe(cache[nome]);
-        o.loader.load('assets/maps/lobby/' + nome + '.glb?v=1', function(gl){ cache[nome] = prepara(gl.scene, nome); poe(cache[nome]); }, undefined, function(e){ console.warn('[palco]', nome, e); });
+        o.loader.load('assets/maps/lobby/' + nome + '.glb?v=2', function(gl){ cache[nome] = prepara(gl.scene, nome); poe(cache[nome]); }, undefined, function(e){ console.warn('[palco]', nome, e); });
       });
     };
     var ray = new T.Raycaster(), baixo = new T.Vector3(0, -1, 0);
@@ -80,7 +95,7 @@
     };
     function aponta(){ cam.lookAt(cam.position.x + olhar.x, cam.position.y + olhar.y, cam.position.z + olhar.z); }
     A.atualiza = function(dt){
-      tempo += dt; ceu.material.uniforms.t.value = tempo; ceu.position.copy(cam.position);
+      tempo += dt; uT.value = tempo; ceu.material.uniforms.t.value = tempo; ceu.position.copy(cam.position);
       if(alvo){ var u = Math.min(1, (tempo - t0) / dur), s = u * u * (3 - 2 * u); cam.position.lerpVectors(de.p, alvo.p, s); olhar.copy(de.f).lerp(alvo.f, s).normalize(); aponta(); if(u >= 1) alvo = null; }
       for(var i = 0; i < correm.length; i++) correm[i].offset.y = (correm[i].offset.y - dt * .35) % 1;
       for(i = 0; i < fogo.length; i++) fogo[i].color.setScalar(.92 + Math.sin(tempo * 11 + i * 2) * .08 + Math.sin(tempo * 27 + i) * .05);
