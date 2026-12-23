@@ -1,13 +1,14 @@
 """Sons NATIVOS das skills dos magos (dono 23/12/2026: 'os magos no L2 tem seus sons de conjuracao').
 Le system/skillsoundgrp.dat do cliente: cada skill tem 3 sons (cast = ao comecar a conjurar, shot = ao soltar, explosion = no alvo)
 e 2 vozes por raca/sexo (a que conjura e a que solta). Saida:
-  data/sons_skills_l2.json   { skills: { id: [cast, shot, exp, voz_conjura, voz_solta, letra, hitTime, [efeitos ao conjurar], [efeitos ao soltar]] } }   (voz = indice da lista `vozes`, 14 nomes por raca)
+  data/sons_skills_l2.json   { skills: { id: [cast, shot, exp, voz_conjura, voz_solta, letra, hitTime, [efeitos ao conjurar], [efeitos ao soltar], marcas?] } }   (voz = indice da lista `vozes`, 14 nomes por raca)
   letra = anim_char do skillgrp.dat (engine.dll APawn::SetSkillAnim): A/B/C = CastShort, D/E/F = CastMid, G/H/I = CastLong, J/K/L = so CastEnd; 1a de cada trio solta com MagicNotarget, 2a MagicShot, 3a MagicThrow
+  marcas (so quando ha) = 1 fisica no aCis (sem isMagic: tempo e recarga pelo Atk. Spd., nao e interrompida por dano) + 2 staticReuse (recarga fixa)
   hitTime = aCis (ms, base); efeitos = CastingActions e ShotActions presos em quem conjura (skill.usk)
   assets/audio/<som>.wav      (os que faltavam, de SkillSound*.uax)
   assets/vozes/conjura/<voz>.ogg  (chrsound.uax)
 Uso (na pasta prototipo):  python tools/classes_l2/sons_skills_l2.py"""
-import os, json, glob, struct, subprocess, tempfile, imageio_ffmpeg
+import os, re, json, glob, struct, subprocess, tempfile, imageio_ffmpeg
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(os.path.dirname(AQUI))
 fonte = open(os.path.join(AQUI, 'mapa_fx_cliente.py'), encoding='utf8').read().split('SAI = {}')[0]; exec(fonte)
 LETRA = {}; o = 4      # g, n e us() = skillgrp.dat, lidos pelo mapa_fx_cliente
@@ -15,6 +16,10 @@ for _ in range(n):
     sid = struct.unpack_from('<I', g, o)[0]; o += 32; an, o = us(o); vis, o = us(o); ic, o = us(o); o += 24; LETRA[sid] = an.upper()
 HIT = {i: v.get('hit') or 0 for i, v in json.load(open(os.path.join(RAIZ, 'data', 'l2_skills.json'), encoding='utf8'))['skills'].items()}
 FXDB = json.load(open(os.path.join(RAIZ, 'data', 'fx_l2.json'), encoding='utf8'))
+MARCA = {}
+for _f in glob.glob(r"C:\TECX SOFTHOUSE\L2 IKARUS INTERCROW\L2 IKARUS PVP 300x\SourceV4\aCis_datapack\data\xml\skills\*.xml"):
+    for _m in re.finditer(r'<skill id="(\d+)".*?</skill>', open(_f, encoding='utf8', errors='replace').read(), re.S):
+        MARCA[int(_m[1])] = (0 if '<set name="isMagic" val="true"' in _m[0] else 1) | (2 if '<set name="staticReuse" val="true"' in _m[0] else 0)
 def fxde(sid):
     ch = CHAVE.get(sid, ''); k = (MIN.get(ch[len('skill.'):].lower(), '') if ch.lower().startswith('skill.') else '') or PORID.get(str(sid)); v = VIS.get(k) or {}
     ok = lambda L: [e for e in dict.fromkeys(L) if e in FXDB]
@@ -56,7 +61,7 @@ for i in sorted(ids):
     for x in a:
         m = x.split('.')[-1].lower(); q.append(m)
         if m: WAV[m] = x.split('.')[0]
-    S[str(i)] = q + [voz(c), voz(h), LETRA.get(i, ''), HIT.get(str(i)) or 0] + list(fxde(i))
+    S[str(i)] = q + [voz(c), voz(h), LETRA.get(i, ''), HIT.get(str(i)) or 0] + list(fxde(i)) + ([MARCA[i]] if MARCA.get(i) else [])
 json.dump({'_nota': 'skillsoundgrp.dat do cliente; gerado por tools/classes_l2/sons_skills_l2.py', 'vozes': VOZ, 'skills': S}, open(os.path.join(RAIZ, 'data', 'sons_skills_l2.json'), 'w', encoding='utf8', newline='\n'), separators=(',', ':'))
 TMP = os.path.join(tempfile.gettempdir(), 'l2sons'); os.makedirs(TMP, exist_ok=True); FF = imageio_ffmpeg.get_ffmpeg_exe()
 def pacote(p):

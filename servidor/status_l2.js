@@ -70,7 +70,7 @@ function status(classe, lv, eqBases){
     cpReg: Math.max(1, ((t.hpReg || 1.5) + (L > 10 ? (L - 1) / 10 : .5)) * lm * cT),                                     /* CP a cada 3 s (aCis calcCpRegen; parado x1,1, correndo x0,7) */
     mpReg: Math.max(1, (0.9 + 0.3 * ((L - 1) / 10)) * lm * mT),                                                          /* MP a cada 3 s (aCis calcMpRegen; parado x1,1, correndo x0,7) */
     acc: Math.floor(aE) - (pen.arma ? 20 : 0), eva: Math.floor(aE) - 2 * pen.armadura,                                                                             /* precisao e esquiva = raiz(DEX) x 6 + nivel (aCis FuncAtkAccuracy / FuncAtkEvasion) */
-    castSpd: Math.floor(333 * bonus('wit', t.wit) * pK), runSpd: Math.floor((t.runSpd || 115) * dB * pK),                /* conjuracao 333 x WIT; velocidade = runSpd da classe x DEX (x penalidade de grau) */
+    castSpd: Math.floor(333 * bonus('wit', t.wit) * pK), runSpd: Math.floor((t.runSpd || 115) * dB * pK), mReuse: 1, pReuse: 1,                /* conjuracao 333 x WIT; velocidade = runSpd da classe x DEX (x penalidade de grau) */
     pen,                                                                                                                  /* penalidade de grau: { arma, armadura (0-4), expertise } */
     carga: Math.floor(69000 * cT),                                                                                         /* carga maxima = 69000 x bonus CON (aCis getMaxLoad) */
     atr: { str: t.str, dex: t.dex, con: t.con, int: t.int, wit: t.wit, men: t.men } };

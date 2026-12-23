@@ -77,7 +77,7 @@ def stats_buff(sk, nivel, debuff=False, marca=False):      # buff do aCis -> {st
     ganho = 'resCC' in o or 'invencivel' in o or 'mpTempo' in o or 'fenix' in o or 'hpTempo' in o or any(k.endswith('Vuln') and v[0] == 'mul' and v[1] < 1 for k, v in o.items()) or any(k not in ('accCombat', 'rEvas', 'mAtkSpd', 'grupo', 'ordem', 'parado', 'quebraDano') and not k.endswith('Vuln') and isinstance(v[1], (int, float)) and ((v[0] == 'mul' and v[1] > 1) or (v[0] == 'add' and v[1] > 0)) for k, v in o.items())
     return o if ganho else {}
 ST_NOVOS = {'reflectSkillPhysic', 'reflectSkillMagic', 'reflectDam', 'vengeancePdam', 'bowWpnVuln', 'atkCountMax', 'maxCp', 'gainHp', 'regHp', 'regCp', 'fenix', 'hpTempo'}
-ST_PASSIVA = {'pAtk', 'pDef', 'mAtk', 'mDef', 'maxHp', 'maxMp', 'regHp', 'regMp', 'rEvas', 'accCombat', 'rCrit', 'cAtk', 'pAtkSpd', 'runSpd', 'mAtkSpd', 'atkCountMax'}
+ST_PASSIVA = {'pAtk', 'pDef', 'mAtk', 'mDef', 'maxHp', 'maxMp', 'regHp', 'regMp', 'rEvas', 'accCombat', 'rCrit', 'cAtk', 'pAtkSpd', 'runSpd', 'mAtkSpd', 'atkCountMax', 'mReuse', 'pReuse'}
 def stats_passiva(sk, nivel):      # [05/12/2026] passiva do aCis -> [[stat, op, valor, armas|None, hp%|None]] (Weapon Mastery tem mul E add no P.Atk); arma/armadura pelo <using kind>, vida pelo <player hp>
     o = []
     for op, stt, v, resto in re.findall(r'<(mul|add|sub) stat="([^"]+)" val="([^"]+)"\s*(?:/>|>(.*?)</(?:mul|add|sub)>)', sk['corpo'], re.S):

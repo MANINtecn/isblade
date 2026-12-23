@@ -125,11 +125,20 @@ try {
 } catch(e) { /* sem dados: cai no comportamento antigo */ }
 const POSE_DUR = 0.95;      // quanto tempo a pose da skill fica no snapshot (o movimento do bot nao a sobrescreve)
 function ataqueBot(c, bot, m){
+  if(CTX.conjura && CTX.conjura(c, bot, { i: m.k === 's' ? m.i | 0 : -1, f: bot.f })){ bot.conj.m = m; bot.conj.alvo = m.al || bot.alvoId || 0; return; }      /* [conjuracao-l2 23/12/2026] mago do L2: a magia so sai no fim do tempo de conjuracao, igual ao jogador (soltaConj) */
   if(m && m.k === 's'){ const pose = (POSE_ARMA[bot.arma] || [])[m.i | 0]; if(pose){ bot.aPose = pose; bot.aPoseAte = CTX.agora() + POSE_DUR; bot.a = pose; } }
   if(m && !m.atraso) m.atraso = m.k === 's' ? 0.42 : 0.3;      // [reacao] so vale para golpe corpo a corpo (server.js ataque): o dano cai neste tempo depois do aviso
   return CTX.ataque(c, bot, m);
 }
 const r2 = v => Math.round(v * 100) / 100;
+/* [conjuracao-l2] fim da conjuracao do bot: solta mirando onde o alvo esta AGORA; interrompida = perde a magia (a recarga segue) */
+function soltaConj(c, bot, t){
+  const j = bot.conj; if(!j) return; if(j.quebra || !j.m){ bot.conj = null; bot.tAtk = Math.max(bot.tAtk || 0, t + .3); return; }
+  bot.tAtk = Math.max(bot.tAtk || 0, t + .1); if(t < j.fim) return;
+  const m = j.m, V = j.alvo && j.alvo !== bot.id ? c.jog.get(j.alvo) : null;
+  if(V){ bot.f = r2(Math.atan2(V.x - bot.x, V.z - bot.z)); if(m.x !== undefined){ m.x = V.x; m.z = V.z; } }
+  m.f = bot.f; m.atraso = 0; CTX.ataque(c, bot, m); bot.conj = null; bot.tAtk = t + .35;
+}
 
 let CTX = null;
 let proxBotId = 90000;
@@ -844,6 +853,8 @@ function tick(t, dt){
         bot.z = r2(bot.z + bot.rolaVz * dt);
         continue;
       }
+
+      if(bot.conj) soltaConj(c, bot, t);
 
       // Modo treino ou ordem de pausa
       if(bot.modo === 'treino' || bot.ordem === 'pausar'){

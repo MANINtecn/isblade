@@ -24,7 +24,7 @@ export const Net = (function(){
     dwarf_m: 'dwarf_m_nograde.glb?v=2', dwarf_m_nograde: 'dwarf_m_nograde.glb?v=2',
     darkelf_m: 'darkelf_m.glb?v=5', darkelf_f: 'darkelf_f.glb?v=5', darkelf: 'darkelf_f.glb?v=5'
   };
-  var ONCE = /^(m_cast|g_atk|g_skill|slash|punch|roll|g_roll|hit_|block_hit|parry|death|skill_|staff_|boss_|Atk0|ShieldAtk|SpAtk)/;      /* [ataque-padrao 23/11/2026] clipes nativos de 1 mao do Guardiao tocam uma vez */
+  var ONCE = /^(m_cast|g_atk|g_skill|slash|punch|roll|g_roll|hit_|block_hit|parry|death|skill_|staff_|boss_|Atk0|ShieldAtk|SpAtk|C_CastShort|C_CastMid|C_CastLong|C_Magic)/;      /* [ataque-padrao 23/11/2026] clipes nativos de 1 mao do Guardiao tocam uma vez */
   var BASICOS = { sweep: 1, thrust: 1, spin: 1, up: 1, down: 1, wedge: 1 };
   var COR_TIME = { A: '#6fb4ff', B: '#ff7b6b' };
   function r2(v){ return Math.round(v * 100) / 100; }
@@ -349,9 +349,21 @@ export const Net = (function(){
     e.grp.traverse(function(o){ if(o.material && o.material.map && o === (e.tag && e.tag.sp)) { o.material.map.dispose(); o.material.dispose(); } });
     /* [l2-cache] geometrias e texturas do modelo sao COMPARTILHADAS (js/l2_cache.js): so os materiais copiados deste jogador sao descartados */
     e.grp.traverse(function(o){ if(o.isMesh && o.material && o !== (e.tag && e.tag.sp)){ (Array.isArray(o.material) ? o.material : [o.material]).forEach(function(m){ try{ m.dispose(); }catch(_){} }); } });
+    if(e.cj) ConjuraL2.fimRemoto(e.cj);
     remotos.delete(id);
   }
+  /* [conjuracao-l2 23/12/2026] outro jogador (ou bot) conjurando: o corpo dele segue a mesma linha de tempo do nosso (js/conjura_l2.js); os quadros C_* que ainda chegam pelo snapshot depois do fim sao ignorados */
+  function conjRemota(e, m){
+    fimConjR(e); var sk = ctx.skDe && ctx.skDe(m.ar, m.i | 0), S = ctx.getS(); if(!sk || !window.ConjuraL2 || !e.rig || !e.vis || Math.hypot(e.x - S.px, e.z - S.pz) > 80) return; e.tf = m.f;
+    e.cj = ConjuraL2.remoto(sk, { T: +m.d, rig: e.rig, toca: ctx.playClip, voz: window.Voz && Voz.MAPA[e.raca], pernas: function(){ return ctx.clipeMago ? ctx.clipeMago(e.rig, 'run') : ''; },
+      volume: function(){ var P = ctx.getS(); return Math.max(0, 1 / (1 + Math.hypot(e.x - P.px, e.z - P.pz) / 9) - .1); },
+      corpo: function(){ var vx = (e.tx - e.x) * 11, vz = (e.tz - e.z) * 11; return { x: e.x, y: e.gy || 0, z: e.z, f: e.f, vx: vx, vz: vz, anda: Math.hypot(vx, vz) > 1.5 }; } });
+    if(e.cj && e.cj.an.conj && e.cj.an.conj.velho) e.cjVelho = true; else e.cjVelho = false;
+    if(e.cj) e.cjT = performance.now() + e.cj.an.hitT * 1000;
+  }
+  function fimConjR(e){ if(!e.cj) return; ConjuraL2.fimRemoto(e.cj); if(!e.cjVelho) e.curA = ''; e.cjFim = performance.now(); }
   function tocar(e, nome){
+    if(/^C_/.test(nome) && performance.now() - (e.cjFim || -9e9) < 900) nome = e.loco || 'idle'; else if(/^L_/.test(nome)) e.loco = nome;
     var r = e.rig; if(!r || !r.drv || !r.clips) return; var c = nome, vel = e.ts || 1;
     /* [pose-remota] o bot (e quem manda o nome da pose) usa w_n0/g_s1/c_s2...: converte para o clipe real do modelo, com a velocidade da pose; sem isso a skill do outro ficava parada */
     if(!r.clips[c] && ctx.clipDaPose && /^[wgmc]_[sn]?\d|^dash$/.test(c)){ var q = ctx.clipDaPose(c, e); if(q && r.clips[q.c]){ c = q.c; vel = q.sp || vel; } }
@@ -382,7 +394,8 @@ export const Net = (function(){
       }      /* [mapas-multi] relevo: altura que o outro mandou ou snap no chão */
       if(!e.vis || !e.rig) return;
       if(e.hp !== e.hpDes) desenhaTag(e);
-      tocar(e, e.morto ? 'death' : e.a); if(e.rig.drv.cur && e.rig.drv.cur.timeScale !== (e.ts || 1)) e.rig.drv.cur.timeScale = e.ts || 1;
+      var cjV = false; if(e.cj){ if(e.morto) fimConjR(e); cjV = ConjuraL2.tickRemoto(e.cj, dt) && !e.cjVelho; if(!cjV && !e.cjVelho && !e.cj.saiu){ e.cj.saiu = true; e.curA = ''; e.cjFim = performance.now(); } if(!cjV && !e.cj.pn.act && (e.cj.morto || e.cj.an.hit)) e.cj = null; }
+      if(!cjV) tocar(e, e.morto ? 'death' : e.a); if(!cjV && e.rig.drv.cur && e.rig.drv.cur.timeScale !== (e.ts || 1)) e.rig.drv.cur.timeScale = e.ts || 1;
       e.rig.drv.mixer.update(dt); ctx.ajusteRemoto(e.rig, e.arma, e.morto ? 'idle' : e.a, e.raca, dt);
     });
     atualizaEuTeamRing();
@@ -417,6 +430,8 @@ export const Net = (function(){
     } else if(m.t === 'prog'){ if(ctx.prog) ctx.prog(m);
     } else if(m.t === 'proj'){ if(ctx.projRemoto) ctx.projRemoto(m);
     } else if(m.t === 'atk'){ e = remotos.get(m.id); if(e && !e.morto){ if(m.k === 's' && ctx.fxSkill) ctx.fxSkill(e, m.v, m.f, m); else if(m.k === 'b' && ctx.fxBasico) ctx.fxBasico(e, m.v, m.f, m); }
+    } else if(m.t === 'conj'){ e = remotos.get(m.id); if(e && !e.morto) conjRemota(e, m);      /* [conjuracao-l2] */
+    } else if(m.t === 'conjfim'){ if(m.id === N.id){ if(ctx.conjQuebra) ctx.conjQuebra(); } else { e = remotos.get(m.id); if(e){ fimConjR(e); e.cjT = 0; } }
     } else if(m.t === 'j'){ addRemoto(m.p); atualizaHud();
     } else if(m.t === 'l'){ removeRemoto(m.id); atualizaHud();
     } else if(m.t === 'cc'){ if(ctx.cc) ctx.cc(m);      /* paralisia / zona de espinhos (servidor) */
@@ -929,6 +944,7 @@ export const Net = (function(){
   N.mconv = function(n, txt){ if(N.on) send({ t: 'mconv', n: n, m: String(txt || '').slice(0, 160) }); };      /* [moradores] conversa */
   N.classe = function(c){ if(N.on) send({ t: 'classe', c: String(c || '') }); };      /* [classes-l2] escolha da classe no Nv 20 */
   N.mtaunt = function(r){ if(N.on) send({ t: 'mtaunt', r: r }); };
+  N.conj = function(i){ if(N.on) send({ t: 'conj', i: i, f: r2(ctx.getS().face) }); }; N.conjFim = function(){ if(N.on) send({ t: 'conjfim' }); };      /* [conjuracao-l2] comecou / cancelou a conjuracao */
   N.mago = function(id, x, z, f, d){ if(N.on) send({ t: 'atk', k: 'b', id: id, f: r2(f), x: r2(x), z: r2(z), d: r2(d) }); };      /* ataque padrao do mago: ponto mirado + tempo ate os cristais brotarem */
   N.atacou = function(an){
     if(!N.on || !an) return; if(an.clerB){ send({ t: 'atk', k: 'b', id: an.id, f: r2(ctx.getS().face) }); return; }      /* [clerigo] Lamina de Luz: o servidor faz o projetil voar */ if(an.magoB || an._tarde) return; if(an.noRange && an.skill) return;      /* acerto do proprio projetil em mob/chefe nao e um novo disparo */ var S = ctx.getS();
