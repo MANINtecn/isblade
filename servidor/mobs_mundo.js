@@ -13,6 +13,9 @@ function racaMob(m){ try { return ((SL2.dados() || {}).mobs || {})[m.tipo].raca 
 function hpNativo(T, tipo, k){ if(!NATIVO || !T || !T.l2) return T.hp; try { return Math.max(1, Math.round(SL2.statusMob(tipo, T.l2.nivel).hpMax * (k || 1))); } catch(e){ return T.hp; } }
 function stMob(m){ return m._st || (m._st = SL2.statusMob(m.tipo, m.T.l2 && m.T.l2.nivel)); }      /* o mesmo cache do server.js (statusMob) */
 const SEM_ANDAR = { magmagoil: 1 };      /* o modelo nao tem animacao de andar */
+const HAB_MARCA = 1.2, HAB_VOO = 18;      /* segundos de aviso no chao; velocidade do projetil (m/s, a mesma do nosso Wind Strike) */
+let HAB = { skills: {}, mobs: {} }; const _tp = {};
+function tipoMob(tp){ const T = DG.mobs[tp]; if(!T || !NATIVO || !T.ranged || !HAB.mobs[tp] || HAB.mobs[tp].some(k => HAB.skills[k].proj)) return T; return _tp[tp] || (_tp[tp] = Object.assign({}, T, { ranged: false, keep: 0, range: 2 })); }      /* mago do L2: magia de longe; sem MP, bate de perto (nada de tiro generico) */
 const RAIZ = path.join(__dirname, '..', 'prototipo');
 const J = f => JSON.parse(fs.readFileSync(path.join(RAIZ, f), 'utf8'));
 const CFG = {                                                   /* mapa do servidor -> spots.json e walkgrid (mesmo do cliente: arena.html MAPAS_ABERTOS) */
@@ -38,7 +41,7 @@ function semRemovidos(lista){
   for(const r of removidos()){ const s = out.find(q => (q.n | 0 || 1) > 0 && mesmoSpot(q, r)); if(s) s.n = (s.n | 0 || 1) - 1; }
   return out.filter(s => s.n === undefined || s.n > 0);
 }
-function carrega(){ try { SP = J('data/spots.json'); DG = J('data/dungeon.json'); SP.dion = { dif: 'dion', respawn: 30, ativa: 80, solta: 110, spots: semRemovidos(((SP.dion_l2 && SP.dion_l2.spots) || []).concat((SP.dion_inicio && SP.dion_inicio.spots) || [])).concat(spotsDion().map(q => Object.assign({}, q, { adm: 1 }))) };      /* [dion-l2 28/11/2026] spawns REAIS do L2 (data/spots.json dion_l2) + canto dos iniciantes (dion_inicio) + os do GM (F10); respawn ~ L2 (24-30 s) */ } catch(e){ console.error('mobs_mundo: dados', e.message); } }
+function carrega(){ try { HAB = J('data/skills_mobs.json'); } catch(e){ console.warn('sem skills_mobs.json:', e.message); } try { SP = J('data/spots.json'); DG = J('data/dungeon.json'); SP.dion = { dif: 'dion', respawn: 30, ativa: 80, solta: 110, spots: semRemovidos(((SP.dion_l2 && SP.dion_l2.spots) || []).concat((SP.dion_inicio && SP.dion_inicio.spots) || [])).concat(spotsDion().map(q => Object.assign({}, q, { adm: 1 }))) };      /* [dion-l2 28/11/2026] spawns REAIS do L2 (data/spots.json dion_l2) + canto dos iniciantes (dion_inicio) + os do GM (F10); respawn ~ L2 (24-30 s) */ } catch(e){ console.error('mobs_mundo: dados', e.message); } }
 carrega();
 
 /* [campo] 09/11/2026: Campo de Talking Island (mundo aberto): relevo e spots vem do mapa-mundi (prototipo/assets/mundo/mundo_grade.*, tools/blender_mundo/exporta_mundo.py).
@@ -158,7 +161,7 @@ class Mundo {
   /* ponto livre no chao do spot */
   ponto(s){ for(let k = 0; k < 30; k++){ const a = Math.random() * 6.283, d = Math.sqrt(Math.random()) * s.raio, x = s.x + Math.cos(a) * d, z = s.z + Math.sin(a) * d, h = this.G.chao(x, z, s.h); if(h !== null && Math.abs(h - s.h) < 1.5) return [x, z, h]; } return null; }
   nasce(sp, vg, jog){
-    const s = sp.s, T = DG.mobs[s.tipo]; if(!T) return; const p = this.ponto(s); if(!p) return;
+    const s = sp.s, T = tipoMob(s.tipo); if(!T) return; const p = this.ponto(s); if(!p) return;
     for(const P of jog) if(Math.hypot(P.x - p[0], P.z - p[1]) < (s.adm ? 2.5 : 9)) return;           /* nao nasce colado em ninguem (spots do GM: so 2,5 m, para voltarem a nascer perto de quem acabou de entrar) */
     const m = { id: this.novoId ? this.novoId() : this.prox++, dif: s.dif || this.difMapa, tipo: s.tipo, T, x: p[0], z: p[1], y: p[2], hx: p[0], hz: p[1], hy: p[2], f: Math.random() * 6.283, hp: hpNativo(T, s.tipo), max: hpNativo(T, s.tipo),
       agr: !!(s.chefe || T.agressivo || Math.random() < (s.agr || 0)), engaj: false, volta: false, vt: 0, st: 0, stT: 0, alvo: 0, dano: new Map(), foco: null, morto: false, mT: 0, chefe: !!s.chefe };
@@ -217,8 +220,38 @@ class Mundo {
     if(!this.anda(m, dx, dz, Math.min(d, v * dt)) || Math.hypot(m.x - x0, m.z - z0) < Math.min(d, v * dt) * .3){ m.dest = null; return; }      /* parede ou degrau: para ali */
     m.f = Math.atan2(dx, dz);
   }
+  /* [skills-mob 23/12/2026] habilidade nativa do mob (data/skills_mobs.json). aCis, AttackableAI.thinkAttack: a ate 150 unidades sorteia uma de perto, mais longe uma de longe; gasta MP e tem recarga.
+     No nosso no-target: o mob conjura virado para o alvo; `HAB_MARCA` s antes do fim a direcao TRAVA e a marca aparece no chao; no fim a magia sai e so pega quem esta na marca. */
+  habLimpa(m){ if(!m.hb) return; m.hb = null; m.st = 0; if(this.tele) this.tele({ t: 'mhab', id: m.id, f: 2 }); }
+  habIa(m, P, vivos, t, dx, dz, d){
+    const L = NATIVO && m.T.l2 && HAB.mobs[m.tipo]; if(!L) return false;
+    const h = m.hb, r1 = v => Math.round(v * 10) / 10, r2 = v => Math.round(v * 100) / 100;
+    if(h){
+      if(h.s.tipo === 'cura'){ if(t < h.t) return true; const V = this.mobs.get(h.v), A = stMob(m); if(V && !V.morto){ V.hp = Math.min(V.max, V.hp + Math.round(h.s.poder + Math.sqrt(2 * A.mAtk))); if(this.tele) this.tele({ t: 'mhab', id: m.id, f: 3, k: h.k, a: V.id }); } m.hb = null; m.st = 2; m.stT = t + .5; return true; }      /* aCis, Heal: poder + raiz(2 x M.Atk) */
+      if(!h.q){ m.f = Math.atan2(dx, dz); if(t >= h.t - h.w){ const [k, a, b] = h.s.marca, c = k === 'circ'; h.q = { k: c ? 'hex' : k, x: c ? P.x : m.x, z: c ? P.z : m.z, y: c && P.y !== undefined ? P.y : m.y, ang: m.f, a, b };
+        if(this.tele) this.tele({ t: 'mhab', id: m.id, f: 1, k: h.k, w: r2(h.t - t), q: [h.q.k, r1(h.q.x), r1(h.q.z), r1(h.q.y), r2(m.f), a, b] }); } }
+      if(t >= h.t){ this.habSolta(m, h, vivos); m.hb = null; m.st = 2; m.stT = t + 1; }
+      return true;
+    }
+    if(m.st) return false;
+    if(m.mp === undefined){ m.mpMax = stMob(m).mpMax; m.mp = m.mpMax; m.mpT = t; m.hcd = {}; } else { m.mp = Math.min(m.mpMax, m.mp + (t - m.mpT) * .4); m.mpT = t; }
+    const pode = ([k, s]) => m.mp >= s.mp && t >= (m.hcd[k] || 0), T = L.map(k => [k, HAB.skills[k]]).filter(pode), cura = T.find(x => x[1].tipo === 'cura'), deb = T.find(x => x[1].tipo === 'deb'); let v = 0;
+    if(cura) v = this.habFerido(m, cura[1].alc);      /* cura: ele mesmo ou alguem do cla com menos de 75% da vida */
+    let usa = v ? cura : null;
+    if(!usa && deb && t >= (m.hdT || 0)){ m.hdT = t + 1; const g = deb[1].st.grupo[1], ja = P.bL2 && P.bL2[g]; if(Math.random() < .1 && d <= deb[1].alc && !(ja && ja.ate > t)) usa = deb; }      /* aCis: 10% por segundo, se o alvo ainda nao tem */
+    const S = usa ? [usa] : T.filter(([k, s]) => s.tipo === 'dano' && (s.alc > 4.5) === (d > 4.5) && d <= s.alc); if(!S.length) return false;
+    const [k, s] = S[Math.random() * S.length | 0]; m.mp -= s.mp; m.hcd[k] = t + Math.max(s.hit, s.cd); m.f = Math.atan2(dx, dz); m.st = 1; m.hb = { k, s, t: t + s.hit, w: Math.min(HAB_MARCA, s.hit), q: null, v };
+    if(this.tele) this.tele({ t: 'mhab', id: m.id, f: 0, k, T: s.hit }); return true;
+  }
+  habFerido(m, alc){ const cla = stMob(m).cla, fer = x => !x.morto && x.hp < x.max * .75; if(fer(m)) return m.id; if(cla) for(const x of this.mobs.values()) if(x !== m && x.T.l2 && fer(x) && Math.hypot(x.x - m.x, x.z - m.z) <= alc && stMob(x).cla === cla) return x.id; return 0; }
+  habSolta(m, h, vivos){
+    if(!this.fere) return; const q = h.q, D = Q => Math.hypot(Q.x - m.x, Q.z - m.z), L = vivos.filter(Q => Math.abs((Q.y === undefined ? m.y : Q.y) - q.y) <= 5 && this.dentroMarca(q, Q.x, Q.z, .8)).sort((a, b) => D(a) - D(b));
+    for(const Q of q.k === 'hex' ? L : L.slice(0, 1)){      /* TARGET_ONE: so o primeiro da marca; area: todos */
+      const ev = { t: 'mdmg', de: m.id, dmg: m.T.dmg, cost: 42, parry: !h.s.mag, aoe: !!h.s.mag, interrupt: false, stun: 0, sk: { p: h.s.poder, m: h.s.mag, b: h.s.blow, deb: h.s.tipo === 'deb' ? h.k : undefined }, z: [q.k, Math.round(q.x * 10) / 10, Math.round(q.z * 10) / 10, Math.round(q.ang * 100) / 100, q.a, q.b] };
+      const voo = q.k === 'rect' ? D(Q) / HAB_VOO : 0; if(voo > .05) setTimeout(() => this.fere(Q, ev), voo * 1000); else this.fere(Q, ev); }
+  }
   ia(m, t, dt, vivos){
-    const T = m.T;
+    const T = m.T; if(m.hb && (!m.engaj || m.volta || t < (m.pausaAte || 0) || t < (m.medoAte || 0))) this.habLimpa(m);
     if(m.pausaAte && t < m.pausaAte) return;                                                     /* [puxao] 23/11/2026: acabou de ser puxado: perde o fio por um instante */
     if(m.medoAte && t < m.medoAte){ const fx = m.x - m.medoX, fz = m.z - m.medoZ; m.st = 0; m.f = Math.atan2(fx, fz); this.anda(m, fx, fz, T.speed * 1.1 * dt); return; }      /* [05/12/2026] Horror / Banish Undead: foge de quem lancou (2 s) */
     const vk = this.velK(m, t);                                                                   /* [05/12/2026] Shackle prende (0); Hamstring deixa lento (runSpd do debuff) */
@@ -238,6 +271,7 @@ class Mundo {
     if(!P || Math.hypot(m.x - m.hx, m.z - m.hz) > this.A.volta || Math.hypot(P.x - m.x, P.z - m.z) > 35){      /* longe de casa ou alvo fugiu: desiste */ m.engaj = false; m.volta = true; m.vt = 0; m.st = 0; return; }
     m.alvo = P.id;
     const dx = P.x - m.x, dz = P.z - m.z, d = Math.hypot(dx, dz), alc = (T.range || 2) + .4;
+    if(this.habIa(m, P, vivos, t, dx, dz, d)) return;
     if(T.golpes){ this.iaChefe(m, P, vivos, t, dt, dx, dz, d); return; }                              /* [chefes-marcados] chefe com golpes marcados no chao */
     if(m.st === 1){ if(t >= m.stT){ this.golpe(m, P, vivos, t); m.st = 2; m.stT = t + (NATIVO && T.l2 ? Math.max(.3, SL2.intervaloGolpe(stMob(m)) - (T.wind || .8)) : T.rec || 1.2); } return; }      /* mob do L2: um golpe a cada 500000 / Atk. Spd. (aCis) */
     if(m.st === 2){ if(t >= m.stT) m.st = 0; return; }
@@ -461,4 +495,4 @@ class Mundos {
   snap(P, aoi){ let o = []; for(const W of this.subs) o = o.concat(W.snap(P, aoi)); return o; }
 }
 const mundoAberto = () => new Mundos([['campo', null]].concat(Object.keys(CFG).map(k => [k, xfDe(k)]).filter(q => q[1])));
-module.exports = { grade, Mundo, Mundos, mundoAberto, MundoDg, criaDg, dgTorreOk, xfDe, praMundo, praLocal, CFG, BONUS_PT, recarrega: carrega, dif: mapa => mapa === 'campo' ? 'campo' : ((SP && SP[CFG[mapa].spots] && SP[CFG[mapa].spots].dif) || mapa) };
+module.exports = { habDe: k => HAB.skills[k], grade, Mundo, Mundos, mundoAberto, MundoDg, criaDg, dgTorreOk, xfDe, praMundo, praLocal, CFG, BONUS_PT, recarrega: carrega, dif: mapa => mapa === 'campo' ? 'campo' : ((SP && SP[CFG[mapa].spots] && SP[CFG[mapa].spots].dif) || mapa) };

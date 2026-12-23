@@ -1,0 +1,17 @@
+'use strict';
+/* habilidades nativas dos mobs [23/12/2026]: conjuram no tempo do L2, marcam o chao, quem sai da marca nao apanha, gastam MP e depois batem de perto. Uso: node teste_skills_mobs.js */
+const path = require('path'), SL2 = require('./status_l2.js'); SL2.carrega(path.join(__dirname, '..', 'prototipo')); const MM = require('./mobs_mundo.js'), H = require('../prototipo/data/skills_mobs.json');
+const espera = setTimeout; global.setTimeout = f => f();      /* o voo do projetil conta na hora: a simulacao nao anda em tempo real */
+let falhas = 0; const ok = (n, v) => { console.log((v ? 'ok    ' : 'FALHA ') + n); if(!v) falhas++; };
+function luta(tipo, dist, foge, ferido){ const W = new MM.Mundo('dion'), sp = W.L.find(l => l.s.tipo === tipo); W.L = [sp]; const J = { id: 'j', x: sp.s.x + 30, z: sp.s.z, y: sp.s.h, hp: 9 }, g = [], h = []; let t = 0; W.fere = (Q, e) => g.push(Object.assign({ em: t }, e)); W.tele = o => h.push(Object.assign({ em: t }, o));
+  for(; t < 1; t += .05) W.tick(t, .05, [J]); const m = [...W.mobs.values()][0]; for(const o of [...W.mobs.values()]) if(o !== m) W.mobs.delete(o.id); W.L = []; m.hp = m.max = 1e6; if(ferido) m.hp = 5e5; J.x = m.x + dist; J.z = m.z; J.y = m.y; W.hit(J, m.id, 1, t, true);
+  for(const fim = t + 60; t < fim; t += .05){ const n = h.length; W.tick(t, .05, [J]); if(foge && h.length > n && h[n].f === 1){ J.x = m.x + Math.sin(m.f + 1.2) * dist; J.z = m.z + Math.cos(m.f + 1.2) * dist; } } return { g, h, m }; }
+for(const tipo in H.mobs){ const s = H.mobs[tipo].map(k => H.skills[k]), longe = s.find(x => x.alc > 4.5), d = longe ? 9 : 2, a = luta(tipo, d), c = a.h.find(x => x.f === 0 && H.skills[x.k].tipo === 'dano'), S = c && H.skills[c.k]; if(!S){ ok(tipo + ': usa habilidade', false); continue; }
+  const q = a.h.find(x => x.f === 1 && x.em >= c.em), hit = a.g.find(x => x.sk && !x.sk.deb && x.em >= c.em); ok(tipo + ': ' + S.nome + ' em ' + S.hit + ' s, marca ' + (q.em - c.em).toFixed(1) + ' s depois, ' + a.g.filter(x => x.sk).length + ' acertos e ' + a.g.filter(x => !x.sk).length + ' golpes em 1 min', q && hit && Math.abs(hit.em - c.em - S.hit) < .11);
+}
+const cu = luta('l2_enku_orc_shaman', 9, false, true), n3 = cu.h.filter(x => x.f === 3).length; ok('xama ferido se cura no tempo do L2 (' + n3 + ' curas em 1 min, vida +' + Math.round(cu.m.hp - 5e5) + ')', n3 >= 5 && cu.m.hp > 5e5 && cu.h.every(x => x.f !== 3 || x.a === cu.m.id));
+for(const [tp, k] of [['l2_monster_eye_gazer', '4076-2'], ['l2_cursed_seer', '4038-1']]){ let n = 0, d = 0; for(let i = 0; i < 4; i++){ const a = luta(tp, 9); n += a.h.filter(x => x.f === 0 && x.k === k).length; d += a.g.filter(x => x.sk && x.sk.deb === k).length; } ok(tp + ': lanca ' + H.skills[k].nome + ' de vez em quando (' + n + ' em 4 min, ' + d + ' na marca)', n > 0 && d > 0); }
+{ const a = luta('l2_ol_mahum_ranger', 9); ok('arqueiro continua atirando de longe entre um Bow Attack e outro', a.g.filter(x => !x.sk).length > 5 && a.g.every(x => x.em)); }
+const p = luta('l2_enku_orc_shaman', 9, false); ok('xama: quem fica parado apanha (' + p.g.filter(x => x.sk).length + ' acertos)', p.g.filter(x => x.sk).length >= 10 && !p.h.some(x => x.f === 3));
+const f = luta('l2_enku_orc_shaman', 9, true); ok('xama: quem sai da marca nao apanha da magia (' + f.h.filter(x => x.f === 1).length + ' magias, ' + f.g.filter(x => x.sk && x.z[0] === 'rect').length + ' acertos)', !f.g.some(x => x.sk && x.z[0] === 'rect'));
+espera(() => { console.log(falhas ? falhas + ' falha(s)' : 'tudo certo'); process.exit(falhas ? 1 : 0); }, 10);

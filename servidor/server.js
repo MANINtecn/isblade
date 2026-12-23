@@ -250,7 +250,7 @@ function mundoDe(c){
   if(!MAPAS[c.mapa].aberto && c.mapa !== 'cidade') return null;      /* [campo] a cidade tem o Campo de Talking Island (mobs do mundo aberto) */
   if(!c.mundo){
     const W = c.mundo = c.mapa === 'cidade' ? Mobs.mundoAberto() : new Mobs.Mundo(c.mapa);      /* [pagina-unica] cidade = Campo + Cruma + Fortaleza + Pantano no mundo */
-    W.fere = (Q, ev) => { if(Q.pet) return Pets.apanha(W, Q, ev, agora()); if(c.jog.get(Q.id) === Q && !Q.morto && !Q.godMode) envia(Q, mdmgNativo(W, Q, ev)); };
+    W.fere = (Q, ev) => { if(Q.pet) return ev.sk && ev.sk.deb ? 0 : Pets.apanha(W, Q, ev, agora()); if(c.jog.get(Q.id) === Q && !Q.morto && !Q.godMode) fereMob(c, W, Q, ev); };
     W.tiro = (m, Q, s) => difunde(c, { t: 'mtiro', id: m.id, a: Q.id, s: Math.round(s * 100) / 100 });
     W.aviso = txt => difunde(c, { t: 'pkmsg', m: txt });
     W.tele = o => difunde(c, o);                                        /* [chefes-marcados] marcas no chao dos golpes do chefe */
@@ -362,9 +362,18 @@ function statusBase(J, t){
 }
 /* [fase5] golpe de mob do L2 em jogador: formula nativa (P.Atk do mob / P.Def do jogador); marcas de chefe/skills do mob mantem o multiplicador do JSON */
 function statusMob(mo){ if(!mo._st) mo._st = SL2.statusMob(mo.tipo, mo.T.l2 && mo.T.l2.nivel); return mo._st; }
+/* [skills-mob 23/12/2026] golpe do mob no jogador; debuff (Decrease Speed / Atk.Spd.) entra pela chance do aCis (calcSkillSuccess: 80 x MEN x M.Atk/M.Def x nivel) */
+function fereMob(c, W, Q, ev){
+  const k = ev.sk && ev.sk.deb; if(!k) return envia(Q, mdmgNativo(W, Q, ev));
+  const mo = W.mobDe(ev.de), s = Mobs.habDe(k), t = agora(), z = ev.z; if(!mo || !s || !W.dentroMarca({ k: z[0], x: z[1], z: z[2], ang: z[3], a: z[4], b: z[5] }, Q.x, Q.z, .35)) return;
+  const A = comBuffs(mo, statusMob(mo), t), V = statusDe(Q, t), dl = s.nivel + s.dep - (V.lv || 1), men = (V.atr && V.atr.men) || 25;
+  const ch = Math.max(1, Math.min(99, s.poder * (2 - Math.sqrt(SL2.bonus('men', men))) * Math.sqrt(A.mAtk) / Math.max(1, V.mDef) * 11 * (1 + (dl < 0 ? .01 : .005) * dl))); if(Math.random() * 100 >= ch) return;
+  if(!poeBuff(Q, { st: s.st, ate: t + s.dur, n: s.nome, id: s.id, deb: 1 }, t)) return;
+  difunde(c, { t: 'sup', k: 'buffl2', de: mo.id, x: r2(mo.x), z: r2(mo.z), l: [Q.id], dur: s.dur, atk: 0, def: 0, n: s.nome, fx: s.fx.ta[0], st: s.st, id: s.id, g: s.st.grupo[1], deb: 1 });
+}
 function mdmgNativo(W, Q, ev){
   if(!NATIVO || !W.mobDe) return ev; const mo = W.mobDe(ev.de); if(!mo || !mo.T || !mo.T.l2) return ev;
-  const base = mo.T.dmg || 1, mul = Math.max(.2, Math.min(4, (ev.dmg || base) / base)), r = SL2.fisico(comBuffs(mo, statusMob(mo), agora()), statusDe(Q, agora())); quebraBuffs(Q);      /* Howl no mob: P.Atk x0,77 */
+  const base = mo.T.dmg || 1, mul = Math.max(.2, Math.min(4, (ev.dmg || base) / base)), sA = comBuffs(mo, statusMob(mo), agora()), sV = statusDe(Q, agora()), k = ev.sk, r = k && k.m ? SL2.magico(sA, sV, k.p) : SL2.fisico(k && k.b ? Object.assign({}, sA, { pAtk: 0 }) : sA, sV, k ? { poder: k.p, crit: k.b ? false : undefined } : undefined); quebraBuffs(Q); if(k){ ev = Object.assign({}, ev); delete ev.sk; }      /* [skills-mob] poder da habilidade */      /* Howl no mob: P.Atk x0,77 */
   return Object.assign({}, ev, { dmg: Math.max(1, Math.round(r.dano * mul)), crit: r.crit ? 1 : 0 });
 }
 /* dano do jogador J no mob mo, a partir de qual golpe o cliente diz que acertou: { k:'s', i } skill da classe, { k:'b' } ataque padrao */
@@ -1014,7 +1023,7 @@ wss.on('connection', (ws, req) => {
         if(!Mobs.dgTorreOk(key)){ envia(J, { t: 'dgs', k: 'nao' }); return; }
         if(!c.dgsW || c.dgsW.chave !== key){
           const W = c.dgsW = Mobs.criaDg(key);
-          if(W){ W.evento = o => difunde(c, o); W.fere = (Q, ev) => { if(Q.pet) return Pets.apanha(W, Q, ev, agora()); if(c.jog.get(Q.id) === Q && !Q.morto && !Q.godMode) envia(Q, mdmgNativo(W, Q, ev)); }; W.tiro = (mo, Q, s) => difunde(c, { t: 'mtiro', id: mo.id, a: Q.id, s: Math.round(s * 100) / 100 }); }      /* dano e projetil dos mobs da DG */
+          if(W){ W.evento = o => difunde(c, o); W.fere = (Q, ev) => { if(Q.pet) return ev.sk && ev.sk.deb ? 0 : Pets.apanha(W, Q, ev, agora()); if(c.jog.get(Q.id) === Q && !Q.morto && !Q.godMode) fereMob(c, W, Q, ev); }; W.tele = o => difunde(c, o); W.tiro = (mo, Q, s) => difunde(c, { t: 'mtiro', id: mo.id, a: Q.id, s: Math.round(s * 100) / 100 }); }      /* dano e projetil dos mobs da DG */
         }
         if(!c.dgsW){ envia(J, { t: 'dgs', k: 'nao' }); return; }
         envia(J, c.dgsW.estado('ok'));

@@ -1,0 +1,543 @@
+{
+ "_nota": "[23/12/2026] Habilidades NATIVAS dos mobs do L2 (dono: 'quero os mobs normais com suas habilidades ... mostrando onde vao pegar').",
+ "skills": {
+  "4065-2": {
+   "tipo": "cura",
+   "id": 4065,
+   "nome": "NPC Heal",
+   "mag": 1,
+   "poder": 151.0,
+   "mp": 30.0,
+   "hit": 2.0,
+   "cd": 8.0,
+   "el": 0,
+   "alc": 18.0,
+   "marca": null,
+   "fx": {
+    "ca": [
+     "wh_heal_ca"
+    ],
+    "fl": [],
+    "ta": [
+     "wh_heal_ta"
+    ]
+   }
+  },
+  "4151-2": {
+   "tipo": "dano",
+   "id": 4151,
+   "nome": "NPC Windstrike - Magic",
+   "mag": 1,
+   "poder": 26.0,
+   "mp": 10.0,
+   "hit": 4.0,
+   "cd": 0.0,
+   "el": 1,
+   "alc": 18.0,
+   "marca": [
+    "rect",
+    18.0,
+    1.4
+   ],
+   "fx": {
+    "ca": [
+     "el_wind_strike_ca",
+     "el_wind_strike_pr"
+    ],
+    "fl": [
+     "el_wind_strike_fl"
+    ],
+    "ta": [
+     "el_wind_strike_ta"
+    ]
+   }
+  },
+  "4160-2": {
+   "tipo": "dano",
+   "id": 4160,
+   "nome": "NPC Aura Burn - Magic",
+   "mag": 1,
+   "poder": 7.0,
+   "mp": 3.0,
+   "hit": 1.5,
+   "cd": 0.0,
+   "el": 0,
+   "alc": 4.5,
+   "marca": [
+    "cone",
+    4.5,
+    0.62
+   ],
+   "fx": {
+    "ca": [
+     "el_aura_burn_ca"
+    ],
+    "fl": [],
+    "ta": [
+     "el_aura_burn_ta"
+    ]
+   }
+  },
+  "4032-2": {
+   "tipo": "dano",
+   "id": 4032,
+   "nome": "NPC Strike",
+   "mag": 0,
+   "poder": 105.0,
+   "mp": 22.0,
+   "hit": 1.0,
+   "cd": 6.0,
+   "el": 0,
+   "alc": 2.4,
+   "marca": [
+    "cone",
+    3,
+    0.62
+   ],
+   "fx": {
+    "ca": [
+     "at_fatal_strike_ca"
+    ],
+    "fl": [],
+    "ta": [
+     "at_fatal_strike_ta"
+    ]
+   }
+  },
+  "4040-2": {
+   "tipo": "dano",
+   "id": 4040,
+   "nome": "NPC Bow Attack",
+   "mag": 0,
+   "poder": 279.0,
+   "mp": 44.0,
+   "hit": 4.0,
+   "cd": 17.0,
+   "el": 0,
+   "alc": 21.0,
+   "marca": [
+    "rect",
+    21.0,
+    1.4
+   ],
+   "fx": {
+    "ca": [],
+    "fl": [],
+    "ta": [
+     "at_fatal_strike_ta"
+    ]
+   },
+   "proj": "flecha"
+  },
+  "4076-2": {
+   "tipo": "deb",
+   "id": 4076,
+   "nome": "Decrease Speed",
+   "mag": 1,
+   "poder": 80.0,
+   "mp": 35.0,
+   "hit": 2.0,
+   "cd": 8.0,
+   "el": 0,
+   "alc": 18.0,
+   "marca": [
+    "rect",
+    18.0,
+    1.4
+   ],
+   "fx": {
+    "ca": [
+     "m_u009_a"
+    ],
+    "fl": [],
+    "ta": [
+     "m_u009_c"
+    ]
+   },
+   "st": {
+    "runSpd": [
+     "mul",
+     0.7
+    ],
+    "grupo": [
+     "set",
+     "speed_down"
+    ],
+    "ordem": [
+     "set",
+     2
+    ]
+   },
+   "dur": 30.0,
+   "nivel": 40,
+   "dep": 2
+  },
+  "4155-2": {
+   "tipo": "dano",
+   "id": 4155,
+   "nome": "NPC Twister - Magic",
+   "mag": 1,
+   "poder": 26.0,
+   "mp": 10.0,
+   "hit": 4.0,
+   "cd": 0.0,
+   "el": 1,
+   "alc": 18.0,
+   "marca": [
+    "rect",
+    18.0,
+    1.4
+   ],
+   "fx": {
+    "ca": [
+     "el_twister_ca",
+     "el_twister_pr"
+    ],
+    "fl": [
+     "el_twister_fl"
+    ],
+    "ta": [
+     "el_twister_ta"
+    ]
+   }
+  },
+  "4151-3": {
+   "tipo": "dano",
+   "id": 4151,
+   "nome": "NPC Windstrike - Magic",
+   "mag": 1,
+   "poder": 38.0,
+   "mp": 14.0,
+   "hit": 4.0,
+   "cd": 0.0,
+   "el": 1,
+   "alc": 18.0,
+   "marca": [
+    "rect",
+    18.0,
+    1.4
+   ],
+   "fx": {
+    "ca": [
+     "el_wind_strike_ca",
+     "el_wind_strike_pr"
+    ],
+    "fl": [
+     "el_wind_strike_fl"
+    ],
+    "ta": [
+     "el_wind_strike_ta"
+    ]
+   }
+  },
+  "4160-3": {
+   "tipo": "dano",
+   "id": 4160,
+   "nome": "NPC Aura Burn - Magic",
+   "mag": 1,
+   "poder": 10.0,
+   "mp": 4.0,
+   "hit": 1.5,
+   "cd": 0.0,
+   "el": 0,
+   "alc": 4.5,
+   "marca": [
+    "cone",
+    4.5,
+    0.62
+   ],
+   "fx": {
+    "ca": [
+     "el_aura_burn_ca"
+    ],
+    "fl": [],
+    "ta": [
+     "el_aura_burn_ta"
+    ]
+   }
+  },
+  "4254-3": {
+   "tipo": "dano",
+   "id": 4254,
+   "nome": "NPC Prominence - Slow",
+   "mag": 1,
+   "poder": 12.0,
+   "mp": 27.0,
+   "hit": 2.0,
+   "cd": 0.0,
+   "el": 2,
+   "alc": 30.0,
+   "marca": [
+    "rect",
+    30.0,
+    1.4
+   ],
+   "fx": {
+    "ca": [
+     "el_prominence_ca",
+     "el_prominence_cs"
+    ],
+    "fl": [
+     "el_prominence_fl"
+    ],
+    "ta": [
+     "el_prominence_ta"
+    ]
+   }
+  },
+  "4032-3": {
+   "tipo": "dano",
+   "id": 4032,
+   "nome": "NPC Strike",
+   "mag": 0,
+   "poder": 219.0,
+   "mp": 31.0,
+   "hit": 1.0,
+   "cd": 6.0,
+   "el": 0,
+   "alc": 2.4,
+   "marca": [
+    "cone",
+    3,
+    0.62
+   ],
+   "fx": {
+    "ca": [
+     "at_fatal_strike_ca"
+    ],
+    "fl": [],
+    "ta": [
+     "at_fatal_strike_ta"
+    ]
+   }
+  },
+  "4124-3": {
+   "tipo": "dano",
+   "id": 4124,
+   "nome": "NPC Spear Attack",
+   "mag": 0,
+   "poder": 584.0,
+   "mp": 56.0,
+   "hit": 4.0,
+   "cd": 17.0,
+   "el": 0,
+   "alc": 21.0,
+   "marca": [
+    "rect",
+    21.0,
+    1.4
+   ],
+   "fx": {
+    "ca": [],
+    "fl": [],
+    "ta": [
+     "at_fatal_strike_ta"
+    ]
+   },
+   "proj": "lanca"
+  },
+  "4038-1": {
+   "tipo": "deb",
+   "id": 4038,
+   "nome": "Decrease Atk.Spd.",
+   "mag": 1,
+   "poder": 80.0,
+   "mp": 13.0,
+   "hit": 1.5,
+   "cd": 8.0,
+   "el": 0,
+   "alc": 18.0,
+   "marca": [
+    "rect",
+    18.0,
+    1.4
+   ],
+   "fx": {
+    "ca": [
+     "m_u009_a"
+    ],
+    "fl": [],
+    "ta": [
+     "m_u009_c"
+    ]
+   },
+   "st": {
+    "pAtkSpd": [
+     "mul",
+     0.83
+    ],
+    "grupo": [
+     "set",
+     "attack_time_up"
+    ],
+    "ordem": [
+     "set",
+     1
+    ]
+   },
+   "dur": 5.0,
+   "nivel": 10,
+   "dep": 1
+  },
+  "4151-1": {
+   "tipo": "dano",
+   "id": 4151,
+   "nome": "NPC Windstrike - Magic",
+   "mag": 1,
+   "poder": 18.0,
+   "mp": 7.0,
+   "hit": 4.0,
+   "cd": 0.0,
+   "el": 1,
+   "alc": 18.0,
+   "marca": [
+    "rect",
+    18.0,
+    1.4
+   ],
+   "fx": {
+    "ca": [
+     "el_wind_strike_ca",
+     "el_wind_strike_pr"
+    ],
+    "fl": [
+     "el_wind_strike_fl"
+    ],
+    "ta": [
+     "el_wind_strike_ta"
+    ]
+   }
+  },
+  "4160-1": {
+   "tipo": "dano",
+   "id": 4160,
+   "nome": "NPC Aura Burn - Magic",
+   "mag": 1,
+   "poder": 5.0,
+   "mp": 3.0,
+   "hit": 1.5,
+   "cd": 0.0,
+   "el": 0,
+   "alc": 4.5,
+   "marca": [
+    "cone",
+    4.5,
+    0.62
+   ],
+   "fx": {
+    "ca": [
+     "el_aura_burn_ca"
+    ],
+    "fl": [],
+    "ta": [
+     "el_aura_burn_ta"
+    ]
+   }
+  },
+  "4178-2": {
+   "tipo": "dano",
+   "id": 4178,
+   "nome": "BOSS Flame Strike",
+   "mag": 1,
+   "poder": 31.0,
+   "mp": 32.0,
+   "hit": 3.3,
+   "cd": 0.0,
+   "el": 2,
+   "alc": 21.0,
+   "marca": [
+    "circ",
+    6.0,
+    0
+   ],
+   "fx": {
+    "ca": [
+     "el_flame_strike_ca",
+     "el_eruption_cs"
+    ],
+    "fl": [],
+    "ta": [
+     "el_eruption_ta",
+     "el_flame_strike_ra"
+    ]
+   }
+  },
+  "4752-3": {
+   "tipo": "dano",
+   "id": 4752,
+   "nome": "BOSS Mortal Blow",
+   "mag": 0,
+   "poder": 879.0,
+   "mp": 35.0,
+   "hit": 0.83,
+   "cd": 0.0,
+   "el": 0,
+   "alc": 2.4,
+   "marca": [
+    "cone",
+    3,
+    0.62
+   ],
+   "fx": {
+    "ca": [
+     "at_fatal_strike_ca"
+    ],
+    "fl": [],
+    "ta": [
+     "at_fatal_strike_ta"
+    ]
+   },
+   "blow": 1
+  }
+ },
+ "mobs": {
+  "l2_enku_orc_shaman": [
+   "4065-2",
+   "4151-2",
+   "4160-2"
+  ],
+  "l2_enku_orc_champion": [
+   "4032-2"
+  ],
+  "l2_ol_mahum_ranger": [
+   "4040-2"
+  ],
+  "l2_monster_eye_searcher": [
+   "4151-2",
+   "4160-2"
+  ],
+  "l2_monster_eye_gazer": [
+   "4076-2",
+   "4155-2",
+   "4160-2"
+  ],
+  "l2_watchman_of_the_plains": [
+   "4151-3",
+   "4160-3"
+  ],
+  "l2_roughly_hewn_rock_golem": [
+   "4254-3"
+  ],
+  "l2_delu_lizardman_supplier": [
+   "4032-3"
+  ],
+  "l2_delu_lizardman_special_agent": [
+   "4124-3"
+  ],
+  "l2_cursed_seer": [
+   "4038-1",
+   "4151-3",
+   "4160-3"
+  ],
+  "l2_lirein_elder": [
+   "4151-1",
+   "4160-1"
+  ],
+  "l2_zombie_lord_farakelsus": [
+   "4178-2"
+  ],
+  "l2_lizardmen_leader_hellion": [
+   "4752-3"
+  ]
+ }
+}

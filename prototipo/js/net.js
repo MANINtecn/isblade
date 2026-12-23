@@ -452,6 +452,7 @@ export const Net = (function(){
     } else if(m.t === 'mfxr'){ if(ctx.mfxr) ctx.mfxr(m);      /* [puxao] resultado do efeito (puxou / resistiu / imune) */
     } else if(m.t === 'mdmg'){ if(ctx.mdmg) ctx.mdmg(m);
     } else if(m.t === 'mtiro'){ if(ctx.mtiro) ctx.mtiro(m);
+    } else if(m.t === 'mhab'){ if(ctx.mhab) ctx.mhab(m);              /* [skills-mob] habilidade nativa do mob: conjura, marca no chao, cancela */
     } else if(m.t === 'mtele'){ if(ctx.mtele) ctx.mtele(m);            /* [chefes-marcados] marcas no chao dos golpes do chefe */
     } else if(m.t === 'cla'){ N.cla = m.cla; N.claCfg = { nv: m.nv, adena: m.adena, max: m.max }; if(menuAberto) renderMenu(); if(window.ClaUI) ClaUI.atualiza();      /* [cla] */
     } else if(m.t === 'clatag'){ e = remotos.get(m.id); if(e){ e.cla = m.cla || ''; if(e.tag) desenhaTag(e); }
