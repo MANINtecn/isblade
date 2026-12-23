@@ -11280,6 +11280,42 @@
    "de": 787036,
    "para": 76360
   },
+  "assets/personagens/conjura_l2/FDarkElf.glb": {
+   "h": "995fb0a49e",
+   "de": 999808,
+   "para": 499776,
+   "x": 1
+  },
+  "assets/personagens/conjura_l2/FElf.glb": {
+   "h": "97de8c897a",
+   "de": 876288,
+   "para": 422480,
+   "x": 1
+  },
+  "assets/personagens/conjura_l2/FMagic.glb": {
+   "h": "d57bb0c6c8",
+   "de": 991260,
+   "para": 497920,
+   "x": 1
+  },
+  "assets/personagens/conjura_l2/MDarkElf.glb": {
+   "h": "d2911d241b",
+   "de": 856400,
+   "para": 463232,
+   "x": 1
+  },
+  "assets/personagens/conjura_l2/MElf.glb": {
+   "h": "6d39245965",
+   "de": 675292,
+   "para": 379216,
+   "x": 1
+  },
+  "assets/personagens/conjura_l2/MMagic.glb": {
+   "h": "283d419e1f",
+   "de": 904776,
+   "para": 485112,
+   "x": 1
+  },
   "assets/personagens/darkelf_f.glb": {
    "h": "1059188e6a",
    "de": 2466016,

@@ -7,6 +7,7 @@ import bpy, sys, os
 A = sys.argv[sys.argv.index('--') + 1:]
 NOME, PSK, PSA, OUT = A[0], A[1], A[2], A[3]
 QUERO = ['Wait_1HS', 'Walk_1HS', 'Run_1HS', 'AtkWait_1HS', 'Wait_2HS', 'Walk_2HS', 'Run_2HS', 'AtkWait_2HS']
+if os.environ.get('CONJURA'): QUERO = ['CastShort', 'CastMid', 'CastLong', 'CastEnd', 'MagicNotarget', 'MagicThrow', 'MagicShot']      # [23/12/2026] CONJURA=1: conjuracao nativa completa -> assets/personagens/conjura_l2/<Nome>.glb
 K48 = 48.0      # o jogo usa 48 qps
 def taxas_psa(caminho):
     """[05/12/2026] AnimRate de cada sequencia (bloco ANIMINFO do PSA). ANTES o script supunha 30 qps para tudo, mas cada clipe do L2 tem a sua taxa

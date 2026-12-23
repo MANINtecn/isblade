@@ -22,7 +22,7 @@
     /* seta-guia das missoes (Canvas.DrawQuestArrow: e_u088_a guia, e_u088_b chegada): regras do Unreal que as skills nao usam aqui -> so nestes dois.
        malha com o material dela, opaca (o alfa da textura e mascara de brilho) e sem a cor da particula (UseParticleColor desligado); giro Y = pitch e Z = roll; VelocityScale (sobe e desce) */
     ['e_u088_a', 'e_u088_b'].forEach(function(n){ (D[n] || []).forEach(function(E){ E._ue = true; if(E.classe === 'MeshEmitter' && E.UseMeshBlendMode !== false){ E._opaca = true; delete E.ColorMultiplierRange; } }); });
-    ['el_wind_strike_fl', 'el_wind_strike_ta', 'el_prominence_fl', 'el_ice_dagger_fl', 's_u806_fl'].forEach(function(n){ (D[n] || []).forEach(function(E){ if(E.classe === 'MeshEmitter') E._ue = true; }); });      /* o que voa ROLA em torno da linha do voo (Z do UE = roll); antes tombava de lado e girava em volta de si [dono 23/12/2026] */
+    Object.keys(D).forEach(function(n){ (Array.isArray(D[n]) ? D[n] : []).forEach(function(E){ if(E.classe === 'MeshEmitter' || E.classe === 'VertMeshEmitter') E._ue = true; }); });      /* giro das malhas nos eixos do Unreal (Z = roll, em torno da linha do voo; X = yaw; Y = pitch) em TODOS os efeitos: antes Y e Z estavam trocados e a peca tombava [dono 23/12/2026: 'fiel ao L2'] */
     var h = D.el_hurricane_fl, tw = D.el_twister_fl; if(!h) return;
     h.forEach(function(E){
       if(E.Name === 'FlowIn'){ E.StartVelocityRange = { X: { Min: 0, Max: 0 }, Y: { Min: 0, Max: 0 }, Z: { Min: -0.08, Max: -0.08 } }; E.RespawnDeadParticles = true; E.AutomaticInitialSpawning = true;
@@ -180,8 +180,7 @@
         var o = this.objs[m]; if(m >= n){ o.visible = false; continue; } o.visible = true; var q2 = this.P[m], u2 = q2.t / q2.vida, w2 = this.relativo ? this.ef.paraMundo(q2.l) : q2.l, c2 = this.cor(q2, u2), t2 = this.tamM(q2, u2);
         var lim = 6 / Math.max(1e-3, (this.mm.geo.boundingSphere ? this.mm.geo.boundingSphere.radius : 50) * K);      /* teto de 6 m de raio (malha gigante envolvia a camera) */
         o.position.set(w2[0], w2[1], w2[2]); o.scale.set(Math.min(lim, t2[0]) * K, Math.min(lim, t2[2]) * K, Math.min(lim, t2[1]) * K);
-        if(E._ue) o.rotation.set(q2.r0[2] + q2.rs[2] * q2.t, (this.ef.yaw || 0) - q2.r0[0] - q2.rs[0] * q2.t, q2.r0[1] + q2.rs[1] * q2.t, 'YZX');
-        else o.rotation.set(q2.r0[1] + q2.rs[1] * q2.t, (this.ef.yaw || 0) + q2.r0[0] + q2.rs[0] * q2.t, q2.r0[2] + q2.rs[2] * q2.t, 'YXZ');
+        o.rotation.set(q2.r0[2] + q2.rs[2] * q2.t, (this.ef.yaw || 0) - q2.r0[0] - q2.rs[0] * q2.t, q2.r0[1] + q2.rs[1] * q2.t, 'YZX');
         var mt = Array.isArray(o.material) ? o.material : [o.material]; mt.forEach(function(mm){ if(mm.color){ var adit = mm.blending === T.AdditiveBlending || mm.blending === T.CustomBlending; mm.color.setRGB(c2[0] * (adit ? c2[3] : 1), c2[1] * (adit ? c2[3] : 1), c2[2] * (adit ? c2[3] : 1)); mm.opacity = adit ? 1 : c2[3]; } });
       }
     }
@@ -194,7 +193,7 @@
         var o2 = this.objs[v2]; if(v2 >= n){ o2.visible = false; continue; } o2.visible = true; var q3 = this.P[v2], u3 = q3.t / q3.vida, w3 = this.relativo ? this.ef.paraMundo(q3.l) : q3.l, c3 = this.cor(q3, u3), t3 = this.tamM(q3, u3);
         var fq = Math.min(nq - 1, Math.floor(u3 * nq)); if(o2.userData.q !== fq){ o2.userData.q = fq; o2.geometry.attributes.position.array.set(VMJ.q[fq]); o2.geometry.attributes.position.needsUpdate = true; }
         o2.position.set(w3[0], w3[1], w3[2]); o2.scale.set(t3[0] * K, t3[2] * K, t3[1] * K);
-        o2.rotation.set(q3.r0[1] + q3.rs[1] * q3.t, (this.ef.yaw || 0) + q3.r0[0] + q3.rs[0] * q3.t, q3.r0[2] + q3.rs[2] * q3.t, 'YXZ');
+        o2.rotation.set(q3.r0[2] + q3.rs[2] * q3.t, (this.ef.yaw || 0) - q3.r0[0] - q3.rs[0] * q3.t, q3.r0[1] + q3.rs[1] * q3.t, 'YZX');
         o2.material.color.setRGB(c3[0], c3[1], c3[2]); o2.material.opacity = c3[3];
       }
     }

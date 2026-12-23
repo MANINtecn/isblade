@@ -101,12 +101,13 @@ export const Guardiao = (function(){
   /* ---------- [poses-mago 02/12/2026] parado/andar/correr/guarda NATIVOS do PSA da propria raca (assets/personagens/loco_l2/<PSA>.glb, tools/blender_fx/loco_l2_anims.py) ----------
      dono: o mago segura a arma como no L2 - varinha/espada mistica (1 mao) = *_1HS, cajado (2 maos) = *_2HS da raca. Entram como L_Wait_1HS, L_Run_2HS... (so rotacoes + delta do quadril, como o anexarCast) */
   var LOCO_PSA = { magic_m:'MMagic', magic_f:'FMagic', elf_m:'MElf', elf_f:'FElf', darkelf_m:'MDarkElf', darkelf_f:'FDarkElf', darkelf:'FDarkElf' }, locoCache = {};
-  G.anexarLoco = function(rig, THREE){
+  G.anexarLoco = function(rig, THREE, pasta, pre, ver){
     if(!rig || !rig.clips) return;
     var tipo = rig.tipo || ''; if(!tipo){ try { tipo = localStorage.getItem('isblade.char_type') || ''; } catch(e){} }
     var psa = LOCO_PSA[String(tipo).toLowerCase()]; if(!psa) return;
     var loader = (window._l2GltfLoader = window._l2GltfLoader || new THREE.GLTFLoader());
-    var pr = locoCache[psa] || (locoCache[psa] = new Promise(function(ok){ loader.load('assets/personagens/loco_l2/' + psa + '.glb?v=2', function(g){ ok(g.animations || []); }, undefined, function(){ ok([]); }); }));
+    var chave = (pasta || 'loco_l2') + '/' + psa;
+    var pr = locoCache[chave] || (locoCache[chave] = new Promise(function(ok){ loader.load('assets/personagens/' + chave + '.glb?v=' + (ver || 2), function(g){ ok(g.animations || []); }, undefined, function(){ ok([]); }); }));
     pr.then(function(lista){
       var pelvis = null; rig.root.traverse(function(o){ if(o.name === 'Bip01_Pelvis') pelvis = o; });
       lista.forEach(function(src){
@@ -117,11 +118,14 @@ export const Guardiao = (function(){
           if(prop === 'position'){ if(node === 'Bip01_Pelvis' && pelvis){ var v = t.values.slice(), x0 = v[0], y0 = v[1], z0 = v[2]; for(var i = 0; i < v.length; i += 3){ v[i] = pelvis.position.x + (v[i] - x0); v[i + 1] = pelvis.position.y + (v[i + 1] - y0); v[i + 2] = pelvis.position.z + (v[i + 2] - z0); } tr.push(new THREE.VectorKeyframeTrack(t.name, t.times, v)); } return; }
           tr.push(t);
         });
-        c.tracks = tr; c.name = 'L_' + src.name; rig.clips[c.name] = c;
+        c.tracks = tr; c.name = (pre || 'L_') + src.name; rig.clips[c.name] = c;
       });
-      rig.locoL2 = lista.length;
+      if(pasta) rig.conjPSA = lista.length ? psa : null; else rig.locoL2 = lista.length;
     });
   };
+  /* ---------- [conjuracao-l2 23/12/2026] conjuracao completa do PSA da raca (assets/personagens/conjura_l2/<PSA>.glb, loco_l2_anims.py com CONJURA=1): C_CastShort/Mid/Long, C_CastEnd, C_MagicNotarget/Throw/Shot.
+     Quem toca as fases e js/conjura_l2.js. rig.conjPSA = raca (o quadro em que a magia sai muda por raca) */
+  G.anexarConjura = function(rig, THREE){ return G.anexarLoco(rig, THREE, 'conjura_l2', 'C_', 1); };
   /* qual pose de mago usar agora: 'L_Wait_1HS' etc. (mao = '1HS' ou '2HS'); null se a raca nao tem o pacote */
   G.clipeMago = function(rig, tipo, mao){ if(!rig || !rig.clips) return null; var n = 'L_' + ({ idle: 'Wait', run: 'Run', walk: 'Walk', guard: 'AtkWait' })[tipo] + '_' + (mao || '1HS'); return rig.clips[n] ? n : null; };
 
@@ -229,7 +233,7 @@ export const Guardiao = (function(){
     if(!rig || !rig.clips) return;
     G.anexarNativos(rig, THREE);
     G.anexarCast(rig, THREE);
-    G.anexarLoco(rig, THREE);
+    G.anexarLoco(rig, THREE); G.anexarConjura(rig, THREE);
     G.anexarGuerreiro(rig, THREE);
     var loader = (window._l2GltfLoader = window._l2GltfLoader || new THREE.GLTFLoader());
     G.carregarClipes(THREE, loader).then(function(list){
