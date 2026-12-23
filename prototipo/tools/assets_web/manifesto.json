@@ -10135,10 +10135,46 @@
    "para": 6288252,
    "k": 1
   },
+  "assets/maps/lobby/darkelf.glb": {
+   "h": "b1dbb789a0",
+   "de": 7890748,
+   "para": 4329756,
+   "k": 1
+  },
+  "assets/maps/lobby/dwarf.glb": {
+   "h": "8de21187ab",
+   "de": 6638096,
+   "para": 3852972,
+   "k": 1
+  },
+  "assets/maps/lobby/elf.glb": {
+   "h": "527ebe3442",
+   "de": 9513744,
+   "para": 5208888,
+   "k": 1
+  },
+  "assets/maps/lobby/human.glb": {
+   "h": "c85e16b369",
+   "de": 12036800,
+   "para": 6826860,
+   "k": 1
+  },
   "assets/maps/lobby/lobby.glb": {
    "h": "6b53e8f12a",
    "de": 1644940,
    "para": 847124,
+   "k": 1
+  },
+  "assets/maps/lobby/orc.glb": {
+   "h": "ee16f572ef",
+   "de": 5983348,
+   "para": 3551304,
+   "k": 1
+  },
+  "assets/maps/lobby/salao.glb": {
+   "h": "d6006d85c7",
+   "de": 4087104,
+   "para": 1829420,
    "k": 1
   },
   "assets/mobs/modelos/anjo.glb": {

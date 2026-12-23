@@ -667,33 +667,22 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--l2-bg); 
   border-image:var(--lb-menu, none) 14 fill stretch;
   box-shadow:0 10px 30px rgba(0,0,0,.7);
 }
-.lb-list { right:28px; top:50%; transform:translateY(-62%); width:262px; padding:4px 2px; }
-.lb-slots { display:flex; flex-direction:column; gap:5px; }
-.lb-slot {
-  position:relative; height:50px; padding:6px 12px 6px 14px; cursor:pointer;
-  display:grid; grid-template-columns:1fr auto; grid-template-rows:1fr 1fr; align-items:center; column-gap:8px;
-  border-style:solid; border-width:10px;
-  border-image:var(--lb-btn, none) 12 fill stretch;
-  filter:brightness(.82); transition:filter .12s;
-}
-.lb-slot:hover { filter:brightness(1.1); }
-.lb-slot.active { filter:brightness(1.35) drop-shadow(0 0 5px rgba(190,28,42,.75)); }
-.lb-slot-name { grid-column:1; grid-row:1; font-size:12px; font-weight:bold; color:#e8e0d0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-shadow:0 1px 1px #000; align-self:end; }
-.lb-slot-sub  { grid-column:1; grid-row:2; font-size:10px; color:#9d958a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; align-self:start; }
-.lb-slot-lv   { grid-column:2; grid-row:1 / span 2; font-size:11px; font-weight:bold; color:#d3b3a6; text-shadow:0 1px 1px #000; }
-.lb-slot.active .lb-slot-name { color:#fff; }
-.lb-slot.empty { filter:brightness(.55); }
-.lb-slot.empty:hover { filter:brightness(.8); }
-.lb-slot.empty .lb-slot-name { grid-row:1 / span 2; align-self:center; color:#8a8378; font-weight:normal; }
-
-.lb-info { left:28px; bottom:26px; width:250px; padding:6px 8px; }
-.lb-info-name { font-size:16px; font-weight:bold; color:#fff; text-shadow:0 1px 2px #000; padding:2px 4px 6px; border-bottom:1px solid rgba(160,160,170,.25); margin-bottom:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.lb-info { left:14px; top:14px; width:270px; padding:4px 6px; }
+.lb-nome { display:flex; align-items:center; gap:4px; border-bottom:1px solid rgba(160,160,170,.25); margin-bottom:5px; padding-bottom:4px; }
+.lb-info-name { flex:1; text-align:center; font-size:15px; font-weight:bold; color:#fff; text-shadow:0 1px 2px #000; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.lb-seta { width:32px; height:28px; background:none; border:0; color:#d3b3a6; font-size:12px; cursor:pointer; }
+.lb-seta:hover { color:#fff; }
 .lb-info-row { display:flex; justify-content:space-between; gap:10px; font-size:11px; padding:2px 4px; }
-.lb-info-k { color:#9d958a; }
+.lb-info-k { color:#a58f71; }
 .lb-info-v { color:#e8e0d0; font-weight:bold; text-align:right; }
+.lb-g { display:grid; grid-template-columns:32px 1fr; align-items:center; font-size:11px; padding:2px 4px; }
+.lb-barra { position:relative; height:14px; background:url('assets/ui/exported/L2UI_CH3/Texture/ps_hpbar_back.png') repeat-x 0 0 / 8px 16px; }
+.lb-barra i { position:absolute; left:0; top:0; bottom:0; width:0; background:url('assets/ui/exported/L2UI_CH3/Texture/ps_hpbar.png') repeat-x 0 0 / 8px 16px; }
+.lb-g.mp .lb-barra { background-image:url('assets/ui/exported/L2UI_CH3/Texture/ps_mpbar_back.png'); } .lb-g.mp i { background-image:url('assets/ui/exported/L2UI_CH3/Texture/ps_mpbar.png'); }
+.lb-g.xp .lb-barra { background-image:url('assets/ui/exported/L2UI_CH3/Texture/ps_expbar_back.png'); } .lb-g.xp i { background-image:url('assets/ui/exported/L2UI_CH3/Texture/ps_expbar.png'); }
+.lb-barra b { position:absolute; inset:0; text-align:center; font-size:10px; line-height:14px; color:#fff; text-shadow:0 1px 1px #000, 0 0 2px #000; }
 
-.lb-buttons { position:absolute; right:28px; bottom:26px; width:262px; pointer-events:auto; display:flex; flex-direction:column; gap:6px; }
-.lb-btn-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.lb-buttons { right:20px; bottom:26px; width:140px; display:flex; flex-direction:column; gap:4px; }
 .lb-btn {
   display:flex; align-items:center; justify-content:center; height:36px; cursor:pointer; text-decoration:none;
   font-family:'Tahoma',Arial,sans-serif; font-size:12px; font-weight:bold; color:#d8d0c2; text-shadow:0 1px 1px #000;
@@ -703,7 +692,7 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--l2-bg); 
 .lb-btn:hover { filter:brightness(1.3); color:#fff; }
 .lb-btn:active { filter:brightness(.7); transform:translateY(1px); }
 .lb-danger { color:#e0a8a8; }
-.lb-start { height:48px; font-size:15px; letter-spacing:.08em; color:#fff; filter:brightness(1.1) drop-shadow(0 0 6px rgba(190,28,42,.55)); }
+.lb-start { position:absolute; left:50%; bottom:12px; margin-left:-100px; width:200px; pointer-events:auto; height:48px; font-size:15px; letter-spacing:.08em; color:#fff; filter:brightness(1.1) drop-shadow(0 0 6px rgba(190,28,42,.55)); }
 
 /* modais e botoes comuns no carmesim */
 .modal-box { border-image:var(--lb-menu, none) 14 fill stretch; border-width:12px; }
@@ -714,14 +703,13 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--l2-bg); 
 .l2-btn:active, .btn-secondary:active { background-image:url('assets/ui/ikarustm/Btn1_normalOn.png'); }
 
 @media (max-height:520px) and (orientation:landscape) {
-  .lb-list { right:calc(10px + env(safe-area-inset-right)); top:8px; transform:none; width:210px; padding:0; }
-  .lb-slot { height:34px; padding:2px 8px; border-width:8px; }
-  .lb-slot-sub { display:none; }
-  .lb-slot-name { grid-row:1 / span 2; align-self:center; font-size:11px; }
-  .lb-info { left:calc(10px + env(safe-area-inset-left)); bottom:8px; width:180px; }
-  .lb-buttons { right:calc(10px + env(safe-area-inset-right)); bottom:8px; width:210px; gap:4px; }
-  .lb-btn { height:30px; font-size:11px; border-width:8px; }
-  .lb-start { height:36px; font-size:13px; }
+  .lb-win { border-width:9px; }
+  .lb-info { left:calc(8px + env(safe-area-inset-left)); top:8px; width:205px; padding:0 2px; }
+  .lb-info-name { font-size:13px; }
+  .lb-seta { width:36px; }
+  .lb-buttons { right:calc(8px + env(safe-area-inset-right)); bottom:8px; width:112px; gap:3px; }
+  .lb-btn { height:34px; font-size:11px; border-width:8px; }
+  .lb-start { bottom:6px; height:36px; width:160px; margin-left:-80px; font-size:13px; }
 }
 .modal-actions .l2-btn, .modal-actions .l2-btn:hover, .modal-actions .l2-btn:active { background:transparent; border:10px solid; border-image:var(--lb-btn, none) 12 fill stretch; height:36px; min-width:96px; padding:0; filter:brightness(.9); }
 .modal-actions .l2-btn:hover { filter:brightness(1.3); }
@@ -780,27 +768,23 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--l2-bg); 
 </div>
 
 <div class="ui-layer">
-  <!-- Janela da lista de personagens (nativa do lobby L2, tema carmesim) -->
-  <aside class="lb-win lb-list" aria-label="Personagens">
-    <div class="lb-slots" id="slotListContainer"><!-- preenchido via JavaScript --></div>
-  </aside>
-
-  <!-- Janelinha nativa: so nome, classe e nivel do personagem selecionado -->
+  <!-- [lobby-c6] disposicao do Interlude: ficha do escolhido em cima a esquerda, Iniciar no centro embaixo, menu no canto direito. Os 7 personagens ficam em pe no salao -->
   <section class="lb-win lb-info" aria-live="polite">
-    <div class="lb-info-name" id="heroName">-</div>
-    <div class="lb-info-row"><span class="lb-info-k">Classe</span><span class="lb-info-v" id="heroRace">-</span></div>
-    <div class="lb-info-row"><span class="lb-info-k">N&iacute;vel</span><span class="lb-info-v" id="heroLevel">-</span></div>
+    <div class="lb-nome"><button class="lb-seta" onclick="trocaPersonagem(-1)" aria-label="Personagem anterior">&#9664;</button><span class="lb-info-name" id="heroName">-</span><button class="lb-seta" onclick="trocaPersonagem(1)" aria-label="Pr&oacute;ximo personagem">&#9654;</button></div>
+    <div class="lb-info-row"><span class="lb-info-v" id="heroRace">-</span><span><span class="lb-info-k">N&iacute;vel</span> <span class="lb-info-v" id="heroLevel">-</span></span></div>
+    <div class="lb-g hp"><span class="lb-info-k">HP</span><div class="lb-barra"><i id="bar-hp"></i><b id="val-hp"></b></div></div>
+    <div class="lb-g mp"><span class="lb-info-k">MP</span><div class="lb-barra"><i id="bar-mp"></i><b id="val-mp"></b></div></div>
+    <div class="lb-g xp"><span class="lb-info-k">EXP</span><div class="lb-barra"><i id="bar-exp"></i><b id="val-exp"></b></div></div>
+    <div class="lb-info-row"><span class="lb-info-k">Karma</span><span class="lb-info-v" id="heroKarma">-</span></div>
   </section>
 
-  <!-- Botoes nativos: Iniciar, Criar, Excluir, Renomear, Sair -->
-  <nav class="lb-buttons">
-    <button class="lb-btn lb-start" onclick="enterGame()" title="Entrar no mundo">Iniciar</button>
-    <div class="lb-btn-grid">
-      <a href="criacao.html" class="lb-btn">Criar</a>
-      <button class="lb-btn lb-danger" onclick="openDeleteModal()">Excluir</button>
-      <button class="lb-btn" onclick="openRenameModal(null)">Renomear</button>
-      <button class="lb-btn" onclick="Conta.sair()" title="Sair da conta">Sair</button>
-    </div>
+  <button class="lb-btn lb-start" onclick="enterGame()" title="Entrar no mundo">Iniciar</button>
+
+  <nav class="lb-win lb-buttons">
+    <a href="criacao.html" class="lb-btn" id="btnCriar">Criar</a>
+    <button class="lb-btn lb-danger" onclick="openDeleteModal()">Excluir</button>
+    <button class="lb-btn" onclick="openRenameModal(null)">Renomear</button>
+    <button class="lb-btn" onclick="Conta.sair()" title="Sair da conta">Sair</button>
   </nav>
 </div>
 
@@ -810,6 +794,7 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--l2-bg); 
 <script src="js/assets_manifesto.js"></script>
 <script src="js/assets_web.js?v=1"></script>
 <script src="js/armadura_l2.js?v=3"></script>
+<script src="js/palcos_l2.js?v=1"></script>
 
 <script>
 // Sons Oficiais Lineage 2 Interlude
@@ -1085,9 +1070,7 @@ window.confirmRename = function(){
     if(alvo === activeCharId) localStorage.setItem('isblade.player_name', newName);
     renderSlots();
     updateHeroCard();
-    if(typeof loadBackgroundCharacters3D === 'function'){
-      loadBackgroundCharacters3D();
-    }
+    loadCharacter3D();
     closeRenameModal();
   });
 };
@@ -1102,36 +1085,14 @@ window.openDeleteModalForId = function(e, id){
   openDeleteModal();
 };
 
-// Renderiza a lista de slots (7 vagas, como o lobby nativo do L2)
+// Conta cheia (7 vagas do lobby): o Criar apaga
 function renderSlots(){
-  var container = document.getElementById('slotListContainer');
-  if(!container) return;
-  container.innerHTML = '';
-
-  var maxSlots = 7;
-  var hover = function(){ try { sfxHover.currentTime = 0; sfxHover.play().catch(function(){}); } catch(_){} };
-  for(var i=0; i<maxSlots; i++){
-    var c = characters[i];
-    var card = document.createElement('div');
-    card.onmouseenter = hover;
-    if(c){
-      var cfg = RACE_CONFIG[c.charType] || RACE_CONFIG[c.race] || RACE_CONFIG.human_fighter;
-      card.className = 'lb-slot' + (c.id === activeCharId ? ' active' : '');
-      card.setAttribute('data-id', c.id);
-      card.onclick = (function(id){ return function(){ selectCharacter(id); }; })(c.id);
-      card.innerHTML =
-        '<span class="lb-slot-name">' + escapeHtml(c.name) + '</span>' +
-        '<span class="lb-slot-sub">' + escapeHtml(cfg.name) + '</span>' +
-        '<span class="lb-slot-lv">Nv. ' + (c.level || 1) + '</span>';
-    } else {
-      card.className = 'lb-slot empty';
-      card.innerHTML = '<span class="lb-slot-name">Vaga livre</span>';
-      if(i === characters.length) card.onclick = function(){ window.location.href = 'criacao.html'; };
-      else card.style.cursor = 'default';
-    }
-    container.appendChild(card);
-  }
+  var b = document.getElementById('btnCriar'); if(b){ var cheio = characters.length >= 7; b.style.opacity = cheio ? .4 : 1; b.style.pointerEvents = cheio ? 'none' : ''; }
 }
+window.trocaPersonagem = function(d){
+  if(characters.length < 2) return; var i = characters.findIndex(function(c){ return c.id === activeCharId; });
+  selectCharacter(characters[(i + d + characters.length) % characters.length].id);
+};
 
 function escapeHtml(str){
   return (str || '').replace(/[&<>"']/g, function(m){
@@ -1158,14 +1119,14 @@ function selectCharacter(id){
 
 function updateHeroCard(){
   var c = getActiveChar();
-  if(!c){ ['heroName','heroRace','heroLevel'].forEach(function(i){ var e = document.getElementById(i); if(e) e.textContent = '-'; }); return; }
+  if(!c){ ['heroName','heroRace','heroLevel','heroKarma','val-hp','val-mp','val-exp'].forEach(function(i){ var e = document.getElementById(i); if(e) e.textContent = '-'; }); ['bar-hp','bar-mp','bar-exp'].forEach(function(i){ var e = document.getElementById(i); if(e) e.style.width = 0; }); return; }
 
   var cfg = RACE_CONFIG[c.charType] || RACE_CONFIG[c.race] || RACE_CONFIG.human_fighter;
 
   var elName = document.getElementById('heroName'); if(elName) elName.textContent = c.name;
   var elTitle = document.getElementById('heroTitle'); if(elTitle) elTitle.textContent = cfg.title;
   var elLevel = document.getElementById('heroLevel'); if(elLevel) elLevel.textContent = (c.level || 1);
-  var elRace = document.getElementById('heroRace'); if(elRace) elRace.textContent = cfg.name;
+  var elRace = document.getElementById('heroRace'); if(elRace) elRace.textContent = (PROG && PROG.classes[c.classe] && PROG.classes[c.classe].nome) || cfg.name;
   var elLoc = document.getElementById('heroLoc'); if(elLoc) elLoc.textContent = ((c.location && c.location !== 'Talking Island') ? c.location : 'Dion');
   var elLore = document.getElementById('heroLore'); if(elLore) elLore.textContent = '"' + cfg.lore + '"';
 
@@ -1177,7 +1138,9 @@ function updateHeroCard(){
   var tplL2 = moldeL2(c);      /* [fase5] CP/HP/MP do L2: tabela da classe no nivel x bonus CON (CP/HP) e MEN (MP) */
   if(tplL2){ var ix = Math.min(L, tplL2.hp.length) - 1, bCon = Math.floor(Math.pow(1.030, tplL2.con - 27.632) * 100 + .5) / 100, bMen = Math.floor(Math.pow(1.010, tplL2.men + 0.06) * 100 + .5) / 100;
     maxHp = Math.round(tplL2.hp[ix] * bCon); maxMp = Math.round(tplL2.mp[ix] * bMen); if(tplL2.cp) maxCp = Math.round(tplL2.cp[ix] * bCon); }
-  var expVal = ((L * 18.4) % 100).toFixed(1);
+  var ps = PERS_SRV[c.id] || c, TX = XP_L2 && XP_L2.xpTotal, falta = TX && TX[L + 1] ? TX[L + 1] - TX[L] : 0;      /* EXP e karma de verdade, do servidor (xp = dentro do nivel) */
+  var expVal = (falta ? Math.min(99.99, Math.max(0, (ps.xp | 0) / falta * 100)) : 0).toFixed(2);
+  var elK = document.getElementById('heroKarma'); if(elK) elK.textContent = ps.karma | 0;
 
   var elCpVal = document.getElementById('val-cp'); if(elCpVal) elCpVal.textContent = maxCp + ' / ' + maxCp;
   var elCpBar = document.getElementById('bar-cp'); if(elCpBar) elCpBar.style.width = '100%';
@@ -1307,155 +1270,38 @@ window.enterGame = function(){
    CENA 3D (THREE.JS) & CATEDRAL LOBBY LINEAGE 2
    ========================================================================== */
 var scene, camera, renderer, clock;
-var templeFloorGroup, activeHeroGroup, bgCharactersGroup;
-var currentModel = null, weaponObj = null, shieldObj = null;
-var mixer = null, clips = {}, currentAction = null;
-var bgMixers = [];
-var brazierLights = [];
-var particles, partGeo;
+var PALCO = null, VAGAS = null, atores = [];      /* atores: um por personagem da conta, na ordem da lista */
+var weaponObj = null, shieldObj = null;
+
 var gltfLoader = new THREE.GLTFLoader();
 var raycaster = new THREE.Raycaster();
 var mouse = new THREE.Vector2();
 
-var BG_OFFSETS = [
-  { pos: [-2.2, 0, -1.6], rotY:  0.32 },
-  { pos: [ 2.2, 0, -1.6], rotY: -0.32 },
-  { pos: [-3.7, 0, -2.8], rotY:  0.46 },
-  { pos: [ 3.7, 0, -2.8], rotY: -0.46 },
-  { pos: [-4.9, 0, -4.0], rotY:  0.60 },
-  { pos: [ 4.9, 0, -4.0], rotY: -0.60 }
-];
 
+
+/* [lobby-c6 23/12/2026] dono: trazer o lobby correto do C6. Palco = maps/Lobby.unr (salao do trono, cena Char_Select_Warp); lugares = system/logongrp.dat: 7 vagas em meia-lua e o ponto da frente,
+   para onde anda o personagem escolhido. Cenario, camera, luz e lente ficam em js/palcos_l2.js. */
 function init3D(){
   var canvas = document.getElementById('webgl');
   renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
   renderer.setSize(innerWidth, innerHeight);
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.35;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
   scene = new THREE.Scene();
-  /* [lobby-nativo 19/12/2026] dono: o lobby tem que ser o do L2 (maps/Lobby.unr, sala do castelo de Gludio), nao uma foto de fundo. O mapa vem de assets/maps/lobby/ (tools/lobby) */
-  scene.background = new THREE.Color(0x0b0810);
-  scene.fog = new THREE.Fog(0x463341, 0, 160);      /* ZoneInfo2 do mapa: neblina (70,51,65), 0 a 4000 uu */
-
-  camera = new THREE.PerspectiveCamera(LOBBY_FOV, innerWidth / innerHeight, 0.05, 400);
-  enquadra();
-
+  camera = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, 0.1, 700);
   clock = new THREE.Clock();
-
-  // Iluminacao: ambiente da zona do castelo + tochas do mapa (carregaLobbyNativo) + luz de frente no heroi
-  var ambLight = new THREE.AmbientLight(0x9a8a96, 0.95);
-  scene.add(ambLight);
-
-  var dirLight = new THREE.DirectionalLight(0xffd9a8, 1.1);
-  dirLight.position.set(2.5, 5.0, 3.2);
-  dirLight.castShadow = true;
-  dirLight.shadow.mapSize.width = 2048;
-  dirLight.shadow.mapSize.height = 2048;
-  dirLight.shadow.camera.near = 0.5;
-  dirLight.shadow.camera.far = 14;
-  dirLight.shadow.camera.left = -3;
-  dirLight.shadow.camera.right = 3;
-  dirLight.shadow.camera.top = 3.5;
-  dirLight.shadow.camera.bottom = -1;
-  var rimLight = new THREE.DirectionalLight(0xffb070, 0.45);
-  rimLight.position.set(-3.5, 3.5, -3.5);
-
-  var fillLight = new THREE.PointLight(0xffc890, 0.9, 9);
-  fillLight.position.set(0, 1.2, 3.0);
-  heroLuzes = [dirLight, rimLight, fillLight];
-
-  buildCathedralEnvironment();
+  PALCO = PalcosL2.cria({ THREE: THREE, scene: scene, camera: camera, renderer: renderer, loader: gltfLoader });
+  PALCO.carrega('salao', function(p){
+    VAGAS = p.vagas.map(function(v){ return { x: v.pos[0], y: PALCO.chao(v.pos[0], v.pos[1], v.pos[2]), z: v.pos[2], giro: v.giro }; });
+    PALCO.vai('selecao', true); loadCharacter3D();
+  });
   setupControls();
   window.addEventListener('resize', onResize);
-
-  loadCharacter3D();
   animate();
 }
 
-function buildCathedralEnvironment(){
-  templeFloorGroup = new THREE.Group();
-  activeHeroGroup = new THREE.Group();
-  bgCharactersGroup = new THREE.Group();
-
-  /* o heroi fica no palco nativo: standGroup = ponto do tapete (raycast no chao do mapa), luzes e sombra seguem junto */
-  standGroup = new THREE.Group();
-  scene.add(standGroup);
-  heroLuzes.forEach(function(l){ standGroup.add(l); if(l.isDirectionalLight){ standGroup.add(l.target); } });
-  // Sem pedestal: o personagem fica em pe no cenario do fundo, so com a sombra projetada
-  var shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: 0.35 }));
-  shadowPlane.rotation.x = -Math.PI / 2;
-  shadowPlane.position.y = -0.01;
-  shadowPlane.receiveShadow = true;
-  templeFloorGroup.add(shadowPlane);
-
-  brazierLights = [];
-
-  standGroup.add(templeFloorGroup);
-  standGroup.add(activeHeroGroup);
-  scene.add(bgCharactersGroup);
-  carregaLobbyNativo();
-}
-
-/* ---- Lobby nativo do L2 (Lobby.unr): mapa 3D + camera e palco do proprio mapa ---- */
-var LOBBY_ESC = 0.76, LOBBY_FOV = 42, LOBBY = null, lobbyMapa = null, lobbyZoom = 0, lobbyTochas = [], standGroup = null, heroLuzes = [], standPos = new THREE.Vector3(), camBase = new THREE.Vector3(), camFrente = new THREE.Vector3(0, 0, 1);
-function carregaLobbyNativo(){
-  fetch('assets/maps/lobby/lobby.json?v=1').then(function(r){ return r.json(); }).then(function(j){
-    LOBBY = j;
-    var c = j.camera_selecao; camBase.set(c.pos[0], c.pos[1], c.pos[2]); camFrente.set(c.frente[0], c.frente[1], c.frente[2]).normalize();
-    standPos.set(j.tapete_centro[0], j.tapete_centro[1], j.tapete_centro[2]);
-    enquadra();
-    if(lobbyMapa) posicionaPalco();
-    /* tochas do mapa: luz quente de fogo (Light + Default_Flame01 do castelo) */
-    (j.tochas || []).forEach(function(p, i){
-      var l = new THREE.PointLight(0xffa850, 1.1, 14); l.position.set(p[0], p[1] + 0.8, p[2]); scene.add(l); lobbyTochas.push({ l: l, fase: i * 1.7 });
-    });
-  }).catch(function(e){ console.warn('[lobby] lobby.json', e); });
-  gltfLoader.load('assets/maps/lobby/lobby.glb?v=1', function(g){
-    lobbyMapa = g.scene;
-    lobbyMapa.traverse(function(o){ if(o.isMesh){ o.receiveShadow = true; o.frustumCulled = false; var m = o.material; if(m && m.map){ m.map.anisotropy = 4; } if(m){ m.side = THREE.DoubleSide; if(/flame_final|fire_glow|light001_shader/i.test(m.name)){ m.blending = THREE.AdditiveBlending; m.transparent = true; m.depthWrite = false; m.alphaTest = 0; m.emissive = new THREE.Color(0xffffff); m.emissiveMap = m.map; m.color.setHex(0x000000); o.renderOrder = 2; } } } });
-    scene.add(lobbyMapa);
-    if(LOBBY) posicionaPalco();
-  }, undefined, function(e){ console.warn('[lobby] lobby.glb', e); });
-}
-function posicionaPalco(){      /* o heroi pisa no chao do mapa (raycast) no centro do tapete e olha para a camera */
-  var rc = new THREE.Raycaster(new THREE.Vector3(standPos.x, standPos.y + 6, standPos.z), new THREE.Vector3(0, -1, 0), 0, 30);
-  var hits = rc.intersectObject(lobbyMapa, true), y = standPos.y;
-  for(var i = 0; i < hits.length; i++){ if(hits[i].face && hits[i].face.normal.y > 0.5 && hits[i].point.y < standPos.y + 3.2){ y = hits[i].point.y; break; } }
-  standPos.y = y; standGroup.position.copy(standPos);
-  heroBaseYaw = Math.atan2(camBase.x - standPos.x, camBase.z - standPos.z);
-  activeHeroGroup.rotation.y = heroBaseYaw;
-}
-var heroBaseYaw = 0;
-
-function buildParticles(){
-  var count = 90;
-  partGeo = new THREE.BufferGeometry();
-  var pos = new Float32Array(count * 3);
-  var vel = [];
-  for(var i=0; i<count; i++){
-    var theta = Math.random() * Math.PI * 2;
-    var r = 0.3 + Math.random() * 1.3;
-    pos[i*3] = Math.cos(theta) * r;
-    pos[i*3+1] = Math.random() * 2.5;
-    pos[i*3+2] = Math.sin(theta) * r;
-    vel.push({ speed: 0.15 + Math.random() * 0.3, theta: theta, r: r });
-  }
-  partGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  var partMat = new THREE.PointsMaterial({ color: 0xf5c451, size: 0.035, transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending });
-  particles = new THREE.Points(partGeo, partMat);
-  particles.userData = { vel: vel };
-  scene.add(particles);
-}
-
-var L2_WPN_AXIS_FIX = Math.PI / 2;
-
 /* CLAUDE [lobby-arma]: previa da arma pela classe (mago e clerigo usam o cajado, como no jogo; resto = espada de 2 maos) */
 /* [itens-l2] 02/12/2026 (dono: no lobby ainda estava feio): o lobby veste o personagem IGUAL ao jogo - corpo da raca + pecas do L2 vestidas (js/armadura_l2.js) + arma/escudo do L2 (modelo do item). Sem item do L2: o modelo antigo. */
-var ITENS_L2 = null, STATUS_L2 = null, PERS_SRV = {}, lobbyL2Pedido = false, lobbyL2Pronto = false;
+var XP_L2 = null, ITENS_L2 = null, STATUS_L2 = null, PERS_SRV = {}, lobbyL2Pedido = false, lobbyL2Pronto = false;
 if(!window.ArmaGrau) window.ArmaGrau = { detectRace: function(rig){ return (rig && rig.charType) || ''; } };
 function baseL2(id){ if(!ITENS_L2) return null; var b = null, i; for(i = 0; i < ITENS_L2.bases.length; i++) if(ITENS_L2.bases[i].id === id){ b = ITENS_L2.bases[i]; break; }
   if(!b && ITENS_L2.migra && ITENS_L2.migra[id]) return baseL2(ITENS_L2.migra[id]); return b; }
@@ -1475,7 +1321,7 @@ function armaL2Lobby(c, root, fundo){      /* arma e escudo do L2 equipados: o m
   return true; }
 function vesteLobby(c, root){ var e = equipL2(c); if(e && vesteL2(c)) ArmaduraL2.aplica({ root: root, charType: c.charType || c.race }, e.equip, baseL2, e.achar); }
 function pedeLobbyL2(){
-  if(lobbyL2Pedido) return; lobbyL2Pedido = true; var n = 0, pronto = function(){ if(++n === 3 && !lobbyL2Pronto){ lobbyL2Pronto = true; try { loadCharacter3D(); } catch(_){} try { updateHeroCard(); } catch(_){} } };      /* desenha so depois dos dados (ou 4 s) */
+  if(lobbyL2Pedido) return; lobbyL2Pedido = true; fetch('data/l2_progressao.json').then(function(r){ return r.json(); }).then(function(j){ XP_L2 = j; updateHeroCard(); }).catch(function(){}); var n = 0, pronto = function(){ if(++n === 3 && !lobbyL2Pronto){ lobbyL2Pronto = true; try { loadCharacter3D(); } catch(_){} try { updateHeroCard(); } catch(_){} } };      /* desenha so depois dos dados (ou 4 s) */
   setTimeout(function(){ n = 2; pronto(); }, 4000);
   try { fetch('data/l2_status.json').then(function(r){ return r.json(); }).then(function(j){ STATUS_L2 = j; pronto(); }).catch(pronto); } catch(_){ pronto(); }
   try { fetch('data/itens.json').then(function(r){ return r.json(); }).then(function(j){ ITENS_L2 = j; pronto(); }).catch(pronto); } catch(_){ pronto(); }
@@ -1487,6 +1333,7 @@ function modeloArmaLobby(c){
   if(c.weapon === 'shield' || c.weapon === 'swordshield' || cls === 'guardiao') return 'assets/personagens/gladius.glb';
   return 'assets/personagens/twohanded_sword.glb';
 }
+var L2_WPN_AXIS_FIX = Math.PI / 2;
 function attachL2Item(root, boneName, glbUrl, options, cb){
   var opts = options || {};
   var holder = new THREE.Group();
@@ -1554,339 +1401,95 @@ function applyHair(root, style, colorHex){
   });
 }
 
-function createNameplateSprite(name, level, className){
-  var canvas = document.createElement('canvas');
-  canvas.width = 256; canvas.height = 64;
-  var ctx = canvas.getContext('2d');
-
-  ctx.fillStyle = 'rgba(6, 11, 24, 0.78)';
-  ctx.strokeStyle = 'rgba(245, 196, 81, 0.75)';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  if(ctx.roundRect){
-    ctx.roundRect(8, 8, 240, 48, 8);
-  } else {
-    ctx.rect(8, 8, 240, 48);
-  }
-  ctx.fill();
-  ctx.stroke();
-
-  ctx.font = 'bold 15px system-ui, sans-serif';
-  ctx.fillStyle = '#f5c451';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(name + ' (Lv. ' + level + ')', 128, 24);
-
-  ctx.font = '11px system-ui, sans-serif';
-  ctx.fillStyle = '#94a3b8';
-  ctx.fillText(className, 128, 42);
-
-  var texture = new THREE.CanvasTexture(canvas);
-  var spriteMat = new THREE.SpriteMaterial({ map: texture, depthTest: false, transparent: true });
-  var sprite = new THREE.Sprite(spriteMat);
-  sprite.scale.set(1.2, 0.3, 1);
-  return sprite;
-}
-
+/* Personagens da conta nas 7 vagas nativas; o escolhido anda ate a frente e o anterior volta para o lugar dele */
+var FRENTE = 7, PASSO = 80 * PalcosL2.ESC;      /* 80 uu/s = andar do L2 */
 function loadCharacter3D(){
-  var c = getActiveChar();
-  if(!c){ if(currentModel && activeHeroGroup){ activeHeroGroup.remove(currentModel); } currentModel = null; weaponObj = null; shieldObj = null; mixer = null; return; }
+  if(!VAGAS) return;
   if(!lobbyL2Pronto){ pedeLobbyL2(); return; }      /* [itens-l2] espera itens.json + equipamento do servidor */
-
-  var cfg = RACE_CONFIG[c.charType] || RACE_CONFIG[c.race] || RACE_CONFIG.human_fighter;
-
-  if(currentModel){
-    activeHeroGroup.remove(currentModel);
-    currentModel = null;
-  }
-  weaponObj = null;
-  shieldObj = null;
-  mixer = null;
-
+  var lista = characters.slice(0, 7);
+  atores = atores.filter(function(a){ var fica = lista.some(function(c){ return c.id === a.id; }); if(!fica) scene.remove(a.g); return fica; });
+  lista.forEach(function(c, i){
+    var a = atores.filter(function(x){ return x.id === c.id; })[0];
+    if(!a){ a = criaAtor(c); var v0 = VAGAS[c.id === activeCharId ? FRENTE : i]; a.g.position.set(v0.x, v0.y, v0.z); a.g.rotation.y = v0.giro; }
+    a.c = c; a.vaga = VAGAS[c.id === activeCharId ? FRENTE : i];
+  });
+}
+function criaAtor(c){
+  var a = { id: c.id, c: c, g: new THREE.Group(), mixer: null, parado: null, anda: null, atual: null, giro: 0 }, cfg = RACE_CONFIG[c.charType] || RACE_CONFIG[c.race] || RACE_CONFIG.human_fighter;
+  a.g.userData.charId = c.id; a.g.add(PALCO.sombra()); scene.add(a.g); atores.push(a);
   gltfLoader.load(modeloLobby(c, cfg), function(gltf){
-    var root = gltf.scene;
-    var targetH = (c.charType === 'dwarf_f' || c.race === 'dwarf_f') ? 1.65 : ((c.charType === 'orc_m' || c.race === 'orc_m') ? 2.5 : 2.25);
-    root.scale.setScalar(targetH / 42.78 * LOBBY_ESC);      /* escala do lobby nativo: 1 uu do L2 = 2/50 do mapa (humano ~1,7 do mapa, como as portas e tochas do castelo) */
-    root.position.set(0, 0, 0);
-
-    root.traverse(function(child){
-      if(child.isMesh){
-        child.castShadow = true;
-        child.receiveShadow = true;
-        child.frustumCulled = false;
-        if(child.material){
-          child.material.envMapIntensity = 1.25;
-        }
-      }
-    });
-
+    var root = gltf.scene; root.scale.setScalar(PalcosL2.ESC);
     applyHair(root, c.hairStyle || 'both', c.hairColor || '#ffffff');
     vesteLobby(c, root);
+    if(armaL2Lobby(c, root, true)){ /* arma do L2 equipada */ }
+    else if(c.weapon === 'swordshield' || c.weapon === 'shield' || c.classe === 'guardiao'){
+      attachL2Item(root, 'Shield_L_Bone', 'assets/personagens/round_shield.glb', { visible: true });
+      attachL2Item(root, 'Weapon_R_Bone', 'assets/personagens/gladius.glb', { visible: true });
+    } else if(c.weapon !== 'none') attachL2Item(root, 'Weapon_R_Bone', modeloArmaLobby(c), { visible: true });
+    a.g.add(root); PALCO.nativo(root);
 
-    // Equipar Armas
-    if(armaL2Lobby(c, root)){ /* arma do L2 equipada */ }
-    else if(c.weapon === 'swordshield' || c.weapon === 'shield' || c.classe === 'guardiao'){/* Guardião clássico L2: Espada de 1 Mão + Escudo */
-      shieldObj = attachL2Item(root, 'Shield_L_Bone', 'assets/personagens/round_shield.glb', {
-        visible: true
-      });
-      weaponObj = attachL2Item(root, 'Weapon_R_Bone', 'assets/personagens/gladius.glb', {
-        visible: true
-      });
-    } else if(c.weapon !== 'none'){
-      weaponObj = attachL2Item(root, 'Weapon_R_Bone', modeloArmaLobby(c), {
-        visible: true
-      });
-    }
-
-    activeHeroGroup.add(root);
-    currentModel = root;
-
-    // Configurar Animacoes
-    mixer = new THREE.AnimationMixer(root);
-    clips = {};
-    gltf.animations.forEach(function(anim){
-      clips[anim.name] = anim;
-      var clean = anim.name.replace(/_FElf|_FDwarf|_MOrc|_FMagic|_MFighter|_MDwarf|_MElf|_FOrc|_FDarkElf|_MDarkElf/g, '');
-      if(!clips[clean]) clips[clean] = anim;
-    });
-
-    var clip1H = clips['idle_1hs'] || clips['Wait_1HS'] || gltf.animations.find(function(a){ return /Wait_1HS/i.test(a.name); });
-    var mainIdleClip = clips['idle'] || gltf.animations.find(function(a){ return a.name === 'idle' || /Wait_2HS/i.test(a.name); });
-    var mainHandClip = clips['idle_hand'] || gltf.animations.find(function(a){ return a.name === 'idle_hand' || /Wait_Hand/i.test(a.name); });
-    var isCaster = (c.weapon === 'staff' || c.weapon === 'book' || c.classe === 'mago' || c.classe === 'clerico' || /^(elemental|spellsinger|spellhowler|bishop|l2mystic)$/.test(c.classe));
-    var is1H = (c.weapon === 'shield' || c.weapon === 'swordshield' || c.classe === 'guardiao' || arma1hL2(c));
+    var L = gltf.animations, por = {}, acha = function(re){ return L.find(function(x){ return re.test(x.name); }); };
+    L.forEach(function(x){ por[x.name] = x; });
+    var p1 = por.idle_1hs || acha(/^Wait_1HS/i), p2 = por.idle || acha(/^Wait_2HS/i), ph = por.idle_hand || acha(/^Wait_Hand/i);
+    var mago = (c.weapon === 'staff' || c.weapon === 'book' || c.classe === 'mago' || c.classe === 'clerico' || /^(elemental|spellsinger|spellhowler|bishop|l2mystic)$/.test(c.classe));
+    var uma = (c.weapon === 'shield' || c.weapon === 'swordshield' || c.classe === 'guardiao' || arma1hL2(c));
     // Mago (staff), Clérigo (staff) e Guardião (1H+escudo) usam a postura oficial de 1 mão do Lineage 2 (Wait_1HS / idle_1hs), nunca a de espada 2 mãos (Wait_2HS)
-    var clipToPlay = null;
-    if(c.weapon === 'none'){
-      clipToPlay = mainHandClip || clip1H || mainIdleClip;
-    } else if(isCaster || is1H){
-      clipToPlay = clip1H || mainHandClip || mainIdleClip;
-    } else {
-      clipToPlay = mainIdleClip || clip1H || mainHandClip;
-    }
-    if(!clipToPlay) clipToPlay = gltf.animations.find(function(a){ return a.name.indexOf('Wait') !== -1; }) || gltf.animations[0];
-    if(clipToPlay){
-      currentAction = mixer.clipAction(clipToPlay);
-      currentAction.reset().play();
-    }
+    var clip = (c.weapon === 'none' ? (ph || p1 || p2) : (mago || uma) ? (p1 || ph || p2) : (p2 || p1 || ph)) || acha(/Wait/) || L[0];
+    var and = ((mago || uma) && (por.walk_1hs || acha(/^Walk_1HS/i))) || por.walk || por.walk_hand || acha(/^Walk/i);
+    a.mixer = new THREE.AnimationMixer(root);
+    if(clip) a.parado = a.mixer.clipAction(clip); if(and) a.anda = a.mixer.clipAction(and);
+    toca(a, a.parado); if(a.parado) a.parado.time = Math.random() * clip.duration;
   });
-
-  // Carrega os outros personagens no fundo do templo
-  loadBackgroundCharacters3D();
+  return a;
+}
+function toca(a, acao){ if(!acao || a.atual === acao) return; acao.reset().fadeIn(a.atual ? 0.2 : 0).play(); if(a.atual) a.atual.fadeOut(0.2); a.atual = acao; }
+function moveAtor(a, dt){      /* anda em linha reta ate a vaga e, ao chegar, vira para o lado que o logongrp manda */
+  if(a.mixer) a.mixer.update(dt); if(!a.vaga) return;
+  var p = a.g.position, dx = a.vaga.x - p.x, dz = a.vaga.z - p.z, d = Math.sqrt(dx * dx + dz * dz), quer;
+  if(d > 0.03){ var n = Math.min(d, PASSO * dt); p.x += dx / d * n; p.z += dz / d * n; p.y += (a.vaga.y - p.y) * Math.min(1, n / d); quer = Math.atan2(dx, dz); a.giro = 0; toca(a, a.anda); }
+  else { p.set(a.vaga.x, a.vaga.y, a.vaga.z); quer = a.vaga.giro + a.giro; toca(a, a.parado); }
+  var dif = Math.atan2(Math.sin(quer - a.g.rotation.y), Math.cos(quer - a.g.rotation.y)); a.g.rotation.y += dif * Math.min(1, dt * 10);
 }
 
-function loadBackgroundCharacters3D(){
-  if(!bgCharactersGroup) return;
-  /* lobby nativo do L2: so o personagem selecionado fica em cena; os outros ficam so na lista */
-  while(bgCharactersGroup.children.length > 0) bgCharactersGroup.remove(bgCharactersGroup.children[0]);
-  bgMixers = [];
-  return;
-
-  // Limpa heróis anteriores do fundo
-  while(bgCharactersGroup.children.length > 0){
-    bgCharactersGroup.remove(bgCharactersGroup.children[0]);
-  }
-  bgMixers = [];
-
-  var bgChars = characters.filter(function(item){ return item.id !== activeCharId; });
-
-  bgChars.forEach(function(c, idx){
-    if(idx >= BG_OFFSETS.length) return;
-    var offset = BG_OFFSETS[idx];
-    var cfg = RACE_CONFIG[c.charType] || RACE_CONFIG[c.race] || RACE_CONFIG.human_fighter;
-
-    gltfLoader.load(modeloLobby(c, cfg), function(gltf){
-      var root = gltf.scene;
-      var targetH = (c.charType === 'dwarf_f' || c.race === 'dwarf_f') ? 1.65 : ((c.charType === 'orc_m' || c.race === 'orc_m') ? 2.5 : 2.25);
-      root.scale.setScalar(targetH / 42.78);
-      root.position.set(offset.pos[0], offset.pos[1], offset.pos[2]);
-      root.rotation.y = offset.rotY;
-
-      root.userData = { charId: c.id, isBgHero: true };
-
-      root.traverse(function(child){
-        if(child.isMesh){
-          child.castShadow = true;
-          child.receiveShadow = true;
-          child.userData = { charId: c.id, isBgHero: true };
-          if(child.material){
-            child.material.envMapIntensity = 1.1;
-          }
-        }
-      });
-
-      applyHair(root, c.hairStyle || 'both', c.hairColor || '#ffffff');
-      vesteLobby(c, root);
-
-      // Equipar Armas do personagem do fundo
-      if(armaL2Lobby(c, root, true)){ /* arma do L2 equipada */ }
-      else if(c.weapon === 'swordshield' || c.weapon === 'shield' || c.classe === 'guardiao'){/* Guardião clássico L2: Espada de 1 Mão + Escudo */
-        attachL2Item(root, 'Shield_L_Bone', 'assets/personagens/round_shield.glb', {
-          visible: true
-        });
-        attachL2Item(root, 'Weapon_R_Bone', 'assets/personagens/gladius.glb', {
-          visible: true
-        });
-      } else if(c.weapon !== 'none'){
-        attachL2Item(root, 'Weapon_R_Bone', modeloArmaLobby(c), {
-          visible: true
-        });
-      }
-
-      // Runa no chão sob os pés do personagem
-      var runePedGeo = new THREE.PlaneGeometry(1.3, 1.3);
-      var runePedMat = new THREE.MeshBasicMaterial({
-        map: new THREE.TextureLoader().load('assets/fx/portal_floor_seal.png'),
-        color: 0xf5c451,
-        transparent: true,
-        opacity: 0.6,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-        side: THREE.DoubleSide
-      });
-      var runePed = new THREE.Mesh(runePedGeo, runePedMat);
-      runePed.rotation.x = -Math.PI / 2;
-      runePed.position.set(offset.pos[0], offset.pos[1] + 0.005, offset.pos[2]);
-      bgCharactersGroup.add(runePed);
-
-      // Nameplate flutuante sobre a cabeça
-      var nameplate = createNameplateSprite(c.name, c.level || 1, cfg.name);
-      nameplate.position.set(offset.pos[0], offset.pos[1] + targetH + 0.35, offset.pos[2]);
-      bgCharactersGroup.add(nameplate);
-
-      // Animacao Idle do personagem no fundo
-      var bMixer = new THREE.AnimationMixer(root);
-      var bClips = {};
-      gltf.animations.forEach(function(anim){
-        bClips[anim.name] = anim;
-        var clean = anim.name.replace(/_FElf|_FDwarf|_MOrc|_FMagic|_MFighter|_MDwarf|_MElf|_FOrc|_FDarkElf|_MDarkElf/g, '');
-        if(!bClips[clean]) bClips[clean] = anim;
-      });
-      var bClip1H = bClips['idle_1hs'] || bClips['Wait_1HS'] || gltf.animations.find(function(a){ return /Wait_1HS/i.test(a.name); });
-      var bIdleClip = bClips['idle'] || gltf.animations.find(function(a){ return a.name === 'idle' || /Wait_2HS/i.test(a.name); });
-      var bHandClip = bClips['idle_hand'] || gltf.animations.find(function(a){ return a.name === 'idle_hand' || /Wait_Hand/i.test(a.name); });
-      var isBgCaster = (c.weapon === 'staff' || c.weapon === 'book' || c.classe === 'mago' || c.classe === 'clerico' || /^(elemental|spellsinger|spellhowler|bishop|l2mystic)$/.test(c.classe));
-      var isBg1H = (c.weapon === 'shield' || c.weapon === 'swordshield' || c.classe === 'guardiao' || arma1hL2(c));
-      var bClip = null;
-      if(c.weapon === 'none'){
-        bClip = bHandClip || bClip1H || bIdleClip;
-      } else if(isBgCaster || isBg1H){
-        bClip = bClip1H || bHandClip || bIdleClip;
-      } else {
-        bClip = bIdleClip || bClip1H || bHandClip;
-      }
-      if(!bClip) bClip = gltf.animations.find(function(a){ return a.name.indexOf('Wait') !== -1; }) || gltf.animations[0];
-      if(bClip){
-        var bAct = bMixer.clipAction(bClip);
-        bAct.time = (idx * 0.75) % (bClip.duration || 2.0); // Desloca suavemente para parecerem vivos
-        bAct.play();
-        bgMixers.push(bMixer);
-      }
-
-      bgCharactersGroup.add(root);
-    });
-  });
-}
-
-// Controles de mouse / orbita e selecao de herois no fundo
-var isDragging = false, dragMoved = false, prevX = 0, prevY = 0;
+// Mouse: clique num personagem escolhe; arrastar gira o escolhido
+var isDragging = false, dragMoved = false, prevX = 0, inicioX = 0;
 function setupControls(){
-  var canvas = document.getElementById('webgl');
-
   window.addEventListener('pointerdown', function(e){
-    if(e.target.closest('button') || e.target.closest('a') || e.target.closest('#cntchip') || e.target.closest('.lb-win') || e.target.closest('.lb-buttons') || e.target.closest('.left-panel') || e.target.closest('.right-panel') || e.target.closest('.header') || e.target.closest('.footer-bar') || e.target.closest('#modal-backdrop') || e.target.closest('#rename-modal-backdrop')) return;
-    isDragging = true;
-    dragMoved = false;
-    prevX = e.clientX;
-    prevY = e.clientY;
+    if(e.target.closest('button') || e.target.closest('a') || e.target.closest('#cntchip') || e.target.closest('.lb-win') || e.target.closest('.lb-buttons') || e.target.closest('#modal-backdrop') || e.target.closest('#rename-modal-backdrop')) return;
+    isDragging = true; dragMoved = false; prevX = inicioX = e.clientX;
   });
-
   window.addEventListener('pointermove', function(e){
-    if(!isDragging || !activeHeroGroup) return;
-    var dx = e.clientX - prevX;
-    var dy = e.clientY - prevY;
-    if(Math.abs(dx) > 3 || Math.abs(dy) > 3) dragMoved = true;
-    activeHeroGroup.rotation.y += dx * 0.008;
-    // Câmera travada perfeitamente no ponto de visão cinemático (sem subir/descer com o mouse)
+    if(!isDragging) return;
+    if(Math.abs(e.clientX - inicioX) > 5) dragMoved = true;
+    if(dragMoved) atores.forEach(function(a){ if(a.id === activeCharId) a.giro += (e.clientX - prevX) * 0.008; });
     prevX = e.clientX;
-    prevY = e.clientY;
   });
-
   window.addEventListener('pointercancel', function(){ isDragging = false; });
   window.addEventListener('pointerup', function(e){
-    if(isDragging && !dragMoved && bgCharactersGroup){
-      // Detecta clique em personagem do fundo via Raycasting
-      mouse.x = (e.clientX / innerWidth) * 2 - 1;
-      mouse.y = -(e.clientY / innerHeight) * 2 + 1;
+    if(isDragging && !dragMoved){
+      mouse.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
       raycaster.setFromCamera(mouse, camera);
-
-      var hits = raycaster.intersectObjects(bgCharactersGroup.children, true);
-      for(var i=0; i<hits.length; i++){
-        var hObj = hits[i].object;
-        while(hObj && !hObj.userData.charId && hObj.parent){
-          hObj = hObj.parent;
-        }
-        if(hObj && hObj.userData && hObj.userData.charId){
-          selectCharacter(hObj.userData.charId);
-          break;
-        }
-      }
+      var perto = null, caixa = new THREE.Box3(), pt = new THREE.Vector3();
+      atores.forEach(function(a){      /* caixa do corpo (0,9 x 1,9): acerta facil no toque */
+        var p = a.g.position; caixa.min.set(p.x - 0.45, p.y, p.z - 0.45); caixa.max.set(p.x + 0.45, p.y + 1.9, p.z + 0.45);
+        if(raycaster.ray.intersectBox(caixa, pt)){ var d = pt.distanceTo(camera.position); if(!perto || d < perto.d) perto = { d: d, id: a.id }; }
+      });
+      if(perto) selectCharacter(perto.id);
     }
     isDragging = false;
   });
-
-  window.addEventListener('wheel', function(e){
-    lobbyZoom = Math.max(-1.5, Math.min(4.0, lobbyZoom - e.deltaY * 0.004)); enquadra();
-  }, { passive:true });
 }
 
-/* [lobby-limpo] camera afastada: personagem inteiro visivel, mais ainda em tela larga e baixa (celular deitado) */
-function enquadra(){
-  /* camera NATIVA do mapa (InterpolationPoint0 / Char_Select_Warp); a roda do mouse so aproxima/afasta ao longo do eixo dela */
-  camera.position.copy(camBase).addScaledVector(camFrente, lobbyZoom);
-  camera.lookAt(camera.position.clone().add(camFrente));
-}
 function onResize(){
-  enquadra();
-  camera.aspect = innerWidth / innerHeight;
-  camera.updateProjectionMatrix();
+  PALCO.lente();
   renderer.setSize(innerWidth, innerHeight);
 }
 
 function animate(){
   requestAnimationFrame(animate);
-  var dt = clock.getDelta();
-  var time = clock.getElapsedTime();
-
-  if(mixer) mixer.update(dt);
-  for(var i=0; i<bgMixers.length; i++){
-    bgMixers[i].update(dt);
-  }
-
-  // (o heroi fica parado de frente para a camera, como no L2; o mouse gira)
-  for(var t = 0; t < lobbyTochas.length; t++){      // tremida do fogo das tochas
-    lobbyTochas[t].l.intensity = 1.1 + Math.sin(time * 9.0 + lobbyTochas[t].fase) * 0.22 + (Math.random() - 0.5) * 0.18;
-  }
-
-  // Efeito cintilante de fogo nos braseiros
-  for(var b=0; b<brazierLights.length; b++){
-    brazierLights[b].intensity = 2.2 + Math.sin(time * 7.5 + b * 1.8) * 0.35 + (Math.random() - 0.5) * 0.2;
-  }
-
-  // Partículas
-  if(particles && partGeo){
-    var pos = partGeo.attributes.position.array;
-    var vel = particles.userData.vel;
-    for(var i=0; i<vel.length; i++){
-      pos[i*3+1] += vel[i].speed * dt;
-      if(pos[i*3+1] > 2.5) pos[i*3+1] = 0.05;
-      vel[i].theta += dt * 0.35;
-      pos[i*3] = Math.cos(vel[i].theta) * vel[i].r;
-      pos[i*3+2] = Math.sin(vel[i].theta) * vel[i].r;
-    }
-    partGeo.attributes.position.needsUpdate = true;
-  }
-
+  var dt = Math.min(clock.getDelta(), 0.1);
+  for(var i = 0; i < atores.length; i++){ moveAtor(atores[i], dt); PALCO.nativo(atores[i].g); }      /* pecas e armas chegam depois: a luz nativa entra nelas assim que aparecem */
+  PALCO.atualiza(dt);
   renderer.render(scene, camera);
 }
 
