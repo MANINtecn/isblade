@@ -656,12 +656,21 @@
             "set",
             2.0
           ]
-        }
+        },
+        "fx": "s_u017_b"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Ultimate Evasion"
+      "desc": "Ultimate Evasion",
+      "fxl2": {
+        "ca": [
+          "s_u017_a"
+        ],
+        "ta": [
+          "s_u017_b"
+        ]
+      }
     },
     {
       "name": "Rapid Shot",
@@ -1220,12 +1229,21 @@
             1
           ]
         },
-        "um": true
+        "um": true,
+        "fx": "m_u018_b"
       },
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "Switch"
+      "desc": "Switch",
+      "fxl2": {
+        "ca": [
+          "m_u018_a"
+        ],
+        "ta": [
+          "m_u018_b"
+        ]
+      }
     },
     {
       "name": "Veil",
@@ -1270,12 +1288,21 @@
         "tipo": "calma",
         "um": true,
         "tudo": false,
-        "raio": 15.0
+        "raio": 15.0,
+        "fx": "m_u018_b"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Veil"
+      "desc": "Veil",
+      "fxl2": {
+        "ca": [
+          "m_u018_a"
+        ],
+        "ta": [
+          "m_u018_b"
+        ]
+      }
     },
     {
       "name": "Summon Treasure Key",
@@ -1362,12 +1389,21 @@
         "tipo": "calma",
         "um": true,
         "tudo": false,
-        "raio": 12.0
+        "raio": 12.0,
+        "fx": "m_u018_b"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Trick"
+      "desc": "Trick",
+      "fxl2": {
+        "ca": [
+          "m_u018_a"
+        ],
+        "ta": [
+          "m_u018_b"
+        ]
+      }
     },
     {
       "name": "Lure",

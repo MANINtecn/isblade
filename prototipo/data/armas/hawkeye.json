@@ -603,12 +603,21 @@
             "set",
             1.0
           ]
-        }
+        },
+        "fx": "s_u017_b"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Ultimate Evasion"
+      "desc": "Ultimate Evasion",
+      "fxl2": {
+        "ca": [
+          "s_u017_a"
+        ],
+        "ta": [
+          "s_u017_b"
+        ]
+      }
     },
     {
       "name": "Rapid Shot",
@@ -1697,6 +1706,13 @@
                   "BOW"
                 ]
               ],
+              "rCrit": [
+                "bmul",
+                0.2,
+                [
+                  "BOW"
+                ]
+              ],
               "grupo": [
                 "set",
                 "snipe"
@@ -1731,6 +1747,13 @@
               "pAtkRange": [
                 "add",
                 300.0,
+                [
+                  "BOW"
+                ]
+              ],
+              "rCrit": [
+                "bmul",
+                0.2,
                 [
                   "BOW"
                 ]
@@ -1773,6 +1796,13 @@
                   "BOW"
                 ]
               ],
+              "rCrit": [
+                "bmul",
+                0.2,
+                [
+                  "BOW"
+                ]
+              ],
               "grupo": [
                 "set",
                 "snipe"
@@ -1807,6 +1837,13 @@
               "pAtkRange": [
                 "add",
                 300.0,
+                [
+                  "BOW"
+                ]
+              ],
+              "rCrit": [
+                "bmul",
+                0.2,
                 [
                   "BOW"
                 ]
@@ -1849,6 +1886,13 @@
                   "BOW"
                 ]
               ],
+              "rCrit": [
+                "bmul",
+                0.2,
+                [
+                  "BOW"
+                ]
+              ],
               "grupo": [
                 "set",
                 "snipe"
@@ -1883,6 +1927,13 @@
               "pAtkRange": [
                 "add",
                 300.0,
+                [
+                  "BOW"
+                ]
+              ],
+              "rCrit": [
+                "bmul",
+                0.2,
                 [
                   "BOW"
                 ]
@@ -1925,6 +1976,13 @@
                   "BOW"
                 ]
               ],
+              "rCrit": [
+                "bmul",
+                0.2,
+                [
+                  "BOW"
+                ]
+              ],
               "grupo": [
                 "set",
                 "snipe"
@@ -1959,6 +2017,13 @@
               "pAtkRange": [
                 "add",
                 300.0,
+                [
+                  "BOW"
+                ]
+              ],
+              "rCrit": [
+                "bmul",
+                0.2,
                 [
                   "BOW"
                 ]
@@ -2017,6 +2082,13 @@
           "ordem": [
             "set",
             8.0
+          ],
+          "rCrit": [
+            "bmul",
+            0.2,
+            [
+              "BOW"
+            ]
           ]
         },
         "fx": "mo_dash_ta"

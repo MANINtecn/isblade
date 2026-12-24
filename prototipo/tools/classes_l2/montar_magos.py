@@ -36,7 +36,27 @@ def _valor(sk, v, nivel):
     return float(v)
 MODO = {'h': False}      # [humanos 05/12/2026] dono: 'fechar os humanos' -> as regras novas valem para TODAS as skills das classes humanas (as outras racas seguem como estavam)
 def novo_id(sid): return sid in NOVAS_GUERREIRO or sid in (5104, 5123, 5126, 5127) or MODO['h']
-def stats_buff(sk, nivel, debuff=False, marca=False):      # buff do aCis -> {stat: [mul|add, valor] ou [mul|add, valor, [armas]]} + regras do efeito (grupo, ordem, parado, MP por tempo)
+ST_ELEM = {'windRes', 'fireRes', 'waterRes', 'earthRes', 'holyRes', 'darkRes', 'poisonVuln', 'bleedVuln'}
+def stats_elem(sk, nivel):      # [24/12/2026] addMul (x (1 - v/100)), subDiv (/ (1 - v/100)) e basemul do critico (soma uma parte do critico de base): Resist Fire, Surrender To Fire, Focus...
+    o = {}
+    for op, stt, v, resto in re.findall(r'<(addMul|subDiv|basemul) stat="([^"]+)" val="([^"]+)"\s*(?:/>|>(.*?)</(?:addMul|subDiv|basemul)>)', sk['corpo'].split('<enchant1for>')[0], re.S):
+        if stt not in ST_ELEM and not (op == 'basemul' and stt == 'rCrit'): continue
+        k = re.search(r'<using kind="([^"]+)"', resto or '')
+        if '<' in re.sub(r'<using kind="[^"]+"\s*/>|<!--.*?-->', '', resto or '', flags=re.S): continue      # condicao de posicao (Focus Chance): fica de fora
+        x = _valor(sk, v, nivel)
+        if x is None: continue
+        e = ['bmul', x] if op == 'basemul' else ['mul', round(1 - x / 100 if op == 'addMul' else 1 / (1 - x / 100), 4)]
+        o[stt] = e + [k.group(1).split(',')] if k else e
+    return o
+def stats_buff(sk, nivel, debuff=False, marca=False):
+    o = _stats_buff(sk, nivel, debuff, marca); e = stats_elem(sk, nivel) if marca else {}
+    if e:
+        o.pop('marca', None); o.update(e)
+        for k, n in (('stackType', 'grupo'), ('stackOrder', 'ordem')):
+            m = re.search(r'<effect [^>]*?%s="([^"]+)"' % k, sk['corpo'])
+            if m and n not in o: o[n] = ['set', m.group(1) if n == 'grupo' else _valor(sk, m.group(1), nivel)]
+    return o
+def _stats_buff(sk, nivel, debuff=False, marca=False):      # buff do aCis -> {stat: [mul|add, valor] ou [mul|add, valor, [armas]]} + regras do efeito (grupo, ordem, parado, MP por tempo)
     o = {}
     if re.search(r'<effect name="Invincible"', sk['corpo']): o['invencivel'] = ['set', 1]
     for attrs, corpo in re.findall(r'<effect ([^>]*?)(?:/>|>(.*?)</effect>)', sk['corpo'], re.S):
@@ -152,6 +172,11 @@ def skill(A, sid, nome_pose, kind, extra):
     elif kind == 'travada': s['pronta'] = False; s['motivo'] = extra.pop('motivo', '')      # skill do L2 cuja mecanica ainda nao existe aqui: aparece no livro, travada (dono 29/11/2026)
     elif kind == 'melee': s['range'] = extra.pop('alcance', 3.2); s['half'] = extra.pop('abertura', 0.9); s['dur'] = 0.3
     elif kind == 'aura': s['half'] = 3.14; s['range'] = round((rr or extra.pop('rr', 200)) * K, 1); extra.pop('rr', None)
+    elif kind == 'confunde':      # [24/12/2026] Confusion / Curse Discord: o mob da mira bate nos outros em volta (troca de alvo a cada `time` s); Confusion tambem pega jogador (2 s sem controle, regra DN)
+        cnt, tm = int((re.search(r'count="(\d+)"', sk['corpo']) or [0, 1])[1]), int(sk['efeitos'][0][1]); disc = 'ConfuseMob' in sk['corpo']
+        s['suporte'] = {'tipo': 'debuff', 'nome': sk['nome'], 'raio': round((cr or 600) * K, 1), 'dur': cnt * tm, 'st': {'confuso': ['set', 1]}, 'um': True}; s['range'] = s['suporte']['raio']
+        if disc: s['suporte']['soMob'] = True
+        else: s['suporte']['cc'] = {'e': 'stun', 't': 2}
     elif kind == 'debuff':      # Howl: abaixa os status de quem esta em volta (jogador inimigo e mob), duracao do aCis
         dur = next((int(tm) for nm, tm in sk['efeitos']), 15); st = stats_buff(sk, top, True, True)
         if tipo == 'MUTE': st = {'mudo': ['set', 'fis'], 'grupo': ['set', 'silence_physical']} if 'PhysicalMute' in sk['corpo'] else {'mudo': ['set', 'mag'], 'grupo': ['set', 'silence']}      # Shield Slam: sem skill fisica (PhysicalMute do aCis); [humanos 05/12] Silence: sem magia
@@ -269,8 +294,11 @@ FXL2 = {1235: {'ca': ['el_hydro_blast_ca'], 'ta': ['el_hydro_blast_ta']}, 1236: 
 # ele manda sobre a lista acima (que fica so para as skills sem visual ligado no cliente, ex.: Power Strike e Mortal Blow usam o efeito de mesmo nome).
 for _k, _v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fx_cliente.json'), encoding='utf8')).items():
     FXL2[int(_k)] = {c: _v[c] for c in ('ca', 'fl', 'ta') if _v[c]}
+# [24/12/2026] sem visual no skillgrp o cliente escolhe o efeito dentro da engine.dll (mapa_fx_motor.py). Por enquanto so buffs, maldicoes, calma e medo; os golpes e invocacoes seguem como estao.
+FXMOTOR = {int(k): {c: v[c] for c in ('ca', 'ta') if v[c]} for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fx_motor.json'), encoding='utf8')).items()}
+def usa_motor(s): return (s.get('suporte') or {}).get('tipo') in ('buffl2', 'debuff', 'calma', 'pet') or bool(s.get('cc')) or (s.get('l2') or {}).get('id') == 1170
 def poeFx(s, sid):
-    f = FXL2.get(sid)
+    f = FXL2.get(sid) or (FXMOTOR.get(sid) if usa_motor(s) else None)
     if not f: return
     s['fxl2'] = {k: v for k, v in f.items()}
     if s.get('proj') and s['proj'].get('flecha'): pass      # arco: a flecha voa (o L2 tambem mostra a flecha)
@@ -324,6 +352,7 @@ def auto(sid):
         if r: return r
     SO = {'TARGET_UNDEAD': 'undead', 'TARGET_AURA_UNDEAD': 'undead'}.get(alvo) or ('angel' if sid == 450 else None)
     def com_so(ex): return dict(ex, so=SO) if SO else ex
+    if tp == 'CONFUSION' and alvo == 'TARGET_ONE': return 'confunde', {'fx': 'conjura', 'cores': 'sombra', 'som': 'au_mag', 'desc': desc}
     if tp in ('ROOT', 'FEAR') and alvo in ('TARGET_ONE', 'TARGET_UNDEAD') and (sid == 450 or (alvo == 'TARGET_ONE')):
         return 'proj', com_so({'visual': 'sono', 'speed': 16 if voa else 120, 'cc': {'e': 'prende' if tp == 'ROOT' else 'medo', 't': 2}, 'cores': 'aura', 'som': 'au_mag', 'desc': desc})
     if tp in ('ROOT', 'FEAR') and alvo in ('TARGET_AURA', 'TARGET_UNDEAD', 'TARGET_AURA_UNDEAD'):      # Mass Shackling / Banish Undead: em volta

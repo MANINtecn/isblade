@@ -53,7 +53,8 @@
         [14, 21]
       ],
       "reuse": 6000.0,
-      "hitTime": 4000.0
+      "hitTime": 4000.0,
+      "el": 1
     },
     "niveis": {
       "sweep": {
@@ -599,7 +600,8 @@
           [7, 9],
           [14, 11],
           [14, 13]
-        ]
+        ],
+        "el": 3
       },
       "unlock": 7,
       "niveis": [
@@ -846,12 +848,21 @@
             1.0
           ]
         },
-        "um": true
+        "um": true,
+        "fx": "m_u007_b"
       },
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "Maldicao instantanea que reduz o P. Atk do alvo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Maldicao instantanea que reduz o P. Atk do alvo.",
+      "fxl2": {
+        "ca": [
+          "m_u007_a"
+        ],
+        "ta": [
+          "m_u007_b"
+        ]
+      }
     },
     {
       "name": "Wind Shackle",
@@ -1247,7 +1258,7 @@
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "O espirito do vento ataca e reduz a velocidade de ataque do alvo. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "O espirito do vento ataca e reduz a velocidade de ataque do alvo.",
       "fxl2": {
         "ca": [
           "m_u009_a"
@@ -1339,7 +1350,8 @@
           [30, 30],
           [35, 33],
           [35, 36]
-        ]
+        ],
+        "el": 5
       },
       "unlock": 20,
       "niveis": [
@@ -1461,12 +1473,21 @@
             "set",
             3.0
           ]
-        }
+        },
+        "fx": "m_u016_b"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Aumenta por um tempo o folego (tempo debaixo da agua). Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Aumenta por um tempo o folego (tempo debaixo da agua). Aqui: sem uso ate o jogo ter mergulho.",
+      "fxl2": {
+        "ca": [
+          "m_u016_a"
+        ],
+        "ta": [
+          "m_u016_b"
+        ]
+      }
     },
     {
       "name": "Concentration",
@@ -1631,7 +1652,7 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Diminui por um tempo a chance de a magia ser interrompida por dano. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "Diminui por um tempo a chance de a magia ser interrompida por dano.",
       "fxl2": {
         "ca": [
           "su_empower_ca"
@@ -1726,12 +1747,21 @@
             "set",
             2.0
           ]
-        }
+        },
+        "fx": "m_u010_c"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Aumenta a velocidade por um tempo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Aumenta a velocidade por um tempo.",
+      "fxl2": {
+        "ca": [
+          "m_u010_a"
+        ],
+        "ta": [
+          "m_u010_c"
+        ]
+      }
     },
     {
       "name": "Mental Shield",
@@ -1860,7 +1890,7 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Aumenta por um tempo a resistencia a prisao, sono, medo e ataques mentais. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "Aumenta por um tempo a resistencia a prisao, sono, medo e ataques mentais.",
       "fxl2": {
         "ca": [
           "wh_heal_ca"
@@ -1913,13 +1943,14 @@
               ]
             }
           ]
-        ]
+        ],
+        "el": 5
       },
       "unlock": 25,
       "suporte": {
         "tipo": "buffl2",
         "nome": "Holy Weapon",
-        "alvo": "grupo",
+        "alvo": "um",
         "raio": 30.0,
         "dur": 1200,
         "atk": 0,
@@ -1943,7 +1974,7 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Da um reforco sagrado ao ataque fisico por um tempo. Pode ser usado nos membros do grupo. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "Da um reforco sagrado ao ataque fisico por um tempo. Pode ser usado nos membros do grupo.",
       "fxl2": {
         "ca": [
           "wh_heal_ca"
@@ -2212,7 +2243,7 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
-      "desc": "Prende o inimigo na hora. Enquanto durar, ele nao pode ser preso de novo. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "Prende o inimigo na hora. Enquanto durar, ele nao pode ser preso de novo.",
       "fxl2": {
         "ca": [
           "sp_agility_ca"
@@ -2363,39 +2394,51 @@
           [
             35,
             {
-              "marca": [
-                "set",
-                1
+              "poisonVuln": [
+                "mul",
+                0.7
               ],
               "grupo": [
                 "set",
                 "resist_poison"
+              ],
+              "ordem": [
+                "set",
+                1.0
               ]
             }
           ],
           [
             40,
             {
-              "marca": [
-                "set",
-                1
+              "poisonVuln": [
+                "mul",
+                0.6
               ],
               "grupo": [
                 "set",
                 "resist_poison"
+              ],
+              "ordem": [
+                "set",
+                2.0
               ]
             }
           ],
           [
             44,
             {
-              "marca": [
-                "set",
-                1
+              "poisonVuln": [
+                "mul",
+                0.5
               ],
               "grupo": [
                 "set",
                 "resist_poison"
+              ],
+              "ordem": [
+                "set",
+                3.0
               ]
             }
           ]
@@ -2411,13 +2454,17 @@
         "atk": 0,
         "def": 0,
         "st": {
-          "marca": [
-            "set",
-            1
+          "poisonVuln": [
+            "mul",
+            0.5
           ],
           "grupo": [
             "set",
             "resist_poison"
+          ],
+          "ordem": [
+            "set",
+            3.0
           ]
         },
         "fx": "wh_mental_shield_ta"
@@ -2544,7 +2591,7 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Aumenta por um tempo a recuperacao de HP. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "Aumenta por um tempo a recuperacao de HP.",
       "fxl2": {
         "ca": [
           "wh_heal_ca"
@@ -2657,12 +2704,21 @@
             "set",
             3.0
           ]
-        }
+        },
+        "fx": "m_u016_b"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Decrease Weight"
+      "desc": "Decrease Weight",
+      "fxl2": {
+        "ca": [
+          "m_u016_a"
+        ],
+        "ta": [
+          "m_u016_b"
+        ]
+      }
     },
     {
       "name": "Might of Heaven",
@@ -2705,7 +2761,8 @@
           [70, 82],
           [72, 84],
           [74, 87]
-        ]
+        ],
+        "el": 5
       },
       "unlock": 40,
       "niveis": [
@@ -2910,12 +2967,21 @@
             "set",
             6.0
           ]
-        }
+        },
+        "fx": "m_u044_b"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Bless Shield"
+      "desc": "Bless Shield",
+      "fxl2": {
+        "ca": [
+          "m_u044_a"
+        ],
+        "ta": [
+          "m_u044_b"
+        ]
+      }
     },
     {
       "name": "Resist Shock",
@@ -3131,12 +3197,21 @@
         "tipo": "calma",
         "um": false,
         "tudo": true,
-        "raio": 6.0
+        "raio": 6.0,
+        "fx": "m_u018_b"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Serenade of Eva"
+      "desc": "Serenade of Eva",
+      "fxl2": {
+        "ca": [
+          "m_u018_a"
+        ],
+        "ta": [
+          "m_u018_b"
+        ]
+      }
     },
     {
       "name": "Vitalize",
@@ -4023,12 +4098,21 @@
             "set",
             3.0
           ]
-        }
+        },
+        "fx": "m_u044_b"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Advanced Block"
+      "desc": "Advanced Block",
+      "fxl2": {
+        "ca": [
+          "m_u044_a"
+        ],
+        "ta": [
+          "m_u044_b"
+        ]
+      }
     },
     {
       "name": "Unholy Resistance",
@@ -4061,39 +4145,51 @@
           [
             58,
             {
-              "marca": [
-                "set",
-                1
+              "darkRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_unholy"
+              ],
+              "ordem": [
+                "set",
+                1.0
               ]
             }
           ],
           [
             66,
             {
-              "marca": [
-                "set",
-                1
+              "darkRes": [
+                "mul",
+                0.77
               ],
               "grupo": [
                 "set",
                 "armor_unholy"
+              ],
+              "ordem": [
+                "set",
+                2.0
               ]
             }
           ],
           [
             74,
             {
-              "marca": [
-                "set",
-                1
+              "darkRes": [
+                "mul",
+                0.7
               ],
               "grupo": [
                 "set",
                 "armor_unholy"
+              ],
+              "ordem": [
+                "set",
+                3.0
               ]
             }
           ]
@@ -4109,13 +4205,17 @@
         "atk": 0,
         "def": 0,
         "st": {
-          "marca": [
-            "set",
-            1
+          "darkRes": [
+            "mul",
+            0.7
           ],
           "grupo": [
             "set",
             "armor_unholy"
+          ],
+          "ordem": [
+            "set",
+            3.0
           ]
         }
       },
@@ -4528,13 +4628,21 @@
           [
             77,
             {
-              "marca": [
-                "set",
-                1
+              "darkRes": [
+                "mul",
+                0.7
+              ],
+              "holyRes": [
+                "mul",
+                0.7
               ],
               "grupo": [
                 "set",
                 "resist_holy_unholy"
+              ],
+              "ordem": [
+                "set",
+                3.0
               ]
             }
           ]
@@ -4550,13 +4658,21 @@
         "atk": 0,
         "def": 0,
         "st": {
-          "marca": [
-            "set",
-            1
+          "darkRes": [
+            "mul",
+            0.7
+          ],
+          "holyRes": [
+            "mul",
+            0.7
           ],
           "grupo": [
             "set",
             "resist_holy_unholy"
+          ],
+          "ordem": [
+            "set",
+            3.0
           ]
         }
       },

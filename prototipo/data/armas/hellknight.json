@@ -353,7 +353,8 @@
           [72, 105],
           [74, 107],
           [74, 108]
-        ]
+        ],
+        "el": 6
       },
       "unlock": 20,
       "niveis": [
@@ -1007,7 +1008,7 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Aumenta a defesa contra ataques de arco. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "Aumenta a defesa contra ataques de arco.",
       "fxl2": {
         "ca": [
           "mo_war_cry_ca"
@@ -1336,7 +1337,7 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Por um tempo devolve ao inimigo o dano recebido (menos o de skills e de ataques a distancia). Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "Por um tempo devolve ao inimigo o dano recebido (menos o de skills e de ataques a distancia).",
       "fxl2": {
         "ca": [
           "mo_reflect_damage_ca"
@@ -1873,7 +1874,7 @@
         "speed": 120,
         "width": 1.1,
         "pierce": false,
-        "visual": "sono",
+        "visual": "l2:|m_u018_b|",
         "escala": 1.1
       },
       "cc": {
@@ -1883,7 +1884,15 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
-      "desc": "Horror"
+      "desc": "Horror",
+      "fxl2": {
+        "ca": [
+          "m_u018_a"
+        ],
+        "ta": [
+          "m_u018_b"
+        ]
+      }
     },
     {
       "name": "Corpse Plague",
@@ -1998,7 +2007,8 @@
           "BLUNT",
           "BIGBLUNT",
           "BIGSWORD"
-        ]
+        ],
+        "el": 6
       },
       "unlock": 55,
       "niveis": [

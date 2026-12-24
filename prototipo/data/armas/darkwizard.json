@@ -53,7 +53,8 @@
         [14, 21]
       ],
       "reuse": 6000.0,
-      "hitTime": 4000.0
+      "hitTime": 4000.0,
+      "el": 1
     },
     "niveis": {
       "sweep": {
@@ -584,7 +585,8 @@
           [14, 13],
           [20, 14],
           [20, 16]
-        ]
+        ],
+        "el": 3
       },
       "unlock": 7,
       "niveis": [
@@ -749,7 +751,8 @@
           [20, 26],
           [25, 29],
           [25, 32]
-        ]
+        ],
+        "el": 6
       },
       "unlock": 14,
       "niveis": [
@@ -918,7 +921,7 @@
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "O espirito do vento ataca e reduz a velocidade de ataque do alvo. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "O espirito do vento ataca e reduz a velocidade de ataque do alvo.",
       "fxl2": {
         "ca": [
           "m_u009_a"
@@ -1019,7 +1022,7 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Diminui por um tempo a chance de a magia ser interrompida por dano. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "Diminui por um tempo a chance de a magia ser interrompida por dano.",
       "fxl2": {
         "ca": [
           "su_empower_ca"
@@ -1240,7 +1243,8 @@
           [30, 38],
           [35, 42],
           [35, 44]
-        ]
+        ],
+        "el": 1
       },
       "unlock": 20,
       "niveis": [
@@ -1305,7 +1309,8 @@
           [20, 13],
           [25, 16],
           [30, 19]
-        ]
+        ],
+        "el": 2
       },
       "unlock": 20,
       "niveis": [
@@ -1657,39 +1662,51 @@
           [
             25,
             {
-              "marca": [
-                "set",
-                1
+              "poisonVuln": [
+                "mul",
+                1.3333
               ],
               "grupo": [
                 "set",
                 "resist_poison"
+              ],
+              "ordem": [
+                "set",
+                3.0
               ]
             }
           ],
           [
             30,
             {
-              "marca": [
-                "set",
-                1
+              "poisonVuln": [
+                "mul",
+                1.3333
               ],
               "grupo": [
                 "set",
                 "resist_poison"
+              ],
+              "ordem": [
+                "set",
+                3.0
               ]
             }
           ],
           [
             35,
             {
-              "marca": [
-                "set",
-                1
+              "poisonVuln": [
+                "mul",
+                1.3333
               ],
               "grupo": [
                 "set",
                 "resist_poison"
+              ],
+              "ordem": [
+                "set",
+                3.0
               ]
             }
           ]
@@ -1702,21 +1719,34 @@
         "raio": 22.5,
         "dur": 15,
         "st": {
-          "marca": [
-            "set",
-            1
+          "poisonVuln": [
+            "mul",
+            1.3333
           ],
           "grupo": [
             "set",
             "resist_poison"
+          ],
+          "ordem": [
+            "set",
+            3.0
           ]
         },
-        "um": true
+        "um": true,
+        "fx": "m_u018_b"
       },
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "Diminui na hora a resistencia do inimigo a veneno. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Diminui na hora a resistencia do inimigo a veneno. Aqui: o veneno fere mais.",
+      "fxl2": {
+        "ca": [
+          "m_u018_a"
+        ],
+        "ta": [
+          "m_u018_b"
+        ]
+      }
     },
     {
       "name": "Shadow Spark",
@@ -1743,7 +1773,8 @@
           [25, 39],
           [30, 47],
           [35, 55]
-        ]
+        ],
+        "el": 6
       },
       "unlock": 25,
       "niveis": [
@@ -1855,12 +1886,21 @@
               ]
             }
           ]
-        ]
+        ],
+        "fx": "m_u016_b"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Aumenta por um tempo o P. Atk do servo. Aqui: o aliado da mira (ate 12 m) ou voce."
+      "desc": "Aumenta por um tempo o P. Atk do servo. Aqui: o aliado da mira (ate 12 m) ou voce.",
+      "fxl2": {
+        "ca": [
+          "m_u016_a"
+        ],
+        "ta": [
+          "m_u016_b"
+        ]
+      }
     },
     {
       "name": "Slow",
@@ -1926,12 +1966,21 @@
             2.0
           ]
         },
-        "um": true
+        "um": true,
+        "fx": "m_u007_b"
       },
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "Reduz na hora a velocidade do inimigo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Reduz na hora a velocidade do inimigo.",
+      "fxl2": {
+        "ca": [
+          "m_u007_a"
+        ],
+        "ta": [
+          "m_u007_b"
+        ]
+      }
     },
     {
       "name": "Curse Chaos",
@@ -1997,12 +2046,21 @@
             2.0
           ]
         },
-        "um": true
+        "um": true,
+        "fx": "m_u007_b"
       },
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "Maldicao instantanea que reduz a precisao do inimigo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Maldicao instantanea que reduz a precisao do inimigo. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "m_u007_a"
+        ],
+        "ta": [
+          "m_u007_b"
+        ]
+      }
     }
   ],
   "passivas": [

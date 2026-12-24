@@ -225,6 +225,7 @@ class Mundo {
   habLimpa(m){ if(!m.hb) return; m.hb = null; m.st = 0; if(this.tele) this.tele({ t: 'mhab', id: m.id, f: 2 }); }
   habIa(m, P, vivos, t, dx, dz, d){
     const L = NATIVO && m.T.l2 && HAB.mobs[m.tipo]; if(!L) return false;
+    if(m.hb && m.hb.s.mag && this.temSt(m, 'mudo', t)) this.habLimpa(m);      /* Silence: corta a magia no meio e nao deixa comecar outra */
     const h = m.hb, r1 = v => Math.round(v * 10) / 10, r2 = v => Math.round(v * 100) / 100;
     if(h){
       if(h.s.tipo === 'cura'){ if(t < h.t) return true; const V = this.mobs.get(h.v), A = stMob(m); if(V && !V.morto){ V.hp = Math.min(V.max, V.hp + Math.round(h.s.poder + Math.sqrt(2 * A.mAtk))); if(this.tele) this.tele({ t: 'mhab', id: m.id, f: 3, k: h.k, a: V.id }); } m.hb = null; m.st = 2; m.stT = t + .5; return true; }      /* aCis, Heal: poder + raiz(2 x M.Atk) */
@@ -235,7 +236,7 @@ class Mundo {
     }
     if(m.st) return false;
     if(m.mp === undefined){ m.mpMax = stMob(m).mpMax; m.mp = m.mpMax; m.mpT = t; m.hcd = {}; } else { m.mp = Math.min(m.mpMax, m.mp + (t - m.mpT) * .4); m.mpT = t; }
-    const pode = ([k, s]) => m.mp >= s.mp && t >= (m.hcd[k] || 0), T = L.map(k => [k, HAB.skills[k]]).filter(pode), cura = T.find(x => x[1].tipo === 'cura'), deb = T.find(x => x[1].tipo === 'deb'); let v = 0;
+    const mudo = this.temSt(m, 'mudo', t), pode = ([k, s]) => !(mudo && s.mag) && m.mp >= s.mp && t >= (m.hcd[k] || 0), T = L.map(k => [k, HAB.skills[k]]).filter(pode), cura = T.find(x => x[1].tipo === 'cura'), deb = T.find(x => x[1].tipo === 'deb'); let v = 0;
     if(cura) v = this.habFerido(m, cura[1].alc);      /* cura: ele mesmo ou alguem do cla com menos de 75% da vida */
     let usa = v ? cura : null;
     if(!usa && deb && t >= (m.hdT || 0)){ m.hdT = t + 1; const g = deb[1].st.grupo[1], ja = P.bL2 && P.bL2[g]; if(Math.random() < .1 && d <= deb[1].alc && !(ja && ja.ate > t)) usa = deb; }      /* aCis: 10% por segundo, se o alvo ainda nao tem */
@@ -247,7 +248,7 @@ class Mundo {
   habSolta(m, h, vivos){
     if(!this.fere) return; const q = h.q, D = Q => Math.hypot(Q.x - m.x, Q.z - m.z), L = vivos.filter(Q => Math.abs((Q.y === undefined ? m.y : Q.y) - q.y) <= 5 && this.dentroMarca(q, Q.x, Q.z, .8)).sort((a, b) => D(a) - D(b));
     for(const Q of q.k === 'hex' ? L : L.slice(0, 1)){      /* TARGET_ONE: so o primeiro da marca; area: todos */
-      const ev = { t: 'mdmg', de: m.id, dmg: m.T.dmg, cost: 42, parry: !h.s.mag, aoe: !!h.s.mag, interrupt: false, stun: 0, sk: { p: h.s.poder, m: h.s.mag, b: h.s.blow, deb: h.s.tipo === 'deb' ? h.k : undefined }, z: [q.k, Math.round(q.x * 10) / 10, Math.round(q.z * 10) / 10, Math.round(q.ang * 100) / 100, q.a, q.b] };
+      const ev = { t: 'mdmg', de: m.id, dmg: m.T.dmg, cost: 42, parry: !h.s.mag, aoe: !!h.s.mag, interrupt: false, stun: 0, sk: { p: h.s.poder, el: h.s.el, m: h.s.mag, b: h.s.blow, deb: h.s.tipo === 'deb' ? h.k : undefined }, z: [q.k, Math.round(q.x * 10) / 10, Math.round(q.z * 10) / 10, Math.round(q.ang * 100) / 100, q.a, q.b] };
       const voo = q.k === 'rect' ? D(Q) / HAB_VOO : 0; if(voo > .05) setTimeout(() => this.fere(Q, ev), voo * 1000); else this.fere(Q, ev); }
   }
   ia(m, t, dt, vivos){
@@ -267,13 +268,14 @@ class Mundo {
       if(!m.engaj){ this.passeia(m, dt, vk); return; }
     }
     m.dest = null;
-    P = this.alvoDe(m, t, m.poupa ? vivos.filter(q => !m.poupa(q)) : vivos);      /* [siege] guarda nao mira o cla dono do castelo */
+    const R = T.golpes ? null : this.rivalDe(m, t); if(!R && !m.dano.size && !m.alvo && m.rival){ m.rival = null; m.engaj = false; m.volta = true; m.vt = 0; m.st = 0; return; }      /* a briga entre mobs acabou: volta para casa */
+    P = R || this.alvoDe(m, t, m.poupa ? vivos.filter(q => !m.poupa(q)) : vivos);      /* [siege] guarda nao mira o cla dono do castelo */
     if(!P || Math.hypot(m.x - m.hx, m.z - m.hz) > this.A.volta || Math.hypot(P.x - m.x, P.z - m.z) > 35){      /* longe de casa ou alvo fugiu: desiste */ m.engaj = false; m.volta = true; m.vt = 0; m.st = 0; return; }
-    m.alvo = P.id;
+    if(!R) m.alvo = P.id;
     const dx = P.x - m.x, dz = P.z - m.z, d = Math.hypot(dx, dz), alc = (T.range || 2) + .4;
-    if(this.habIa(m, P, vivos, t, dx, dz, d)) return;
+    if(R){ if(m.hb) this.habLimpa(m); } else if(this.habIa(m, P, vivos, t, dx, dz, d)) return;
     if(T.golpes){ this.iaChefe(m, P, vivos, t, dt, dx, dz, d); return; }                              /* [chefes-marcados] chefe com golpes marcados no chao */
-    if(m.st === 1){ if(t >= m.stT){ this.golpe(m, P, vivos, t); m.st = 2; m.stT = t + (NATIVO && T.l2 ? Math.max(.3, SL2.intervaloGolpe(stMob(m)) - (T.wind || .8)) : T.rec || 1.2); } return; }      /* mob do L2: um golpe a cada 500000 / Atk. Spd. (aCis) */
+    if(m.st === 1){ if(t >= m.stT){ this.golpe(m, P, vivos, t); m.st = 2; m.stT = t + (NATIVO && T.l2 ? Math.max(.3, SL2.intervaloGolpe(stMob(m)) / this.stK(m, 'pAtkSpd', t) - (T.wind || .8)) : T.rec || 1.2); } return; }      /* mob do L2: um golpe a cada 500000 / Atk. Spd. (aCis) */
     if(m.st === 2){ if(t >= m.stT) m.st = 0; return; }
     m.f = Math.atan2(dx, dz);
     if(T.ranged && T.keep && d < T.keep - 1){ this.anda(m, -dx, -dz, T.speed * .7 * vk * dt); return; }        /* mago/olho: mantem distancia */
@@ -333,9 +335,10 @@ class Mundo {
     for(let p = 0; p < dist; p += .5){ const x0 = m.x, z0 = m.z, y0 = m.y; if(!this.anda(m, sx, sz, .5)) break; if(Math.hypot(m.x - m.hx, m.z - m.hz) > this.A.volta - 3){ m.x = x0; m.z = z0; m.y = y0; break; } }
   }
   golpe(m, P, vivos, t){
-    const T = m.T, alvos = T.aoe ? vivos.filter(Q => Math.hypot(Q.x - m.x, Q.z - m.z) <= (T.range || 2) + 1.2) : [P];
+    const T = m.T, alvos = P.T ? [P] : T.aoe ? vivos.filter(Q => Math.hypot(Q.x - m.x, Q.z - m.z) <= (T.range || 2) + 1.2) : [P];
     for(const Q of alvos){
       const d = Math.hypot(Q.x - m.x, Q.z - m.z); if(!T.aoe && d > (T.range || 2) + 2.2) continue;     /* saiu do alcance durante a preparacao */
+      if(Q.T){ this.fereRival(m, Q, t); continue; }
       const ev = { t: 'mdmg', de: m.id, dmg: T.dmg, cost: T.armor ? 42 : 24, parry: !T.aoe, aoe: !!T.aoe, interrupt: !!T.interrupt, stun: T.stun || 0 };
       if(T.ranged){ const atraso = Math.min(1.5, d / (T.projSpeed || 10)); if(this.tiro) this.tiro(m, Q, atraso); if(this.fere) setTimeout(() => this.fere(Q, ev), atraso * 1000); }
       else if(this.fere) this.fere(Q, ev);
@@ -390,10 +393,19 @@ class Mundo {
     return { ok: true };
   }
   /* [humanos 05/12/2026] Peace / Veil / Trick / Bluff / Forget (aggro do aCis): o mob que mira voce esquece e volta (15 s sem te pegar de novo); f = so o da direcao da mira; tudo = qualquer mob em volta */
-  calma(Jg, r, t, f, tudo){ let n = 0; for(const m of this.mobs.values()){ if(m.morto || Math.hypot(m.x - Jg.x, m.z - Jg.z) > r) continue; if(!tudo && m.alvo !== Jg.id && !(m.foco && m.foco.id === Jg.id)) continue;
+  calma(Jg, r, t, f, tudo, lst){ let n = 0; for(const m of this.mobs.values()){ if(m.morto || Math.hypot(m.x - Jg.x, m.z - Jg.z) > r) continue; if(!tudo && m.alvo !== Jg.id && !(m.foco && m.foco.id === Jg.id)) continue;
       if(f !== null && f !== undefined){ let da = Math.abs(Math.atan2(m.x - Jg.x, m.z - Jg.z) - f); if(da > Math.PI) da = 2 * Math.PI - da; if(da > .7 && Math.hypot(m.x - Jg.x, m.z - Jg.z) > 2.5) continue; }
-      if(/^chefe|^mini_boss/.test(m.tipo) || m.T.isMiniBoss) continue; m.paz = m.paz || {}; m.paz[Jg.id] = t + 15; m.foco = null; m.alvo = 0; m.engaj = false; m.volta = true; m.vt = 0; m.st = 0; if(m.dano) m.dano.delete(Jg.id); n++; if(f !== null && f !== undefined) break; }
+      if(/^chefe|^mini_boss/.test(m.tipo) || m.T.isMiniBoss) continue; m.paz = m.paz || {}; m.paz[Jg.id] = t + 15; m.foco = null; m.alvo = 0; m.engaj = false; m.volta = true; m.vt = 0; m.st = 0; if(m.dano) m.dano.delete(Jg.id); n++; if(lst) lst.push(m.id); if(f !== null && f !== undefined) break; }
     return n; }
+  /* [24/12/2026] maldicoes no mob: Wind Shackle atrasa o golpe, Silence corta a magia, Confusion / Curse Discord fazem ele bater nos outros */
+  stK(m, st, t){ let k = 1; if(m.bL2) for(const g in m.bL2){ const b = m.bL2[g]; if(b.ate > t && b.st[st] && b.st[st][0] === 'mul') k *= b.st[st][1]; } return k; }
+  temSt(m, st, t){ if(m.bL2) for(const g in m.bL2){ const b = m.bL2[g]; if(b.ate > t && b.st[st]) return b.st[st][1]; } return 0; }
+  rivalDe(m, t){      /* aCis EffectConfusion.onActionTime: a cada 6 s sorteia um alvo em volta; quem apanha revida */
+    if(this.temSt(m, 'confuso', t)){ if(!m.rival || !m.rival.conf || t >= m.rival.ate){ const L = [...this.mobs.values()].filter(x => x !== m && !x.morto && !x.volta && Math.hypot(x.x - m.x, x.z - m.z) <= 15 && Math.abs(x.y - m.y) < 4); m.rival = L.length ? { id: L[Math.random() * L.length | 0].id, ate: t + 6, conf: 1 } : null; } }
+    else if(m.rival && m.rival.conf) m.rival = null;
+    const R = m.rival && t < m.rival.ate && this.mobs.get(m.rival.id); return R && !R.morto ? R : null; }
+  fereRival(m, V, t){ if(!(NATIVO && m.T.l2 && V.T.l2)) return; const A = Object.assign({}, stMob(m)), D = Object.assign({}, stMob(V)); A.pAtk *= this.stK(m, 'pAtk', t); D.pDef *= this.stK(V, 'pDef', t); V.hp = Math.max(1, V.hp - SL2.fisico(A, D).dano);      /* nao mata: o abate continua sendo de jogador */
+    if(!V.engaj && !V.T.golpes && this.temSt(m, 'confuso', t)){ V.volta = false; V.engaj = true; } if(this.temSt(m, 'confuso', t) && !V.T.golpes && !this.temSt(V, 'confuso', t)) V.rival = { id: m.id, ate: t + 6 }; }
   velK(m, t){ if(m.presoAte && t < m.presoAte) return 0; let k = 1; if(m.bL2) for(const g in m.bL2){ const b = m.bL2[g]; if(b.ate > t && b.st.runSpd && b.st.runSpd[0] === 'mul') k *= b.st.runSpd[1]; } return k; }
   taunt(Jg, r, t){ let n = 0; for(const m of this.mobs.values()){ if(m.morto || Math.hypot(m.x - Jg.x, m.z - Jg.z) > r) continue; m.foco = { id: Jg.id, ate: t + FOCO_S }; m.alvo = Jg.id; if(!m.engaj) this.engaja(m, false); n++; } return n; }
   /* quem mais bateu leva o abate */
@@ -493,7 +505,7 @@ class Mundos {
   dorme(Jg, id, s, t){ for(const W of this.subs) if(W.mobs.has(id)) return W.dorme(Jg, id, s, t); return null; }      /* [elemental] */
   controla(Jg, id, k, s, t, so){ for(const W of this.subs) if(W.mobs.has(id)) return W.controla(Jg, id, k, s, t, so); return null; }      /* [05/12/2026] */
   taunt(Jg, r, t){ let n = 0; for(const W of this.subs) n += W.taunt(Jg, r, t); return n; }
-  calma(Jg, r, t, f, tudo){ let n = 0; for(const W of this.subs) n += W.calma(Jg, r, t, f, tudo); return n; }      /* [humanos 05/12/2026] */
+  calma(Jg, r, t, f, tudo, lst){ let n = 0; for(const W of this.subs) n += W.calma(Jg, r, t, f, tudo, lst); return n; }      /* [humanos 05/12/2026] */
   dono(m){ return this.subs[0].dono(m); }
   sub(mapa){ return this.subs.find(W => W.mapa === mapa) || null; }
   snap(P, aoi){ let o = []; for(const W of this.subs) o = o.concat(W.snap(P, aoi)); return o; }

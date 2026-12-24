@@ -53,7 +53,8 @@
         [14, 21]
       ],
       "reuse": 6000.0,
-      "hitTime": 4000.0
+      "hitTime": 4000.0,
+      "el": 1
     },
     "niveis": {
       "sweep": {
@@ -578,7 +579,8 @@
           [7, 9],
           [14, 11],
           [14, 13]
-        ]
+        ],
+        "el": 3
       },
       "unlock": 7,
       "niveis": [
@@ -737,7 +739,8 @@
         "niveis": [
           [14, 18],
           [14, 21]
-        ]
+        ],
+        "el": 6
       },
       "unlock": 14,
       "niveis": [
@@ -830,7 +833,7 @@
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "O espirito do vento ataca e reduz a velocidade de ataque do alvo. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "O espirito do vento ataca e reduz a velocidade de ataque do alvo.",
       "fxl2": {
         "ca": [
           "m_u009_a"

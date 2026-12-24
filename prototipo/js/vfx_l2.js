@@ -74,6 +74,37 @@
       for(i = 0; i < n(12); i++){ var g = r(0, 6.283), R = r(.1, .8); solta([p[0] + Math.cos(g) * R, y + r(.3, 1.8), p[2] + Math.sin(g) * R], [r(-.15, .15), r(-.35, -.1), r(-.15, .15)], r(.8, 1.4), r(.08, .15), [.8, .92, 1], 0, .4, 0, 0, r(.1, .8)); }
       geada(p[0], p[2], 1.15, 3); acende(p[0], p[1] + .3, p[2], GELO, 6, .4); }
   };
+  /* [24/12/2026] buffs e maldicoes: a cor e a do proprio efeito do L2; at = quando o golpe principal do nativo aparece */
+  function escuro(c, k){ return [c[0] * k, c[1] * k, c[2] * k]; }
+  function depois(at, f){ if(!at) return f(); var k = 0; vivos.push(function(dt){ k += dt; if(k < at) return false; f(); return true; }); }
+  function vivo(c){ return [c[0] * c[0] * .7, c[1] * c[1] * .7, c[2] * c[2] * .7]; }      /* faisca pequena na cor, sem virar bolinha branca */
+  function bencao(p, cor, at, qt){      /* luz que sobe do chao em volta da pessoa */
+    var y = o.chao(p[0], p[2]), i; qt = qt || 14;
+    for(i = 0; i < n(qt); i++){ var a = r(0, 6.283), R = r(.45, .8); solta([p[0] + Math.cos(a) * R, y + r(0, .5), p[2] + Math.sin(a) * R], [-Math.sin(a) * .5, r(1, 2.1), Math.cos(a) * .5], r(.8, 1.3), r(.07, .15), vivo(cor), i % 3 ? 0 : 1, .3, .5, 0, at + r(0, .5)); }
+    for(i = 0; i < n(qt * .4); i++){ var b2 = r(0, 6.283), R2 = r(.4, .7); solta([p[0] + Math.cos(b2) * R2, y + r(0, .3), p[2] + Math.sin(b2) * R2], [0, r(2.2, 3.4), 0], r(.45, .7), r(.24, .4), cor, 1, .3, 1, 0, at + r(0, .3)); }
+    solta([p[0], y + 1, p[2]], [0, .4, 0], .5, 1.4, escuro(vivo(cor), .4), 0, 1.5, 0, 0, at); depois(at, function(){ acende(p[0], y + 1.2, p[2], cor, 3.5, .45); }); }
+  function maldicao(p, cor, at){      /* nevoa que fecha em volta do alvo e brilho que escorre para baixo */
+    var y = o.chao(p[0], p[2]), i;
+    for(i = 0; i < n(10); i++){ var a = r(0, 6.283), l = r(.8, 1.3); solta([p[0] + Math.cos(a) * 1.2, y + r(.3, 1.6), p[2] + Math.sin(a) * 1.2], [-Math.cos(a) * .9 - Math.sin(a) * 1.1, r(-.25, .15), -Math.sin(a) * .9 + Math.cos(a) * 1.1], l, r(.7, 1.1), escuro(cor, .55), 3, .8, .5, 0, at + r(0, .3)); }
+    for(i = 0; i < n(12); i++){ var b2 = r(0, 6.283), R = r(.3, .7); solta([p[0] + Math.cos(b2) * R, y + r(1.4, 2.1), p[2] + Math.sin(b2) * R], [Math.sin(b2) * .3, r(-1.5, -.6), -Math.cos(b2) * .3], r(.7, 1.1), r(.08, .17), vivo(cor), i % 3 ? 0 : 1, .3, .3, 0, at + r(0, .5)); }
+    solta([p[0], y + 1.1, p[2]], [0, 0, 0], .3, 1.5, escuro(vivo(cor), .8), 0, .3, 0, 0, at); depois(at, function(){ acende(p[0], y + 1, p[2], cor, 3.5, .4); }); }
+  function estouro(p, cor, at, qt){ var y = o.chao(p[0], p[2]); for(var i = 0; i < n(qt); i++){ var e = esfera(r(2.4, 5)); solta([p[0], y + 1, p[2]], [e[0], Math.abs(e[1]) * .6 + .3, e[2]], r(.35, .6), r(.2, .38), cor, 1, .3, 3, 2, at); } depois(at, function(){ acende(p[0], y + 1.2, p[2], cor, 4, .35); }); }
+  var AZUL = [.3, .55, 1], ROXO = [.78, .4, .82], BRASA = [1, .42, .2], OURO = [1, .76, .38], ANIL = [.26, .36, 1], CLARO = [.72, .8, 1];
+  [['m_u004_a', AZUL], ['m_u007_a', ROXO], ['m_u008_a', BRASA], ['m_u009_a', VENTO], ['m_u010_a', VENTO], ['m_u016_a', CLARO], ['m_u018_a', ANIL], ['m_u021_a', BRASA], ['m_u030_a', OURO], ['m_u036_a', ANIL], ['m_u044_a', OURO]].forEach(function(q){ TEMAS[q[0]] = function(p){ junta(p, q[1], 16, .7); }; });
+  TEMAS.m_u004_b = function(p){ bencao(p, AZUL, 0); };
+  TEMAS.m_u007_b = function(p){ maldicao(p, ROXO, .1); };
+  TEMAS.m_u008_b = function(p){ bencao(p, BRASA, .4); estouro(p, BRASA, 1.35, 12); };
+  TEMAS.m_u009_c = function(p){ maldicao(p, VENTO, 0); };
+  TEMAS.m_u010_c = function(p){ var y = o.chao(p[0], p[2]); bencao(p, VENTO, .4, 8); for(var i = 0; i < n(26); i++){ var a = i * .8, l = r(.6, .9), v = r(2.4, 3.6); solta([p[0] + Math.cos(a) * .75, y + i / n(26) * 1.7, p[2] + Math.sin(a) * .75], [-Math.sin(a) * v, r(.5, 1.1), Math.cos(a) * v], l, r(.22, .36), [.4, .6, .85], 1, .4, 2.6, 0, .4 + i * .02); } };
+  TEMAS.m_u016_b = function(p){ bencao(p, CLARO, .7); };
+  TEMAS.m_u018_b = function(p){ maldicao(p, ANIL, .5); };
+  TEMAS.m_u021_b = function(p){ estouro(p, BRASA, 0, 16); };
+  TEMAS.m_u030_b = function(p){ bencao(p, OURO, .4); };
+  TEMAS.m_u036_b = function(p){ bencao(p, ANIL, .2, 18); };
+  TEMAS.m_u044_b = function(p){ bencao(p, OURO, .9, 10); estouro(p, OURO, 2, 10); };
+  TEMAS.s_u009_a = function(p){ bencao(p, OURO, 1.4, 10); };
+  TEMAS.s_u012_a = function(p){ bencao(p, [1, .3, .24], 1.4, 10); };
+  TEMAS.s_u017_b = function(p){ estouro(p, CLARO, 0, 14); bencao(p, CLARO, .1, 8); };
   V.temas = TEMAS; V.solta = solta;
   V.toca = function(nome, q, ef){ if(!o || !TEMAS[nome]) return; try { TEMAS[nome](ef.origem(), ef); } catch(e){ if(!V._av){ V._av = 1; console.warn('VfxL2', nome, e); } } };
 

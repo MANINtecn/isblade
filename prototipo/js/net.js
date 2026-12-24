@@ -947,6 +947,7 @@ export const Net = (function(){
     if(an){ if(an.skill){ var sk = ctx.skills(), i = -1; for(var j = 0; j < sk.length; j++) if(sk[j].name === an.skill.name){ i = j; break; } if(i >= 0){ o.k = 's'; o.i = i; if(typeof an.mc === 'number') o.mc = an.mc; } } else if(an.id && BASICOS[an.id]) o.k = 'b'; }
     send(o); };
   N.mfx = function(id, o){ if(N.on) send({ t: 'mfx', id: id, k: o.k, x: Math.round((o.x || 0) * 100) / 100, z: Math.round((o.z || 0) * 100) / 100, s: o.s || 0, so: o.so || undefined }); };
+  N.refleteMob = function(de){ if(N.on) send({ t: 'mrefl', de: de }); };      /* [24/12/2026] o golpe do mob entrou com Reflect ligado */
   N.fenix = function(){ if(N.on) send({ t: 'fenix' }); };      /* [05/12/2026] Soul of the Phoenix gasto na morte por mob */      /* [puxao] efeito de skill num mob do servidor */      /* [mobs-servidor] dano num mob do servidor */
   N.mconv = function(n, txt){ if(N.on) send({ t: 'mconv', n: n, m: String(txt || '').slice(0, 160) }); };      /* [moradores] conversa */
   N.classe = function(c){ if(N.on) send({ t: 'classe', c: String(c || '') }); };      /* [classes-l2] escolha da classe no Nv 20 */

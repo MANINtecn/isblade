@@ -53,7 +53,8 @@
         [14, 21]
       ],
       "reuse": 6000.0,
-      "hitTime": 4000.0
+      "hitTime": 4000.0,
+      "el": 1
     },
     "niveis": {
       "sweep": {
@@ -503,7 +504,8 @@
           [14, 13],
           [20, 14],
           [20, 16]
-        ]
+        ],
+        "el": 3
       },
       "unlock": 7,
       "niveis": [
@@ -1028,12 +1030,21 @@
             3.0
           ]
         },
-        "um": true
+        "um": true,
+        "fx": "m_u007_b"
       },
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "Maldicao instantanea que reduz o P. Atk do alvo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Maldicao instantanea que reduz o P. Atk do alvo.",
+      "fxl2": {
+        "ca": [
+          "m_u007_a"
+        ],
+        "ta": [
+          "m_u007_b"
+        ]
+      }
     },
     {
       "name": "Wind Shackle",
@@ -1177,7 +1188,7 @@
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "O espirito do vento ataca e reduz a velocidade de ataque do alvo. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "O espirito do vento ataca e reduz a velocidade de ataque do alvo.",
       "fxl2": {
         "ca": [
           "m_u009_a"
@@ -1278,7 +1289,7 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Diminui por um tempo a chance de a magia ser interrompida por dano. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "Diminui por um tempo a chance de a magia ser interrompida por dano.",
       "fxl2": {
         "ca": [
           "su_empower_ca"
@@ -1453,7 +1464,8 @@
           [30, 38],
           [35, 42],
           [35, 44]
-        ]
+        ],
+        "el": 3
       },
       "unlock": 20,
       "niveis": [
@@ -1519,7 +1531,8 @@
           [20, 13],
           [25, 16],
           [30, 19]
-        ]
+        ],
+        "el": 2
       },
       "unlock": 20,
       "niveis": [
@@ -1885,39 +1898,51 @@
           [
             25,
             {
-              "marca": [
-                "set",
-                1
+              "waterRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_water"
+              ],
+              "ordem": [
+                "set",
+                1.0
               ]
             }
           ],
           [
             40,
             {
-              "marca": [
-                "set",
-                1
+              "waterRes": [
+                "mul",
+                0.77
               ],
               "grupo": [
                 "set",
                 "armor_water"
+              ],
+              "ordem": [
+                "set",
+                2.0
               ]
             }
           ],
           [
             44,
             {
-              "marca": [
-                "set",
-                1
+              "waterRes": [
+                "mul",
+                0.7
               ],
               "grupo": [
                 "set",
                 "armor_water"
+              ],
+              "ordem": [
+                "set",
+                3.0
               ]
             }
           ]
@@ -1933,20 +1958,33 @@
         "atk": 0,
         "def": 0,
         "st": {
-          "marca": [
-            "set",
-            1
+          "waterRes": [
+            "mul",
+            0.7
           ],
           "grupo": [
             "set",
             "armor_water"
+          ],
+          "ordem": [
+            "set",
+            3.0
           ]
-        }
+        },
+        "fx": "m_u004_b"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Aumenta por um tempo a resistencia a ataques de agua. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Aumenta por um tempo a resistencia a ataques de agua.",
+      "fxl2": {
+        "ca": [
+          "m_u004_a"
+        ],
+        "ta": [
+          "m_u004_b"
+        ]
+      }
     },
     {
       "name": "Solar Spark",
@@ -1973,7 +2011,8 @@
           [25, 39],
           [30, 47],
           [35, 55]
-        ]
+        ],
+        "el": 5
       },
       "unlock": 25,
       "niveis": [
@@ -2053,12 +2092,21 @@
               ]
             }
           ]
-        ]
+        ],
+        "fx": "m_u016_b"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Aumenta por um tempo o M. Atk do servo. Aqui: o aliado da mira (ate 12 m) ou voce."
+      "desc": "Aumenta por um tempo o M. Atk do servo. Aqui: o aliado da mira (ate 12 m) ou voce.",
+      "fxl2": {
+        "ca": [
+          "m_u016_a"
+        ],
+        "ta": [
+          "m_u016_b"
+        ]
+      }
     },
     {
       "name": "Surrender To Earth",
@@ -2102,195 +2150,315 @@
           [
             35,
             {
-              "marca": [
-                "set",
-                1
+              "earthRes": [
+                "mul",
+                1.4286
+              ],
+              "windRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_earth"
+              ],
+              "ordem": [
+                "set",
+                3.0
               ]
             }
           ],
           [
             40,
             {
-              "marca": [
-                "set",
-                1
+              "earthRes": [
+                "mul",
+                1.4286
+              ],
+              "windRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_earth"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ],
           [
             44,
             {
-              "marca": [
-                "set",
-                1
+              "earthRes": [
+                "mul",
+                1.4286
+              ],
+              "windRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_earth"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ],
           [
             48,
             {
-              "marca": [
-                "set",
-                1
+              "earthRes": [
+                "mul",
+                1.4286
+              ],
+              "windRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_earth"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ],
           [
             52,
             {
-              "marca": [
-                "set",
-                1
+              "earthRes": [
+                "mul",
+                1.4286
+              ],
+              "windRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_earth"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ],
           [
             56,
             {
-              "marca": [
-                "set",
-                1
+              "earthRes": [
+                "mul",
+                1.4286
+              ],
+              "windRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_earth"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ],
           [
             58,
             {
-              "marca": [
-                "set",
-                1
+              "earthRes": [
+                "mul",
+                1.4286
+              ],
+              "windRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_earth"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ],
           [
             60,
             {
-              "marca": [
-                "set",
-                1
+              "earthRes": [
+                "mul",
+                1.4286
+              ],
+              "windRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_earth"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ],
           [
             62,
             {
-              "marca": [
-                "set",
-                1
+              "earthRes": [
+                "mul",
+                1.4286
+              ],
+              "windRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_earth"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ],
           [
             64,
             {
-              "marca": [
-                "set",
-                1
+              "earthRes": [
+                "mul",
+                1.4286
+              ],
+              "windRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_earth"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ],
           [
             66,
             {
-              "marca": [
-                "set",
-                1
+              "earthRes": [
+                "mul",
+                1.4286
+              ],
+              "windRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_earth"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ],
           [
             68,
             {
-              "marca": [
-                "set",
-                1
+              "earthRes": [
+                "mul",
+                1.4286
+              ],
+              "windRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_earth"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ],
           [
             70,
             {
-              "marca": [
-                "set",
-                1
+              "earthRes": [
+                "mul",
+                1.4286
+              ],
+              "windRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_earth"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ],
           [
             72,
             {
-              "marca": [
-                "set",
-                1
+              "earthRes": [
+                "mul",
+                1.4286
+              ],
+              "windRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_earth"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ],
           [
             74,
             {
-              "marca": [
-                "set",
-                1
+              "earthRes": [
+                "mul",
+                1.4286
+              ],
+              "windRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_earth"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ]
@@ -2303,21 +2471,38 @@
         "raio": 27.0,
         "dur": 15,
         "st": {
-          "marca": [
-            "set",
-            1
+          "earthRes": [
+            "mul",
+            1.4286
+          ],
+          "windRes": [
+            "mul",
+            0.85
           ],
           "grupo": [
             "set",
             "armor_earth"
+          ],
+          "ordem": [
+            "set",
+            4.0
           ]
         },
-        "um": true
+        "um": true,
+        "fx": "m_u018_b"
       },
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "Diminui na hora a resistencia do inimigo a terra e aumenta a resistencia dele a vento. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Diminui na hora a resistencia do inimigo a terra e aumenta a resistencia dele a vento.",
+      "fxl2": {
+        "ca": [
+          "m_u018_a"
+        ],
+        "ta": [
+          "m_u018_b"
+        ]
+      }
     },
     {
       "name": "Mana Regeneration",
@@ -2446,7 +2631,7 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Aumenta por um tempo a recuperacao de MP. Gasta 7 Spirit Ore. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "Aumenta por um tempo a recuperacao de MP. Gasta 7 Spirit Ore. Aqui: nao gasta Spirit Ore.",
       "fxl2": {
         "ca": [
           "wh_heal_ca"
@@ -2497,182 +2682,294 @@
           [
             40,
             {
-              "marca": [
-                "set",
-                1
+              "waterRes": [
+                "mul",
+                1.4286
+              ],
+              "fireRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_water"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ],
           [
             44,
             {
-              "marca": [
-                "set",
-                1
+              "waterRes": [
+                "mul",
+                1.4286
+              ],
+              "fireRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_water"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ],
           [
             48,
             {
-              "marca": [
-                "set",
-                1
+              "waterRes": [
+                "mul",
+                1.4286
+              ],
+              "fireRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_water"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ],
           [
             52,
             {
-              "marca": [
-                "set",
-                1
+              "waterRes": [
+                "mul",
+                1.4286
+              ],
+              "fireRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_water"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ],
           [
             56,
             {
-              "marca": [
-                "set",
-                1
+              "waterRes": [
+                "mul",
+                1.4286
+              ],
+              "fireRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_water"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ],
           [
             58,
             {
-              "marca": [
-                "set",
-                1
+              "waterRes": [
+                "mul",
+                1.4286
+              ],
+              "fireRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_water"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ],
           [
             60,
             {
-              "marca": [
-                "set",
-                1
+              "waterRes": [
+                "mul",
+                1.4286
+              ],
+              "fireRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_water"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ],
           [
             62,
             {
-              "marca": [
-                "set",
-                1
+              "waterRes": [
+                "mul",
+                1.4286
+              ],
+              "fireRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_water"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ],
           [
             64,
             {
-              "marca": [
-                "set",
-                1
+              "waterRes": [
+                "mul",
+                1.4286
+              ],
+              "fireRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_water"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ],
           [
             66,
             {
-              "marca": [
-                "set",
-                1
+              "waterRes": [
+                "mul",
+                1.4286
+              ],
+              "fireRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_water"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ],
           [
             68,
             {
-              "marca": [
-                "set",
-                1
+              "waterRes": [
+                "mul",
+                1.4286
+              ],
+              "fireRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_water"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ],
           [
             70,
             {
-              "marca": [
-                "set",
-                1
+              "waterRes": [
+                "mul",
+                1.4286
+              ],
+              "fireRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_water"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ],
           [
             72,
             {
-              "marca": [
-                "set",
-                1
+              "waterRes": [
+                "mul",
+                1.4286
+              ],
+              "fireRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_water"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ],
           [
             74,
             {
-              "marca": [
-                "set",
-                1
+              "waterRes": [
+                "mul",
+                1.4286
+              ],
+              "fireRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_water"
+              ],
+              "ordem": [
+                "set",
+                4.0
               ]
             }
           ]
@@ -2685,21 +2982,38 @@
         "raio": 27.0,
         "dur": 15,
         "st": {
-          "marca": [
-            "set",
-            1
+          "waterRes": [
+            "mul",
+            1.4286
+          ],
+          "fireRes": [
+            "mul",
+            0.85
           ],
           "grupo": [
             "set",
             "armor_water"
+          ],
+          "ordem": [
+            "set",
+            4.0
           ]
         },
-        "um": true
+        "um": true,
+        "fx": "m_u018_b"
       },
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "Diminui na hora a resistencia do inimigo a agua e aumenta a resistencia dele a fogo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Diminui na hora a resistencia do inimigo a agua e aumenta a resistencia dele a fogo.",
+      "fxl2": {
+        "ca": [
+          "m_u018_a"
+        ],
+        "ta": [
+          "m_u018_b"
+        ]
+      }
     },
     {
       "name": "Curse Fear",
@@ -2744,7 +3058,7 @@
         "speed": 120,
         "width": 1.1,
         "pierce": false,
-        "visual": "sono",
+        "visual": "l2:|m_u007_b|",
         "escala": 1.1
       },
       "cc": {
@@ -2754,7 +3068,15 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
-      "desc": "Assusta um monstro e faz ele fugir. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Assusta um monstro e faz ele fugir.",
+      "fxl2": {
+        "ca": [
+          "m_u007_a"
+        ],
+        "ta": [
+          "m_u007_b"
+        ]
+      }
     },
     {
       "name": "Aura Flare",
@@ -2912,7 +3234,8 @@
           [72, 105],
           [74, 107],
           [74, 108]
-        ]
+        ],
+        "el": 3
       },
       "unlock": 40,
       "niveis": [
@@ -3009,7 +3332,8 @@
           [70, 61],
           [72, 63],
           [74, 65]
-        ]
+        ],
+        "el": 3
       },
       "unlock": 40,
       "niveis": [
@@ -3159,12 +3483,21 @@
             "set",
             3.0
           ]
-        }
+        },
+        "fx": "m_u008_b"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Por um tempo devolve ao inimigo o dano recebido (menos o de skills e de ataques a distancia). Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Por um tempo devolve ao inimigo o dano recebido (menos o de skills e de ataques a distancia).",
+      "fxl2": {
+        "ca": [
+          "m_u008_a"
+        ],
+        "ta": [
+          "m_u008_b"
+        ]
+      }
     },
     {
       "name": "Solar Flare",
@@ -3202,7 +3535,8 @@
           [70, 127],
           [72, 131],
           [74, 135]
-        ]
+        ],
+        "el": 5
       },
       "unlock": 40,
       "niveis": [
@@ -3388,7 +3722,8 @@
           [52, 940],
           [64, 1080],
           [74, 1180]
-        ]
+        ],
+        "el": 3
       },
       "unlock": 44,
       "niveis": [
@@ -3485,7 +3820,8 @@
           [70, 51],
           [72, 53],
           [74, 54]
-        ]
+        ],
+        "el": 3
       },
       "unlock": 44,
       "niveis": [
@@ -3753,7 +4089,8 @@
           [72, 74],
           [74, 75],
           [74, 76]
-        ]
+        ],
+        "el": 3
       },
       "unlock": 52,
       "niveis": [
@@ -3834,7 +4171,8 @@
           [70, 51],
           [72, 53],
           [74, 54]
-        ]
+        ],
+        "el": 3
       },
       "unlock": 58,
       "niveis": [
@@ -4037,7 +4375,8 @@
         "minLvl": 70,
         "niveis": [
           [70, 350]
-        ]
+        ],
+        "el": 3
       },
       "unlock": 70,
       "niveis": [
@@ -4146,7 +4485,8 @@
         "minLvl": 76,
         "niveis": [
           [76, 139]
-        ]
+        ],
+        "el": 5
       },
       "unlock": 76,
       "niveis": [
@@ -4255,7 +4595,8 @@
         "minLvl": 77,
         "niveis": [
           [77, 140]
-        ]
+        ],
+        "el": 3
       },
       "unlock": 77,
       "niveis": [
@@ -4377,7 +4718,8 @@
         "minLvl": 80,
         "niveis": [
           [80, 500]
-        ]
+        ],
+        "el": 3
       },
       "unlock": 80,
       "pronta": false,

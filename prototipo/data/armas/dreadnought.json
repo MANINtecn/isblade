@@ -2688,7 +2688,8 @@
         "armas": [
           "POLE"
         ],
-        "hpCusto": 340
+        "hpCusto": 340,
+        "el": 4
       },
       "unlock": 78,
       "niveis": [

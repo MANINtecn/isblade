@@ -313,7 +313,8 @@
           [36, 38],
           [36, 39],
           [36, 40]
-        ]
+        ],
+        "el": 6
       },
       "unlock": 20,
       "niveis": [
@@ -747,7 +748,7 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Aumenta a defesa contra ataques de arco. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "Aumenta a defesa contra ataques de arco.",
       "fxl2": {
         "ca": [
           "mo_war_cry_ca"

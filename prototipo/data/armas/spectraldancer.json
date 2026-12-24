@@ -555,7 +555,8 @@
           [72, 105],
           [74, 107],
           [74, 108]
-        ]
+        ],
+        "el": 6
       },
       "unlock": 15,
       "niveis": [
@@ -813,7 +814,7 @@
       "dmg": 0,
       "dur": 0.28,
       "range": 18.0,
-      "half": 0.3,
+      "half": 0.6,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -850,12 +851,36 @@
         ]
       },
       "unlock": 24,
-      "pronta": false,
-      "motivo": "CONFUSION",
       "fx": "conjura",
-      "cores": "aura",
+      "cores": "sombra",
       "som": "au_mag",
-      "desc": "Deixa o inimigo confuso e faz ele trocar o alvo do ataque. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Deixa o inimigo confuso e faz ele trocar o alvo do ataque. Aqui: o mob passa a bater nos outros em volta por 30 s; jogador fica 2 s sem controle.",
+      "suporte": {
+        "tipo": "debuff",
+        "nome": "Confusion",
+        "raio": 18.0,
+        "dur": 30,
+        "st": {
+          "confuso": [
+            "set",
+            1
+          ]
+        },
+        "um": true,
+        "cc": {
+          "e": "stun",
+          "t": 2
+        },
+        "fx": "m_u018_b"
+      },
+      "fxl2": {
+        "ca": [
+          "m_u018_a"
+        ],
+        "ta": [
+          "m_u018_b"
+        ]
+      }
     },
     {
       "name": "Aggression",
@@ -1004,7 +1029,7 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Aumenta a defesa contra ataques de arco. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "Aumenta a defesa contra ataques de arco.",
       "fxl2": {
         "ca": [
           "mo_war_cry_ca"
@@ -1514,12 +1539,21 @@
             3.0
           ]
         },
-        "um": true
+        "um": true,
+        "fx": "m_u018_b"
       },
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "Reduz na hora o P. Atk do inimigo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Reduz na hora o P. Atk do inimigo.",
+      "fxl2": {
+        "ca": [
+          "m_u018_a"
+        ],
+        "ta": [
+          "m_u018_b"
+        ]
+      }
     },
     {
       "name": "Freezing Strike",
@@ -1567,7 +1601,8 @@
           [70, 61],
           [72, 63],
           [74, 65]
-        ]
+        ],
+        "el": 3
       },
       "unlock": 36,
       "niveis": [
@@ -1935,12 +1970,21 @@
             3.0
           ]
         },
-        "um": true
+        "um": true,
+        "fx": "m_u018_b"
       },
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "Diminui na hora a P. Def do inimigo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Diminui na hora a P. Def do inimigo.",
+      "fxl2": {
+        "ca": [
+          "m_u018_a"
+        ],
+        "ta": [
+          "m_u018_b"
+        ]
+      }
     },
     {
       "name": "Dance of Fire",
@@ -2070,7 +2114,8 @@
               ]
             }
           ]
-        ]
+        ],
+        "el": 4
       },
       "unlock": 43,
       "suporte": {
@@ -2725,13 +2770,17 @@
           [
             62,
             {
-              "marca": [
-                "set",
-                1
+              "earthRes": [
+                "mul",
+                0.7
               ],
               "grupo": [
                 "set",
                 "dance_of_earth_guard"
+              ],
+              "ordem": [
+                "set",
+                1.0
               ]
             }
           ]
@@ -2747,20 +2796,30 @@
         "atk": 0,
         "def": 0,
         "st": {
-          "marca": [
-            "set",
-            1
+          "earthRes": [
+            "mul",
+            0.7
           ],
           "grupo": [
             "set",
             "dance_of_earth_guard"
+          ],
+          "ordem": [
+            "set",
+            1.0
           ]
-        }
+        },
+        "fx": "s_u012_a"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Dance of Earth Guard"
+      "desc": "Dance of Earth Guard",
+      "fxl2": {
+        "ta": [
+          "s_u012_a"
+        ]
+      }
     },
     {
       "name": "Dance of Protection",
@@ -2824,12 +2883,18 @@
             "set",
             "dance_of_protection"
           ]
-        }
+        },
+        "fx": "s_u012_a"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Dance of Protection"
+      "desc": "Dance of Protection",
+      "fxl2": {
+        "ta": [
+          "s_u012_a"
+        ]
+      }
     },
     {
       "name": "Dance of Aqua Guard",
@@ -2863,13 +2928,17 @@
           [
             70,
             {
-              "marca": [
-                "set",
-                1
+              "waterRes": [
+                "mul",
+                0.7
               ],
               "grupo": [
                 "set",
                 "dance_of_aqua_guard"
+              ],
+              "ordem": [
+                "set",
+                1.0
               ]
             }
           ]
@@ -2885,20 +2954,30 @@
         "atk": 0,
         "def": 0,
         "st": {
-          "marca": [
-            "set",
-            1
+          "waterRes": [
+            "mul",
+            0.7
           ],
           "grupo": [
             "set",
             "dance_of_aqua_guard"
+          ],
+          "ordem": [
+            "set",
+            1.0
           ]
-        }
+        },
+        "fx": "s_u012_a"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Dance of Aqua Guard"
+      "desc": "Dance of Aqua Guard",
+      "fxl2": {
+        "ta": [
+          "s_u012_a"
+        ]
+      }
     },
     {
       "name": "Dance of the Vampire",
@@ -2970,12 +3049,18 @@
             "set",
             1.0
           ]
-        }
+        },
+        "fx": "s_u012_a"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Dance of the Vampire"
+      "desc": "Dance of the Vampire",
+      "fxl2": {
+        "ta": [
+          "s_u012_a"
+        ]
+      }
     },
     {
       "name": "Dance of Shadows",
@@ -3080,7 +3165,8 @@
         ],
         "armas": [
           "DUAL"
-        ]
+        ],
+        "el": 4
       },
       "unlock": 77,
       "sono": 2,

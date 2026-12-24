@@ -53,7 +53,8 @@
         [14, 21]
       ],
       "reuse": 6000.0,
-      "hitTime": 4000
+      "hitTime": 4000,
+      "el": 1
     },
     "niveis": {
       "sweep": {
@@ -592,7 +593,8 @@
           [14, 13],
           [20, 14],
           [20, 16]
-        ]
+        ],
+        "el": 3
       },
       "unlock": 7,
       "niveis": [
@@ -757,7 +759,8 @@
           [20, 26],
           [25, 29],
           [25, 32]
-        ]
+        ],
+        "el": 6
       },
       "unlock": 14,
       "niveis": [
@@ -1172,12 +1175,21 @@
             3.0
           ]
         },
-        "um": true
+        "um": true,
+        "fx": "m_u007_b"
       },
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "Maldicao instantanea que reduz o P. Atk do alvo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Maldicao instantanea que reduz o P. Atk do alvo.",
+      "fxl2": {
+        "ca": [
+          "m_u007_a"
+        ],
+        "ta": [
+          "m_u007_b"
+        ]
+      }
     },
     {
       "name": "Concentration",
@@ -1270,7 +1282,7 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Diminui por um tempo a chance de a magia ser interrompida por dano. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "Diminui por um tempo a chance de a magia ser interrompida por dano.",
       "fxl2": {
         "ca": [
           "su_empower_ca"
@@ -1491,7 +1503,8 @@
           [20, 13],
           [25, 16],
           [30, 19]
-        ]
+        ],
+        "el": 2
       },
       "unlock": 20,
       "niveis": [
@@ -1557,7 +1570,8 @@
           [30, 38],
           [35, 42],
           [35, 44]
-        ]
+        ],
+        "el": 2
       },
       "unlock": 20,
       "niveis": [
@@ -1823,39 +1837,63 @@
           [
             25,
             {
-              "marca": [
-                "set",
-                1
+              "fireRes": [
+                "mul",
+                1.4286
+              ],
+              "waterRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_fire"
+              ],
+              "ordem": [
+                "set",
+                3.0
               ]
             }
           ],
           [
             30,
             {
-              "marca": [
-                "set",
-                1
+              "fireRes": [
+                "mul",
+                1.4286
+              ],
+              "waterRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_fire"
+              ],
+              "ordem": [
+                "set",
+                3.0
               ]
             }
           ],
           [
             35,
             {
-              "marca": [
-                "set",
-                1
+              "fireRes": [
+                "mul",
+                1.4286
+              ],
+              "waterRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_fire"
+              ],
+              "ordem": [
+                "set",
+                3.0
               ]
             }
           ]
@@ -1868,21 +1906,38 @@
         "raio": 22.5,
         "dur": 15,
         "st": {
-          "marca": [
-            "set",
-            1
+          "fireRes": [
+            "mul",
+            1.4286
+          ],
+          "waterRes": [
+            "mul",
+            0.85
           ],
           "grupo": [
             "set",
             "armor_fire"
+          ],
+          "ordem": [
+            "set",
+            3.0
           ]
         },
-        "um": true
+        "um": true,
+        "fx": "m_u018_b"
       },
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "Diminui na hora a resistencia do inimigo a fogo e aumenta a resistencia dele a agua. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Diminui na hora a resistencia do inimigo a fogo e aumenta a resistencia dele a agua.",
+      "fxl2": {
+        "ca": [
+          "m_u018_a"
+        ],
+        "ta": [
+          "m_u018_b"
+        ]
+      }
     },
     {
       "name": "Servitor Recharge",
@@ -2194,12 +2249,21 @@
               ]
             }
           ]
-        ]
+        ],
+        "fx": "m_u016_b"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Aumenta por um tempo a velocidade do servo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Aumenta por um tempo a velocidade do servo.",
+      "fxl2": {
+        "ca": [
+          "m_u016_a"
+        ],
+        "ta": [
+          "m_u016_b"
+        ]
+      }
     },
     {
       "name": "Slow",
@@ -2265,12 +2329,21 @@
             2.0
           ]
         },
-        "um": true
+        "um": true,
+        "fx": "m_u007_b"
       },
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "Reduz na hora a velocidade do inimigo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Reduz na hora a velocidade do inimigo.",
+      "fxl2": {
+        "ca": [
+          "m_u007_a"
+        ],
+        "ta": [
+          "m_u007_b"
+        ]
+      }
     },
     {
       "name": "Curse Chaos",
@@ -2588,12 +2661,21 @@
             3.0
           ]
         },
-        "um": true
+        "um": true,
+        "fx": "m_u007_b"
       },
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "Maldicao instantanea que reduz a precisao do inimigo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Maldicao instantanea que reduz a precisao do inimigo. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "m_u007_a"
+        ],
+        "ta": [
+          "m_u007_b"
+        ]
+      }
     },
     {
       "name": "Silence",
@@ -2833,12 +2915,21 @@
             "silence"
           ]
         },
-        "um": true
+        "um": true,
+        "fx": "m_u018_b"
       },
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "Bloqueia na hora as magias do inimigo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Bloqueia na hora as magias do inimigo.",
+      "fxl2": {
+        "ca": [
+          "m_u018_a"
+        ],
+        "ta": [
+          "m_u018_b"
+        ]
+      }
     },
     {
       "name": "Summon Corrupted Man",
@@ -2897,7 +2988,7 @@
       "dmg": 0,
       "dur": 0.28,
       "range": 18.0,
-      "half": 0.3,
+      "half": 0.6,
       "ifr": 0,
       "intr": 1,
       "hitk": 0.5,
@@ -2929,12 +3020,33 @@
         ]
       },
       "unlock": 40,
-      "pronta": false,
-      "motivo": "CONFUSION",
       "fx": "conjura",
-      "cores": "aura",
+      "cores": "sombra",
       "som": "au_mag",
-      "desc": "Curse Discord"
+      "desc": "Curse Discord",
+      "suporte": {
+        "tipo": "debuff",
+        "nome": "Curse Discord",
+        "raio": 18.0,
+        "dur": 30,
+        "st": {
+          "confuso": [
+            "set",
+            1
+          ]
+        },
+        "um": true,
+        "soMob": true,
+        "fx": "m_u007_b"
+      },
+      "fxl2": {
+        "ca": [
+          "m_u007_a"
+        ],
+        "ta": [
+          "m_u007_b"
+        ]
+      }
     },
     {
       "name": "Curse Fear",
@@ -2979,7 +3091,7 @@
         "speed": 120,
         "width": 1.1,
         "pierce": false,
-        "visual": "sono",
+        "visual": "l2:|m_u007_b|",
         "escala": 1.1
       },
       "cc": {
@@ -2989,7 +3101,15 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
-      "desc": "Assusta um monstro e faz ele fugir. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Assusta um monstro e faz ele fugir.",
+      "fxl2": {
+        "ca": [
+          "m_u007_a"
+        ],
+        "ta": [
+          "m_u007_b"
+        ]
+      }
     },
     {
       "name": "Vampiric Claw",
@@ -3041,7 +3161,8 @@
           [72, 105],
           [74, 107],
           [74, 108]
-        ]
+        ],
+        "el": 6
       },
       "unlock": 40,
       "niveis": [
@@ -3177,7 +3298,8 @@
           [70, 102],
           [72, 105],
           [74, 108]
-        ]
+        ],
+        "el": 6
       },
       "unlock": 44,
       "niveis": [
@@ -3252,12 +3374,21 @@
         "tipo": "calma",
         "um": true,
         "tudo": false,
-        "raio": 12.0
+        "raio": 12.0,
+        "fx": "m_u007_b"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Forget"
+      "desc": "Forget",
+      "fxl2": {
+        "ca": [
+          "m_u007_a"
+        ],
+        "ta": [
+          "m_u007_b"
+        ]
+      }
     },
     {
       "name": "Anchor",
@@ -3301,7 +3432,7 @@
         "speed": 120,
         "width": 1.1,
         "pierce": false,
-        "visual": "sono",
+        "visual": "l2:|m_u007_b|",
         "escala": 1.1
       },
       "sono": 2,
@@ -3312,7 +3443,15 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
-      "desc": "Anchor"
+      "desc": "Anchor",
+      "fxl2": {
+        "ca": [
+          "m_u007_a"
+        ],
+        "ta": [
+          "m_u007_b"
+        ]
+      }
     },
     {
       "name": "Curse Gloom",
@@ -3594,12 +3733,21 @@
             3.0
           ]
         },
-        "um": true
+        "um": true,
+        "fx": "m_u007_b"
       },
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "Curse Gloom"
+      "desc": "Curse Gloom",
+      "fxl2": {
+        "ca": [
+          "m_u007_a"
+        ],
+        "ta": [
+          "m_u007_b"
+        ]
+      }
     },
     {
       "name": "Corpse Burst",
@@ -3717,7 +3865,8 @@
           [72, 105],
           [74, 107],
           [74, 108]
-        ]
+        ],
+        "el": 6
       },
       "unlock": 52,
       "niveis": [
@@ -4035,12 +4184,21 @@
             1.0
           ]
         },
-        "um": true
+        "um": true,
+        "fx": "m_u007_b"
       },
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "Curse Disease"
+      "desc": "Curse Disease",
+      "fxl2": {
+        "ca": [
+          "m_u007_a"
+        ],
+        "ta": [
+          "m_u007_b"
+        ]
+      }
     },
     {
       "name": "Mass Fear",
@@ -4607,7 +4765,8 @@
         "minLvl": 76,
         "niveis": [
           [76, 111]
-        ]
+        ],
+        "el": 6
       },
       "unlock": 76,
       "niveis": [
@@ -5062,7 +5221,8 @@
         "minLvl": 80,
         "niveis": [
           [80, 500]
-        ]
+        ],
+        "el": 6
       },
       "unlock": 80,
       "pronta": false,

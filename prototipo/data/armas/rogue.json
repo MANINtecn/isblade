@@ -603,12 +603,21 @@
             "set",
             1.0
           ]
-        }
+        },
+        "fx": "s_u017_b"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Ultimate Evasion"
+      "desc": "Ultimate Evasion",
+      "fxl2": {
+        "ca": [
+          "s_u017_a"
+        ],
+        "ta": [
+          "s_u017_b"
+        ]
+      }
     },
     {
       "name": "Rapid Shot",

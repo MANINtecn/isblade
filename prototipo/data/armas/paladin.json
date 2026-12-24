@@ -1176,7 +1176,8 @@
           [36, 38],
           [36, 39],
           [36, 40]
-        ]
+        ],
+        "el": 6
       },
       "unlock": 20,
       "niveis": [
@@ -1337,7 +1338,7 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Aumenta a defesa contra ataques de arco. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "Aumenta a defesa contra ataques de arco.",
       "fxl2": {
         "ca": [
           "mo_war_cry_ca"
@@ -1385,7 +1386,7 @@
       "fx": "conjura",
       "cores": "cura",
       "som": "au_cura",
-      "desc": "Para o proprio sangramento. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "Para o proprio sangramento.",
       "fxl2": {
         "ca": [
           "wh_heal_ca"
@@ -1562,7 +1563,8 @@
           [72, 84],
           [74, 85],
           [74, 87]
-        ]
+        ],
+        "el": 5
       },
       "unlock": 46,
       "niveis": [
@@ -2004,7 +2006,8 @@
           "BLUNT",
           "BIGBLUNT",
           "BIGSWORD"
-        ]
+        ],
+        "el": 5
       },
       "unlock": 55,
       "niveis": [

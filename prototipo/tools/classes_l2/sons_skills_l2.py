@@ -64,6 +64,10 @@ for i in sorted(ids):
         m = x.split('.')[-1].lower(); q.append(m)
         if m: WAV[m] = x.split('.')[0]
     S[str(i)] = q + [voz(c), voz(h), LETRA.get(i, ''), AJUSTE.get(i) or HIT.get(str(i)) or 0] + list(fxde(i)) + ([MARCA[i]] if MARCA.get(i) else [])
+for f in glob.glob(os.path.join(RAIZ, 'data', 'armas', '*.json')):      # [24/12/2026] buffs e maldicoes sem efeito no cliente: o da engine.dll (fx_motor.json), ja ligado na skill
+    for k in json.load(open(f, encoding='utf8')).get('skills', []):
+        q = S.get(str((k.get('l2') or {}).get('id'))); ca = (k.get('fxl2') or {}).get('ca') or []
+        if q and not q[7] and ca and ca[0][:3] in ('m_u', 's_u'): q[7] = ca
 S['2013'][8] = ['it_scroll_of_escape_ta']      # efeito de sair (bSpawnOnTarget, no proprio corpo)
 json.dump({'_nota': 'skillsoundgrp.dat do cliente; gerado por tools/classes_l2/sons_skills_l2.py', 'vozes': VOZ, 'skills': S}, open(os.path.join(RAIZ, 'data', 'sons_skills_l2.json'), 'w', encoding='utf8', newline='\n'), separators=(',', ':'))
 TMP = os.path.join(tempfile.gettempdir(), 'l2sons'); os.makedirs(TMP, exist_ok=True); FF = imageio_ffmpeg.get_ffmpeg_exe()

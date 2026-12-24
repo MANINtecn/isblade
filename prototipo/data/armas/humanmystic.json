@@ -53,7 +53,8 @@
         [14, 21]
       ],
       "reuse": 6000.0,
-      "hitTime": 4000
+      "hitTime": 4000,
+      "el": 1
     },
     "niveis": {
       "sweep": {
@@ -578,7 +579,8 @@
           [7, 9],
           [14, 11],
           [14, 13]
-        ]
+        ],
+        "el": 3
       },
       "unlock": 7,
       "niveis": [
@@ -737,7 +739,8 @@
         "niveis": [
           [14, 18],
           [14, 21]
-        ]
+        ],
+        "el": 6
       },
       "unlock": 14,
       "niveis": [
@@ -824,12 +827,21 @@
             1.0
           ]
         },
-        "um": true
+        "um": true,
+        "fx": "m_u007_b"
       },
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "Maldicao instantanea que reduz o P. Atk do alvo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Maldicao instantanea que reduz o P. Atk do alvo.",
+      "fxl2": {
+        "ca": [
+          "m_u007_a"
+        ],
+        "ta": [
+          "m_u007_b"
+        ]
+      }
     }
   ],
   "passivas": [

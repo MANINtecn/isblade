@@ -1,0 +1,1060 @@
+{
+ "1": {
+  "nome": "Triple Slash",
+  "ca": [
+   "s_u010_b",
+   "s_u010_a"
+  ],
+  "ta": []
+ },
+ "2": {
+  "nome": "Confusion",
+  "ca": [
+   "m_u018_a"
+  ],
+  "ta": [
+   "m_u018_b"
+  ]
+ },
+ "3": {
+  "nome": "Power Strike",
+  "ca": [
+   "s_u002_a"
+  ],
+  "ta": [
+   "p_u004_a"
+  ]
+ },
+ "5": {
+  "nome": "Double Sonic Slash",
+  "ca": [
+   "s_u010_b",
+   "s_u010_a"
+  ],
+  "ta": [
+   "s_u015_b"
+  ]
+ },
+ "6": {
+  "nome": "Sonic Blaster",
+  "ca": [
+   "s_u010_a"
+  ],
+  "ta": [
+   "s_u015_a"
+  ]
+ },
+ "7": {
+  "nome": "Sonic Storm",
+  "ca": [
+   "s_u010_a"
+  ],
+  "ta": [
+   "s_u015_a"
+  ]
+ },
+ "9": {
+  "nome": "Sonic Buster",
+  "ca": [
+   "s_u010_a"
+  ],
+  "ta": [
+   "m_u006_d",
+   "m_u006_e"
+  ]
+ },
+ "10": {
+  "nome": "Summon Storm Cubic",
+  "ca": [
+   "e_u011_a"
+  ],
+  "ta": []
+ },
+ "11": {
+  "nome": "Trick",
+  "ca": [
+   "m_u018_a"
+  ],
+  "ta": [
+   "m_u018_b"
+  ]
+ },
+ "12": {
+  "nome": "Switch",
+  "ca": [
+   "m_u018_a"
+  ],
+  "ta": [
+   "m_u018_b"
+  ]
+ },
+ "15": {
+  "nome": "Charm",
+  "ca": [
+   "m_u018_a"
+  ],
+  "ta": [
+   "m_u018_b"
+  ]
+ },
+ "16": {
+  "nome": "Mortal Blow",
+  "ca": [
+   "s_u001_a"
+  ],
+  "ta": [
+   "s_u001_b"
+  ]
+ },
+ "19": {
+  "nome": "Double Shot",
+  "ca": [
+   "s_u010_a",
+   "s_u003_a"
+  ],
+  "ta": [
+   "s_u003_b"
+  ]
+ },
+ "22": {
+  "nome": "Summon Vampiric Cubic",
+  "ca": [
+   "e_u011_a"
+  ],
+  "ta": []
+ },
+ "24": {
+  "nome": "Burst Shot",
+  "ca": [
+   "s_u003_a"
+  ],
+  "ta": [
+   "s_u003_b"
+  ]
+ },
+ "27": {
+  "nome": "Unlock",
+  "ca": [
+   "m_u004_a"
+  ],
+  "ta": [
+   "m_u004_b"
+  ]
+ },
+ "29": {
+  "nome": "Iron Punch",
+  "ca": [
+   "s_u006_a"
+  ],
+  "ta": [
+   "s_u006_b"
+  ]
+ },
+ "30": {
+  "nome": "Backstab",
+  "ca": [
+   "s_u010_b",
+   "s_u010_a"
+  ],
+  "ta": [
+   "p_u004_a"
+  ]
+ },
+ "33": {
+  "nome": "Summon Phantom Cubic",
+  "ca": [
+   "e_u011_a"
+  ],
+  "ta": []
+ },
+ "36": {
+  "nome": "Whirlwind",
+  "ca": [
+   "s_u010_b",
+   "s_u010_a"
+  ],
+  "ta": [
+   "p_u004_a"
+  ]
+ },
+ "46": {
+  "nome": "Life Scavenge",
+  "ca": [
+   "s_u020_a"
+  ],
+  "ta": [
+   "s_u020_b",
+   "s_u020_c"
+  ]
+ },
+ "49": {
+  "nome": "Holy Strike",
+  "ca": [
+   "m_u017_a"
+  ],
+  "ta": [
+   "m_u017_b"
+  ]
+ },
+ "51": {
+  "nome": "Lure",
+  "ca": [
+   "m_u018_a"
+  ],
+  "ta": [
+   "m_u018_b"
+  ]
+ },
+ "56": {
+  "nome": "Power Shot",
+  "ca": [
+   "s_u003_a"
+  ],
+  "ta": [
+   "s_u003_b"
+  ]
+ },
+ "65": {
+  "nome": "Horror",
+  "ca": [
+   "m_u018_a"
+  ],
+  "ta": [
+   "m_u018_b"
+  ]
+ },
+ "67": {
+  "nome": "Summon Life Cubic",
+  "ca": [
+   "e_u011_a"
+  ],
+  "ta": []
+ },
+ "70": {
+  "nome": "Drain Health",
+  "ca": [
+   "s_u019_a"
+  ],
+  "ta": [
+   "s_u019_b",
+   "s_u019_c"
+  ]
+ },
+ "84": {
+  "nome": "Poison Blade Dance",
+  "ca": [
+   "s_u010_a"
+  ],
+  "ta": [
+   "m_u006_d",
+   "m_u006_e"
+  ]
+ },
+ "98": {
+  "nome": "Sword Symphony",
+  "ca": [
+   "m_u013_a"
+  ],
+  "ta": [
+   "m_u013_c"
+  ]
+ },
+ "101": {
+  "nome": "Stunning Shot",
+  "ca": [
+   "s_u505_a"
+  ],
+  "ta": [
+   "s_u505_b",
+   "s_u003_b"
+  ]
+ },
+ "103": {
+  "nome": "Corpse Plague",
+  "ca": [
+   "m_u021_a"
+  ],
+  "ta": [
+   "m_u021_b"
+  ]
+ },
+ "106": {
+  "nome": "Veil",
+  "ca": [
+   "m_u018_a"
+  ],
+  "ta": [
+   "m_u018_b"
+  ]
+ },
+ "111": {
+  "nome": "Ultimate Evasion",
+  "ca": [
+   "s_u017_a"
+  ],
+  "ta": [
+   "s_u017_b"
+  ]
+ },
+ "115": {
+  "nome": "Power Break",
+  "ca": [
+   "m_u018_a"
+  ],
+  "ta": [
+   "m_u018_b"
+  ]
+ },
+ "122": {
+  "nome": "Hex",
+  "ca": [
+   "m_u018_a"
+  ],
+  "ta": [
+   "m_u018_b"
+  ]
+ },
+ "123": {
+  "nome": "Spirit Barrier",
+  "ca": [
+   "s_u017_a"
+  ],
+  "ta": [
+   "s_u017_b"
+  ]
+ },
+ "129": {
+  "nome": "Poison",
+  "ca": [
+   "m_u007_a"
+  ],
+  "ta": [
+   "m_u007_b"
+  ]
+ },
+ "245": {
+  "nome": "Wild Sweep",
+  "ca": [
+   "s_u002_a"
+  ],
+  "ta": [
+   "p_u004_a"
+  ]
+ },
+ "255": {
+  "nome": "Power Smash",
+  "ca": [
+   "s_u010_b",
+   "s_u010_a"
+  ],
+  "ta": [
+   "p_u004_a"
+  ]
+ },
+ "261": {
+  "nome": "Triple Sonic Slash",
+  "ca": [
+   "s_u010_b",
+   "s_u010_a"
+  ],
+  "ta": [
+   "s_u015_b"
+  ]
+ },
+ "266": {
+  "nome": "Song of Water",
+  "ca": [],
+  "ta": [
+   "s_u009_a"
+  ]
+ },
+ "278": {
+  "nome": "Summon Viper Cubic",
+  "ca": [
+   "e_u011_a"
+  ],
+  "ta": []
+ },
+ "283": {
+  "nome": "Summon Dark Panther",
+  "ca": [
+   "e_u011_a"
+  ],
+  "ta": []
+ },
+ "289": {
+  "nome": "Life Leech",
+  "ca": [
+   "s_u020_a"
+  ],
+  "ta": [
+   "s_u020_b",
+   "s_u020_c"
+  ]
+ },
+ "304": {
+  "nome": "Song of Vitality",
+  "ca": [],
+  "ta": [
+   "s_u009_a"
+  ]
+ },
+ "305": {
+  "nome": "Song of Vengeance",
+  "ca": [],
+  "ta": [
+   "s_u009_a"
+  ]
+ },
+ "306": {
+  "nome": "Song of Flame Guard",
+  "ca": [],
+  "ta": [
+   "s_u009_a"
+  ]
+ },
+ "307": {
+  "nome": "Dance of Aqua Guard",
+  "ca": [],
+  "ta": [
+   "s_u012_a"
+  ]
+ },
+ "308": {
+  "nome": "Song of Storm Guard",
+  "ca": [],
+  "ta": [
+   "s_u009_a"
+  ]
+ },
+ "309": {
+  "nome": "Dance of Earth Guard",
+  "ca": [],
+  "ta": [
+   "s_u012_a"
+  ]
+ },
+ "310": {
+  "nome": "Dance of the Vampire",
+  "ca": [],
+  "ta": [
+   "s_u012_a"
+  ]
+ },
+ "311": {
+  "nome": "Dance of Protection",
+  "ca": [],
+  "ta": [
+   "s_u012_a"
+  ]
+ },
+ "314": {
+  "nome": "Fatal Counter",
+  "ca": [
+   "s_u010_a"
+  ],
+  "ta": [
+   "s_u003_b"
+  ]
+ },
+ "343": {
+  "nome": "Lethal Shot",
+  "ca": [
+   "s_u509_a"
+  ],
+  "ta": [
+   "s_u509_c",
+   "s_u509_b"
+  ]
+ },
+ "354": {
+  "nome": "Hamstring Shot",
+  "ca": [
+   "s_u509_a"
+  ],
+  "ta": [
+   "s_u509_c",
+   "s_u509_b"
+  ]
+ },
+ "369": {
+  "nome": "Evade Shot",
+  "ca": [
+   "s_u010_a"
+  ],
+  "ta": [
+   "s_u003_b"
+  ]
+ },
+ "1034": {
+  "nome": "Repose",
+  "ca": [
+   "m_u030_a"
+  ],
+  "ta": [
+   "m_u030_b"
+  ]
+ },
+ "1050": {
+  "nome": "Return",
+  "ca": [
+   "e_u031_a"
+  ],
+  "ta": [
+   "e_u005_a"
+  ]
+ },
+ "1064": {
+  "nome": "Silence",
+  "ca": [
+   "m_u018_a"
+  ],
+  "ta": [
+   "m_u018_b"
+  ]
+ },
+ "1071": {
+  "nome": "Surrender To Water",
+  "ca": [
+   "m_u018_a"
+  ],
+  "ta": [
+   "m_u018_b"
+  ]
+ },
+ "1072": {
+  "nome": "Sleeping Cloud",
+  "ca": [
+   "m_u018_a"
+  ],
+  "ta": [
+   "m_u018_b"
+  ]
+ },
+ "1073": {
+  "nome": "Kiss of Eva",
+  "ca": [
+   "m_u016_a"
+  ],
+  "ta": [
+   "m_u016_b"
+  ]
+ },
+ "1074": {
+  "nome": "Surrender To Wind",
+  "ca": [
+   "m_u018_a"
+  ],
+  "ta": [
+   "m_u018_b"
+  ]
+ },
+ "1075": {
+  "nome": "Peace",
+  "ca": [
+   "m_u018_a"
+  ],
+  "ta": [
+   "m_u018_b"
+  ]
+ },
+ "1083": {
+  "nome": "Surrender To Fire",
+  "ca": [
+   "m_u018_a"
+  ],
+  "ta": [
+   "m_u018_b"
+  ]
+ },
+ "1128": {
+  "nome": "Summon Shadow",
+  "ca": [
+   "e_u011_a"
+  ],
+  "ta": []
+ },
+ "1129": {
+  "nome": "Summon Reanimated Man",
+  "ca": [
+   "e_u011_a"
+  ],
+  "ta": []
+ },
+ "1139": {
+  "nome": "Servitor Magic Shield",
+  "ca": [
+   "m_u016_a"
+  ],
+  "ta": [
+   "m_u016_b"
+  ]
+ },
+ "1140": {
+  "nome": "Servitor Physical Shield",
+  "ca": [
+   "m_u016_a"
+  ],
+  "ta": [
+   "m_u016_b"
+  ]
+ },
+ "1141": {
+  "nome": "Servitor Haste",
+  "ca": [
+   "m_u016_a"
+  ],
+  "ta": [
+   "m_u016_b"
+  ]
+ },
+ "1144": {
+  "nome": "Fast Servitor",
+  "ca": [
+   "m_u016_a"
+  ],
+  "ta": [
+   "m_u016_b"
+  ]
+ },
+ "1145": {
+  "nome": "Bright Servitor",
+  "ca": [
+   "m_u016_a"
+  ],
+  "ta": [
+   "m_u016_b"
+  ]
+ },
+ "1146": {
+  "nome": "Mighty Servitor",
+  "ca": [
+   "m_u016_a"
+  ],
+  "ta": [
+   "m_u016_b"
+  ]
+ },
+ "1147": {
+  "nome": "Vampiric Touch",
+  "ca": [
+   "m_u003_a"
+  ],
+  "ta": [
+   "m_u003_c",
+   "m_u003_b"
+  ]
+ },
+ "1148": {
+  "nome": "Death Spike",
+  "ca": [
+   "m_u003_a"
+  ],
+  "ta": [
+   "m_u000_c"
+  ]
+ },
+ "1151": {
+  "nome": "Corpse Life Drain",
+  "ca": [
+   "m_u003_a"
+  ],
+  "ta": [
+   "m_u003_c",
+   "m_u003_b"
+  ]
+ },
+ "1154": {
+  "nome": "Summon Corrupted Man",
+  "ca": [
+   "e_u011_a"
+  ],
+  "ta": []
+ },
+ "1155": {
+  "nome": "Corpse Burst",
+  "ca": [
+   "m_u003_a"
+  ],
+  "ta": [
+   "m_u006_e",
+   "m_u006_d"
+  ]
+ },
+ "1156": {
+  "nome": "Forget",
+  "ca": [
+   "m_u007_a"
+  ],
+  "ta": [
+   "m_u007_b"
+  ]
+ },
+ "1160": {
+  "nome": "Slow",
+  "ca": [
+   "m_u007_a"
+  ],
+  "ta": [
+   "m_u007_b"
+  ]
+ },
+ "1163": {
+  "nome": "Curse Discord",
+  "ca": [
+   "m_u007_a"
+  ],
+  "ta": [
+   "m_u007_b"
+  ]
+ },
+ "1164": {
+  "nome": "Curse: Weakness",
+  "ca": [
+   "m_u007_a"
+  ],
+  "ta": [
+   "m_u007_b"
+  ]
+ },
+ "1169": {
+  "nome": "Curse Fear",
+  "ca": [
+   "m_u007_a"
+  ],
+  "ta": [
+   "m_u007_b"
+  ]
+ },
+ "1170": {
+  "nome": "Anchor",
+  "ca": [
+   "m_u007_a"
+  ],
+  "ta": [
+   "m_u007_b"
+  ]
+ },
+ "1182": {
+  "nome": "Resist Aqua",
+  "ca": [
+   "m_u004_a"
+  ],
+  "ta": [
+   "m_u004_b"
+  ]
+ },
+ "1189": {
+  "nome": "Resist Wind",
+  "ca": [
+   "m_u010_a"
+  ],
+  "ta": [
+   "m_u010_c"
+  ]
+ },
+ "1191": {
+  "nome": "Resist Fire",
+  "ca": [
+   "m_u004_a"
+  ],
+  "ta": [
+   "m_u004_b"
+  ]
+ },
+ "1204": {
+  "nome": "Wind Walk",
+  "ca": [
+   "m_u010_a"
+  ],
+  "ta": [
+   "m_u010_c"
+  ]
+ },
+ "1222": {
+  "nome": "Curse Chaos",
+  "ca": [
+   "m_u007_a"
+  ],
+  "ta": [
+   "m_u007_b"
+  ]
+ },
+ "1223": {
+  "nome": "Surrender To Earth",
+  "ca": [
+   "m_u018_a"
+  ],
+  "ta": [
+   "m_u018_b"
+  ]
+ },
+ "1224": {
+  "nome": "Surrender To Poison",
+  "ca": [
+   "m_u018_a"
+  ],
+  "ta": [
+   "m_u018_b"
+  ]
+ },
+ "1225": {
+  "nome": "Summon Mew the Cat",
+  "ca": [
+   "e_u011_a"
+  ],
+  "ta": []
+ },
+ "1226": {
+  "nome": "Summon Boxer the Unicorn",
+  "ca": [
+   "e_u011_a"
+  ],
+  "ta": []
+ },
+ "1227": {
+  "nome": "Summon Mirage the Unicorn",
+  "ca": [
+   "e_u011_a"
+  ],
+  "ta": []
+ },
+ "1228": {
+  "nome": "Summon Silhouette",
+  "ca": [
+   "e_u011_a"
+  ],
+  "ta": []
+ },
+ "1232": {
+  "nome": "Blazing Skin",
+  "ca": [
+   "m_u008_a"
+  ],
+  "ta": [
+   "m_u008_b"
+  ]
+ },
+ "1234": {
+  "nome": "Vampiric Claw",
+  "ca": [
+   "m_u003_a"
+  ],
+  "ta": [
+   "m_u003_c",
+   "m_u003_b"
+  ]
+ },
+ "1238": {
+  "nome": "Freezing Skin",
+  "ca": [
+   "m_u008_a"
+  ],
+  "ta": [
+   "m_u008_b"
+  ]
+ },
+ "1243": {
+  "nome": "Bless Shield",
+  "ca": [
+   "m_u044_a"
+  ],
+  "ta": [
+   "m_u044_b"
+  ]
+ },
+ "1254": {
+  "nome": "Mass Resurrection",
+  "ca": [
+   "m_u023_a"
+  ],
+  "ta": [
+   "m_u023_b"
+  ]
+ },
+ "1255": {
+  "nome": "Party Recall",
+  "ca": [
+   "e_u031_a"
+  ],
+  "ta": [
+   "e_u005_a"
+  ]
+ },
+ "1257": {
+  "nome": "Decrease Weight",
+  "ca": [
+   "m_u016_a"
+  ],
+  "ta": [
+   "m_u016_b"
+  ]
+ },
+ "1263": {
+  "nome": "Curse Gloom",
+  "ca": [
+   "m_u007_a"
+  ],
+  "ta": [
+   "m_u007_b"
+  ]
+ },
+ "1266": {
+  "nome": "Shadow Spark",
+  "ca": [
+   "m_u003_a"
+  ],
+  "ta": [
+   "m_u006_c"
+  ]
+ },
+ "1267": {
+  "nome": "Shadow Flare",
+  "ca": [
+   "m_u003_a"
+  ],
+  "ta": [
+   "m_u006_c"
+  ]
+ },
+ "1268": {
+  "nome": "Vampiric Rage",
+  "ca": [
+   "m_u036_a"
+  ],
+  "ta": [
+   "m_u036_b"
+  ]
+ },
+ "1269": {
+  "nome": "Curse Disease",
+  "ca": [
+   "m_u007_a"
+  ],
+  "ta": [
+   "m_u007_b"
+  ]
+ },
+ "1272": {
+  "nome": "Word of Fear",
+  "ca": [
+   "m_u021_a"
+  ],
+  "ta": [
+   "m_u021_b"
+  ]
+ },
+ "1273": {
+  "nome": "Serenade of Eva",
+  "ca": [
+   "m_u018_a"
+  ],
+  "ta": [
+   "m_u018_b"
+  ]
+ },
+ "1276": {
+  "nome": "Summon Kai the Cat",
+  "ca": [
+   "e_u011_a"
+  ],
+  "ta": []
+ },
+ "1277": {
+  "nome": "Summon Merrow the Unicorn",
+  "ca": [
+   "e_u011_a"
+  ],
+  "ta": []
+ },
+ "1278": {
+  "nome": "Summon Soulless",
+  "ca": [
+   "e_u011_a"
+  ],
+  "ta": []
+ },
+ "1279": {
+  "nome": "Summon Binding Cubic",
+  "ca": [
+   "e_u011_a"
+  ],
+  "ta": []
+ },
+ "1280": {
+  "nome": "Summon Aqua Cubic",
+  "ca": [
+   "e_u011_a"
+  ],
+  "ta": []
+ },
+ "1281": {
+  "nome": "Summon Spark Cubic",
+  "ca": [
+   "e_u011_a"
+  ],
+  "ta": []
+ },
+ "1285": {
+  "nome": "Seed of Fire",
+  "ca": [
+   "m_u006_a"
+  ],
+  "ta": [
+   "m_u022_b"
+  ]
+ },
+ "1287": {
+  "nome": "Seed of Wind",
+  "ca": [
+   "m_u038_a"
+  ],
+  "ta": [
+   "m_u022_b"
+  ]
+ },
+ "1304": {
+  "nome": "Advanced Block",
+  "ca": [
+   "m_u044_a"
+  ],
+  "ta": [
+   "m_u044_b"
+  ]
+ },
+ "1420": {
+  "nome": "Cyclone",
+  "ca": [
+   "s_u807_mage_ca"
+  ],
+  "ta": []
+ },
+ "1421": {
+  "nome": "Raging Waves",
+  "ca": [
+   "s_u807_mage_ca"
+  ],
+  "ta": []
+ },
+ "1422": {
+  "nome": "Day of Doom",
+  "ca": [
+   "s_u807_mage_ca"
+  ],
+  "ta": []
+ },
+ "1423": {
+  "nome": "Gehenna",
+  "ca": [
+   "s_u807_mage_ca"
+  ],
+  "ta": []
+ },
+ "1424": {
+  "nome": "Anti-Summoning Field",
+  "ca": [
+   "s_u807_mage_ca"
+  ],
+  "ta": []
+ }
+}

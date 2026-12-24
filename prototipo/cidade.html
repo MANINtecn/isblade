@@ -776,14 +776,14 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/conta.js?v=5"></script><script>Conta.fluxo();</script>
 <script src="js/mobile.js?v=44"></script>
 <script src="js/qualidade.js?v=3"></script>
-<script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=5"></script><script src="js/dano_tela.js?v=9"></script><script src="js/ss_l2.js?v=3"></script>
+<script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=6"></script><script src="js/dano_tela.js?v=9"></script><script src="js/ss_l2.js?v=3"></script>
 <script src="js/aura_chefe.js?v=2"></script>
 <script src="js/mago_fx.js?v=4"></script>
 <script src="js/mago_fx2.js?v=1"></script>
 <script src="js/clerigo_fx.js?v=9"></script>
-<script src="js/l2fx.js?v=22"></script>
+<script src="js/l2fx.js?v=23"></script>
 <script src="js/veneno_l2.js?v=1"></script>
-<script src="js/vfx_l2.js?v=1"></script>
+<script src="js/vfx_l2.js?v=2"></script>
 <script src="js/mob_fx.js?v=1"></script>
 <script src="js/elemental_fx.js?v=16"></script>
 <script src="js/guerreiro_fx.js?v=28"></script>
@@ -1292,7 +1292,7 @@ window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 
 import { Guardiao } from './js/guardiao.js?v=54';
-import { Net } from './js/net.js?v=91';
+import { Net } from './js/net.js?v=92';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -9614,6 +9614,7 @@ window.natComBuffL2=function(n){/* [buffs 05/12] janela de status (Alt+T) com os
   var b=SUP.bL2,now=performance.now()/1000,arma,M={pAtk:'pa',pDef:'pd',mAtk:'ma',mDef:'md',accCombat:'acc',rEvas:'eva',pAtkSpd:'spd',runSpd:'run',mAtkSpd:'cast'},ops=[];
   if(b)for(var k in b){if(b[k].ate<=now)continue;var st=b[k].st;for(var x in st){var v=st[x];if(!(x in M)&&x!=='rCrit')continue;if(v[2]){if(arma===undefined)arma=armaTipoL2();if(v[2].indexOf(arma)<0)continue;}ops.push([x,v[0],v[1]]);}}
   if(!ops.length)return n;var o={};for(var q in n)o[q]=n[q];
+  var kc=1;ops.forEach(function(p){if(p[1]==='bmul'&&p[0]==='rCrit')kc+=p[2];});if(o.crj!=null&&kc!==1)o.crj=Math.round(o.crj*kc);/* [24/12] Focus, Song of Hunter: basemul */
   ops.forEach(function(p){if(p[1]==='mul'&&M[p[0]]&&o[M[p[0]]]!=null)o[M[p[0]]]=o[M[p[0]]]*p[2];});
   ops.forEach(function(p){if(p[1]!=='add')return;if(p[0]==='rCrit'){if(o.crj!=null)o.crj+=p[2];}else if(M[p[0]]&&o[M[p[0]]]!=null)o[M[p[0]]]+=p[2];});
   return o;};
@@ -9636,10 +9637,10 @@ function suporteRecebe(m){try{
     if(eu){S.stun=0;SUP.ccAte=now+(m.dur||2);floatText('PURIFICADO','#fff6dc',22,'p');}ClerigoFX.purifica(function(){return posDe(m.v);},m.dur||2);SFX.play('c_s4_hit');
   }else if(m.k==='provoca'){try{var qp=posDe(m.de);if(qp&&m.fx&&window.L2FX&&L2FX.tem(m.fx))L2FX.toca(m.fx,{x:qp.x,y:(window.fxChao?fxChao(qp.x,qp.z):0)+1,z:qp.z});if(window.Net&&m.de===Net.id)floatText('PROVOCOU','#ff8a5a',20,'p');}catch(_){}/* [classes-l2] Aggression / Aura of Hate */
   }else if(m.k==='carga'){/* [humanos 04/12] Sonic Focus: efeito nativo no lutador (a carga vem na mensagem 'cargas') */
-    try{var qc=posDe(m.de);if(qc&&m.fx&&window.L2FX&&L2FX.tem(m.fx))L2FX.toca(m.fx,{x:qc.x,y:(window.fxChao?fxChao(qc.x,qc.z):0)+1,z:qc.z});}catch(_){}
+    if(m.mb)supMobs(m);else try{var qc=posDe(m.de);if(qc&&m.fx&&window.L2FX&&L2FX.tem(m.fx))L2FX.toca(m.fx,{x:qc.x,y:(window.fxChao?fxChao(qc.x,qc.z):0)+1,z:qc.z});}catch(_){}
   }else if(m.k==='fenix'){/* [05/12/2026] Soul of the Phoenix: levantou na hora */if(window.Net&&m.v===Net.id){S.php=S.pmax;floatText('FÊNIX','#ffb347',26,'p');}try{var qf=posDe(m.v);if(qf&&window.ElementalFX)ElementalFX.cura(qf.x,qf.z,false);}catch(_){}
   }else if(m.k==='simbolo'){/* [05/12/2026] Symbol: marca no chao (o buff chega a cada 5 s pelo buffl2) */try{if(m.fx&&window.L2FX&&L2FX.tem(m.fx))L2FX.toca(m.fx,{x:m.x,y:(window.fxChao?fxChao(m.x,m.z):0)+.2,z:m.z});else if(window.ElementalFX)ElementalFX.cura(m.x,m.z,false);}catch(_){}
-  }else if(m.k==='buffl2'){/* [classes-l2] buff do L2 (Bishop): soma com os ativos; visual curto de luz em quem recebeu */
+  }else if(m.k==='buffl2'){/* [classes-l2] buff do L2 (Bishop): soma com os ativos; visual curto de luz em quem recebeu */supMobs(m);
     var Lb=m.l||[];if(window.Net&&Lb.indexOf(Net.id)>=0&&m.st){SUP.bL2=SUP.bL2||{};SUP.bL2[m.g||m.n||'buff']={st:m.st,ate:now+(m.dur||1200),dur:m.dur||1200,n:m.n||'',id:m.id||0,deb:m.deb?1:0};buffsHud();if(!(m.atk||m.def)&&!m.mudo)floatText((m.n||'BUFF').toUpperCase(),'#ffe9a8',22,'p');}/* [humanos 04/12] stats do aCis (corrida, vel. de ataque) */
     if(window.Net&&Lb.indexOf(Net.id)>=0&&(m.atk||m.def)){var on=(SUP.preceAte||0)>now;SUP.atk=Math.max(on?SUP.atk||0:0,m.atk||0);SUP.def=Math.max(on?SUP.def||0:0,m.def||0);SUP.preceAte=Math.max(on?SUP.preceAte:0,now+(m.dur||1200));floatText((m.n||'BUFF').toUpperCase(),'#ffe9a8',22,'p');}
     if(!m.mudo)try{Lb.forEach(function(id){var q=posDe(id);if(!q)return;if(m.fx&&window.L2FX&&L2FX.tem(m.fx))L2FX.toca(m.fx,{x:q.x,y:(window.fxChao?fxChao(q.x,q.z):0)+1,z:q.z});else if(window.ElementalFX)ElementalFX.cura(q.x,q.z,false);});}catch(_){}
@@ -11893,7 +11894,8 @@ function teleDentro(q,px,pz,mg){
 }
 /* [skills-mob] desenho das marcas dos chefes: js/mob_fx.js (mesmo estilo dos mobs) */
 /* <<< CLAUDE [chefes-marcados] */
-function mobSrvDano(m){if(S.pdead)return;if(m.z&&!teleDentro(m.z,S.px,S.pz,.35))return;/* [chefes-marcados] golpe marcado: so pega quem esta dentro da marca */playerTakeHit({dmg:m.dmg,cost:m.cost||24,parry:!!m.parry,aoe:!!m.aoe,interrupt:!!m.interrupt,stun:m.stun||0,onParry:function(){}});}
+function supMobs(m){/* [24/12/2026] maldicao, calma e medo em mob: o efeito nativo do L2 sai em cima dele (antes so aparecia em jogador) */(m.mb||[]).forEach(function(id){var mo=mobPorId(id);if(!mo)return;var y=(window.fxChao?fxChao(mo.x,mo.z):getGroundHeight(mo.x,mo.z));try{if(m.fx&&window.L2FX&&L2FX.tem(m.fx))L2FX.toca(m.fx,{x:mo.x,y:y+1,z:mo.z});}catch(_){}if(m.n)floatText(m.n.toUpperCase(),'#d9b8ff',18,{x:mo.x,z:mo.z,y:2.8*((mo.T&&mo.T.size)||1)*(mo.esc||1)});});}
+function mobSrvDano(m){if(S.pdead)return;if(m.z&&!teleDentro(m.z,S.px,S.pz,.35))return;/* [chefes-marcados] golpe marcado: so pega quem esta dentro da marca */var hp0=S.php;playerTakeHit({dmg:m.dmg,cost:m.cost||24,parry:!!m.parry,aoe:!!m.aoe,interrupt:!!m.interrupt,stun:m.stun||0,onParry:function(){}});if(S.php<hp0&&m.de&&window.Net&&Net.refleteMob&&bStL2('reflectDam').add>0)Net.refleteMob(m.de);/* [24/12] Blazing Skin / Reflect Damage contra mob */}
 var TIROS=[];
 function mobSrvTiro(e){
   var mo=mobPorId(e.id);if(!mo)return;var cor=parseInt(((mo.T&&mo.T.css)||'#43d9ff').slice(1),16);

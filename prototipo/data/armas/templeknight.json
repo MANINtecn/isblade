@@ -869,12 +869,21 @@
             "set",
             3.0
           ]
-        }
+        },
+        "fx": "s_u017_b"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "tk_wc",
-      "desc": "Aumenta a M. Def por um tempo. Aqui: em voce."
+      "desc": "Aumenta a M. Def por um tempo. Aqui: em voce.",
+      "fxl2": {
+        "ca": [
+          "s_u017_a"
+        ],
+        "ta": [
+          "s_u017_b"
+        ]
+      }
     },
     {
       "name": "Ultimate Defense",
@@ -1273,12 +1282,21 @@
         "tipo": "calma",
         "um": true,
         "tudo": false,
-        "raio": 18.0
+        "raio": 18.0,
+        "fx": "m_u018_b"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Encanta o inimigo e diminui a vontade dele de atacar voce. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Encanta o inimigo e diminui a vontade dele de atacar voce.",
+      "fxl2": {
+        "ca": [
+          "m_u018_a"
+        ],
+        "ta": [
+          "m_u018_b"
+        ]
+      }
     },
     {
       "name": "Poison Recovery",
@@ -1318,7 +1336,7 @@
       "fx": "conjura",
       "cores": "cura",
       "som": "au_cura",
-      "desc": "Cura o proprio envenenamento. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "Cura o proprio envenenamento.",
       "fxl2": {
         "ca": [
           "wh_heal_ca"
@@ -1366,7 +1384,7 @@
       "fx": "conjura",
       "cores": "cura",
       "som": "au_cura",
-      "desc": "Cura os proprios ferimentos (sangramento). Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "Cura os proprios ferimentos (sangramento).",
       "fxl2": {
         "ca": [
           "wh_heal_ca"
@@ -1503,7 +1521,7 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Aumenta a defesa contra ataques de arco. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "Aumenta a defesa contra ataques de arco.",
       "fxl2": {
         "ca": [
           "mo_war_cry_ca"
@@ -1604,7 +1622,7 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Aumenta a velocidade por um tempo. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "Aumenta a velocidade por um tempo.",
       "fxl2": {
         "ca": [
           "mo_dash_ca"
@@ -1954,7 +1972,7 @@
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "Reduz na hora a velocidade do inimigo. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "Reduz na hora a velocidade do inimigo.",
       "fxl2": {
         "ca": [
           "sp_decay_ca"
@@ -2114,7 +2132,8 @@
           "BLUNT",
           "BIGBLUNT",
           "BIGSWORD"
-        ]
+        ],
+        "el": 5
       },
       "unlock": 55,
       "niveis": [

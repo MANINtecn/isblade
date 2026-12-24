@@ -53,7 +53,8 @@
         [14, 21]
       ],
       "reuse": 6000.0,
-      "hitTime": 4000
+      "hitTime": 4000,
+      "el": 1
     },
     "niveis": {
       "sweep": {
@@ -584,7 +585,8 @@
           [14, 13],
           [20, 14],
           [20, 16]
-        ]
+        ],
+        "el": 3
       },
       "unlock": 7,
       "niveis": [
@@ -749,7 +751,8 @@
           [20, 26],
           [25, 29],
           [25, 32]
-        ]
+        ],
+        "el": 6
       },
       "unlock": 14,
       "niveis": [
@@ -912,12 +915,21 @@
             2.0
           ]
         },
-        "um": true
+        "um": true,
+        "fx": "m_u007_b"
       },
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "Maldicao instantanea que reduz o P. Atk do alvo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Maldicao instantanea que reduz o P. Atk do alvo.",
+      "fxl2": {
+        "ca": [
+          "m_u007_a"
+        ],
+        "ta": [
+          "m_u007_b"
+        ]
+      }
     },
     {
       "name": "Concentration",
@@ -1010,7 +1022,7 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Diminui por um tempo a chance de a magia ser interrompida por dano. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "Diminui por um tempo a chance de a magia ser interrompida por dano.",
       "fxl2": {
         "ca": [
           "su_empower_ca"
@@ -1231,7 +1243,8 @@
           [20, 13],
           [25, 16],
           [30, 19]
-        ]
+        ],
+        "el": 2
       },
       "unlock": 20,
       "niveis": [
@@ -1297,7 +1310,8 @@
           [30, 38],
           [35, 42],
           [35, 44]
-        ]
+        ],
+        "el": 2
       },
       "unlock": 20,
       "niveis": [
@@ -1530,39 +1544,63 @@
           [
             25,
             {
-              "marca": [
-                "set",
-                1
+              "fireRes": [
+                "mul",
+                1.4286
+              ],
+              "waterRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_fire"
+              ],
+              "ordem": [
+                "set",
+                3.0
               ]
             }
           ],
           [
             30,
             {
-              "marca": [
-                "set",
-                1
+              "fireRes": [
+                "mul",
+                1.4286
+              ],
+              "waterRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_fire"
+              ],
+              "ordem": [
+                "set",
+                3.0
               ]
             }
           ],
           [
             35,
             {
-              "marca": [
-                "set",
-                1
+              "fireRes": [
+                "mul",
+                1.4286
+              ],
+              "waterRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_fire"
+              ],
+              "ordem": [
+                "set",
+                3.0
               ]
             }
           ]
@@ -1575,21 +1613,38 @@
         "raio": 22.5,
         "dur": 15,
         "st": {
-          "marca": [
-            "set",
-            1
+          "fireRes": [
+            "mul",
+            1.4286
+          ],
+          "waterRes": [
+            "mul",
+            0.85
           ],
           "grupo": [
             "set",
             "armor_fire"
+          ],
+          "ordem": [
+            "set",
+            3.0
           ]
         },
-        "um": true
+        "um": true,
+        "fx": "m_u018_b"
       },
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "Diminui na hora a resistencia do inimigo a fogo e aumenta a resistencia dele a agua. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Diminui na hora a resistencia do inimigo a fogo e aumenta a resistencia dele a agua.",
+      "fxl2": {
+        "ca": [
+          "m_u018_a"
+        ],
+        "ta": [
+          "m_u018_b"
+        ]
+      }
     },
     {
       "name": "Servitor Recharge",
@@ -1861,12 +1916,21 @@
               ]
             }
           ]
-        ]
+        ],
+        "fx": "m_u016_b"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Aumenta por um tempo a velocidade do servo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Aumenta por um tempo a velocidade do servo.",
+      "fxl2": {
+        "ca": [
+          "m_u016_a"
+        ],
+        "ta": [
+          "m_u016_b"
+        ]
+      }
     },
     {
       "name": "Slow",
@@ -1932,12 +1996,21 @@
             2.0
           ]
         },
-        "um": true
+        "um": true,
+        "fx": "m_u007_b"
       },
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "Reduz na hora a velocidade do inimigo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Reduz na hora a velocidade do inimigo.",
+      "fxl2": {
+        "ca": [
+          "m_u007_a"
+        ],
+        "ta": [
+          "m_u007_b"
+        ]
+      }
     },
     {
       "name": "Curse Chaos",
@@ -2003,12 +2076,21 @@
             2.0
           ]
         },
-        "um": true
+        "um": true,
+        "fx": "m_u007_b"
       },
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "Maldicao instantanea que reduz a precisao do inimigo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Maldicao instantanea que reduz a precisao do inimigo. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "m_u007_a"
+        ],
+        "ta": [
+          "m_u007_b"
+        ]
+      }
     }
   ],
   "passivas": [

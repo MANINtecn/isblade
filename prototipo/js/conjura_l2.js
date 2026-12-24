@@ -14,7 +14,7 @@
   var TEX = { back21: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAKElEQVQYGWO0tLDsYMADWEByx08cx6mECacMVIJyBWA3AB1KyCYK5AGOtwRCqgBPvwAAAABJRU5ErkJggg==', back22: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAJElEQVQYGWO0tLDsYMADGIFyeBUw4dEMlqJcAQvQkYRsoVAeAPmOAnEI6dJpAAAAAElFTkSuQmCC', back23: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAJElEQVQYGWO0tLDsYMADGIFyOBUANTMw4dEMlqJcAQvIHtoCAH8XAxsoMPugAAAAAElFTkSuQmCC', magic: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAECAIAAAA8r+mnAAAAHklEQVQIHWMUqPzPgA2wRNtiE2ZgYMIuzMDAiMsoAOWOA7Hsfl6lAAAAAElFTkSuQmCC' };
   var COL = { MHFighter: 0, FHFighter: 1, MDElf: 2, FDElf: 3, MDwarf: 4, FDwarf: 5, MElf: 6, FElf: 7, MHMagician: 8, FHMagician: 9, MOFighter: 12, FOFighter: 13 };      /* ordem das vozes no cliente; mago orc = 12/13 */
   var D = null, bufs = {}, at = null, el = null, fill = null;
-  fetch('data/sons_skills_l2.json?v=5').then(function(r){ return r.json(); }).then(function(j){ D = j; }).catch(function(){});
+  fetch('data/sons_skills_l2.json?v=6').then(function(r){ return r.json(); }).then(function(j){ D = j; }).catch(function(){});
   function id(sk){ return sk ? sk.idL2 || (sk.l2 && sk.l2.id) || 0 : 0; }
   function sons(sk){ return D && D.skills[id(sk)] || null; }
   function url(n, v){ return v ? 'assets/vozes/conjura/' + n + '.ogg' : 'assets/audio/' + n + '.wav'; }

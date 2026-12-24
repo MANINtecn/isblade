@@ -53,7 +53,8 @@
         [14, 21]
       ],
       "reuse": 6000.0,
-      "hitTime": 4000.0
+      "hitTime": 4000.0,
+      "el": 1
     },
     "niveis": {
       "sweep": {
@@ -503,7 +504,8 @@
           [14, 13],
           [20, 14],
           [20, 16]
-        ]
+        ],
+        "el": 3
       },
       "unlock": 7,
       "niveis": [
@@ -776,12 +778,21 @@
             2.0
           ]
         },
-        "um": true
+        "um": true,
+        "fx": "m_u007_b"
       },
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "Maldicao instantanea que reduz o P. Atk do alvo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Maldicao instantanea que reduz o P. Atk do alvo.",
+      "fxl2": {
+        "ca": [
+          "m_u007_a"
+        ],
+        "ta": [
+          "m_u007_b"
+        ]
+      }
     },
     {
       "name": "Wind Shackle",
@@ -1177,7 +1188,7 @@
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "O espirito do vento ataca e reduz a velocidade de ataque do alvo. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "O espirito do vento ataca e reduz a velocidade de ataque do alvo.",
       "fxl2": {
         "ca": [
           "m_u009_a"
@@ -1278,7 +1289,7 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Diminui por um tempo a chance de a magia ser interrompida por dano. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "Diminui por um tempo a chance de a magia ser interrompida por dano.",
       "fxl2": {
         "ca": [
           "su_empower_ca"
@@ -1519,7 +1530,8 @@
           [30, 38],
           [35, 42],
           [35, 44]
-        ]
+        ],
+        "el": 3
       },
       "unlock": 20,
       "niveis": [
@@ -1585,7 +1597,8 @@
           [20, 13],
           [25, 16],
           [30, 19]
-        ]
+        ],
+        "el": 2
       },
       "unlock": 20,
       "niveis": [
@@ -2028,13 +2041,17 @@
           [
             25,
             {
-              "marca": [
-                "set",
-                1
+              "waterRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_water"
+              ],
+              "ordem": [
+                "set",
+                1.0
               ]
             }
           ]
@@ -2050,20 +2067,33 @@
         "atk": 0,
         "def": 0,
         "st": {
-          "marca": [
-            "set",
-            1
+          "waterRes": [
+            "mul",
+            0.85
           ],
           "grupo": [
             "set",
             "armor_water"
+          ],
+          "ordem": [
+            "set",
+            1.0
           ]
-        }
+        },
+        "fx": "m_u004_b"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Aumenta por um tempo a resistencia a ataques de agua. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Aumenta por um tempo a resistencia a ataques de agua.",
+      "fxl2": {
+        "ca": [
+          "m_u004_a"
+        ],
+        "ta": [
+          "m_u004_b"
+        ]
+      }
     },
     {
       "name": "Solar Spark",
@@ -2090,7 +2120,8 @@
           [25, 39],
           [30, 47],
           [35, 55]
-        ]
+        ],
+        "el": 5
       },
       "unlock": 25,
       "niveis": [
@@ -2206,12 +2237,21 @@
               ]
             }
           ]
-        ]
+        ],
+        "fx": "m_u016_b"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Aumenta por um tempo o M. Atk do servo. Aqui: o aliado da mira (ate 12 m) ou voce."
+      "desc": "Aumenta por um tempo o M. Atk do servo. Aqui: o aliado da mira (ate 12 m) ou voce.",
+      "fxl2": {
+        "ca": [
+          "m_u016_a"
+        ],
+        "ta": [
+          "m_u016_b"
+        ]
+      }
     },
     {
       "name": "Surrender To Earth",
@@ -2241,13 +2281,21 @@
           [
             35,
             {
-              "marca": [
-                "set",
-                1
+              "earthRes": [
+                "mul",
+                1.4286
+              ],
+              "windRes": [
+                "mul",
+                0.85
               ],
               "grupo": [
                 "set",
                 "armor_earth"
+              ],
+              "ordem": [
+                "set",
+                3.0
               ]
             }
           ]
@@ -2260,21 +2308,38 @@
         "raio": 22.5,
         "dur": 15,
         "st": {
-          "marca": [
-            "set",
-            1
+          "earthRes": [
+            "mul",
+            1.4286
+          ],
+          "windRes": [
+            "mul",
+            0.85
           ],
           "grupo": [
             "set",
             "armor_earth"
+          ],
+          "ordem": [
+            "set",
+            3.0
           ]
         },
-        "um": true
+        "um": true,
+        "fx": "m_u018_b"
       },
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "Diminui na hora a resistencia do inimigo a terra e aumenta a resistencia dele a vento. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Diminui na hora a resistencia do inimigo a terra e aumenta a resistencia dele a vento.",
+      "fxl2": {
+        "ca": [
+          "m_u018_a"
+        ],
+        "ta": [
+          "m_u018_b"
+        ]
+      }
     },
     {
       "name": "Summon Life Cubic",
@@ -2416,12 +2481,21 @@
               ]
             }
           ]
-        ]
+        ],
+        "fx": "m_u016_b"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Servitor Physical Shield"
+      "desc": "Servitor Physical Shield",
+      "fxl2": {
+        "ca": [
+          "m_u016_a"
+        ],
+        "ta": [
+          "m_u016_b"
+        ]
+      }
     },
     {
       "name": "Summon Merrow the Unicorn",
@@ -2730,12 +2804,21 @@
               ]
             }
           ]
-        ]
+        ],
+        "fx": "m_u016_b"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Servitor Magic Shield"
+      "desc": "Servitor Magic Shield",
+      "fxl2": {
+        "ca": [
+          "m_u016_a"
+        ],
+        "ta": [
+          "m_u016_b"
+        ]
+      }
     },
     {
       "name": "Servitor Haste",
@@ -2804,12 +2887,21 @@
               ]
             }
           ]
-        ]
+        ],
+        "fx": "m_u016_b"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Servitor Haste"
+      "desc": "Servitor Haste",
+      "fxl2": {
+        "ca": [
+          "m_u016_a"
+        ],
+        "ta": [
+          "m_u016_b"
+        ]
+      }
     },
     {
       "name": "Servitor Empowerment",
