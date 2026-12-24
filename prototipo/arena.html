@@ -467,7 +467,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/veneno_l2.js?v=1"></script>
 <script src="js/vfx_l2.js?v=2"></script>
 <script src="js/levelup_l2.js?v=3"></script>
-<script src="js/mob_fx.js?v=1"></script>
+<script src="js/mob_fx.js?v=2"></script>
 <script src="js/elemental_fx.js?v=16"></script>
 <script src="js/guerreiro_fx.js?v=28"></script>
 <script src="js/l2_cache.js?v=1"></script>
@@ -8885,7 +8885,7 @@ function frame2(dt,T){
 
       tint=.35+.4*Math.sin(E.t*18);
 
-      var op=.12+.55*wpg;
+      var op=window.MobFx&&MobFx.limpo(atk.wind)?.5*MobFx.forca(E.t,atk.wind):.12+.55*wpg;/* [24/12] a marca some antes do golpe (js/mob_fx.js) */
 
       decalG.position.set(S.ex,0,S.ez);decalG.rotation.y=S.eh;
 

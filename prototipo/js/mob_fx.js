@@ -1,7 +1,9 @@
 /* Habilidades nativas dos mobs [23/12/2026] (dono: 'mobs normais com suas habilidades mais bonitas ... mostrando onde vao pegar').
    Servidor (mobs_mundo.js, habIa) manda `mhab`: f 0 = comecou a conjurar (k = skill, T = segundos); f 1 = direcao travada, marca no chao por `w` s (q = [forma, x, z, y, ang, a, b]); f 2 = cancelou.
    EFEITOS: os do proprio cliente do L2 (data/skills_mobs.json -> L2FX): ca em quem conjura, fl voando, ta em quem foi atingido. MARCA: nossa (no-target): faixa, leque ou circulo colados no relevo;
-   a borda diz o limite exato, o miolo enche ate a hora do dano, a cor diz o elemento. */
+   a borda diz o limite exato e a cor diz o elemento.
+   MARCA QUE SOME [dono 24/12/2026]: aviso de 0,8 s ou mais aparece inteiro, some e deixa o chao limpo por um instante (`limpo`) antes do golpe: o jogador le e lembra. Nao enche mais, para nao virar relogio;
+   a hora do golpe quem mostra e o proprio mob (gesto e efeito nas maos). Aviso curto (so chefes) fica como era: enche ate o dano. Tempo, area e dano do golpe nao mudam. */
 (function(){
   var D = null, H = {}, C = null, vivos = [], voos = [], chefes = [], G_F = null, VOO = 18, COR = { 0: [1, .30, .16], 1: [.42, .95, .78], 2: [1, .46, .10], 3: [.36, .66, 1], 4: [.86, .62, .30], 5: [1, .92, .62], 6: [.70, .34, 1] };
   fetch('data/skills_mobs.json?v=1').then(function(r){ return r.json(); }).then(function(j){ D = j.skills; H = j.mobs; }).catch(function(){});
@@ -31,6 +33,8 @@
     var cor = COR[el] || COR[0], m = new T.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, transparent: true, depthWrite: false, side: T.DoubleSide, extensions: { derivatives: true }, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3,
       uniforms: { uCor: { value: new T.Vector3(cor[0], cor[1], cor[2]) }, uU: { value: 0 }, uFim: { value: 0 }, uT: { value: 0 }, uA: { value: a }, uB: { value: b }, uF: { value: k === 'rect' ? 0 : k === 'cone' ? 1 : 2 }, uE: { value: window.MobFx.estilo }, uO: { value: 0 } } });
     var o = new T.Mesh(g, m); o.frustumCulled = false; o.renderOrder = 4; C.cena.add(o); return o; }
+  function limpo(w){ return w >= .8 ? Math.min(.45, w * .4) : 0; }      /* segundos de chao limpo antes do golpe */
+  function forca(k, w){ var L = limpo(w); return Math.max(0, Math.min(1, k / .12, L ? (w - L - k) / .16 : 1)); }      /* k = segundos desde que a marca apareceu */
   function local(q){ if(C.base){ q = q.slice(); q[3] = C.base(q[3]); } return q; }      /* Torre: o servidor manda a altura do andar, a pagina conta do zero */
   function some(o){ if(!o) return; C.cena.remove(o); o.geometry.dispose(); o.material.dispose(); }
   function fx(L, o){ return (L || []).map(function(n){ return window.L2FX && L2FX.pronto && L2FX.tem(n) ? L2FX.toca(n, o) : null; }).filter(Boolean); }
@@ -55,6 +59,7 @@
     var L = alvos().filter(function(a){ return dentro(q, a.x, a.z); }); if(L.length) L.slice(0, 1).forEach(function(a){ estoura(s, a, q[4]); });
     else estoura(s, { x: q[1] + Math.sin(q[4]) * q[5] * .6, z: q[2] + Math.cos(q[4]) * q[5] * .6, y: q[3] }, q[4]); }      /* errou: o golpe pega o ar na frente do mob */
   window.MobFx = {
+    limpo: limpo, forca: forca,
     estilo: 0,      /* 0 = miolo com energia; 1 = so o contorno e a onda */
     recebe: function(e, ctx){ if(!C) C = ctx(); if(!D) return; var m = C.mob(e.id); if(!m || m.dead) return; var S = C.eu(); if(Math.hypot(m.x - S.px, m.z - S.pz) > 70) return;
       if(e.f === 2){ if(m.hab){ some(m.hab.g); m.hab.g = null; m.hab.fim = true; acaba(m.hab); } return; }
@@ -71,16 +76,16 @@
     tick: function(dt){ if(!C) return; var i;
       for(i = vivos.length - 1; i >= 0; i--){ var s = vivos[i], u; s.t += dt;
         if(s.m.dead || s.fim){ some(s.g); acaba(s); vivos.splice(i, 1); continue; }
-        if(s.g){ s.tm += dt; u = s.g.material.uniforms; u.uT.value = s.tm; if(!s.solto){ u.uU.value = Math.min(1, s.tm / Math.max(.1, s.w)); u.uO.value = Math.min(1, s.tm / .15); } }
+        if(s.g){ s.tm += dt; u = s.g.material.uniforms; u.uT.value = s.tm; if(!s.solto){ u.uU.value = limpo(s.w) ? 1 : Math.min(1, s.tm / Math.max(.1, s.w)); u.uO.value = forca(s.tm, s.w); } }
         if(!s.solto && s.t >= s.T){ if(!s.q && s.t < s.T + .5) continue; solta(s); }
-        if(s.solto){ s.tf += dt; if(s.g){ u = s.g.material.uniforms; var v = s.tf / .28; u.uU.value = 1; u.uFim.value = Math.max(0, 1 - v); u.uO.value = Math.max(0, 1 - v); if(v >= 1){ some(s.g); s.g = null; } } if(s.tf > .9){ acaba(s); vivos.splice(i, 1); } } }
+        if(s.solto){ s.tf += dt; if(s.g && limpo(s.w)){ some(s.g); s.g = null; } if(s.g){ u = s.g.material.uniforms; var v = s.tf / .28; u.uU.value = 1; u.uFim.value = Math.max(0, 1 - v); u.uO.value = Math.max(0, 1 - v); if(v >= 1){ some(s.g); s.g = null; } } if(s.tf > .9){ acaba(s); vivos.splice(i, 1); } } }
       for(i = voos.length - 1; i >= 0; i--){ var f = voos[i], q = f.s.q, fim = false; f.d += VOO * dt; f.p.x = q[1] + Math.sin(q[4]) * f.d; f.p.z = q[2] + Math.cos(q[4]) * f.d; f.p.y = C.chao(f.p.x, f.p.z, q[3]) + Math.max(.9, Math.min(1.6, f.y0));
         if(f.g){ f.g.position.set(f.p.x, f.p.y, f.p.z); f.g.rotation.y = q[4]; }
         var L = alvos(); for(var j = 0; j < L.length; j++) if(dentro(q, L[j].x, L[j].z) && Math.hypot(L[j].x - f.p.x, L[j].z - f.p.z) < .9){ estoura(f.s, L[j], q[4]); fim = true; break; }
         if(fim || f.d >= q[5]){ f.no.parent = null; if(f.g) C.cena.remove(f.g); voos.splice(i, 1); } }
       for(i = chefes.length - 1; i >= 0; i--){ var c = chefes[i], U = c.g.material.uniforms, k = c.t += dt, w = (k - c.d) / c.w, mo = w < 1 && C.mob(c.id); if(k < c.d) continue;
         if(w < 1 && (!mo || mo.dead)){ some(c.g); chefes.splice(i, 1); continue; }      /* chefe caiu antes do golpe: a marca some */
-        U.uT.value = k; U.uU.value = Math.min(1, w); if(w < 1) U.uO.value = Math.min(1, (k - c.d) / .12); else { var r = 1 - (k - c.d - c.w) / .28; U.uFim.value = U.uO.value = Math.max(0, r); if(r <= 0){ some(c.g); chefes.splice(i, 1); } } } },
+        U.uT.value = k; U.uU.value = limpo(c.w) ? 1 : Math.min(1, w); if(w < 1) U.uO.value = forca(k - c.d, c.w); else { var r = 1 - (k - c.d - c.w) / .28; U.uFim.value = U.uO.value = Math.max(0, r); if(r <= 0){ some(c.g); chefes.splice(i, 1); } } } },
     /* golpes marcados dos chefes (mtele): [forma, x, z, y, ang, a, b, espera, duracao] */
     chefe: function(e, ctx){ if(!C) C = ctx(); if(!e || !e.L) return; var S = C.eu(); e.L.forEach(function(q){ if(Math.hypot(q[1] - S.px, q[2] - S.pz) > 80) return; chefes.push({ g: marca(local(q), 0), id: e.id, t: 0, d: q[7] || 0, w: Math.max(.2, q[8] || .8) }); }); },
     projDe: function(m, ctx){ if(!C) C = ctx(); var L = D && H[m.type] || [], i; for(i = 0; i < L.length; i++) if(D[L[i]].proj) return proj(D[L[i]].proj); return null; },
