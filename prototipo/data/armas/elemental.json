@@ -640,7 +640,7 @@
     {
       "name": "Self Heal",
       "pose": "e_s2",
-      "cd": 10.0,
+      "cd": 5.0,
       "dmg": 0,
       "dur": 0.28,
       "range": 6,

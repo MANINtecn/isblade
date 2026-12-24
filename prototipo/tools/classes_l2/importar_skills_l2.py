@@ -39,7 +39,7 @@ for s in J['skills'] + ([J['basico']] if J.get('basico') else []):
     if not l2 or l2.get('id') not in SK: continue
     sk, niv = SK[l2['id']], arvore.get(l2['id'], {})
     reuse = val(sk, 'reuseDelay', 1)
-    if reuse and s is not J.get('basico'): s['cd'] = round(reuse / 1000, 2); l2['reuse'] = s['cd']
+    if reuse and s is not J.get('basico'): l2['reuse'] = round(reuse / 1000, 2); s['cd'] = {1216: 5.0}.get(l2['id'], l2['reuse'])      # Self Heal: 10 s no L2, 5 s aqui (dono 24/12/2026)
     if sk['set'].get('skillType') in ('MDAM', 'PDAM', 'DRAIN', 'BLOW', 'CHARGEDAM') and ('power' in sk['set'] or 'power' in sk['tab']):      # em SLEEP/DEBUFF o 'power' e a CHANCE, nao dano
         tabela = [[niv[l], round(val(sk, 'power', l))] for l in sorted(niv)] if niv else [[1, round(val(sk, 'power', 1))]]
         if s is not J.get('basico'): s['niveis'] = tabela; s['dmg'] = tabela[-1][1]

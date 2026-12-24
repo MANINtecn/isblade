@@ -500,13 +500,10 @@ export const L2Hud = {
         } else {
           iconEl.innerHTML = '';
         }
-        if (autoEl) {
-          var ssL = typeof window.__ssAuto === 'function' ? window.__ssAuto() : [];
-          autoEl.style.display = (ehTiroL2(data) && ssL.indexOf(data.consumKey || data.id) >= 0) ? 'block' : 'none';
-        }
       }
     });
 
+    this.marcaTiros();
     // Sincroniza mapa de teclas para o loop do jogo
     var map = {};
     this.slots.forEach(function(d, i) {
@@ -518,11 +515,23 @@ export const L2Hud = {
     if (typeof window.__hotbarKeys === 'function') window.__hotbarKeys(map);
   },
 
+  /* [tiro-ligado 24/12/2026] brilho nativo no slot do Soulshot/Spiritshot ligado; roda no laco da HUD porque ligar/desligar vem do servidor e nao redesenha a barra */
+  marcaTiros: function() {
+    var self = this, L = typeof window.__ssAuto === 'function' ? window.__ssAuto() : [];
+    document.querySelectorAll('.l2-sc-slot').forEach(function(el, i) {
+      var d = self.slots[i], a = el.querySelector('.l2-sc-auto-border'), v;
+      if (!a) return;
+      v = d && d.type === 'item' && L.indexOf(d.consumKey || d.id) >= 0 && ehTiroL2(d) ? 'block' : 'none';
+      if (a.style.display !== v) a.style.display = v;
+    });
+  },
+
   hookUpdates: function() {
     var self = this;
     setInterval(function() {
       var S = window.S;
       if (!S) return;
+      self.marcaTiros();
 
       // 1. Atualiza StatusWnd (CP, HP, MP, EXP, Nível, Nome)
       var pName = localStorage.getItem('isblade.player_name') || 'Ikarus';

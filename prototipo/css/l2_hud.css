@@ -240,21 +240,20 @@
   pointer-events: none;
 }
 
-/* Borda rotativa de Soulshot Automático estilo Lineage 2 */
+/* Soulshot/Spiritshot ligado: brilho NATIVO do L2 (L2_SkillTime.ToggleEffect001-013 do cliente, 13 quadros de 32 px) por cima do icone [dono 24/12/2026] */
 #l2-shortcut-wnd .l2-sc-auto-border {
   display: none;
   position: absolute;
-  inset: -2px;
-  border: 2px dashed #ffe066;
-  border-radius: 3px;
+  inset: 0;
   pointer-events: none;
-  animation: l2-spin-border 3.6s linear infinite;
-  box-shadow: 0 0 6px rgba(255, 224, 102, 0.8), inset 0 0 4px rgba(255, 224, 102, 0.4);
+  background: url("../assets/ui/toggle_effect_l2.png?v=1") 0 0 / 1300% 100% no-repeat;
+  mix-blend-mode: screen;
+  animation: l2-toggle-effect 1.3s steps(13, jump-none) infinite;
 }
 
-@keyframes l2-spin-border {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+@keyframes l2-toggle-effect {
+  from { background-position: 0 0; }
+  to { background-position: 100% 0; }
 }
 
 /* --------------------------------------------------------------------------

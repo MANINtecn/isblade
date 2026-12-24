@@ -3,6 +3,7 @@
 <html lang="pt-BR">
 
 <head>
+<script src="js/barra_carga.js?v=1"></script>
 <script>/* [pagina-unica] 09/11/2026: Cruma, Fortaleza e Pantano agora ficam no mundo aberto da cidade (sem trocar de pagina) */(function(){var m=/[?&]mapa=(fortress|blazing_swamp|curuma)/.exec(location.search);if(m)location.replace('cidade.html?local='+({curuma:'curuma',fortress:'fortress',blazing_swamp:'pantano'})[m[1]]);})();</script>
 
 <meta charset="utf-8">
@@ -11,7 +12,7 @@
 
 <title>L2 Ikarus - Arena</title>
 
-<link rel="stylesheet" href="css/l2_hud.css?v=46">
+<link rel="stylesheet" href="css/l2_hud.css?v=47">
 <link rel="stylesheet" href="css/mu_hud.css?v=36">
 <link rel="stylesheet" href="css/hud_clean.css?v=7">
 
@@ -22,15 +23,10 @@ var arenaLoadedItems = 0;
 var arenaTotalItems = 6;
 var arenaLoadingFinished = false;
 
-function updateArenaLoading(msg){
+function updateArenaLoading(){
   arenaLoadedItems++;
   var pct = Math.min(100, Math.max(10, Math.round((arenaLoadedItems / arenaTotalItems) * 100)));
-  var fill = document.getElementById('l2LoadingBarFill');
-  var txt = document.getElementById('l2LoadingPercent');
-  var status = document.getElementById('l2LoadingStatus');
-  if(fill) fill.style.width = pct + '%';
-  if(txt) txt.textContent = pct + '%';
-  if(status && msg) status.textContent = msg;
+  BarraCarga.alvo(pct * .7);      /* [barra-carga] js/barra_carga.js */
 
   if(arenaLoadedItems >= arenaTotalItems){
     finishArenaLoading();
@@ -41,7 +37,7 @@ function updateArenaLoading(msg){
 var arenaHold = /[?&](mapa=(fortress|blazing_swamp|curuma|dion|torre)|mode=duel)/.test(location.search);
 function arenaSoltaLoading(){
   arenaHold = false;
-  if(!arenaLoadingFinished) return;
+  if(!arenaLoadingFinished) return; BarraCarga.fim('Mundo pronto! Entrando…');
   var screen = document.getElementById('l2LoadingScreen');
   if(screen){ screen.style.opacity = '0'; screen.style.pointerEvents = 'none'; setTimeout(function(){ screen.style.display = 'none'; }, 850); }
 }
@@ -50,18 +46,13 @@ setTimeout(function(){ arenaSoltaLoading(); }, 90000);      /* seguranca: se o d
 function finishArenaLoading(){
   if(arenaLoadingFinished) return;
   if(window.AssetsWeb && AssetsWeb.quieto && !window.__quietoOk){      /* [carregamento] espera os modelos chegarem antes de abrir o jogo */
-    if(!window.__quietoEsp){ window.__quietoEsp = true; var st0 = document.getElementById('l2LoadingStatus'); if(st0) st0.textContent = 'Preparando o mundo...';
+    if(!window.__quietoEsp){ window.__quietoEsp = true; BarraCarga.alvo(85);
       AssetsWeb.quieto(function(){ window.__quietoOk = true; try{ window.aquecerSkillsTodas && aquecerSkillsTodas(); }catch(_){} finishArenaLoading(); }); }
     return;
   }
   try{ window.aquecerSkillsTodas && aquecerSkillsTodas(); }catch(_){}      /* [aquece-skills] idempotente */
   arenaLoadingFinished = true;
-  var fill = document.getElementById('l2LoadingBarFill');
-  var txt = document.getElementById('l2LoadingPercent');
-  var status = document.getElementById('l2LoadingStatus');
-  if(fill) fill.style.width = '100%';
-  if(txt) txt.textContent = '100%';
-  if(status) status.textContent = arenaHold ? 'Carregando o destino...' : 'Mundo pronto! Entrando no Santuário...';
+  if(arenaHold) BarraCarga.alvo(97); else BarraCarga.fim('Mundo pronto! Entrando…');
 
   if(arenaHold) return;
   setTimeout(function(){
@@ -91,8 +82,7 @@ function returnToCity(){
       screen.style.display = 'flex';
       screen.style.opacity = '1';
       screen.style.pointerEvents = 'all';
-      var status = document.getElementById('l2LoadingStatus');
-      if(status) status.textContent = 'Retornando a Dion...';
+      BarraCarga.fim('Retornando a Dion…');
       var title = document.getElementById('l2LoadingTitle');
       if(title) title.textContent = 'DION · CIDADE INICIAL';
       var bar = document.getElementById('l2LoadingBarFill');
@@ -188,9 +178,6 @@ html,body{height:100%;background:var(--bg);color:var(--ink);font-family:system-u
 
 #gfill{background:linear-gradient(90deg,#b8860b,#f5c451)}
 
-#combo{left:16px;top:176px;font-size:15px;font-weight:800;letter-spacing:.12em;color:var(--gold);text-shadow:0 0 14px rgba(245,196,81,.6)}
-
-#combo b{font-size:34px;margin-right:4px}
 
 #hunter{margin-top:6px;font-size:11px;color:var(--dim)}
 
@@ -476,7 +463,8 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/mago_fx.js?v=4"></script>
 <script src="js/mago_fx2.js?v=1"></script>
 <script src="js/clerigo_fx.js?v=9"></script>
-<script src="js/l2fx.js?v=16"></script>
+<script src="js/l2fx.js?v=19"></script>
+<script src="js/levelup_l2.js?v=3"></script>
 <script src="js/mob_fx.js?v=1"></script>
 <script src="js/elemental_fx.js?v=14"></script>
 <script src="js/guerreiro_fx.js?v=28"></script>
@@ -518,7 +506,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
     </div>
     <div class="l2b-trilho" style="max-width:100%"><div class="l2b-vao"><i id="l2LoadingBarFill" class="l2b-fill" style="width:5%"></i></div><div id="l2LoadingPercent" class="l2b-pct">0%</div></div>
     <div id="l2LoadingStatus" style="font-size:11.5px;color:#94a3b8;margin-top:8px;font-weight:500;text-shadow:0 1px 4px #000">
-      Carregando arquitetura do santuário e armas sagradas...
+      Renderizando o mundo…
     </div>
   </div>
 </div>
@@ -567,7 +555,6 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 
 <div id="chain" class="ui"></div>
 
-<div id="combo" class="ui"></div>
 
 <div id="perf" class="ui"></div>
 
@@ -745,7 +732,7 @@ function ckSet(k,v){try{localStorage.setItem(ck(k),v);}catch(_){}}
 import { Torre } from './js/torre.js?v=10';
 var TORRE_MODE=/[?&]mapa=torre/.test(location.search);var MAPA_ABERTO=(location.search.match(/[?&]mapa=(fortress|blazing_swamp|curuma|dion)/)||[])[1]||null;/* [mapas-abertos] */var TORRE_DG=!/[?&]dg=classica/.test(location.search);/* DG da torre: portal -> dificuldade -> torre (?dg=classica volta as salas antigas) */window.Torre=Torre;/* >>> CLAUDE [torre] mapa da torre do Baium (3 andares); ?mapa=torre&cenario=0 */
 /* <<< CLAUDE [guardiao] */
-import { MuHud } from './js/mu_hud.js?v=60';
+import { MuHud } from './js/mu_hud.js?v=61';
 
 window.THREE = THREE;
 
@@ -1912,9 +1899,9 @@ if(!/[?&]cenario=0/.test(location.search)&&!MAPA_ABERTO){
 
   floor.position.y=-.3;/* o chao quadriculado antigo vira fundo, abaixo do piso novo */
 
-  cenLoad('env_arena_floor_01.glb',function(o){o.position.y=-.25;scene.add(o);updateArenaLoading('Piso ancestral posicionado...');});
+  cenLoad('env_arena_floor_01.glb',function(o){o.position.y=-.25;scene.add(o);updateArenaLoading();});
 
-  cenLoad('env_arena_wall_01.glb',function(o){scene.add(o);updateArenaLoading('Muralhas sagradas alinhadas...');});
+  cenLoad('env_arena_wall_01.glb',function(o){scene.add(o);updateArenaLoading();});
 
   cenLoad('env_banner_pole_01.glb',function(o){
 
@@ -1928,7 +1915,7 @@ if(!/[?&]cenario=0/.test(location.search)&&!MAPA_ABERTO){
 
     });
 
-    updateArenaLoading('Mastros e estandartes erguidos...');
+    updateArenaLoading();
 
   });
 
@@ -2176,7 +2163,7 @@ function getPlayerIdleClip(){
 
 var MX={clips:{},assets:{},loaded:0,ready:false};
 
-function clipDone(){MX.loaded++;if(MX.loaded===CLIPFILES.length){MX.ready=true;updateArenaLoading('Habilidades marciais sincronizadas...');tryInit();}}
+function clipDone(){MX.loaded++;if(MX.loaded===CLIPFILES.length){MX.ready=true;updateArenaLoading();tryInit();}}
 
 function loadClips(){
 
@@ -4702,7 +4689,7 @@ function rankFight(){
 
   var r=pts>=9?'SSS':pts>=8?'SS':pts>=7?'S':pts>=6?'A':pts>=5?'B':'C';
 
-  banner('RANK '+r,Math.round(t)+'s  -  combo maximo '+S.maxCombo+'  -  dano sofrido '+S.dmgTaken,'#f5c451');
+  banner('RANK '+r,Math.round(t)+'s  -  dano sofrido '+S.dmgTaken,'#f5c451');
 
 }
 
@@ -6528,7 +6515,7 @@ window.dgBossDuelDefeated = dgBossDuelDefeated;
 function startBaiumDirectFight(){
   /* [duelo-toi] o duelo com o Baium acontece na CASA DELE (salao circular do 3o andar da Torre, raio 62), numa instancia so sua: carrega o mapa na primeira vez */
   if(!TORRE_MODE&&!Torre.pronto){
-    if(!Torre._carregando){Torre._carregando=true;banner('CARREGANDO A CASA DO BAIUM...','Primeira vez: baixando o mapa da torre','#f5c451');
+    if(!Torre._carregando){Torre._carregando=true;banner('CARREGANDO A CASA DO BAIUM...','Renderizando o mundo','#f5c451');
       Torre.carregar(THREE,scene).then(function(){Torre._carregando=false;startBaiumDirectFight();}).catch(function(e){Torre._carregando=false;console.error('torre',e);banner('ERRO','Nao consegui carregar a casa do Baium','#ff6b6b');});}
     return;
   }
@@ -6647,7 +6634,7 @@ function torreDgStart(key){
   var cfg=DGD.torre&&DGD.torre[key];
   if(!cfg){banner('EM BREVE','Essa dificuldade ainda nao existe na torre','#ff6b6b');$('#diff').classList.remove('open');return;}
   if(!Torre.pronto){
-    if(!Torre._carregando){Torre._carregando=true;banner('CARREGANDO A TORRE...','Primeira vez: baixando o mapa (16 MB)','#f5c451');
+    if(!Torre._carregando){Torre._carregando=true;banner('CARREGANDO A TORRE...','Renderizando o mundo','#f5c451');
       Torre.carregar(THREE,scene).then(function(){Torre._carregando=false;torreDgStart(key);}).catch(function(e){Torre._carregando=false;console.error('torre',e);banner('ERRO','Nao consegui carregar a torre','#ff6b6b');});}
     return;
   }
@@ -6658,7 +6645,7 @@ function torreDgStart(key){
   DGD.rooms=[{name:cfg.nome,mobs:cfg.mobs,chest:cfg.bau}];
   ARENA=1e6;ARENA_DECOR.forEach(function(m){m.visible=false;});
   Torre.liberarPorta(false);Torre.fecharPorta();
-  banner('CARREGANDO MONSTROS...','Modelos do Lineage 2','#f5c451');
+  banner('DESPERTANDO AS CRIATURAS...','Prepare-se','#f5c451');
   mob3dCarregar(cfg.mobs.map(function(x){return x[0];})).then(function(){dgsPede(key,function(){torreDgLoad(false);});});/* [mob3d] [dg-servidor] */
 }
 function torreDgLoad(retry){
@@ -6773,7 +6760,7 @@ function pvpExitBtn(show){
 }
 function pvpStart(){/* [pvp-torre] a arena de PvP e o circulo gigante do Baium (3o andar da Torre): carrega o mapa na primeira vez */
   if(!Torre.pronto){
-    if(!Torre._carregando){Torre._carregando=true;banner('CARREGANDO A ARENA...','Primeira vez: baixando o mapa da torre','#f5c451');
+    if(!Torre._carregando){Torre._carregando=true;banner('CARREGANDO A ARENA...','Renderizando o mundo','#f5c451');
       Torre.carregar(THREE,scene).then(function(){Torre._carregando=false;pvpStart();}).catch(function(e){Torre._carregando=false;console.error('torre',e);banner('ERRO','Nao consegui carregar a arena','#ff6b6b');});}
     return;
   }
@@ -7188,10 +7175,10 @@ function statTxt(stats){return Object.keys(stats).map(function(k){var s=ITM.stat
 
 function saveInv(){if(INV_SRV)return;try{ckSet('isblade.inv',JSON.stringify(INV));}catch(_){}}
 /* [inventario-servidor] online, o inventario e a adena vem do servidor (servidor/inventario.js): aqui so se pede e se mostra */
-var INV_SRV=false,ADENA=0,CONSUM={};window.__invDados=function(){return {itm:ITM,inv:INV,consum:CONSUM};};/* [fase5] peso do L2 na janela de status (js/status.js) */
+var INV_SRV=false,ADENA=0,CONSUM={},SS_AUTO=[];window.__ssAuto=function(){return SS_AUTO;};window.__invDados=function(){return {itm:ITM,inv:INV,consum:CONSUM};};/* [fase5] peso do L2 na janela de status (js/status.js) */
 function invDoServidor(m){
   if(!m||!m.inv||!Array.isArray(m.inv.items))return;
-  INV={items:m.inv.items,equip:m.inv.equip||{}};ADENA=m.inv.adena|0;CONSUM=m.inv.consum||{};INV_SRV=true;
+  INV={items:m.inv.items,equip:m.inv.equip||{}};ADENA=m.inv.adena|0;CONSUM=m.inv.consum||{};SS_AUTO=Array.isArray(m.inv.auto)?m.inv.auto:[];INV_SRV=true;
   var w=findItem(INV.equip.weapon),b=w&&baseOf(w.base);if(b&&b.weapon&&wpnDoItem(b.weapon)!==WPN)setWeapon(wpnDoItem(b.weapon));
   try{Brilho.aplica('eu',function(){return vrm;},w?(w.en|0):0);}catch(_){}/* [ferreiro] brilho da arma a partir de +4 */
   armaGrau(vrm);/* [graus] modelo da arma pelo grau */
@@ -7233,7 +7220,7 @@ function ssTiro(an){/* [soulshot] o servidor desconta; aqui aplica o bonus no da
     }
   }catch(_){}
 }
-function ssRecebido(m){if(!m||!m.id)return;var tinha=CONSUM[m.id]|0;if(m.n>0)CONSUM[m.id]=m.n;else{delete CONSUM[m.id];if(tinha){try{Chat.sistema('Seus '+(window.Loja?Loja.nome(m.id):m.id)+' acabaram.');}catch(_){}}}try{Loja.atualiza();}catch(_){}}
+function ssRecebido(m){if(!m||!m.id)return;if(m.fim)SS_AUTO=SS_AUTO.filter(function(k){return k!==m.id;});var tinha=CONSUM[m.id]|0;if(m.n>0)CONSUM[m.id]=m.n;else{delete CONSUM[m.id];if(tinha){try{Chat.sistema('Seus '+(window.Loja?Loja.nome(m.id):m.id)+' acabaram.');}catch(_){}}}try{Loja.atualiza();}catch(_){}}
 function curaDoServidor(hp,m){if(typeof hp==='number'){S.php=hp;renderHud();if(m&&m.de&&(m.q|0)>0)floatText('+'+(m.q|0),'#7dff9a',22,'p');}}/* [clerigo] cura de outro jogador mostra o valor */
 function dropRecebido(m){if(m&&(m.adena>0||(m.itens&&m.itens.length)))try{Expedicao.ev('drop');}catch(_){}
   var R=ITM.rarities;
@@ -7704,7 +7691,7 @@ function aplicaProg(p,ini){
   var antes=S.lvl;S.lvl=p.lvl;if(p.nat)S.nat=p.nat;/* [fase5] status do L2 vindos do servidor */S.xp=p.xp;if(p.need)S.need=p.need;if(p.max)S.max=p.max;if(p.classe){var _cA=S.classe;S.classe=p.classe;if(_cA&&_cA!==p.classe&&RAMOS_L2[_cA]){try{localStorage.setItem('isblade.weapon',p.classe);}catch(_){}try{banner('NOVA CLASSE',(DATA.armas[p.classe]&&DATA.armas[p.classe].name)||p.classe,'#f5c451');}catch(_){}setTimeout(function(){location.reload();},1800);}}/* [classes-l2] escolheu a classe no Nv 20 */S.pontos=p.pontos|0;if(p.attr)S.attr=p.attr;if(p.st)S.atr=p.st;
   if(S.lvl!==antes||ini){try{buildSkills();}catch(_){}try{ajustaBarraL2();}catch(_){}}
   try{applyStats();}catch(_){}
-  if(!ini&&p.subiu){var un=skillsNovas(antes,S.lvl);try{SFX.levelup();}catch(_){}banner('NIVEL '+S.lvl,(p.pontos?p.pontos+' pontos para distribuir (U)':'')+(un.length?'  -  nova skill: '+un.join(', '):''),'#f5c451');}
+  if(!ini&&p.subiu){var un=skillsNovas(antes,S.lvl);try{SFX.levelup();}catch(_){}try{if(window.LevelUpL2&&vrm&&vrm.root)LevelUpL2.toca(scene,vrm.root);}catch(_){}banner('NIVEL '+S.lvl,(p.pontos?p.pontos+' pontos para distribuir (U)':'')+(un.length?'  -  nova skill: '+un.join(', '):''),'#f5c451');}
   else if(!ini&&p.ganhou)floatText('+'+p.ganhou+' XP','#9fc2ff',16,'p');
   if(!ini&&p.perdeu){floatText('-'+p.perdeu+' XP','#ff8a8a',18,'p');try{Chat.sistema('Você morreu e perdeu '+p.perdeu+' de XP.');}catch(_){}}/* [morte-l2] */
   else if(!ini&&p.perdeu===0){try{Chat.sistema(p.pvp?'Você foi derrotado por outro jogador: sem perda de XP.':'Você morreu. Abaixo do nível 10 não se perde XP.');}catch(_){}}
@@ -8562,9 +8549,6 @@ function frame2(dt,T){
 
   }
 
-  var cbEl=$('#combo'),cbTxt=S.combo>=2?String(S.combo):'';
-
-  if(cbEl.dataset.v!==cbTxt){cbEl.dataset.v=cbTxt;cbEl.innerHTML=cbTxt?('<b>'+cbTxt+'</b>COMBO'):'';}
 
   /* ---- jogador ---- */
 
@@ -9554,7 +9538,7 @@ function switchCharacter(type){
 
     applyWeaponVis(vrm);
     gestMsg(type + ' pronto!');
-    updateArenaLoading('Guerreiro pronto para o combate!');
+    updateArenaLoading();
     tryInit();
 
   };
@@ -9894,7 +9878,7 @@ loadBaium(function(r){
 
   enemy.children.forEach(function(c){c.visible=false;});
 
-  enemy.add(r.root);boss=r;updateArenaLoading('Baium pronto para o despertar...');tryInit();
+  enemy.add(r.root);boss=r;updateArenaLoading();tryInit();
 
   gestMsg('Baium (Raid Boss Lv 75) despertou!');
 
@@ -9908,7 +9892,7 @@ if(DG.on)dgHub();
 /* >>> CLAUDE [portal-cidade] ?go=normal|medio|hard|pvp: vem do portal da cidade e vai DIRETO (sem santuario). Em grupo: o lider inicia; quem entra depois cai na mesma dungeon. */
 (function(){var mm=location.search.match(/[?&]go=(\w+)/);if(!mm||!DG.on)return;var go=mm[1];DG.deCidade=true;
   var ov=document.createElement('div');ov.id='dgEntrar';ov.style.cssText='position:fixed;inset:0;z-index:99998;background:#05060d;color:#cfe6ff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 18px system-ui,sans-serif;letter-spacing:.12em';
-  ov.innerHTML='<div>'+(go==='pvp'?'ENTRANDO NA ARENA...':'ENTRANDO NA DUNGEON...')+'</div><small id="dgEntrarTxt" style="opacity:.7;margin-top:8px;font-weight:500;letter-spacing:.04em">Carregando</small>';document.body.appendChild(ov);
+  ov.innerHTML='<div>'+(go==='pvp'?'ENTRANDO NA ARENA...':'ENTRANDO NA DUNGEON...')+'</div><small id="dgEntrarTxt" style="opacity:.7;margin-top:8px;font-weight:500;letter-spacing:.04em">Renderizando o mundo…</small>';document.body.appendChild(ov);
   function msg(t){var e=document.getElementById('dgEntrarTxt');if(e)e.textContent=t;}
   function fecha(){var e=document.getElementById('dgEntrar');if(e)e.remove();}
   var t0=Date.now(),tOn=0,iniciou=false;

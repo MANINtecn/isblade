@@ -30,11 +30,12 @@
   <div class="box">
     <div class="dica" id="dica"><small id="dn">Dica 1</small><p id="dt"></p></div>
     <div class="l2b-trilho"><div class="l2b-vao"><i id="barra" class="l2b-fill"></i></div></div>
-    <div class="info"><span id="etapa">Preparando…</span><span><span id="info2"></span> &nbsp; <span id="pct">0%</span></span></div>
-    <p class="pula" id="pula">Demorando? <a href="selecao.html">Entrar mesmo assim</a> (o resto carrega durante o jogo) &nbsp;·&nbsp; <a href="#" id="limpa">Limpar o cache do jogo e tentar de novo</a><br><small id="diag"></small></p>
+    <div class="info"><span id="etapa">Renderizando o mundo…</span><span id="pct">0%</span></div>
+    <p class="pula" id="pula">Demorando? <a href="selecao.html">Entrar mesmo assim</a><span id="trava" style="display:none"> &nbsp;·&nbsp; <a href="#" id="limpa">Tentar de novo</a></span><br><small id="diag"></small></p>
   </div>
 </main>
 <script src="js/conta.js?v=5"></script>
+<script src="js/barra_carga.js?v=1"></script>
 <script>
 (function(){
   if(!Conta.logado() && !Conta.convidado()){ location.replace('login.html'); return; }
@@ -61,33 +62,31 @@
   function dica(){ var d = q('dica'); d.style.opacity = 0; setTimeout(function(){ q('dn').textContent = 'Dica ' + (di % DICAS.length + 1) + ' de ' + DICAS.length; q('dt').textContent = DICAS[di % DICAS.length]; di++; d.style.opacity = 1; }, 450); }
   q('dn').textContent = 'Dica ' + (di + 1) + ' de ' + DICAS.length; q('dt').textContent = DICAS[di++ % DICAS.length]; setInterval(dica, 5500);
   setTimeout(function(){ q('pula').style.display = 'block'; }, 10000);
-  q('limpa').onclick = function(e){ e.preventDefault(); q('diag').textContent = 'Limpando…';      /* so o cache do aplicativo; seus personagens e a conta ficam */
+  q('limpa').onclick = function(e){ e.preventDefault(); q('diag').textContent = 'Reiniciando…';      /* so o cache do aplicativo; seus personagens e a conta ficam */
     var fs = []; try { if(navigator.serviceWorker) fs.push(navigator.serviceWorker.getRegistrations().then(function(rs){ return Promise.all(rs.map(function(r){ return r.unregister(); })); })); } catch(x){}
     try { if(window.caches) fs.push(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return k.indexOf('is-') === 0; }).map(function(k){ return caches.delete(k); })); })); } catch(x){}
     Promise.all(fs).catch(function(){}).then(function(){ location.reload(); }); };
   /* vigia: sem nenhum byte novo por 30 s, segue para o lobby (o resto carrega durante o jogo) em vez de ficar parado */
   var visto = -1, parado = 0;
-  setInterval(function(){ if(fim) return; if(feito === visto){ parado += 1; q('diag').textContent = 'Sem progresso ha ' + parado * 5 + ' s…'; if(parado >= 6){ terminou(); } } else { visto = feito; parado = 0; q('diag').textContent = ''; } }, 5000);
+  setInterval(function(){ if(fim) return; if(feito === visto){ parado += 1; q('trava').style.display = ''; if(parado >= 6){ terminou(); } } else { visto = feito; parado = 0; q('trava').style.display = 'none'; } }, 5000);
 
-  var ETAPAS = [['personagens', 'Preparando seus personagens…'], ['talking_island', 'Montando Dion…'], ['baium', 'Acordando o Baium…'], ['fx', 'Acendendo os efeitos…'], ['audio', 'Afinando os sons…'], ['l2_sounds', 'Afinando os sons…'], ['hud', 'Desenhando a interface…'], ['cenario', 'Erguendo as muralhas…']];
-  function etapa(u){ for(var i = 0; i < ETAPAS.length; i++) if(u.indexOf('/' + ETAPAS[i][0]) >= 0) return ETAPAS[i][1]; return 'Baixando recursos do jogo…'; }
+  BarraCarga.usa({ barra: 'barra', pct: 'pct', frase: 'etapa' });      /* [barra-carga] frase e porcentagem; tamanho dos arquivos fica escondido (dono 24/12/2026) */
   var t0 = Date.now(), feito = 0, total = 1, fim = false;
   var pull = Conta.puxar();                                           /* traz os personagens da conta enquanto baixa os arquivos */
-  function pinta(){ var p = Math.min(100, Math.round(feito / total * 100)); q('barra').style.width = p + '%'; q('pct').textContent = p + '%'; }
+  function pinta(){ BarraCarga.alvo(Math.min(99, feito / total * 100)); }
   function terminou(){
-    if(fim) return; fim = true; feito = total; pinta(); q('etapa').textContent = 'Tudo pronto! Entrando no lobby…';
+    if(fim) return; fim = true; feito = total; BarraCarga.fim('Tudo pronto! Entrando no lobby…');
     pull.then(function(){ setTimeout(function(){ location.href = 'selecao.html'; }, Math.max(700, 3200 - (Date.now() - t0))); });       /* mostra pelo menos 3 s: da tempo de ler uma dica */
   }
-  var baixado = 0, mbTot = 0;
-  function mb(b){ return (b / 1e6).toFixed(b < 1e7 ? 1 : 0); }
+  var baixado = 0;
   var cj = ('AbortController' in window) ? new AbortController() : null, tj = setTimeout(function(){ if(cj) cj.abort(); }, 8000);          /* lista de arquivos: 8 s ou segue sem pre-carga */
   fetch('assets/precarga.json', { cache: 'no-cache', signal: cj ? cj.signal : undefined }).then(function(r){ clearTimeout(tj); return r.json(); }).then(function(L){
     var itens = (L.itens || []).filter(function(i){ return i.e !== 0; });                 /* so o essencial (lobby e cidade); Baium e arena baixam quando forem usados */
-    total = Math.max(1, itens.reduce(function(a, i){ return a + i.b; }, 0)); mbTot = total; var idx = 0, vivos = 0;
-    function soma(n){ baixado += n; feito = baixado; pinta(); q('info2').textContent = mb(Math.min(baixado, mbTot)) + ' de ' + mb(mbTot) + ' MB'; }
+    total = Math.max(1, itens.reduce(function(a, i){ return a + i.b; }, 0)); var idx = 0, vivos = 0;
+    function soma(n){ baixado += n; feito = baixado; pinta(); }
     function proximo(){
       if(idx >= itens.length){ if(vivos === 0) terminou(); return; }
-      var it = itens[idx++], contou = 0; vivos++; q('etapa').textContent = etapa(it.u);
+      var it = itens[idx++], contou = 0; vivos++;
       function fimItem(){ if(contou < it.b) soma(it.b - contou); vivos--; proximo(); }
       var ctl = ('AbortController' in window) ? new AbortController() : null, to = setTimeout(function(){ if(ctl) ctl.abort(); }, 90000);       /* arquivo parado 90 s: pula (carrega depois no jogo) */
       fetch(it.u, ctl ? { signal: ctl.signal } : {}).then(function(r){

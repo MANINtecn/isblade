@@ -118,7 +118,7 @@ def skill(A, sid, nome_pose, kind, extra):
     sk = SK[sid]; niv = A.get(sid) or {1: 1}; top = max(niv)
     tabela = [[niv[l], round(val(sk, 'power', l) or 0)] for l in sorted(niv)]
     cr, rr, reuse = val(sk, 'castRange', top), val(sk, 'skillRadius', top), val(sk, 'reuseDelay', top)
-    s = {'name': sk['nome'], 'pose': nome_pose, 'cd': round((reuse or 3000) / 1000, 2), 'dmg': 0, 'dur': 0.28, 'range': round((cr or 150) * K, 1) if cr and cr > 0 else 6,
+    s = {'name': sk['nome'], 'pose': nome_pose, 'cd': 5.0 if sid == 1216 else round((reuse or 3000) / 1000, 2), 'dmg': 0, 'dur': 0.28, 'range': round((cr or 150) * K, 1) if cr and cr > 0 else 6,
          'half': 0.3, 'ifr': 0, 'intr': 1, 'hitk': 0.5, 'css': extra.pop('css', '#9fd0ff'), 'iconPng': 'skill%d' % sid,
          'l2': {'id': sid, 'tipo': sk['set'].get('skillType'), 'alvo': sk['set'].get('target'), 'castRange': cr, 'skillRadius': rr, 'reuse': reuse, 'minLvl': min(niv.values()), 'niveis': tabela}, 'unlock': 1}
     tipo = sk['set'].get('skillType')

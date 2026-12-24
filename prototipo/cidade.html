@@ -22,7 +22,7 @@
 
 
 
-<link rel="stylesheet" href="css/l2_hud.css?v=46">
+<link rel="stylesheet" href="css/l2_hud.css?v=47">
 <link rel="stylesheet" href="css/mu_hud.css?v=36">
 <link rel="stylesheet" href="css/hud_l2c.css?v=10">
 <link rel="stylesheet" href="css/mapa_l2.css?v=3">
@@ -30,6 +30,7 @@
 
 
 
+<script src="js/barra_carga.js?v=1"></script>
 <script>
 
 
@@ -182,11 +183,6 @@ html,body{height:100%;background:var(--bg);color:var(--ink);font-family:system-u
 
 
 
-#combo{left:16px;top:176px;font-size:15px;font-weight:800;letter-spacing:.12em;color:var(--gold);text-shadow:0 0 14px rgba(245,196,81,.6)}
-
-
-
-#combo b{font-size:34px;margin-right:4px}
 
 
 
@@ -785,7 +781,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/mago_fx.js?v=4"></script>
 <script src="js/mago_fx2.js?v=1"></script>
 <script src="js/clerigo_fx.js?v=9"></script>
-<script src="js/l2fx.js?v=16"></script>
+<script src="js/l2fx.js?v=19"></script>
 <script src="js/mob_fx.js?v=1"></script>
 <script src="js/elemental_fx.js?v=14"></script>
 <script src="js/guerreiro_fx.js?v=28"></script>
@@ -821,7 +817,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/l2_npcs.js?v=19"></script>
 <script src="js/dion_npcs.js?v=12"></script>
 <script src="js/marca_alvo.js?v=1"></script>
-<script src="js/levelup_l2.js?v=1"></script>
+<script src="js/levelup_l2.js?v=3"></script>
 <script src="js/dion_objetos.js?v=6"></script>
 <script src="js/trono_ui.js?v=2"></script>
 <script src="js/portoes_dion.js?v=1"></script>
@@ -863,7 +859,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 
     <div id="l2LoadingStatus" style="font-size:11.5px;color:#94a3b8;margin-top:8px;font-weight:500;text-shadow:0 1px 4px #000">
 
-      Carregando as casas, o castelo e a Catedral de Dion...
+      Renderizando o mundo…
 
     </div>
 
@@ -952,7 +948,6 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 
 
 
-<div id="combo" class="ui"></div>
 
 
 
@@ -1312,7 +1307,7 @@ function ckSet(k,v){try{localStorage.setItem(ck(k),v);}catch(_){}}
 
 /* <<< CLAUDE [guardiao] */
 
-import { MuHud } from './js/mu_hud.js?v=60';
+import { MuHud } from './js/mu_hud.js?v=61';
 
 
 
@@ -3872,7 +3867,7 @@ var l2LoadingFinished = false;
 
 
 
-function updateL2Loading(msg){
+function updateL2Loading(){
 
   var buildingPct = l2TotalBuildings > 0 ? (l2LoadedBuildings / l2TotalBuildings) : 0;
 
@@ -3882,19 +3877,7 @@ function updateL2Loading(msg){
 
 
 
-  var fill = document.getElementById('l2LoadingBarFill');
-
-  var txt = document.getElementById('l2LoadingPercent');
-
-  var status = document.getElementById('l2LoadingStatus');
-
-
-
-  if(fill) fill.style.width = totalPct + '%';
-
-  if(txt) txt.textContent = totalPct + '%';
-
-  if(status && msg) status.textContent = msg;
+  BarraCarga.alvo(totalPct * .7);      /* [barra-carga] js/barra_carga.js: anda aos poucos, com frase; sem contagem nem MB */
 
 
 
@@ -3913,7 +3896,7 @@ function finishL2Loading(){
   if(l2LoadingFinished) return;
 
   if(window.AssetsWeb && AssetsWeb.quieto && !window.__quietoOk){      /* [carregamento] so abre o jogo quando todos os modelos chegaram (antes abria no tempo e o resto aparecia depois) */
-    if(!window.__quietoEsp){ window.__quietoEsp = true; var st0 = document.getElementById('l2LoadingStatus'); if(st0) st0.textContent = 'Preparando o mundo...';
+    if(!window.__quietoEsp){ window.__quietoEsp = true; BarraCarga.alvo(85);
       AssetsWeb.quieto(function(){ window.__quietoOk = true; try{ prepShaders(scene); }catch(_){} try{ window.aquecerSkillsTodas && aquecerSkillsTodas(); }catch(_){} finishL2Loading(); }); }
     return;
   }
@@ -3923,31 +3906,20 @@ function finishL2Loading(){
 
 
 
-  var fill = document.getElementById('l2LoadingBarFill');
-
-  var txt = document.getElementById('l2LoadingPercent');
-
-  var status = document.getElementById('l2LoadingStatus');
-
-  if(fill) fill.style.width = '100%';
-
-  if(txt) txt.textContent = '100%';
-
-  if(status) status.textContent = 'Mundo pronto! Entrando em Dion...';
+  BarraCarga.alvo(97);
   try{ prepShaders(scene); }catch(_){}   /* [preparo] REGRA: shaders e texturas da cidade inteira prontos atras da tela de carregamento */
 
 
 
   /* [dion] 22/11/2026: a tela de carregamento so sai quando o jogador ja esta em Dion (antes ele via a vila de Talking Island ate o mapa baixar) */
   var _querDion = !/[?&]talking=1/.test(location.search) && !/[?&]local=(curuma|fortress|pantano)/.test(location.search), _t0Dion = performance.now();
-  var _saiTela = function(){
+  var _saiTela = function(){ BarraCarga.fim('Mundo pronto! Entrando em Dion…');
     var screen = document.getElementById('l2LoadingScreen');
     if(screen){ screen.style.opacity = '0'; screen.style.pointerEvents = 'none'; setTimeout(function(){ screen.style.display = 'none'; }, 850); }
   };
   var _esperaDion = function(){
     if(_querDion && !window.__DION_PRONTO && performance.now() - _t0Dion < 150000){
-      var st = document.getElementById('l2LoadingStatus'); if(st) st.textContent = 'Baixando e montando Dion...';
-      setTimeout(_esperaDion, 200); return;
+            setTimeout(_esperaDion, 200); return;
     }
     _saiTela();
   };
@@ -3990,7 +3962,7 @@ fetch('assets/talking_island/village_data_threejs.json?v=' + Date.now())
     /* [18/12/2026] dono: a vila antiga de Talking Island pesava e prendia gente. Fora de ?talking=1 nao monta os 112 predios (o mundo e Dion). */
     if(!/[?&]talking=1/.test(location.search)){ entities = []; l2LoadedBuildings = 1; }
     l2TotalBuildings = entities.length || 1;
-    updateL2Loading(entities.length ? ('Carregando arquitetura da vila: 0/' + l2TotalBuildings + ' prédios...') : 'Carregando Dion...');
+    updateL2Loading();
 
 
 
@@ -4029,7 +4001,7 @@ fetch('assets/talking_island/village_data_threejs.json?v=' + Date.now())
 
         l2LoadedBuildings++;
 
-        updateL2Loading("Carregando vila: " + l2LoadedBuildings + "/" + l2TotalBuildings + " prédios...");
+        updateL2Loading();
 
 
 
@@ -10084,7 +10056,7 @@ function rankFight(){
 
 
 
-  banner('RANK '+r,Math.round(t)+'s  -  combo maximo '+S.maxCombo+'  -  dano sofrido '+S.dmgTaken,'#f5c451');
+  banner('RANK '+r,Math.round(t)+'s  -  dano sofrido '+S.dmgTaken,'#f5c451');
 
 
 
@@ -14140,7 +14112,7 @@ function setWeapon(id){
 
     l2PlayerReady = true;
 
-    updateL2Loading("Guerreiro pronto para o combate!");
+    updateL2Loading();
 
 
 
@@ -14195,7 +14167,7 @@ function aplicaProg(p,ini){
   var antes=S.lvl;S.lvl=p.lvl;if(p.nat){avisaPenGrau(S.nat,p.nat);S.nat=p.nat;}/* [fase5] status do L2 vindos do servidor */S.xp=p.xp;if(p.need)S.need=p.need;if(p.max)S.max=p.max;if(p.classe){var _cA=S.classe;S.classe=p.classe;if(_cA&&_cA!==p.classe&&RAMOS_L2[_cA]){try{localStorage.setItem('isblade.weapon',p.classe);}catch(_){}try{banner('NOVA CLASSE',(DATA.armas[p.classe]&&DATA.armas[p.classe].name)||p.classe,'#f5c451');}catch(_){}setTimeout(function(){location.reload();},1800);}}/* [classes-l2] escolheu a classe no Nv 20 */S.pontos=p.pontos|0;if(p.attr)S.attr=p.attr;if(p.st)S.atr=p.st;
   if(S.lvl!==antes||ini){try{buildSkills();}catch(_){}try{ajustaBarraL2();}catch(_){}}
   try{applyStats();}catch(_){}
-  if(!ini&&p.subiu){var un=skillsNovas(antes,S.lvl);/* [levelup-l2 05/12/2026] dono: 'quando passa de lvl no L2 o HP e CP sao resetados' -> HP, MP e CP cheios na hora (o servidor tambem enche MP/CP no proximo tique) */S.php=S.pmax;if(S.nat){if(S.nat.mp){S.mpMax=S.nat.mp;S.mp=S.nat.mp;}if(S.nat.cp){S.cpMax=S.nat.cp;S.cp=S.nat.cp;}}try{renderHud();}catch(_){}try{SFX.levelup();}catch(_){}try{if(window.LevelUpL2&&vrm&&vrm.root)LevelUpL2.toca(scene,vrm.root,2.1);}catch(_){}/* [levelup-l2] coluna dourada do L2 */banner('NIVEL '+S.lvl,(p.pontos?p.pontos+' pontos para distribuir (U)':'')+(un.length?'  -  nova skill: '+un.join(', '):''),'#f5c451');}
+  if(!ini&&p.subiu){var un=skillsNovas(antes,S.lvl);/* [levelup-l2 05/12/2026] dono: 'quando passa de lvl no L2 o HP e CP sao resetados' -> HP, MP e CP cheios na hora (o servidor tambem enche MP/CP no proximo tique) */S.php=S.pmax;if(S.nat){if(S.nat.mp){S.mpMax=S.nat.mp;S.mp=S.nat.mp;}if(S.nat.cp){S.cpMax=S.nat.cp;S.cp=S.nat.cp;}}try{renderHud();}catch(_){}try{SFX.levelup();}catch(_){}try{if(window.LevelUpL2&&vrm&&vrm.root)LevelUpL2.toca(scene,vrm.root);}catch(_){}/* [levelup-l2] luz nativa e_u004_a */banner('NIVEL '+S.lvl,(p.pontos?p.pontos+' pontos para distribuir (U)':'')+(un.length?'  -  nova skill: '+un.join(', '):''),'#f5c451');}
   else if(!ini&&p.ganhou)floatText('+'+p.ganhou+' XP','#9fc2ff',16,'p');
   try{if(!ini&&p.ganhou)Chat.sistema('Você ganhou '+p.ganhou+' de XP.');if(!ini&&p.subiu)Chat.sistema('Parabéns! Você atingiu o nível '+S.lvl+'.');}catch(_){}/* [chat] */
   try{renderHud();renderMastery();}catch(_){}
@@ -16375,11 +16347,6 @@ function frame2(dt,T){
 
 
 
-  var cbEl=$('#combo'),cbTxt=S.combo>=2?String(S.combo):'';
-
-
-
-  if(cbEl.dataset.v!==cbTxt){cbEl.dataset.v=cbTxt;cbEl.innerHTML=cbTxt?('<b>'+cbTxt+'</b>COMBO'):'';}
 
 
 
