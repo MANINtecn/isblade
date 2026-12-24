@@ -13,7 +13,7 @@ const pos = (b, x, z, f) => b.send({ t: 'st', x, z, f, a: 'idle', g: 0, w: b.arm
 (async () => {
   /* ---- contas ---- */
   const s = { castSpd: 666, atkSpd: 400, dexB: 1, mReuse: .9, pReuse: 1 };
-  ok(Math.abs(Conj.tempo(1177, s, false) - 2) < .01 && Math.abs(Conj.tempo(1177, s, true) - 1.4) < .01 && Conj.tempo(1177, { castSpd: 5000 }) === .5, 'tempo: 4 s a 666 = 2 s; com spiritshot 1,4 s; minimo 0,5 s');
+  ok(Math.abs(Conj.tempo(1177, s, false) - 1) < .01 && Math.abs(Conj.tempo(1177, s, true) - .7) < .01 && Conj.tempo(1177, { castSpd: 5000 }) === .5, 'tempo: 2 s a 666 = 1 s; com spiritshot 0,7 s; minimo 0,5 s');
   ok(Math.abs(Conj.recarga(1177, 6, s) - 2.7) < .01 && Conj.recarga(1410, 3600, s) === 3600 && Math.abs(Conj.recarga(1353, 10, s) - 8.325) < .01, 'recarga: 6 s a 666 com Quick Recovery = 2,7 s; staticReuse nao muda; fisica segue o Atk. Spd.');
   const c1 = Conj.chance(100, 1.48, 0), c2 = Conj.chance(1000, 1.48, 0), c3 = Conj.chance(1000, 1.48, -53);
   ok(Math.abs(c1 - 3.06) < .1 && Math.abs(c2 - 81.0) < .1 && Math.abs(c3 - 28.0) < .1, `chance com MEN 39: 100 de dano ${c1.toFixed(1)}%, 1000 ${c2.toFixed(1)}%, 1000 com Concentration ${c3.toFixed(1)}%`);
@@ -23,7 +23,7 @@ const pos = (b, x, z, f) => b.send({ t: 'st', x, z, f, a: 'idle', g: 0, w: b.arm
   const A = await entra('Ana', 'humanmystic', 'pvp'), B = await entra('Bia', 'humanmystic', 'pvp'), P = [A.w.eu.x, A.w.eu.z];
   for(let i = 0; i < 22; i++){ pos(A, -28.4, -56, 0); pos(B, -28.4, -52, Math.PI); await esp(110); } await esp(3000);
   A.send({ t: 'conj', i: -1, f: 0 }); await esp(150); let cj = ult(B, 'conj');
-  ok(!!cj && cj.id === A.w.id && cj.i === -1 && cj.d > 1.5, `Bia ve a Ana conjurar o ataque padrao (${cj && cj.d} s)`); ok(!ult(A, 'conj'), 'quem conjura nao recebe o proprio aviso');
+  ok(!!cj && cj.id === A.w.id && cj.i === -1 && cj.d > .9, `Bia ve a Ana conjurar o ataque padrao (${cj && cj.d} s)`); ok(!ult(A, 'conj'), 'quem conjura nao recebe o proprio aviso');
   A.send({ t: 'atk', k: 'b', id: 'sweep', f: 0 }); await esp(200); ok(!ult(B, 'proj'), 'soltar antes da hora e recusado');
   await esp(300); A.send({ t: 'conj', i: -1, f: 0 }); await esp(cj.d * 1000 + 20); A.send({ t: 'atk', k: 'b', id: 'sweep', f: 0 }); await esp(600);
   ok(!!ult(B, 'proj') && !!ult(B, 'hit', e => e.v === B.w.id), 'no fim do tempo a magia sai e acerta');

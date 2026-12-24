@@ -742,14 +742,15 @@ function ataque(c, A, m){
       conjOk = true; } A.conj = null; }
   if(m.k === 'b' && BASICO[A.arma] && BASICO[A.arma].proj){                  /* [clerigo] ataque basico de projetil (Lamina de Luz): voa de verdade, cura aliado e fere inimigo */
     const mb = BASICO[A.arma]; if(!mb.niveis[m.id] || t - A.ultB < .22) return; A.ultB = t; if(typeof m.f === 'number') A.f = m.f;
-    if(mb.l2 && mb.l2.niveis){ if(NATIVO && !gastaMp(A, mpSkill(mb.l2, A, mb.l2.id))) return; const sb = tiro(A); criaProj(c, A, { dmg: Math.round(poderL2(mb.l2, A) * (1 + sb)), range: mb.range, proj: mb.proj, magia: true, nat: NATIVO ? { mag: true, ss: ssNat(A, sb), poder: poderL2(mb.l2, A) } : null }, -1); return; }      /* [classes-l2] ataque padrao = magia do L2 (Wind Strike, Aura Bolt...): dano pela formula da skill com o poder do nivel, nao pelo golpe da arma */
+    if(mb.l2 && mb.l2.niveis){ if(NATIVO && !gastaMp(A, mpSkill(mb.l2, A, mb.l2.id))) return; const sb = A.ssUlt = tiro(A); A.ssT = t;      /* [23/12/2026] anota o tiro: sem isto o dano no mob (danoMob) saia sem o bonus */
+      criaProj(c, A, { dmg: Math.round(poderL2(mb.l2, A) * (1 + sb)), range: mb.range, proj: mb.proj, magia: true, nat: NATIVO ? { mag: true, ss: ssNat(A, sb), poder: poderL2(mb.l2, A) } : null }, -1); return; }      /* [classes-l2] ataque padrao = magia do L2 (Wind Strike, Aura Bolt...): dano pela formula da skill com o poder do nivel, nao pelo golpe da arma */
     criaProj(c, A, { dmg: Math.round(mb.dmg * (1 + tiro(A))), range: mb.range, proj: mb.proj, cura: mb.cura }, -1); return;
   }
   if(m.k === 'b' && BASICO[A.arma]){ ataqueMira(c, A, m, t); return; }
   if(m.k === 'b' && !A.isBot && A.pers && Inv.armaTipo(A.pers) === 'BOW'){      /* [arco 05/12/2026] arco do L2: o golpe basico e uma flecha que voa (gasta 1 flecha do grau do arco; sem flecha nao sai) */
     if(t - A.ultB < .45) return; const fl = Inv.flecha(A.pers); if(!fl){ envia(A, { t: 'skfalha', i: -1, m: 'flecha' }); return; }
     A.ultB = t; if(typeof m.f === 'number') A.f = m.f; envia(A, { t: 'ss', id: fl.id, n: fl.n });
-    const sb = tiro(A); criaProj(c, A, { dmg: Math.round(18 * (1 + sb)), range: ARCO_ALC, proj: { speed: 32, width: .7 }, nat: NATIVO ? { mag: false, ss: ssNat(A, sb), poder: 0 } : null }, -1); return;
+    const sb = A.ssUlt = tiro(A); A.ssT = t; criaProj(c, A, { dmg: Math.round(18 * (1 + sb)), range: ARCO_ALC, proj: { speed: 32, width: .7 }, nat: NATIVO ? { mag: false, ss: ssNat(A, sb), poder: 0 } : null }, -1); return;
   }
   if(m.k === 'b'){ d = BASIC[m.id]; if(!d || t - A.ultB < .22) return; A.ultB = t; d = Object.assign({ golpe: m.id }, d); }
   else if(m.k === 's'){
@@ -869,7 +870,7 @@ wss.on('connection', (ws, req) => {
       /* [siege etapa 4] Dion e zona de paz, mas no castelo em siege a vida vem do jogo (senao quem os guardas derrubam segue "vivo" e ate grava o Selo) */
       const naSiege = c.mapa === 'cidade' && !!Siege.andamento() && noCastelo(J.x, J.z);
       if(naSiege) J.hpSiege = true; else if(J.hpSiege && typeof m.h === 'number' && m.h > 0 && !J.morto){ J.hpSiege = false; J.hp = J.pmax; }      /* saiu do castelo de pe: volta a regra da cidade */
-      if((c.mapa === 'masmorra' || abertoAqui(c, J) || J.hpSiege) && typeof m.h === 'number' && !J.morto){ const h = Math.max(0, Math.min(J.pmax, m.h | 0)); if(h <= J.hp || !(t - (J.pvpHitT || 0) < 3)) J.hp = h; if(J.hpSiege && J.hp <= 0 && !J.morto){ J.morto = true; J.tMorte = t; J.mortes = (J.mortes | 0) + 1; difunde(c, { t: 'die', v: J.id, a: 0, nv: J.nome, na: 'guarda' }); } }      /* [siege] caiu nos guardas do castelo: a vida vem do jogo, entao o servidor passa a saber que morreu e controla o reaparecimento */      /* [pk] logo depois de golpe de jogador so aceita vida menor (pacote atrasado nao desfaz o dano) */      /* so para a barra do grupo: na masmorra o combate e do jogo */
+      if((c.mapa === 'masmorra' || abertoAqui(c, J) || J.hpSiege || ((c.mapa === 'cidade' || c.mapa === 'dion') && !J.duelo)) && typeof m.h === 'number' && !J.morto){ const h = Math.max(0, Math.min(J.pmax, m.h | 0)); if(h <= J.hp || !(t - (J.pvpHitT || 0) < 3)) J.hp = h; if(J.hpSiege && J.hp <= 0 && !J.morto){ J.morto = true; J.tMorte = t; J.mortes = (J.mortes | 0) + 1; difunde(c, { t: 'die', v: J.id, a: 0, nv: J.nome, na: 'guarda' }); } }      /* [siege] caiu nos guardas do castelo: a vida vem do jogo, entao o servidor passa a saber que morreu e controla o reaparecimento */      /* [pk] logo depois de golpe de jogador so aceita vida menor (pacote atrasado nao desfaz o dano) */      /* so para a barra do grupo: na masmorra o combate e do jogo */      /* [23/12/2026] Dion tambem (fora de duelo): o servidor nao sabia do dano dos mobs e qualquer cura ou pocao enchia a vida toda */
       if(typeof m.f === 'number') J.f = m.f; J.a = String(m.a || 'idle').slice(0, 24); J.ts = Math.max(.2, Math.min(5, +m.ts || 1)); J.guarda = !!m.g;
       if(SKILLS[m.w] && m.w !== J.arma && !J.morto){ J.arma = m.w; }
     } else if(m.t === 'atk'){ J.pk = m.pk ? 1 : 0; ataque(c, J, m); }      /* [pk] pk = ataque forcado (Ctrl / botao PK) */

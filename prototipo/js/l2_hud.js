@@ -564,7 +564,7 @@ export const L2Hud = {
       if (mpVal) mpVal.textContent = st + ' / ' + stMx;
 
       // EXP
-      var xpNeed = (typeof window.xpNeed === 'function' ? window.xpNeed(S.lvl) : 1000);
+      var xpNeed = S.need || 1000;      /* [23/12/2026] XP do nivel mandada pelo servidor; antes caia sempre em 1000 (a pagina e modulo e window.xpNeed nao existe) e a barra parava em 100% antes da hora */
       var xpPct = Math.min(100, Math.max(0, ((S.xp || 0) / xpNeed) * 100));
       var expFill = document.getElementById('l2ExpFill');
       if (expFill) expFill.style.width = xpPct.toFixed(1) + '%';

@@ -3,6 +3,7 @@
    comeca 44 px a esquerda do personagem, logo abaixo do nome, e ESVAZIA (tempo que falta / total). So aparece se a conjuracao passa de 410 ms no L2 (aCis).
    SONS: skillsoundgrp.dat (data/sons_skills_l2.json, tools/classes_l2/sons_skills_l2.py): cast ao comecar, shot ao soltar, explosion no alvo + voz da raca ao conjurar e ao soltar.
    TEMPO (dono 23/12/2026: 'segue como e no L2'): hitTime x 333 / Casting Spd., x0,7 com spiritshot, minimo 0,5 s (aCis, Creature.doCast). A magia sai no FIM (an.hitT = tempo).
+   AJUSTE (dono 23/12/2026: 'lento demais'): Wind Strike (ataque padrao, 4 s) e Self Heal (5 s) com 2 s de base; ver AJUSTE em tools/classes_l2/sons_skills_l2.py.
    ANIMACAO (engine.dll, APawn::SetSkillAnim + skillgrp anim_char): Cast (curto/medio/longo) -> CastEnd repetindo ate completar -> gesto de soltar (MagicNotarget/Shot/Throw),
    com a magia no quadro AnimNotify_AttackShot do gesto. Se o tempo e menor que Cast + gesto, tudo acelera junto.
    EFEITO de quem conjura (CastingActions do skill.usk) nasce no comeco e acompanha o mago; o de soltar (ShotActions) sai com a magia.
@@ -13,7 +14,7 @@
   var TEX = { back21: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAKElEQVQYGWO0tLDsYMADWEByx08cx6mECacMVIJyBWA3AB1KyCYK5AGOtwRCqgBPvwAAAABJRU5ErkJggg==', back22: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAJElEQVQYGWO0tLDsYMADGIFyeBUw4dEMlqJcAQvQkYRsoVAeAPmOAnEI6dJpAAAAAElFTkSuQmCC', back23: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAJElEQVQYGWO0tLDsYMADGIFyOBUANTMw4dEMlqJcAQvIHtoCAH8XAxsoMPugAAAAAElFTkSuQmCC', magic: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAECAIAAAA8r+mnAAAAHklEQVQIHWMUqPzPgA2wRNtiE2ZgYMIuzMDAiMsoAOWOA7Hsfl6lAAAAAElFTkSuQmCC' };
   var COL = { MHFighter: 0, FHFighter: 1, MDElf: 2, FDElf: 3, MDwarf: 4, FDwarf: 5, MElf: 6, FElf: 7, MHMagician: 8, FHMagician: 9, MOFighter: 12, FOFighter: 13 };      /* ordem das vozes no cliente; mago orc = 12/13 */
   var D = null, bufs = {}, at = null, el = null, fill = null;
-  fetch('data/sons_skills_l2.json?v=3').then(function(r){ return r.json(); }).then(function(j){ D = j; }).catch(function(){});
+  fetch('data/sons_skills_l2.json?v=4').then(function(r){ return r.json(); }).then(function(j){ D = j; }).catch(function(){});
   function id(sk){ return sk ? sk.idL2 || (sk.l2 && sk.l2.id) || 0 : 0; }
   function sons(sk){ return D && D.skills[id(sk)] || null; }
   function url(n, v){ return v ? 'assets/vozes/conjura/' + n + '.ogg' : 'assets/audio/' + n + '.wav'; }
