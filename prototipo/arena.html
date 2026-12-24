@@ -13,7 +13,7 @@
 <title>L2 Ikarus - Arena</title>
 
 <link rel="stylesheet" href="css/l2_hud.css?v=47">
-<link rel="stylesheet" href="css/mu_hud.css?v=37">
+<link rel="stylesheet" href="css/mu_hud.css?v=38">
 <link rel="stylesheet" href="css/hud_clean.css?v=7">
 
 <script>
@@ -472,6 +472,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/remote_vis.js?v=4"></script>
 <script src="js/perf_log.js?v=5"></script>
 <script src="js/mira_toque.js?v=1"></script>
+<script src="js/borda_alvo.js?v=1"></script>
 <script src="js/chat.js?v=4"></script>
 <script src="js/musica.js?v=2"></script>
 <script src="js/alvo_l2.js?v=30"></script>
@@ -8384,6 +8385,15 @@ function bloomInit(){
 
 }
 
+/* [borda-alvo 24/12/2026] celular: acende o mob que a mira assistida escolheria agora, se o ataque padrao alcanca (nao mexe no S.softAlvo das skills) */
+function bordaToque(){
+  if(!window.BordaAlvo)return;if(NAV.mode!=='dn'){BordaAlvo.alvo(null);return;}if(!MOUSE.touch)return;
+  var sa=S.softAlvo,b=null;if(!S.pdead){getMobileSoftLockAngle();b=S.softAlvo;S.softAlvo=sa;}
+  if(b&&BOSS_ON&&!S.dead&&b.x===S.ex&&b.z===S.ez){BordaAlvo.alvo(Math.hypot(S.ex-S.px,S.ez-S.pz)<=alcanceBasico(.5,true)?enemy:null);return;}
+  var m=b&&MOBS.filter(function(q){return !q.dead&&q.x===b.x&&q.z===b.z;})[0];
+  BordaAlvo.alvo(m&&Math.hypot(m.x-S.px,m.z-S.pz)<=alcanceBasico(m.r||.5)?(m.modelo||m.g):null);
+}
+try{if(window.BordaAlvo)BordaAlvo.init(THREE,renderer,scene,function(o){if(BLOOM.on){bloomInit();renderer.setRenderTarget(BLOOM.rt);}renderer.compile(o,camera,scene);renderer.setRenderTarget(null);},window.QUAL&&QUAL.nivel==='baixa');}catch(e){console.warn('[borda-alvo] init',e);}/* [borda-alvo] */
 function renderFrame(){
 
   if(!BLOOM.on){renderer.render(scene,camera);return;}
@@ -8668,7 +8678,7 @@ function frame2(dt,T){
 
   rings.visible=showRings;if(showRings)rings.position.set(S.px,.06,S.pz);
 
-  if(NAV.mode==='dn'&&!MOUSE.touch){
+  bordaToque();if(NAV.mode==='dn'&&!MOUSE.touch){
 
     /* mira vermelha/dourada quando o chefe esta sob o centro da tela, com a distancia em unidades */
 
@@ -8684,7 +8694,7 @@ function frame2(dt,T){
 
     if(!onT&&MOBS.length){var bd=1.3;MOBS.forEach(function(m){if(m.dead)return;var dd=ray.ray.distanceToPoint(new THREE.Vector3(m.x,1.3*m.T.size,m.z));if(dd<bd){bd=dd;S.aimM=m;}});}
 
-    var _dA=onT?Math.hypot(S.ex-S.px,S.ez-S.pz):(S.aimM?Math.hypot(S.aimM.x-S.px,S.aimM.z-S.pz):1e9);xhEl.classList.toggle('lock',_dA<=alcanceBasico((S.aimM&&S.aimM.r)||.5,onT));/* [mira-alcance] */
+    var _dA=onT?Math.hypot(S.ex-S.px,S.ez-S.pz):(S.aimM?Math.hypot(S.aimM.x-S.px,S.aimM.z-S.pz):1e9);var _al=_dA<=alcanceBasico((S.aimM&&S.aimM.r)||.5,onT);xhEl.classList.toggle('lock',_al);/* [mira-alcance] */if(window.BordaAlvo)BordaAlvo.alvo(_al?(onT?enemy:(S.aimM&&(S.aimM.modelo||S.aimM.g))):null);/* [borda-alvo] */
 
     xdEl.textContent=onT?Math.hypot(S.ex-S.px,S.ez-S.pz).toFixed(1):(S.aimM?Math.hypot(S.aimM.x-S.px,S.aimM.z-S.pz).toFixed(1):'');
 
@@ -9140,7 +9150,7 @@ function frameBody(nowMs){
   /* >>> CLAUDE [guardiao] 2026-10-27 — estado de combate e efeitos de estado do Guardiao */ Guardiao.tick(dt);Net.tick(dt); /* <<< CLAUDE [guardiao] */
 
 
-  renderFrame();
+  if(window.BordaAlvo)BordaAlvo.desenha(camera,dt);renderFrame();
 
 
 

@@ -23,7 +23,7 @@
 
 
 <link rel="stylesheet" href="css/l2_hud.css?v=47">
-<link rel="stylesheet" href="css/mu_hud.css?v=37">
+<link rel="stylesheet" href="css/mu_hud.css?v=38">
 <link rel="stylesheet" href="css/hud_l2c.css?v=10">
 <link rel="stylesheet" href="css/mapa_l2.css?v=3">
 <link rel="stylesheet" href="css/hud_clean.css?v=7">
@@ -790,6 +790,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/diag_off.js?v=1"></script>
 <script src="js/perf_log.js?v=5"></script>
 <script src="js/mira_toque.js?v=1"></script>
+<script src="js/borda_alvo.js?v=1"></script>
 <script src="js/chat.js?v=4"></script>
 <script src="js/musica.js?v=2"></script>
 <script src="js/alvo_l2.js?v=30"></script>
@@ -4690,14 +4691,8 @@ window.delMobMirado=delMobMirado;
 /* [alvo 05/12/2026] dono: ALVO FIXO, como o target do L2 (sem tirar o no-target do combate): escolhido ao acertar o mob, ao mirar nele ~0,5 s
    ou ao CLICAR nele com o mouse livre (N). Fica ate o mob morrer, escolher outro, clicar no chao (mouse livre) ou ficar a mais de 45 m.
    A janela de alvo e o /delmob (e o Deletar do F10) usam esse alvo. */
-var ANEL_ALVO=null;
 function alvoFixo(){var m=S.alvoM;if(!m)return null;if(m.dead||MOBS.indexOf(m)<0||Math.hypot(m.x-S.px,m.z-S.pz)>45){poeAlvo(null);return null;}return m;}
-function poeAlvo(m){S.alvoM=m||null;S.alvoMT=performance.now();
-  try{marcaAlvo(m);}catch(_){}}
-/* [marca-alvo 05/12] marca de chao do alvo: modelo de mob e modelo de boss (js/marca_alvo.js); o jogador (PvP) fica no net.js */
-function marcaAlvo(m){if(!window.MarcaAlvo)return null;if(!ANEL_ALVO){ANEL_ALVO={mob:MarcaAlvo.cria('mob'),boss:MarcaAlvo.cria('boss')};scene.add(ANEL_ALVO.mob,ANEL_ALVO.boss);}
-  var boss=!!(m&&m.esc>1);ANEL_ALVO.mob.visible=!!m&&!boss;ANEL_ALVO.boss.visible=!!m&&boss;return m?(boss?ANEL_ALVO.boss:ANEL_ALVO.mob):null;}
-function anelAlvoTick(){var m=alvoFixo();if(!ANEL_ALVO)return;var g=marcaAlvo(m);if(!g)return;var r=Math.max(.7,((m.T&&m.T.size)||1)*(m.esc||1)*.9);g.scale.set(r,r,r);g.position.set(m.x,(m.g?m.g.position.y:0)+.04,m.z);if(g===ANEL_ALVO.mob)g.userData.cor(m.agr?0xff5a4a:g.userData.corBase);}
+function poeAlvo(m){S.alvoM=m||null;S.alvoMT=performance.now();}/* [borda-alvo 24/12] sem circulo no pe do mob: quem marca o alvo e a borda acesa (js/borda_alvo.js); o do PvP segue no net.js */
 function alturaMob(m){return (m.topH&&m.esc>1)?Math.max(2.4,m.topH):2*((m.T&&m.T.size)||1)*(m.esc||1);}
 /* mob debaixo do clique (mouse livre): projeta pe e topo de cada mob na tela e ve se o clique cai dentro; o mais perto da camera ganha */
 function mobNoClique(cx,cy){var best=null,bd=1e9,v=new THREE.Vector3();
@@ -15812,6 +15807,15 @@ function bloomInit(){
 
 
 
+/* [borda-alvo 24/12/2026] celular: acende o mob que a mira assistida escolheria agora, se o ataque padrao alcanca (nao mexe no S.softAlvo das skills) */
+function bordaToque(){
+  if(!window.BordaAlvo)return;if(NAV.mode!=='dn'){BordaAlvo.alvo(null);return;}if(!MOUSE.touch)return;
+  var sa=S.softAlvo,b=null;if(!S.pdead){getMobileSoftLockAngle();b=S.softAlvo;S.softAlvo=sa;}
+  if(b&&BOSS_ON&&!S.dead&&b.x===S.ex&&b.z===S.ez){BordaAlvo.alvo(Math.hypot(S.ex-S.px,S.ez-S.pz)<=alcanceBasico(.5,true)?enemy:null);return;}
+  var m=b&&MOBS.filter(function(q){return !q.dead&&q.x===b.x&&q.z===b.z;})[0];
+  BordaAlvo.alvo(m&&Math.hypot(m.x-S.px,m.z-S.pz)<=alcanceBasico(m.r||.5)?(m.modelo||m.g):null);
+}
+try{if(window.BordaAlvo)BordaAlvo.init(THREE,renderer,scene,function(o){if(BLOOM.on){bloomInit();renderer.setRenderTarget(BLOOM.rt);}renderer.compile(o,camera,scene);renderer.setRenderTarget(null);},window.QUAL&&QUAL.nivel==='baixa');}catch(e){console.warn('[borda-alvo] init',e);}/* [borda-alvo] */
 function renderFrame(){
 
 
@@ -15995,7 +15999,7 @@ var _alvoT=0;function alvoTick(){/* [alvo] janela do alvo estilo L2 (js/alvo_l2.
   var t=performance.now();if(t-_alvoT<100||!window.AlvoL2)return;_alvoT=t;
   if(window.Net&&Net.alvo){AlvoL2.atualiza(null);return;}
   var nivel=function(tp){var mn=DATA.prog&&DATA.prog.mobsNivel,d=(typeof DG!=='undefined'&&DG.diff)||'normal',e=mn&&mn[d]&&mn[d][tp];if(!e&&mn)for(var k in mn){if(mn[k]&&mn[k][tp]&&mn[k][tp].length){e=mn[k][tp];break;}}/* [auditoria 13/11] mob de outra tabela (mundo aberto tem varias) */return e?e[0]:0;};
-  var m=alvoFixo()||((S.aimM&&!S.aimM.dead)?S.aimM:((S.ultMob&&!S.ultMob.dead&&t-S.ultMobT<6000)?S.ultMob:null));anelAlvoTick();
+  var m=alvoFixo()||((S.aimM&&!S.aimM.dead)?S.aimM:((S.ultMob&&!S.ultMob.dead&&t-S.ultMobT<6000)?S.ultMob:null));
   if(m&&m.T){AlvoL2.atualiza({nome:m.T.name,agr:!!m.agr,tipo:'mob',nv:nivel(m.type),hp:m.hp,max:m.max,meuNv:S.lvl});return;}
   if(typeof BOSS_ON!=='undefined'&&BOSS_ON&&!S.dead&&(S.aimT||t-(S.ultBossT||0)<8000)){
     var isDungeon = (typeof DG!=='undefined' && DG.on);
@@ -16577,7 +16581,7 @@ function frame2(dt,T){
 
 
 
-  if(NAV.mode==='dn'&&!MOUSE.touch){
+  bordaToque();if(NAV.mode==='dn'&&!MOUSE.touch){
 
 
 
@@ -16610,7 +16614,7 @@ function frame2(dt,T){
 
 
 
-    var _dA=onT?Math.hypot(S.ex-S.px,S.ez-S.pz):(S.aimM?Math.hypot(S.aimM.x-S.px,S.aimM.z-S.pz):1e9);xhEl.classList.toggle('lock',_dA<=alcanceBasico((S.aimM&&S.aimM.r)||.5,onT));/* [mira-alcance] */
+    var _dA=onT?Math.hypot(S.ex-S.px,S.ez-S.pz):(S.aimM?Math.hypot(S.aimM.x-S.px,S.aimM.z-S.pz):1e9);var _al=_dA<=alcanceBasico((S.aimM&&S.aimM.r)||.5,onT);xhEl.classList.toggle('lock',_al);/* [mira-alcance] */if(window.BordaAlvo)BordaAlvo.alvo(_al?(onT?enemy:(S.aimM&&(S.aimM.modelo||S.aimM.g))):null);/* [borda-alvo] */
 
 
 
@@ -17468,7 +17472,7 @@ function frameBody(nowMs){
 
 
 
-  renderFrame();
+  if(window.BordaAlvo)BordaAlvo.desenha(camera,dt);renderFrame();
 
 
 
