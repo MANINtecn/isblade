@@ -185,10 +185,10 @@
         if(b.visible){ vivo = true; b.position.copy(u.p); b.mira(u.p.x - ant.x, u.p.y - ant.y, u.p.z - ant.z); } });
       if(!vivo || t > fim + 0.3){ bs.forEach(function(b){ b.solta(); }); return true; } return false; });
   }
-  E.revoada = revoada;
+  E.revoada = revoada; E.morcego = morcego;
   function criarMorcegos(escala){
     var esc = escala || 1, raiz = new T.Group(), n = leve() ? 3 : 4, bs = [], t = 0, ini = null, wp = new T.Vector3(), ant = [];
-    for(var i = 0; i < n; i++){ var b = morcego(esc * 0.9); b.visible = false; bs.push(b); ant.push(new T.Vector3()); }
+    for(var i = 0; i < n; i++){ var b = morcego(esc * 1.6); b.visible = false; bs.push(b); ant.push(new T.Vector3()); }
     return { group: raiz,
       update: function(dt, prog, p){ t += dt; if(!raiz.parent) return; raiz.getWorldPosition(wp); if(!ini){ ini = wp.clone(); if(p && p.v) ini.set(wp.x - p.dx * p.v * dt, wp.y, wp.z - p.dz * p.v * dt); }      /* de onde saiu (a revoada volta para ca) */
         bs.forEach(function(b, i){ if(!b.parent) cena.add(b); b.visible = true; b.bate(dt); var a = t * 7 + i / n * 6.283, r = 0.35 * esc;
@@ -196,7 +196,8 @@
           if(ant[i].lengthSq() > 0) b.mira(x - ant[i].x, y - ant[i].y, z - ant[i].z); b.position.set(x, y, z); ant[i].set(x, y, z); }); },
       impacto: function(p){ var y = (ini ? ini.y : chao(p.x, p.z) + 1.2);
         explosao(p.x, y, p.z, 0.3, P.sangue);
-        revoada(p.x, y, p.z, ini ? ini.x : null, y, ini ? ini.z : null, esc, leve() ? 4 : 7); },
+        /* [lei das skills 24/12/2026] acertou: quem traz a vida de volta e o servidor (mensagem dreno -> VfxL2.volta). Errou: os morcegos se espalham e somem, nao voltam */
+        if(!p.vis && !p.hit && !(p.mh && p.mh.length) && performance.now() - (E.drenoT || 0) > 1500) revoada(p.x, y, p.z, null, y, null, esc, leve() ? 3 : 4); },
       dispose: function(){ bs.forEach(function(b){ b.solta(); }); solta(raiz); } };
   }
   /* ---------- SLEEP: esfera de sono lilas-azulada, lenta; no acerto, nuvenzinha de sono ---------- */
@@ -243,7 +244,7 @@
   }
   E.area = function(fx, x, z, Tt, R, sk, cx, cz){
     if(!T || !cena) return; Tt = Math.max(0.15, Tt || 0.6); R = R || 2;
-    if(sk && sk.fxl2 && sk.fxl2.ta && window.L2FX && L2FX.pronto){ aviso(x, z, R, Tt, sk.cores && P[sk.cores] ? P[sk.cores][1] : null); if(sk.fxl2.fl && cx != null) voaAte(sk.fxl2.fl, cx, cz, x, z, Tt); setTimeout(function(){ E.l2Alvo(sk, x, z, 0, chao(x, z) + 0.1); }, Tt * 1000); return; }      /* efeito nativo no ponto (o aviso fica: da para sair) */
+    if(sk && sk.fxl2 && sk.fxl2.ta && window.L2FX && L2FX.pronto){ aviso(x, z, R, Tt, sk.cores && P[sk.cores] ? P[sk.cores][1] : null); if(sk.fxl2.fl && cx != null) voaAte(sk.fxl2.fl, cx, cz, x, z, Tt); setTimeout(function(){ if(sk.area && sk.area.solo) l2(sk.fxl2.ta, { x: x, y: chao(x, z) + 0.1, z: z, face: 0, escala: sk.fxl2.ta.indexOf('bl_poison_cloud_ta') >= 0 ? R / 10 : Math.max(1, R / 4) }); else E.l2Alvo(sk, x, z, 0, chao(x, z) + 0.1); }, Tt * 1000); return; }      /* [area-veneno] a explosao do Poisonous Cloud vai ate ~10 m no L2 (200 uu): encolhe para caber na marca */      /* efeito nativo no ponto (o aviso fica: da para sair) */
     if(fx === 'blazing_circle'){ blazing(x, z, Tt, R, cx, cz); return; }
     if(fx === 'prominence') prominence(x, z, Tt, R);
     else if(fx === 'rain_fire') rainFire(x, z, Tt, R, sk && sk.area && sk.area.ticks);

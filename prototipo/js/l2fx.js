@@ -12,7 +12,7 @@
   function leve(){ return !!(window.QUAL && (QUAL.nivel === 'baixa' || QUAL.touch)); }
   F.init = function(THREE_, cena_){
     if(T) return; T = THREE_; cena = cena_;
-    fetch('data/fx_l2.json?v=5').then(function(r){ return r.json(); }).then(function(j){ DB = j; TEXEXT = j._tex || {}; refina(DB); F.pronto = true; }).catch(function(e){ console.warn('L2FX: sem data/fx_l2.json', e); });
+    fetch('data/fx_l2.json?v=6').then(function(r){ return r.json(); }).then(function(j){ DB = j; TEXEXT = j._tex || {}; refina(DB); F.pronto = true; }).catch(function(e){ console.warn('L2FX: sem data/fx_l2.json', e); });
   };
   /* ACABAMENTO sobre o efeito nativo (refinar, nao substituir): o emissor do L2 fica, so muda o que fica estranho no nosso voo (mais lento que o FlyingTime do L2).
      Hurricane (dono 02/12/2026: "deveria ser melhor visivelmente do que o Twister"): os aneis FlowIn nasciam inclinados ao acaso e ficavam para tras
@@ -24,6 +24,19 @@
     ['e_u088_a', 'e_u088_b'].forEach(function(n){ (D[n] || []).forEach(function(E){ E._ue = true; if(E.classe === 'MeshEmitter' && E.UseMeshBlendMode !== false){ E._opaca = true; delete E.ColorMultiplierRange; } }); });
     Object.keys(D).forEach(function(n){ (Array.isArray(D[n]) ? D[n] : []).forEach(function(E){ if(E.classe === 'MeshEmitter' || E.classe === 'VertMeshEmitter') E._ue = true; }); });      /* giro das malhas nos eixos do Unreal (Z = roll, em torno da linha do voo; X = yaw; Y = pitch) em TODOS os efeitos: antes Y e Z estavam trocados e a peca tombava [dono 23/12/2026: 'fiel ao L2'] */
     (D.e_u004_a || []).forEach(function(E){ var s = E.SizeScale; if(s && s.length && s[0].RelativeTime > 0) s.unshift({ RelativeTime: 0, RelativeSize: 1 }); });      /* subir de nivel: no Unreal o tamanho parte de 1 ate a primeira chave (o anel abre de dentro para fora) */
+    /* nevoa do chao = os fiapos nativos do envenenado (a_u000_a) espalhados + a fumaca cheia do L2 (textura fx_m_t1002, a do Hate/Eruption) no mesmo roxo. No corpo: o nativo mais um pouco dessa fumaca, para aparecer no nosso voo de camera */
+    if(D.a_u000_a){ var fx = function(p){ return Object.assign(JSON.parse(JSON.stringify(D.a_u000_a[0])), p); }, mm = function(a, b){ return { X: { Min: a, Max: b }, Y: { Min: a, Max: b }, Z: { Min: a, Max: b } }; };
+      var chao = { _disco: true, RespawnDeadParticles: true, StartLocationShape: 2, StartLocationRange: null, VelocityLossRange: null, Acceleration: [0, 0, 0] }, fum = { Texture: { ref: 'fx_m_t1002', tipo: 'Texture' }, TextureUSubdivisions: 2, TextureVSubdivisions: 4, SubdivisionEnd: 7, UseRandomSubdivision: true,
+        ColorScale: [{ RelativeTime: 0, Color: [.62, .30, .72, 1] }, { RelativeTime: 1, Color: [.42, .20, .55, 1] }] };
+      D.area_veneno = [
+        fx(Object.assign({ Name: 'Bruma', MaxParticles: 34, InitialParticlesPerSecond: 16, LifetimeRange: { Min: 2.6, Max: 4 }, StartLocationPolarRange: { X: { Min: 0, Max: 360 }, Y: { Min: 90, Max: 90 }, Z: { Min: 0, Max: 78 } }, StartLocationOffset: [0, 0, 12], StartVelocityRange: { X: { Min: -6, Max: 6 }, Y: { Min: -6, Max: 6 }, Z: { Min: 1, Max: 6 } },
+          StartSizeRange: mm(20, 28), SizeScale: [{ RelativeTime: 0, RelativeSize: 1 }, { RelativeTime: 1, RelativeSize: 1.7 }], SpinsPerSecondRange: { X: { Min: .01, Max: .05 } }, FadeInEndTime: .7, FadeOutStartTime: 1.5, Opacity: .8 }, chao, fum)),
+        fx(Object.assign({ Name: 'Fiapos', MaxParticles: 30, InitialParticlesPerSecond: 14, LifetimeRange: { Min: 1.8, Max: 3 }, StartLocationPolarRange: { X: { Min: 0, Max: 360 }, Y: { Min: 90, Max: 90 }, Z: { Min: 0, Max: 84 } }, StartLocationOffset: [0, 0, 14], StartVelocityRange: { X: { Min: -8, Max: 8 }, Y: { Min: -8, Max: 8 }, Z: { Min: 6, Max: 16 } },
+          StartSizeRange: mm(9, 13), SizeScale: [{ RelativeTime: 0, RelativeSize: 1.2 }, { RelativeTime: 1, RelativeSize: 2.4 }], ColorScale: [{ RelativeTime: 0, Color: [.85, .5, .95, 1] }, { RelativeTime: 1, Color: [.6, .35, .75, 1] }], FadeInEndTime: .4, FadeOutStartTime: 1, Opacity: 1 }, chao)) ];
+      D.corpo_veneno = [D.a_u000_a[0], fx(Object.assign({ Name: 'Bruma', MaxParticles: 6, InitialParticlesPerSecond: 8, LifetimeRange: { Min: 1.1, Max: 1.6 }, StartLocationRange: { X: { Min: -9, Max: 9 }, Y: { Min: -9, Max: 9 }, Z: { Min: -8, Max: 10 } }, StartVelocityRange: { X: { Min: -6, Max: 6 }, Y: { Min: -6, Max: 6 }, Z: { Min: 6, Max: 14 } }, VelocityLossRange: null, Acceleration: [0, 0, 0],
+        StartSizeRange: mm(13, 18), SizeScale: [{ RelativeTime: 0, RelativeSize: 1 }, { RelativeTime: 1, RelativeSize: 1.6 }], FadeInEndTime: .3, FadeOutStartTime: .6, Opacity: .75 }, fum))]; }
+    /* Ice Bolt: no arquivo do L2 o gelo nasce 1 s depois do comeco do efeito e quebra aos 3 s. Aqui o efeito so comeca no acerto, entao tudo anda 1 s para a frente: acertou = congelou, quebra 2 s depois [24/12/2026] */
+    (D.el_ice_bolt_ta || []).forEach(function(E){ var d = E.InitialDelayRange; if(d) E.InitialDelayRange = { Min: Math.max(0, d.Min - 1), Max: Math.max(0, d.Max - 1) }; });
     var h = D.el_hurricane_fl, tw = D.el_twister_fl; if(!h) return;
     h.forEach(function(E){
       if(E.Name === 'FlowIn'){ E.StartVelocityRange = { X: { Min: 0, Max: 0 }, Y: { Min: 0, Max: 0 }, Z: { Min: -0.08, Max: -0.08 } }; E.RespawnDeadParticles = true; E.AutomaticInitialSpawning = true;
@@ -89,7 +102,7 @@
     '  vec4 t = texture2D(uTex, uv); if(uLum > 0.5) t.a = max(t.r, max(t.g, t.b)); if(uAlfa > 0.5){ gl_FragColor = vec4(t.rgb * vC.rgb, t.a * vC.a); if(gl_FragColor.a < 0.01) discard; } else { gl_FragColor = vec4(t.rgb * vC.rgb * vC.a, 1.0); } }';
   function estilo(ds){ ds = ds == null ? 3 : ds; return (ds === 1 || ds === 4 || ds === 0) ? 'alfa' : (ds === 5 || ds === 2) ? 'escurece' : 'soma'; }
   function matSprite(E){
-    var st = estilo(E.DrawStyle), m = new T.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, transparent: true, depthWrite: false, side: T.DoubleSide,
+    var st = estilo(E.DrawStyle), m = new T.ShaderMaterial({ vertexShader: VS, fragmentShader: FS.replace(/}\s*$/, st === 'escurece' ? '\n gl_FragColor.rgb = 1.0 - gl_FragColor.rgb;\n#include <colorspace_fragment>\n gl_FragColor.rgb = 1.0 - gl_FragColor.rgb;\n}' : st === 'soma' ? '}' : '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'), transparent: true, depthWrite: false, side: T.DoubleSide,      /* mesma cor na qualidade baixa (desenho direto na tela, sem o passo final) [24/12/2026: em todos os efeitos]. Luz somada vai sem converter: convertida, somava demais e estourava para branco */
       blending: st === 'alfa' ? T.NormalBlending : st === 'escurece' ? T.CustomBlending : T.AdditiveBlending, blendSrc: T.ZeroFactor, blendDst: T.OneMinusSrcColorFactor,      /* Darken do Unreal: fundo x (1 - cor) */
       uniforms: { uLum: { value: (E.Texture && TEXEXT[E.Texture.ref] === 'jpg') ? 1 : 0 }, uTex: { value: tex(E.Texture && E.Texture.ref) }, uSub: { value: new T.Vector2(E.TextureUSubdivisions || 1, E.TextureVSubdivisions || 1) }, uAlfa: { value: st === 'alfa' ? 1 : 0 },
         uDir: { value: E.UseDirectionAs || 0 }, uN: { value: new T.Vector3().fromArray(ue(E.ProjectionNormal || [0, 0, 1])) } } });
@@ -124,7 +137,7 @@
     var E = this.E, p = { t: 0, vida: Math.max(0.05, rr(this.vida0, 4)) }, loc;
     var sh = E.StartLocationShape || 0;
     if(sh === 2){ var pr = E.StartLocationPolarRange || {}, th = rr(pr.X, 0) * Math.PI / 180, ph = rr(pr.Y, 0) * Math.PI / 180, r = rr(pr.Z, 0);
-      loc = [r * Math.sin(th) * Math.cos(ph), r * Math.sin(th) * Math.sin(ph), r * Math.cos(th)]; }
+      if(E._disco) r = Math.sqrt(Math.random()) * pr.Z.Max; loc = [r * Math.sin(ph) * Math.cos(th), r * Math.sin(ph) * Math.sin(th), r * Math.cos(ph)]; }      /* posicao polar do Unreal: X = volta no chao, Y = inclinacao (90 = deitado). Antes trocadas: penas, bolhas e po saiam em pe [24/12/2026: em todos os efeitos] */
     else if(sh === 1){ var R = rr(E.SphereRadiusRange, 0), u = Math.random() * 2 - 1, a = Math.random() * 6.2832, s = Math.sqrt(1 - u * u); loc = [R * s * Math.cos(a), R * s * Math.sin(a), R * u]; }
     else loc = rv(E.StartLocationRange);
     var of = E.StartLocationOffset || [0, 0, 0]; var ul = [loc[0] + of[0], loc[1] + of[1], loc[2] + of[2]];
@@ -176,6 +189,7 @@
           var mb = new T.MeshBasicMaterial({ map: tex(gq.tex), transparent: true, depthWrite: false, side: self.E.RenderTwoSided === false ? T.FrontSide : T.DoubleSide, blending: st === 'alfa' ? T.NormalBlending : st === 'escurece' ? T.CustomBlending : T.AdditiveBlending, alphaTest: st === 'alfa' && gq.op ? 0.02 : 0 });
           if(self.E._opaca){ mb.transparent = false; mb.depthWrite = true; mb.alphaTest = 0; mb.blending = T.NormalBlending; }
           if(st === 'escurece'){ mb.blendSrc = T.ZeroFactor; mb.blendDst = T.OneMinusSrcColorFactor; }      /* Darken do Unreal (DrawStyle 5) tambem nas malhas: o redemoinho do Prominence escurece o fundo */
+          if(st === 'soma' && !self.E._opaca){ mb.toneMapped = false; mb.onBeforeCompile = function(s){ s.fragmentShader = s.fragmentShader.replace('#include <colorspace_fragment>', ''); }; mb.customProgramCacheKey = function(){ return 'l2soma'; }; }      /* luz somada na qualidade baixa: mesma forca da alta */
           return mb; });
         var ob = new T.Mesh(this.mm.geo, mats.length ? mats : new T.MeshBasicMaterial()); ob.frustumCulled = false; ob.renderOrder = 6; cena.add(ob); this.objs.push(ob); }
       for(var m = 0; m < this.objs.length; m++){
@@ -218,6 +232,7 @@
   function Efeito(nome, o){
     this.o = o; this.yaw = o.face != null ? o.face - Math.PI / 2 : 0; this.escala = o.escala || 1; this.t = 0; this.parando = false; this.dura = o.dura || (o.segue ? 0 : 1.6);      /* solto no mundo: para de soltar particulas em 1,6 s (como o LifeSpan do efeito no L2) */
     var self = this; this.em = (DB[nome] || []).map(function(E){ return new Emissor(E, self); });
+    if(!o.dura && !o.segue) this.em.forEach(function(e){ if(e.atraso <= 3.6) self.dura = Math.max(self.dura, e.atraso + .3); });      /* parte que nasce tarde (gelo quebrando) tambem aparece */
   }
   Efeito.prototype.origem = function(){ var s = this.o.segue; if(s){ var v = new T.Vector3(); s.getWorldPosition(v); return [v.x, v.y + (this.o.y0 || 0), v.z]; } return [this.o.x || 0, this.o.y || 0, this.o.z || 0]; };
   Efeito.prototype.dirMundo = function(v){ var c = Math.cos(this.yaw), s = Math.sin(this.yaw), e = this.escala; return [(v[0] * c + v[2] * s) * e, v[1] * e, (-v[0] * s + v[2] * c) * e]; };
@@ -232,7 +247,7 @@
   F.toca = function(nome, o){
     if(!F.pronto || !DB[nome] || !T) return null; o = o || {};
     if(!GEO){ GEO = new T.PlaneGeometry(1, 1); }
-    var ef = new Efeito(nome, o); vivos.push(ef);
+    var ef = new Efeito(nome, o); vivos.push(ef); if(F.aoTocar) F.aoTocar(nome, o, ef);      /* acabamento por cima do nativo (js/vfx_l2.js) */
     return { para: function(){ ef.parando = true; }, ef: ef };
   };
   F.tick = function(dt){ dt = Math.min(dt, 0.1); for(var i = vivos.length - 1; i >= 0; i--){ var fim; try { fim = vivos[i].tick(dt); } catch(e){ fim = true; if(!F._avisou){ F._avisou = 1; console.warn('L2FX: efeito com erro, descartado', e); } try { vivos[i].em.forEach(function(x){ x.solta(); }); } catch(_){} } if(fim) vivos.splice(i, 1); } };      /* um efeito com problema nunca trava o jogo */

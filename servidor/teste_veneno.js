@@ -1,4 +1,4 @@
-/* Veneno e marca fixa no servidor (PvP): node servidor/teste_veneno.js  (porta 8013, sem contas; ~25 s) */
+/* Veneno e marca fixa no servidor (PvP): node servidor/teste_veneno.js  (porta 8013, sem contas; ~20 s) */
 'use strict';
 const { spawn } = require('child_process'), path = require('path'), os = require('os'), fs = require('fs'), WebSocket = require('ws');
 const srv = spawn(process.execPath, [path.join(__dirname, 'server.js')], { env: Object.assign({}, process.env, { PORT: '8013', AUTH: '0', DATA_DIR: fs.mkdtempSync(path.join(os.tmpdir(), 'isb-ven-')), IA: '0' }), stdio: 'ignore' });
@@ -15,9 +15,13 @@ const pos = (b, x, z) => b.send({ t: 'st', x, z, f: 0, a: 'idle', g: 0, w: 'huma
   A.send({ t: 'conj', i, f: 0 }); await esp(150); const cj = B.ev.filter(e => e.t === 'conj').pop(); ok(!!cj, 'conjuracao aceita (' + (cj && cj.d) + ' s)');
   const T = cj ? cj.d : 4; for(let k = 0; k < T * 10 - 1; k++){ pos(A, -28.4 + k * .05, -56); await esp(100); }      /* anda enquanto conjura */
   A.send({ t: 'atk', k: 's', i, f: 0, p: 1, x: -28.4, z: -48 }); const t0 = ag(); await esp(1500);
-  for(let k = 0; k < 40; k++){ pos(B, -28.4 - k * .15, -48); pos(C, -28.4, -46.9); await esp(100); } await esp(5600);
+  for(let k = 0; k < 30; k++){ pos(B, -28.4, -48); pos(C, -28.4, -46.9); await esp(100); }
+  const pc = B.ev.filter(e => e.t === 'poca').pop(); ok(!!pc && pc.r === 4.5 && pc.d >= 29, 'area no chao avisada a todos (raio ' + (pc && pc.r) + ', ' + (pc && pc.d) + ' s)');
+  for(let k = 0; k < 25; k++){ pos(B, -28.4 + k * .45, -48); pos(C, -28.4, -46.9); await esp(100); } const tSai = ag(); await esp(300);      /* Bia sai andando; Caio fica */
+  for(let k = 0; k < 30; k++){ pos(B, -17.6, -48); pos(C, -28.4, -46.9); await esp(100); }
   const h = A.ev.filter(e => e.t === 'hit' && e.T > t0), hb = h.filter(e => e.v === B.w.id), hc = h.filter(e => e.v === C.w.id);
-  ok(hb.length === 3, `Bia (centro da marca) apanha a cada 3 s mesmo andando para fora: ${hb.length} vezes, em ${hb.map(e => (e.T - t0).toFixed(1)).join(' / ')} s`);
-  ok(hb.length && hb.every(e => e.d === tick), `valor fixo do L2 (${tick}): ${hb.map(e => e.d).join(', ')}`); ok(!hc.length, 'Caio, ao lado e tambem na marca, nao leva nada: um alvo so');
+  ok(hb.length >= 4 && hb.length < hc.length, `quem sai para de perder: Bia ${hb.length} batidas, Caio (ficou) ${hc.length}`); ok(!hb.some(e => e.T > tSai + .3), 'nada depois que ela saiu');
+  ok(h.length && h.every(e => e.d === tick / 3 && e.dot === 1), `${tick / 3} por segundo (${tick} a cada 3 s, como no L2) e marcado como dano continuo`);
+  const D = await entra('Dora'); await esp(300); const pd = D.ev.find(e => e.t === 'poca'); ok(!!pd && pd.d < pc.d, 'quem chega depois tambem ve a area (faltam ' + (pd && pd.d) + ' s)');
   console.log(falhas ? falhas + ' FALHAS' : 'tudo certo'); srv.kill(); process.exit(falhas ? 1 : 0);
 })();

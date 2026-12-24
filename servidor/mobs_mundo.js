@@ -343,6 +343,7 @@ class Mundo {
   }
   /* dano do jogador J no mob id: devolve o mob se morreu */
   mobDe(id){ return this.mobs.get(id) || null; }
+  noRaio(x, z, r){ const L = []; for(const m of this.mobs.values()) if(!m.morto && Math.hypot(m.x - x, m.z - z) <= r) L.push(m); return L; }      /* [veneno] mobs dentro da area */
   acorda(Jg, id){ const m = this.mobs.get(id); if(m && !m.morto && (!m.engaj || m.volta)){ m.volta = false; m.alvo = Jg.id; this.engaja(m); } }      /* [veneno 24/12] maldicao sem dano na hora tambem chama o mob */
   hit(Jg, id, d, t, nat){
     const m = this.mobs.get(id); if(!m || m.morto) return null;
@@ -483,6 +484,7 @@ class Mundos {
   set aviso(f){ this.subs.forEach(W => { W.aviso = f; }); }
   set tele(f){ this.subs.forEach(W => { W.tele = f; }); }                      /* [chefes-marcados] */
   tick(t, dt, jog){ for(const W of this.subs) W.tick(t, dt, jog); }
+  noRaio(x, z, r){ let L = []; for(const W of this.subs) L = L.concat(W.noRaio(x, z, r)); return L; }
   acorda(Jg, id){ for(const W of this.subs) if(W.mobs.has(id)) return W.acorda(Jg, id); }
   mobDe(id){ for(const W of this.subs) if(W.mobs.has(id)) return W.mobs.get(id); return null; }
   hit(Jg, id, d, t, nat){ for(const W of this.subs) if(W.mobs.has(id)) return W.hit(Jg, id, d, t, nat); return null; }

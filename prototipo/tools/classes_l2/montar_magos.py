@@ -140,9 +140,11 @@ def skill(A, sid, nome_pose, kind, extra):
     elif kind == 'area':
         raio = round((rr or 150) * K, 1); s.update({'half': 3.14, 'mira': True, 'mira_min': 3, 'mira_max': s['range'], 'raio': [raio], 'area': {'delay': extra.pop('delay', 0.6), 'raio': raio}})
         if 'ticks' in extra: s['area']['ticks'] = extra.pop('ticks'); s['area']['peso'] = [1] * len(s['area']['ticks'])
-        if tipo in ('POISON', 'BLEED', 'DOT', 'MDOT'):      # [24/12/2026] dano continuo gruda em quem estava na marca (DamOverTime do aCis); TARGET_ONE = um alvo so, marca de 2 m
-            s['area']['gruda'] = True
-            if sk['set'].get('target') == 'TARGET_ONE': s['area']['um'] = True; s['area']['raio'] = 2.0; s['raio'] = [2.0]
+        if tipo in ('POISON', 'BLEED', 'DOT', 'MDOT'):      # [24/12/2026] dano continuo (DamOverTime do aCis): gruda em quem estava na marca; TARGET_ONE = um alvo so
+            if tipo == 'POISON': s['area']['solo'] = True      # veneno fica no chao: area envenenada por 30 s (ideia do Icaro)
+            else:
+                s['area']['gruda'] = True
+                if sk['set'].get('target') == 'TARGET_ONE': s['area']['um'] = True
     elif kind == 'cone':
         s['half'] = 0.7
         if (cr or 0) <= 200 and rr: s['range'] = round(rr * K, 1)      # golpe em area a frente (Sonic Buster: TARGET_AREA com castRange 40 = raio em volta do alvo colado)
@@ -302,7 +304,7 @@ def auto(sid):
     if tp in ('PDAM', 'BLOW', 'CHARGEDAM', 'FATAL') and alvo == 'TARGET_ONE' and 0 < cr <= 200: return 'melee', {'fx': 'golpe', 'golpe': {'e': 'leve'}, 'som': 'au_golpe', 'desc': desc}
     if tp == 'STUN' and alvo == 'TARGET_ONE' and 0 < cr <= 200: return 'melee', {'fx': 'golpe', 'sono': 2, 'som': 'au_golpe', 'desc': desc}
     if tp in ('MDAM', 'DRAIN', 'PDAM', 'CHARGEDAM') and alvo == 'TARGET_ONE':
-        ex = {'visual': ('morcegos' if sid in VAMPIRO else 'sangue') if tp == 'DRAIN' else 'energy_bolt', 'speed': 16 if voa else 120, 'golpe': {'e': 'leve'}, 'som': 'au_dreno' if tp == 'DRAIN' else 'au_mag', 'desc': desc}      # sem nada voando no L2: acerto na hora (120 m/s)
+        ex = {'visual': ('morcegos' if sid in VAMPIRO else 'sangue') if tp == 'DRAIN' else 'energy_bolt', 'speed': 22 if sid in VAMPIRO else 16 if voa else 120, 'golpe': {'e': 'leve'}, 'som': 'au_dreno' if tp == 'DRAIN' else 'au_mag', 'desc': desc}      # sem nada voando no L2: acerto na hora (120 m/s)
         if tp == 'DRAIN': ex['roubo'] = float(st.get('absorbPart', 0.4)); ex['cores'] = 'sangue'
         return 'proj', ex
     if tp in ('PDAM', 'CHARGEDAM') and alvo in ('TARGET_AREA', 'TARGET_AURA', 'TARGET_FRONT_AREA') and cr <= 200:      # golpe em area colado: Wild Sweep gira em volta, Sonic Buster corta a frente
@@ -453,7 +455,7 @@ classe('spellsinger', 'Spellsinger', 'elvenMystic', ['Elven Mystic', 'Elven Wiza
 classe('spellhowler', 'Spellhowler', 'darkMystic', ['Dark Mystic', 'Dark Wizard', 'Spellhowler'],
   {'id': 1177, 'visual': 'wind', 'css': '#a8d4ff', 'som': 'sh_b'},
   [(1239, 'proj', {'visual': 'hurricane', 'speed': 16, 'width': 1.4, 'escala': 1.2, 'css': '#7db8ff', 'golpe': {'e': 'leve'}, 'cores': 'ventoazul', 'som': 'sh1', 'desc': 'Furacao girando na mira (ate 27 m).'}),
-   (1234, 'proj', {'visual': 'morcegos', 'speed': 17, 'css': '#ff5a6a', 'roubo': 0.4, 'cores': 'sangue', 'som': 'sh2', 'desc': 'Garra vampirica na mira (ate 27 m): rouba vida (40% do dano).'}),
+   (1234, 'proj', {'visual': 'morcegos', 'speed': 22, 'css': '#ff5a6a', 'roubo': 0.4, 'cores': 'sangue', 'som': 'sh2', 'desc': 'Garra vampirica na mira (ate 27 m): rouba vida (40% do dano).'}),
    (1178, 'proj', {'visual': 'twister', 'speed': 18, 'width': 1.1, 'escala': 0.9, 'css': '#a8d4ff', 'cores': 'ventoazul', 'som': 'sh3', 'desc': 'Redemoinho de vento rapido na mira (ate 22 m).'}),
    (1172, 'cone', {'fx': 'aura_burn', 'css': '#c9a6ff', 'golpe': {'e': 'leve'}, 'som': 'e_b', 'desc': 'Queimadura de aura curta a frente (4,5 m).'}),
    (1167, 'area', {'fx': 'poison_cloud', 'delay': 0.6, 'ticks': [0, 0.8, 1.6, 2.4], 'css': '#8fe05a', 'som': 'sh5', 'desc': 'Nuvem de veneno no ponto da mira (ate 15 m, raio 6 m): dano aos poucos.'}),
@@ -468,7 +470,7 @@ classe('bishop', 'Bishop', 'humanMystic', ['Human Mystic', 'Cleric', 'Bishop'],
   [(1218, 'cura', {'fx': 'conjura', 'cores': 'cura', 'css': '#9dff9a', 'som': 'bp1', 'desc': 'Cura rapida no aliado da mira (ate 18 m); sem aliado na mira, cura voce.'}),
    (1217, 'cura', {'fx': 'conjura', 'cores': 'cura', 'css': '#c8ff8a', 'som': 'bp2', 'desc': 'Cura grande no aliado da mira (ate 18 m); sem aliado na mira, cura voce.'}),
    (1219, 'curagrupo', {'fx': 'conjura', 'cores': 'cura', 'css': '#e8ff9a', 'som': 'bp2', 'desc': 'Como no L2: cura voce e o seu grupo ate 30 m de voce (sem grupo, so voce).'}),
-   (1147, 'proj', {'visual': 'morcegos', 'speed': 17, 'css': '#ff7a8a', 'roubo': 0.4, 'cores': 'sangue', 'som': 'sh2', 'desc': 'Toque vampirico na mira (ate 18 m): rouba vida.'}),
+   (1147, 'proj', {'visual': 'morcegos', 'speed': 22, 'css': '#ff7a8a', 'roubo': 0.4, 'cores': 'sangue', 'som': 'sh2', 'desc': 'Toque vampirico na mira (ate 18 m): rouba vida.'}),
    (1040, 'buff', {'fx': 'conjura', 'cores': 'cura', 'def': 0.15, 'css': '#a8d8ff', 'som': 'bp5', 'desc': 'Shield: +15% de defesa no aliado da mira (ate 12 m) ou em voce, por 20 min.'}),
    (1068, 'buff', {'fx': 'conjura', 'cores': 'cura', 'atk': 0.15, 'css': '#ffb08a', 'som': 'bp6', 'desc': 'Might: +15% de ataque no aliado da mira (ate 12 m) ou em voce, por 20 min.'}),
    (1016, 'revive', {'fx': 'conjura', 'cores': 'cura', 'css': '#fff6c8', 'som': 'bp7', 'desc': 'Ressuscita o aliado caido na mira (canaliza 2 s).'})],
@@ -480,7 +482,7 @@ classe('bishop', 'Bishop', 'humanMystic', ['Human Mystic', 'Cleric', 'Bishop'],
 classe('l2mystic', 'Mystic', 'humanMystic', ['Human Mystic'],
   {'id': 1177, 'visual': 'wind', 'css': '#e8ffe0', 'som': 'bp_b'},
   [(1184, 'proj', {'visual': 'gelo', 'speed': 17, 'css': '#b4e6ff', 'golpe': {'e': 'leve'}, 'cores': 'gelo', 'som': 'ms1', 'desc': 'Lasca de gelo na mira (ate 18 m).'}),
-   (1147, 'proj', {'visual': 'morcegos', 'speed': 17, 'css': '#ff7a8a', 'roubo': 0.4, 'cores': 'sangue', 'som': 'sh2', 'desc': 'Toque vampirico na mira (ate 18 m): rouba vida.'}),
+   (1147, 'proj', {'visual': 'morcegos', 'speed': 22, 'css': '#ff7a8a', 'roubo': 0.4, 'cores': 'sangue', 'som': 'sh2', 'desc': 'Toque vampirico na mira (ate 18 m): rouba vida.'}),
    (1015, 'cura', {'fx': 'conjura', 'cores': 'cura', 'css': '#9dff9a', 'som': 'bp1', 'desc': 'Cura rapida no aliado da mira (ate 18 m); sem aliado na mira, cura voce.'}),
    (1011, 'cura', {'fx': 'conjura', 'cores': 'cura', 'css': '#c8ff8a', 'som': 'bp1', 'desc': 'Cura no aliado da mira (ate 18 m); sem aliado na mira, cura voce.'}),
    (1027, 'cura', {'fx': 'conjura', 'cores': 'cura', 'css': '#e8ff9a', 'som': 'bp1', 'desc': 'Como no L2: cura voce e o seu grupo ate 30 m de voce (sem grupo, so voce).'}),
@@ -494,7 +496,7 @@ classe('l2fighter', 'Fighter', 'humanFighter,darkFighter,orcFighter', ['Human Fi
   [(3, 'melee', {'fx': 'golpe', 'css': '#ffd27a', 'golpe': {'e': 'leve'}, 'som': 'fg1', 'desc': 'Power Strike: golpe forte a frente.'}),
    (16, 'melee', {'fx': 'golpe', 'css': '#ff9a7a', 'golpe': {'e': 'medio'}, 'som': 'fg2', 'desc': 'Mortal Blow: golpe certeiro a frente.'}),
    (29, 'melee', {'fx': 'golpe', 'css': '#ffb05a', 'golpe': {'e': 'empurrao'}, 'som': 'fg3', 'desc': 'Iron Punch (Orc): soco que empurra o alvo.'}),
-   (70, 'proj', {'visual': 'sangue', 'speed': 17, 'css': '#ff5a6a', 'roubo': 0.4, 'cores': 'sangue', 'som': 'fg4', 'desc': 'Drain Health (Dark Elf): rouba vida do alvo na mira (ate 18 m).'}),
+   (70, 'proj', {'visual': 'sangue', 'speed': 120, 'css': '#ff5a6a', 'roubo': 0.2, 'cores': 'sangue', 'som': 'fg4', 'desc': 'Drain Health (Dark Elf): rouba vida do alvo na mira (ate 18 m).'}),
    (91, 'buff', {'fx': 'conjura', 'cores': 'cura', 'css': '#a8d8ff', 'som': 'bp5', 'desc': 'Defense Aura (Dark Elf): mais defesa em voce.'}),
    (77, 'buff', {'fx': 'conjura', 'cores': 'fogo', 'css': '#ffb08a', 'som': 'bp6', 'desc': 'Attack Aura (Dark Elf): mais ataque em voce.'})],
   'Classe base de guerreiro (Nv 1-19). No Nv 20 escolhe o tank (Paladin, Dark Avenger, Temple Knight, Shillien Knight - em breve).',
@@ -510,7 +512,7 @@ AGR = (28, 'provoca', {'fx': 'conjura', 'cores': 'fogo', 'css': '#ff7a5a', 'som'
 HATE = (18, 'provoca', {'fx': 'conjura', 'cores': 'fogo', 'css': '#ff5a3a', 'som': 'tk_hate', 'desc': 'Aura of Hate: todos os inimigos em volta (6 m) passam a atacar voce.'})
 MAJ = (82, 'buff', {'fx': 'conjura', 'cores': 'cura', 'css': '#ffe08a', 'som': 'tk_maj', 'desc': 'Majesty: mais defesa em voce (5 min).'})
 UD = (110, 'buff', {'fx': 'conjura', 'cores': 'cura', 'css': '#d8e8ff', 'som': 'tk_ud', 'desc': 'Ultimate Defense: defesa enorme por 30 s (recarga longa, como no L2).'})
-DRAIN = (70, 'proj', {'visual': 'sangue', 'speed': 17, 'css': '#ff5a6a', 'roubo': 0.4, 'cores': 'sangue', 'som': 'fg4', 'desc': 'Drain Health: rouba vida do alvo na mira (ate 18 m).'})
+DRAIN = (70, 'proj', {'visual': 'sangue', 'speed': 120, 'css': '#ff5a6a', 'roubo': 0.2, 'cores': 'sangue', 'som': 'fg4', 'desc': 'Drain Health: rouba vida do alvo na mira (ate 18 m).'})
 classe('paladin', 'Paladin', 'humanFighter', ['Human Fighter', 'Knight', 'Paladin'], None,
   [STUN, AGR, HATE, (45, 'cura', {'fx': 'conjura', 'cores': 'cura', 'css': '#9dff9a', 'som': 'bp1', 'desc': 'Divine Heal: cura voce.'}),
    (262, 'cura', {'fx': 'conjura', 'cores': 'cura', 'css': '#c8ff8a', 'som': 'bp2', 'desc': 'Holy Blessing: cura o aliado da mira (ate 18 m) ou voce.'}), MAJ, UD],
@@ -526,7 +528,7 @@ classe('templeknight', 'Temple Knight', 'elvenFighter', ['Elf Fighter', 'Elf Kni
 classe('shillienknight', 'Shillien Knight', 'darkFighter', ['Dark Fighter', 'Palus Knight', 'Shillien Knight'], None,
   [(223, 'melee', {'fx': 'golpe', 'css': '#d08aff', 'golpe': {'e': 'leve'}, 'som': 'fg1', 'desc': 'Sting: golpe certeiro a frente.'}),
    (105, 'proj', {'visual': 'gelo', 'speed': 17, 'css': '#b4e6ff', 'golpe': {'e': 'leve'}, 'cores': 'gelo', 'som': 'tk_fz', 'desc': 'Freezing Strike: golpe de gelo na mira (ate 18 m).'}),
-   (289, 'proj', {'visual': 'sangue', 'speed': 17, 'css': '#ff5a8a', 'roubo': 0.4, 'cores': 'sangue', 'som': 'tk_ll', 'desc': 'Life Leech: rouba vida do alvo na mira (ate 18 m).'}),
+   (289, 'proj', {'visual': 'sangue', 'speed': 120, 'css': '#ff5a8a', 'roubo': 0.8, 'cores': 'sangue', 'som': 'tk_ll', 'desc': 'Life Leech: rouba vida do alvo na mira (ate 18 m).'}),
    DRAIN, AGR, HATE, UD],
   "Tank dark elf: rouba vida, gela e segura o aggro. No Nv 76: Shillien Templar.", SONS_TANK, cap=75)
 

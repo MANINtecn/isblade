@@ -435,6 +435,11 @@ export const Net = (function(){
     } else if(m.t === 'j'){ addRemoto(m.p); atualizaHud();
     } else if(m.t === 'l'){ removeRemoto(m.id); atualizaHud();
     } else if(m.t === 'cc'){ if(ctx.cc) ctx.cc(m);      /* paralisia / zona de espinhos (servidor) */
+    } else if(m.t === 'dreno'){ if(ctx.dreno) ctx.dreno(m);      /* vida roubada: sai do alvo e volta para quem lancou */
+    } else if(m.t === 'poca' || m.t === 'pocaf'){ if(window.VenenoL2){ if(m.t === 'poca') VenenoL2.poca(m); else VenenoL2.fim(m.id); }      /* [area-veneno] area envenenada no chao */
+    } else if(m.t === 'hit' && m.dot){      /* dano continuo: sem numero nem tranco; a nevoa e a barra de vida mostram */
+      if(m.v === N.id){ ctx.meHit(m.d, m.hp / (N.eu.pmax || 100), false, true); if(m.cp !== undefined && ctx.mp) ctx.mp({ cp: m.cp, cpm: m.cpm }); } else { e = remotos.get(m.v); if(e) e.hp = m.hp; }
+      if(m.fx && window.VenenoL2) VenenoL2.noJogador(m.v, m.fx);
     } else if(m.t === 'hit'){
       if(m.p && ctx.projFim) ctx.projFim(m.p);
       var ratio = 0;
@@ -504,6 +509,7 @@ export const Net = (function(){
     else if(m.t === 'en'){ e = remotos.get(m.v); if(e){ e.en = m.en | 0; brilho(e); } }
     else if(m.t === 'wb'){ e = remotos.get(m.v); if(e){ e.wb = m.b || ''; aplicaArma(e); } }
     else if(m.t === 'sup'){ if(ctx.suporte) ctx.suporte(m); }      /* [clerigo] escudo / purificacao / prece */
+    else if(m.t === 'cura' && m.dr){ e = remotos.get(m.v); if(e){ e.hp = m.hp; if(e.tag) desenhaTag(e); } }      /* vida roubada que chegou: so a barra (o efeito e o dreno) */
     else if(m.t === 'cura'){ if(m.v === N.id){ if(ctx.curaSrv) ctx.curaSrv(m.hp, m); if(ctx.curaFx){ var S0 = ctx.getS(); ctx.curaFx(m, S0.px, S0.pz); } } else { e = remotos.get(m.v); if(e){ e.hp = m.hp; if(e.tag) desenhaTag(e); if(ctx.curaFx) ctx.curaFx(m, e.x, e.z); } } }      /* [clerigo] cura de jogador: valor e efeito no alvo */
     else if(m.t === 'bot_painel'){ if(window.PainelBots && window.PainelBots.toggle) window.PainelBots.toggle(m.open); }
     else if(m.t === 'bot_info'){ if(window.PainelBots && window.PainelBots.atualizaInfo) window.PainelBots.atualizaInfo(m); }

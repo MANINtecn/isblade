@@ -641,13 +641,13 @@
         [74, 108]
       ],
       "proj": {
-        "speed": 17,
+        "speed": 120,
         "width": 1.1,
         "pierce": false,
         "visual": "sangue",
         "escala": 1.1
       },
-      "roubo": 0.4,
+      "roubo": 0.2,
       "fx": "conjura",
       "cores": "sangue",
       "som": "fg4",
@@ -2071,7 +2071,7 @@
         12.0
       ],
       "area": {
-        "gruda": true,
+        "solo": true,
         "delay": 0.6,
         "raio": 12.0,
         "ticks": [

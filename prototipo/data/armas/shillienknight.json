@@ -539,13 +539,13 @@
         [74, 54]
       ],
       "proj": {
-        "speed": 17,
+        "speed": 120,
         "width": 1.1,
         "pierce": false,
         "visual": "sangue",
         "escala": 1.1
       },
-      "roubo": 0.4,
+      "roubo": 0.8,
       "fx": "conjura",
       "cores": "sangue",
       "som": "tk_ll",
@@ -685,13 +685,13 @@
         [74, 108]
       ],
       "proj": {
-        "speed": 17,
+        "speed": 120,
         "width": 1.1,
         "pierce": false,
         "visual": "sangue",
         "escala": 1.1
       },
-      "roubo": 0.4,
+      "roubo": 0.2,
       "fx": "conjura",
       "cores": "sangue",
       "som": "fg4",
@@ -1429,13 +1429,12 @@
       "mira_min": 3,
       "mira_max": 18.0,
       "raio": [
-        2.0
+        4.5
       ],
       "area": {
-        "gruda": true,
-        "um": true,
+        "solo": true,
         "delay": 0.6,
-        "raio": 2.0,
+        "raio": 4.5,
         "ticks": [
           0,
           3,
@@ -1464,7 +1463,7 @@
       "fx": "conjura",
       "cores": "ventoverde",
       "som": "au_mag",
-      "desc": "Envenena o inimigo na hora. Aqui: pega um inimigo dentro da marca no chao; o dano continua nele aos poucos."
+      "desc": "Envenena o inimigo na hora. Aqui: envenena a area da marca por 30 s; quem estiver dentro perde vida."
     },
     {
       "name": "Confusion",
@@ -2490,7 +2489,7 @@
         12.0
       ],
       "area": {
-        "gruda": true,
+        "solo": true,
         "delay": 0.6,
         "raio": 12.0,
         "ticks": [

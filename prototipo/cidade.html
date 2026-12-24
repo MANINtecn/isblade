@@ -781,9 +781,11 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/mago_fx.js?v=4"></script>
 <script src="js/mago_fx2.js?v=1"></script>
 <script src="js/clerigo_fx.js?v=9"></script>
-<script src="js/l2fx.js?v=21"></script>
+<script src="js/l2fx.js?v=22"></script>
+<script src="js/veneno_l2.js?v=1"></script>
+<script src="js/vfx_l2.js?v=1"></script>
 <script src="js/mob_fx.js?v=1"></script>
-<script src="js/elemental_fx.js?v=14"></script>
+<script src="js/elemental_fx.js?v=16"></script>
 <script src="js/guerreiro_fx.js?v=28"></script>
 <script src="js/l2_cache.js?v=1"></script>
 <script src="js/remote_vis.js?v=5"></script>
@@ -1290,7 +1292,7 @@ window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 
 import { Guardiao } from './js/guardiao.js?v=54';
-import { Net } from './js/net.js?v=90';
+import { Net } from './js/net.js?v=91';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -7389,7 +7391,7 @@ function ccRecebe(m){try{
       else{S.stun=Math.max(S.stun,m.s);floatText(m.k==='medo'?'MEDO':'ATORDOADO',m.k==='medo'?'#c79bff':'#ffc83a',26,'p');}}}
 }catch(_){}}
 function updateProj(dt){
-  if(window.MagoFX)MagoFX.tick(dt);if(window.MagoFX2)MagoFX2.tick(dt);if(window.ClerigoFX)ClerigoFX.tick(dt);if(window.ElementalFX)ElementalFX.tick(dt);if(window.L2FX)L2FX.tick(dt);if(window.GuerreiroFX)GuerreiroFX.tick(dt);/* [guerreiro] */zonasTick(dt);
+  if(window.MagoFX)MagoFX.tick(dt);if(window.MagoFX2)MagoFX2.tick(dt);if(window.ClerigoFX)ClerigoFX.tick(dt);if(window.ElementalFX)ElementalFX.tick(dt);if(window.L2FX)L2FX.tick(dt);if(window.VenenoL2)VenenoL2.tick(dt);if(window.VfxL2)VfxL2.tick(dt);if(window.GuerreiroFX)GuerreiroFX.tick(dt);/* [guerreiro] */zonasTick(dt);
 
 
 
@@ -9706,6 +9708,18 @@ function hitsSoma(key,an,dmg,crit,pos){
 }
 function critDoGolpe(an){var b=(P.critChance!=null?P.critChance:.1);if(an&&an.skill&&an.parts>2&&an.part===an.parts)b+=.15;return Math.random()<b;}/* [hits-cabal] o golpe final de uma skill de varios golpes tem +15% de chance de critico */
 /* [veneno 24/12/2026] Poison, Bleed, Decay...: pega quem esta na marca quando ela cai (area.um = so o mais perto do centro) e o dano segue NELE, como no L2. Mob do servidor: so avisa quem pegou, o servidor faz o resto */
+/* [area-veneno 24/12/2026] mobs do servidor e jogadores: quem fere e o servidor. Aqui so mob local e chefe que nao vive no servidor de mobs */
+/* [lei das skills 24/12/2026] ROUBO DE VIDA: o morceguinho (ou o sangue) sai do alvo e volta ate quem lancou, seguindo a pessoa; a vida entra quando chega. Acertou = volta garantida; errou = nao volta.
+   q {v:id, x,z, y, q:vida, d:segundos, i:id da skill no L2}. Com o servidor a mensagem `dreno` manda; sem ele (treino, chefe local) sai daqui */
+function drenoVolta(m){var eu=!(window.Net&&Net.on)||m.v===Net.id;if(eu&&window.ElementalFX)ElementalFX.drenoT=performance.now();
+  var cheg=function(){if(!eu||S.pdead||!(S.php>0))return;var a=S.php;S.php=Math.min(S.pmax,S.php+m.q);if(S.php>a)floatText('+'+Math.round(S.php-a),'#7dff9a',20,'p');renderHud();};
+  if(!window.VfxL2){setTimeout(cheg,m.d*1000);return;}
+  VfxL2.volta({x:m.x,y:m.y!=null?m.y:supChao(m.x,m.z)+1.1,z:m.z,d:m.d,morcego:m.i===1147||m.i===1234,chegou:cheg,alvo:function(){if(eu)return S.pdead?null:{x:S.px,y:(S.py||0)+1.2,z:S.pz};var p=posDe(m.v);return p&&{x:p.x,y:p.y+1.2,z:p.z};}});}
+function drenoLocal(sk,q,x,z){if(q>0)drenoVolta({v:window.Net&&Net.id,x:x,z:z,q:q,d:Math.max(.45,Math.min(1.3,Math.hypot(S.px-x,S.pz-z)/15)),i:sk.l2&&sk.l2.id});}
+if(window.VfxL2)VfxL2.init({THREE:THREE,cena:scene,chao:function(x,z){return supChao(x,z,S.py);},luz:typeof boltFlashLight!=='undefined'?boltFlashLight:null});
+if(window.VenenoL2)VenenoL2.init({THREE:THREE,cena:scene,mobs:function(){return MOBS;},pos:posDe,eu:function(){return {x:S.px,z:S.pz};},chao:function(x,z){return supChao(x,z,S.py);},
+  bate:function(p,L){L.forEach(function(m){m.flash=Math.max(m.flash||0,.45);});if(window.Net&&Net.on&&p.a!==Net.id||!(p.v>0))return;L.forEach(function(m){if(!m.srv&&m.hp>=2)m.hp=Math.max(1,m.hp-p.v);});
+    if(typeof BOSS_ON!=='undefined'&&BOSS_ON&&!S.dead&&Math.hypot(S.ex-p.x,S.ez-p.z)-1.2<=p.r){if(DG.srvBoss)Net.dgs({k:'bhit',d:p.v,gd:0,l:0});else if(DG.grp==='guest')Net.dg({k:'bhit',d:p.v});else S.hp=Math.max(1,S.hp-p.v);}}});
 function grudaDano(an,al,dl){var A=an.skill.area,tk=A.ticks||[0],per=tk.length>1?tk[1]-tk[0]:3,d1=Math.max(1,Math.round(an.dmg/tk.length));setTimeout(function(){
   if(S.pdead)return;var L=[];MOBS.forEach(function(m){if(m.dead)return;var d=Math.hypot(m.x-al.x,m.z-al.z);if(d-m.r*.6<=A.raio)L.push({m:m,d:d});});
   if(typeof BOSS_ON!=='undefined'&&BOSS_ON&&!S.dead){var db=Math.hypot(S.ex-al.x,S.ez-al.z);if(db-1.2<=A.raio)L.push({b:1,d:db});}
@@ -9726,6 +9740,7 @@ function applyHit(an){Net.atacou(an);REGEN.comb=performance.now()/1000;if(an.ski
   if(an.skill&&an.skill.area&&!an.noRange&&!an._tarde){/* [mago] skills de area com aviso (meteoro, coluna): o efeito comeca agora e o dano cai quando o aviso termina */
     var _al=an.alvo||{x:S.px+Math.sin(S.face)*6,z:S.pz+Math.cos(S.face)*6},_dl=an.skill.area.delay||.8;
     magoAreaFx(an.skill,_al,_dl);an._tarde=1;
+    var _so=an.skill.area.solo;if(_so){if(!Net.on)setTimeout(function(){var A=an.skill.area,D=(A.ticks||[0]).length*3;if(!S.pdead)VenenoL2.poca({id:'eu'+an.skill.name,a:0,x:_al.x,z:_al.z,r:A.raio,d:D,v:Math.max(1,Math.round(an.dmg/D))});},_dl*1000);return;}/* [area-veneno] o servidor cria a area e avisa */
     if(an.skill.area.gruda){grudaDano(an,_al,_dl);return;}
     var _tk=an.skill.area.ticks;
     if(_tk&&_tk.length){/* [hits-cabal 23/11/2026] varios golpes na area: o dano da skill e repartido por area.peso e cada golpe cai em area.ticks (s depois do aviso) com um pulso de impacto */
@@ -9906,7 +9921,7 @@ function applyHit(an){Net.atacou(an);REGEN.comb=performance.now()/1000;if(an.ski
 
 
 
-  S.hp=Math.max(0,S.hp-dmg);/* >>> CLAUDE [guardiao] 2026-10-28 — Fortaleza Egide drena vida */{var dr=Guardiao.drenar(dmg);dr+=rouboVida(an,dmg);if(dr>0){S.php=Math.min(S.pmax,S.php+dr);floatText('+'+dr,'#7dff9a',20,'p');}}/* <<< CLAUDE [guardiao] */if(TRAIN.on){trainLog(dmg);S.hp=S.maxhp;}/* treino: registra o dano e o alvo nunca cai */S.flash=1;hitGauge(gd,!!(an.skill&&an.skill.launch));if(!an.dome){S.hitStop=Math.max(S.hitStop,big?HS_BIG:HS_SMALL);S.knock=an.sk?.5:.22;S.shake=an.sk?(an.sk.secret?.45:.28):.12;}
+  S.hp=Math.max(0,S.hp-dmg);/* >>> CLAUDE [guardiao] 2026-10-28 — Fortaleza Egide drena vida */{var dr=Guardiao.drenar(dmg);if(an.skill&&an.skill.roubo&&an.skill.proj)drenoLocal(an.skill,Math.round(dmg*an.skill.roubo),S.ex,S.ez);dr+=rouboVida(an,dmg);if(dr>0){S.php=Math.min(S.pmax,S.php+dr);floatText('+'+dr,'#7dff9a',20,'p');}}/* <<< CLAUDE [guardiao] */if(TRAIN.on){trainLog(dmg);S.hp=S.maxhp;}/* treino: registra o dano e o alvo nunca cai */S.flash=1;hitGauge(gd,!!(an.skill&&an.skill.launch));if(!an.dome){S.hitStop=Math.max(S.hitStop,big?HS_BIG:HS_SMALL);S.knock=an.sk?.5:.22;S.shake=an.sk?(an.sk.secret?.45:.28):.12;}
 
 
 
@@ -12031,7 +12046,7 @@ function mobDmg(an){var d=an.dmg;if(SUP.preceAte>performance.now()/1000)d*=1+SUP
 
 
 
-function rouboVida(an,d){var sk=an&&an.skill;return (sk&&sk.roubo&&d>0)?Math.max(1,Math.round(d*sk.roubo)):0;}/* [guerreiro] Tufao + Sede de Sangue: cura parte do dano causado (PvE) */
+function rouboVida(an,d){var sk=an&&an.skill;return (sk&&sk.roubo&&d>0&&!sk.proj)?Math.max(1,Math.round(d*sk.roubo)):0;}/* [guerreiro] Tufao + Sede de Sangue: cura parte do dano causado (PvE) */
 function damageMob(m,dmg,an){
   if(m&&!m.dead){var crit=an.crit=!an.dome&&critDoGolpe(an);if(crit)dmg=Math.round(dmg*(P.critMult||1.5));/* [critico] sorteado a cada golpe; numero azul */}
   if(m&&!m.dead){S.ultMob=m;S.ultMobT=performance.now();if(S.alvoM!==m)poeAlvo(m);}/* [alvo] acertou = vira o alvo fixo */
@@ -12055,7 +12070,7 @@ function damageMob(m,dmg,an){
 
 
 
-  m.hp=Math.max(0,m.hp-dmg);m.flash=1;/* >>> CLAUDE [guardiao] 2026-10-28 — Fortaleza Egide drena vida */{var dr=Guardiao.drenar(dmg);dr+=rouboVida(an,dmg);if(dr>0){S.php=Math.min(S.pmax,S.php+dr);floatText('+'+dr,'#7dff9a',20,'p');}}/* <<< CLAUDE [guardiao] */
+  m.hp=Math.max(0,m.hp-dmg);m.flash=1;/* >>> CLAUDE [guardiao] 2026-10-28 — Fortaleza Egide drena vida */{var dr=Guardiao.drenar(dmg);if(an.skill&&an.skill.roubo&&an.skill.proj)drenoLocal(an.skill,Math.round(dmg*an.skill.roubo),m.x,m.z);dr+=rouboVida(an,dmg);if(dr>0){S.php=Math.min(S.pmax,S.php+dr);floatText('+'+dr,'#7dff9a',20,'p');}}/* <<< CLAUDE [guardiao] */
 
 
 
@@ -18783,10 +18798,10 @@ Net.init({
   loadL2:function(url,cb){loadL2Player(url,{blade:0xdfe8ff,emis:0x3a5fb0,glow:0x5aa9ff,guard:0x8b7bff},cb);},
   conjQuebra:conjQuebra,skDe:function(a,i){if(a==='item')return {name:'',l2:{id:i}};var w=DATA.armas&&DATA.armas[a];return w&&(i<0?w.basico:w.skills&&w.skills[i])||null;},clipeMago:function(r,q){return Guardiao.clipeMago(r,q,'1HS')||Guardiao.clipeMago(r,q,'2HS');},/* [conjuracao-l2] */
   playClip:playClip,anexar:function(r,T){Guardiao.anexarClipes(r,T);},clipDaPose:function(pose,e){var oW=WPN,oV=vrm;try{WPN=e.arma;vrm=e.rig;var c=getClipConfig(pose);return c&&c.c?{c:c.c,sp:c.sp}:null;}catch(_){return null;}finally{WPN=oW;vrm=oV;}},ajusteRemoto:function(r,a,c,t,dt){Guardiao.ajusteRemoto(r,a,c,t,dt);},
-  skills:function(){return SK;},mp:function(m){if(m.v!==undefined){S.mp=m.v;S.mpMax=m.max;}if(m.cp!==undefined){S.cp=m.cp;S.cpMax=m.cpm;}if(m.falta){try{floatText('MP insuficiente','#6fa8ff',16,'p');}catch(_){}}},prog:aplicaProg,mdan:function(m){var mo=null;for(var q=0;q<MOBS.length;q++)if(MOBS[q].nid===m.id){mo=MOBS[q];break;}if(!mo)return;try{DanoTela.num(m.d,{x:mo.x,y:numY(mo,2.2),z:mo.z},m.c?'c':'n','m'+m.id,mo.stun>0?'FRAQUEZA':'',camera);}catch(_){}},irDg:function(k){location.href='arena.html?mode=dungeon&go='+k;},fxSkill:skillFxRemoto,cc:ccRecebe,projRemoto:projRemoto,projFim:projFim,fxBasico:fxBasicoRemoto,hitFx:hitFxRemoto,floatText:floatText,banner:banner,sysMsg:sysMsg,
+  skills:function(){return SK;},mp:function(m){if(m.v!==undefined){S.mp=m.v;S.mpMax=m.max;}if(m.cp!==undefined){S.cp=m.cp;S.cpMax=m.cpm;}if(m.falta){try{floatText('MP insuficiente','#6fa8ff',16,'p');}catch(_){}}},prog:aplicaProg,mdan:function(m){var mo=null;for(var q=0;q<MOBS.length;q++)if(MOBS[q].nid===m.id){mo=MOBS[q];break;}if(!mo)return;if(m.dot){if(m.fx&&window.VenenoL2)VenenoL2.noMob(mo,m.fx);return;}/* dano continuo: sem numero */try{DanoTela.num(m.d,{x:mo.x,y:numY(mo,2.2),z:mo.z},m.c?'c':'n','m'+m.id,mo.stun>0?'FRAQUEZA':'',camera);}catch(_){}},irDg:function(k){location.href='arena.html?mode=dungeon&go='+k;},fxSkill:skillFxRemoto,cc:ccRecebe,projRemoto:projRemoto,dreno:drenoVolta,projFim:projFim,fxBasico:fxBasicoRemoto,hitFx:hitFxRemoto,floatText:floatText,banner:banner,sysMsg:sysMsg,
   iHit:function(d){S.shake=Math.max(S.shake,.08);},
-  meHit:function(d,ratio,b){
-    S.php=Math.max(0,Math.round(S.pmax*ratio));DanoTela.num(d,{x:S.px,y:(S.py||0)+3.2,z:S.pz},'r','p',b?'BLOQUEOU':'',camera);/* [dano-tela] */SFX.play(b?'block':'hurt');hurtFlash();S.shake=Math.max(S.shake,b?.1:.25);
+  meHit:function(d,ratio,b,dot){
+    S.php=Math.max(0,Math.round(S.pmax*ratio));if(dot){renderHud();return;}/* [area-veneno] */DanoTela.num(d,{x:S.px,y:(S.py||0)+3.2,z:S.pz},'r','p',b?'BLOQUEOU':'',camera);/* [dano-tela] */SFX.play(b?'block':'hurt');hurtFlash();S.shake=Math.max(S.shake,b?.1:.25);
     if(!b&&d>=6&&clipsOn()&&!S.anim&&!S.pdead)playClip(vrm,'hit_small',{once:true,speed:1.5,fade:.05,hold:.4});
     if(S.php<=0&&!S.pdead){S.pdead=true;S.pdT=0;S.anim=null;S.buf=null;S.guard=false;SFX.play('playerDie');try{Voz.tocar('death');}catch(_){}banner('VOCE CAIU','Reaparece em instantes...','#ff4d6d');if(clipsOn())playClip(vrm,'death',{once:true,speed:.9,fade:.1,hold:99});try{if(document.exitPointerLock)document.exitPointerLock();}catch(_){}}
     renderHud();

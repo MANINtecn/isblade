@@ -496,13 +496,13 @@
       "mira_min": 3,
       "mira_max": 1.2,
       "raio": [
-        2.0
+        4.5
       ],
       "area": {
         "gruda": true,
         "um": true,
         "delay": 0.6,
-        "raio": 2.0,
+        "raio": 4.5,
         "ticks": [
           0,
           3,

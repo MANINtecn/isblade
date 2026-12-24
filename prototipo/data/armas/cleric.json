@@ -569,13 +569,12 @@
       "mira_min": 3,
       "mira_max": 18.0,
       "raio": [
-        2.0
+        4.5
       ],
       "area": {
-        "gruda": true,
-        "um": true,
+        "solo": true,
         "delay": 0.6,
-        "raio": 2.0,
+        "raio": 4.5,
         "ticks": [
           0,
           3,
@@ -604,7 +603,7 @@
       "fx": "conjura",
       "cores": "ventoverde",
       "som": "au_mag",
-      "desc": "Maldicao venenosa instantanea. Aqui: pega um inimigo dentro da marca no chao; o dano continua nele aos poucos.",
+      "desc": "Maldicao venenosa instantanea. Aqui: envenena a area da marca por 30 s; quem estiver dentro perde vida.",
       "fxl2": {
         "ca": [
           "bl_berserker_spirit_ca"
@@ -855,7 +854,7 @@
         [14, 21]
       ],
       "proj": {
-        "speed": 120,
+        "speed": 22,
         "width": 1.1,
         "pierce": false,
         "visual": "morcegos",

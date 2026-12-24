@@ -309,13 +309,13 @@
         [15, 22]
       ],
       "proj": {
-        "speed": 17,
+        "speed": 120,
         "width": 1.1,
         "pierce": false,
         "visual": "sangue",
         "escala": 1.1
       },
-      "roubo": 0.4,
+      "roubo": 0.2,
       "fx": "conjura",
       "cores": "sangue",
       "som": "fg4",
