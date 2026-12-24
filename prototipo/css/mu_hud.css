@@ -353,6 +353,7 @@
   text-shadow: 0 1px 3px #000, 0 0 6px rgba(0, 0, 0, 0.95) !important;
   letter-spacing: 0.04em !important;
 }
+#xhair:not(.lock) #xdist { color: #dfe6f2 !important; }  /* [mira-alcance] fora do alcance do ataque padrao: numero claro */
 
 #teleport-bar {
   display: none !important;

@@ -23,7 +23,7 @@
 
 
 <link rel="stylesheet" href="css/l2_hud.css?v=46">
-<link rel="stylesheet" href="css/mu_hud.css?v=35">
+<link rel="stylesheet" href="css/mu_hud.css?v=36">
 <link rel="stylesheet" href="css/hud_l2c.css?v=10">
 <link rel="stylesheet" href="css/mapa_l2.css?v=3">
 <link rel="stylesheet" href="css/hud_clean.css?v=7">
@@ -15940,6 +15940,15 @@ var focus=new THREE.Vector3(0,1,6);
 
 
 
+/* [mira-alcance 23/12/2026] ate onde o ATAQUE PADRAO chega num alvo de raio r (centro a centro), projetil = castRange do L2 + corpo do alvo (o voo vai ~2 m alem: folga para o mob que anda enquanto a magia voa);
+   corpo a corpo = MRANGE do 1o golpe + 0,6 do corpo (hitMobs); cajado antigo = ponto mirado + raio. A mira so acende com o alvo dentro disto (antes acendia a qualquer distancia). */
+function alcanceBasico(r,chefe){/* chefe antigo: projetil pega a 1,1 m dele e o corpo a corpo conta ate o centro */
+  var b=DATA.armas&&DATA.armas[WPN]&&DATA.armas[WPN].basico;
+  if((L2CLS[WPN]||WPN==='book')&&b&&b.proj)return b.range+(chefe?1.1:r);
+  if(L2LUTA[WPN]&&gripL2()==='Bow')return 15+(chefe?1.1:r);
+  if(WPN==='staff')return ((b&&b.alcance)||10)+1.4+r*.6;
+  return MRANGE.sweep[0]+(chefe?0:r*.6);
+}
 var xhEl=document.getElementById('xhair'),xdEl=document.getElementById('xdist'),wbEl=document.querySelector('#winbar div');
 
 
@@ -16634,7 +16643,7 @@ function frame2(dt,T){
 
 
 
-    xhEl.classList.toggle('lock',onT||!!S.aimM);
+    var _dA=onT?Math.hypot(S.ex-S.px,S.ez-S.pz):(S.aimM?Math.hypot(S.aimM.x-S.px,S.aimM.z-S.pz):1e9);xhEl.classList.toggle('lock',_dA<=alcanceBasico((S.aimM&&S.aimM.r)||.5,onT));/* [mira-alcance] */
 
 
 
