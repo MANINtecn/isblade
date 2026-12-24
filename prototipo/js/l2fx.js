@@ -23,7 +23,7 @@
        malha com o material dela, opaca (o alfa da textura e mascara de brilho) e sem a cor da particula (UseParticleColor desligado); giro Y = pitch e Z = roll; VelocityScale (sobe e desce) */
     ['e_u088_a', 'e_u088_b'].forEach(function(n){ (D[n] || []).forEach(function(E){ E._ue = true; if(E.classe === 'MeshEmitter' && E.UseMeshBlendMode !== false){ E._opaca = true; delete E.ColorMultiplierRange; } }); });
     Object.keys(D).forEach(function(n){ (Array.isArray(D[n]) ? D[n] : []).forEach(function(E){ if(E.classe === 'MeshEmitter' || E.classe === 'VertMeshEmitter') E._ue = true; }); });      /* giro das malhas nos eixos do Unreal (Z = roll, em torno da linha do voo; X = yaw; Y = pitch) em TODOS os efeitos: antes Y e Z estavam trocados e a peca tombava [dono 23/12/2026: 'fiel ao L2'] */
-    (D.e_u004_a || []).forEach(function(E){ E._col = true;      /* quadros da textura contados por COLUNA, como no Unreal (as 4 penas da fx_m_t0051 estao na 1a coluna) */ var s = E.SizeScale; if(s && s.length && s[0].RelativeTime > 0) s.unshift({ RelativeTime: 0, RelativeSize: 1 }); });      /* subir de nivel: no Unreal o tamanho parte de 1 ate a primeira chave (o anel abre de dentro para fora) */
+    (D.e_u004_a || []).forEach(function(E){ var s = E.SizeScale; if(s && s.length && s[0].RelativeTime > 0) s.unshift({ RelativeTime: 0, RelativeSize: 1 }); });      /* subir de nivel: no Unreal o tamanho parte de 1 ate a primeira chave (o anel abre de dentro para fora) */
     var h = D.el_hurricane_fl, tw = D.el_twister_fl; if(!h) return;
     h.forEach(function(E){
       if(E.Name === 'FlowIn'){ E.StartVelocityRange = { X: { Min: 0, Max: 0 }, Y: { Min: 0, Max: 0 }, Z: { Min: -0.08, Max: -0.08 } }; E.RespawnDeadParticles = true; E.AutomaticInitialSpawning = true;
@@ -83,14 +83,15 @@
     '  if(uDir > 0.5){ vec4 d = viewMatrix * vec4(iD, 0.0); vec2 dir = length(d.xy) > 1e-5 ? normalize(d.xy) : vec2(0.0, 1.0); vec2 lat = vec2(-dir.y, dir.x); mv.xy += lat * c.x + dir * c.y; }' +
     '  else mv.xy += c;' +
     '  gl_Position = projectionMatrix * mv; }';
-  var FS = 'uniform sampler2D uTex; uniform vec2 uSub; uniform float uAlfa; uniform float uLum; uniform float uCol; varying vec2 vUv; varying vec4 vC; varying float vF;' +
-    ' void main(){ vec2 uv = vUv; if(uSub.x * uSub.y > 1.0){ float f = floor(vF + 0.5); if(uCol > 0.5) f = mod(f, uSub.y) * uSub.x + floor(f / uSub.y); uv = vec2((mod(f, uSub.x) + vUv.x) / uSub.x, 1.0 - (floor(f / uSub.x) + (1.0 - vUv.y)) / uSub.y); }' +
+  /* quadros da textura contados por COLUNA, como no Unreal [24/12/2026]: antes era por linha e quase toda skill mostrava o pedaco errado */
+  var FS = 'uniform sampler2D uTex; uniform vec2 uSub; uniform float uAlfa; uniform float uLum; varying vec2 vUv; varying vec4 vC; varying float vF;' +
+    ' void main(){ vec2 uv = vUv; if(uSub.x * uSub.y > 1.0){ float f = floor(vF + 0.5); uv = vec2((floor(f / uSub.y) + vUv.x) / uSub.x, 1.0 - (mod(f, uSub.y) + (1.0 - vUv.y)) / uSub.y); }' +
     '  vec4 t = texture2D(uTex, uv); if(uLum > 0.5) t.a = max(t.r, max(t.g, t.b)); if(uAlfa > 0.5){ gl_FragColor = vec4(t.rgb * vC.rgb, t.a * vC.a); if(gl_FragColor.a < 0.01) discard; } else { gl_FragColor = vec4(t.rgb * vC.rgb * vC.a, 1.0); } }';
   function estilo(ds){ ds = ds == null ? 3 : ds; return (ds === 1 || ds === 4 || ds === 0) ? 'alfa' : (ds === 5 || ds === 2) ? 'escurece' : 'soma'; }
   function matSprite(E){
     var st = estilo(E.DrawStyle), m = new T.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, transparent: true, depthWrite: false, side: T.DoubleSide,
       blending: st === 'alfa' ? T.NormalBlending : st === 'escurece' ? T.CustomBlending : T.AdditiveBlending, blendSrc: T.ZeroFactor, blendDst: T.OneMinusSrcColorFactor,      /* Darken do Unreal: fundo x (1 - cor) */
-      uniforms: { uCol: { value: E._col ? 1 : 0 }, uLum: { value: (E.Texture && TEXEXT[E.Texture.ref] === 'jpg') ? 1 : 0 }, uTex: { value: tex(E.Texture && E.Texture.ref) }, uSub: { value: new T.Vector2(E.TextureUSubdivisions || 1, E.TextureVSubdivisions || 1) }, uAlfa: { value: st === 'alfa' ? 1 : 0 },
+      uniforms: { uLum: { value: (E.Texture && TEXEXT[E.Texture.ref] === 'jpg') ? 1 : 0 }, uTex: { value: tex(E.Texture && E.Texture.ref) }, uSub: { value: new T.Vector2(E.TextureUSubdivisions || 1, E.TextureVSubdivisions || 1) }, uAlfa: { value: st === 'alfa' ? 1 : 0 },
         uDir: { value: E.UseDirectionAs || 0 }, uN: { value: new T.Vector3().fromArray(ue(E.ProjectionNormal || [0, 0, 1])) } } });
     return m;
   }
