@@ -9,7 +9,7 @@ let D = {};
 function carrega(raiz){ try { D = JSON.parse(fs.readFileSync(path.join(raiz, 'data', 'sons_skills_l2.json'), 'utf8')).skills || {}; } catch(e){ console.warn('sem sons_skills_l2.json:', e.message); } }
 const fisica = id => !!(D[id] && (D[id][9] & 1));
 const vel = (id, s) => Math.max(50, (fisica(id) ? s.atkSpd * (s.dexB || 1) : s.castSpd) || 333);
-function tempo(id, s, ss){ const h = D[id] && D[id][6]; if(!h) return 0; const t = h / 1000 * 333 / vel(id, s) * (ss && !fisica(id) ? .7 : 1); return h >= 500 ? Math.max(.5, t) : t; }
+function tempo(id, s, ss){ const h = D[id] && D[id][6]; if(!h) return 0; if(D[id][9] & 4) return h / 1000; const t = h / 1000 * 333 / vel(id, s) * (ss && !fisica(id) ? .7 : 1); return h >= 500 ? Math.max(.5, t) : t; }
 function recarga(id, cd, s){ if(!D[id] || (D[id][9] & 2)) return cd; return cd * ((fisica(id) ? s.pReuse : s.mReuse) || 1) * 333 / vel(id, s); }
 function chance(dano, bonusMen, cancel){ return Math.max(1, Math.min(99, 15 + Math.sqrt(13 * Math.max(0, dano)) - (bonusMen * 100 - 100) + (cancel || 0))); }
 module.exports = { carrega, fisica, tempo, recarga, chance };

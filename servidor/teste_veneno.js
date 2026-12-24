@@ -1,0 +1,23 @@
+/* Veneno e marca fixa no servidor (PvP): node servidor/teste_veneno.js  (porta 8013, sem contas; ~25 s) */
+'use strict';
+const { spawn } = require('child_process'), path = require('path'), os = require('os'), fs = require('fs'), WebSocket = require('ws');
+const srv = spawn(process.execPath, [path.join(__dirname, 'server.js')], { env: Object.assign({}, process.env, { PORT: '8013', AUTH: '0', DATA_DIR: fs.mkdtempSync(path.join(os.tmpdir(), 'isb-ven-')), IA: '0' }), stdio: 'ignore' });
+const esp = ms => new Promise(r => setTimeout(r, ms)), ag = () => performance.now() / 1000; let falhas = 0;
+const ok = (c, msg) => { console.log((c ? 'ok   ' : 'FALHA') + ' ' + msg); if(!c) falhas++; };
+const entra = nome => new Promise(res => { const ws = new WebSocket('ws://localhost:8013/ws'), b = { ev: [], send: o => ws.send(JSON.stringify(o)) };
+  ws.on('open', () => b.send({ t: 'join', nome, raca: 'magic_f', arma: 'humanmystic', pmax: 5000, mapa: 'pvp' }));
+  ws.on('message', d => { const m = JSON.parse(d); m.T = ag(); if(m.t === 'w'){ b.w = m; res(b); } else if(m.t !== 's') b.ev.push(m); }); });
+const pos = (b, x, z) => b.send({ t: 'st', x, z, f: 0, a: 'idle', g: 0, w: 'humanmystic', ts: 1 });
+(async () => {
+  const S = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'prototipo', 'data', 'armas', 'humanmystic.json'), 'utf8')).skills, i = S.findIndex(s => s.name === 'Curse: Poison'), tick = S[i].niveis[0][1] / 10;
+  await esp(1500); const A = await entra('Ana'), B = await entra('Bia'), C = await entra('Caio');
+  for(let k = 0; k < 22; k++){ pos(A, -28.4, -56); pos(B, -28.4, -48); pos(C, -28.4, -46.9); await esp(110); } await esp(3000);
+  A.send({ t: 'conj', i, f: 0 }); await esp(150); const cj = B.ev.filter(e => e.t === 'conj').pop(); ok(!!cj, 'conjuracao aceita (' + (cj && cj.d) + ' s)');
+  const T = cj ? cj.d : 4; for(let k = 0; k < T * 10 - 1; k++){ pos(A, -28.4 + k * .05, -56); await esp(100); }      /* anda enquanto conjura */
+  A.send({ t: 'atk', k: 's', i, f: 0, p: 1, x: -28.4, z: -48 }); const t0 = ag(); await esp(1500);
+  for(let k = 0; k < 40; k++){ pos(B, -28.4 - k * .15, -48); pos(C, -28.4, -46.9); await esp(100); } await esp(5600);
+  const h = A.ev.filter(e => e.t === 'hit' && e.T > t0), hb = h.filter(e => e.v === B.w.id), hc = h.filter(e => e.v === C.w.id);
+  ok(hb.length === 3, `Bia (centro da marca) apanha a cada 3 s mesmo andando para fora: ${hb.length} vezes, em ${hb.map(e => (e.T - t0).toFixed(1)).join(' / ')} s`);
+  ok(hb.length && hb.every(e => e.d === tick), `valor fixo do L2 (${tick}): ${hb.map(e => e.d).join(', ')}`); ok(!hc.length, 'Caio, ao lado e tambem na marca, nao leva nada: um alvo so');
+  console.log(falhas ? falhas + ' FALHAS' : 'tudo certo'); srv.kill(); process.exit(falhas ? 1 : 0);
+})();

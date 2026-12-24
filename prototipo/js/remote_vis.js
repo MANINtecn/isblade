@@ -58,10 +58,12 @@
     m.userData.t = 0; m.userData.dur = dur; m.visible = true; m.material.opacity = .7;
   }
   /* sk = skill do JSON da arma; (x, z, f) = quem lanca; mira = {x,z} do ponto mirado (skill de area); cor opcional (inimigo = vermelho) */
-  function meu(sk, x, z, f, mira, cor){
+  /* [marca-fixa 24/12] durS = a marca fica ate a magia cair (conjuracao); segue() -> {x,z,f}: faixa/cone acompanha quem conjura, porque a magia sai para onde ele mira no fim. Devolve funcao que apaga (magia cancelada) */
+  function meu(sk, x, z, f, mira, cor, durS, segue){ var i0 = iM; meu0(sk, x, z, f, mira, cor, durS); if(iM === i0) return null; var m = poolM[i0 % poolM.length], n = m.userData.n = (m.userData.n || 0) + 1; m.userData.segue = segue && !(sk.area && sk.area.raio) ? segue : null; return function(){ if(m.userData.n === n) m.visible = false; }; }
+  function meu0(sk, x, z, f, mira, cor, durS){
     if(!ON || !T || !sk || sk.suporte) return;
     var c = cor; if(c === undefined){ c = parseInt(String(sk.css || '#ffd166').slice(1), 16); if(!(c >= 0)) c = 0xffd166; }
-    var dur = Math.max(.45, Math.min(1.6, ((+sk.dur || 1) * (+sk.hitk || .5)) || .7));
+    var dur = Math.max(.45, Math.min(1.6, ((+sk.dur || 1) * (+sk.hitk || .5)) || .7)); if(durS > dur) dur = durS;
     if(sk.area && sk.area.raio){ var P = mira && typeof mira.x === 'number' ? mira : { x: x + Math.sin(f) * Math.min(+sk.range || 8, 8), z: z + Math.cos(f) * Math.min(+sk.range || 8, 8) }, d = sk.area.raio * 2; marcaM(P.x, P.z, 0, d, d, 'circulo', true, c, Math.max(dur, +sk.area.delay || .8)); return; }
     var r = +sk.range || 0, h = +sk.half || 0; if(r < .5) return;
     if(sk.proj){ var w = Math.max(1, +sk.proj.width || 1.2); marcaM(x, z, f, r, w, 'faixa', false, c, dur); return; }
@@ -74,6 +76,7 @@
       var m = poolM[i]; if(!m.visible) continue;
       m.userData.t += dt / m.userData.dur; var u = m.userData.t;
       if(u >= 1){ m.visible = false; m.material.opacity = 0; continue; }
+      if(m.userData.segue){ var q = m.userData.segue(); m.position.set(q.x, (alt ? alt(q.x, q.z) : 0) + .1, q.z); if(m.geometry !== geoC) m.rotation.y = q.f; }
       m.material.opacity = u < .75 ? .55 + .15 * Math.sin(u * 14) : .6 * (1 - (u - .75) / .25);      /* pulsa ate o golpe e some */
     }
   }

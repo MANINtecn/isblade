@@ -40,7 +40,8 @@ for _ in range(n):
     if sid not in T or nv == 1: T[sid] = (som[0], v[:14], v[15:29])
 assert len(g) - o < 40, 'estrutura do skillsoundgrp nao bateu'
 AJUSTE = {1177: 2000, 1216: 2000}      # dono 23/12/2026: ataque padrao (Wind Strike, 4 s no L2) e Self Heal (5 s) lentos demais no no-target; 2 s = Energy Bolt e Battle Heal
-ids = set()
+ids = {2013}      # 2013 = Scroll of Escape (pergaminho; hitTime fixo de 20 s no aCis)
+HIT['2013'] = 20000; MARCA[2013] = 1 | 4      # 4 = staticHitTime: nao muda com o Casting Spd.
 MAGOS = []
 for f in glob.glob(os.path.join(RAIZ, 'data', 'armas', '*.json')):
     j = json.load(open(f, encoding='utf8')); b = (j.get('basico') or {}).get('l2') or {}
@@ -63,6 +64,7 @@ for i in sorted(ids):
         m = x.split('.')[-1].lower(); q.append(m)
         if m: WAV[m] = x.split('.')[0]
     S[str(i)] = q + [voz(c), voz(h), LETRA.get(i, ''), AJUSTE.get(i) or HIT.get(str(i)) or 0] + list(fxde(i)) + ([MARCA[i]] if MARCA.get(i) else [])
+S['2013'][8] = ['it_scroll_of_escape_ta']      # efeito de sair (bSpawnOnTarget, no proprio corpo)
 json.dump({'_nota': 'skillsoundgrp.dat do cliente; gerado por tools/classes_l2/sons_skills_l2.py', 'vozes': VOZ, 'skills': S}, open(os.path.join(RAIZ, 'data', 'sons_skills_l2.json'), 'w', encoding='utf8', newline='\n'), separators=(',', ':'))
 TMP = os.path.join(tempfile.gettempdir(), 'l2sons'); os.makedirs(TMP, exist_ok=True); FF = imageio_ffmpeg.get_ffmpeg_exe()
 def pacote(p):

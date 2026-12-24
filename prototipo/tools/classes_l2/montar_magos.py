@@ -140,6 +140,9 @@ def skill(A, sid, nome_pose, kind, extra):
     elif kind == 'area':
         raio = round((rr or 150) * K, 1); s.update({'half': 3.14, 'mira': True, 'mira_min': 3, 'mira_max': s['range'], 'raio': [raio], 'area': {'delay': extra.pop('delay', 0.6), 'raio': raio}})
         if 'ticks' in extra: s['area']['ticks'] = extra.pop('ticks'); s['area']['peso'] = [1] * len(s['area']['ticks'])
+        if tipo in ('POISON', 'BLEED', 'DOT', 'MDOT'):      # [24/12/2026] dano continuo gruda em quem estava na marca (DamOverTime do aCis); TARGET_ONE = um alvo so, marca de 2 m
+            s['area']['gruda'] = True
+            if sk['set'].get('target') == 'TARGET_ONE': s['area']['um'] = True; s['area']['raio'] = 2.0; s['raio'] = [2.0]
     elif kind == 'cone':
         s['half'] = 0.7
         if (cr or 0) <= 200 and rr: s['range'] = round(rr * K, 1)      # golpe em area a frente (Sonic Buster: TARGET_AREA com castRange 40 = raio em volta do alvo colado)

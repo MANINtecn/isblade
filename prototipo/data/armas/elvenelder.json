@@ -325,7 +325,7 @@
       "fx": "conjura",
       "cores": "cura",
       "som": "au_cura",
-      "desc": "Cura envenenamento. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "Cura envenenamento. Aqui: o aliado da mira (ate 18 m) ou voce.",
       "fxl2": {
         "ca": [
           "wh_heal_ca"

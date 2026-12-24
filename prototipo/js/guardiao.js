@@ -104,7 +104,7 @@ export const Guardiao = (function(){
   G.anexarLoco = function(rig, THREE, pasta, pre, ver){
     if(!rig || !rig.clips) return;
     var tipo = rig.tipo || ''; if(!tipo){ try { tipo = localStorage.getItem('isblade.char_type') || ''; } catch(e){} }
-    var psa = LOCO_PSA[String(tipo).toLowerCase()]; if(!psa) return;
+    var psa = (pasta === 'conjura_l2' ? CONJ_PSA : LOCO_PSA)[String(tipo).toLowerCase()]; if(!psa) return;
     var loader = (window._l2GltfLoader = window._l2GltfLoader || new THREE.GLTFLoader());
     var chave = (pasta || 'loco_l2') + '/' + psa;
     var pr = locoCache[chave] || (locoCache[chave] = new Promise(function(ok){ loader.load('assets/personagens/' + chave + '.glb?v=' + (ver || 2), function(g){ ok(g.animations || []); }, undefined, function(){ ok([]); }); }));
@@ -125,6 +125,7 @@ export const Guardiao = (function(){
   };
   /* ---------- [conjuracao-l2 23/12/2026] conjuracao completa do PSA da raca (assets/personagens/conjura_l2/<PSA>.glb, loco_l2_anims.py com CONJURA=1): C_CastShort/Mid/Long, C_CastEnd, C_MagicNotarget/Throw/Shot.
      Quem toca as fases e js/conjura_l2.js. rig.conjPSA = raca (o quadro em que a magia sai muda por raca) */
+  var CONJ_PSA = Object.assign({ human_fighter:'MFighter', fighter:'MFighter', starter:'MFighter', human_fighter_female:'FFighter', dwarf_m:'MDwarf', dwarf_f:'FDwarf', orc_m:'MOrc', orc_f:'FOrc' }, LOCO_PSA);      /* [pergaminho 24/12] lutadores tambem conjuram (Scroll of Escape) */
   G.anexarConjura = function(rig, THREE){ return G.anexarLoco(rig, THREE, 'conjura_l2', 'C_', 1); };
   /* qual pose de mago usar agora: 'L_Wait_1HS' etc. (mao = '1HS' ou '2HS'); null se a raca nao tem o pacote */
   G.clipeMago = function(rig, tipo, mao){ if(!rig || !rig.clips) return null; var n = 'L_' + ({ idle: 'Wait', run: 'Run', walk: 'Walk', guard: 'AtkWait' })[tipo] + '_' + (mao || '1HS'); return rig.clips[n] ? n : null; };

@@ -443,7 +443,7 @@ export const Net = (function(){
     } else if(m.t === 'die'){
       if(m.v === N.id) ctx.sysMsg(m.na + ' derrotou voce'); else { e = remotos.get(m.v); if(e){ e.morto = true; e.curA = ''; if(e.tag) desenhaTag(e); } ctx.sysMsg(m.na + ' derrotou ' + m.nv); }
     } else if(m.t === 'resp'){
-      if(m.id === N.id){ ctx.meResp(m.x, m.z, m.hp / (m.pm || N.eu.pmax || 100), !!m.keep, m.y); }
+      if(m.id === N.id){ ctx.meResp(m.x, m.z, m.hp / (m.pm || N.eu.pmax || 100), !!m.keep, m.y, !!m.tp); }
       else { e = remotos.get(m.id); if(e){ e.morto = false; e.hp = m.hp; e.curA = ''; if(!m.keep){ e.x = e.tx = m.x; e.z = e.tz = m.z; } if(e.tag) desenhaTag(e); } }
     } else if(m.t === 'duelreq'){
       pedDuelo = { de: m.de, nome: m.nome, ate: Date.now() + 15000 }; pedido = pedDuelo; ctx.banner('DESAFIO DE DUELO', m.nome + ' desafia voce', '#ffd166'); desenhaPed();

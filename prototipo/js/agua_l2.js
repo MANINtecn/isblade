@@ -52,6 +52,7 @@ window.AguaL2 = (function(){
     '  c = mix(c, vec3(0.92, 0.95, 0.97) * (1.0 - 0.85 * uNoite), espuma * 0.7);',
     '  float ff = uFogExp > 0.5 ? 1.0 - exp(-fogDensity * fogDensity * vFogDepth * vFogDepth) : smoothstep(fogNear, fogFar, vFogDepth);',
     '  gl_FragColor = vec4(mix(c, fogColor, ff), 1.0);',
+    window.CorViva ? '#include <tonemapping_fragment>\n#include <colorspace_fragment>' : '',      /* [cor-viva 24/12] mesma correcao do ceu no celular */
     '}'
   ].join('\n');
   A.material = function(THREE, o){

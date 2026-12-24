@@ -796,11 +796,13 @@
       "mira_min": 3,
       "mira_max": 18.0,
       "raio": [
-        4.5
+        2.0
       ],
       "area": {
+        "gruda": true,
+        "um": true,
         "delay": 0.6,
-        "raio": 4.5,
+        "raio": 2.0,
         "ticks": [
           0,
           3,
@@ -829,7 +831,7 @@
       "fx": "conjura",
       "cores": "ventoverde",
       "som": "au_mag",
-      "desc": "Envenena o inimigo na hora. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Envenena o inimigo na hora. Aqui: pega um inimigo dentro da marca no chao; o dano continua nele aos poucos."
     },
     {
       "name": "Confusion",
@@ -2347,6 +2349,7 @@
         12.0
       ],
       "area": {
+        "gruda": true,
         "delay": 0.6,
         "raio": 12.0,
         "ticks": [

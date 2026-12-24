@@ -77,6 +77,7 @@ window.CeuL2 = (function(){
     '      c += vec3(0.6, 0.04, 0.02) * exp(-max(hd - 0.95, 0.0) * 1.6) * (0.32 + 0.3 * uPulso) * uLuaK * (1.0 - tx.a);',
     '      c = mix(c, cor * 1.2, tx.a * uLuaK); } }',
     '  gl_FragColor = vec4(c, 1.0);',
+    window.CorViva ? '#include <tonemapping_fragment>\n#include <colorspace_fragment>' : '',      /* [cor-viva 24/12] sem o brilho (celular) o ceu saia sem a correcao de tela, azul-marinho */
     '}'
   ].join('\n');
 

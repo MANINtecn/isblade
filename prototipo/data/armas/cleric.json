@@ -324,7 +324,7 @@
       "fx": "conjura",
       "cores": "cura",
       "som": "au_cura",
-      "desc": "Cura envenenamento. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "Cura envenenamento. Aqui: o aliado da mira (ate 18 m) ou voce.",
       "fxl2": {
         "ca": [
           "wh_heal_ca"
@@ -569,11 +569,13 @@
       "mira_min": 3,
       "mira_max": 18.0,
       "raio": [
-        4.5
+        2.0
       ],
       "area": {
+        "gruda": true,
+        "um": true,
         "delay": 0.6,
-        "raio": 4.5,
+        "raio": 2.0,
         "ticks": [
           0,
           3,
@@ -602,7 +604,7 @@
       "fx": "conjura",
       "cores": "ventoverde",
       "som": "au_mag",
-      "desc": "Maldicao venenosa instantanea. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "desc": "Maldicao venenosa instantanea. Aqui: pega um inimigo dentro da marca no chao; o dano continua nele aos poucos.",
       "fxl2": {
         "ca": [
           "bl_berserker_spirit_ca"

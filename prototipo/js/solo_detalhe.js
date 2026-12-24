@@ -56,7 +56,7 @@ window.SoloDetalhe = (function(){
     var antes = mat.onBeforeCompile, chave = mat.customProgramCacheKey ? mat.customProgramCacheKey() : '', baixa = !!opt.baixa, ox = (opt.x || 1500);
     mat.onBeforeCompile = function(sh, rd){
       if(antes) antes.call(this, sh, rd);
-      sh.uniforms.tDDet = { value: DD.det }; sh.uniforms.tDPes = { value: DD.pes }; sh.uniforms.uSDForca = U.uSDForca;
+      sh.uniforms.tDDet = { value: DD.det }; sh.uniforms.tDPes = { value: DD.pes }; sh.uniforms.uGrama = window.CorViva ? CorViva.grama : { value: 0 }; sh.uniforms.uSDForca = U.uSDForca;
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vSDW;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvSDW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
       var corpo =
@@ -67,8 +67,9 @@ window.SoloDetalhe = (function(){
         '  float kg = texture2D(tDDet, dm / 5.0).r, kt = texture2D(tDDet, dm / 7.0).g, kp = texture2D(tDDet, dm / 4.0).b;\n' +
         (baixa ? '  float kr = kt;\n' : '  float kr = texture2D(tDDet, mat2(.8, -.6, .6, .8) * dm / 9.0).g;\n') +
         '  float dK = (dw.r * (kg - .5) + dw.g * (kt - .5) + dw.b * (kp - .5) + dr * (kr - .5)) * 2.0;\n' +
-        '  diffuseColor.rgb *= clamp(1.0 + dK * .5 * dPerto * uSDForca, .5, 1.5);\n}\n';
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tDDet; uniform sampler2D tDPes; uniform float uSDForca; varying vec3 vSDW;')
+        '  diffuseColor.rgb *= clamp(1.0 + dK * .5 * dPerto * uSDForca, .5, 1.5);\n' +
+        '  diffuseColor.rgb *= mix(vec3(1.0), mix(vec3(.92, 1.0, .82), vec3(.72, 1.04, .50), dw.r), uGrama * (1.0 - dw.b));\n}\n';      /* [cor-viva] onde a mascara diz grama, do bege para o verde; a terra so perde o laranja; pedra de rua fica igual */
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tDDet; uniform sampler2D tDPes; uniform float uSDForca, uGrama; varying vec3 vSDW;')
         .replace('#include <color_fragment>', corpo + '#include <color_fragment>');
     };
     mat.customProgramCacheKey = function(){ return chave + '|dionDet' + (baixa ? 'B' : ''); };
