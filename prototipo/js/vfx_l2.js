@@ -105,25 +105,44 @@
   TEMAS.s_u009_a = function(p){ bencao(p, OURO, 1.4, 10); };
   TEMAS.s_u012_a = function(p){ bencao(p, [1, .3, .24], 1.4, 10); };
   TEMAS.s_u017_b = function(p){ estouro(p, CLARO, 0, 14); bencao(p, CLARO, .1, 8); };
+  TEMAS.m_u003_a = TEMAS.s_u020_a = function(p){ junta(p, SANGUE, 16, .7); };
+  TEMAS.s_u020_b = function(p){ estouro(p, SANGUE, 0, 12); };
+  /* [corpo 24/12/2026] drenos de cadaver: ta = o que estoura no corpo, vo = o que voa ate quem lancou (Corpse Life Drain = o morcego preto do L2; Life Scavenge = a gota de vida) */
+  var CORPO = { 46: { ta: ['s_u020_b'], vo: ['s_u020_c'] }, 1151: { ta: [], vo: ['m_u003_c', 'm_u003_b'] } };
+  V.corpoPrepara = function(id){ var c = CORPO[id]; if(c && window.L2FX) c.ta.concat(c.vo).forEach(function(n){ L2FX.carregado(n); }); };      /* baixa a malha antes, para o morcego aparecer ja na 1a vez */
   V.temas = TEMAS; V.solta = solta;
   V.toca = function(nome, q, ef){ if(!o || !TEMAS[nome]) return; try { TEMAS[nome](ef.origem(), ef); } catch(e){ if(!V._av){ V._av = 1; console.warn('VfxL2', nome, e); } } };
 
   /* a vida roubada volta: q.d segundos do alvo ate a pessoa, seguindo ela mesmo correndo. morcego = morceguinhos; senao gotas de sangue (como no L2) */
+  /* o morcego sai de quem lancou, vai ate o corpo em q.ida segundos, e dali comeca a volta */
+  function vai(q){
+    var k = 0, a = q.alvo && q.alvo(), g = new T.Group(); if(!a) a = q; a = { x: a.x, y: a.y, z: a.z };
+    g.position.set(a.x, a.y, a.z); g.userData.face = Math.atan2(q.x - a.x, q.z - a.z); o.cena.add(g); CORPO[q.id].vo.forEach(function(n){ L2FX.toca(n, { segue: g, voa: true, face: g.userData.face, escala: 1.6 }); });
+    vivos.push(function(dt){ k += dt / q.ida; var u = Math.min(1, k); g.position.set(a.x + (q.x - a.x) * u, a.y + (q.y - a.y) * u + Math.sin(u * 3.1416) * .5, a.z + (q.z - a.z) * u);
+      if(k < 1) return false; o.cena.remove(g); V.volta(Object.assign({}, q, { ida: 0, d: Math.max(.3, q.d - q.ida) })); return true; });
+  }
   V.volta = function(q){
     if(!o) { if(q.chegou) setTimeout(q.chegou, q.d * 1000); return; }
+    if(q.ida && CORPO[q.id] && window.L2FX && L2FX.pronto) return vai(q);
     var k = 0, bs = [], qt = q.morcego && window.ElementalFX && ElementalFX.morcego ? (leve() ? 3 : 5) : 0, G = qt || (leve() ? 5 : 9), i, L = [], fim = false;
     for(i = 0; i < G; i++) L.push({ a: r(0, 6.283), r: r(.5, 1.3), h: r(.3, 1.3), at: i / G * .16, ac: 0, ant: null });
     for(i = 0; i < qt; i++){ var b = ElementalFX.morcego(r(1.7, 2.2)); b.visible = false; o.cena.add(b); bs.push(b); }
-    for(i = 0; i < n(12); i++){ var e = esfera(r(1.2, 3)); solta([q.x, q.y, q.z], [e[0], Math.abs(e[1]) + .6, e[2]], r(.4, .7), r(.2, .36), SANGUE, i % 2, .4, 1.5, 6); }      /* a mordida */
+    var nat = CORPO[q.id], voo = null, va = null, FIO = [.62, .015, .03];      /* dreno de cadaver: fios finos de sangue acompanhando o efeito nativo */
+    for(i = 0; i < n(12); i++){ var e = esfera(r(1.2, 3)); solta([q.x, q.y, q.z], [e[0], Math.abs(e[1]) + .6, e[2]], r(.4, .7), nat ? r(.12, .24) : r(.2, .36), nat ? FIO : SANGUE, nat ? 1 : i % 2, .4, 1.5, 6); }      /* a mordida */
     acende(q.x, q.y + .3, q.z, SANGUE, 4, .3);
+    if(nat && window.L2FX && L2FX.pronto){
+      nat.ta.forEach(function(n){ L2FX.toca(n, { x: q.x, y: q.y, z: q.z }); });
+      voo = new T.Group(); voo.position.set(q.x, q.y, q.z); voo.userData.face = 0; o.cena.add(voo); nat.vo.forEach(function(n){ L2FX.toca(n, { segue: voo, voa: true, face: 0, escala: q.id === 1151 ? 1.6 : 1.3 }); }); }
     vivos.push(function(dt){
       k += dt / q.d; var al = q.alvo && q.alvo(), acabou = !al;
+      if(voo && al){ var w = Math.min(1, k), e = w * w * (3 - 2 * w), sb = Math.sin(w * 3.1416) * .9, vx = q.x + (al.x - q.x) * e, vz = q.z + (al.z - q.z) * e; voo.position.set(vx, q.y + (al.y - q.y) * e + sb, vz); if(!va) va = Math.atan2(al.x - q.x, al.z - q.z); voo.userData.face = va; }
+      if(voo && (k >= 1 || acabou)){ o.cena.remove(voo); voo = null; }
       if(al) L.forEach(function(g, i){
         var u = Math.max(0, Math.min(1, (k - g.at) / (1 - g.at - (1 - i / G) * .08))), s = u * u * (3 - 2 * u), abre = Math.sin(Math.min(1, u * 1.15) * 3.1416), px = Math.cos(g.a + u * 3) * g.r * abre, pz = Math.sin(g.a + u * 3) * g.r * abre;
         var x = q.x + (al.x - q.x) * s + px, y = q.y + (al.y - q.y) * s + g.h * abre, z = q.z + (al.z - q.z) * s + pz;
         if(bs[i]){ var b = bs[i]; b.visible = u > 0 && u < 1; b.bate(dt); if(g.ant) b.mira(x - g.ant[0], y - g.ant[1], z - g.ant[2]); b.position.set(x, y, z); b.alfa(Math.min(1, u * 10)); }
-        if(u > 0 && u < 1){ g.ac += dt * (leve() ? 20 : 48); while(g.ac > 1){ g.ac--; solta([x + r(-.04, .04), y - .05, z + r(-.04, .04)], [r(-.2, .2), r(-.3, .1), r(-.2, .2)], r(.28, .5), bs[i] ? r(.16, .28) : r(.24, .4), SANGUE, 0, .2, 0, 1); } }
-        if(u >= 1 && !g.fim){ g.fim = true; solta([al.x, al.y, al.z], [0, .3, 0], .28, .55, SANGUE, 0, .3); }
+        if(u > 0 && u < 1){ g.ac += dt * (leve() ? 20 : 48); while(g.ac > 1){ g.ac--; solta([x + r(-.04, .04), y - .05, z + r(-.04, .04)], [r(-.2, .2), r(-.3, .1), r(-.2, .2)], r(.28, .5), nat ? r(.09, .17) : bs[i] ? r(.16, .28) : r(.24, .4), nat ? FIO : SANGUE, 0, .2, 0, nat ? .3 : 1); } }
+        if(u >= 1 && !g.fim){ g.fim = true; solta([al.x, al.y, al.z], [0, .3, 0], .28, nat ? .28 : .55, nat ? FIO : SANGUE, 0, .3); }
         g.ant = [x, y, z]; });
       if(k < 1 && !acabou) return false;
       bs.forEach(function(b){ b.solta(); }); if(!acabou && !fim){ fim = true; for(var i = 0; i < n(12); i++){ var a = r(0, 6.283); solta([al.x + Math.cos(a) * .45, al.y - r(.2, .9), al.z + Math.sin(a) * .45], [0, r(.8, 1.8), 0], r(.4, .7), r(.09, .17), SANGUE, i % 3 ? 0 : 1, .3, 1, 0, r(0, .15)); } acende(al.x, al.y, al.z, SANGUE, 3, .3); if(q.chegou) q.chegou(); }

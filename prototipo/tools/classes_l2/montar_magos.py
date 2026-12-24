@@ -227,7 +227,7 @@ def skill(A, sid, nome_pose, kind, extra):
         if sk['set'].get('target') == 'TARGET_ONE': s['suporte']['alvo'] = 'um'
         if extra.pop('solta', False): s['suporte']['solta'] = True
     elif kind == 'corpo':      # Life Scavenge: suga vida de um mob morto perto (DRAIN em TARGET_CORPSE_MOB do aCis)
-        tb = sk['tab'].get('HPget') or ['0']; tabela = [[niv[l], int(float(tb[min(l, len(tb)) - 1]))] for l in sorted(niv)]
+        tb = sk['tab'].get('HPget') or sk['tab'].get('drain') or ['0']; tabela = [[niv[l], int(float(tb[min(l, len(tb)) - 1]))] for l in sorted(niv)]
         s['suporte'] = {'tipo': 'corpo', 'raio': round((cr or 400) * K, 1)}; s['l2']['curaNiveis'] = tabela; s['range'] = s['suporte']['raio']
     elif kind == 'cpcura': s['suporte'] = {'tipo': 'cpcura', 'cp': int(float(sk['set'].get('power', 0)))}      # Braveheart: devolve CP (COMBATPOINTHEAL)
     elif kind == 'recarga':      # [elfos 05/12] MANARECHARGE do aCis (ManaHeal): MP = poder do nivel x RECHARGE_MP_RATE de quem recebe; Recharge = aliado da mira (nao em si), Mass Recharge = grupo no raio
@@ -296,7 +296,7 @@ for _k, _v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file
     FXL2[int(_k)] = {c: _v[c] for c in ('ca', 'fl', 'ta') if _v[c]}
 # [24/12/2026] sem visual no skillgrp o cliente escolhe o efeito dentro da engine.dll (mapa_fx_motor.py). Por enquanto so buffs, maldicoes, calma e medo; os golpes e invocacoes seguem como estao.
 FXMOTOR = {int(k): {c: v[c] for c in ('ca', 'ta') if v[c]} for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fx_motor.json'), encoding='utf8')).items()}
-def usa_motor(s): return (s.get('suporte') or {}).get('tipo') in ('buffl2', 'debuff', 'calma', 'pet') or bool(s.get('cc')) or (s.get('l2') or {}).get('id') == 1170
+def usa_motor(s): return (s.get('suporte') or {}).get('tipo') in ('buffl2', 'debuff', 'calma', 'pet', 'corpo') or bool(s.get('cc')) or (s.get('l2') or {}).get('id') == 1170
 def poeFx(s, sid):
     f = FXL2.get(sid) or (FXMOTOR.get(sid) if usa_motor(s) else None)
     if not f: return

@@ -469,7 +469,7 @@ class MundoDg extends Mundo {
       let r = Math.random() * tot, tp = tipos[0][0]; for(const mb of tipos){ r -= mb[1]; if(r <= 0){ tp = mb[0]; break; } }
       const p = this.pontoAnel(16, 46, vivos); if(p && this.cria(tp, p)) this.total++;
     }
-    for(const m of [...this.mobs.values()]){ if(m.morto){ if(t - m.mT > 2.6) this.mobs.delete(m.id); } else this.ia(m, t, dt, vivos); }
+    for(const m of [...this.mobs.values()]){ if(m.morto){ if(t - m.mT > CORPO_S) this.mobs.delete(m.id); }      /* [corpo 24/12/2026] 7 s como em Dion: os drenos e o Necromancer usam o corpo */ else this.ia(m, t, dt, vivos); }
     this.tEst -= dt; if(this.tEst <= 0){ this.tEst = .5; if(this.evento) this.evento(this.estado()); }
   }
   /* chamado pelo servidor depois de um abate: conta e confere se o andar limpou */

@@ -62,8 +62,13 @@ for p in sorted(glob.glob('data/armas/*.json')):
             m = re.search(r'<effect count="(\d+)" name="\w+" time="(\d+)"', sk['corpo'])
             s.pop('pronta', None); s.pop('motivo', None); s['cores'] = 'sombra'; s['half'] = .6
             s['suporte'] = S = {'tipo': 'debuff', 'nome': s['name'], 'raio': s['range'], 'dur': int(m.group(1)) * int(m.group(2)), 'st': {'confuso': ['set', 1]}, 'um': True, **({'soMob': True} if sid == 1163 else {'cc': {'e': 'stun', 't': 2}})}
+            if (s.get('fxl2') or {}).get('ta'): S['fx'] = s['fxl2']['ta'][0]      # rodar de novo nao pode apagar o efeito
             tot.setdefault('confusao', set()).add(s['name'])
         if sid == 1043 and S: S['alvo'] = 'um'      # TARGET_PARTY_MEMBER: um membro do grupo por vez
+        if S and S.get('tipo') == 'corpo':      # Corpse Life Drain / Life Scavenge: vida fixa por nivel (absorbAbs) e, no guerreiro, o som do L2
+            tb = [int(x) for x in sk['tab'].get('HPget') or sk['tab']['drain']]; l['curaNiveis'] = [[q[0], tb[min(n, len(tb) - 1)]] for n, q in enumerate(l['curaNiveis'])]
+            tot.setdefault('corpo', set()).add(s['name'])
+            if sid == 46: s['som'] = 'au_vidacad'; N['sons'].update({'au_vidacad_swing': [['life_leach_cast', .7, 1]], 'au_vidacad_hit': [['vampiric_touch_shot', .7, 1]]})
         f = g['FXMOTOR'].get(sid)
         if f and not s.get('fxl2') and g['usa_motor'](s):
             s['fxl2'] = f; tot.setdefault('efeito', set()).add(s['name'])

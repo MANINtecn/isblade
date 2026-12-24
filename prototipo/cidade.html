@@ -776,14 +776,14 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/conta.js?v=5"></script><script>Conta.fluxo();</script>
 <script src="js/mobile.js?v=44"></script>
 <script src="js/qualidade.js?v=3"></script>
-<script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=6"></script><script src="js/dano_tela.js?v=9"></script><script src="js/ss_l2.js?v=3"></script>
+<script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=7"></script><script src="js/dano_tela.js?v=9"></script><script src="js/ss_l2.js?v=3"></script>
 <script src="js/aura_chefe.js?v=2"></script>
 <script src="js/mago_fx.js?v=4"></script>
 <script src="js/mago_fx2.js?v=1"></script>
 <script src="js/clerigo_fx.js?v=9"></script>
-<script src="js/l2fx.js?v=23"></script>
+<script src="js/l2fx.js?v=24"></script>
 <script src="js/veneno_l2.js?v=1"></script>
-<script src="js/vfx_l2.js?v=2"></script>
+<script src="js/vfx_l2.js?v=3"></script>
 <script src="js/mob_fx.js?v=2"></script>
 <script src="js/elemental_fx.js?v=16"></script>
 <script src="js/guerreiro_fx.js?v=28"></script>
@@ -1292,7 +1292,7 @@ window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 
 import { Guardiao } from './js/guardiao.js?v=54';
-import { Net } from './js/net.js?v=92';
+import { Net } from './js/net.js?v=93';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -9525,12 +9525,15 @@ function perform(id,q){
 
 
 
+/* [corpo 24/12/2026] corpo para o dreno: morto ha menos de 3,5 s (metade do corpo, como no L2), ate 12 m, o mais alinhado com a mira. Devolve o mob ou o aviso */
+function corpoMira(sk){var b=null,bd=1e9,velho=false,R=(sk.suporte.raio||12)+.5;MOBS.forEach(function(m){if(!m.srv||!m.dead)return;var dx=m.x-S.px,dz=m.z-S.pz,d=Math.hypot(dx,dz);if(d>R)return;if(m.deadT>3.3){velho=true;return;}var v=Math.abs(angDiff(S.face,Math.atan2(dx,dz)))*(d<1.5?.3:1)+d*.04;if(v<bd){bd=v;b=m;}});return b||(velho?'Esse corpo já está velho demais':'Nenhum corpo por perto');}
 function castSkill(i){
 
 
 
   var sk=SK[i];if(S.nat&&S.nat.mpc&&S.mp!==undefined&&S.nat.mpc[i]>0&&S.mp<S.nat.mpc[i]){floatText('MP insuficiente','#6fa8ff',16,'p');return 'no';}/* [fase5] MP do L2: sem MP a skill nao sai (o servidor tambem confere) */
   if(sk&&sk.suporte&&sk.suporte.tipo==='revive'&&!alvoSuporte(sk)){floatText('Nenhum aliado caído na mira','#ffe9a8',18,'p');return 'no';}/* [clerigo] Ressurreicao precisa de um caido na frente */
+  if(sk&&sk.suporte&&sk.suporte.tipo==='corpo'&&window.Net&&Net.on&&!((S.cd[i]||0)>0)){if(window.VfxL2)VfxL2.corpoPrepara(sk.l2&&sk.l2.id);var cpM=corpoMira(sk);if(typeof cpM==='string'){floatText(cpM,'#ffb27a',16,'p');return 'no';}S.corpoId=cpM.nid;}/* [corpo] dreno de cadaver: precisa de um corpo fresco */
 
 
 
@@ -9656,7 +9659,7 @@ function suporteRecebe(m){try{
   }else if(m.k==='revini'){ClerigoFX.reviveIni(function(){return posDe(m.v);},m.dur||2);SFX.play('c_s6_swing');
   }else if(m.k==='revive'){ClerigoFX.reviveFim(function(){return posDe(m.v);});SFX.play('c_s6_hit');if(eu){banner('RESSUSCITADO','Um clerigo trouxe voce de volta','#ffe9a8');}
   }else if(m.k==='revfalha'){floatText('Nenhum aliado caído na mira','#ffe9a8',18,'p');for(var _i=0;_i<SK.length;_i++)if(SK[_i].suporte&&SK[_i].suporte.tipo==='revive')S.cd[_i]=0;
-  }else if(m.k==='invoca'||m.k==='petsup'){/* [pets] luz de invocacao / efeito no pet */try{if(m.fx&&window.L2FX&&L2FX.tem(m.fx))L2FX.toca(m.fx,{x:m.x,y:(window.fxChao?fxChao(m.x,m.z):0)+1,z:m.z});else if(window.ElementalFX)ElementalFX.cura(m.x,m.z,false);}catch(_){}
+  }else if(m.k==='invoca'||m.k==='petsup'){if(m.c)corpoSome(m.c);/* [pets] luz de invocacao / efeito no pet */try{if(m.fx&&window.L2FX&&L2FX.tem(m.fx))L2FX.toca(m.fx,{x:m.x,y:(window.fxChao?fxChao(m.x,m.z):0)+1,z:m.z});else if(window.ElementalFX)ElementalFX.cura(m.x,m.z,false);}catch(_){}
   }else if(m.k==='revcancel'){if(window.Net&&m.de===Net.id)floatText('Ressurreição interrompida','#ff9a7a',18,'p');
   }
 }catch(_){}}
@@ -9712,10 +9715,13 @@ function critDoGolpe(an){var b=(P.critChance!=null?P.critChance:.1);if(an&&an.sk
 /* [area-veneno 24/12/2026] mobs do servidor e jogadores: quem fere e o servidor. Aqui so mob local e chefe que nao vive no servidor de mobs */
 /* [lei das skills 24/12/2026] ROUBO DE VIDA: o morceguinho (ou o sangue) sai do alvo e volta ate quem lancou, seguindo a pessoa; a vida entra quando chega. Acertou = volta garantida; errou = nao volta.
    q {v:id, x,z, y, q:vida, d:segundos, i:id da skill no L2}. Com o servidor a mensagem `dreno` manda; sem ele (treino, chefe local) sai daqui */
+/* [corpo 24/12/2026] corpo usado por dreno ou invocacao some na hora, como no L2 (endDecayTask) */
+function corpoSome(id,ms){var mo=mobPorId(id);if(mo&&mo.dead)setTimeout(function(){if(MOBS.indexOf(mo)>=0)removeMob(mo);},ms||0);}
 function drenoVolta(m){var eu=!(window.Net&&Net.on)||m.v===Net.id;if(eu&&window.ElementalFX)ElementalFX.drenoT=performance.now();
   var cheg=function(){if(!eu||S.pdead||!(S.php>0))return;var a=S.php;S.php=Math.min(S.pmax,S.php+m.q);if(S.php>a)floatText('+'+Math.round(S.php-a),'#7dff9a',20,'p');renderHud();};
   if(!window.VfxL2){setTimeout(cheg,m.d*1000);return;}
-  VfxL2.volta({x:m.x,y:m.y!=null?m.y:supChao(m.x,m.z)+1.1,z:m.z,d:m.d,morcego:m.i===1147||m.i===1234,chegou:cheg,alvo:function(){if(eu)return S.pdead?null:{x:S.px,y:(S.py||0)+1.2,z:S.pz};var p=posDe(m.v);return p&&{x:p.x,y:p.y+1.2,z:p.z};}});}
+  if(m.c)corpoSome(m.c,350+(m.g||0)*1000);if(m.i===46&&eu)try{SFX.play('au_vidacad_hit');}catch(_){}
+  VfxL2.volta({x:m.x,y:m.y!=null?m.y:supChao(m.x,m.z)+(m.c?.6:1.1),z:m.z,d:m.d,ida:m.g||0,morcego:m.i===1147||m.i===1234,id:m.i,chegou:cheg,alvo:function(){if(eu)return S.pdead?null:{x:S.px,y:(S.py||0)+1.2,z:S.pz};var p=posDe(m.v);return p&&{x:p.x,y:p.y+1.2,z:p.z};}});}
 function drenoLocal(sk,q,x,z){if(q>0)drenoVolta({v:window.Net&&Net.id,x:x,z:z,q:q,d:Math.max(.45,Math.min(1.3,Math.hypot(S.px-x,S.pz-z)/15)),i:sk.l2&&sk.l2.id});}
 if(window.VfxL2)VfxL2.init({THREE:THREE,cena:scene,chao:function(x,z){return supChao(x,z,S.py);},luz:typeof boltFlashLight!=='undefined'?boltFlashLight:null});
 if(window.VenenoL2)VenenoL2.init({THREE:THREE,cena:scene,mobs:function(){return MOBS;},pos:posDe,eu:function(){return {x:S.px,z:S.pz};},chao:function(x,z){return supChao(x,z,S.py);},

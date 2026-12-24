@@ -446,10 +446,18 @@ function fere(c, A, V, base, t, pid, tipo){
     difunde(c, { t: 'die', v: V.id, a: A.id, nv: V.nome, na: A.nome, tv: V.team, ta: A.team }); }
 }
 
+/* [corpo 24/12/2026] Corpse Life Drain e Life Scavenge (DRAIN em TARGET_CORPSE_MOB do aCis): o corpo so vale na primeira metade dos 7 s (isCorpseActionAllowed), e escolhido ao COMECAR a conjurar, serve uma vez e some ao ser usado (endDecayTask).
+   `co` = corpo que o jogo mirou; se nao valer, o mais perto */
+const CORPO_DRENO = 3.5;
+function acheCorpo(c, A, raio, co, t){
+  const W = mundoDe(c); let mo = null, bd = 1e9; if(!W) return null;
+  for(const q of mobsDoMundo(W)){ if(!q.morto || q.sugado || t - q.mT > CORPO_DRENO) continue; const d = Math.hypot(q.x - A.x, q.z - A.z); if(d > (raio || 12) + 1) continue; if(q.id === co) return q; if(d < bd){ bd = d; mo = q; } }
+  return mo;
+}
 /* [lei das skills 24/12/2026] ROUBO DE VIDA (Vampiric Touch/Claw, Drain Health, Life Leech, Dark Vortex): a vida sai do alvo e volta ate quem lancou; entra quando chega, mesmo que a pessoa corra ou desvie. Morreu no caminho = perde */
-function drena(c, A, x, z, q, l2id){
-  q = Math.round(q); if(!(q > 0) || A.morto) return; const d = Math.max(.45, Math.min(1.3, Math.hypot(A.x - x, A.z - z) / 15));
-  difunde(c, { t: 'dreno', v: A.id, x: r2(x), z: r2(z), q, d: r2(d), i: l2id || 0 });
+function drena(c, A, x, z, q, l2id, corpo){
+  q = Math.round(q); if(!(q > 0) || A.morto) return; const ida = corpo && l2id === 1151 ? r2(Math.max(.35, Math.min(.7, Math.hypot(A.x - x, A.z - z) / 16))) : 0, d = ida + Math.max(corpo ? .8 : .45, Math.min(1.3, Math.hypot(A.x - x, A.z - z) / (corpo ? 10 : 15)));      /* ida = Corpse Life Drain: o morcego vai ate o corpo e volta (dono 24/12) */
+  difunde(c, { t: 'dreno', v: A.id, x: r2(x), z: r2(z), q, d: r2(d), i: l2id || 0, c: corpo || undefined, g: ida || undefined });
   setTimeout(() => { if(A.morto || c.jog.get(A.id) !== A) return; A.hp = Math.min(A.pmax, A.hp + q); difunde(c, { t: 'cura', v: A.id, hp: A.hp, dr: 1 }, A); }, d * 1000);      /* o proprio jogador soma no jogo dele quando o morcego chega */
 }
 /* ---- projeteis: o servidor faz o projetil VOAR na velocidade da skill e so acerta quem estiver no caminho; esquiva (imune) e guarda valem ---- */
@@ -629,9 +637,8 @@ function suporteSkill(c, A, d, m, t){
     if(S.solta) difunde(c, { t: 'cc', k: 'solta', v: Wn.id });      /* Escape Shackle / Purify: sai do prender/paralisia na hora */
     difunde(c, { t: 'sup', k: 'carga', de: A.id, x: r2(A.x), z: r2(A.z), fx: S.fx || undefined });
   } else if(S.tipo === 'corpo'){                                               /* [05/12/2026] Life Scavenge: suga vida de um mob morto perto (TARGET_CORPSE_MOB); cada corpo serve uma vez */
-    const Wm = mundoDe(c); let mo = null, bd = 1e9; if(Wm) for(const q of mobsDoMundo(Wm)){ if(!q.morto || q.sugado) continue; const dd = Math.hypot(q.x - A.x, q.z - A.z); if(dd <= (S.raio || 12) + 1 && dd < bd){ bd = dd; mo = q; } }
-    if(!mo){ A.cd[A.arma + (m.i | 0)] = 0; envia(A, { t: 'skfalha', i: m.i | 0, m: 'corpo' }); return; }
-    mo.sugado = true; curaJog(c, A, A, nivelTab(d.curaNiv, A) || 100, t, S.fx);
+    const mo = A.corpoAlvo; A.corpoAlvo = null; if(!mo) return;
+    mo.sugado = true; mo.mT = t - 99; drena(c, A, mo.x, mo.z, nivelTab(d.curaNiv, A), d.l2id, mo.id);      /* vida fixa do nivel (absorbAbs); o corpo some na hora */
   } else if(S.tipo === 'cpcura'){                                              /* [05/12/2026] Braveheart: devolve CP (COMBATPOINTHEAL) */
     cpIni(A); A.cp = Math.min(A.cpMax || 0, (A.cp || 0) + (S.cp || 0)); envia(A, { t: 'mp', v: Math.floor(A.mp || 0), max: A.mpMax, cp: Math.floor(A.cp), cpm: A.cpMax });
     difunde(c, { t: 'sup', k: 'carga', de: A.id, x: r2(A.x), z: r2(A.z), fx: S.fx || undefined });
@@ -790,9 +797,10 @@ function conjura(c, A, m){
   const t = agora(), i = m.i | 0, b = i < 0, sk = b ? BASICO[A.arma] : (SKILLS[A.arma] || [])[i], id = sk ? (b ? sk.l2 && sk.l2.id : sk.l2id) : 0; if(!id) return false;
   if(!A.isBot){ if(t - (A.conjT || 0) < .15) return false; A.conjT = t; }
   const s = statusDe(A, t), T = Conj.tempo(id, s, temTiro(A)), k = A.arma + i; if(!T) return false;
+  let corpo = null; if(!b && sk.suporte && sk.suporte.tipo === 'corpo'){ corpo = acheCorpo(c, A, sk.suporte.raio, m.co | 0, t); if(!corpo){ envia(A, { t: 'skfalha', i, m: 'corpo' }); return false; } }
   if(!A.cd) A.cd = {}; if(!b){ if((A.cd[k] || 0) > t + .9) return false; A.cd[k] = t + Conj.recarga(id, sk.cd, s); }
   if(typeof m.f === 'number') A.f = m.f;
-  A.conj = { arma: A.arma, i, ini: t, T, fim: t + T, mag: !Conj.fisica(id) };
+  A.conj = { arma: A.arma, i, ini: t, T, fim: t + T, mag: !Conj.fisica(id), corpo };
   difunde(c, { t: 'conj', id: A.id, ar: A.arma, i, d: r2(T), f: r2(A.f) }, A); return true;
 }
 function fimConj(c, A){ if(A.volta){ A.volta = null; difunde(c, { t: 'conjfim', id: A.id }, A); return; } if(!A.conj || A.conj.quebra) return; A.conj = null; difunde(c, { t: 'conjfim', id: A.id }, A); }      /* esquiva, stun ou golpe de mob: o proprio jogador cancelou */
@@ -802,11 +810,11 @@ function quebraConj(c, V, dano, t){
   j.quebra = true; difunde(c, { t: 'conjfim', id: V.id, q: 1 });
 }
 function ataque(c, A, m){
-  if(A.morto || A.volta) return; const t = agora(); let d, parte2 = false, sk = null, conjOk = false;
+  if(A.morto || A.volta) return; const t = agora(); let d, parte2 = false, sk = null, conjOk = false, corpoCj = null;
   if(!A.cd) A.cd = {};
   if(A.conj && !((m.p | 0) > 1)){ const j = A.conj; if(j.arma === A.arma && j.i === (m.k === 'b' ? -1 : m.i | 0) && t < j.fim + 3){
       if(j.quebra || t < j.ini + j.T * .8 - .3){ if(j.quebra) A.conj = null; return; }      /* interrompida, ou soltou antes da hora (folga para a rede) */
-      conjOk = true; } A.conj = null; }
+      conjOk = true; corpoCj = j.corpo; } A.conj = null; }
   if(m.k === 'b' && BASICO[A.arma] && BASICO[A.arma].proj){                  /* [clerigo] ataque basico de projetil (Lamina de Luz): voa de verdade, cura aliado e fere inimigo */
     const mb = BASICO[A.arma]; if(!mb.niveis[m.id] || t - A.ultB < .22) return; A.ultB = t; if(typeof m.f === 'number') A.f = m.f;
     if(mb.l2 && mb.l2.niveis){ if(NATIVO && !gastaMp(A, mpSkill(mb.l2, A, mb.l2.id))) return; const sb = A.ssUlt = tiro(A); A.ssT = t;      /* [23/12/2026] anota o tiro: sem isto o dano no mob (danoMob) saia sem o bonus */
@@ -823,7 +831,7 @@ function ataque(c, A, m){
   else if(m.k === 's'){
     const i = m.i | 0, lista = SKILLS[A.arma], s = lista && lista[i]; if(!s) return; sk = s;
     if((m.p | 0) > 1){ if(A.ultSk !== A.arma + i || t - A.ultSkT > Math.max(3, (s.dur || 0) + 1)) return; if((A.skPartes = (A.skPartes || 0) + 1) >= (s.nh || 1)) return; parte2 = true; }      /* [hits-cabal] no maximo nh-1 golpes extras por lancamento (antes: ilimitado dentro da janela) */   /* [guerreiro] janela = duracao da skill (Tufao ~4,2 s) */            /* 2o golpe da mesma skill: sem nova recarga */
-    else { if(!conjOk && (A.cd[A.arma + i] || 0) > t + .9) return; const fz = armaFalha(A, s) || (s.hpAte && A.hp > A.pmax * s.hpAte / 100 ? 'hp' : '') || (s.hpCusto && !A.isBot && A.hp <= s.hpCusto ? 'hpcusto' : '') || (mudoFis(A, s, t) ? 'mudo' : '') || (s.cg && !A.isBot ? cargaFalha(A, s.cg, t) : ''); if(fz){ envia(A, { t: 'skfalha', i, m: fz, w: s.armas || undefined, hp: fz === 'hp' ? s.hpAte : undefined }); if(conjOk) A.cd[A.arma + i] = 0; return; } if(s.armas && s.armas.includes('BOW') && (s.proj || s.area) && !A.isBot && A.pers){ const fl = Inv.flecha(A.pers); if(!fl){ envia(A, { t: 'skfalha', i, m: 'flecha' }); return; } envia(A, { t: 'ss', id: fl.id, n: fl.n }); }      /* [humanos 05/12] skill de ataque com arco gasta 1 flecha do grau do arco, como no L2 (Snipe e buffs nao gastam) */      /* [humanos 04/12] arma certa e cargas, como no L2 */
+    else { if(!conjOk && (A.cd[A.arma + i] || 0) > t + .9) return; const fz = armaFalha(A, s) || (s.hpAte && A.hp > A.pmax * s.hpAte / 100 ? 'hp' : '') || (s.hpCusto && !A.isBot && A.hp <= s.hpCusto ? 'hpcusto' : '') || (mudoFis(A, s, t) ? 'mudo' : '') || (s.suporte && s.suporte.tipo === 'corpo' && !(A.corpoAlvo = corpoCj ? (!corpoCj.sugado && Math.hypot(corpoCj.x - A.x, corpoCj.z - A.z) < 28 ? corpoCj : null) : acheCorpo(c, A, s.suporte.raio, m.co | 0, t)) ? 'corpo' : '') || (s.cg && !A.isBot ? cargaFalha(A, s.cg, t) : ''); if(fz){ envia(A, { t: 'skfalha', i, m: fz, w: s.armas || undefined, hp: fz === 'hp' ? s.hpAte : undefined }); if(conjOk) A.cd[A.arma + i] = 0; return; } if(s.armas && s.armas.includes('BOW') && (s.proj || s.area) && !A.isBot && A.pers){ const fl = Inv.flecha(A.pers); if(!fl){ envia(A, { t: 'skfalha', i, m: 'flecha' }); return; } envia(A, { t: 'ss', id: fl.id, n: fl.n }); }      /* [humanos 05/12] skill de ataque com arco gasta 1 flecha do grau do arco, como no L2 (Snipe e buffs nao gastam) */      /* [humanos 04/12] arma certa e cargas, como no L2 */
       if(NATIVO && s.l2 && !gastaMp(A, mpSkill(s, A, s.l2id))){ if(conjOk) A.cd[A.arma + i] = 0; return; } if(!conjOk) A.cd[A.arma + i] = t + (NATIVO && s.l2id && SL2.ehMago(CLASSE_DA_ARMA[A.arma] || '') ? Conj.recarga(s.l2id, s.cd, statusDe(A, t)) : s.cd); A.ultSk = A.arma + i; A.ultSkT = t; A.skPartes = 0; if(s.hpCusto && !A.isBot){ A.hp = Math.max(1, A.hp - s.hpCusto); difunde(c, { t: 'hpc', v: A.id, d: s.hpCusto, hp: A.hp }); }      /* [05/12/2026] hpConsume do aCis (Touch of Life/Death, Sacrifice...) */ A.ultSkMod = s.cg && !A.isBot ? usaCarga(A, s, t) : 1; }
     d = { stNiv: s.stNiv, dmg: Math.round(poderL2(s, A) * (A.ultSkMod || 1)), cargaMc: A.ultSkMod && A.ultSkMod !== 1 ? A.ultSkMod : undefined, range: s.range, half: s.half, linha: s.linha, proj: s.proj, area: s.area, zona: s.zona, cura: s.cura, suporte: s.suporte, l2: s.l2, l2id: s.l2id, roubo: s.roubo, cc: s.cc, so: s.so, atord: s.atord, curaNiv: s.curaNiv, niveis: s.niveis, l2niv: s.l2niv, pctNiv: s.pctNiv };      /* [L2] a cura do L2 (curaL2) precisa do id e dos niveis da skill */
     if(s.caminho && isFinite(m.x0) && isFinite(m.z0) && Math.hypot(m.x0 - A.x, m.z0 - A.z) <= (s.lg || 8) + 2) d.p0 = { x: +m.x0, z: +m.z0 };   /* [caminho] Investida: corredor do ponto de partida ate onde o golpe sai (limitado ao avanco da skill) */

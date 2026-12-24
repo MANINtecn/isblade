@@ -2481,33 +2481,43 @@
           [74, 100]
         ],
         "curaNiveis": [
-          [30, 0],
-          [35, 0],
-          [40, 0],
-          [44, 0],
-          [48, 0],
-          [52, 0],
-          [56, 0],
-          [58, 0],
-          [60, 0],
-          [62, 0],
-          [64, 0],
-          [66, 0],
-          [68, 0],
-          [70, 0],
-          [72, 0],
-          [74, 0]
+          [30, 260],
+          [35, 299],
+          [40, 347],
+          [44, 384],
+          [48, 426],
+          [52, 467],
+          [56, 509],
+          [58, 541],
+          [60, 570],
+          [62, 592],
+          [64, 625],
+          [66, 647],
+          [68, 673],
+          [70, 701],
+          [72, 729],
+          [74, 758]
         ]
       },
       "unlock": 30,
       "suporte": {
         "tipo": "corpo",
-        "raio": 12.0
+        "raio": 12.0,
+        "fx": "m_u003_c"
       },
       "fx": "conjura",
       "cores": "sangue",
       "som": "au_dreno",
-      "desc": "Absorve HP de um corpo para recuperar o proprio HP. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Absorve HP de um corpo para recuperar o proprio HP. Aqui: mire um mob morto ha menos de 3,5 s, ate 12 m. Cada corpo serve uma vez.",
+      "fxl2": {
+        "ca": [
+          "m_u003_a"
+        ],
+        "ta": [
+          "m_u003_c",
+          "m_u003_b"
+        ]
+      }
     },
     {
       "name": "Mighty Servitor",

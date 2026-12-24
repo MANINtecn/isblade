@@ -26,18 +26,18 @@ function some(c, J, P, t, motivo){
 /* ---- invocar ---- */
 function invoca(c, J, S, t, i){
   const lv = lvDe(J), nid = nivelTab(S.npcs, lv), n = D.npcs[nid]; if(!n) return 'dados';
-  let x = J.x - Math.sin(J.f || 0) * 1.6, z = J.z - Math.cos(J.f || 0) * 1.6, y = J.y;
+  let corpo, x = J.x - Math.sin(J.f || 0) * 1.6, z = J.z - Math.cos(J.f || 0) * 1.6, y = J.y;
   if(S.corpo){                                                                          /* Necromancer: precisa de um cadaver de mob perto (TARGET_CORPSE_MOB); cada corpo serve uma vez */
     const W = dep.mundoDe(c); let mo = null, bd = 1e9;
     if(W) for(const q of dep.mobsDoMundo(W)){ if(!q.morto || q.sugado) continue; const d = Math.hypot(q.x - J.x, q.z - J.z); if(d <= (S.raio || 20) + 1 && d < bd){ bd = d; mo = q; } }
-    if(!mo) return 'corpo'; mo.sugado = true; x = mo.x; z = mo.z; y = mo.y;
+    if(!mo) return 'corpo'; mo.sugado = true; mo.mT = t - 99; corpo = mo.id; x = mo.x; z = mo.z; y = mo.y;
   }
   const A = J.pet;
   if(vivo(A)){ some(c, J, A, t, 'dispensado'); if(A.sk === i) return 'ok'; }           /* lancar a mesma invocacao de novo dispensa o pet (a aba de acoes vem depois) */
   const P = { id: PID + J.id, pet: true, dono: J, c, sk: i, npc: n, nid, tipo: n.tipo, nome: n.nome, x, z, y, f: J.f || 0, ate: t + (S.vida || 1200), tAtk: t + .6, st: 0, stAte: 0, morto: false, bL2: null, mp: 0 };
   P.pmax = P.hp = base(P).hpMax; P.mp = Math.round(n.mp || 0); J.pet = P;
   dep.envia(J, { t: 'pet', k: 'veio', n: P.nome, vida: S.vida || 1200, nv: n.nivel });
-  dep.difunde(c, { t: 'sup', k: 'invoca', de: J.id, x: r2(x), z: r2(z) });
+  dep.difunde(c, { t: 'sup', k: 'invoca', de: J.id, x: r2(x), z: r2(z), c: corpo });      /* c = o corpo usado some (endDecayTask do aCis) */
   return '';
 }
 function cubo(c, J, S, t, d){

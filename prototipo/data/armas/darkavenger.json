@@ -232,6 +232,20 @@
         0.7,
         1
       ]
+    ],
+    "au_vidacad_swing": [
+      [
+        "life_leach_cast",
+        0.7,
+        1
+      ]
+    ],
+    "au_vidacad_hit": [
+      [
+        "vampiric_touch_shot",
+        0.7,
+        1
+      ]
     ]
   },
   "skills": [
@@ -1365,12 +1379,22 @@
       "unlock": 40,
       "suporte": {
         "tipo": "corpo",
-        "raio": 12.0
+        "raio": 12.0,
+        "fx": "s_u020_b"
       },
       "fx": "conjura",
       "cores": "sangue",
-      "som": "au_dreno",
-      "desc": "Tira HP de corpos e usa para recuperar o proprio HP. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "som": "au_vidacad",
+      "desc": "Tira HP de corpos e usa para recuperar o proprio HP. Aqui: mire um mob morto ha menos de 3,5 s, ate 12 m. Cada corpo serve uma vez.",
+      "fxl2": {
+        "ca": [
+          "s_u020_a"
+        ],
+        "ta": [
+          "s_u020_b",
+          "s_u020_c"
+        ]
+      }
     },
     {
       "name": "Reflect Damage",
