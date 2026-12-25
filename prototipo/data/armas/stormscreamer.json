@@ -525,6 +525,8 @@
       ],
       "area": {
         "solo": true,
+        "dura": 8,
+        "cada": 0.5,
         "delay": 0.6,
         "raio": 4.5,
         "ticks": [
@@ -555,7 +557,7 @@
       "fx": "conjura",
       "cores": "ventoverde",
       "som": "au_mag",
-      "desc": "Maldicao venenosa instantanea. Aqui: envenena a area da marca por 30 s; quem estiver dentro perde vida.",
+      "desc": "Maldicao venenosa instantanea. Aqui: envenena a area da marca por 8 s; quem estiver dentro perde vida.",
       "fxl2": {
         "ca": [
           "bl_berserker_spirit_ca"
@@ -1644,6 +1646,8 @@
       ],
       "area": {
         "solo": true,
+        "dura": 8,
+        "cada": 0.5,
         "delay": 0.6,
         "raio": 6.0,
         "ticks": [
@@ -1674,7 +1678,7 @@
       "fx": "conjura",
       "cores": "ventoverde",
       "som": "au_mag",
-      "desc": "Ataque instantaneo de nuvem de veneno. Aqui: envenena a area da marca por 30 s; quem estiver dentro perde vida.",
+      "desc": "Ataque instantaneo de nuvem de veneno. Aqui: envenena a area da marca por 8 s; quem estiver dentro perde vida.",
       "fxl2": {
         "ca": [
           "bl_berserker_spirit_ca"

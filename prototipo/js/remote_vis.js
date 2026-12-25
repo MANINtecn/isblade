@@ -59,7 +59,11 @@
   }
   /* sk = skill do JSON da arma; (x, z, f) = quem lanca; mira = {x,z} do ponto mirado (skill de area); cor opcional (inimigo = vermelho) */
   /* [marca-fixa 24/12] durS = a marca fica ate a magia cair (conjuracao); segue() -> {x,z,f}: faixa/cone acompanha quem conjura, porque a magia sai para onde ele mira no fim. Devolve funcao que apaga (magia cancelada) */
-  function meu(sk, x, z, f, mira, cor, durS, segue){ var i0 = iM; meu0(sk, x, z, f, mira, cor, durS); if(iM === i0) return null; var m = poolM[i0 % poolM.length], n = m.userData.n = (m.userData.n || 0) + 1; m.userData.segue = segue && !(sk.area && sk.area.raio) ? segue : null; return function(){ if(m.userData.n === n) m.visible = false; }; }
+  function meu(sk, x, z, f, mira, cor, durS, segue){
+    if(ON && T && sk && !sk.suporte && sk.area && sk.area.raio && window.MarcaArea && MarcaArea.ativo){      /* [marca-area 24/12] area: circulo magico do L2 (marca_area.js) */
+      var A = Math.min(+sk.range || 8, 8), Pm = mira && typeof mira.x === 'number' ? mira : { x: x + Math.sin(f) * A, z: z + Math.cos(f) * A }, du = Math.max(.45, Math.min(1.6, ((+sk.dur || 1) * (+sk.hitk || .5)) || .7), +sk.area.delay || .8, durS || 0), h = MarcaArea.mostra(Pm.x, Pm.z, sk.area.raio, MarcaArea.cor(sk), du); return h && h.fim;
+    }
+    var i0 = iM; meu0(sk, x, z, f, mira, cor, durS); if(iM === i0) return null; var m = poolM[i0 % poolM.length], n = m.userData.n = (m.userData.n || 0) + 1; m.userData.segue = segue && !(sk.area && sk.area.raio) ? segue : null; return function(){ if(m.userData.n === n) m.visible = false; }; }
   function meu0(sk, x, z, f, mira, cor, durS){
     if(!ON || !T || !sk || sk.suporte) return;
     var c = cor; if(c === undefined){ c = parseInt(String(sk.css || '#ffd166').slice(1), 16); if(!(c >= 0)) c = 0xffd166; }

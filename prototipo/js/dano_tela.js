@@ -27,11 +27,16 @@
   /* vermelho: dano recebido */
   +'.dn.r b{background-image:linear-gradient(#ffe0d8 0%,#ff6a52 45%,#e01a10 75%,#9a0000 100%);'
   +'filter:drop-shadow(2px 0 0 #2a0000) drop-shadow(-2px 0 0 #2a0000) drop-shadow(0 2px 0 #2a0000) drop-shadow(0 -2px 0 #2a0000) drop-shadow(0 2px 3px rgba(0,0,0,.8))}'
+  /* [veneno 24/12/2026] dano continuo (veneno, sangramento): numero pequeno e lilas, cada batida; recebido = vermelho pequeno. Coluna propria e curta para nao tapar a mira */
+  +'.dn.v b{background-image:linear-gradient(#fff4ff 0%,#e9b4ff 45%,#b65cf5 100%);'
+  +'filter:drop-shadow(1px 0 0 #24003d) drop-shadow(-1px 0 0 #24003d) drop-shadow(0 1px 0 #24003d) drop-shadow(0 -1px 0 #24003d) drop-shadow(0 1px 2px rgba(0,0,0,.8))}'
+  +'.dn.s b{background-image:linear-gradient(#ffe0d8 0%,#ff7a62 50%,#d01a10 100%);'
+  +'filter:drop-shadow(1px 0 0 #2a0000) drop-shadow(-1px 0 0 #2a0000) drop-shadow(0 1px 0 #2a0000) drop-shadow(0 -1px 0 #2a0000) drop-shadow(0 1px 2px rgba(0,0,0,.8))}'
   +'@keyframes dnEntra{0%{opacity:0;scale:2}60%{opacity:1;scale:.95}100%{opacity:1;scale:1}}'      /* [dano-tela 25/11/2026] entra e FICA: quem tira e a pilha (some 1 s depois do ultimo hit, de cima para baixo) */
   +'@keyframes dnSai{to{opacity:0;translate:0 -12px}}';
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
-  var PILHA={},TAM={n:50,c:66,r:44,t:76},MAXP=6,OCIOSO=1000;      /* [dano-tela 25/11/2026] como no Cabal (video lido quadro a quadro): coluna de ate 6 linhas, some ~1 s depois do ultimo hit */      /* [dano-tela 23/11/2026] numeros maiores (eram 30/40/30) */
+  var PILHA={},TAM={n:50,c:66,r:44,t:76,v:34,s:32},MAXP=6,OCIOSO=1000;      /* [dano-tela 25/11/2026] como no Cabal (video lido quadro a quadro): coluna de ate 6 linhas, some ~1 s depois do ultimo hit */      /* [dano-tela 23/11/2026] numeros maiores (eram 30/40/30) */
   function camada(){return document.getElementById('floats')||document.body;}
   /* [hits-cabal] total de uma skill de varios golpes: numero dourado grande acima da pilha ('x7 GOLPES  2 CRIT') */
   function total(valor,pos,n,c,chave,camera){
@@ -58,7 +63,7 @@
         var x=(v.x*.5+.5)*innerWidth,y=(-v.y*.5+.5)*innerHeight,tam=TAM[tipo]*(innerWidth<700?.85:1);
         /* [dano-tela 23/11/2026] pilha por alvo: o numero NOVO nasce embaixo e empurra os anteriores para cima (ate 8); a pilha some junta quando os hits param */
         y=Math.max(tam*3.2,Math.min(innerHeight-70,y));      /* [dano-tela 24/11/2026] o numero NOVO sempre cabe na tela (chefe grande perto da camera empurrava tudo para cima do topo) */
-        var k=chave||'_',P=PILHA[k]||(PILHA[k]=[]),i,passo=tam*.45;      /* [dano-tela 25/11/2026] ESCADINHA do Cabal (video 1:44, quadro a quadro): o hit novo fica NA FRENTE e cobre a parte de baixo do anterior; do de cima aparece ~metade. Sem tremido, sem desvio lateral */
+        var k=chave||'_',P=PILHA[k]||(PILHA[k]=[]),i,passo=tam*(tipo==='v'||tipo==='s'?.72:.45),mx=tipo==='v'||tipo==='s'?3:MAXP;      /* [dano-tela 25/11/2026] ESCADINHA do Cabal (video 1:44, quadro a quadro): o hit novo fica NA FRENTE e cobre a parte de baixo do anterior; do de cima aparece ~metade. Sem tremido, sem desvio lateral */
         for(i=P.length-1;i>=0;i--)if(!P[i].isConnected)P.splice(i,1);
         var d=document.createElement('div');d.className='dn '+tipo;d.style.fontSize=tam+'px';
         if(rotulo){var r=document.createElement('i');r.textContent=rotulo;d.appendChild(r);}
@@ -66,10 +71,10 @@
         d.style.left=x+'px';d.style.top=y+'px';
         P.unshift(d);      /* o mais novo entra por ultimo no DOM: fica na frente sem mexer no z-index (que e baixo de proposito, abaixo do HUD) */
         P.forEach(function(e,n){
-          if(n>=MAXP){e.classList.add('sai');setTimeout(function(){e.remove();},320);return;}
+          if(n>=mx){e.classList.add('sai');setTimeout(function(){e.remove();},320);return;}
           e.style.left=x+'px';e.style.top=(y-n*passo)+'px';
         });
-        if(P.length>MAXP)P.length=MAXP;
+        if(P.length>mx)P.length=mx;
         camada().appendChild(d);setTimeout(function(){d.remove();},6000);      /* seguranca */
         clearTimeout(P.tm);P.tm=setTimeout(function(){var L=P.splice(0);for(var j=L.length-1,q=0;j>=0;j--,q++)(function(e,q){setTimeout(function(){e.classList.add('sai');setTimeout(function(){e.remove();},300);},q*60);})(L[j],q);},OCIOSO);      /* parou de chegar hit: some do topo para baixo */
       }catch(_){}

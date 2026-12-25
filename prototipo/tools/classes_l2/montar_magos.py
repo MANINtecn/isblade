@@ -161,7 +161,7 @@ def skill(A, sid, nome_pose, kind, extra):
         raio = round((rr or 150) * K, 1); s.update({'half': 3.14, 'mira': True, 'mira_min': 3, 'mira_max': s['range'], 'raio': [raio], 'area': {'delay': extra.pop('delay', 0.6), 'raio': raio}})
         if 'ticks' in extra: s['area']['ticks'] = extra.pop('ticks'); s['area']['peso'] = [1] * len(s['area']['ticks'])
         if tipo in ('POISON', 'BLEED', 'DOT', 'MDOT'):      # [24/12/2026] dano continuo (DamOverTime do aCis): gruda em quem estava na marca; TARGET_ONE = um alvo so
-            if tipo == 'POISON': s['area']['solo'] = True      # veneno fica no chao: area envenenada por 30 s (ideia do Icaro)
+            if tipo == 'POISON': s['area'].update({'solo': True, 'dura': 8, 'cada': 0.5})      # veneno fica no chao (ideia do Icaro); 24/12: mesmo dano total do L2 em 8 s, uma batida a cada 0,5 s
             else:
                 s['area']['gruda'] = True
                 if sk['set'].get('target') == 'TARGET_ONE': s['area']['um'] = True

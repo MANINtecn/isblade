@@ -510,18 +510,18 @@ function continuo(X, s, total, vivo, bate){
   X.dots = X.dots || {}; if(X.dots[g]) clearInterval(X.dots[g]); let k = 0;
   const h = X.dots[g] = setInterval(() => { if(X.dots[g] !== h || !vivo()){ clearInterval(h); if(X.dots[g] === h) delete X.dots[g]; return; } if(X.hp >= 2) bate(Math.min(v, Math.floor(X.hp - 1))); if(++k >= n){ clearInterval(h); delete X.dots[g]; } }, per * 1000);
 }
-/* ---- [area-veneno 24/12/2026] (ideia do Icaro) o veneno fica no CHAO: area.solo = quem estiver dentro perde vida a cada segundo; saiu, para. Ritmo e duracao do L2 (Curse: Poison Nv 7 = 24 a cada 3 s por 30 s -> 8 por segundo),
+/* ---- [area-veneno 24/12/2026] (ideia do Icaro) o veneno fica no CHAO: area.solo = quem estiver dentro perde vida; saiu, para. [24/12, dono: 'fica muito tempo e o dano e devagar demais'] MESMO dano total do L2 em menos tempo: area.dura s, uma batida a cada area.cada s (Curse: Poison Nv 7 = 240: 16 batidas de 15 em 8 s, em vez de 30 s),
    nao mata (deixa 1 de vida), nao passa pela defesa. Uma area por jogador e skill (a nova troca a velha); duas areas no mesmo lugar nao somam ---- */
 let proxPoca = 1;
-const pocaMsg = (p, t) => ({ t: 'poca', id: p.id, a: p.a, x: r2(p.x), z: r2(p.z), r: p.r, d: r2(p.ate - t), v: p.v });
+const pocaMsg = (p, t) => ({ t: 'poca', id: p.id, a: p.a, x: r2(p.x), z: r2(p.z), r: p.r, d: r2(p.ate - t), v: p.v, c: p.cada });
 function pocaVeneno(c, A, d, x, z){
-  const s = d.sk, tk = s.area.ticks || [0], per = tk.length > 1 ? tk[1] - tk[0] : 3, dur = tk.length * per, v = Math.max(1, Math.round((d.nat ? d.nat.poder : d.dmg) / dur)), t0 = agora();
+  const s = d.sk, tk = s.area.ticks || [0], cada = s.area.cada || 1, dur = s.area.dura || tk.length * (tk.length > 1 ? tk[1] - tk[0] : 3), v = Math.max(1, Math.round((d.nat ? d.nat.poder : d.dmg) * cada / dur)), t0 = agora();
   c.pocas = (c.pocas || []).filter(p => { if(p.a !== A.id || p.sk !== s.l2id) return true; clearInterval(p.h); difunde(c, { t: 'pocaf', id: p.id }); return false; });
-  const p = { id: proxPoca++, a: A.id, sk: s.l2id, x, z, r: s.area.raio || 2, v, ate: t0 + dur, livres: new Set() }; c.pocas.push(p); difunde(c, pocaMsg(p, t0));
+  const p = { id: proxPoca++, a: A.id, sk: s.l2id, x, z, r: s.area.raio || 2, v, cada, ate: t0 + dur, livres: new Set() }; c.pocas.push(p); difunde(c, pocaMsg(p, t0));
   const fim = () => { clearInterval(p.h); c.pocas = c.pocas.filter(q => q !== p); };
   const bate = () => {
     const t = agora(); if(t >= p.ate - .05) return fim(); if(c.jog.get(A.id) !== A){ difunde(c, { t: 'pocaf', id: p.id }); return fim(); }
-    const livre = X => { if(t - (X.venT || 0) < .9) return false; X.venT = t; return true; };
+    const livre = X => { if(t - (X.venT || 0) < cada * .9) return false; X.venT = t; return true; };
     for(const V of c.jog.values()){
       if(V === A || V.morto || p.livres.has(V.id) || t < V.imune || Math.hypot(V.x - x, V.z - z) > p.r + .45 || !podeFerir(c, A, V, t)) continue;
       const q = Math.min(Math.max(1, Math.round(v * venK(V, 'POISON'))), Math.max(0, Math.floor(V.hp - 1)) + Math.floor(V.cp || 0)); if(q > 0 && livre(V)) fere(c, A, V, 0, t, 0, { fixo: q, dot: 1, fx: 'corpo_veneno' });
@@ -529,10 +529,10 @@ function pocaVeneno(c, A, d, x, z){
     const W = mundoDe(c); if(!W || !W.noRaio) return;
     for(const m of W.noRaio(x, z, p.r + .45)){
       if(m.guarda && Siege.andamento() && defensor(A)) continue; if(!livre(m)) continue;
-      if(m.hp >= 2) W.hit({ id: A.id, x: m.x, z: m.z }, m.id, Math.min(Math.max(1, Math.round(v * venK(m, 'POISON'))), Math.floor(m.hp - 1)), t, true);
+      if(m.hp >= 2){ const q = Math.min(Math.max(1, Math.round(v * venK(m, 'POISON'))), Math.floor(m.hp - 1)); W.hit({ id: A.id, x: m.x, z: m.z }, m.id, q, t, true); envia(A, { t: 'mdan', id: m.id, d: q, c: 0, dot: 1 }); }      /* o numero de cada batida para quem lancou */
     }
   };
-  p.h = setInterval(bate, 1000); bate();
+  p.h = setInterval(bate, cada * 1000); bate();
 }
 /* ---- skill de area em ponto mirado (meteoro, coluna): aviso de `area.delay` s; quem ainda estiver no raio leva o dano ---- */
 function areaSkill(c, A, d, m){

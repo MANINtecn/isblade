@@ -91,8 +91,9 @@
     ' float anel = smoothstep(0.035, 0.0, abs(r - 0.94)) + 0.55 * smoothstep(0.02, 0.0, abs(r - 0.78)) * step(0.5, fract(a * 2.546 + uT * 0.6));' +
     ' float enche = smoothstep(0.03, 0.0, abs(r - min(0.94, uT / uD * 0.94))) * 0.8 + (1.0 - smoothstep(0.0, 0.94, r)) * 0.12;' +
     ' float k = (anel + enche) * (1.0 - smoothstep(uD, uD + 0.12, uT)); gl_FragColor = vec4(uC * k, 1.0); }';
-  function aviso(x, z, raio, Tt, cor){
-    if(!T || !cena) return; var m = new T.ShaderMaterial({ vertexShader: VSR, fragmentShader: FSR, transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide,
+  function aviso(x, z, raio, Tt, cor, sk){
+    if(!T || !cena) return; if(window.MarcaArea && MarcaArea.ativo){ MarcaArea.mostra(x, z, raio, sk ? MarcaArea.cor(sk) : cor || [1, .42, .08], Tt); return; }      /* [marca-area 24/12] uma marca so */
+    var m = new T.ShaderMaterial({ vertexShader: VSR, fragmentShader: FSR, transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide,
       uniforms: { uT: { value: 0 }, uD: { value: Math.max(0.2, Tt) }, uC: { value: new T.Vector3().fromArray(cor || [1, 0.42, 0.08]) } } });
     var me = new T.Mesh(new T.PlaneGeometry(raio * 2, raio * 2), m); me.rotation.x = -Math.PI / 2; me.position.set(x, 0.06, z); me.renderOrder = 4; cena.add(me); var t = 0;
     vivos.push(function(dt){ t += dt; m.uniforms.uT.value = t; if(t > Tt + 0.15){ solta(me); me.geometry.dispose(); m.dispose(); return true; } return false; });
@@ -244,7 +245,7 @@
   }
   E.area = function(fx, x, z, Tt, R, sk, cx, cz){
     if(!T || !cena) return; Tt = Math.max(0.15, Tt || 0.6); R = R || 2;
-    if(sk && sk.fxl2 && sk.fxl2.ta && window.L2FX && L2FX.pronto){ aviso(x, z, R, Tt, sk.cores && P[sk.cores] ? P[sk.cores][1] : null); if(sk.fxl2.fl && cx != null) voaAte(sk.fxl2.fl, cx, cz, x, z, Tt); setTimeout(function(){ if(sk.area && sk.area.solo) l2(sk.fxl2.ta, { x: x, y: chao(x, z) + 0.1, z: z, face: 0, escala: sk.fxl2.ta.indexOf('bl_poison_cloud_ta') >= 0 ? R / 10 : Math.max(1, R / 4) }); else E.l2Alvo(sk, x, z, 0, chao(x, z) + 0.1); }, Tt * 1000); return; }      /* [area-veneno] a explosao do Poisonous Cloud vai ate ~10 m no L2 (200 uu): encolhe para caber na marca */      /* efeito nativo no ponto (o aviso fica: da para sair) */
+    if(sk && sk.fxl2 && sk.fxl2.ta && window.L2FX && L2FX.pronto){ aviso(x, z, R, Tt, null, sk); if(sk.fxl2.fl && cx != null) voaAte(sk.fxl2.fl, cx, cz, x, z, Tt); setTimeout(function(){ if(sk.area && sk.area.solo) l2(sk.fxl2.ta, { x: x, y: chao(x, z) + 0.1, z: z, face: 0, escala: sk.fxl2.ta.indexOf('bl_poison_cloud_ta') >= 0 ? R / 10 : Math.max(1, R / 4) }); else E.l2Alvo(sk, x, z, 0, chao(x, z) + 0.1); }, Tt * 1000); return; }      /* [area-veneno] a explosao do Poisonous Cloud vai ate ~10 m no L2 (200 uu): encolhe para caber na marca */      /* efeito nativo no ponto (o aviso fica: da para sair) */
     if(fx === 'blazing_circle'){ blazing(x, z, Tt, R, cx, cz); return; }
     if(fx === 'prominence') prominence(x, z, Tt, R);
     else if(fx === 'rain_fire') rainFire(x, z, Tt, R, sk && sk.area && sk.area.ticks);

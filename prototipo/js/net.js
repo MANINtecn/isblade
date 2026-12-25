@@ -437,8 +437,8 @@ export const Net = (function(){
     } else if(m.t === 'cc'){ if(ctx.cc) ctx.cc(m);      /* paralisia / zona de espinhos (servidor) */
     } else if(m.t === 'dreno'){ if(ctx.dreno) ctx.dreno(m);      /* vida roubada: sai do alvo e volta para quem lancou */
     } else if(m.t === 'poca' || m.t === 'pocaf'){ if(window.VenenoL2){ if(m.t === 'poca') VenenoL2.poca(m); else VenenoL2.fim(m.id); }      /* [area-veneno] area envenenada no chao */
-    } else if(m.t === 'hit' && m.dot){      /* dano continuo: sem numero nem tranco; a nevoa e a barra de vida mostram */
-      if(m.v === N.id){ ctx.meHit(m.d, m.hp / (N.eu.pmax || 100), false, true); if(m.cp !== undefined && ctx.mp) ctx.mp({ cp: m.cp, cpm: m.cpm }); } else { e = remotos.get(m.v); if(e) e.hp = m.hp; }
+    } else if(m.t === 'hit' && m.dot){      /* dano continuo: numero pequeno a cada batida, sem tranco */
+      if(m.v === N.id){ ctx.meHit(m.d, m.hp / (N.eu.pmax || 100), false, true); if(m.cp !== undefined && ctx.mp) ctx.mp({ cp: m.cp, cpm: m.cpm }); } else { e = remotos.get(m.v); if(e){ e.hp = m.hp; if(window.DanoTela && ctx.camera) DanoTela.num(m.d, { x: e.x, y: 1.9, z: e.z }, 'v', 'dj' + m.v, '', ctx.camera()); } }
       if(m.fx && window.VenenoL2) VenenoL2.noJogador(m.v, m.fx);
     } else if(m.t === 'hit'){
       if(m.p && ctx.projFim) ctx.projFim(m.p);
