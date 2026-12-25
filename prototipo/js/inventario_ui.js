@@ -6,6 +6,7 @@
    2. Duplo Clique: Equipa da bolsa ou desequipa do paperdoll instantaneamente.
    3. Arrastar e Soltar (Drag & Drop): Arrastar da bolsa para o boneco equipa; arrastar do boneco para a bolsa desequipa; arrastar para a lixeira descarta. */
 (function(){
+  var TOQ = !!(window.QUAL && QUAL.touch);      /* celular: sem botao direito nem arrastar */
   var U = window.InvUI = {}, sel = null, conf = '', css = false, aba = 'inv', LIMITE = 80;      /* limite do inventario do L2 (anao 100; o jogo nao tem anao) */
   function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
@@ -115,6 +116,7 @@
       '.l2-inv-tooltip small{display:block;font-size:10px;color:#8fa4c2;margin-top:2px;}',
       '.l2-inv-tooltip-bts{display:flex;gap:4px;margin-top:8px;}',
       '.l2-inv-btn{flex:1;min-height:22px;background:url("assets/ui/SystemWindowButton.png") no-repeat center / 100% 100%;border:1px solid #3c301c;color:#f0e6c8;font:700 9.5px Tahoma, sans-serif;cursor:pointer;text-shadow:0 1px 2px #000;}',
+      'body.is-touch .l2-inv-btn{min-height:32px;font-size:11px}',
       '.l2-inv-btn:hover:not(:disabled){background-image:url("assets/ui/SystemWindowButton_click.png");color:#fff;border-color:#d4af37;}',
       '.l2-inv-btn:disabled{opacity:0.35;cursor:default;}',
       '.l2-inv-btn.pe{color:#ff9a9a;filter:hue-rotate(330deg);}'
@@ -269,9 +271,10 @@
             '<div class="l2-inv-tooltip">',
             '  <b style="color:#ffd166">' + esc(cDef.name) + '</b>',
             '  <small>Consumível · Quantidade: ' + qtdC + '</small>',
-            '  <small style="color:#8fa4c2;margin-top:4px;display:block;">' + (cDef.ss ? 'Clique direito liga/desliga o uso automático (' + (ssAuto.indexOf(cKey) >= 0 ? 'LIGADO' : 'desligado') + '). Só vale no grau da sua arma.' : 'Dica: Clique com o botão direito para usar imediatamente.') + '</small>',
+            '  <small style="color:#8fa4c2;margin-top:4px;display:block;">' + (cDef.ss ? (TOQ ? 'Uso automático (' : 'Clique direito liga/desliga o uso automático (') + (ssAuto.indexOf(cKey) >= 0 ? 'LIGADO' : 'desligado') + '). Só vale no grau da sua arma.' : TOQ ? '' : 'Dica: Clique com o botão direito para usar imediatamente.') + '</small>',
             '  <div class="l2-inv-tooltip-bts">',
             '    <button type="button" class="l2-inv-btn" data-a="usar" data-v="' + esc(cDef.id) + '">' + (cDef.ss ? (ssAuto.indexOf(cKey) >= 0 ? 'DESLIGAR' : 'LIGAR') : 'USAR') + '</button>',
+            (TOQ ? '    <button type="button" class="l2-inv-btn" data-a="atalho" data-v="' + esc(sel) + '">ATALHO</button>' : ''),
             '  </div>',
             '</div>'
           );
@@ -285,7 +288,7 @@
               '  <b style="color:' + (r.css || '#ffd166') + '">' + esc(op.nome(it)) + ((it.en | 0) ? ' +' + (it.en | 0) : '') + '</b>',
               '  <small>' + esc(r.name || 'Comum') + ' · ' + esc(g.name || 'Sem Grau') + '</small>',
               '  <small style="color:#d4af37">' + esc(op.statsDe ? statTxt(op.statsDe(it)) : '') + '</small>',
-              '  <small style="color:#8fa4c2;margin-top:4px;display:block;">Dica: Botão direito para ' + (slotEq ? 'desequipar' : 'equipar') + ' ou arraste para ' + (slotEq ? 'a bolsa' : 'o corpo') + '.</small>',
+              TOQ ? '' : '  <small style="color:#8fa4c2;margin-top:4px;display:block;">Dica: Botão direito para ' + (slotEq ? 'desequipar' : 'equipar') + ' ou arraste para ' + (slotEq ? 'a bolsa' : 'o corpo') + '.</small>',
               '  <div class="l2-inv-tooltip-bts">',
               (slotEq ? '<button type="button" class="l2-inv-btn" data-a="tirar" data-v="' + slotEq + '">TIRAR</button>' : '<button type="button" class="l2-inv-btn" data-a="equip" data-v="' + esc(it.uid) + '">EQUIPAR</button>'),
               (slotEq ? '' : '<button type="button" class="l2-inv-btn pe" data-a="desc" data-v="' + esc(it.uid) + '">' + (conf === it.uid ? 'CONFIRMAR' : 'DESCARTAR') + '</button>'),
@@ -510,6 +513,12 @@
       if(a === 'tab-quest'){ aba = 'quest'; U.render(box, E, op); return; }
       if(a === 'equip'){ op.equip(v); sel = null; conf = ''; return; }
       if(a === 'tirar'){ op.tirar(v); sel = null; conf = ''; return; }
+      if(a === 'atalho'){      /* [mobile 25/12] no celular nao da para arrastar: escolhe aqui e toca no botao de atalho */
+        var kA = v.replace('__c_', ''), dA = consumDefs[kA] || { name: kA, ico: kA, id: kA };
+        window._selectedSkillToPlace = { type: 'item', id: dA.id, name: dA.name, ico: 'assets/icones/' + dA.ico + '.png', isConsum: true, consumKey: kA };
+        sel = null; U.render(box, E, op); try { if(window.banner) window.banner(dA.name.toUpperCase(), 'Toque em um atalho para guardar', '#ffd166'); } catch(_){}
+        return;
+      }
       if(a === 'usar'){ op.usar && op.usar(v); sel = null; conf = ''; return; }
       if(a === 'desc'){
         if(conf === v){ op.descartar(v); sel = null; conf = ''; return; }

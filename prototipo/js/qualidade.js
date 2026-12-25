@@ -4,7 +4,7 @@
    Script comum, carregar ANTES do codigo do jogo:  <script src="js/qualidade.js"></script>   -> window.QUAL */
 (function(){
   var touch = false;
-  try { touch = window.matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window && navigator.maxTouchPoints > 1); } catch(e){}
+  try { touch = window.matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window && navigator.maxTouchPoints > 1 && !window.matchMedia('(any-pointer: fine)').matches); } catch(e){}
   var NIVEIS = {
     baixa: { ratio: 1,    aa: false, bloom: false, cull: true,  fps: 30, mobs: .6, anim: 28, nevoa: [38, 95] },        /* aparelho basico (ex.: Redmi C13): 30 quadros/s travados, 60% dos monstros, anima so ate 28 m */
     media: { ratio: 1.5,  aa: false, bloom: false, cull: true,  fps: 45, mobs: .85, anim: 36, nevoa: [48, 120] },
@@ -15,7 +15,11 @@
   try { if(!nome) nome = localStorage.getItem('isblade.qualidade'); } catch(e){}
   /* celular: aparelho com folga (6+ nucleos e 4+ GB) ja comeca em MEDIA; a resolucao dinamica abaixo derruba se nao der */
   var forte = false; try { forte = (navigator.hardwareConcurrency || 0) >= 6 && (navigator.deviceMemory || 4) >= 4; } catch(e){}
+  /* [mobile 25/12/2026] Android so comeca em MEDIA com 8 GB (4 GB com 8 nucleos fracos, como o Redmi C13, engasgava); se mesmo assim ficar lento, a proxima entrada ja vem em BAIXA (isblade.qualidadeAuto). Escolha do jogador manda. */
+  var manual = !!NIVEIS[nome], ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  try { if(!ios && (navigator.deviceMemory || 4) < 8) forte = false; if(localStorage.getItem('isblade.qualidadeAuto') === 'baixa') forte = false; } catch(e){}
   if(!NIVEIS[nome]) nome = touch ? (forte ? 'media' : 'baixa') : 'alta';
+  var lentas = 0;
   var base = NIVEIS[nome];
   /* ratio acima do dpr da tela nao muda nada (a pagina usa min(dpr, ratio)): limita ao dpr real, senao a "resolucao dinamica" gira em falso e dispara resize inutil */
   try { var dpr = window.devicePixelRatio || 1; if (base.ratio > dpr) base = Object.assign({}, base, { ratio: Math.max(1, dpr) }); } catch(e){}
@@ -31,6 +35,7 @@
     ult = t;
     if(n >= 60){
       var ms = soma / n; Q.fps = Math.round(1000 / ms); soma = 0; n = 0;
+      if(touch && !manual && nome === 'media'){ lentas = ms > 42 ? lentas + 1 : Math.max(0, lentas - 1); if(lentas === 8) try { localStorage.setItem('isblade.qualidadeAuto', 'baixa'); } catch(e){} }
       var mudou = false;
       /* piso 0.75 (antes 0.55 deixava a imagem borrada sem ganho: o log mostrou 20-25 fps mesmo a 0.55, ou seja, gargalo e CPU, nao pixel); exige 2 janelas ruins seguidas */
       if(ms > 40 && Q.ratio > 0.75){ if(++ruim >= 2){ Q.ratio = Math.max(0.75, Math.round(Q.ratio * 0.8 * 100) / 100); ruim = 0; mudou = true; } boa = 0; }

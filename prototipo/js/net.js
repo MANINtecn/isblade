@@ -691,6 +691,7 @@ export const Net = (function(){
       var el = e.target.closest ? e.target.closest('[data-a]') : null; if(!el || el.disabled) return; var a = el.getAttribute('data-a'), v = el.getAttribute('data-v');
       if(a === 'aba'){ var it = ITENS.filter(function(i){ return i.k === v; })[0]; if(it && it.ativo){ aba = v; if(v === 'canal') carregaCanais(); if(v === 'rank') carregaRank(); if(v === 'cla') send({ t: 'cla', k: 'ver' }); } else ctx.sysMsg((it ? it.nome : 'Isso') + ': em breve'); }
       else if(a === 'fechar') alterna(false);
+      else if(a === 'dueldes'){ if(N.duelo) send({ t: 'dueldesiste' }); alterna(false); }
       else if(a === 'rankk'){ rankK = v; }
       else if(a === 'canal'){ preferirCanal(N.mapa, +v | 0); N.entrar(N.mapa, +v | 0); alterna(false); ctx.sysMsg('Entrando no canal ' + v + '...'); }
       else if(a === 'canalauto'){ preferirCanal(N.mapa, 0); N.entrar(N.mapa, 0); alterna(false); }
@@ -708,6 +709,7 @@ export const Net = (function(){
       renderMenu();
     });
   }
+  var TQ = !!(window.QUAL && QUAL.touch);      /* [mobile 25/12] textos e botoes sem tecla */
   function alterna(forca){
     menuAberto = forca === undefined ? !menuAberto : !!forca; if(!menuEl) return; menuEl.style.display = menuAberto ? 'block' : 'none'; menuEl._h = '';
     if(menuAberto){ try { document.exitPointerLock(); } catch(e){} renderMenu(); }
@@ -735,7 +737,7 @@ export const Net = (function(){
     else if(aba === 'duelo'){
       h += '<h4>DUELO</h4>'; if(pedDuelo && Date.now() < pedDuelo.ate) h += linhaPed('duelo', pedDuelo);
       if(N.mapa !== 'cidade') h += '<p>Duelo só na cidade.' + (N.mapa === 'pvp' ? ' Aqui a arena é livre: todos contra todos.' : '') + '</p>';
-      else if(N.duelo) h += '<p>Em duelo com <b>' + esc(N.duelo.nome) + '</b>. <kbd>H</kbd> desiste.</p>';
+      else if(N.duelo) h += '<p>Em duelo com <b>' + esc(N.duelo.nome) + '</b>. ' + (TQ ? '<button class="bt" data-a="dueldes">Desistir</button>' : '<kbd>H</kbd> desiste.') + '</p>';
       else { var L = perto(40); if(!L.length) h += '<p>Ninguém por perto (até 40 m).</p>'; L.forEach(function(o){ h += '<div class="r"><span class="n">' + esc(o.e.nome) + ' <small>' + esc(bonito(o.e.raca)) + ' · ' + Math.round(o.d) + ' m</small></span><button data-a="duelar" data-v="' + o.e.id + '"' + (o.d > 20 ? ' disabled title="Chegue a 20 m"' : '') + '>Desafiar</button></div>'; }); h += '<p>O duelo não mata: quem chega a 1 de vida perde. Vida cheia ao fim.</p>'; }
     } else if(aba === 'cla'){                                          /* [cla] */
       var CL = N.cla, cf = N.claCfg || { nv: 10, adena: 2000, max: 30 }; if(pedCla && Date.now() < pedCla.ate) h += linhaPed('cla', pedCla);
@@ -780,7 +782,7 @@ export const Net = (function(){
       h += '<p>No PvP livre, quem está no mesmo grupo não se machuca.</p>';
     } else {
       h += '<h4>RESUMO</h4><p>' + (N.mapa === 'pvp' ? 'Arena PvP' : 'Cidade') + ' · canal ' + N.canal + ' · ' + (remotos.size + 1) + ' online</p>' +
-        '<p><kbd>P</kbd> menu &nbsp; <kbd>J</kbd> duelo no mais próximo &nbsp; <kbd>U</kbd> aceita &nbsp; <kbd>N</kbd> recusa &nbsp; <kbd>H</kbd> desiste</p><p><b>Clique ou toque em um jogador</b> para selecioná-lo e abrir as ações (grupo, duelo, perfil). <kbd>Tab</kbd> seleciona o mais próximo.</p>';
+        (TQ ? '<p><b>Toque em um jogador</b> para selecioná-lo e abrir as ações (grupo, duelo, perfil).</p>' : '<p><kbd>P</kbd> menu &nbsp; <kbd>J</kbd> duelo no mais próximo &nbsp; <kbd>U</kbd> aceita &nbsp; <kbd>N</kbd> recusa &nbsp; <kbd>H</kbd> desiste</p><p><b>Clique ou toque em um jogador</b> para selecioná-lo e abrir as ações (grupo, duelo, perfil). <kbd>Tab</kbd> seleciona o mais próximo.</p>');
     }
     h += '</div>'; if(menuEl._h === h) return; menuEl._h = h; menuEl.innerHTML = h;           /* so redesenha se mudou: senao o clique perde o elemento entre apertar e soltar */
   }

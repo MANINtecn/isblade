@@ -4,13 +4,14 @@
    Cada passo: texto + condicao. Passos de nivel se completam sozinhos (personagem antigo nao precisa refazer). */
 (function(){
   var E = window.Expedicao = {}, op = null, el = null, passo = 0, conta = 0, t0 = 0, ini = null;
+  function TQ(pc, cel){ return window.QUAL && QUAL.touch ? cel : pc; }      /* [mobile 25/12] texto certo para cada aparelho */
   var PASSOS = [
-    { pg: 'cidade', txt: 'Ande pela cidade: <b>W A S D</b> (no celular, o joystick).', ok: function(s){ return ini && Math.hypot(s.px - ini[0], s.pz - ini[1]) > 6; } },
-    { pg: 'cidade', txt: 'Abra o <b>inventario</b>: tecla <b>I</b> ou o botao I.', ev: 'inv', n: 1 },
+    { pg: 'cidade', txt: '' + TQ('Ande pela cidade: <b>W A S D</b>.', 'Ande: arraste o dedo no <b>lado esquerdo</b> da tela. No direito, gira a camera.') + '', ok: function(s){ return ini && Math.hypot(s.px - ini[0], s.pz - ini[1]) > 6; } },
+    { pg: 'cidade', txt: 'Abra o <b>inventario</b>: ' + TQ('tecla <b>I</b> ou o botao I.', 'toque na <b>bolsa</b>, no menu do canto de cima.') + '', ev: 'inv', n: 1 },
     { pg: 'cidade', txt: 'Visite um <b>comerciante</b> (Galladucci ou Mammon): pocoes, soulshot e equipamento.', ok: function(){ return !!(window.Loja && Loja.aberta && Loja.aberta()); } },
     { pg: 'cidade', txt: 'Saia por qualquer <b style="color:#40ffa0">portão</b>: os monstros do campo em volta de Dion (níveis 1-20) ficam em volta da muralha.', ok: function(s){ return Math.hypot(s.px, s.pz) > 105 || !!mapaAt(); }, sempre: 1 },      /* [auditoria 13/11] o campo e a area 1-20; a Cruma virou 20-35 */
     { pg: 'arena', txt: 'Derrote <b>3 monstros</b>. Os mais fracos ficam perto da muralha.', ev: 'abate', n: 3 },
-    { pg: 'arena', txt: 'Use uma <b>skill</b>: <b>Q</b>, <b>E</b> ou <b>R</b>.', ev: 'skill', n: 1 },
+    { pg: 'arena', txt: '' + TQ('Use uma <b>skill</b>: <b>Q</b>, <b>E</b> ou <b>R</b>.', 'Use uma <b>skill</b>: os botoes em volta do ATACAR.') + '', ev: 'skill', n: 1 },
     { pg: 'arena', txt: 'Pegue seu primeiro <b>drop</b> (adena ou item).', ev: 'drop', n: 1 },
     { txt: 'Chegue ao <b>nivel 5</b>.', ok: function(s){ return (s.lvl | 0) >= 5; } },
     { txt: 'Chegue ao <b>nivel 15</b>. Mais longe da muralha = monstros mais fortes. Morrer fora da DG tira um pouco de XP (a partir do Nv 10).', ok: function(s){ return (s.lvl | 0) >= 15; } },
@@ -30,6 +31,7 @@
       'box-shadow:inset 0 0 0 1px #5a7ea6,0 0 14px rgba(0,0,0,.6);color:#e4edf8;font:12px system-ui,sans-serif;line-height:1.35}#expBox .hd{display:flex;align-items:center;gap:6px;margin-bottom:5px;color:#f5c451;font-weight:700;letter-spacing:.12em;font-size:10px}' +
       '#expBox .hd span{margin-left:auto;color:#7f8db0;letter-spacing:0}#expBox button{font:inherit;font-size:10px;color:#9fb0cc;background:none;border:0;cursor:pointer;padding:0;margin-top:5px;text-decoration:underline}' +
       '#expBox .bar{height:3px;background:#1d2a48;margin-top:6px}#expBox .bar i{display:block;height:3px;background:#f5c451}#expBox.ok{box-shadow:inset 0 0 0 1px #7dff9a,0 0 14px rgba(125,255,154,.35)}';
+    st.textContent += 'body.is-touch #expBox{left:8px!important;right:auto!important;top:134px!important;width:186px!important;box-sizing:border-box;padding:5px 8px!important;font-size:10.5px!important;pointer-events:none!important;opacity:.92}body.is-touch #expBox .hd{font-size:10px!important;white-space:nowrap}body.is-touch #expBox button{pointer-events:auto;padding:6px 8px 6px 0!important;margin:0!important}';
     document.head.appendChild(st);
     el = document.createElement('div'); el.id = 'expBox'; document.body.appendChild(el);
     el.addEventListener('click', function(e){
@@ -42,7 +44,7 @@
     if(!el) return; var P = PASSOS[passo]; if(!P){ el.style.display = 'none'; return; }
     var outra = P.pg && P.pg !== pagDe(P) && !P.sempre;
     el.style.display = 'block';
-    el.innerHTML = '<div class="hd">EXPEDICAO DE ENTRADA<span>' + (passo + 1) + '/' + PASSOS.length + '</span></div><div>' + P.txt + (P.n > 1 ? ' <span style="color:#9fb0cc">(' + conta + '/' + P.n + ')</span>' : '') + '</div>' +
+    el.innerHTML = '<div class="hd">' + TQ('EXPEDICAO DE ENTRADA', 'EXPEDICAO') + '<span>' + (passo + 1) + '/' + PASSOS.length + '</span></div><div>' + P.txt + (P.n > 1 ? ' <span style="color:#9fb0cc">(' + conta + '/' + P.n + ')</span>' : '') + '</div>' +
       (outra ? '<div style="color:#7f8db0;margin-top:4px">' + (P.pg === 'arena' ? 'Entre na Torre de Cruma pelo portal verde da cidade.' : 'Volte para a cidade (B).') + '</div>' : '') +
       '<div class="bar"><i style="width:' + Math.round(passo / PASSOS.length * 100) + '%"></i></div><button type="button" data-p="1">Pular expedicao</button>';
   }

@@ -6,7 +6,7 @@
 (function(){
   if(window.__giro) return; window.__giro = 1;
   var touch = false;
-  try { touch = window.matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window && navigator.maxTouchPoints > 1); } catch(e){}
+  try { touch = window.matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window && navigator.maxTouchPoints > 1 && !window.matchMedia('(any-pointer: fine)').matches); } catch(e){}
   if(!touch) return;
   var de = document.documentElement, ult = 0;
   function trava(){ try { var p = screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape'); if(p && p.catch) p.catch(function(){}); } catch(e){} }
@@ -23,8 +23,8 @@
   var podeTravar = !ios && !!(de.requestFullscreen || de.webkitRequestFullscreen) && !!(screen.orientation && screen.orientation.lock);
   window.__giroTexto = function(){
     return podeTravar
-      ? '<b style="display:block;width:64px;height:64px;margin:0 auto 6px;background:#3b82f6;transform:rotate(45deg);box-shadow:0 0 30px rgba(59,130,246,.8)"></b>Toque para jogar<small>A tela deita sozinha e abre em tela cheia.</small>'
-      : '<i>📱</i>Gire o celular<small>O jogo é jogado com o celular deitado (horizontal).</small>';
+      ? '<img src="icons/capa.jpg" alt="L2 Ikarus" class="gCapa"><span class="gBt">Toque para jogar</span><small>A tela deita sozinha e abre em tela cheia.</small>'
+      : '<img src="icons/capa.jpg" alt="L2 Ikarus" class="gCapa"><span class="gFone"></span><strong>Gire o celular</strong><small>O jogo é jogado com o celular deitado. Se a tela não girar, desligue o bloqueio de rotação.</small>';
   };
   trava();
   ['pointerdown', 'touchend'].forEach(function(ev){ document.addEventListener(ev, telaCheia, { capture: true, passive: true }); });
@@ -35,7 +35,7 @@
   function aviso(){
     if(document.getElementById('mbgira') || document.getElementById('giroAviso')) return;
     var st = document.createElement('style');
-    st.textContent = '#giroAviso{position:fixed;inset:0;z-index:2147483000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#03050c;color:#9fc4ff;font:600 18px system-ui,sans-serif;text-align:center;padding:24px}#giroAviso i{font-size:64px;font-style:normal;animation:giroA 2s ease-in-out infinite}#giroAviso small{font-weight:400;font-size:13px;color:#7f93b4}@keyframes giroA{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}@media (orientation:portrait){#giroAviso{display:flex}}';
+    st.textContent = '#giroAviso{position:fixed;inset:0;z-index:2147483000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;background:#000;color:#f6e7c4;font:600 18px system-ui,sans-serif;text-align:center;padding:24px}#giroAviso .gCapa{display:block;width:150vw;max-width:none;height:auto;margin:0 -25vw 26px;-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent);mask-image:radial-gradient(closest-side,#000 72%,transparent)}#giroAviso .gBt{display:block;padding:15px 34px;border:1px solid #cdaa6e;border-radius:3px;background:linear-gradient(#8e1a24,#4c0a11);color:#f6e7c4;font:700 19px Cinzel,Georgia,serif;letter-spacing:.04em;box-shadow:0 0 22px rgba(190,40,50,.45),inset 0 1px 0 rgba(255,220,170,.25)}#giroAviso strong{color:#f6e7c4;font:700 21px Cinzel,Georgia,serif}#giroAviso .gFone{display:block;width:34px;height:60px;border:2px solid #cdaa6e;border-radius:7px;animation:gFone 2.4s ease-in-out infinite}@keyframes gFone{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}@media (prefers-reduced-motion:reduce){#giroAviso .gFone{animation:none;transform:rotate(-90deg)}}#giroAviso small{font-weight:400;font-size:13px;color:#b9ad97;max-width:290px;line-height:1.45}@media (orientation:portrait){#giroAviso{display:flex}}';
     document.head.appendChild(st);
     var g = document.createElement('div'); g.id = 'giroAviso'; g.innerHTML = window.__giroTexto(); document.body.appendChild(g);
   }

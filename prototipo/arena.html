@@ -457,8 +457,8 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
   <script src="js/pwa.js" defer></script>
   <!-- <<< CLAUDE [pwa] -->
 <script src="js/conta.js?v=5"></script><script>Conta.fluxo();</script>
-<script src="js/mobile.js?v=44"></script>
-<script src="js/qualidade.js?v=3"></script>
+<script src="js/mobile.js?v=49"></script>
+<script src="js/qualidade.js?v=4"></script>
 <script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=7"></script><script src="js/dano_tela.js?v=10"></script><script src="js/ss_l2.js?v=3"></script>
 <script src="js/mago_fx.js?v=4"></script>
 <script src="js/mago_fx2.js?v=1"></script>
@@ -474,16 +474,16 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/l2_cache.js?v=1"></script>
 <script src="js/remote_vis.js?v=6"></script>
 <script src="js/perf_log.js?v=5"></script>
-<script src="js/mira_toque.js?v=1"></script>
+<script src="js/mira_toque.js?v=2"></script>
 <script src="js/borda_alvo.js?v=1"></script>
-<script src="js/chat.js?v=4"></script>
+<script src="js/chat.js?v=5"></script>
 <script src="js/musica.js?v=2"></script>
 <script src="js/alvo_l2.js?v=30"></script>
 <script src="js/loja.js?v=10"></script>
 <script src="js/arma_grau.js?v=53"></script><script src="js/armadura_l2.js?v=2"></script>
-<script src="js/expedicao.js?v=5"></script>
+<script src="js/expedicao.js?v=7"></script>
 <script src="js/modo_camera.js?v=1"></script>
-<script src="js/inventario_ui.js?v=44"></script>
+<script src="js/inventario_ui.js?v=45"></script>
 <script src="js/skills_ui.js?v=42"></script>
 <script src="js/brilho_encanto.js?v=2"></script>
 <script src="js/sons_l2.js?v=2"></script>
@@ -717,7 +717,7 @@ import * as THREE from './lib/vendor.js';
 window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [assets-web] troca a origem pela entrega (meshopt + WebP/KTX2); regras em REGRAS_ASSETS_WEB.md */
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 import { Guardiao } from './js/guardiao.js?v=54';
-import { Net } from './js/net.js?v=95';
+import { Net } from './js/net.js?v=96';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -736,7 +736,7 @@ function ckSet(k,v){try{localStorage.setItem(ck(k),v);}catch(_){}}
 import { Torre } from './js/torre.js?v=10';
 var TORRE_MODE=/[?&]mapa=torre/.test(location.search);var MAPA_ABERTO=(location.search.match(/[?&]mapa=(fortress|blazing_swamp|curuma|dion)/)||[])[1]||null;/* [mapas-abertos] */var TORRE_DG=!/[?&]dg=classica/.test(location.search);/* DG da torre: portal -> dificuldade -> torre (?dg=classica volta as salas antigas) */window.Torre=Torre;/* >>> CLAUDE [torre] mapa da torre do Baium (3 andares); ?mapa=torre&cenario=0 */
 /* <<< CLAUDE [guardiao] */
-import { MuHud } from './js/mu_hud.js?v=61';
+import { MuHud } from './js/mu_hud.js?v=63';
 
 window.THREE = THREE;
 
@@ -4767,7 +4767,8 @@ function applyMode(){
 
   else{
 
-    cam.dist=15;cam.pitch=.62;
+    if(MOUSE.touch&&NAV.mode==='dn'){cam.dist=NAV.tpDist;cam.pitch=clamp(cam.pitch,.05,1.25);}/* [mobile 25/12] mesmo angulo baixo do computador: ve o caminho e os mobs, nao so o chao */
+    else{cam.dist=15;cam.pitch=.62;}
 
     if(document.pointerLockElement)document.exitPointerLock();
 
@@ -4890,9 +4891,10 @@ var ORBIT=/[?&]orbit=1/.test(location.search);/* teste visual: camera orbita o p
 function getMobileSoftLockAngle(){/* [toque] mira assistida (js/mira_toque.js): chefe, mobs e, no PvP, jogadores fora do seu grupo */
   var c=[],i;
   if(BOSS_ON&&!S.dead)c.push({x:S.ex,z:S.ez});
-  for(i=0;i<MOBS.length;i++){var m=MOBS[i];if(m&&!m.dead)c.push({x:m.x,z:m.z});}
+  for(i=0;i<MOBS.length;i++){var m=MOBS[i];if(m&&!m.dead)c.push({x:m.x,z:m.z,m:m});}
   try{if(Net.on&&Net.status().mapa==='pvp'){var gm=(Net.grupo&&Net.grupo.m)||[];Net.alvos().forEach(function(o){if(!o.morto&&!gm.some(function(g){return g.id===o.id;}))c.push({x:o.x,z:o.z});});}}catch(_){}
-  return MiraToque.angulo(S,moveVec(),c);
+  try{MiraToque.alcance=Math.max(14,alcanceBasico(.5));}catch(_){}/* [mobile 25/12] mago e arqueiro batem alem de 14 m: a mira assistida vai ate onde o golpe chega */
+  return MiraToque.angulo(S,moveVec(),c,S.alvoM);
 }
 
 function aimAngle(){
@@ -8228,7 +8230,7 @@ gc.addEventListener('pointerdown',function(e){
 
   }
 
-  if(clickDrag===null)clickDrag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,atk:false,t0:performance.now()};
+  if(clickDrag===null)clickDrag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,atk:false,toque:e.pointerType==='touch',t0:performance.now()};
 
 });
 
@@ -8262,7 +8264,7 @@ gc.addEventListener('pointermove',function(e){
 
     if(clickDrag.moved&&!clickDrag.atk&&e.pointerType!=='mouse'){
 
-      cam.yaw-=cdx*.006;cam.pitch=clamp(cam.pitch+cdy*.005,.2,1.3);
+      cam.yaw-=cdx*.006;cam.pitch=clamp(cam.pitch+cdy*.005,.05,1.3);
 
       clickDrag.x=e.clientX;clickDrag.y=e.clientY;
 
@@ -8302,7 +8304,8 @@ function pointerEnd(e){
 
   else if(clickDrag&&e.pointerId===clickDrag.id){
 
-    var wasMoved=clickDrag.moved,wasAtk=clickDrag.atk;clickDrag=null;
+    var wasMoved=clickDrag.moved,wasAtk=clickDrag.atk,wasToque=clickDrag.toque;clickDrag=null;
+    if(wasToque){if(!wasMoved&&e.type==='pointerup'&&typeof mobNoClique==='function'){var _mt=mobNoClique(e.clientX,e.clientY);if(_mt){poeAlvo(_mt);try{SFX.play('ui');}catch(_){}}}return;}/* [mobile 25/12] toque curto escolhe o mob; nao anda mais sozinho (o analogico anda) */
 
     if(!wasMoved&&!wasAtk&&e.type==='pointerup')clickToMove(e.clientX,e.clientY);
 
@@ -8322,7 +8325,7 @@ gc.addEventListener('wheel',function(e){e.preventDefault();if(NAV.mode==='dn'&&!
 /* >>> CLAUDE [zoom-toque] celular: camera mais afastada por padrao (campo de visao maior) e pinca com 2 dedos no lado direito para aproximar/afastar */
 (function(){
   var lim=[6,24];
-  if(window.QUAL&&QUAL.touch){NAV.tpDist=12;cam.dist=12;}
+  if(window.QUAL&&QUAL.touch){setTouch(true);NAV.tpDist=DG.on?10:13;cam.dist=NAV.tpDist;}/* Baium: camera mais afastada, ele e enorme */
   var P={},d0=0;
   function dd(){var k=Object.keys(P);if(k.length<2)return 0;var a=P[k[0]],b=P[k[1]];return Math.hypot(a[0]-b[0],a[1]-b[1]);}
   gc.addEventListener('pointerdown',function(e){if(e.pointerType!=='touch'||e.clientX<innerWidth*.4)return;P[e.pointerId]=[e.clientX,e.clientY];if(Object.keys(P).length===2){d0=dd();clickDrag=null;}});
@@ -8367,11 +8370,11 @@ function drawTrail(list,alpha,ok){
 
 function drawJoy(){
 
-  if(!joy)return;
+  if(!joy){if(MOUSE.touch&&!S.pdead){var _jx=84,_jy=innerHeight-76;gx.strokeStyle='rgba(205,170,110,.35)';gx.lineWidth=2;gx.beginPath();gx.arc(_jx,_jy,46,0,7);gx.stroke();gx.fillStyle='rgba(205,170,110,.22)';gx.beginPath();gx.arc(_jx,_jy,19,0,7);gx.fill();}return;}/* [mobile 25/12] mostra onde fica o analogico */
 
-  gx.strokeStyle='rgba(90,169,255,.5)';gx.lineWidth=3;gx.beginPath();gx.arc(joy.ox,joy.oy,60,0,7);gx.stroke();
+  gx.strokeStyle='rgba(205,170,110,.6)';gx.lineWidth=3;gx.beginPath();gx.arc(joy.ox,joy.oy,60,0,7);gx.stroke();
 
-  gx.fillStyle='rgba(90,169,255,.4)';gx.beginPath();gx.arc(joy.x,joy.y,24,0,7);gx.fill();
+  gx.fillStyle='rgba(205,170,110,.45)';gx.beginPath();gx.arc(joy.x,joy.y,24,0,7);gx.fill();
 
 }
 
@@ -8502,7 +8505,13 @@ function getBasicCombo(){
 
 }
 
+/* [mobile 25/12/2026] botao ATACAR do celular = o mesmo ataque padrao do botao esquerdo do mouse (antes mandava as teclas 3/4/6, que viraram atalhos de skill). Segurar repete. */
+function basicoSeq(){var now=performance.now()/1000,d=(now-S.lastT>WINDOW||S.node===root)?0:S.node.depth,q=getBasicCombo();return q[d%q.length];}
+window.__atkToque=function(on){S.atkToque=!!on;if(on){setTouch(true);if(!S.guard)req('stroke',basicoSeq());}};
+window.addEventListener('blur',function(){S.atkToque=false;});
 function basicTick(){
+  if(S.atkToque){if(!(S.anim||S.pdead||S.stun>0||S.rollT>=0||S.guard))perform(basicoSeq(),.5);return;}
+  if(clickDrag&&clickDrag.toque)return;/* no toque, arrastar o lado direito so gira a camera */
 
   if(!clickDrag||clickDrag.moved)return;
 

@@ -355,6 +355,7 @@ export const L2Hud = {
     var self = this;
     window.addEventListener('keydown', function(e) {
       if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (window.__soUsar) return;      /* [mobile 25/12] botao FALAR/ENTRAR do celular: a tecla E so conversa, nao dispara a skill do atalho E */
       var k = e.key;
       var kLow = k.toLowerCase();
 
@@ -667,8 +668,9 @@ export const L2Drag = {
     function applyPos(x, y, save) {
       var winW = window.innerWidth || 1024;
       var winH = window.innerHeight || 768;
-      var w = el.offsetWidth || width;
-      var h = el.offsetHeight || height;
+      var esc = el._escala || 1;      /* [mobile 25/12] js/mobile.js encolhe a janela que nao cabe na tela do celular */
+      var w = (el.offsetWidth || width) * esc;
+      var h = (el.offsetHeight || height) * esc;
 
       var minX = 0;
       var maxX = Math.max(0, winW - w);
@@ -682,7 +684,7 @@ export const L2Drag = {
       el.style.setProperty('top', cy + 'px', 'important');
       el.style.setProperty('right', 'auto', 'important');
       el.style.setProperty('bottom', 'auto', 'important');
-      el.style.setProperty('transform', 'none', 'important');
+      el.style.setProperty('transform', esc < 1 ? 'scale(' + esc + ')' : 'none', 'important');
 
       if (save) {
         try {

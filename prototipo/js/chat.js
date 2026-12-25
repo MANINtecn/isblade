@@ -50,5 +50,5 @@
   C.init = function(o){ cfg = o || {}; if(document.body) monta(); else document.addEventListener('DOMContentLoaded', monta); };
   C.recebe = function(m){ if(m.c === 's'){ C.sistema(m.m || ''); return; } var c = m.c === 'g' ? 'g' : (m.c === 'c' ? 'c' : ''); poe((c === 'g' ? '(Grupo) ' : (c === 'c' ? '(Clã) ' : '')) + '<b>' + esc(m.n || '?') + '</b>: ' + esc(m.m || ''), COR[c], c); };
   C.sistema = function(t){ poe(esc(t), COR.s, 's'); };
-  C.abrir = abre;
+  C.abrir = abre; C.fecha = fecha;
 })();

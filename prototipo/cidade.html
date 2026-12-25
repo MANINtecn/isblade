@@ -774,8 +774,8 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
   <script src="js/pwa.js" defer></script>
   <!-- <<< CLAUDE [pwa] -->
 <script src="js/conta.js?v=5"></script><script>Conta.fluxo();</script>
-<script src="js/mobile.js?v=44"></script>
-<script src="js/qualidade.js?v=3"></script>
+<script src="js/mobile.js?v=49"></script>
+<script src="js/qualidade.js?v=4"></script>
 <script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=7"></script><script src="js/dano_tela.js?v=10"></script><script src="js/ss_l2.js?v=3"></script>
 <script src="js/aura_chefe.js?v=2"></script>
 <script src="js/mago_fx.js?v=4"></script>
@@ -792,16 +792,16 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/remote_vis.js?v=6"></script>
 <script src="js/diag_off.js?v=1"></script>
 <script src="js/perf_log.js?v=5"></script>
-<script src="js/mira_toque.js?v=1"></script>
+<script src="js/mira_toque.js?v=2"></script>
 <script src="js/borda_alvo.js?v=1"></script>
-<script src="js/chat.js?v=4"></script>
+<script src="js/chat.js?v=5"></script>
 <script src="js/musica.js?v=2"></script>
 <script src="js/alvo_l2.js?v=30"></script>
 <script src="js/loja.js?v=10"></script>
 <script src="js/arma_grau.js?v=53"></script><script src="js/armadura_l2.js?v=2"></script>
-<script src="js/expedicao.js?v=6"></script>
+<script src="js/expedicao.js?v=7"></script>
 <script src="js/modo_camera.js?v=1"></script>
-<script src="js/inventario_ui.js?v=44"></script>
+<script src="js/inventario_ui.js?v=45"></script>
 <script src="js/skills_ui.js?v=42"></script>
 <script src="js/moradores.js?v=2"></script>
 <script src="js/cor_viva.js?v=1"></script>
@@ -819,7 +819,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/mapa_l2.js?v=11"></script>
 <script src="js/siege_ui.js?v=2"></script>
 <script src="js/cla_ui.js?v=1"></script>
-<script src="js/l2_npcs.js?v=19"></script>
+<script src="js/l2_npcs.js?v=21"></script>
 <script src="js/dion_npcs.js?v=12"></script>
 <script src="js/marca_alvo.js?v=1"></script>
 <script src="js/levelup_l2.js?v=3"></script>
@@ -1293,7 +1293,7 @@ window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 
 import { Guardiao } from './js/guardiao.js?v=54';
-import { Net } from './js/net.js?v=95';
+import { Net } from './js/net.js?v=96';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -1312,7 +1312,7 @@ function ckSet(k,v){try{localStorage.setItem(ck(k),v);}catch(_){}}
 
 /* <<< CLAUDE [guardiao] */
 
-import { MuHud } from './js/mu_hud.js?v=61';
+import { MuHud } from './js/mu_hud.js?v=63';
 
 
 
@@ -2393,6 +2393,7 @@ function reduzTex(t,mx){
   try{var k=mx/Math.max(w,h),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);
     t.image=c;t.needsUpdate=true;if(im.close)try{im.close();}catch(_){}}catch(_){}
 }
+window.__reduzTex=reduzTex;
 function aplicaQualidade(){
   if(QUAL.nivel==='alta')return;
   scene.traverse(function(o){
@@ -10165,7 +10166,8 @@ function applyMode(){
 
 
 
-    cam.dist=15;cam.pitch=.62;
+    if(MOUSE.touch&&NAV.mode==='dn'){cam.dist=NAV.tpDist;cam.pitch=clamp(cam.pitch,.05,1.25);}/* [mobile 25/12] mesmo angulo baixo do computador: ve o caminho e os mobs, nao so o chao */
+    else{cam.dist=15;cam.pitch=.62;}
 
 
 
@@ -10402,9 +10404,10 @@ var ORBIT=/[?&]orbit=1/.test(location.search);/* teste visual: camera orbita o p
 function getMobileSoftLockAngle(){/* [toque] mira assistida (js/mira_toque.js): espantalho, mobs e o adversario do duelo */
   var c=[],i;
   if(typeof dummyGroup!=='undefined'&&dummyGroup)c.push({x:dummyGroup.position.x,z:dummyGroup.position.z});
-  for(i=0;i<MOBS.length;i++){var m=MOBS[i];if(m&&!m.dead)c.push({x:m.x,z:m.z});}
+  for(i=0;i<MOBS.length;i++){var m=MOBS[i];if(m&&!m.dead)c.push({x:m.x,z:m.z,m:m});}
   try{if(Net.on&&Net.duelo){Net.alvos().forEach(function(o){if(!o.morto&&o.nome===Net.duelo.nome)c.push({x:o.x,z:o.z});});}}catch(_){}
-  return MiraToque.angulo(S,moveVec(),c);
+  try{MiraToque.alcance=Math.max(14,alcanceBasico(.5));}catch(_){}/* [mobile 25/12] mago e arqueiro batem alem de 14 m: a mira assistida vai ate onde o golpe chega */
+  return MiraToque.angulo(S,moveVec(),c,S.alvoM);
 }
 
 function aimAngle(){
@@ -15464,7 +15467,7 @@ gc.addEventListener('pointerdown',function(e){
 
 
 
-  if(clickDrag===null)clickDrag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,atk:false,t0:performance.now()};
+  if(clickDrag===null)clickDrag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,atk:false,toque:e.pointerType==='touch',t0:performance.now()};
 
 
 
@@ -15532,7 +15535,7 @@ gc.addEventListener('pointermove',function(e){
 
 
 
-      cam.yaw-=cdx*.006;cam.pitch=clamp(cam.pitch+cdy*.005,.2,1.3);
+      cam.yaw-=cdx*.006;cam.pitch=clamp(cam.pitch+cdy*.005,.05,1.3);
 
 
 
@@ -15612,7 +15615,8 @@ function pointerEnd(e){
 
 
 
-    var wasMoved=clickDrag.moved,wasAtk=clickDrag.atk;clickDrag=null;
+    var wasMoved=clickDrag.moved,wasAtk=clickDrag.atk,wasToque=clickDrag.toque;clickDrag=null;
+    if(wasToque){if(!wasMoved&&e.type==='pointerup'){var _mt=mobNoClique(e.clientX,e.clientY);if(_mt){poeAlvo(_mt);try{SFX.play('ui');}catch(_){}}}return;}/* [mobile 25/12] toque curto escolhe o mob; nao anda mais sozinho (o analogico anda) */
 
 
 
@@ -15648,7 +15652,7 @@ gc.addEventListener('wheel',function(e){e.preventDefault();if(NAV.mode==='dn'&&!
 /* >>> CLAUDE [zoom-toque] celular: camera mais afastada por padrao (campo de visao maior) e pinca com 2 dedos no lado direito para aproximar/afastar */
 (function(){
   var lim=[6,24];
-  if(window.QUAL&&QUAL.touch){NAV.tpDist=12;cam.dist=12;}
+  if(window.QUAL&&QUAL.touch){setTouch(true);NAV.tpDist=10;cam.dist=10;}
   var P={},d0=0;
   function dd(){var k=Object.keys(P);if(k.length<2)return 0;var a=P[k[0]],b=P[k[1]];return Math.hypot(a[0]-b[0],a[1]-b[1]);}
   gc.addEventListener('pointerdown',function(e){if(e.pointerType!=='touch'||e.clientX<innerWidth*.4)return;P[e.pointerId]=[e.clientX,e.clientY];if(Object.keys(P).length===2){d0=dd();clickDrag=null;}});
@@ -15736,15 +15740,15 @@ function drawJoy(){
 
 
 
-  if(!joy)return;
+  if(!joy){if(MOUSE.touch&&!S.pdead){var _jx=84,_jy=innerHeight-76;gx.strokeStyle='rgba(205,170,110,.35)';gx.lineWidth=2;gx.beginPath();gx.arc(_jx,_jy,46,0,7);gx.stroke();gx.fillStyle='rgba(205,170,110,.22)';gx.beginPath();gx.arc(_jx,_jy,19,0,7);gx.fill();}return;}/* [mobile 25/12] mostra onde fica o analogico */
 
 
 
-  gx.strokeStyle='rgba(90,169,255,.5)';gx.lineWidth=3;gx.beginPath();gx.arc(joy.ox,joy.oy,60,0,7);gx.stroke();
+  gx.strokeStyle='rgba(205,170,110,.6)';gx.lineWidth=3;gx.beginPath();gx.arc(joy.ox,joy.oy,60,0,7);gx.stroke();
 
 
 
-  gx.fillStyle='rgba(90,169,255,.4)';gx.beginPath();gx.arc(joy.x,joy.y,24,0,7);gx.fill();
+  gx.fillStyle='rgba(205,170,110,.45)';gx.beginPath();gx.arc(joy.x,joy.y,24,0,7);gx.fill();
 
 
 
@@ -15988,7 +15992,21 @@ function getBasicCombo(){
 
 
 
+/* [mobile 25/12/2026] botao ATACAR do celular = o mesmo ataque padrao do botao esquerdo do mouse (antes mandava as teclas 3/4/6, que viraram atalhos de skill). Segurar repete. */
+/* [mobile 25/12/2026] celular: pecas do mapa que ficariam com poucos pixels na tela (pequenas e longe) ou alem de 220 m nao sao desenhadas. Usa layers (camada 1) para nao brigar com o visible do MapaVivo. */
+var _corte={n:-1,L:[]};
+function corteMapa(){
+  var r=scene.getObjectByName('MAPA_dion'),n=0,i;if(!r)return;
+  if((window.__fc%150)===0||_corte.r!==r){r.traverse(function(o){if(o.isMesh)n++;});if(n!==_corte.n||_corte.r!==r){_corte.n=n;_corte.r=r;_corte.L=[];r.updateMatrixWorld(true);r.traverse(function(o){if(!o.isMesh||!o.geometry)return;var g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();var s=g.boundingSphere.clone().applyMatrix4(o.matrixWorld);_corte.L.push({o:o,x:s.center.x,y:s.center.y,z:s.center.z,r:s.radius,v:true});});}}
+  var c=camera.position,L=_corte.L;
+  for(i=0;i<L.length;i++){var e=L[i],d=Math.hypot(e.x-c.x,e.y-c.y,e.z-c.z)-e.r,f=e.v?1:.93,v=d<220*f&&(d<30||e.r>d*.03/f);if(v!==e.v){e.v=v;if(v)e.o.layers.enable(0);else{e.o.layers.disable(0);}}}
+}
+function basicoSeq(){var now=performance.now()/1000,d=(now-S.lastT>WINDOW||S.node===root)?0:S.node.depth,q=getBasicCombo();return q[d%q.length];}
+window.__atkToque=function(on){S.atkToque=!!on;if(on){setTouch(true);if(!S.guard)req('stroke',basicoSeq());}};
+window.addEventListener('blur',function(){S.atkToque=false;});
 function basicTick(){
+  if(S.atkToque){if(!(S.anim||S.pdead||S.stun>0||S.rollT>=0||S.guard))perform(basicoSeq(),.5);return;}
+  if(clickDrag&&clickDrag.toque)return;/* no toque, arrastar o lado direito so gira a camera */
 
 
 
@@ -17309,6 +17327,7 @@ function frameBody(nowMs){
 
 
   window.__fc=(window.__fc||0)+1;
+  if((QUAL.touch||QUAL.nivel==='baixa')&&(window.__fc%15===0))corteMapa();/* [mobile 25/12] */
   if(QUAL.cull&&(window.__fc%20===0)){var _cx=S.px,_cz=S.pz;villageGroup.children.forEach(function(o){var dx=o.position.x-_cx,dz=o.position.z-_cz,d2=dx*dx+dz*dz;o.visible=d2<(QUAL.nivel==='baixa'?(o.userData.arv?3025:14400):(o.userData.arv?8100:36100));});}/* [qualidade] some o que esta longe (arvores 90 m, predios 190 m) */
 
 

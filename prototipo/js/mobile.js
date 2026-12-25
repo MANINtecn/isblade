@@ -1,40 +1,40 @@
 /* Celular (toque): tela "gire o celular", botoes na tela e tela cheia. So age em aparelho de toque (pointer: coarse). Pensado para aparelhos basicos (ex.: Redmi C13, ~800x360 px).
-   - Botao principal DINAMICO: ATACAR; perto de portal, bau ou porta vira ENTRAR / ABRIR (manda a tecla E). O aviso "Pressione [E]" some no toque.
-   - Layout em LEQUE no canto inferior direito: ATACAR encostado nas bordas (acima da estamina) e as 6 skills em meia-lua ao redor; pular / esquiva / bloqueio em coluna na borda.
-   - EDITAR BOTOES: o lapis (canto superior direito) liga o modo de edicao: arraste cada botao para onde quiser, "Salvar" grava no aparelho (isblade.mb_layout), "Padrao" restaura.
-   - A barra de skills e os botoes I C S Q O do HUD ficam escondidos (repetiam os botoes); a engrenagem abre os de sistema. O minimapa fica recolhido e abre no botao do mapa.
-   Os botoes mandam as MESMAS teclas do teclado (Espaco, Shift, C, E, 3/4/6); skills por MuHudRef.triggerSlot. O analogico de mover e arrastar o lado esquerdo da tela. Sem custo por quadro: as posicoes sao aplicadas uma vez. */
+   - Botao principal DINAMICO: ATACAR (segurar repete; e o ataque padrao, window.__atkToque da pagina); perto de portal, NPC, bau ou porta vira FALAR / ENTRAR / ABRIR (tecla E). O aviso "Pressione [E]" some no toque.
+   - [25/12/2026] Leque no canto inferior direito: ATACAR no canto, esquiva e 3 skills no 1o arco, pulo e 3 skills no 2o. O botao 1/2 troca a pagina dos atalhos: skills 1-6 e 7-12 (a barra do computador some no toque).
+   - EDITAR BOTOES: o lapis liga o modo de edicao: arraste cada botao, "Salvar" grava no aparelho (isblade.mb_layout2), "Padrao" restaura.
+   - Menu nativo do L2 e radar no canto superior direito (tocar no radar abre o mapa). O bloqueio saiu: a tecla C virou a janela de Acoes e o computador tambem nao bloqueia mais.
+   Pulo e esquiva mandam as MESMAS teclas do teclado; skills por L2Hud.triggerSlot. O analogico de mover e arrastar o lado esquerdo da tela. Sem custo por quadro. */
 (function(){
   var touch = false;
-  try { touch = window.matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window && navigator.maxTouchPoints > 1); } catch(e){}
+  try { touch = window.matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window && navigator.maxTouchPoints > 1 && !window.matchMedia('(any-pointer: fine)').matches); } catch(e){}
   if(!touch) return;
   var pagina = /arena/i.test(location.pathname) ? 'arena' : (/cidade/i.test(location.pathname) ? 'cidade' : 'outra');
-  var LAY = 'isblade.mb_layout', editando = false;
+  var LAY = 'isblade.mb_layout2', pag = 0, editando = false;
   var CSS =
     'body.is-touch #lockhint,body.is-touch #portal-prompt{opacity:0!important;pointer-events:none!important}' +   /* o botao principal mostra a acao; o aviso fica no DOM so para o jogo dizer quando ha o que usar */
-    '#mbgira{position:fixed;inset:0;z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#030611;color:#9fd6ff;font:600 18px system-ui,sans-serif;text-align:center;padding:24px}' +
-    '#mbgira i{font-size:64px;font-style:normal;display:block;animation:mbgira 2s ease-in-out infinite}@keyframes mbgira{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}' +
-    '#mbgira small{color:#9fb0d0;font-weight:400;font-size:14px;max-width:280px}' +
+    '#mbgira{position:fixed;inset:0;z-index:2147483000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;background:#000;color:#f6e7c4;font:600 18px system-ui,sans-serif;text-align:center;padding:24px}' +
+    '#mbgira .gCapa{display:block;width:150vw;max-width:none;height:auto;margin:0 -25vw 26px;-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent);mask-image:radial-gradient(closest-side,#000 72%,transparent)}#mbgira .gBt{display:block;padding:15px 34px;border:1px solid #cdaa6e;border-radius:3px;background:linear-gradient(#8e1a24,#4c0a11);color:#f6e7c4;font:700 19px Cinzel,Georgia,serif;letter-spacing:.04em;box-shadow:0 0 22px rgba(190,40,50,.45),inset 0 1px 0 rgba(255,220,170,.25)}#mbgira strong{color:#f6e7c4;font:700 21px Cinzel,Georgia,serif}#mbgira .gFone{display:block;width:34px;height:60px;border:2px solid #cdaa6e;border-radius:7px;animation:gFone 2.4s ease-in-out infinite}@keyframes gFone{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}@media (prefers-reduced-motion:reduce){#mbgira .gFone{animation:none;transform:rotate(-90deg)}}' +
+    '#mbgira small{color:#b9ad97;font-weight:400;font-size:13px;max-width:290px;line-height:1.45}' +
     '@media (orientation:portrait){#mbgira{display:flex}}' +
     'html,body{overscroll-behavior:none}' +
     '#mb{position:fixed;inset:0;z-index:60;display:none;pointer-events:none;user-select:none;-webkit-user-select:none;touch-action:none}' +
     'body.is-touch #mb{display:block}' +
-    '#mb .b{position:absolute;pointer-events:auto;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid rgba(120,196,255,.5);background:rgba(7,12,24,.42);color:#e8f3ff;font:700 11px system-ui,sans-serif;text-align:center;line-height:1.1;touch-action:none;-webkit-tap-highlight-color:transparent;overflow:hidden;opacity:.74}' +
-    '#mb .b:active,#mb .b.on{background:rgba(92,200,255,.35);transform:scale(.93);opacity:1}' +
+    '#mb .b{position:absolute;pointer-events:auto;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid rgba(205,170,110,.6);background:rgba(14,8,8,.5);color:#f4e9d2;font:700 11px system-ui,sans-serif;text-align:center;line-height:1.1;touch-action:none;-webkit-tap-highlight-color:transparent;overflow:hidden;opacity:.86;box-sizing:border-box}' +
+    '#mb .b:active,#mb .b.on{background:rgba(190,40,50,.5);transform:scale(.93);opacity:1}' +
     '#mb .atk{font-size:13px;border-color:rgba(255,52,40,.95);color:#ffb7ad;background:rgba(70,6,4,.5);opacity:.92;letter-spacing:.04em}' +
     '#mb .atk.usar{border-color:rgba(120,230,170,.9);color:#c8ffe2;background:rgba(10,40,30,.55);animation:mbpulsa 1.2s ease-in-out infinite}@keyframes mbpulsa{0%,100%{box-shadow:0 0 0 0 rgba(120,230,170,.5)}50%{box-shadow:0 0 0 9px rgba(120,230,170,0)}}' +
     '#mb .ac svg{width:56%;height:56%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
-    '#mb .sk{border-color:rgba(120,196,255,.4);color:#cfe0ff;opacity:.62}' +
+    '#mb .sk{border-color:rgba(205,170,110,.7);color:#f4e9d2;opacity:.95}#mb .sk.vazio{opacity:.28}#mb .sk .ic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}#mb .sk .ic img{width:100%!important;height:100%!important;object-fit:cover;border-radius:50%!important}#mb .pg{font-size:12px;opacity:.86}#mb .sk.tiro{box-shadow:0 0 0 2px #6fb8ff,0 0 10px #6fb8ff}' +
     '#mb .sk svg{width:72%;height:72%}#mb .sk .k{display:none}' +
-    '#mb .sk .cd{position:absolute;left:0;bottom:0;width:100%;background:rgba(0,0,0,.6);height:0}#mb .sk .ct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;text-shadow:0 1px 3px #000}' +
+    '#mb .sk .cd{position:absolute;left:0;bottom:0;width:100%;background:rgba(0,0,0,.6);height:0}#mb .sk .ct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;text-shadow:0 1px 3px #000}' +
     'body.mb-edit #mb .b{outline:2px dashed rgba(255,214,102,.9);outline-offset:2px;opacity:1}' +
-    '#mbfs,#mbedit{position:fixed;z-index:75;padding:0;width:36px;height:36px;border:0;border-radius:7px;background:rgba(7,12,24,.65);box-shadow:inset 0 0 0 1px rgba(120,196,255,.45),0 3px 8px rgba(0,0,0,.6);color:#cfe8ff;font:600 15px system-ui,sans-serif;display:none;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
-    '#mbfs{left:12px;top:96px;width:auto;padding:0 10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-family:system-ui,sans-serif}' +
-    '#mbedit{right:10px;top:8px}' +
-    '#mbfs:active,#mbedit:active{background:rgba(92,200,255,.35);transform:scale(.93)}' +
+    '#mbfs,#mbedit{position:fixed;z-index:75;padding:0;border:1px solid rgba(205,170,110,.5);border-radius:4px;background:rgba(14,8,8,.66);color:#e8dcc0;font:700 11px Tahoma,Arial,sans-serif;display:none;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '#mbfs{left:64px;top:98px;height:30px;padding:0 10px}' +
+    '#mbedit{right:196px;top:6px;width:34px;height:34px;font-size:15px}' +
+    '#mbfs:active,#mbedit:active{background:rgba(190,40,50,.5)}' +
     'body.is-touch #mbedit{display:flex!important}body.is-touch #mbfs{display:flex}' +
     '#mbbar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:80;display:none;gap:8px;align-items:center;padding:6px 10px;border-radius:10px;background:rgba(7,12,24,.82);box-shadow:inset 0 0 0 1px rgba(255,214,102,.7);color:#ffe9b0;font:600 12px system-ui,sans-serif}' +
-    '#mbbar button{font:700 12px system-ui,sans-serif;padding:6px 10px;border-radius:7px;border:0;background:rgba(120,196,255,.25);color:#fff}body.mb-edit #mbbar{display:flex}' +
+    '#mbbar button{font:700 12px system-ui,sans-serif;padding:6px 10px;border-radius:7px;border:0;background:rgba(120,196,255,.25);color:#fff}body.mb-janela #mbfs,body.mb-janela #expBox,body.mb-janela #chatBox:not(.on){visibility:hidden}body.is-touch #lojaWin{max-height:none!important}body.is-touch #netMenu{z-index:9000;top:8px;left:calc(50% - min(46vw,215px));max-height:calc(100vh - 16px)}body.is-touch #netMenu .h small{display:none}body.is-touch #netMenu .h button{width:44px;height:32px;font-size:24px}body.mb-edit #mbbar{display:flex}body.mb-equipa #mb{z-index:9600}body.mb-equipa #mb .sk{outline:2px solid #ffd166;opacity:1}' +
     /* HUD no toque: so as barras; os botoes I C S Q O abrem pela engrenagem; minimapa recolhido */
     'body.is-touch #mu-hotbar-host{display:none!important}' +
     /* nome + nivel entre as barras de vida e estamina, com o fio de XP embaixo (antes ficavam escondidos: no celular nao se via o nivel) */
@@ -45,33 +45,41 @@
     'body.is-touch .mu-sys-wrap{display:none!important;position:fixed!important;right:52px;top:48px;gap:6px;z-index:75;pointer-events:auto}body.is-touch.sys-aberto .mu-sys-wrap{display:flex!important}' +
     'body.is-touch #mu-hud-bottom{grid-template-areas:"hp hb mp"!important;grid-template-rows:auto!important;padding-bottom:max(4px,env(safe-area-inset-bottom))!important}' +
     'body.is-touch .mu-bar-slot{height:16px!important;width:clamp(120px,24vw,200px)!important}body.is-touch #netHud{display:none}body.is-touch .mu-bar-text{font-size:8px!important;padding:0 8px!important}' +
-    'body.is-touch #minimap-wrap,body.is-touch #map-panel .atmo-bar-box,body.is-touch #teleport-bar{display:none!important}body.is-touch.mapa-aberto #minimap-wrap{display:block!important;width:96px!important;height:96px!important}body.is-touch #map-panel{top:48px!important;right:10px!important}' +
-    'body.is-touch #netBtn,body.is-touch #btnReturnCity{padding:5px 9px!important;font-size:9.5px!important;letter-spacing:.08em!important}body.is-touch #btnReturnCity{top:10px!important;left:10px!important}body.is-touch #netBtn{top:46px!important;left:10px!important}';
+    /* [25/12/2026] barra do computador some; menu do L2 no topo direito; radar redondo embaixo dele */
+    'body.is-touch #l2-shortcut-wnd{display:none!important}' +
+    'body.is-touch #l2-menu-wnd{left:auto!important;right:6px!important;top:4px!important;bottom:auto!important;transform:scale(.88)!important;transform-origin:top right!important}' +
+    'body.is-touch #l2-status-wnd{left:6px!important;top:6px!important;transform:none!important}' +
+    'body.is-touch #map-panel .atmo-bar-box,body.is-touch #teleport-bar{display:none!important}' +
+    'body.is-touch #minimap-wrap{display:block!important;width:82px!important;height:82px!important;border:0!important;outline:0!important;border-radius:50%!important;background:transparent!important;box-shadow:0 0 0 2px rgba(205,170,110,.65),0 2px 8px rgba(0,0,0,.7)!important;overflow:hidden!important}' +
+    'body.is-touch #map-panel{top:52px!important;right:10px!important}body.is-touch #minimap{border-radius:50%}' +
+    'body.is-touch #chatBtn{left:8px!important;top:98px!important;height:30px;padding:0 10px!important;border:1px solid rgba(205,170,110,.5)!important;border-radius:4px!important;background:rgba(14,8,8,.66)!important;color:#e8dcc0!important;font:700 11px Tahoma,Arial,sans-serif!important}' +
+    'body.is-touch #chatBox.toq{top:auto;bottom:6px;left:calc(50% - min(165px,21vw));width:min(330px,42vw);font-size:11px}body.is-touch #chatBox.toq.on{bottom:auto;top:8px;z-index:9000}body.is-touch #chatBox.toq:not(.on) #chatLog{max-height:62px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}' +
+    'body.is-touch #lojaPocao{display:none!important}' +                       /* a pocao fica nos atalhos */
+    '@media (max-height:335px){body.is-touch #minimap-wrap{width:64px!important;height:64px!important}}' +
+    'body.is-touch #netBtn{padding:5px 9px!important;font-size:9.5px!important;letter-spacing:.08em!important}body.is-touch #btnReturnCity{left:152px!important;top:98px!important;height:30px;box-sizing:border-box;padding:0 12px!important;border:1px solid rgba(205,170,110,.5)!important;border-radius:4px!important;background:rgba(14,8,8,.66)!important;color:#e8dcc0!important;font:700 11px Tahoma,Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;box-shadow:none!important}body.is-touch.mb-arena #expBox{display:none!important}body.is-touch #banner{top:17%;width:min(52vw,460px)}body.is-touch #banner .t{font-size:18px;letter-spacing:.08em}body.is-touch #banner .s{font-size:11px;letter-spacing:.04em;color:#e8dcc0;text-shadow:0 1px 2px #000}body.is-touch #netBtn{top:46px!important;left:10px!important}';
   var I = {
     pul: '<svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6M6 19l6-6 6 6"/></svg>',
-    esq: '<svg viewBox="0 0 24 24"><path d="M5 7l5 5-5 5M12 7l5 5-5 5"/></svg>',
-    blq: '<svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg>'
+    esq: '<svg viewBox="0 0 24 24"><path d="M5 7l5 5-5 5M12 7l5 5-5 5"/></svg>'
   };
   /* posicoes padrao em px a partir do canto inferior direito: {r: borda direita, b: borda de baixo, w: tamanho}. Leque: skills em meia-lua ao redor do ATACAR. */
   function padrao(){
-    var atk = { r: 6, b: 22, w: 72 }, cx = atk.r + atk.w / 2, cy = atk.b + atk.w / 2;
-    var L = { atk: atk, esq: { r: 20, b: 104, w: 44 }, pul: { r: 20, b: 154, w: 44 }, blq: { r: 20, b: 204, w: 44 } };
-    for(var i = 0; i < 6; i++){
-      var a = (112 + (190 - 112) * i / 5) * Math.PI / 180, R = 116, w = 32;
-      L['s' + i] = { r: Math.round(cx - R * Math.cos(a) - w / 2), b: Math.round(cy + R * Math.sin(a) - w / 2), w: w };
-    }
+    var alt = Math.min(innerHeight, innerWidth), baixa = alt < 335, k = baixa ? .88 : (alt > 500 ? 1.25 : 1), W = Math.round(78 * k), w = Math.round(46 * k), cx = 12 + W / 2, cy = 12 + W / 2, L = { atk: { r: 12, b: 12, w: W } };
+    function poe(id, graus, R, tam){ var a = graus * Math.PI / 180; tam = tam || w; L[id] = { r: Math.round(cx - R * k * Math.cos(a) - tam / 2), b: Math.max(4, Math.round(cy + R * k * Math.sin(a) - tam / 2)), w: tam }; }
+    poe('esq', 188, 92); poe('s0', 153, 92); poe('s1', 118, 92); poe('s2', 84, 92);
+    poe('pul', 190, 148); poe('s3', 168, 148); poe('s4', 146, 148); poe('s5', 124, 148); poe('pag', 104, 146, Math.round(36 * k));
     return L;
   }
   function salvo(){ try { return JSON.parse(localStorage.getItem(LAY) || 'null') || {}; } catch(e){ return {}; } }
   function aplica(b, l){ b.style.right = l.r + 'px'; b.style.bottom = l.b + 'px'; b.style.width = b.style.height = l.w + 'px'; }
   function ini(){
-    document.body.classList.add('is-touch');
+    document.body.classList.add('is-touch'); if(/arena\.html/.test(location.pathname) || document.getElementById('btnReturnCity')) document.body.classList.add('mb-arena');
+    var sair = document.getElementById('btnReturnCity'); if(sair) sair.textContent = 'sair para Dion';
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     var g = document.createElement('div'); g.id = 'mbgira'; g.innerHTML = (function(){                    /* [giro-toque] Android: o 1o toque ja entra em tela cheia e deita a tela (abaixo); iPhone nao deixa travar */
       var d = document.documentElement, ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       return (!ios && (d.requestFullscreen || d.webkitRequestFullscreen) && screen.orientation && screen.orientation.lock)
-        ? '<b style="display:block;width:64px;height:64px;margin:0 auto 6px;background:#3b82f6;transform:rotate(45deg);box-shadow:0 0 30px rgba(59,130,246,.8)"></b>Toque para jogar<small>A tela deita sozinha e abre em tela cheia.</small>'
-        : '<i>📱</i>Gire o celular<small>O jogo é jogado com o celular deitado (horizontal).</small>';
+        ? '<img src="icons/capa.jpg" alt="L2 Ikarus" class="gCapa"><span class="gBt">Toque para jogar</span><small>A tela deita sozinha e abre em tela cheia.</small>'
+        : '<img src="icons/capa.jpg" alt="L2 Ikarus" class="gCapa"><span class="gFone"></span><strong>Gire o celular</strong><small>O jogo é jogado com o celular deitado. Se a tela não girar, desligue o bloqueio de rotação.</small>';
     })(); document.body.appendChild(g);
     var de = document.documentElement, f = document.createElement('button'); f.id = 'mbfs'; f.type = 'button'; f.textContent = 'tela cheia';
     f.onclick = function(){ try { (de.requestFullscreen || de.webkitRequestFullscreen).call(de); } catch(e){} try { screen.orientation.lock('landscape'); } catch(e){} f.style.display = 'none'; };
@@ -129,66 +137,83 @@
     ['touchstart', 'contextmenu'].forEach(function(n){ b.addEventListener(n, function(e){ e.preventDefault(); }); });
     botoes[id] = b; return b;
   }
-  var combo = ['3', '4', '6'], ci = 0, tAtk = 0, modoUsar = false;
+  var modoUsar = false, seguraAtk = false;
   function rotulo(t){ t = (t || '').toLowerCase(); return /falar/.test(t) ? 'FALAR' : /portal|dungeon|entrar|sair|duelo|pvp|arena|retorn/.test(t) ? 'ENTRAR' : (/bau|baú|porta/.test(t) ? 'ABRIR' : 'USAR'); }
   function montaBotoes(){
     var mb = document.createElement('div'); mb.id = 'mb';
     var atk = botao('atk', 'atk', 'ATACAR', function(){
-      if(modoUsar){ tecla('keydown', 'e', 'KeyE'); setTimeout(function(){ tecla('keyup', 'e', 'KeyE'); }, 60); return; }
-      var t = performance.now(); if(t - tAtk > 1300) ci = 0; tAtk = t; var k = combo[ci++ % combo.length];
-      tecla('keydown', k, 'Digit' + k); setTimeout(function(){ tecla('keyup', k, 'Digit' + k); }, 60);
-    });
+      if(modoUsar){ window.__soUsar = true; try { tecla('keydown', 'e', 'KeyE'); } finally { window.__soUsar = false; } setTimeout(function(){ tecla('keyup', 'e', 'KeyE'); }, 60); return; }
+      seguraAtk = true; if(window.__atkToque) window.__atkToque(true);
+    }, function(){ if(seguraAtk){ seguraAtk = false; if(window.__atkToque) window.__atkToque(false); } });
     mb.appendChild(atk);
     mb.appendChild(botao('esq', 'ac esq', I.esq, function(){ tecla('keydown', 'Shift', 'ShiftLeft'); }, function(){ tecla('keyup', 'Shift', 'ShiftLeft'); }));
     mb.appendChild(botao('pul', 'ac pul', I.pul, function(){ tecla('keydown', ' ', 'Space'); }, function(){ tecla('keyup', ' ', 'Space'); }));
-    mb.appendChild(botao('blq', 'ac blq', I.blq, function(){ tecla('keydown', 'c', 'KeyC'); }, function(){ tecla('keyup', 'c', 'KeyC'); }));
+    var bp = botao('pag', 'pg', '1/2', function(){ pag = pag ? 0 : 1; bp.textContent = pag ? '2/2' : '1/2'; espelha(); }); mb.appendChild(bp);
     var sk = [];
     for(var i = 0; i < 6; i++){ (function(i){
       var b = botao('s' + i, 'sk', '<span class="ic"></span><span class="k"></span><span class="cd"></span><span class="ct"></span>', function(){
-        if(window._selectedSkillToPlace && window.L2Hud){
-          window.L2Hud.slots[i] = Object.assign({}, window._selectedSkillToPlace);
-          window.L2Hud.saveSlots();
-          window.L2Hud.sync();
-          window._selectedSkillToPlace = null;
+        var n = i + pag * 6, H = window.L2Hud;
+        if(window._selectedSkillToPlace && H){
+          H.slots[n] = Object.assign({}, window._selectedSkillToPlace);
+          H.saveSlots(); H.sync(); espelha();
+          window._selectedSkillToPlace = null; document.body.classList.remove('mb-equipa');
           document.querySelectorAll('.l2-sk-row.selected').forEach(function(el){ el.classList.remove('selected'); });
-          try { if(window.banner) window.banner('SKILL EQUIPADA', 'Atribuída ao Atalho ' + (i + 1), '#5aa9ff'); } catch(_) {}
+          try { if(window.banner) window.banner('ATALHO PRONTO', 'Atalho ' + (n + 1), '#ffd166'); } catch(_) {}
           return;
         }
-        if(window.L2Hud && typeof window.L2Hud.triggerSlot === 'function'){
-          window.L2Hud.triggerSlot(i);
-        } else if(window.MuHudRef){
-          window.MuHudRef.triggerSlot(i);
-        }
+        if(H && typeof H.triggerSlot === 'function') H.triggerSlot(n);
+        else if(window.MuHudRef) window.MuHudRef.triggerSlot(n);
       });
+      b._ic = b.querySelector('.ic'); b._cd = b.querySelector('.cd'); b._ct = b.querySelector('.ct'); b.classList.add('vazio');
       mb.appendChild(b); sk.push(b);
     })(i); }
     document.body.appendChild(mb); posiciona();
     setInterval(function(){                                       /* espelha icone e recarga da barra; troca ATACAR por ENTRAR/ABRIR perto de portal, bau ou porta */
       var pr = document.getElementById('portal-prompt'), ver = !editando && !!(pr && getComputedStyle(pr).display !== 'none' && pr.textContent.trim());
       modoUsar = ver; atk.classList.toggle('usar', ver); var tx = ver ? rotulo(pr.textContent) : 'ATACAR'; if(atk.textContent !== tx) atk.textContent = tx;
-      var l2Slots = document.querySelectorAll('.l2-sc-slot');
-      if(l2Slots.length > 0 && window.L2Hud){
-        for(var i = 0; i < 6; i++){
-          var s = l2Slots[i], b = sk[i]; if(!s || !b) continue;
-          var data = window.L2Hud.slots[i];
-          var ic = s.querySelector('.l2-sc-icon'), cd = s.querySelector('.l2-sc-cd-fill'), ct = s.querySelector('.l2-sc-cd-txt');
-          var h = (data && ic) ? ic.innerHTML : '';
-          if(b._h !== h){ b._h = h; b.querySelector('.ic').innerHTML = h; }
-          b.style.visibility = (h || editando) ? '' : 'hidden';
-          b.querySelector('.cd').style.height = cd ? cd.style.height : '0';
-          b.querySelector('.ct').textContent = ct ? ct.textContent : '';
-        }
-      } else {
-        var slots = document.querySelectorAll('.mu-hotbar-slot');
-        for(var i = 0; i < 6; i++){
-          var s = slots[i], b = sk[i]; if(!s || !b) continue;
-          var ic = s.querySelector('.slot-icon'), cd = s.querySelector('.slot-cd-fill'), ct = s.querySelector('.slot-cd-txt');
-          var h = ic ? ic.innerHTML : ''; if(b._h !== h){ b._h = h; b.querySelector('.ic').innerHTML = h; }
-          b.style.visibility = (h || editando) ? '' : 'hidden';
-          b.querySelector('.cd').style.height = cd ? cd.style.height : '0'; b.querySelector('.ct').textContent = ct ? ct.textContent : '';
-        }
-      }
+      document.body.classList.toggle('mb-equipa', !!window._selectedSkillToPlace);
+      espelha();
     }, 150);
+    function espelha(){
+      var l2 = document.querySelectorAll('.l2-sc-slot'), nat = l2.length > 0 && window.L2Hud, fila = nat ? l2 : document.querySelectorAll('.mu-hotbar-slot'), p = nat ? '.l2-sc-' : '.slot-', off = pag * 6;
+      if(!nat && fila.length < 12) off = 0;
+      for(var i = 0; i < 6; i++){
+        var s = fila[i + off], b = sk[i]; if(!s || !b) continue;
+        var ic = s.querySelector(p + 'icon'), cd = s.querySelector(p + 'cd-fill'), ct = s.querySelector(p + 'cd-txt'), au = nat && s.querySelector('.l2-sc-auto-border');
+        var h = ((!nat || window.L2Hud.slots[i + off]) && ic) ? ic.innerHTML : '';
+        if(b._h !== h){ b._h = h; b._ic.innerHTML = h; b.classList.toggle('vazio', !h); }
+        var ch = cd ? cd.style.height || '0' : '0', tx = ct ? ct.textContent : '', ti = !!(au && au.style.display === 'block');
+        if(b._ch !== ch){ b._ch = ch; b._cd.style.height = ch; }
+        if(b._tx !== tx){ b._tx = tx; b._ct.textContent = tx; }
+        if(b._ti !== ti){ b._ti = ti; b.classList.toggle('tiro', ti); }
+      }
+    }
+    /* ---- janelas: cabem inteiras na tela do celular (encolhe e encosta) e o X ganha area de toque de dedo ---- */
+    var X = document.createElement('div'); X.id = 'mbx'; X.style.cssText = 'position:fixed;width:44px;height:44px;z-index:2147480000;display:none;touch-action:none'; document.body.appendChild(X);
+    X.addEventListener('pointerdown', function(e){ e.preventDefault(); e.stopPropagation(); }); X.addEventListener('click', function(e){ e.stopPropagation(); var f = X._j; X.style.display = 'none'; if(f){ if(f.fechar) f.fechar(); else UIJanelas.fecharTopo(); } });
+    var FORA = { chat: 1, painel_morte: 1, pergunta_res: 1, netPed: 1 }, EXTRA = ['l2-sysmenu', 'siegeWin', 'claWin', 'tronoWin'];
+    function encaixa(el){
+      var cs = getComputedStyle(el); if(cs.position !== 'fixed' && cs.position !== 'absolute') return null;
+      var w = el.offsetWidth, h = el.offsetHeight; if(!w || !h || w >= innerWidth - 4) return null;
+      var k = Math.min(1, (innerHeight - 6) / h, (innerWidth - 6) / w); k = Math.floor(k * 100) / 100;
+      if(k < 1 || el._escala < 1){ if(el._escala !== k || cs.transform === 'none'){ el._escala = k; el.style.setProperty('transform-origin', '0 0', 'important'); el.style.setProperty('transform', k < 1 ? 'scale(' + k + ')' : 'none', 'important'); } }
+      var r = el.getBoundingClientRect(), x = Math.max(3, Math.min(innerWidth - r.width - 3, r.left)), y = Math.max(3, Math.min(innerHeight - r.height - 3, r.top));
+      if(!el.classList.contains('l2-dragging') && (Math.abs(x - r.left) > 1 || Math.abs(y - r.top) > 1)){
+        el.style.setProperty('left', Math.round(el.offsetLeft + x - r.left) + 'px', 'important'); el.style.setProperty('top', Math.round(el.offsetTop + y - r.top) + 'px', 'important');
+        el.style.setProperty('right', 'auto', 'important'); el.style.setProperty('bottom', 'auto', 'important'); r = el.getBoundingClientRect(); }
+      return r;
+    }
+    function janelas(){
+      if(!window.UIJanelas) return; var L = UIJanelas.obterJanelasAbertas(), topo = null, zt = -1;
+      if(window._selectedSkillToPlace && !L.some(function(j){ return /^(stp|skp|inv|status|skills|inventario)/.test(j.id); })) window._selectedSkillToPlace = null;      /* fechou a janela sem escolher o atalho */
+      L.forEach(function(j){ if(FORA[j.id]) return; var el = null; try { el = j.el(); } catch(e){} if(!el) return; var r = encaixa(el); if(!r) return; var z = +getComputedStyle(el).zIndex || 0; if(z >= zt){ zt = z; topo = [j, r]; } });
+      EXTRA.forEach(function(id){ var el = document.getElementById(id); if(el && el.offsetWidth) encaixa(el); });
+      document.body.classList.toggle('mb-janela', L.length > 0);
+      if(topo && !document.body.classList.contains('mb-equipa')){ X._j = topo[0]; X.style.left = Math.round(topo[1].right - 32) + 'px'; X.style.top = Math.round(topo[1].top - 12) + 'px'; X.style.display = 'block'; } else X.style.display = 'none';
+    }
+    setInterval(janelas, 180);
+    var mw = document.getElementById('minimap-wrap'); if(mw) mw.addEventListener('click', function(){ if(window.MapaL2) MapaL2.alterna(); });
+    window.addEventListener('resize', posiciona);
   }
   if(document.body) ini(); else document.addEventListener('DOMContentLoaded', ini);
 })();

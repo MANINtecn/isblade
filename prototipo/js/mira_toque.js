@@ -6,7 +6,7 @@
 (function(){
   var M = window.MiraToque = { alcance: 14, cone: 1.35, coneAnalogico: 0.6, perto: 4.5 };
   function dif(a, b){ var d = a - b; while(d > Math.PI) d -= 6.2832; while(d < -Math.PI) d += 6.2832; return Math.abs(d); }
-  M.angulo = function(S, mv, lista){
+  M.angulo = function(S, mv, lista, fixo){      /* fixo = mob que o jogador tocou (vale enquanto estiver no alcance e o analogico nao apontar para outro lado) */
     var analog = !!(mv && mv.m > 0.15), base = analog ? Math.atan2(mv.x, mv.z) : (S.mdir !== undefined ? S.mdir : S.face), best = null, bs = 1e9;
     for(var i = 0; i < lista.length; i++){
       var c = lista[i], dx = c.x - S.px, dz = c.z - S.pz, d = Math.hypot(dx, dz);
@@ -14,6 +14,7 @@
       var ang = Math.atan2(dx, dz), df = dif(ang, base);
       if(analog ? df >= M.coneAnalogico : (d >= M.perto && df >= M.cone)) continue;
       var sc = d + df * (analog ? 4 : 2.5);
+      if(fixo && c.m === fixo) sc -= 100;
       if(sc < bs){ bs = sc; best = { ang: ang, x: c.x, z: c.z }; }
     }
     S.softAlvo = best ? { x: best.x, z: best.z, t: performance.now() } : null;

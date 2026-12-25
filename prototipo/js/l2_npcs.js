@@ -1165,6 +1165,7 @@
     var a = mede(); if(!a) return; var f = alvo / a.h; if(f < 0.75 || f > 1.35) return;
     model.scale.multiplyScalar(f); var b = mede(); if(b) model.position.y += group.position.y + pedestal - b.lo;
   }
+  var LEVE = !!(window.QUAL && (QUAL.touch || QUAL.nivel === 'baixa'));      /* celular: NPC longe nao e desenhado nem animado */
   function loadNpc(scene, gltfLoader, config){
     var group = new THREE.Group();
     group.position.set(config.x, config.y || 0, config.z);
@@ -1193,10 +1194,12 @@
     npcs.push(npcObj);
 
     // Carregar modelo GLB com escala métrica proporcional (em metros fiéis ao L2!)
-    gltfLoader.load(config.modelPath, function(gltf){
+    (window.L2Cache && L2Cache.loader ? L2Cache.loader() : gltfLoader).load(config.modelPath, function(gltf){      /* [mobile 25/12] mesmo modelo = mesma textura e malha na memoria (8 guardas eram 8 copias) */
       var model = gltf.scene;
+      if(LEVE && window.QUAL && QUAL.nivel === 'baixa' && window.__reduzTex) model.traverse(function(o){ if(o.isMesh && o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(function(m){ if(m.map) window.__reduzTex(m.map, 256); }); });
 
       // Medição precisa do Bounding Box da malha
+      model.updateMatrixWorld(true); model.traverse(function(o){ if(o.isSkinnedMesh){ o.skeleton.update(); o.boundingBox = null; o.boundingSphere = null; } });      /* a copia do cache vem com os ossos sem calcular: a altura saia errada (NPC gigante) */
       var box = new THREE.Box3().setFromObject(model);
       var modelH = box.max.y - box.min.y;
       var s = config.scale || 1.0;
@@ -1413,6 +1416,11 @@
     update: function(dt, playerX, playerZ){
       // Atualizar mixers de animação
       for(var i = 0; i < npcs.length; i++){
+        if(LEVE && npcs[i].group){
+          var dl = Math.hypot(npcs[i].pos.x - playerX, npcs[i].pos.z - playerZ), vis = npcs[i].group.visible ? dl < 60 : dl < 55;
+          if(npcs[i].group.visible !== vis) npcs[i].group.visible = vis;
+          if(dl > 30) continue;
+        }
         if(npcs[i].mixer) npcs[i].mixer.update(dt);
       }
 
