@@ -1,6 +1,6 @@
 /* VenenoL2 [24/12/2026] (ideia do Icaro): Poison, Curse: Poison, Poisonous Cloud e Corpse Plague deixam uma AREA ENVENENADA no chao; quem pisa nela fica com a nevoa e perde vida, quem sai para de perder.
    Visual nativo do L2: a nevoa no corpo e a_u000_a (efeito que o engine.dll do Interlude usa no estado "envenenado", FNAbnormalStat_DOT_POISON); a nevoa do chao e a mesma fumaca espalhada (area_veneno, em l2fx.js).
-   O dano e do servidor (server.js pocaVeneno -> mensagens poca/pocaf); aqui so o desenho. [24/12, dono] cada batida mostra o numero (pequeno e lilas: DanoTela 'v') e o veneno e rapido: area.cada s por batida, area.dura s no chao, com o MESMO dano total do L2.
+   O dano e do servidor (server.js pocaVeneno -> mensagens poca/pocaf); aqui so o desenho. [24/12, dono] cada batida mostra o numero (pequeno e lilas: DanoTela 'v') e o veneno e rapido: area.cada s por batida, area.dura s no chao, com o MESMO dano total do L2. [25/12] mata mob; jogador para em 1 de vida.
    init({THREE, cena, mobs(), pos(id), eu(), chao(x,z), bate(p)}); poca({id,a,x,z,r,d,v}); fim(id); corpo(nome, o); tick(dt) */
 (function(){
   var o = null, T, L = [], V = window.VenenoL2 = {};
@@ -27,7 +27,7 @@
   V.poca = function(m){
     if(!o || !(m.r > 0) || !(m.d > 0)) return; V.fim(m.id);
     var p = { id: m.id, a: m.a, x: m.x, z: m.z, r: m.r, d: m.d, v: m.v || 0, c: m.c || 1, t: 0, t0: performance.now(), k: 0, b: 0, y: o.chao(m.x, m.z) }; p.m = mancha(p); if(window.MarcaArea && MarcaArea.ativo) p.q = MarcaArea.mostra(p.x, p.z, p.r, MarcaArea.cor({ l2: { tipo: 'POISON' } }), p.d + 5, true);
-    if(window.L2FX && L2FX.tem('area_veneno')) p.fx = L2FX.toca('area_veneno', { x: p.x, y: p.y, z: p.z, escala: p.r / 5, dura: Math.max(.5, p.d - 1.5) });
+    if(window.L2FX && L2FX.tem('area_veneno')) p.fx = L2FX.toca('area_veneno', { x: p.x, y: p.y, z: p.z, escala: p.r / 5, dura: Math.max(.5, p.d - .8) });
     L.push(p);
   };
   /* efeito nativo no corpo de quem esta sofrendo dano continuo */
@@ -43,7 +43,7 @@
     for(var i = L.length - 1; i >= 0; i--){
       var p = L[i]; p.t = (performance.now() - p.t0) / 1000;      /* relogio real: com poucos quadros a area nao pode ficar na tela mais que no servidor */
       if(p.t >= p.d){ tira(p); L.splice(i, 1); continue; }
-      p.m.material.uniforms.uT.value = p.t; p.m.material.uniforms.uK.value = Math.min(1, p.t / .4, (p.d - p.t) / 1.2);
+      p.m.material.uniforms.uT.value = p.t; p.m.material.uniforms.uK.value = Math.min(1, p.t / .4, (p.d - p.t) / .5);
       if(p.t < p.b) continue; p.b += p.c; var nevoa = p.t >= p.k; if(nevoa) p.k += 1;      /* batida a cada p.c s; a nevoa no corpo, a cada 1 s */
       var e = o.eu(), D = o.mobs().filter(function(m){ return !m.dead && !m.pet && Math.hypot(m.x - p.x, m.z - p.z) <= p.r + .45; });
       D.sort(function(a, b){ return Math.hypot(a.x - e.x, a.z - e.z) - Math.hypot(b.x - e.x, b.z - e.z); });

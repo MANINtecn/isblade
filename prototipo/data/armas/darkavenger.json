@@ -2105,7 +2105,7 @@
       ],
       "area": {
         "solo": true,
-        "dura": 8,
+        "dura": 4,
         "cada": 0.5,
         "delay": 0.6,
         "raio": 12.0,

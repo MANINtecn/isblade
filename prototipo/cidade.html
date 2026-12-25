@@ -782,7 +782,8 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/mago_fx2.js?v=1"></script>
 <script src="js/clerigo_fx.js?v=9"></script>
 <script src="js/l2fx.js?v=24"></script>
-<script src="js/marca_area.js?v=1"></script><script src="js/veneno_l2.js?v=2"></script>
+<script src="js/marca_area.js?v=1"></script><script src="js/veneno_l2.js?v=3"></script>
+<script src="js/morte_l2.js?v=1"></script>
 <script src="js/vfx_l2.js?v=3"></script>
 <script src="js/mob_fx.js?v=2"></script>
 <script src="js/elemental_fx.js?v=17"></script>
@@ -829,7 +830,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/horizonte.js?v=3"></script>
 <script src="js/painel_bots.js?v=8"></script>
 <script src="js/painel_admin.js?v=18"></script>
-<script src="js/ui_janelas.js?v=2"></script>
+<script src="js/ui_janelas.js?v=3"></script>
 <link rel="stylesheet" href="css/barra_l2.css?v=4">
 </head>
 
@@ -1292,7 +1293,7 @@ window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 
 import { Guardiao } from './js/guardiao.js?v=54';
-import { Net } from './js/net.js?v=94';
+import { Net } from './js/net.js?v=95';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -6035,14 +6036,14 @@ function poderSkill(s){if(!s||!s.niveis||!s.niveis.length)return s?s.dmg:0;var L
 /* [arco 05/12/2026] arco do L2: cada golpe basico solta uma flecha na mira (15 m = 500 do L2); gasta 1 flecha do grau do arco (o servidor desconta e recusa sem flecha) */
 function flechaDoArco(){var L=window.Loja&&Loja.dados(),C=L&&L.consumiveis;if(!C)return null;var w=INV&&INV.equip&&findItem(INV.equip.weapon),b=w&&baseOf(w.base),g=(b&&b.grau)||'sem';for(var k in C)if(C[k].flecha&&(C[k].grau||'sem')===g&&(CONSUM[k]|0)>0)return k;return null;}
 function arcoBasicoIni(id){var an=S.anim;if(!an)return false;if(!flechaDoArco()){floatText('Sem flechas','#ffb08a',18,'p');try{Chat.sistema('Sem flechas do grau do arco: compre na loja (Lara ou Mammon).');}catch(_){}return false;}
-  var pm=pontoMira({mira_min:2,mira_max:15});S.face=pm.ang;an.skill={name:'Flecha',range:15,proj:{speed:32,width:.7,flecha:true},css:'#f0e2b8',pose:'arco',half:.3};an.clerB=1;return true;}
+  var pm=pontoMira({mira_min:2,mira_max:15});S.face=pm.ang;an.skill={bas:1,name:'Flecha',range:15,proj:{speed:32,width:.7,flecha:true},css:'#f0e2b8',pose:'arco',half:.3};an.clerB=1;return true;}
 function elementalBasicoIni(id){/* [elemental] Aura Bolt: cada golpe do combo dispara uma esfera de aura (data/armas/elemental.json -> basico) */
   var w=(DATA.armas[WPN]&&DATA.armas[WPN].basico)||null,an=S.anim;if(!w||!w.proj||!an)return;var nv=w.niveis[id]||{};
-  an.skill={idL2:w.l2&&w.l2.id,name:w.name||'Aura Bolt',range:w.range,proj:w.proj,css:w.css||'#c9a6ff',pose:w.som||'e_b',half:.3};an.clerB=1;an.dmg=(w.l2&&w.l2.niveis)?Math.round(poderSkill({niveis:w.l2.niveis})*(.92+Math.random()*.16)):Math.round(an.dmg*(nv.mul||1));/* [classes-l2] ataque padrao = magia do L2: poder do nivel (Wind Strike 12-21), nao o golpe do cajado */
+  an.skill={bas:1,idL2:w.l2&&w.l2.id,name:w.name||'Aura Bolt',range:w.range,proj:w.proj,css:w.css||'#c9a6ff',pose:w.som||'e_b',half:.3};an.clerB=1;an.dmg=(w.l2&&w.l2.niveis)?Math.round(poderSkill({niveis:w.l2.niveis})*(.92+Math.random()*.16)):Math.round(an.dmg*(nv.mul||1));/* [classes-l2] ataque padrao = magia do L2: poder do nivel (Wind Strike 12-21), nao o golpe do cajado */
 }
 function clerigoBasicoIni(id){/* Lamina de Luz: cada golpe do combo dispara uma lamina (data/armas/book.json -> basico) */
   var w=(DATA.armas.book&&DATA.armas.book.basico)||null,an=S.anim;if(!w||!an)return;var nv=w.niveis[id]||{};
-  an.skill={name:'Lamina de Luz',range:w.range,proj:w.proj,css:'#ffd977',pose:'basico_livro',half:.3,cura:w.cura};an.clerB=1;an.dmg=Math.round(an.dmg*(nv.mul||1));
+  an.skill={bas:1,name:'Lamina de Luz',range:w.range,proj:w.proj,css:'#ffd977',pose:'basico_livro',half:.3,cura:w.cura};an.clerB=1;an.dmg=Math.round(an.dmg*(nv.mul||1));
   try{SFX.play('c_s1_swing');}catch(_){}
 }
 /* <<< CLAUDE [clerigo] */
@@ -9670,16 +9671,7 @@ function supFiltra(d){/* dano de mob no PvE: Prece (defesa) e Escudo Astral */
 /* <<< CLAUDE [clerigo] fase 2 */
 /* >>> CLAUDE [clerigo] fase 3: no mundo aberto quem cai fica no chao (como no L2) esperando uma Ressurreicao; botao para voltar a cidade (sozinho em 3 min) */
 function esperaRes(){return MUNDO_ABERTO&&!DG.on&&window.Net&&Net.on&&Math.hypot(S.px,S.pz)>96&&S.pdT<180;}
-function painelMorte(on){var el=document.getElementById('painelMorte');
-  if(on&&!el){el=document.createElement('div');el.id='painelMorte';el.style.cssText='position:fixed;left:50%;top:48%;transform:translateX(-50%);z-index:70;padding:10px 14px;background:linear-gradient(rgba(30,12,14,.92),rgba(12,6,8,.92));box-shadow:inset 0 0 0 1px #8a3a3a,0 0 18px rgba(0,0,0,.6);color:#f2dede;font:13px system-ui,sans-serif;text-align:center;border-radius:4px';
-    el.innerHTML='<div style="margin-bottom:8px">Você caiu. Espere um Clérigo usar <b style="color:#ffe9a8">Ressurreição</b> ou volte para a cidade.</div><button type="button" style="font:700 12px system-ui;padding:7px 14px;background:#3a1a1a;color:#ffd6d6;border:1px solid #a04848;border-radius:3px;cursor:pointer">VOLTAR PARA A CIDADE</button>';
-    var _bs=el.querySelector('button');_bs.addEventListener('click',function(e){e.stopPropagation();S.pdT=999;if(window.UIJanelas)UIJanelas.notificar('painel_morte',false);});
-    if((CONSUM.pergaminho_res|0)>0){var _br=document.createElement('button');_br.type='button';_br.style.cssText='font:700 12px system-ui;padding:7px 14px;margin-right:8px;background:#2a2410;color:#ffe9a8;border:1px solid #b8862a;border-radius:3px;cursor:pointer';_br.textContent='RESSUSCITAR AQUI (pergaminho x'+(CONSUM.pergaminho_res|0)+')';_br.addEventListener('click',function(e){e.stopPropagation();usarConsumivel('pergaminho_res');if(window.UIJanelas)UIJanelas.notificar('painel_morte',false);});_bs.parentNode.insertBefore(_br,_bs);}
-    document.body.appendChild(el);
-    try{if(document.exitPointerLock)document.exitPointerLock();}catch(_){}
-    if(window.UIJanelas)UIJanelas.notificar('painel_morte',true);
-  }
-  else if(!on&&el){el.remove();if(window.UIJanelas)UIJanelas.notificar('painel_morte',false);}}
+function painelMorte(on){if(!window.MorteL2)return;if(on)MorteL2.mostra({village:function(){S.pdT=999;}});else{MorteL2.some();MorteL2.cancela();}}/* [morte-l2 25/12] janela nativa RestartMenuWnd (js/morte_l2.js) */
 /* <<< CLAUDE [clerigo] fase 3 */
 /* >>> CLAUDE [regen] 10/11/2026: regeneracao natural de vida estilo L2 (pedido do dono): fora de combate ~1%/s andando e ~3%/s parado; 6 s depois de levar ou dar golpe, nada. */
 var REGEN={ult:-1,comb:0,acc:0};
@@ -9725,7 +9717,7 @@ function drenoVolta(m){var eu=!(window.Net&&Net.on)||m.v===Net.id;if(eu&&window.
 function drenoLocal(sk,q,x,z){if(q>0)drenoVolta({v:window.Net&&Net.id,x:x,z:z,q:q,d:Math.max(.45,Math.min(1.3,Math.hypot(S.px-x,S.pz-z)/15)),i:sk.l2&&sk.l2.id});}
 if(window.VfxL2)VfxL2.init({THREE:THREE,cena:scene,chao:function(x,z){return supChao(x,z,S.py);},luz:typeof boltFlashLight!=='undefined'?boltFlashLight:null});
 if(window.VenenoL2)VenenoL2.init({THREE:THREE,cena:scene,mobs:function(){return MOBS;},pos:posDe,eu:function(){return {x:S.px,z:S.pz};},chao:function(x,z){return supChao(x,z,S.py);},
-  bate:function(p,L){L.forEach(function(m){m.flash=Math.max(m.flash||0,.3);});if(window.Net&&Net.on&&p.a!==Net.id||!(p.v>0))return;L.forEach(function(m){if(!m.srv&&m.hp>=2){m.hp=Math.max(1,m.hp-p.v);VenenoL2.numMob(m,p.v,numY(m,1.3),camera);}});
+  bate:function(p,L){L.forEach(function(m){m.flash=Math.max(m.flash||0,.3);});if(window.Net&&Net.on&&p.a!==Net.id||!(p.v>0))return;L.forEach(function(m){if(!m.srv&&m.hp>0){m.hp=Math.max(0,m.hp-p.v);if(m.hp<=0)setTimeout(function(){if(!m.dead)killMob(m);},0);VenenoL2.numMob(m,p.v,numY(m,1.3),camera);}});
     if(typeof BOSS_ON!=='undefined'&&BOSS_ON&&!S.dead&&Math.hypot(S.ex-p.x,S.ez-p.z)-1.2<=p.r){if(DG.srvBoss)Net.dgs({k:'bhit',d:p.v,gd:0,l:0});else if(DG.grp==='guest')Net.dg({k:'bhit',d:p.v});else S.hp=Math.max(1,S.hp-p.v);DanoTela.num(p.v,{x:S.ex,y:2.2,z:S.ez},'v','dboss','',camera);}}});
 function grudaDano(an,al,dl){var A=an.skill.area,tk=A.ticks||[0],per=tk.length>1?tk[1]-tk[0]:3,d1=Math.max(1,Math.round(an.dmg/tk.length));setTimeout(function(){
   if(S.pdead)return;var L=[];MOBS.forEach(function(m){if(m.dead)return;var d=Math.hypot(m.x-al.x,m.z-al.z);if(d-m.r*.6<=A.raio)L.push({m:m,d:d});});
@@ -11478,7 +11470,7 @@ function hurtPlayer(d,soft,quiet){if(S.pdead)return;/* ja caido: golpe no corpo 
 
 
   if(S.php<=0&&fenixL2()){S.php=S.pmax;floatText('FÊNIX','#ffb347',26,'p');try{if(window.ElementalFX)ElementalFX.cura(S.px,S.pz,false);}catch(_){}renderHud();return;}/* [05/12/2026] Soul of the Phoenix */
-  if(S.php<=0){S.pdead=true;S.pdT=0;SFX.play('playerDie');try{Voz.tocar('death');}catch(_){}banner('VOCE CAIU','tente de novo','#ff4d6d');if(clipsOn())playClip(vrm,'death',{once:true,speed:.9,fade:.1,hold:99});try{if(document.exitPointerLock)document.exitPointerLock();}catch(_){}}
+  if(S.php<=0){S.pdead=true;S.pdT=0;SFX.play('playerDie');try{Voz.tocar('death');}catch(_){}if(!(MUNDO_ABERTO&&!DG.on))banner('VOCE CAIU','tente de novo','#ff4d6d');/* [morte-l2] no mundo aberto quem fala e a janela nativa */if(clipsOn())playClip(vrm,'death',{once:true,speed:.9,fade:.1,hold:99});try{if(document.exitPointerLock)document.exitPointerLock();}catch(_){}}
 
 
 
@@ -11875,7 +11867,7 @@ function cuboFx(e){/* raio do Storm Cubic / laco do Binding Cubic: linha quebrad
   var t0=performance.now();(function f(){var k=(performance.now()-t0)/320;if(k>=1){scene.remove(l);g.dispose();l.material.dispose();return;}l.material.opacity=1-k;requestAnimationFrame(f);})();
   try{if(window.ElementalFX&&e.cid!==6)ElementalFX.cura(e.x,e.z,false);}catch(_){}
 }
-function petMsg(m){var n=m.n||'Servitor',tx={veio:n+' foi invocado ('+Math.round((m.vida||1200)/60)+' min).',cubo:n+' invocado ('+Math.round((m.vida||900)/60)+' min).',cura:'Servitor curado em '+(m.v|0)+'.',resistiu:n+' resistiu.',traiu:n+' traiu você por '+(m.s|0)+' s!',
+function petMsg(m){if(m.k==='dano'){for(var i=0;i<PETS.length;i++)if(PETS[i].nid===m.id){var P=PETS[i];DanoTela.num(m.d,{x:P.x,y:numY(P,2),z:P.z},'s','pet'+m.id,'',camera);}return;}/* [dano-tela 25/12] dano que o seu servitor leva */var n=m.n||'Servitor',tx={veio:n+' foi invocado ('+Math.round((m.vida||1200)/60)+' min).',cubo:n+' invocado ('+Math.round((m.vida||900)/60)+' min).',cura:'Servitor curado em '+(m.v|0)+'.',resistiu:n+' resistiu.',traiu:n+' traiu você por '+(m.s|0)+' s!',
   foi:m.m==='tempo'?n+' foi embora (acabou o tempo).':m.m==='dispensado'?n+' foi dispensado.':m.m==='apagado'?n+' foi apagado por um inimigo.':n+' morreu.'}[m.k];
   if(!tx)return;try{Chat.sistema(tx);}catch(_){}if(m.k==='veio'||m.k==='foi'||m.k==='traiu')floatText(m.k==='veio'?n.toUpperCase():tx,m.k==='traiu'?'#ff9a7a':'#bfe4ff',m.k==='veio'?20:16,'p');}
 window.__pets=function(){return {PETS:PETS,CUBOS:CUBOS};};/* depuracao dos testes */

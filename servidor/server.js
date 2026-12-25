@@ -378,12 +378,15 @@ function mdmgNativo(W, Q, ev){
   return Object.assign({}, ev, { dmg: Math.max(1, Math.round(r.dano * mul)), crit: r.crit ? 1 : 0 });
 }
 /* dano do jogador J no mob mo, a partir de qual golpe o cliente diz que acertou: { k:'s', i } skill da classe, { k:'b' } ataque padrao */
+/* [dano-tela 25/12/2026] cada skill lembra quando o SERVIDOR a aceitou: antes so valia a ultima, entao lancar outra enquanto a primeira ainda voava (ou queimava no chao) jogava fora o dano e o numero dela */
+const skJanela = s => { const a = s.area || {}, tk = a.ticks || [0], z = s.zona ? (s.zona.dur || 0) + ((s.proj && s.proj.paralisa) || 0) : 0; return Math.max(4, (s.dur || 0) + 3, (a.delay || 0) + (a.solo || a.gruda ? 0 : tk[tk.length - 1]) + 2, z + 4); };
+function skAceita(J, i, s, t){ const k = J.arma + i, q = J.skOk && J.skOk[k]; return (q !== undefined && t - q <= skJanela(s)) || (J.ultSk === k && t - (J.ultSkT || 0) <= skJanela(s)); }
 function danoMob(J, mo, m, t){
   const sA = statusDe(J, t), sM = comBuffs(mo, statusMob(mo), t), ss = (J.ssUlt || 0) > 0 && t - (J.ssT || 0) < 4;
   if(m.k === 's'){
     const s = (SKILLS[J.arma] || [])[m.i | 0]; if(!s || !s.niveis || !s.l2) return null;
     if(s.so && ((SL2.dados().mobs[mo.tipo] || {}).raca || '') !== s.so) return { dano: 0, crit: false };      /* [05/12/2026] Holy Strike: so fere morto-vivo */
-    if(J.ultSk !== J.arma + (m.i | 0) || t - (J.ultSkT || 0) > Math.max(4, (s.dur || 0) + 3)) return { dano: 0, crit: false };      /* so acerta skill que o servidor aceitou (recarga e MP) */
+    if(!skAceita(J, m.i | 0, s, t)) return { dano: 0, crit: false };      /* so acerta skill que o servidor aceitou (recarga e MP) */
     let poder = poderL2(s, J) * (J.ultSkMod || 1); if(s.carga && typeof m.mc === 'number' && isFinite(m.mc)) poder *= Math.max(s.carga[0], Math.min(s.carga[1], m.mc));
     const mag = s.l2tipo ? /MDAM|DRAIN|DEATHLINK/.test(s.l2tipo) : SL2.ehMago(CLASSE_DA_ARMA[J.arma] || ''), r = mag ? SL2.magico(sA, sM, poder, { ss }) : SL2.fisico(sA, sM, { poder, ss }); if(mag) r.dano *= elemMag(J, mo, s.el, t); else r.dano += elemFis(J, mo, t);
     return { dano: Math.max(1, Math.round(r.dano * buffMob(J, mo, t) / Math.max(1, s.nh || 1))), crit: r.crit };      /* o dano da skill e repartido entre os golpes dela */
@@ -511,7 +514,7 @@ function continuo(X, s, total, vivo, bate){
   const h = X.dots[g] = setInterval(() => { if(X.dots[g] !== h || !vivo()){ clearInterval(h); if(X.dots[g] === h) delete X.dots[g]; return; } if(X.hp >= 2) bate(Math.min(v, Math.floor(X.hp - 1))); if(++k >= n){ clearInterval(h); delete X.dots[g]; } }, per * 1000);
 }
 /* ---- [area-veneno 24/12/2026] (ideia do Icaro) o veneno fica no CHAO: area.solo = quem estiver dentro perde vida; saiu, para. [24/12, dono: 'fica muito tempo e o dano e devagar demais'] MESMO dano total do L2 em menos tempo: area.dura s, uma batida a cada area.cada s (Curse: Poison Nv 7 = 240: 16 batidas de 15 em 8 s, em vez de 30 s),
-   nao mata (deixa 1 de vida), nao passa pela defesa. Uma area por jogador e skill (a nova troca a velha); duas areas no mesmo lugar nao somam ---- */
+   mata mob, deixa jogador em 1 de vida, nao passa pela defesa. Uma area por jogador e skill (a nova troca a velha); duas areas no mesmo lugar nao somam ---- */
 let proxPoca = 1;
 const pocaMsg = (p, t) => ({ t: 'poca', id: p.id, a: p.a, x: r2(p.x), z: r2(p.z), r: p.r, d: r2(p.ate - t), v: p.v, c: p.cada });
 function pocaVeneno(c, A, d, x, z){
@@ -529,7 +532,8 @@ function pocaVeneno(c, A, d, x, z){
     const W = mundoDe(c); if(!W || !W.noRaio) return;
     for(const m of W.noRaio(x, z, p.r + .45)){
       if(m.guarda && Siege.andamento() && defensor(A)) continue; if(!livre(m)) continue;
-      if(m.hp >= 2){ const q = Math.min(Math.max(1, Math.round(v * venK(m, 'POISON'))), Math.floor(m.hp - 1)); W.hit({ id: A.id, x: m.x, z: m.z }, m.id, q, t, true); envia(A, { t: 'mdan', id: m.id, d: q, c: 0, dot: 1 }); }      /* o numero de cada batida para quem lancou */
+      const h0 = m.hp, morto = W.hit({ id: A.id, x: m.x, z: m.z }, m.id, Math.max(1, Math.round(v * venK(m, 'POISON'))), t, true), q = Math.ceil(h0 - m.hp); if(q > 0) envia(A, { t: 'mdan', id: m.id, d: q, c: 0, dot: 1 });      /* o numero de cada batida para quem lancou = a vida que saiu */
+      if(morto){ abateMundo(c, W, morto); if(W.aoMatar) W.aoMatar(morto); }      /* [25/12/2026, decisao do Icaro] em MOB o veneno mata (no L2 para em 1 de vida); em jogador continua parando em 1 */
     }
   };
   p.h = setInterval(bate, cada * 1000); bate();
@@ -589,8 +593,12 @@ function suporteSkill(c, A, d, m, t){
       const t2 = agora();
       if(A.morto || c.jog.get(A.id) !== A || Math.hypot(A.x - x0, A.z - z0) > 3){ difunde(c, { t: 'sup', k: 'revcancel', v: V.id, de: A.id }); return; }
       if(c.jog.get(V.id) !== V || !(V.morto || V.hp <= 0)) return;
-      V.morto = false; V.cargas = 0; V.bL2 = null; V.hp = Math.max(1, Math.round(V.pmax * (S.vida || .3))); V.imune = t2 + (S.imune || 2); ajudaFlag(c, A, V, t2);
-      difunde(c, { t: 'resp', id: V.id, x: r2(V.x), z: r2(V.z), hp: V.hp, pm: V.pmax, keep: 1 }); difunde(c, { t: 'sup', k: 'revive', v: V.id, de: A.id, hp: V.hp });
+      const levanta = () => { const t3 = agora(); V.resPed = null; if(c.jog.get(V.id) !== V || !(V.morto || V.hp <= 0)) return;
+      V.morto = false; V.cargas = 0; V.bL2 = null; V.hp = Math.max(1, Math.round(V.pmax * (S.vida || .3))); V.imune = t3 + (S.imune || 2); if(c.jog.get(A.id) === A) ajudaFlag(c, A, V, t3);
+      difunde(c, { t: 'resp', id: V.id, x: r2(V.x), z: r2(V.z), hp: V.hp, pm: V.pmax, keep: 1 }); difunde(c, { t: 'sup', k: 'revive', v: V.id, de: A.id, hp: V.hp }); };
+      if(V.isBot || !V.ws) return levanta();
+      if(V.resPed && V.resPed.ate > t2){ envia(A, { t: 'chat', n: 'Sistema', m: 'Resurrection has already been proposed.', c: 's' }); return; }      /* RES_HAS_ALREADY_BEEN_PROPOSED */
+      V.resPed = { ate: t2 + 300, levanta }; envia(V, { t: 'resreq', n: A.nome });      /* [morte-l2 25/12] como no L2 (Player.reviveRequest): quem caiu decide na janela */
     }, canal * 1000);
     return;
   }
@@ -832,7 +840,7 @@ function ataque(c, A, m){
     const i = m.i | 0, lista = SKILLS[A.arma], s = lista && lista[i]; if(!s) return; sk = s;
     if((m.p | 0) > 1){ if(A.ultSk !== A.arma + i || t - A.ultSkT > Math.max(3, (s.dur || 0) + 1)) return; if((A.skPartes = (A.skPartes || 0) + 1) >= (s.nh || 1)) return; parte2 = true; }      /* [hits-cabal] no maximo nh-1 golpes extras por lancamento (antes: ilimitado dentro da janela) */   /* [guerreiro] janela = duracao da skill (Tufao ~4,2 s) */            /* 2o golpe da mesma skill: sem nova recarga */
     else { if(!conjOk && (A.cd[A.arma + i] || 0) > t + .9) return; const fz = armaFalha(A, s) || (s.hpAte && A.hp > A.pmax * s.hpAte / 100 ? 'hp' : '') || (s.hpCusto && !A.isBot && A.hp <= s.hpCusto ? 'hpcusto' : '') || (mudoFis(A, s, t) ? 'mudo' : '') || (s.suporte && s.suporte.tipo === 'corpo' && !(A.corpoAlvo = corpoCj ? (!corpoCj.sugado && Math.hypot(corpoCj.x - A.x, corpoCj.z - A.z) < 28 ? corpoCj : null) : acheCorpo(c, A, s.suporte.raio, m.co | 0, t)) ? 'corpo' : '') || (s.cg && !A.isBot ? cargaFalha(A, s.cg, t) : ''); if(fz){ envia(A, { t: 'skfalha', i, m: fz, w: s.armas || undefined, hp: fz === 'hp' ? s.hpAte : undefined }); if(conjOk) A.cd[A.arma + i] = 0; return; } if(s.armas && s.armas.includes('BOW') && (s.proj || s.area) && !A.isBot && A.pers){ const fl = Inv.flecha(A.pers); if(!fl){ envia(A, { t: 'skfalha', i, m: 'flecha' }); return; } envia(A, { t: 'ss', id: fl.id, n: fl.n }); }      /* [humanos 05/12] skill de ataque com arco gasta 1 flecha do grau do arco, como no L2 (Snipe e buffs nao gastam) */      /* [humanos 04/12] arma certa e cargas, como no L2 */
-      if(NATIVO && s.l2 && !gastaMp(A, mpSkill(s, A, s.l2id))){ if(conjOk) A.cd[A.arma + i] = 0; return; } if(!conjOk) A.cd[A.arma + i] = t + (NATIVO && s.l2id && SL2.ehMago(CLASSE_DA_ARMA[A.arma] || '') ? Conj.recarga(s.l2id, s.cd, statusDe(A, t)) : s.cd); A.ultSk = A.arma + i; A.ultSkT = t; A.skPartes = 0; if(s.hpCusto && !A.isBot){ A.hp = Math.max(1, A.hp - s.hpCusto); difunde(c, { t: 'hpc', v: A.id, d: s.hpCusto, hp: A.hp }); }      /* [05/12/2026] hpConsume do aCis (Touch of Life/Death, Sacrifice...) */ A.ultSkMod = s.cg && !A.isBot ? usaCarga(A, s, t) : 1; }
+      if(NATIVO && s.l2 && !gastaMp(A, mpSkill(s, A, s.l2id))){ if(conjOk) A.cd[A.arma + i] = 0; return; } if(!conjOk) A.cd[A.arma + i] = t + (NATIVO && s.l2id && SL2.ehMago(CLASSE_DA_ARMA[A.arma] || '') ? Conj.recarga(s.l2id, s.cd, statusDe(A, t)) : s.cd); A.ultSk = A.arma + i; A.ultSkT = t; (A.skOk = A.skOk || {})[A.ultSk] = t; A.skPartes = 0; if(s.hpCusto && !A.isBot){ A.hp = Math.max(1, A.hp - s.hpCusto); difunde(c, { t: 'hpc', v: A.id, d: s.hpCusto, hp: A.hp }); }      /* [05/12/2026] hpConsume do aCis (Touch of Life/Death, Sacrifice...) */ A.ultSkMod = s.cg && !A.isBot ? usaCarga(A, s, t) : 1; }
     d = { stNiv: s.stNiv, dmg: Math.round(poderL2(s, A) * (A.ultSkMod || 1)), cargaMc: A.ultSkMod && A.ultSkMod !== 1 ? A.ultSkMod : undefined, range: s.range, half: s.half, linha: s.linha, proj: s.proj, area: s.area, zona: s.zona, cura: s.cura, suporte: s.suporte, l2: s.l2, l2id: s.l2id, roubo: s.roubo, cc: s.cc, so: s.so, atord: s.atord, curaNiv: s.curaNiv, niveis: s.niveis, l2niv: s.l2niv, pctNiv: s.pctNiv };      /* [L2] a cura do L2 (curaL2) precisa do id e dos niveis da skill */
     if(s.caminho && isFinite(m.x0) && isFinite(m.z0) && Math.hypot(m.x0 - A.x, m.z0 - A.z) <= (s.lg || 8) + 2) d.p0 = { x: +m.x0, z: +m.z0 };   /* [caminho] Investida: corredor do ponto de partida ate onde o golpe sai (limitado ao avanco da skill) */
     if(s.carga){ const mc = typeof m.mc === 'number' && isFinite(m.mc) ? Math.max(s.carga[0], Math.min(s.carga[1], m.mc)) : s.carga[0]; d.dmg = Math.round(d.dmg * mc); d.cargaMc = mc; }   /* [feixe-escudo] skill carregada: o cliente manda o multiplicador da carga, o servidor limita (sem carga informada = o minimo) */
@@ -980,6 +988,7 @@ wss.on('connection', (ws, req) => {
       else erro = 'Pedido desconhecido.';
       if(!erro) Contas.grava(); envia(J, { t: 'inv', inv: J.pers.inv, erro: erro || undefined, aviso: aviso || undefined }); if(gkOk) envia(J, { t: 'gkok', dest: gkOk });
     }
+    else if(m.t === 'resresp'){ const q = J.resPed; J.resPed = null; if(q && m.ok && q.ate > agora()) q.levanta(); }
     else if(m.t === 'usar'){                                         /* consumivel: o servidor gasta, confere a recarga e devolve o efeito */
       if(!J.pers || (m.id === 'pergaminho_volta' && (J.volta || (J.conj && !J.conj.quebra && agora() < J.conj.fim)))) return; const r = Inv.usar(J.pers, J, String(m.id || '').slice(0, 24), agora());
       if(r.erro){ envia(J, { t: 'inv', inv: J.pers.inv, erro: r.erro }); return; }
@@ -1013,12 +1022,13 @@ wss.on('connection', (ws, req) => {
       const W = mundoDe(c); if(!W || J.morto) return; const t = agora(); J.mhT = (J.mhT || []).filter(x => t - x[0] < 1); const mid = m.id | 0; if(J.mhT.length >= 150 || J.mhT.filter(x => x[1] === mid).length >= 15) return; J.mhT.push([t, mid]); Pets.marcaMob(J, mid, t);      /* [tufao 25/11/2026] skill de area com varios hits (Tufao: 3 por giro): ate 15 hits/s em CADA mob e 150/s no total (antes 30/s no total cortava dano com 4+ mobs em volta) */
       if(mid >= Obras.BASE){ bateObra(c, J, mid, m, t); return; }      /* [siege etapa 2] portao ou torre */
       if(Siege.andamento() && defensor(J)){ const g = W.mobDe && W.mobDe(mid); if(g && g.guarda) return; }      /* [siege etapa 4] defensor nao bate nos proprios guardas */
-      let dn = +m.d || 0, nat = false; const mo0 = NATIVO && W.mobDe ? W.mobDe(m.id | 0) : null;
+      let dn = +m.d || 0, nat = false, crN = false; const mo0 = NATIVO && W.mobDe ? W.mobDe(m.id | 0) : null;
       { const sg = m.k === 's' && mo0 && (SKILLS[J.arma] || [])[m.i | 0]; if(sg && sg.area && sg.area.gruda){      /* [veneno] o cliente diz quem estava na marca; daqui em diante o dano e do servidor */
           if(mo0.morto || J.ultSk !== J.arma + (m.i | 0) || t - (J.ultSkT || 0) > 4 || (sg.area.um && J.dotT === J.ultSkT) || Math.hypot(J.x - mo0.x, J.z - mo0.z) > (sg.range || 18) * 1.85 + 3) return; J.dotT = J.ultSkT; if(W.acorda) W.acorda(J, mid);
-          continuo(mo0, sg, poderL2(sg, J), () => !mo0.morto && W.mobDe(mid) === mo0 && c.jog.get(J.id) === J, q => { W.hit({ id: J.id, x: mo0.x, z: mo0.z }, mid, q, agora(), true); envia(J, { t: 'mdan', id: mid, d: q, c: 0, dot: 1, fx: fxDot(sg) }); }); return; } }
-      if(mo0 && mo0.T && mo0.T.l2 && !mo0.morto && (m.k === 's' || m.k === 'b')){ const r = danoMob(J, mo0, m, t); if(r){ dn = r.dano; nat = true; if(dn > 0) envia(J, { t: 'mdan', id: m.id | 0, d: dn, c: r.crit ? 1 : 0 }); } }      /* [fase5] mob do L2: dano pela formula nativa (o cliente so informa qual golpe/skill acertou) */
+          continuo(mo0, sg, poderL2(sg, J), () => !mo0.morto && W.mobDe(mid) === mo0 && c.jog.get(J.id) === J, q => { const h0 = mo0.hp; W.hit({ id: J.id, x: mo0.x, z: mo0.z }, mid, q, agora(), true); envia(J, { t: 'mdan', id: mid, d: Math.max(1, Math.ceil(h0 - mo0.hp)), c: 0, dot: 1, fx: fxDot(sg) }); }); return; } }
+      if(mo0 && mo0.T && mo0.T.l2 && !mo0.morto && (m.k === 's' || m.k === 'b')){ const r = danoMob(J, mo0, m, t); if(r){ dn = r.dano; nat = true; crN = r.crit; } }      /* [fase5] mob do L2: dano pela formula nativa (o cliente so informa qual golpe/skill acertou) */
       const sr = m.k === 's' && mo0 && !mo0.morto && (SKILLS[J.arma] || [])[m.i | 0], hp0 = sr && sr.roubo && sr.proj ? mo0.hp : 0;
+      if(mo0 && mo0.T && mo0.T.l2 && !mo0.morto && Math.hypot(J.x - mo0.x, J.z - mo0.z) <= 26){ const q = Math.max(0, Math.min(nat ? 90000 : 2500, dn | 0)); if(q > 0) envia(J, { t: 'mdan', id: mid, d: mo0.T.armor ? Math.max(1, Math.round(q * .85)) : q, c: crN ? 1 : 0 }); }      /* [dano-tela 25/12] REGRA: tirou vida, manda numero; venha de onde vier (golpe, skill, zona, projetil) e com o valor que saiu de verdade */
       const mo = W.hit(J, m.id | 0, dn, t, nat); if(hp0 > 0) drena(c, J, mo0.x, mo0.z, Math.max(0, hp0 - Math.max(0, mo0.hp)) * sr.roubo, sr.l2id); if(mo){ abateMundo(c, W, mo); if(W.aoMatar) W.aoMatar(mo); }
     }
     else if(m.t === 'mrefl'){                                       /* [24/12/2026] Reflect Damage / Blazing Skin contra mob: o jogador avisa que o golpe entrou; o valor e o que o SERVIDOR mandou */

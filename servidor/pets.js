@@ -89,7 +89,7 @@ function suporte(c, A, d, m, t){                                                
 function apanha(W, P, ev, t){
   if(!vivo(P)) return; const mo = W.mobDe ? W.mobDe(ev.de) : null; let dano = ev.dmg || 1;
   if(mo && mo.T && mo.T.l2){ const base_ = mo.T.dmg || 1, mul = Math.max(.2, Math.min(4, (ev.dmg || base_) / base_)), r = dep.SL2.fisico(dep.comBuffs(mo, dep.statusMob(mo), t), status(P, t)); dano = Math.max(1, Math.round(r.dano * mul)); }
-  P.hp -= dano; if(P.hp <= 0) some(P.c, P.dono, P, t, 'morreu');
+  P.hp -= dano; dep.envia(P.dono, { t: 'pet', k: 'dano', id: P.id, d: dano }); if(P.hp <= 0) some(P.c, P.dono, P, t, 'morreu');
 }
 /* ---- o dono acertou alguem: o pet ajuda ---- */
 function marcaMob(J, id, t){ J.petAlvo = id; J.petAlvoT = t; J.petAlvoJ = 0; }
@@ -110,7 +110,7 @@ function golpeMob(c, J, P, W, mo, st, t){
   const r = dep.SL2.fisico(st, dep.comBuffs(mo, dep.statusMob(mo), t)), dano = Math.max(1, Math.round(r.dano));
   const dono = !(J.petAlvo === mo.id && t - (J.petAlvoT || 0) < 3);
   const morto = W.hit({ id: J.id, x: P.x, z: P.z, y: P.y }, mo.id, dano, t, true);      /* o abate (XP, drop) vai para o dono */
-  dep.envia(J, { t: 'mdan', id: mo.id, d: dano, c: r.crit ? 1 : 0, pet: 1 });
+  dep.envia(J, { t: 'mdan', id: mo.id, d: mo.T.armor ? Math.max(1, Math.round(dano * .85)) : dano, c: r.crit ? 1 : 0, pet: 1 });
   if(morto){ dep.abateMundo(c, W, morto); if(W.aoMatar) W.aoMatar(morto); }
   else if(dono && !mo.foco) mo.alvo = P.id;                                              /* o mob passa a bater no pet quando o dono nao esta batendo nele */
 }
@@ -127,7 +127,7 @@ function tickCubos(c, J, W, t){
     dep.difunde(c, { t: 'cubo', de: J.id, cid: k.cid, x: r2(ax), z: r2(az) });
     if(k.cid === 6){ if(V) dep.ccJog(c, J, V, { e: 'prende', t: 2 }, t); else if(W.controla) W.controla(J, mo.id, 'prende', 2, t); continue; }      /* Binding Cubic: prende 2 s (regra DN) */
     if(V){ const r = dep.SL2.magico(dep.statusDe(J, t), dep.statusDe(V, t), k.poder); dep.fere(c, J, V, 0, t, 0, { fixo: Math.max(1, Math.round(r.dano)) }); }
-    else { const r = dep.SL2.magico(dep.statusDe(J, t), dep.comBuffs(mo, dep.statusMob(mo), t), k.poder), dano = Math.max(1, Math.round(r.dano)), morto = W.hit(J, mo.id, dano, t, true); dep.envia(J, { t: 'mdan', id: mo.id, d: dano, c: r.crit ? 1 : 0, pet: 1 }); if(morto){ dep.abateMundo(c, W, morto); if(W.aoMatar) W.aoMatar(morto); } }
+    else { const r = dep.SL2.magico(dep.statusDe(J, t), dep.comBuffs(mo, dep.statusMob(mo), t), k.poder), dano = Math.max(1, Math.round(r.dano)), morto = W.hit(J, mo.id, dano, t, true); dep.envia(J, { t: 'mdan', id: mo.id, d: mo.T.armor ? Math.max(1, Math.round(dano * .85)) : dano, c: r.crit ? 1 : 0, pet: 1 }); if(morto){ dep.abateMundo(c, W, morto); if(W.aoMatar) W.aoMatar(morto); } }
   }
 }
 function tick(c, t, dt){

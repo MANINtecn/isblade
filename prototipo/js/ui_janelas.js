@@ -56,12 +56,16 @@
         return !!(el && el.style.display !== 'none');
       },
       fechar: function(){
-        var el = document.getElementById('painelMorte');
-        if(el){
-          var btn = el.querySelector('button');
-          if(btn) btn.click();
-        }
+        /* [morte-l2] como no L2: Esc nao escolhe nada; o jogador clica no botao */
       }
+    },
+    {
+      id: 'pergunta_res',
+      nome: 'Pergunta de ressurreicao (DialogBox do L2)',
+      prioridade: 99,
+      el: function(){ return document.getElementById('perguntaRes'); },
+      aberta: function(){ return !!document.getElementById('perguntaRes'); },
+      fechar: function(){ if(window.MorteL2) MorteL2.cancela(); }
     },
     {
       id: 'painel_admin',

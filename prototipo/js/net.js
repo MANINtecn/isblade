@@ -448,8 +448,10 @@ export const Net = (function(){
     } else if(m.t === 'die'){
       if(m.v === N.id) ctx.sysMsg(m.na + ' derrotou voce'); else { e = remotos.get(m.v); if(e){ e.morto = true; e.curA = ''; if(e.tag) desenhaTag(e); } ctx.sysMsg(m.na + ' derrotou ' + m.nv); }
     } else if(m.t === 'resp'){
-      if(m.id === N.id){ ctx.meResp(m.x, m.z, m.hp / (m.pm || N.eu.pmax || 100), !!m.keep, m.y, !!m.tp); }
+      if(m.id === N.id){ if(window.MorteL2) MorteL2.cancela(); ctx.meResp(m.x, m.z, m.hp / (m.pm || N.eu.pmax || 100), !!m.keep, m.y, !!m.tp); }
       else { e = remotos.get(m.id); if(e){ e.morto = false; e.hp = m.hp; e.curA = ''; if(!m.keep){ e.x = e.tx = m.x; e.z = e.tz = m.z; } if(e.tag) desenhaTag(e); } }
+    } else if(m.t === 'resreq'){      /* [morte-l2 25/12] alguem quer me ressuscitar: a pergunta nativa do L2 */
+      if(window.MorteL2) MorteL2.pergunta(m.n || '', function(v){ send({ t: 'resresp', ok: v }); }); else send({ t: 'resresp', ok: 1 });
     } else if(m.t === 'duelreq'){
       pedDuelo = { de: m.de, nome: m.nome, ate: Date.now() + 15000 }; pedido = pedDuelo; ctx.banner('DESAFIO DE DUELO', m.nome + ' desafia voce', '#ffd166'); desenhaPed();
     } else if(m.t === 'duelsent'){ ctx.sysMsg('Desafio enviado para ' + m.nome + '...');
@@ -944,7 +946,8 @@ export const Net = (function(){
   if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){ N._dbgSend = send; N._dbgRemotos = remotos; }      /* so testes locais */
   N.mhit = function(id, d, an){      /* [fase5] alem do dano do cliente (usado so em mob que nao e do L2), diz QUAL golpe acertou: o servidor calcula o dano pela formula do L2 */
     if(!N.on) return; var o = { t: 'mhit', id: id, d: Math.round(d) };
-    if(an){ if(an.skill){ var sk = ctx.skills(), i = -1; for(var j = 0; j < sk.length; j++) if(sk[j].name === an.skill.name){ i = j; break; } if(i >= 0){ o.k = 's'; o.i = i; if(typeof an.mc === 'number') o.mc = an.mc; } } else if(an.id && BASICOS[an.id]) o.k = 'b'; }
+    if(an){ if(an.skill && an.skill.bas) o.k = 'b';      /* [dano-tela 25/12] ataque padrao que voa (Wind Strike do mago, flecha, Lamina de Luz): ia sem dizer o golpe, entao nao tinha numero nem a formula do L2 */
+      else if(an.skill){ var sk = ctx.skills(), i = -1; for(var j = 0; j < sk.length; j++) if(sk[j].name === an.skill.name){ i = j; break; } if(i >= 0){ o.k = 's'; o.i = i; if(typeof an.mc === 'number') o.mc = an.mc; } } else if(an.id && BASICOS[an.id]) o.k = 'b'; }
     send(o); };
   N.mfx = function(id, o){ if(N.on) send({ t: 'mfx', id: id, k: o.k, x: Math.round((o.x || 0) * 100) / 100, z: Math.round((o.z || 0) * 100) / 100, s: o.s || 0, so: o.so || undefined }); };
   N.refleteMob = function(de){ if(N.on) send({ t: 'mrefl', de: de }); };      /* [24/12/2026] o golpe do mob entrou com Reflect ligado */
