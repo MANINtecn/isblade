@@ -34,9 +34,13 @@
   +'filter:drop-shadow(1px 0 0 #2a0000) drop-shadow(-1px 0 0 #2a0000) drop-shadow(0 1px 0 #2a0000) drop-shadow(0 -1px 0 #2a0000) drop-shadow(0 1px 2px rgba(0,0,0,.8))}'
   +'@keyframes dnEntra{0%{opacity:0;scale:2}60%{opacity:1;scale:.95}100%{opacity:1;scale:1}}'      /* [dano-tela 25/11/2026] entra e FICA: quem tira e a pilha (some 1 s depois do ultimo hit, de cima para baixo) */
   +'@keyframes dnSai{to{opacity:0;translate:0 -12px}}';
-  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+  var st=document.createElement('style');if(window.QUAL&&QUAL.touch)css=css.replace(/drop-shadow\((-?)2px 0 0/g,'drop-shadow($11px 0 0').replace(/drop-shadow\(0 (-?)2px 0 /g,'drop-shadow(0 $11px 0 ');/* contorno fino no numero menor */st.textContent=css;document.head.appendChild(st);
 
   var PILHA={},TAM={n:50,c:66,r:44,t:76,v:34,s:32},MAXP=6,OCIOSO=1000;      /* [dano-tela 25/11/2026] como no Cabal (video lido quadro a quadro): coluna de ate 6 linhas, some ~1 s depois do ultimo hit */      /* [dano-tela 23/11/2026] numeros maiores (eram 30/40/30) */
+  /* [dano-celular 26/12/2026] dono: 'no celular o dano esta em cima do personagem e do monstro, sujando a tela'. O tamanho era fixo em px (14% da altura do celular): agora acompanha a tela (metade em 360 px) e o
+     numero nasce ACIMA do ponto pedido, sem tapar o corpo nem a etiqueta. Veneno sai ao lado da coluna. No PC nada muda. */
+  var TOQ=!!(window.QUAL&&QUAL.touch);
+  function esc(){return TOQ?Math.max(.5,Math.min(1,innerHeight/720)):(innerWidth<700?.85:1);}
   function camada(){return document.getElementById('floats')||document.body;}
   /* [hits-cabal] total de uma skill de varios golpes: numero dourado grande acima da pilha ('x7 GOLPES  2 CRIT') */
   function total(valor,pos,n,c,chave,camera){
@@ -60,7 +64,8 @@
         tipo=TAM[tipo]?tipo:'n';
         var v=new THREE.Vector3(pos.x,pos.y,pos.z).project(camera);
         if(v.z>1)return;/* atras da camera */
-        var x=(v.x*.5+.5)*innerWidth,y=(-v.y*.5+.5)*innerHeight,tam=TAM[tipo]*(innerWidth<700?.85:1);
+        var x=(v.x*.5+.5)*innerWidth,y=(-v.y*.5+.5)*innerHeight,tam=TAM[tipo]*esc()*(TOQ&&(tipo==='v'||tipo==='s')?1.15:1);
+        if(TOQ){y-=tam*.35;if(tipo==='v'||tipo==='s')x-=TAM.n*esc()*1.5;}
         /* [dano-tela 23/11/2026] pilha por alvo: o numero NOVO nasce embaixo e empurra os anteriores para cima (ate 8); a pilha some junta quando os hits param */
         y=Math.max(tam*3.2,Math.min(innerHeight-70,y));      /* [dano-tela 24/11/2026] o numero NOVO sempre cabe na tela (chefe grande perto da camera empurrava tudo para cima do topo) */
         var k=chave||'_',P=PILHA[k]||(PILHA[k]=[]),i,passo=tam*.3,mx=tipo==='v'||tipo==='s'?4:MAXP;      /* [encavala 25/12/2026] dono: 'um dano encavala em cima do outro, como no Cabal'. O algarismo mede 0,64 do tamanho da letra: passo 0,3 = o novo cobre metade do anterior, em TODO tipo de dano (o veneno usava 0,72 e virava uma coluna sem encostar) */      /* [dano-tela 25/11/2026] ESCADINHA do Cabal (video 1:44, quadro a quadro): o hit novo fica NA FRENTE e cobre a parte de baixo do anterior; do de cima aparece ~metade. Sem tremido, sem desvio lateral */
