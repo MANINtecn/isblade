@@ -8,7 +8,10 @@
    REGRA de preparo: os shaders sao compilados antes de aparecer (preparar no carregamento do modelo; se faltar, liga() compila e so mostra quando terminar). */
 (function(){
   var THREE = null, CENA = null, PREP = null, ATIVAS = [], MATS = {}, UT = { value: 0 }, UESC = { value: 600 }, PRONTO = {}, PTS_MAT = null;
-  var NPART = 120, TAXA = 40;
+  var NPART = 150, TAXA = 40;
+  /* [26/12] chefes do L2 tem tamanho nativo (Kracha 2,5 m; os antigos eram 3x maiores): sem reforco a aura virava so um contorno fino. O reforco cresce o halo e as brasas ate a aura
+     sumir so onde sumia antes; chefe de ~6 m para cima fica como era. */
+  function reforco(m){ var alt = (m.T && m.T.altura || 1.8) * (m.esc || 1); return Math.max(1, Math.min(2.4, 6 / alt)); }
 
   var RIM_VS = [
     '#include <common>',
@@ -76,17 +79,17 @@
 
   function cor(css){ return new THREE.Color(css || '#ffb03a'); }
 
-  function matRim(css, map, skin, halo){
-    var k = css + '|' + (map ? map.uuid : '-') + '|' + (skin ? 1 : 0) + '|' + (halo ? 1 : 0);
+  function matRim(css, map, skin, halo, rf){
+    var k = (halo ? (rf || 1).toFixed(2) : 1) + '|' + css + '|' + (map ? map.uuid : '-') + '|' + (skin ? 1 : 0) + '|' + (halo ? 1 : 0);
     if(MATS[k]) return MATS[k];
     var m = new THREE.ShaderMaterial({
-      uniforms: { uCor: { value: cor(css) }, uT: UT, uA: { value: 1 }, uPush: { value: .01 }, uExp: { value: halo ? 1.15 : 2.0 }, uGanho: { value: halo ? 1.1 : 2.1 }, uMap: { value: map || null }, uTemMap: { value: map ? 1 : 0 } },
+      uniforms: { uCor: { value: cor(css) }, uT: UT, uA: { value: 1 }, uPush: { value: .01 }, uExp: { value: halo ? 1.15 : 2.0 }, uGanho: { value: halo ? 1.1 * Math.min(1.7, rf || 1) : 2.1 }, uMap: { value: map || null }, uTemMap: { value: map ? 1 : 0 } },
       vertexShader: RIM_VS, fragmentShader: RIM_FS, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.FrontSide });
     m.userData.aura = 1; MATS[k] = m; return m;
   }
 
   /* cascas das malhas da raiz (presas ao esqueleto de cada malha) */
-  function cascas(raiz, css){
+  function cascas(raiz, css, rf){
     var L = [];
     raiz.traverse(function(n){
       if(!n.isMesh || (n.userData && n.userData.aura)) return;
@@ -95,10 +98,10 @@
       if(!g.boundingSphere) g.computeBoundingSphere();
       /* duas cascas por malha: contorno nitido colado no corpo + halo largo e macio que "vaza" pra fora da silhueta (energia do chefe) */
       [[false, .03], [true, .11]].forEach(function(cf){
-        var mat = matRim(css, mt && mt.map, !!n.isSkinnedMesh, cf[0]), c;
+        var mat = matRim(css, mt && mt.map, !!n.isSkinnedMesh, cf[0], rf), c;
         if(n.isSkinnedMesh){ c = new THREE.SkinnedMesh(g, mat); c.bind(n.skeleton, n.bindMatrix); c.bindMode = n.bindMode; }
         else c = new THREE.Mesh(g, mat);
-        c.userData.aura = 1; c.userData.push = g.boundingSphere.radius * cf[1]; c.frustumCulled = false; c.renderOrder = 5;
+        c.userData.aura = 1; c.userData.push = g.boundingSphere.radius * cf[1] * (cf[0] ? Math.min(1.8, rf || 1) : 1); c.frustumCulled = false; c.renderOrder = 5;
         c.onBeforeRender = function(){ mat.uniforms.uPush.value = c.userData.push; mat.uniformsNeedUpdate = true; };      /* material dividido entre cascas: sobe o uPush de cada uma */
         L.push([n, c]);
       });
@@ -139,7 +142,7 @@
     },
     liga: function(m, css, srcRaiz){
       if(!THREE || !m || !m.modelo || m.aura) return;
-      var L = cascas(m.modelo, css), A = { m: m, cascas: [], fontes: [], pts: novoPts(css), vis: false, peso: 0 };
+      var rf = reforco(m), L = cascas(m.modelo, css, rf), A = { rf: rf, m: m, cascas: [], fontes: [], pts: novoPts(css), vis: false, peso: 0 };
       L.forEach(function(par){
         var n = par[0], c = par[1]; c.visible = false; n.parent.add(c);
         c.position.copy(n.position); c.quaternion.copy(n.quaternion); c.scale.copy(n.scale);
@@ -167,10 +170,10 @@
         for(var c = 0; c < A.cascas.length; c++) A.cascas[c].visible = vivo && perto;
         P.p.visible = A.vis && perto;
         if(!P.p.visible) continue;
-        var g = P.p.geometry, pos = g.attributes.position.array, vida = g.attributes.aVida.array, tam = g.attributes.aTam.array, esc = m.esc || 1, alt = (m.T && m.T.altura || 1.8) * esc;
+        var g = P.p.geometry, pos = g.attributes.position.array, vida = g.attributes.aVida.array, tam = g.attributes.aTam.array, esc = m.esc || 1, alt = (m.T && m.T.altura || 1.8) * esc * A.rf;
         /* nasce: vertice sorteado da malha ja animada */
         if(vivo && A.peso){
-          P.acc += dt * TAXA * (dc < 30 ? 1 : .5);
+          P.acc += dt * TAXA * (dc < 30 ? 1 : .5) * Math.min(1.8, A.rf);
           while(P.acc >= 1){
             P.acc -= 1; var r = Math.random() * A.peso, f = 0; while(f < A.fontes.length - 1 && r >= A.fontes[f][1]){ r -= A.fontes[f][1]; f++; }
             var n = A.fontes[f][0], vi = Math.floor(Math.random() * A.fontes[f][1]);

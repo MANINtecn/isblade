@@ -49,7 +49,7 @@
     (D.lojas[lojaAtual] || []).forEach(function(id){
       var c = D.consumiveis[id];
       if(!c){ var q = op.equip && op.equip(id), P = q && D.equip && D.equip[q.grau], pr = q && q.preco ? q.preco : P && (q.slot === 'weapon' ? P.arma : P.armadura); if(!pr) return;
-        out.push({ id: id, nome: q.nome, ico: q.ico || '', preco: pr, eq: true, det: esc(q.tipo || '') + ' · ' + q.tag + ' · ' + esc(q.stats) });      /* tag do grau ja vem em HTML */ return; }
+        out.push({ id: id, nome: q.nome, ico: q.ico || '', preco: pr, eq: true, det: q.tag, ii: window.ItemInfo ? ItemInfo.html(id, 0) : '' });      /* tag do grau ja vem em HTML */ return; }
       out.push({ id: id, nome: c.nome, ico: window.InvUI ? InvUI.icone(id, { tam: 32 }) : '', preco: c.preco, eq: false, det: esc(c.desc || '') + ' · você tem ' + ((s.consum && s.consum[id]) | 0) });
     });
     return out;
@@ -61,7 +61,7 @@
     if(sel && sel[0] === 'c') x = it8.filter(function(y){ return 'c:' + y.id === sel; })[0];
     if(sel && sel[0] === 'k'){ k = +sel.slice(2); var c = cesta[k]; x = c && it8.filter(function(y){ return y.id === c.id; })[0]; }
     if(!x) return '<div class="info"><small>Toque num item para ver; toque duas vezes (ou "Pôr na lista") para comprar.</small></div>';
-    return '<div class="info"><b>' + esc(x.nome) + '</b><small>' + x.det + '</small><small style="color:#f5c451">' + x.preco.toLocaleString('pt-BR') + ' A' + (k >= 0 && cesta[k].q > 1 ? ' x' + cesta[k].q : '') + '</small>' +
+    return '<div class="info"><b>' + esc(x.nome) + '</b><small>' + x.det + '</small>' + (x.ii || '') + '<small style="color:#f5c451">' + x.preco.toLocaleString('pt-BR') + ' A' + (k >= 0 && cesta[k].q > 1 ? ' x' + cesta[k].q : '') + '</small>' +
       (k >= 0 ? '<button type="button" data-rem="' + k + '">Tirar da lista</button>' : '<button type="button" data-add="' + esc(x.id) + '" data-q="1">Pôr na lista</button>' + (x.eq ? '' : '<button type="button" data-add="' + esc(x.id) + '" data-q="10">x10</button>')) + '</div>';
   }
   function desenha(){
@@ -79,11 +79,11 @@
         h += '<div class="ln"><div class="n"><b>Adena no baú: <span style="color:#f5c451">' + ((ARM.adena | 0).toLocaleString('pt-BR')) + '</span></b></div><input id="armQtd" type="number" min="1" placeholder="quantia" style="width:90px;font:inherit;background:#0b1428;color:#fff;border:1px solid #2b3a63;border-radius:6px;padding:5px"><button type="button" data-a="guardarA">Guardar</button><button type="button" data-a="retirarA">Retirar</button></div>';
         h += '<div style="margin:8px 0 2px;font-weight:700;letter-spacing:.1em">NO BAÚ (' + bau.length + '/' + C.max + ')</div>';
         if(!bau.length) h += '<div class="msg">Vazio.</div>';
-        bau.forEach(function(it){ var d = dsc(it); h += '<div class="ln"><div class="n"><b style="color:' + esc(d.cor || '#fff') + '">' + ((it.en | 0) ? '+' + (it.en | 0) + ' ' : '') + esc(d.nome) + '</b> <small>' + esc(d.raridade || it.rar) + '</small></div><button type="button" data-r="' + esc(it.uid) + '">Retirar</button></div>'; });
+        bau.forEach(function(it){ var d = dsc(it); h += '<div class="ln"><div class="n"><b' + (it.base ? ' data-ii-toque="1" data-ii="' + esc(it.base) + '|' + (it.en | 0) + '"' : '') + ' style="color:' + esc(d.cor || '#fff') + '">' + ((it.en | 0) ? '+' + (it.en | 0) + ' ' : '') + esc(d.nome) + '</b> <small>' + esc(d.raridade || it.rar) + '</small></div><button type="button" data-r="' + esc(it.uid) + '">Retirar</button></div>'; });
         h += '<div style="margin:8px 0 2px;font-weight:700;letter-spacing:.1em">NA MOCHILA</div>';
         var mo = (s.todos || []).filter(function(i){ return !i.equip; });
         if(!mo.length) h += '<div class="msg">Nada para guardar (o que está equipado não aparece).</div>';
-        mo.forEach(function(it){ h += '<div class="ln"><div class="n"><b style="color:' + esc(it.cor || '#fff') + '">' + ((it.en | 0) ? '+' + (it.en | 0) + ' ' : '') + esc(it.nome) + '</b> <small>' + esc(it.raridade || it.rar) + '</small></div><span class="pr">' + C.taxa + ' A</span><button type="button" data-g="' + esc(it.uid) + '">Guardar</button></div>'; });
+        mo.forEach(function(it){ h += '<div class="ln"><div class="n"><b' + (it.base ? ' data-ii-toque="1" data-ii="' + esc(it.base) + '|' + (it.en | 0) + '"' : '') + ' style="color:' + esc(it.cor || '#fff') + '">' + ((it.en | 0) ? '+' + (it.en | 0) + ' ' : '') + esc(it.nome) + '</b> <small>' + esc(it.raridade || it.rar) + '</small></div><span class="pr">' + C.taxa + ' A</span><button type="button" data-g="' + esc(it.uid) + '">Guardar</button></div>'; });
       }
     }
     else if(fer){
@@ -91,7 +91,7 @@
       h += '<div class="msg" style="margin:0 0 6px">Até +' + e.seguro + ' é seguro. Depois, se falhar, o item <b style="color:#ff8a5a">quebra</b>. A arma brilha a partir de +4.</div>';
       (s.todos || []).forEach(function(it){
         var n = it.en | 0, alvo = n + 1, max = n >= e.max, ch = max ? 0 : chanceEnc(alvo), cu = max ? 0 : custoEnc(it.slot, alvo), bc = window.Brilho ? Brilho.cor(n) : null;
-        h += '<div class="ln"><div class="n"><b style="color:' + esc(it.cor || '#fff') + '">' + (n ? '+' + n + ' ' : '') + esc(it.nome) + '</b>' + (bc ? ' <span style="color:' + bc + '">◆</span>' : '') + (it.equip ? ' <small style="display:inline;color:#7dff9a">equipado</small>' : '') +
+        h += '<div class="ln"><div class="n"><b' + (it.base ? ' data-ii-toque="1" data-ii="' + esc(it.base) + '|' + (it.en | 0) + '"' : '') + ' style="color:' + esc(it.cor || '#fff') + '">' + (n ? '+' + n + ' ' : '') + esc(it.nome) + '</b>' + (bc ? ' <span style="color:' + bc + '">◆</span>' : '') + (it.equip ? ' <small style="display:inline;color:#7dff9a">equipado</small>' : '') +
           '<small>' + (max ? 'Máximo' : '+' + alvo + ': ' + (ch >= 1 ? '<span style="color:#7dff9a">seguro</span>' : '<span style="color:#ffb35a">' + Math.round(ch * 100) + '% (falha quebra)</span>') + ' · bônus +' + Math.round(L.bonusEnc(alvo) * 100) + '% nos status') + '</small></div>' +
           '<span class="pr">' + (max ? '' : cu + ' A') + '</span>' + (max ? '' : '<button type="button" data-e="' + esc(it.uid) + '"' + (ch < 1 ? ' data-risco="1"' : '') + '>Encantar</button>') + '</div>';
       });
@@ -99,11 +99,11 @@
     else if(aba === 'comprar'){                                         /* [grade L2] 03/12/2026 (dono: "mostra em lista e nao em multicell igual ao L2"): grade da loja em cima, lista de compra embaixo */
       var it8 = itensLoja(s), tot = 0;
       h += '<div class="tt"><span>Itens da loja</span><span>' + it8.length + '</span></div><div class="gr">';
-      it8.forEach(function(x){ h += '<div class="cel' + (selG === 'c:' + x.id ? ' sel' : '') + (x.preco > (s.adena | 0) ? ' caro' : '') + '" data-gc="' + esc(x.id) + '" title="' + esc(x.nome + ' · ' + x.preco.toLocaleString('pt-BR') + ' A') + '">' + x.ico + '</div>'; });
+      it8.forEach(function(x){ h += '<div class="cel' + (selG === 'c:' + x.id ? ' sel' : '') + (x.preco > (s.adena | 0) ? ' caro' : '') + '" data-gc="' + esc(x.id) + '" ' + (x.eq ? 'data-ii="' + esc(x.id) + '|0"' : 'title="' + esc(x.nome + ' · ' + x.preco.toLocaleString('pt-BR') + ' A') + '"') + '>' + x.ico + '</div>'; });
       h += vazias(it8.length, 8) + '</div>';
       h += '<div class="tt"><span>Lista de compra</span><span>' + cesta.length + '</span></div><div class="gr min">';
       cesta.forEach(function(c, k){ var x = it8.filter(function(y){ return y.id === c.id; })[0]; if(!x) return; tot += x.preco * c.q;
-        h += '<div class="cel' + (selG === 'k:' + k ? ' sel' : '') + '" data-gk="' + k + '" title="' + esc(x.nome) + '">' + x.ico + (c.q > 1 ? '<span class="qt">' + c.q + '</span>' : '') + '</div>'; });
+        h += '<div class="cel' + (selG === 'k:' + k ? ' sel' : '') + '" data-gk="' + k + '" ' + (x.eq ? 'data-ii="' + esc(x.id) + '|0"' : 'title="' + esc(x.nome) + '"') + '>' + x.ico + (c.q > 1 ? '<span class="qt">' + c.q + '</span>' : '') + '</div>'; });
       h += vazias(cesta.length, 8) + '</div>';
       h += info(selG, it8, s);
       h += '<div class="pe"><span class="tot">Total: <b>' + tot.toLocaleString('pt-BR') + '</b> A</span><button type="button" data-lp="1"' + (cesta.length ? '' : ' disabled') + '>Limpar</button><button type="button" data-ok="c"' + (!cesta.length || tot > (s.adena | 0) ? ' disabled' : '') + '>Comprar</button></div>';
@@ -113,14 +113,14 @@
       vendaSel = vendaSel.filter(function(u){ return b.some(function(it){ return it.uid === u; }); });
       var livres = b.filter(function(it){ return vendaSel.indexOf(it.uid) < 0; });
       h += '<div class="tt"><span>Sua mochila</span><span>' + livres.length + '</span></div><div class="gr">';
-      livres.forEach(function(it){ h += '<div class="cel' + (selG === 'v:' + it.uid ? ' sel' : '') + '" data-gv="' + esc(it.uid) + '" title="' + esc(it.nome + ' · ' + prV(it) + ' A') + '" style="border-color:' + esc(it.cor || '#2e2a22') + '">' + (it.ico || '') + ((it.en | 0) ? '<span class="qt">+' + (it.en | 0) + '</span>' : '') + '</div>'; });
+      livres.forEach(function(it){ h += '<div class="cel' + (selG === 'v:' + it.uid ? ' sel' : '') + '" data-gv="' + esc(it.uid) + '" data-ii="' + esc(it.base) + '|' + (it.en | 0) + '" style="border-color:' + esc(it.cor || '#2e2a22') + '">' + (it.ico || '') + ((it.en | 0) ? '<span class="qt">+' + (it.en | 0) + '</span>' : '') + '</div>'; });
       h += vazias(livres.length, 8) + '</div>';
       h += '<div class="tt"><span>Lista de venda</span><span>' + vendaSel.length + '</span></div><div class="gr min">';
       vendaSel.forEach(function(u){ var it = b.filter(function(q){ return q.uid === u; })[0]; tv += prV(it);
-        h += '<div class="cel' + (selG === 'w:' + u ? ' sel' : '') + '" data-gw="' + esc(u) + '" title="' + esc(it.nome) + '" style="border-color:' + esc(it.cor || '#2e2a22') + '">' + (it.ico || '') + '</div>'; });
+        h += '<div class="cel' + (selG === 'w:' + u ? ' sel' : '') + '" data-gw="' + esc(u) + '" data-ii="' + esc(it.base) + '|' + (it.en | 0) + '" style="border-color:' + esc(it.cor || '#2e2a22') + '">' + (it.ico || '') + '</div>'; });
       h += vazias(vendaSel.length, 8) + '</div>';
       var sv = selG && /^[vw]:/.test(selG) ? b.filter(function(q){ return q.uid === selG.slice(2); })[0] : null;
-      h += '<div class="info">' + (sv ? '<b style="color:' + esc(sv.cor || '#ffd166') + '">' + ((sv.en | 0) ? '+' + (sv.en | 0) + ' ' : '') + esc(sv.nome) + '</b><small>' + esc(sv.raridade || sv.rar) + ' · vende por ' + prV(sv) + ' A</small>' +
+      h += '<div class="info">' + (sv ? '<b style="color:' + esc(sv.cor || '#ffd166') + '">' + ((sv.en | 0) ? '+' + (sv.en | 0) + ' ' : '') + esc(sv.nome) + '</b><small>' + 'Vende por ' + prV(sv) + ' A</small>' + (window.ItemInfo ? ItemInfo.html(sv.base, sv.en) : '') +
         (selG[0] === 'v' ? '<button type="button" data-addv="' + esc(sv.uid) + '">Pôr na lista</button>' : '<button type="button" data-remv="' + esc(sv.uid) + '">Tirar da lista</button>') :
         '<small>' + (b.length ? 'Toque num item para ver; toque duas vezes (ou "Pôr na lista") para vender.' : 'Nada para vender (o que está equipado não aparece).') + '</small>') + '</div>';
       h += '<div class="pe"><span class="tot">Total: <b>' + tv.toLocaleString('pt-BR') + '</b> A</span><button type="button" data-lp="1"' + (vendaSel.length ? '' : ' disabled') + '>Limpar</button><button type="button" data-ok="v"' + (vendaSel.length ? '' : ' disabled') + '>Vender</button></div>';

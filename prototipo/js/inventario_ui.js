@@ -180,7 +180,7 @@
           var b = base(eqIt.base), r = R[eqIt.rar] || {}, g = G[(b && b.grau) || 'sem'] || {};
           var iconItem = b || eqIt.base || 'sword_long';
           h.push(
-            '<div class="l2-item-slot' + (sel === eqIt.uid ? ' sel' : '') + '" draggable="true" data-u="' + esc(eqIt.uid) + '" data-slot="' + sKey + '" data-eq="1" title="' + esc(op.nome(eqIt)) + ' (Clique direito para desequipar)" style="left:' + pos.x + 'px;top:' + pos.y + 'px;">' +
+            '<div class="l2-item-slot' + (sel === eqIt.uid ? ' sel' : '') + '" draggable="true" data-u="' + esc(eqIt.uid) + '" data-slot="' + sKey + '" data-eq="1" data-ii="' + esc(eqIt.base) + '|' + (eqIt.en | 0) + '" style="left:' + pos.x + 'px;top:' + pos.y + 'px;">' +
               U.icone(iconItem, { tam: 32, slot: sKey }) +
               ((eqIt.en | 0) ? '<span class="en">+' + (eqIt.en | 0) + '</span>' : '') +
               ((b && b.grau && b.grau !== 'sem') ? '<span class="gr" style="color:' + (g.css || '#fff') + '">' + esc(b.grau) + '</span>' : '') +
@@ -244,7 +244,7 @@
             var b = base(it.base), r = R[it.rar] || {}, g = G[(b && b.grau) || 'sem'] || {};
             var iconItem = b || it.base || 'sword_long';
             h.push(
-              '<div class="l2-item-slot' + (sel === it.uid ? ' sel' : '') + '" draggable="true" data-u="' + esc(it.uid) + '" data-bag="1" title="' + esc(op.nome(it)) + ' (Clique direito para equipar)" style="left:' + sx + 'px;top:' + sy + 'px;">' +
+              '<div class="l2-item-slot' + (sel === it.uid ? ' sel' : '') + '" draggable="true" data-u="' + esc(it.uid) + '" data-bag="1" data-ii="' + esc(it.base) + '|' + (it.en | 0) + '" style="left:' + sx + 'px;top:' + sy + 'px;">' +
                 U.icone(iconItem, { tam: 32, slot: sKey }) +
                 ((it.en | 0) ? '<span class="en">+' + (it.en | 0) + '</span>' : '') +
                 ((b && b.grau && b.grau !== 'sem') ? '<span class="gr" style="color:' + (g.css || '#fff') + '">' + esc(b.grau) + '</span>' : '') +
@@ -271,6 +271,7 @@
             '<div class="l2-inv-tooltip">',
             '  <b style="color:#ffd166">' + esc(cDef.name) + '</b>',
             '  <small>Consumível · Quantidade: ' + qtdC + '</small>',
+            (window.ItemInfo ? ItemInfo.consumo(ldC[cKey]) : ''),
             '  <small style="color:#8fa4c2;margin-top:4px;display:block;">' + (cDef.ss ? (TOQ ? 'Uso automático (' : 'Clique direito liga/desliga o uso automático (') + (ssAuto.indexOf(cKey) >= 0 ? 'LIGADO' : 'desligado') + '). Só vale no grau da sua arma.' : cDef.fl ? 'Munição do arco do mesmo grau: gasta 1 por tiro.' : TOQ ? '' : 'Dica: Clique com o botão direito para usar imediatamente.') + '</small>',
             '  <div class="l2-inv-tooltip-bts">',
             '    <button type="button" class="l2-inv-btn" data-a="usar" data-v="' + esc(cDef.id) + '">' + (cDef.ss ? (ssAuto.indexOf(cKey) >= 0 ? 'DESLIGAR' : 'LIGAR') : 'USAR') + '</button>',
@@ -286,8 +287,8 @@
             h.push(
               '<div class="l2-inv-tooltip">',
               '  <b style="color:' + (r.css || '#ffd166') + '">' + esc(op.nome(it)) + ((it.en | 0) ? ' +' + (it.en | 0) : '') + '</b>',
-              '  <small>' + esc(r.name || 'Comum') + ' · ' + esc(g.name || 'Sem Grau') + '</small>',
-              '  <small style="color:#d4af37">' + esc(op.statsDe ? statTxt(op.statsDe(it)) : '') + '</small>',
+              '  <small>' + esc(g.name || 'Sem Grau') + '</small>',
+              (window.ItemInfo ? ItemInfo.html(it.base, it.en) : ''),      /* [item-info 26/12] status como no L2 */
               TOQ ? '' : '  <small style="color:#8fa4c2;margin-top:4px;display:block;">Dica: Botão direito para ' + (slotEq ? 'desequipar' : 'equipar') + ' ou arraste para ' + (slotEq ? 'a bolsa' : 'o corpo') + '.</small>',
               '  <div class="l2-inv-tooltip-bts">',
               (slotEq ? '<button type="button" class="l2-inv-btn" data-a="tirar" data-v="' + slotEq + '">TIRAR</button>' : '<button type="button" class="l2-inv-btn" data-a="equip" data-v="' + esc(it.uid) + '">EQUIPAR</button>'),
@@ -546,16 +547,4 @@
       window.L2Drag.restore('inv');
     }
   };
-
-  function statTxt(st){
-    if(!st) return '';
-    var out = [];
-    if(st.hp) out.push('Vida +' + st.hp);
-    if(st.pAtk) out.push('P.Atk +' + st.pAtk);
-    if(st.mAtk) out.push('M.Atk +' + st.mAtk);
-    if(st.pDef) out.push('P.Def +' + st.pDef);
-    if(st.mDef) out.push('M.Def +' + st.mDef);
-    if(st.crit) out.push('Crit +' + st.crit);
-    return out.join(' · ');
-  }
 })();
