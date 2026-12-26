@@ -79,9 +79,9 @@ window.MapaVivo = (function(){
     var base = 'assets/maps/' + M.C.pasta + '/', C = M.C, t0 = performance.now(), tk = M.tok;
     M.bpend = fetch(base + C.grid + '.json', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(j){
       var v = '?v=' + (j.versao || 0), op = { priority: 'low' };
-      return Promise.all([fetch(base + C.grid + '.bin' + v, op).then(ab), (window.AssetsWeb ? window.AssetsWeb.busca(base + C.glb + v, op) : fetch(base + C.glb + v, op)).then(ab)]).then(function(q){
+      return Promise.all([fetch(base + C.grid + '.bin' + v, op).then(ab), (window.AssetsWeb ? window.AssetsWeb.busca(base + C.glb + v, op) : fetch(base + C.glb + v, op)).then(ab), (M.id === 'dion' && window.GramaDion) ? GramaDion.baixaVento() : null]).then(function(q){
         M.bpend = null; if(M.tok !== tk) return null;
-        M.bytes = { j: j, bin: q[0], glb: q[1], v: v }; lg(M, 'baixou ' + Math.round(q[1].byteLength / 1e5) / 10 + ' MB em ' + Math.round(performance.now() - t0) + ' ms'); return M.bytes;
+        M.bytes = { j: j, bin: q[0], glb: q[1], vento: q[2], v: v }; lg(M, 'baixou ' + Math.round(q[1].byteLength / 1e5) / 10 + ' MB em ' + Math.round(performance.now() - t0) + ' ms'); return M.bytes;
       });
     }).catch(function(e){ M.bpend = null; M.erroT = performance.now(); console.warn('[mapa-vivo] ' + M.id, e); return null; });
     return M.bpend;
@@ -186,6 +186,7 @@ window.MapaVivo = (function(){
             L.push(t); }); });
         } });
         lg(M, 'texturas: ' + tot + ' referencias, ' + dup + ' repetidas juntadas');
+        if(B.vento) try { lg(M, 'vento: ' + GramaDion.vento(THREE, g, B.vento) + ' pecas balancam'); B.vento = null; } catch(e){ console.warn('[vento-dion]', e); }      /* [grama-dion] antes da fusao */
         var n0 = fila.length, tF = performance.now(); try{ if(!window.__MV_SEM_FUSAO) fila = funde(fila, g.scene); }catch(e){ console.warn('[mapa-vivo] fusao', e); } lg(M, 'pecas: ' + n0 + ' -> ' + fila.length + ' (chamadas de desenho) em ' + Math.round(performance.now() - tF) + ' ms');
         if(window.SoloDetalhe) fila.forEach(function(o){ (Array.isArray(o.material) ? o.material : [o.material]).forEach(function(m){ SoloDetalhe.seTerreno(THREE, m, { baixa: opt.baixa }); }); });   /* [solo-detalhe] chao do mapa nitido de perto (antes do preparo de shaders abaixo) */
         var gr = new THREE.Group(); gr.add(g.scene); gr.position.set(M.X.x, M.X.y, M.X.z); gr.rotation.y = M.X.r; gr.name = 'MAPA_' + M.id;

@@ -808,7 +808,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/cor_viva.js?v=1"></script>
 <script src="js/solo_detalhe.js?v=4"></script>
 <script src="js/mundo_campo.js?v=6"></script>
-<script src="js/mapa_vivo.js?v=30"></script>
+<script src="js/grama_dion.js?v=1"></script><script src="js/mapa_vivo.js?v=31"></script>
 <script src="js/lagos.js?v=2"></script>
 <script src="js/brilho_encanto.js?v=2"></script>
 <script src="js/sons_l2.js?v=2"></script>
@@ -4733,7 +4733,7 @@ function saidaPerto(){if(MUNDO_ABERTO)return null;for(var i=0;i<SAIDAS.length;i+
 var _saidaCd=0;
 var MUNDO_ABERTO = false, MUNDO_ULT = null, MUNDO_REG = { r: 0, t: 0, torre: false };
 function saidaTick(dt){/* atravessou o portal: entra */
-  if(MUNDO_ABERTO){ mundoTick(dt); return; }/* [mundo] sem portais: regioes dos mapas */
+  if(MUNDO_ABERTO){ if(window.GramaDion)GramaDion.tick(THREE,scene,S.px,S.pz,QUAL.nivel);/* [grama-dion] */mundoTick(dt); return; }/* [mundo] sem portais: regioes dos mapas */
   _saidaCd-=dt;if(_saidaCd>0||PORTAL_MENU||S.pdead)return;
   for(var i=0;i<SAIDAS.length;i++){var s=SAIDAS[i],l=saidaLocal(s);
     if(l.a<s.w/2&&l.n>-1.5){_saidaCd=3;if(!s.url){S.px=s.gx-s.nx*3.2;S.pz=s.gz-s.nz*3.2;}entrarSaida(s);return;}}
