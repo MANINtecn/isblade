@@ -458,7 +458,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
   <script src="js/pwa.js" defer></script>
   <!-- <<< CLAUDE [pwa] -->
 <script src="js/conta.js?v=5"></script><script>Conta.fluxo();</script>
-<script src="js/mobile.js?v=52"></script>
+<script src="js/mobile.js?v=53"></script>
 <script src="js/qualidade.js?v=5"></script>
 <script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=7"></script><script src="js/dano_tela.js?v=12"></script><script src="js/ss_l2.js?v=3"></script>
 <script src="js/mago_fx.js?v=4"></script>
@@ -737,7 +737,7 @@ function ckSet(k,v){try{localStorage.setItem(ck(k),v);}catch(_){}}
 import { Torre } from './js/torre.js?v=10';
 var TORRE_MODE=/[?&]mapa=torre/.test(location.search);var MAPA_ABERTO=(location.search.match(/[?&]mapa=(fortress|blazing_swamp|curuma|dion)/)||[])[1]||null;/* [mapas-abertos] */var TORRE_DG=!/[?&]dg=classica/.test(location.search);/* DG da torre: portal -> dificuldade -> torre (?dg=classica volta as salas antigas) */window.Torre=Torre;/* >>> CLAUDE [torre] mapa da torre do Baium (3 andares); ?mapa=torre&cenario=0 */
 /* <<< CLAUDE [guardiao] */
-import { MuHud } from './js/mu_hud.js?v=66';
+import { MuHud } from './js/mu_hud.js?v=67';
 
 window.THREE = THREE;
 
@@ -4272,7 +4272,7 @@ function canCancel(an){if(an){var gc=Guardiao.podeCancelar(an);if(gc!==null)retu
   if(an.hitList)return an.hi>=an.hitList.length;
 
   if(an.conj)return an.hit;/* [conjuracao-l2] conjurando: nada corta a magia alem da esquiva (como no L2: uma por vez) */
-  if(an.clipMode)return an.hit||an.tt>=an.total*.6;
+  if(an.clipMode)return an.hit;/* [ritmo-l2 26/12/2026] golpe que comecou termina: liberar em 60% cortava o golpe antes do acerto (52% do clipe) e apertar varias vezes nao batia. A esquiva continua cortando */
 
   return !!an.hit;
 
@@ -4304,6 +4304,7 @@ function perform(id,q){
   if(S.anim&&!canCancel(S.anim))return 'busy';
   if(S.anim&&S.anim.clipMode&&!S.anim.skill&&wpnCaster()&&S.anim.tt<S.anim.total)return 'busy';/* [balanco] mago/clerigo: o proximo basico so sai quando a conjuracao termina (skill continua cancelando) */
 
+  if(S.proxB>performance.now()/1000)return 'busy';/* [ritmo-l2] */
   if(S.st<STROKE_COST){gestMsg('Sem estamina');return 'no';}
 
   if(S.guard){S.guard=false;S.gcd=.12;}
@@ -4354,6 +4355,7 @@ function perform(id,q){
   /* >>> CLAUDE [guardiao] 2026-10-28 — efeitos de antes do golpe do ataque padrao (rastro, poeira) */ if(WPN==='shield')Guardiao.aoAtacar(S.anim); /* <<< CLAUDE [guardiao] */
 
   /* [hud-clean] aviso 'Combo interrompido' removido: poluia a tela */
+  golpeRitmo();
 
   renderChain();renderPanel();
 
@@ -4967,6 +4969,7 @@ function req(type,arg){
 
   var r=doAct(type,arg);
 
+  if(r==='ok')S.buf=null;/* [ritmo-l2] vale o ultimo comando */
   if(r==='busy')S.buf={type:type,arg:arg,t:performance.now()/1000};
 
 }
@@ -8516,6 +8519,10 @@ function getBasicCombo(){
 }
 
 /* [mobile 25/12/2026] botao ATACAR do celular = o mesmo ataque padrao do botao esquerdo do mouse (antes mandava as teclas 3/4/6, que viraram atalhos de skill). Segurar repete. */
+/* [ritmo-l2 26/12/2026] dono: ritmo do L2 no ataque padrao. Intervalo entre golpes = 500 / vel. de ataque (aCis: 500000 ms), com Haste e arma; conta do inicio de um golpe ao inicio do outro. Mago fica com o tempo da conjuracao */
+function golpeRitmo(){var I=(!wpnCaster()&&S.nat)?500/Math.max(50,conjNatS().spd):0,an=S.anim;S.proxB=I?performance.now()/1000+I:0;WINDOW=Math.max(1.6,I+.7);
+  if(I&&an&&an.clipMode&&an.total>I*.95){var f=an.total/(I*.95);an.total/=f;an.hitT/=f;an.sp=(an.sp||1)*f;if(an.act&&an.act.setEffectiveTimeScale)an.act.setEffectiveTimeScale(an.sp);}/* muito rapido: a animacao acelera junto e cabe no intervalo */
+}
 function basicoSeq(){var now=performance.now()/1000,d=(now-S.lastT>WINDOW||S.node===root)?0:S.node.depth,q=getBasicCombo();return q[d%q.length];}
 window.__atkToque=function(on){S.atkToque=!!on;if(on){setTouch(true);if(!S.guard)req('stroke',basicoSeq());}};
 window.addEventListener('blur',function(){S.atkToque=false;});
@@ -8572,6 +8579,7 @@ function frame2(dt,T){
 
   if(S.buf){
 
+    if((S.buf.type==='stroke'&&S.proxB>performance.now()/1000)||(S.anim&&!S.anim.skill&&!S.anim.hit))S.buf.t=performance.now()/1000;/* [ritmo-l2] o toque (golpe ou skill) dado durante o golpe espera a vez */
     if(performance.now()/1000-S.buf.t>BUF_T)S.buf=null;
 
     else if(doAct(S.buf.type,S.buf.arg)!=='busy')S.buf=null;

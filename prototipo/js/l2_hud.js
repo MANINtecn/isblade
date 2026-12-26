@@ -333,6 +333,12 @@ export const L2Hud = {
         e.dataTransfer.setData('text/plain', payload);
         e.dataTransfer.setData('application/json', payload);
       });
+      /* [limpa-slot 26/12/2026] como no L2: arrastar o atalho para fora da barra tira ele de la (o clique direito nos tiros so liga/desliga) */
+      slotEl.addEventListener('dragend', function(e) {
+        var r = document.getElementById('l2-shortcut-wnd').getBoundingClientRect(), x = e.clientX, y = e.clientY;
+        if (e.dataTransfer.dropEffect !== 'none' || !self.slots[idx] || (x >= r.left - 12 && x <= r.right + 12 && y >= r.top - 12 && y <= r.bottom + 12)) return;
+        self.slots[idx] = null; self.saveSlots(); self.sync();
+      });
       slotEl.addEventListener('dragover', function(e) {
         e.preventDefault();
         slotEl.classList.add('drag-over');
@@ -495,6 +501,7 @@ export const L2Hud = {
       if (!data) {
         if (iconEl) iconEl.innerHTML = '';
         if (autoEl) autoEl.style.display = 'none';
+        var cf = slotEl.querySelector('.l2-sc-cd-fill'), ct = slotEl.querySelector('.l2-sc-cd-txt'); if (cf) cf.style.height = '0%'; if (ct) ct.textContent = '';      /* slot limpo no meio da recarga */
         return;
       }
 

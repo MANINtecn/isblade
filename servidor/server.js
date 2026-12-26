@@ -817,6 +817,12 @@ function quebraConj(c, V, dano, t){
   const s = statusDe(V, t); if(Math.random() * 100 >= Conj.chance(dano, SL2.bonus('men', (s.atr && s.atr.men) || 25), bSt(V, 'cancel', t).add)) return;
   j.quebra = true; difunde(c, { t: 'conjfim', id: V.id, q: 1 });
 }
+/* [ritmo-l2 26/12/2026] ataque padrao no ritmo do L2 (500 / vel. de ataque, com buffs): o servidor recusa quem bate mais rapido. Guarda a hora em que o proximo golpe pode sair e tolera 0,5 s de rede embolada, sem deixar a media passar do limite */
+function ritmoGolpe(A, k, t){
+  if(!NATIVO || !A.pers || A.isBot || BASICO[A.arma]) return true;
+  const s = statusDe(A, t), I = 500 / Math.max(50, s.atkSpd * (s.dexB || 1)); if((A[k] || 0) > t + .5) return false;
+  A[k] = Math.max(t, A[k] || 0) + I; return true;
+}
 function ataque(c, A, m){
   if(A.morto || A.volta) return; const t = agora(); let d, parte2 = false, sk = null, conjOk = false, corpoCj = null;
   if(!A.cd) A.cd = {};
@@ -831,11 +837,11 @@ function ataque(c, A, m){
   }
   if(m.k === 'b' && BASICO[A.arma]){ ataqueMira(c, A, m, t); return; }
   if(m.k === 'b' && !A.isBot && A.pers && Inv.armaTipo(A.pers) === 'BOW'){      /* [arco 05/12/2026] arco do L2: o golpe basico e uma flecha que voa (gasta 1 flecha do grau do arco; sem flecha nao sai) */
-    if(t - A.ultB < .45) return; const fl = Inv.flecha(A.pers); if(!fl){ envia(A, { t: 'skfalha', i: -1, m: 'flecha' }); return; }
+    if(t - A.ultB < .22 || !ritmoGolpe(A, 'rtAtk', t)) return; const fl = Inv.flecha(A.pers); if(!fl){ envia(A, { t: 'skfalha', i: -1, m: 'flecha' }); return; }
     A.ultB = t; if(typeof m.f === 'number') A.f = m.f; envia(A, { t: 'ss', id: fl.id, n: fl.n });
     const sb = A.ssUlt = tiro(A); A.ssT = t; criaProj(c, A, { dmg: Math.round(18 * (1 + sb)), range: ARCO_ALC, proj: { speed: 32, width: .7 }, nat: NATIVO ? { mag: false, ss: ssNat(A, sb), poder: 0 } : null }, -1); return;
   }
-  if(m.k === 'b'){ d = BASIC[m.id]; if(!d || t - A.ultB < .22) return; A.ultB = t; d = Object.assign({ golpe: m.id }, d); }
+  if(m.k === 'b'){ d = BASIC[m.id]; if(!d || t - A.ultB < .22 || !ritmoGolpe(A, 'rtAtk', t)) return; A.ultB = t; d = Object.assign({ golpe: m.id }, d); }
   else if(m.k === 's'){
     const i = m.i | 0, lista = SKILLS[A.arma], s = lista && lista[i]; if(!s) return; sk = s;
     if((m.p | 0) > 1){ if(A.ultSk !== A.arma + i || t - A.ultSkT > Math.max(3, (s.dur || 0) + 1)) return; if((A.skPartes = (A.skPartes || 0) + 1) >= (s.nh || 1)) return; parte2 = true; }      /* [hits-cabal] no maximo nh-1 golpes extras por lancamento (antes: ilimitado dentro da janela) */   /* [guerreiro] janela = duracao da skill (Tufao ~4,2 s) */            /* 2o golpe da mesma skill: sem nova recarga */
@@ -1043,6 +1049,7 @@ wss.on('connection', (ws, req) => {
       const W = mundoDe(c); if(!W || J.morto) return; const t = agora(); J.mhT = (J.mhT || []).filter(x => t - x[0] < 1); const mid = m.id | 0; if(J.mhT.length >= 150 || J.mhT.filter(x => x[1] === mid).length >= 15) return; J.mhT.push([t, mid]); Pets.marcaMob(J, mid, t);      /* [tufao 25/11/2026] skill de area com varios hits (Tufao: 3 por giro): ate 15 hits/s em CADA mob e 150/s no total (antes 30/s no total cortava dano com 4+ mobs em volta) */
       if(mid >= Obras.BASE){ bateObra(c, J, mid, m, t); return; }      /* [siege etapa 2] portao ou torre */
       if(Siege.andamento() && defensor(J)){ const g = W.mobDe && W.mobDe(mid); if(g && g.guarda) return; }      /* [siege etapa 4] defensor nao bate nos proprios guardas */
+      if(m.k === 'b' && !BASICO[J.arma] && t - (J.rtMobT || 0) > .2){ if(!ritmoGolpe(J, 'rtMob', t)) return; J.rtMobT = t; }      /* [ritmo-l2] um golpe pega varios mobs no mesmo instante: conta uma vez so */
       let dn = +m.d || 0, nat = false, crN = false; const mo0 = NATIVO && W.mobDe ? W.mobDe(m.id | 0) : null;
       { const sg = m.k === 's' && mo0 && (SKILLS[J.arma] || [])[m.i | 0]; if(sg && sg.area && sg.area.gruda){      /* [veneno] o cliente diz quem estava na marca; daqui em diante o dano e do servidor */
           if(mo0.morto || J.ultSk !== J.arma + (m.i | 0) || t - (J.ultSkT || 0) > 4 || (sg.area.um && J.dotT === J.ultSkT) || Math.hypot(J.x - mo0.x, J.z - mo0.z) > (sg.range || 18) * 1.85 + 3) return; J.dotT = J.ultSkT; if(W.acorda) W.acorda(J, mid);

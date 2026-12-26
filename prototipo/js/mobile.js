@@ -25,6 +25,8 @@
     '#mb .atk.usar{border-color:rgba(120,230,170,.9);color:#c8ffe2;background:rgba(10,40,30,.55);animation:mbpulsa 1.2s ease-in-out infinite}@keyframes mbpulsa{0%,100%{box-shadow:0 0 0 0 rgba(120,230,170,.5)}50%{box-shadow:0 0 0 9px rgba(120,230,170,0)}}' +
     '#mb .ac svg{width:56%;height:56%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
     '#mb .sk{border-color:rgba(205,170,110,.7);color:#f4e9d2;opacity:.95}#mb .sk.vazio{opacity:.28}#mb .sk .ic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}#mb .sk .ic img{width:100%!important;height:100%!important;object-fit:cover;border-radius:50%!important}#mb .pg{font-size:12px;opacity:.86}#mb .sk.tiro{box-shadow:0 0 0 2px #6fb8ff,0 0 10px #6fb8ff}' +
+    '#mb .poc.vazio{opacity:.85;border-style:dashed}#mb .poc.vazio .ic{filter:grayscale(.7);opacity:.6}#mb .poc .qt{position:absolute;left:0;right:0;bottom:1px;font:bold 11px/12px Tahoma,Arial,sans-serif;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 1px 2px #000;pointer-events:none}' +
+    'body.mb-tira #mb{z-index:9600}body.mb-tira #mb .sk:not(.poc){outline:2px solid rgba(255,209,102,.7);opacity:1}#mb .sk.saindo .ic{opacity:.25}' +
     '#mb .sk svg{width:72%;height:72%}#mb .sk .k{display:none}' +
     '#mb .sk .cd{position:absolute;left:0;bottom:0;width:100%;background:rgba(0,0,0,.6);height:0}#mb .sk .ct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;text-shadow:0 1px 3px #000}' +
     'body.mb-edit #mb .b{outline:2px dashed rgba(255,214,102,.9);outline-offset:2px;opacity:1}' +
@@ -66,7 +68,7 @@
     var alt = Math.min(innerHeight, innerWidth), baixa = alt < 335, k = baixa ? .88 : (alt > 500 ? 1.25 : 1), W = Math.round(78 * k), w = Math.round(46 * k), cx = 12 + W / 2, cy = 12 + W / 2, L = { atk: { r: 12, b: 12, w: W } };
     function poe(id, graus, R, tam){ var a = graus * Math.PI / 180; tam = tam || w; L[id] = { r: Math.round(cx - R * k * Math.cos(a) - tam / 2), b: Math.max(4, Math.round(cy + R * k * Math.sin(a) - tam / 2)), w: tam }; }
     poe('esq', 188, 92); poe('s0', 153, 92); poe('s1', 118, 92); poe('s2', 84, 92);
-    poe('pul', 190, 148); poe('s3', 168, 148); poe('s4', 146, 148); poe('s5', 124, 148); poe('pag', 104, 146, Math.round(36 * k));
+    poe('pul', 190, 148); poe('s3', 168, 148); poe('s4', 146, 148); poe('s5', 124, 148); poe('pag', 104, 146, Math.round(36 * k)); poe('poc', 82, 142, Math.round(40 * k));      /* [pocao-extra] fora dos 6 de skill */
     return L;
   }
   function salvo(){ try { return JSON.parse(localStorage.getItem(LAY) || 'null') || {}; } catch(e){ return {}; } }
@@ -125,7 +127,7 @@
     b.addEventListener('pointerdown', function(e){
       e.preventDefault(); e.stopPropagation(); try { b.setPointerCapture(e.pointerId); } catch(x){} ativo = e.pointerId;
       if(editando){ arrasta = true; return; }
-      b.classList.add('on'); aperta();
+      b.classList.add('on'); aperta(e);
     });
     b.addEventListener('pointermove', function(e){
       if(!arrasta || !editando) return; var w = b.offsetWidth;
@@ -155,17 +157,62 @@
     var bp = botao('pag', 'pg', '1/2', function(){ pag = pag ? 0 : 1; bp.textContent = pag ? '2/2' : '1/2'; espelha(); }); mb.appendChild(bp);
     var sk = [];
     for(var i = 0; i < 6; i++){ (function(i){
-      var b = botao('s' + i, 'sk', '<span class="ic"></span><span class="k"></span><span class="cd"></span><span class="ct"></span>', function(){
+      var b = botao('s' + i, 'sk', '<span class="ic"></span><span class="k"></span><span class="cd"></span><span class="ct"></span>', function(e){
         var n = i + pag * 6, H = window.L2Hud;
         if(window._selectedSkillToPlace && H){
           guarda(n); return;
         }
+        if(H && H.slots[n] && e) pega(e, n, b);
+        if(H && H.slots[n] && document.body.classList.contains('mb-janela')) return;      /* janela aberta = arrumando a barra: a skill sai so no toque curto (pega) */
         if(H && typeof H.triggerSlot === 'function') H.triggerSlot(n);
         else if(window.MuHudRef) window.MuHudRef.triggerSlot(n);
       });
       b._ic = b.querySelector('.ic'); b._cd = b.querySelector('.cd'); b._ct = b.querySelector('.ct'); b.classList.add('vazio');
       mb.appendChild(b); sk.push(b);
     })(i); }
+    /* [pocao-extra 26/12/2026] dono: a pocao de HP nao pode tomar um slot de habilidade. Botao so dela, com a quantidade e a recarga; sem pocao fica a garrafa apagada, mostrando que o lugar e dela */
+    var poc = botao('poc', 'sk poc vazio', '<span class="ic"><img src="assets/icones/pocao_vida.png" alt="Poção de vida"></span><span class="cd"></span><span class="ct"></span><span class="qt"></span>', function(){ if(!poc._n){ try { Chat.sistema('Sem poção de HP. Compre na loja: ela aparece aqui sozinha.'); } catch(_){} return; } if(window.usarConsumivel) window.usarConsumivel('pocao_vida'); });
+    poc._cd = poc.querySelector('.cd'); poc._ct = poc.querySelector('.ct'); poc._qt = poc.querySelector('.qt'); poc._n = null; poc._ate = 0; mb.appendChild(poc);
+    function pocao(){
+      var I = window.__invDados && window.__invDados(); if(!I || !I.srv) return;
+      var n = I.consum.pocao_vida | 0, L = window.Loja && Loja.dados && Loja.dados(), rc = ((L && L.consumiveis && L.consumiveis.pocao_vida) || {}).recarga || 10, ag = performance.now() / 1000;
+      if(poc._n !== null && n === poc._n - 1) poc._ate = ag + rc;
+      if(n !== poc._n){ poc._n = n; poc._qt.textContent = !n ? '' : n > 999 ? Math.floor(n / 1000) + 'k' : n; poc.classList.toggle('vazio', !n); }
+      var f = Math.max(0, poc._ate - ag), t = f > 0 ? String(Math.ceil(f)) : ''; if(poc._t !== t){ poc._t = t; poc._ct.textContent = t; poc._qt.style.display = t ? 'none' : ''; } poc._cd.style.height = f > 0 ? Math.round(f / rc * 100) + '%' : '0';
+    }
+    /* [limpa-slot 26/12/2026] dono: segurar o botao e arrastar para fora tira a habilidade; em cima de outro botao, troca de lugar. Em combate a skill continua saindo no ato (nada espera o segurar);
+       com uma janela aberta e hora de arrumar: arrasta direto e a skill so sai no toque curto. */
+    function pega(e, n, b){
+      var H = window.L2Hud, d = H.slots[n], x0 = e.clientX, y0 = e.clientY, pid = e.pointerId, jan = document.body.classList.contains('mb-janela'), g = null, morto = false, off = pag * 6;
+      var tm = setTimeout(ergue, 450);
+      function ergue(){
+        clearTimeout(tm); if(g || morto || H.slots[n] !== d) return;
+        g = document.createElement('div'); g.style.cssText = 'position:fixed;left:' + x0 + 'px;top:' + y0 + 'px;width:44px;height:44px;margin:-54px 0 0 -22px;z-index:2147480001;pointer-events:none;border:1px solid #ffd166;box-shadow:0 2px 8px #000;background:#000';
+        g.innerHTML = '<div style="position:absolute;inset:0;overflow:hidden">' + b._ic.innerHTML + '</div><span style="position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;padding:2px 6px;margin-bottom:4px;background:rgba(10,6,6,.85);color:#f4e9d2;font:bold 11px Tahoma,Arial,sans-serif"></span>';
+        g._t = g.querySelector('span'); var im = g.querySelector('img'); if(im) im.style.cssText = 'width:100%;height:100%;display:block';
+        document.body.appendChild(g); document.body.classList.add('mb-tira'); b.classList.add('saindo'); dica(x0, y0); try { navigator.vibrate && navigator.vibrate(15); } catch(x){}
+      }
+      function onde(x, y){      /* indice do botao embaixo do dedo; -1 = fora de tudo; -2 = ainda perto demais do proprio botao */
+        for(var i = 0; i < 6; i++){ var r = sk[i].getBoundingClientRect(), D = Math.hypot(x - r.left - r.width / 2, y - r.top - r.height / 2); if(D <= r.width / 2 + 5) return i + off; }
+        return Math.hypot(x - x0, y - y0) < 50 ? -2 : -1;
+      }
+      function dica(x, y){ var o = onde(x, y); g._t.textContent = o === -1 ? 'Solte para tirar' : o === -2 || o === n ? 'Arraste para fora' : 'Trocar de lugar'; }
+      function anda(q){
+        if(q.pointerId !== pid || morto) return;
+        if(!g){ var D = Math.hypot(q.clientX - x0, q.clientY - y0); if(jan && D > 8) ergue(); else if(!jan && D > 14){ morto = true; clearTimeout(tm); } if(!g) return; }
+        g.style.left = q.clientX + 'px'; g.style.top = q.clientY + 'px'; dica(q.clientX, q.clientY);
+      }
+      function solta(q){
+        if(q.pointerId !== pid) return; clearTimeout(tm);
+        window.removeEventListener('pointermove', anda, true); window.removeEventListener('pointerup', solta, true); window.removeEventListener('pointercancel', solta, true);
+        if(!g){ if(jan && q.type === 'pointerup') H.triggerSlot(n); return; }
+        g.remove(); document.body.classList.remove('mb-tira'); b.classList.remove('saindo'); if(q.type !== 'pointerup') return;
+        var o = onde(q.clientX, q.clientY); if(o === -2 || o === n || H.slots[n] !== d) return;
+        if(o === -1) H.slots[n] = null; else { H.slots[n] = H.slots[o]; H.slots[o] = d; }
+        H.saveSlots(); H.sync(); espelha();
+      }
+      window.addEventListener('pointermove', anda, true); window.addEventListener('pointerup', solta, true); window.addEventListener('pointercancel', solta, true);
+    }
     document.body.appendChild(mb); posiciona();
     function guarda(n){
       var H = window.L2Hud; if(!H || !window._selectedSkillToPlace) return;
@@ -197,6 +244,7 @@
       window.addEventListener('pointermove', anda, true); window.addEventListener('pointerup', solta, true); window.addEventListener('pointercancel', solta, true);
     };
     window.__mbSolta = function(x, y){      /* [arrasta-toque 26/12/2026] item da mochila solto com o dedo em cima de um botao de atalho (js/inventario_ui.js) */
+      var rp = poc.getBoundingClientRect(), cg = window._selectedSkillToPlace; if(cg && cg.type === 'item' && x >= rp.left - 5 && x <= rp.right + 5 && y >= rp.top - 5 && y <= rp.bottom + 5 && /pocao_vida/.test(JSON.stringify(cg))){ window._selectedSkillToPlace = null; document.body.classList.remove('mb-equipa'); return true; }      /* a pocao ja mora no botao dela: soltar ali nao ocupa habilidade */
       for(var i = 0; i < 6; i++){ var r = sk[i].getBoundingClientRect(), dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2); if(dx * dx + dy * dy <= Math.pow(r.width / 2 + 5, 2)){ guarda(i + pag * 6); return true; } }
       return false;
     };
@@ -204,7 +252,7 @@
       var pr = document.getElementById('portal-prompt'), ver = !editando && !!(pr && getComputedStyle(pr).display !== 'none' && pr.textContent.trim());
       modoUsar = ver; atk.classList.toggle('usar', ver); var tx = ver ? rotulo(pr.textContent) : 'ATACAR'; if(atk.textContent !== tx) atk.textContent = tx;
       document.body.classList.toggle('mb-equipa', !!window._selectedSkillToPlace);
-      espelha();
+      espelha(); pocao();
     }, 150);
     function espelha(){
       var l2 = document.querySelectorAll('.l2-sc-slot'), nat = l2.length > 0 && window.L2Hud, fila = nat ? l2 : document.querySelectorAll('.mu-hotbar-slot'), p = nat ? '.l2-sc-' : '.slot-', off = pag * 6;
