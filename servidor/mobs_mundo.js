@@ -197,6 +197,7 @@ class Mundo {
     for(const o of this.mobs.values()) if(o !== m && !o.morto && !o.engaj && !o.volta && Math.hypot(o.x - m.x, o.z - m.z) <= this.A.ajuda) this.engaja(o, false);
   }
   anda(m, dx, dz, k){
+    if(m.T.fixo) return false;      /* [prime] Core: canMove=false no aCis */
     const d = Math.hypot(dx, dz) || 1, nx = m.x + dx / d * k, nz = m.z + dz / d * k, h = this.G.chao(nx, nz, m.y);
     if(m.barra && m.barra(nx, nz)) return false;      /* [siege] portao fechado barra o guarda */
     if(h !== null && Math.abs(h - m.y) <= PASSO){ m.x = nx; m.z = nz; m.y = h; return true; }
@@ -228,37 +229,46 @@ class Mundo {
     if(m.hb && m.hb.s.mag && this.temSt(m, 'mudo', t)) this.habLimpa(m);      /* Silence: corta a magia no meio e nao deixa comecar outra */
     const h = m.hb, r1 = v => Math.round(v * 10) / 10, r2 = v => Math.round(v * 100) / 100;
     if(h){
-      if(h.s.tipo === 'cura'){ if(t < h.t) return true; const V = this.mobs.get(h.v), A = stMob(m); if(V && !V.morto){ V.hp = Math.min(V.max, V.hp + Math.round(h.s.poder + Math.sqrt(2 * A.mAtk))); if(this.tele) this.tele({ t: 'mhab', id: m.id, f: 3, k: h.k, a: V.id }); } m.hb = null; m.st = 2; m.stT = t + .5; return true; }      /* aCis, Heal: poder + raiz(2 x M.Atk) */
-      if(!h.q){ m.f = Math.atan2(dx, dz); if(t >= h.t - h.w){ const [k, a, b] = h.s.marca, c = k === 'circ'; h.q = { k: c ? 'hex' : k, x: c ? P.x : m.x, z: c ? P.z : m.z, y: c && P.y !== undefined ? P.y : m.y, ang: m.f, a, b };
+      if(h.s.tipo === 'cura'){ if(t < h.t) return true; const V = this.mobs.get(h.v), A = stMob(m); if(V && !V.morto){ V.hp = Math.min(V.max, V.hp + Math.round(h.s.poder + Math.sqrt(2 * A.mAtk))); if(this.tele) this.tele({ t: 'mhab', id: m.id, f: 3, k: h.k, a: V.id }); } m.hb = null; m.st = 2; m.stT = t + .5; return true; }
+      if(h.s.tipo === 'buff'){ if(t < h.t) return true; (m.bL2 = m.bL2 || {})[h.s.st.grupo[1]] = { st: h.s.st, ate: t + h.s.dur, ord: h.s.st.ordem[1], g: h.s.st.grupo[1], n: h.s.nome, id: h.s.id }; if(this.tele) this.tele({ t: 'mhab', id: m.id, f: 3, k: h.k, a: m.id }); m.hb = null; m.st = 2; m.stT = t + .5; return true; }      /* [prime] BOSS Shield: P.Def. x1,5 nele mesmo */
+      /* aCis, Heal: poder + raiz(2 x M.Atk) */
+      if(!h.q){ m.f = Math.atan2(dx, dz); if(t >= h.t - h.w){ const [k, a, b] = h.s.marca, c = k === 'circ'; h.q = { k: c || k === 'aura' ? 'hex' : k, x: c ? P.x : m.x, z: c ? P.z : m.z, y: c && P.y !== undefined ? P.y : m.y, ang: m.f, a, b };
         if(this.tele) this.tele({ t: 'mhab', id: m.id, f: 1, k: h.k, w: r2(h.t - t), q: [h.q.k, r1(h.q.x), r1(h.q.z), r1(h.q.y), r2(m.f), a, b] }); } }
       if(t >= h.t){ this.habSolta(m, h, vivos); m.hb = null; m.st = 2; m.stT = t + 1; }
       return true;
     }
     if(m.st) return false;
     if(m.mp === undefined){ m.mpMax = stMob(m).mpMax; m.mp = m.mpMax; m.mpT = t; m.hcd = {}; } else { m.mp = Math.min(m.mpMax, m.mp + (t - m.mpT) * .4); m.mpT = t; }
-    const mudo = this.temSt(m, 'mudo', t), pode = ([k, s]) => !(mudo && s.mag) && m.mp >= s.mp && t >= (m.hcd[k] || 0), T = L.map(k => [k, HAB.skills[k]]).filter(pode), cura = T.find(x => x[1].tipo === 'cura'), deb = T.find(x => x[1].tipo === 'deb'); let v = 0;
+    const mudo = this.temSt(m, 'mudo', t), pode = ([k, s]) => !(s.vida && m.hp > m.max * s.vida) && !(mudo && s.mag) && m.mp >= s.mp && t >= (m.hcd[k] || 0), T = L.map(k => [k, HAB.skills[k]]).filter(pode), cura = T.find(x => x[1].tipo === 'cura'), deb = T.find(x => x[1].tipo === 'deb'); let v = 0;
     if(cura) v = this.habFerido(m, cura[1].alc);      /* cura: ele mesmo ou alguem do cla com menos de 75% da vida */
     let usa = v ? cura : null;
     if(!usa && deb && t >= (m.hdT || 0)){ m.hdT = t + 1; const g = deb[1].st.grupo[1], ja = P.bL2 && P.bL2[g]; if(Math.random() < .1 && d <= deb[1].alc && !(ja && ja.ate > t)) usa = deb; }      /* aCis: 10% por segundo, se o alvo ainda nao tem */
-    const S = usa ? [usa] : T.filter(([k, s]) => s.tipo === 'dano' && (s.alc > 4.5) === (d > 4.5) && d <= s.alc); if(!S.length) return false;
-    const [k, s] = S[Math.random() * S.length | 0]; m.mp -= s.mp; m.hcd[k] = t + Math.max(s.hit, s.cd); m.f = Math.atan2(dx, dz); m.st = 1; m.hb = { k, s, t: t + s.hit, w: Math.min(HAB_MARCA, s.hit), q: null, v };
+    if(!usa && m.prime){ const e = T.find(x => x[1].tipo === 'buff'); if(e && t >= (m.hbT || 0)){ m.hbT = t + 1; const b = m.bL2 && m.bL2[e[1].st.grupo[1]]; if(!(b && b.ate > t) && Math.random() < .1) usa = e; } }
+    if(!usa && m.prime && t < (m.habT || 0)) return false;      /* [prime] respiro entre skills: o ataque comum aparece no meio (nos scripts do aCis a skill e sorteada a cada golpe) */
+    const S = usa ? [usa] : T.filter(([k, s]) => (s.tipo === 'dano' || s.tipo === 'ctrl') && (m.prime || s.marca[0] === 'aura' || (s.alc > 4.5) === (d > 4.5)) && d <= s.alc && d >= (s.min || 0)); if(!S.length) return false;
+    const [k, s] = S[Math.random() * S.length | 0]; m.mp -= s.mp; m.hcd[k] = t + Math.max(s.hit, s.cd); if(m.prime) m.habT = t + s.hit + 3; m.f = Math.atan2(dx, dz); m.st = 1; m.hb = { k, s, t: t + s.hit, w: Math.min(m.prime && s.marca ? Math.max(HAB_MARCA, Math.min(2.2, s.marca[1] * .22)) : HAB_MARCA, s.hit), q: null, v };      /* [prime] area grande avisa por mais tempo: da para sair andando */
     if(this.tele) this.tele({ t: 'mhab', id: m.id, f: 0, k, T: s.hit }); return true;
   }
+  /* [prime] Zaken.java: a cada 25% de vida perdida ele some e aparece em outro ponto (Instant Move); aqui, dentro da propria area da luta */
+  pisca(m, t){
+    const k = (HAB.mobs[m.tipo] || []).find(x => HAB.skills[x].tipo === 'pisca'); if(!k) return; const q = Math.ceil(m.hp / m.max * 4); if(m.quarto === undefined || q > m.quarto) m.quarto = q; if(q >= m.quarto || m.hp <= 0) return; m.quarto = q;
+    for(let i = 0; i < 12; i++){ const a = Math.random() * 6.283, r = 8 + Math.random() * 8, x = m.hx + Math.sin(a) * r, z = m.hz + Math.cos(a) * r, y = this.G.chao(x, z, m.y); if(y === null || Math.abs(y - m.hy) > 2 || Math.hypot(x - m.x, z - m.z) < 6) continue; this.habLimpa(m); if(this.tele){ this.tele({ t: 'mhab', id: m.id, f: 3, k, a: m.id }); this.tele({ t: 'mhab', id: m.id, f: 4, k, p: [Math.round(x * 10) / 10, Math.round(y * 10) / 10, Math.round(z * 10) / 10] }); } m.x = x; m.z = z; m.y = y; m.st = 2; m.stT = t + .8; m.trocaT = 0; break; } }
   habFerido(m, alc){ const cla = stMob(m).cla, fer = x => !x.morto && x.hp < x.max * .75; if(fer(m)) return m.id; if(cla) for(const x of this.mobs.values()) if(x !== m && x.T.l2 && fer(x) && Math.hypot(x.x - m.x, x.z - m.z) <= alc && stMob(x).cla === cla) return x.id; return 0; }
   habSolta(m, h, vivos){
     if(!this.fere) return; const q = h.q, D = Q => Math.hypot(Q.x - m.x, Q.z - m.z), L = vivos.filter(Q => Math.abs((Q.y === undefined ? m.y : Q.y) - q.y) <= 5 && this.dentroMarca(q, Q.x, Q.z, .8)).sort((a, b) => D(a) - D(b));
-    for(const Q of q.k === 'hex' ? L : L.slice(0, 1)){      /* TARGET_ONE: so o primeiro da marca; area: todos */
-      const ev = { t: 'mdmg', de: m.id, dmg: m.T.dmg, cost: 42, parry: !h.s.mag, aoe: !!h.s.mag, interrupt: false, stun: 0, sk: { p: h.s.poder, el: h.s.el, m: h.s.mag, b: h.s.blow, deb: h.s.tipo === 'deb' ? h.k : undefined }, z: [q.k, Math.round(q.x * 10) / 10, Math.round(q.z * 10) / 10, Math.round(q.ang * 100) / 100, q.a, q.b] };
+    for(const Q of (q.k === 'hex' || h.s.todos) && !h.s.um ? L : L.slice(0, 1)){      /* TARGET_ONE: so o primeiro da marca; area: todos */
+      const ev = { t: 'mdmg', de: m.id, dmg: m.T.dmg, cost: 42, parry: !h.s.mag, aoe: !!h.s.mag, interrupt: false, stun: 0, sk: { p: h.s.poder, el: h.s.el, m: h.s.mag, b: h.s.blow, deb: h.s.tipo === 'deb' ? h.k : undefined, tb: h.s.tipo === 'dano' && h.s.st ? h.k : undefined, fx: h.s.cc || h.s.leva || h.s.roubo || h.s.cancela ? h.k : undefined, so: h.s.tipo === 'ctrl' ? 1 : undefined }, z: [q.k, Math.round(q.x * 10) / 10, Math.round(q.z * 10) / 10, Math.round(q.ang * 100) / 100, q.a, q.b] };
       const voo = q.k === 'rect' ? D(Q) / HAB_VOO : 0; if(voo > .05) setTimeout(() => this.fere(Q, ev), voo * 1000); else this.fere(Q, ev); }
   }
   ia(m, t, dt, vivos){
     const T = m.T; if(m.hb && (!m.engaj || m.volta || t < (m.pausaAte || 0) || t < (m.medoAte || 0))) this.habLimpa(m);
     if(m.pausaAte && t < m.pausaAte) return;                                                     /* [puxao] 23/11/2026: acabou de ser puxado: perde o fio por um instante */
     if(m.medoAte && t < m.medoAte){ const fx = m.x - m.medoX, fz = m.z - m.medoZ; m.st = 0; m.f = Math.atan2(fx, fz); this.anda(m, fx, fz, T.speed * 1.1 * dt); return; }      /* [05/12/2026] Horror / Banish Undead: foge de quem lancou (2 s) */
+    if(m.prime) this.pisca(m, t);
     const vk = this.velK(m, t);                                                                   /* [05/12/2026] Shackle prende (0); Hamstring deixa lento (runSpd do debuff) */
     if(m.volta){
-      const vx = m.hx - m.x, vz = m.hz - m.z, vd = Math.hypot(vx, vz); m.vt += dt; m.hp = Math.min(m.max, m.hp + m.max * dt * .25);
-      if(vd < .8 || m.vt > 12){ m.x = m.hx; m.z = m.hz; m.y = m.hy; m.volta = false; m.vt = 0; m.hp = m.max; m.dano.clear(); m.alvo = 0; return; }
+      const vx = m.hx - m.x, vz = m.hz - m.z, vd = Math.hypot(vx, vz); m.vt += dt; if(!m.prime) m.hp = Math.min(m.max, m.hp + m.max * dt * .25);      /* [prime] chefe da Prime volta para o lugar sem se curar: senao bastava puxar para zerar a disputa */
+      if(vd < .8 || m.vt > 12){ m.x = m.hx; m.z = m.hz; m.y = m.hy; m.volta = false; m.vt = 0; if(!m.prime) m.hp = m.max; m.dano.clear(); m.alvo = 0; return; }
       m.f = Math.atan2(vx, vz); if(!this.anda(m, vx, vz, Math.min(vd, T.speed * 1.4 * dt))){ m.x = m.hx; m.z = m.hz; m.y = m.hy; }
       return;
     }
@@ -270,6 +280,7 @@ class Mundo {
     m.dest = null;
     const R = T.golpes ? null : this.rivalDe(m, t); if(!R && !m.dano.size && !m.alvo && m.rival){ m.rival = null; m.engaj = false; m.volta = true; m.vt = 0; m.st = 0; return; }      /* a briga entre mobs acabou: volta para casa */
     P = R || this.alvoDe(m, t, m.poupa ? vivos.filter(q => !m.poupa(q)) : vivos);      /* [siege] guarda nao mira o cla dono do castelo */
+    if(m.prime && !R && !(m.foco && t < m.foco.ate) && (!P || t >= (m.trocaT || 0) || Math.hypot(P.x - m.x, P.z - m.z) > 30)){ m.trocaT = t + 6 + Math.random() * 4; const L = vivos.filter(q => Math.hypot(q.x - m.hx, q.z - m.hz) <= 32 && Math.hypot(q.x - m.x, q.z - m.z) <= 30 && Math.abs((q.y === undefined ? m.y : q.y) - m.y) < 6); if(L.length) P = L[Math.random() * L.length | 0]; }      /* [prime] como na QueenAnt.java: a rainha troca de alvo entre quem esta na luta; quem corre para longe nao leva a luta embora */
     if(!P || Math.hypot(m.x - m.hx, m.z - m.hz) > this.A.volta || Math.hypot(P.x - m.x, P.z - m.z) > 35){      /* longe de casa ou alvo fugiu: desiste */ m.engaj = false; m.volta = true; m.vt = 0; m.st = 0; return; }
     if(!R) m.alvo = P.id;
     const dx = P.x - m.x, dz = P.z - m.z, d = Math.hypot(dx, dz), alc = (T.range || 2) + .4;
@@ -297,7 +308,7 @@ class Mundo {
       return;
     }
     if(m.st === 2){ if(t >= m.stT) m.st = 0; return; }
-    m.f = Math.atan2(dx, dz);
+    if(!T.fixo) m.f = Math.atan2(dx, dz);
     const alc = (T.range || 2) + .4, perto = d <= alc, cabe = T.golpes.filter(g => d <= g.dist && d >= (g.min || 0));
     if(!perto && !(cabe.length && t >= (m.longeT || 0))){ this.anda(m, dx, dz, Math.min(d - alc * .8, T.speed * dt)); return; }      /* longe: so usa golpe de alcance de vez em quando; no resto corre atras */
     let L = cabe.length ? cabe : [T.golpes.reduce((a, b) => (b.min || 0) < (a.min || 0) ? b : a)];
@@ -353,6 +364,7 @@ class Mundo {
     if(Math.hypot(Jg.x - m.x, Jg.z - m.z) > 26) return null;                                          /* longe demais para ter acertado */
     d = Math.max(0, Math.min(nat ? 90000 : 2500, d | 0)); if(!d) return null;
     if(m.T.armor) d = Math.max(1, Math.round(d * .85));
+    if(m.aoFerir) m.aoFerir(Jg.id, Math.min(d, m.hp));      /* [prime] dano por cla */
     m.hp = Math.max(0, m.hp - d); m.dano.set(Jg.id, (m.dano.get(Jg.id) || 0) + d);
     if(!m.engaj || m.volta){ m.volta = false; m.alvo = Jg.id; this.engaja(m); }
     if(NATIVO && m.T.l2) this.chama(m);
@@ -496,6 +508,8 @@ class Mundos {
   set aviso(f){ this.subs.forEach(W => { W.aviso = f; }); }
   set tele(f){ this.subs.forEach(W => { W.tele = f; }); }                      /* [chefes-marcados] */
   tick(t, dt, jog){ for(const W of this.subs) W.tick(t, dt, jog); }
+  dentroMarca(q, px, pz, mg){ return Mundo.prototype.dentroMarca.call(null, q, px, pz, mg); }      /* [26/12/2026] faltava aqui: nos mapas abertos o debuff de mob dava erro no servidor e nunca pegava */
+  subDe(id){ return this.subs.find(W => W.mobs.has(id)) || null; }
   noRaio(x, z, r){ let L = []; for(const W of this.subs) L = L.concat(W.noRaio(x, z, r)); return L; }
   acorda(Jg, id){ for(const W of this.subs) if(W.mobs.has(id)) return W.acorda(Jg, id); }
   mobDe(id){ for(const W of this.subs) if(W.mobs.has(id)) return W.mobs.get(id); return null; }
@@ -511,4 +525,4 @@ class Mundos {
   snap(P, aoi){ let o = []; for(const W of this.subs) o = o.concat(W.snap(P, aoi)); return o; }
 }
 const mundoAberto = () => new Mundos([['campo', null]].concat(Object.keys(CFG).map(k => [k, xfDe(k)]).filter(q => q[1])));
-module.exports = { habDe: k => HAB.skills[k], grade, Mundo, Mundos, mundoAberto, MundoDg, criaDg, dgTorreOk, xfDe, praMundo, praLocal, CFG, BONUS_PT, recarrega: carrega, dif: mapa => mapa === 'campo' ? 'campo' : ((SP && SP[CFG[mapa].spots] && SP[CFG[mapa].spots].dif) || mapa) };
+module.exports = { tipoDe: tipoMob, habDe: k => HAB.skills[k], grade, Mundo, Mundos, mundoAberto, MundoDg, criaDg, dgTorreOk, xfDe, praMundo, praLocal, CFG, BONUS_PT, recarrega: carrega, dif: mapa => mapa === 'campo' ? 'campo' : ((SP && SP[CFG[mapa].spots] && SP[CFG[mapa].spots].dif) || mapa) };

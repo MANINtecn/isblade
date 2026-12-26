@@ -1,6 +1,6 @@
 {
 "_nota": "Som de morte nativo de cada mob do L2 (npcgrp snd3 -> MonSound <prefixo>_death); arquivos em assets/audio/<nome>.wav. Gerado em 05/12/2026.",
-"morte": {
+"morte": {"l2_orfen": "orfen_Death", "l2_raikel": "raikel_Death", "l2_core_death_knight": "death_knight_Death", "l2_core_doom_wraith": "death_blader_Death", "l2_core_susceptor": "susceptor_Death", "l2_zaken": "h_ghost_Death", "l2_zaken_doll_blader": "elf_ghost_Death", "l2_zaken_vale_master": "h_less_knight_Death", "l2_zaken_captain": "zombie_Death", "l2_zaken_zombie": "m_weaver_death", "l2_cruel_rider": "cruel_rider_Death", "l2_archangel": "angel_Death", "l2_baium": "baium_Death", "l2_royal_guard_ant": "ant_Death", "l2_queen_ant": "queen_ant_Death", 
 "l2_cursed_seer": "m_weaver_death",
 "l2_delu_lizardman_special_agent": "v_lizard_scout_death",
 "l2_delu_lizardman_supplier": "v_lizard_death",

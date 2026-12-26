@@ -1587,6 +1587,469 @@
         }
       ]
     },
+    "l2_queen_ant": {
+      "name": "Queen Ant",
+      "prime": true,
+      "hp": 4275,
+      "dmg": 49,
+      "speed": 4.6,
+      "range": 5.4,
+      "wind": 0.6,
+      "rec": 1.0,
+      "size": 2.7,
+      "altura": 5.4,
+      "css": "#d88cff",
+      "xp": 0,
+      "armor": true,
+      "modelo": "l2_queen_ant",
+      "l2": {
+        "id": 29001,
+        "nivel": 76,
+        "tipo": "GrandBoss",
+        "aggro": 0
+      },
+      "agressivo": true,
+      "isMiniBoss": true,
+      "golpes": [
+        {
+          "id": "golpe",
+          "nome": "Attack",
+          "k": "cone",
+          "rad": 8.0,
+          "half": 0.8,
+          "wind": 0.8,
+          "rec": 1.2,
+          "dist": 6.6,
+          "mul": 1,
+          "parry": true,
+          "peso": 3
+        }
+      ]
+    },
+    "l2_royal_guard_ant": {
+      "name": "Royal Guard Ant",
+      "hp": 2000,
+      "dmg": 30,
+      "speed": 4.6,
+      "range": 2.6,
+      "wind": 0.6,
+      "rec": 1.2,
+      "size": 1.0,
+      "altura": 1.5,
+      "css": "#d88cff",
+      "xp": 0,
+      "modelo": "l2_ant",
+      "l2": {
+        "id": 29005,
+        "nivel": 76,
+        "tipo": "Monster",
+        "aggro": 0
+      },
+      "agressivo": true
+    },
+    "l2_orfen": {
+      "name": "Orfen",
+      "prime": true,
+      "hp": 4275,
+      "dmg": 49,
+      "speed": 5.4,
+      "range": 4.0,
+      "wind": 0.6,
+      "rec": 1.0,
+      "size": 1.9,
+      "altura": 5.9,
+      "css": "#8fe06a",
+      "xp": 0,
+      "armor": true,
+      "modelo": "l2_orfen",
+      "l2": {
+        "id": 29014,
+        "nivel": 76,
+        "tipo": "GrandBoss",
+        "aggro": 0
+      },
+      "agressivo": true,
+      "isMiniBoss": true,
+      "golpes": [
+        {
+          "id": "golpe",
+          "nome": "Attack",
+          "k": "cone",
+          "rad": 6.5,
+          "half": 0.8,
+          "wind": 0.8,
+          "rec": 1.2,
+          "dist": 5.7,
+          "mul": 1,
+          "parry": true,
+          "peso": 3
+        }
+      ]
+    },
+    "l2_raikel": {
+      "name": "Raikel Leos",
+      "hp": 2000,
+      "dmg": 30,
+      "speed": 4.4,
+      "range": 3.4,
+      "wind": 0.6,
+      "rec": 1.2,
+      "size": 1.5,
+      "altura": 3.6,
+      "css": "#8fe06a",
+      "xp": 0,
+      "modelo": "l2_raikel",
+      "l2": {
+        "id": 29016,
+        "nivel": 76,
+        "tipo": "Monster",
+        "aggro": 0
+      },
+      "agressivo": true
+    },
+    "l2_core": {
+      "name": "Core",
+      "prime": true,
+      "hp": 4275,
+      "dmg": 49,
+      "speed": 0,
+      "range": 9.0,
+      "wind": 0.6,
+      "rec": 1.0,
+      "size": 4.6,
+      "corpo": 7.6,
+      "altura": 7.3,
+      "css": "#5fd0ff",
+      "xp": 0,
+      "armor": true,
+      "modelo": "l2_core",
+      "l2": {
+        "id": 29006,
+        "nivel": 76,
+        "tipo": "GrandBoss",
+        "aggro": 0
+      },
+      "agressivo": true,
+      "isMiniBoss": true,
+      "golpes": [
+        {
+          "id": "golpe",
+          "nome": "Attack",
+          "k": "hex",
+          "rad": 10.5,
+          "wind": 0.9,
+          "rec": 1.1,
+          "dist": 9.7,
+          "mul": 1,
+          "parry": true,
+          "peso": 3
+        }
+      ],
+      "fixo": true
+    },
+    "l2_core_death_knight": {
+      "name": "Death Knight",
+      "hp": 2000,
+      "dmg": 30,
+      "speed": 4.4,
+      "range": 2.8,
+      "wind": 0.6,
+      "rec": 1.2,
+      "size": 1.0,
+      "altura": 3.0,
+      "css": "#5fd0ff",
+      "xp": 0,
+      "modelo": "l2_death_knight",
+      "l2": {
+        "id": 29007,
+        "nivel": 76,
+        "tipo": "Monster",
+        "aggro": 0
+      },
+      "agressivo": true
+    },
+    "l2_core_doom_wraith": {
+      "name": "Doom Wraith",
+      "hp": 2000,
+      "dmg": 30,
+      "speed": 4.4,
+      "range": 3.2,
+      "wind": 0.6,
+      "rec": 1.2,
+      "size": 1.1,
+      "altura": 4.2,
+      "css": "#5fd0ff",
+      "xp": 0,
+      "modelo": "l2_death_blader",
+      "l2": {
+        "id": 29008,
+        "nivel": 76,
+        "tipo": "Monster",
+        "aggro": 0
+      },
+      "agressivo": true
+    },
+    "l2_core_susceptor": {
+      "name": "Susceptor",
+      "hp": 2000,
+      "dmg": 30,
+      "speed": 4.4,
+      "range": 3.2,
+      "wind": 0.6,
+      "rec": 1.2,
+      "size": 1.2,
+      "altura": 3.2,
+      "css": "#5fd0ff",
+      "xp": 0,
+      "modelo": "l2_susceptor",
+      "l2": {
+        "id": 29011,
+        "nivel": 76,
+        "tipo": "Monster",
+        "aggro": 0
+      },
+      "agressivo": true
+    },
+    "l2_zaken": {
+      "name": "Zaken",
+      "prime": true,
+      "hp": 4275,
+      "dmg": 49,
+      "speed": 5.2,
+      "range": 2.8,
+      "wind": 0.6,
+      "rec": 1.0,
+      "size": 1.1,
+      "altura": 4.1,
+      "css": "#c84a4a",
+      "xp": 0,
+      "armor": true,
+      "modelo": "l2_zaken",
+      "l2": {
+        "id": 29022,
+        "nivel": 76,
+        "tipo": "GrandBoss",
+        "aggro": 0
+      },
+      "agressivo": true,
+      "isMiniBoss": true,
+      "golpes": [
+        {
+          "id": "golpe",
+          "nome": "Attack",
+          "k": "cone",
+          "rad": 4.6,
+          "half": 0.9,
+          "wind": 0.8,
+          "rec": 1.2,
+          "dist": 3.8,
+          "mul": 1,
+          "parry": true,
+          "peso": 3
+        }
+      ]
+    },
+    "l2_zaken_doll_blader": {
+      "name": "Doll Blader",
+      "hp": 2000,
+      "dmg": 30,
+      "speed": 4.4,
+      "range": 2.4,
+      "wind": 0.6,
+      "rec": 1.2,
+      "size": 0.7,
+      "altura": 1.25,
+      "css": "#c84a4a",
+      "xp": 0,
+      "modelo": "l2_doll_blader",
+      "l2": {
+        "id": 29023,
+        "nivel": 76,
+        "tipo": "Monster",
+        "aggro": 0
+      },
+      "agressivo": true
+    },
+    "l2_zaken_vale_master": {
+      "name": "Vale Master",
+      "hp": 2000,
+      "dmg": 30,
+      "speed": 4.4,
+      "range": 3.0,
+      "wind": 0.6,
+      "rec": 1.2,
+      "size": 1.0,
+      "altura": 4.0,
+      "css": "#c84a4a",
+      "xp": 0,
+      "modelo": "l2_vale_master",
+      "l2": {
+        "id": 29024,
+        "nivel": 76,
+        "tipo": "Monster",
+        "aggro": 0
+      },
+      "agressivo": true
+    },
+    "l2_zaken_captain": {
+      "name": "Pirate Zombie Captain",
+      "hp": 2000,
+      "dmg": 30,
+      "speed": 4.4,
+      "range": 2.8,
+      "wind": 0.6,
+      "rec": 1.2,
+      "size": 1.0,
+      "altura": 2.8,
+      "css": "#c84a4a",
+      "xp": 0,
+      "modelo": "l2_pirates_zombie_captain",
+      "l2": {
+        "id": 29026,
+        "nivel": 76,
+        "tipo": "Monster",
+        "aggro": 0
+      },
+      "agressivo": true
+    },
+    "l2_zaken_zombie": {
+      "name": "Pirate Zombie",
+      "hp": 2000,
+      "dmg": 30,
+      "speed": 4.4,
+      "range": 2.8,
+      "wind": 0.6,
+      "rec": 1.2,
+      "size": 1.0,
+      "altura": 2.3,
+      "css": "#c84a4a",
+      "xp": 0,
+      "modelo": "l2_pirates_zombie",
+      "l2": {
+        "id": 29027,
+        "nivel": 76,
+        "tipo": "Monster",
+        "aggro": 0
+      },
+      "agressivo": true
+    },
+    "l2_cruel_rider": {
+      "name": "Gordon",
+      "prime": true,
+      "hp": 4275,
+      "dmg": 49,
+      "speed": 5.2,
+      "range": 4.4,
+      "wind": 0.6,
+      "rec": 1.0,
+      "size": 2.1,
+      "altura": 4.6,
+      "css": "#ff8a3c",
+      "xp": 0,
+      "armor": true,
+      "modelo": "l2_cruel_rider",
+      "l2": {
+        "id": 29095,
+        "nivel": 76,
+        "tipo": "RaidBoss",
+        "aggro": 0
+      },
+      "agressivo": true,
+      "isMiniBoss": true,
+      "golpes": [
+        {
+          "id": "golpe",
+          "nome": "Attack",
+          "k": "cone",
+          "rad": 6.6,
+          "half": 0.8,
+          "wind": 0.8,
+          "rec": 1.2,
+          "dist": 5.8,
+          "mul": 1,
+          "parry": true,
+          "peso": 3
+        }
+      ]
+    },
+    "l2_archangel": {
+      "name": "Baium's Angel Priest",
+      "prime": true,
+      "hp": 4275,
+      "dmg": 49,
+      "speed": 4.8,
+      "range": 4.6,
+      "wind": 0.6,
+      "rec": 1.0,
+      "size": 2.0,
+      "altura": 14.0,
+      "css": "#ffe9a8",
+      "xp": 0,
+      "armor": true,
+      "modelo": "l2_archangel",
+      "l2": {
+        "id": 29021,
+        "nivel": 76,
+        "tipo": "RaidBoss",
+        "aggro": 0
+      },
+      "agressivo": true,
+      "isMiniBoss": true,
+      "golpes": [
+        {
+          "id": "golpe",
+          "nome": "Attack",
+          "k": "cone",
+          "rad": 7.0,
+          "half": 0.8,
+          "wind": 0.8,
+          "rec": 1.2,
+          "dist": 6.2,
+          "mul": 1,
+          "parry": true,
+          "peso": 3
+        }
+      ]
+    },
+    "l2_baium": {
+      "name": "Baium",
+      "prime": true,
+      "hp": 4275,
+      "dmg": 49,
+      "speed": 3.8,
+      "range": 6.6,
+      "wind": 0.6,
+      "rec": 1.0,
+      "size": 3.4,
+      "altura": 18.0,
+      "css": "#ffd24a",
+      "xp": 0,
+      "armor": true,
+      "modelo": "l2_baium",
+      "l2": {
+        "id": 29020,
+        "nivel": 76,
+        "tipo": "GrandBoss",
+        "aggro": 0
+      },
+      "agressivo": true,
+      "isMiniBoss": true,
+      "golpes": [
+        {
+          "id": "golpe",
+          "nome": "Attack",
+          "k": "cone",
+          "rad": 10.0,
+          "half": 0.8,
+          "wind": 1.2,
+          "rec": 1.3,
+          "dist": 9.2,
+          "mul": 1,
+          "parry": true,
+          "peso": 3
+        }
+      ]
+    },
     "l2_kracha": {
       "name": "Kracha",
       "hp": 2083,

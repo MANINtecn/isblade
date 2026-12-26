@@ -2,7 +2,7 @@
 blender -b --python montar_mob.py -- <malha.psk> <anim.psa> <pasta_texturas> <saida.glb> [altura=1.0] [giro_graus=0] [max_tris=3500]
 - normaliza a altura para `altura` (o jogo escala pelo valor de dungeon.json), renomeia as animacoes (atk, atkwait, death, run, wait, walk, dmg), liga as texturas (alpha so se a imagem tem recorte),
   reduz a malha se passar de max_tris. O giro (graus em torno de Z) acerta para onde o modelo olha: no jogo o frente e +Z."""
-import bpy, sys, os, math, glob, mathutils, numpy as np
+import bpy, sys, os, re, math, glob, mathutils, numpy as np
 A = sys.argv[sys.argv.index('--') + 1:]
 PSK, PSA, TEX, OUT = A[0], A[1], A[2], A[3]
 ALT = float(A[4]) if len(A) > 4 else 1.0; GIRO = float(A[5]) if len(A) > 5 else 0.0; MAXT = int(A[6]) if len(A) > 6 else 3500
@@ -16,6 +16,7 @@ if PSA and os.path.exists(PSA):
     getattr(bpy.ops.psa_import, 'import')(filepath=PSA)
 # ---- animacoes: nomes curtos; guarda so as que o jogo usa
 ALIAS = {'atk01': 'atk', 'atk': 'atk', 'atkwait': 'atkwait', 'death': 'death', 'run': 'run', 'wait': 'wait', 'walk': 'walk', 'dmg': 'dmg', 'damage': 'dmg', 'dmg01': 'dmg', 'spwait': None}
+if os.environ.get('MOB_SP'): ALIAS.update({'spatk0%d' % i: 'hab%d' % i for i in range(1, 5)}); ALIAS.update({'spwait01': 'gesto1', 'social01': 'gesto2'})      # [prime 26/12/2026] chefes: um gesto proprio por skill (spatk01-04 do cliente)
 for a in list(bpy.data.actions):
     k = ALIAS.get(a.name.lower(), '_')
     if k is None or k == '_' and a.name.lower() not in ALIAS:
@@ -24,6 +25,7 @@ for a in list(bpy.data.actions):
     a.name = k
 for a in bpy.data.actions: a.use_fake_user = True
 if arm.animation_data is None: arm.animation_data_create()
+if not bpy.data.actions.get('wait') and bpy.data.actions.get('gesto1'): bpy.data.actions['gesto1'].name = 'wait'      # Gordon: o cliente so tem SpWait01
 arm.animation_data.action = bpy.data.actions.get('wait') or (list(bpy.data.actions)[0] if bpy.data.actions else None)
 # ---- tamanho / giro
 bpy.context.view_layer.update()
@@ -61,6 +63,21 @@ for m, nome in SEM_TEX:
     bm = bmesh.new(); bm.from_mesh(m.data); bm.faces.ensure_lookup_table()
     bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index in idx], context='FACES'); bm.to_mesh(m.data); bm.free()
     print('faces sem textura removidas:', nome)
+# ---- [prime] arma na mao: vertices da arma no espaco do osso (e assim que o L2 prende), 100% no Sword Bone
+if os.environ.get('MOB_ARMA'):
+    AR = os.environ['MOB_ARMA']; antes = set(bpy.data.objects); osso = arm.data.bones['Sword Bone']
+    bpy.ops.import_scene.psk(filepath=glob.glob(os.path.join(AR, '**', '*.psk'), recursive=True)[0]); novos = [o for o in bpy.data.objects if o not in antes]
+    pa = [q for q in glob.glob(os.path.join(AR, '**', '*.png'), recursive=True) if not re.search('(?i)_sp|_ref|env', os.path.basename(q))] or glob.glob(os.path.join(AR, '**', '*.png'), recursive=True); print('MOB arma', [os.path.basename(q) for q in pa])
+    for o in novos:
+        if o.type != 'MESH': continue
+        for md in list(o.modifiers): o.modifiers.remove(md)
+        o.vertex_groups.clear(); o.vertex_groups.new(name='Sword Bone').add(range(len(o.data.vertices)), 1, 'REPLACE'); o.data.transform(osso.matrix_local); o.parent = arm; o.matrix_parent_inverse.identity(); o.matrix_basis = mesh[0].matrix_basis.copy()
+        o.modifiers.new('Armature', 'ARMATURE').object = arm; mesh.append(o)
+        for sl in o.material_slots:
+            mat = bpy.data.materials.new('arma'); mat.use_nodes = True; b = next(n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); tn = mat.node_tree.nodes.new('ShaderNodeTexImage'); tn.image = bpy.data.images.load(pa[0]); mat.node_tree.links.new(tn.outputs['Color'], b.inputs['Base Color']); b.inputs['Roughness'].default_value = .85; sl.material = mat
+            if max(tn.image.size) > 256: k_ = 256 / max(tn.image.size); tn.image.scale(int(tn.image.size[0] * k_), int(tn.image.size[1] * k_))
+    for o in novos:
+        if o.type == 'ARMATURE': bpy.data.objects.remove(o)
 # ---- reduz a malha
 tris = sum(len(m.data.polygons) for m in mesh)
 if tris > MAXT:

@@ -634,6 +634,10 @@ function comando(c, J, txt){
       setLevel(c, J, arg1, arg2);
       break;
 
+    case 'prime':      /* [prime 26/12/2026] /prime [queen_ant [aqui] | fim | vida N] */
+      sis(J, require('./prime').comando(arg1, arg2, J));
+      break;
+
     case 'ress':
     case 'res':
       ress(c, J, arg1);

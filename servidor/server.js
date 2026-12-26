@@ -57,6 +57,7 @@ const ClaNv = require('./cla_nivel');      /* [cla-nivel] niveis, tarefas, reput
 const Trono = require('./siege_trono');       /* [siege etapa 4] Selo do Soberano no trono */
 const Guardas = require('./siege_guardas');   /* [siege etapa 3] guardas do castelo */
 const Obras = require('./siege_obras');      /* [siege etapa 2] portoes com vida e torres de controle */
+const Prime = require('./prime');      /* [prime 26/12/2026] chefes de endgame em Dion, 20h as 22h */
 const Siege = require('./siege');      /* [siege 08/12] castelo de Dion: agenda e fases (SIEGE.md) */
 const Fakes = require('./fakes');                                                                     /* [fakes] bots de PvP (comandos /bot e painel) */
 const Admins = require('./admins')({ dir: process.env.DATA_DIR || path.join(__dirname, 'dados'), liberaTodos: process.env.AUTH === '0' });      /* [trava-admin] quem pode usar os poderes de GM */
@@ -230,6 +231,7 @@ function podeFerir(c, A, V, t){
     if(A.party && A.party === V.party) return false;
     return true; /* [fakes] bots em modo pvp podem sempre lutar */
   }
+  if(guerraAqui(c, A) && guerraAqui(c, V) && !emDuelo(A, V, t)){ if(A.party && A.party === V.party) return false; const ca = claDe(A); return !(ca && ca === claDe(V)); }      /* [prime] zona de guerra em volta do chefe: PvP livre; so o proprio grupo, cla e alianca nao se ferem */
   if(noSiege(c, A) && noSiege(c, V)){ const la = ladoSiege(A), lv = ladoSiege(V); if(la && lv) return la !== lv; }      /* [siege etapa 4b] castelo em siege: defensores x atacantes se ferem sem flag nem karma; mesmo lado, nunca; quem nao participa nao entra na briga */
   if(abertoAqui(c, A) && abertoAqui(c, V) && !emDuelo(A, V, t)){ if(A.party && A.party === V.party) return false; return temKarma(V) || temFlag(V, t) || !!A.pk; }      /* [pk] */
   const d = A.duelo; return !!(d && d.com === V.id && V.duelo && V.duelo.com === A.id && t >= d.inicio && !d.fim);   /* cidade: so no duelo ja comecado */
@@ -257,6 +259,31 @@ function mundoDe(c){
   }
   return c.mundo;
 }
+/* ---- [prime 26/12/2026] PRIME DE DION (servidor/prime.js): agenda, chefe no canal 1, zona de guerra e Bau da Prime ---- */
+const XF_DION = Mobs.xfDe('dion'), canal1 = () => canais.cidade.find(c => c.n === 1);
+const guerraAqui = (c, J) => c.mapa === 'cidade' && c.n === 1 && Prime.temVivo() && !!Prime.guerra(J.x, J.z, XF_DION);
+function unidadePrime(jid){      /* quem disputa: a alianca/cla; sem cla, o grupo; sozinho, ele mesmo */
+  const c = canal1(), J = c && c.jog.get(jid); if(!J || !J.pers || J.isBot) return null; const id = claDe(J), C = id && Clas.porId(id);
+  return C ? { id: 'c' + id, nome: C.nome } : J.party ? { id: 'g' + J.party, nome: 'Grupo de ' + J.nome } : { id: 's' + J.pers.id, nome: J.nome };
+}
+function primeAviso(txt, som){ const o = JSON.stringify({ t: 'anuncio', txt, novo: 1, som, prime: 1 }); for(const c of todosCanais()) for(const J of c.jog.values()) if(J.ws.readyState === 1) J.ws.send(o); }
+function primeCaiu(c, m){
+  const r = Prime.morreu(m, [...c.jog.values()]); if(!r) return; const item = Prime.cfg().item;
+  for(const q of r.quem){ const n = Inv.dar(q.J.pers, item, q.n); if(q.topo) q.J.pers.chefes = (q.J.pers.chefes | 0) + 1; envia(q.J, { t: 'primebau', n, topo: q.topo ? 1 : 0, chefe: r.nome }); envia(q.J, { t: 'inv', inv: q.J.pers.inv }); }
+  Contas.grava(); const topo = r.quem.filter(q => q.topo).length;
+  primeAviso(r.nome + ' caiu! ' + (r.topo ? r.topo + ' causou ' + r.pct + '% do dano' + (topo ? ' e leva 2 baús por pessoa.' : ', mas ninguém ficou vivo por perto para levar os baús.') : ''), 'morreu');
+  console.log('[prime] ' + r.nome + ' caiu: ' + JSON.stringify(r.disputa) + ' | baus: ' + r.quem.map(q => q.J.nome + ' x' + q.n).join(', '));
+}
+const falaChefe = (n, m) => { const c = canal1(); if(c) difunde(c, { t: 'chat', n, m }); };      /* falas nativas dos chefes (broadcastNpcSay do aCis) */
+Prime.init(process.env.DATA_DIR || path.join(__dirname, 'dados'), { fala: falaChefe, aviso: primeAviso, tipo: Mobs.tipoDe, status: tp => SL2.statusMob(tp, 76), poeStatus: (tp, st) => { SL2.dados().mobs[tp] = st; }, unidade: unidadePrime, xf: () => XF_DION, agora: () => agora() });
+setInterval(() => { try {
+  Prime.tick(); const c1 = canal1(); if(Prime.temVivo() && c1){ const W = mundoDe(c1), S = W && W.sub && W.sub('dion'); if(S) Prime.sincroniza(S, agora()); }
+  const e = Prime.estado(), vazio = !e.L.length && !e.prox, s = JSON.stringify(e), t = agora();
+  for(const c of canais.cidade) for(const J of c.jog.values()){
+    if(J.ws.readyState !== 1) continue; if(J.primeUlt !== s && !(vazio && J.primeUlt === undefined)){ J.primeUlt = s; J.ws.send(s); }
+    if(c.n !== 1 && !J.isBot && Prime.temVivo() && Prime.guerra(J.x, J.z, XF_DION) && t - (J.irT || 0) > 30){ J.irT = t; sisSiege(J, 'A Prime acontece no canal 1: levando você para lá...'); envia(J, { t: 'canalsiege' }); }
+  }
+} catch(e){ console.error('prime:', e.message); } }, 1000).unref();
 /* [siege] relatorio de entregas da semana, para o lider (do principal ou do aliado): quanto cada um depositou, separado em lider, membros e alianca */
 function relatorioSiege(J, C){
   if(C.lider !== J.pers.id) return null;
@@ -300,6 +327,7 @@ function claChefe(c, tipo){ const feitos = new Set(); for(const P of c.jog.value
 function karmaMob(o, v){ if(o.pers && o.pers.karma > 0){ o.pers.karma = Math.max(0, o.pers.karma - Math.ceil(v / 3)); if(!o.pers.karma) envia(o, { t: 'pkmsg', m: 'Seu karma foi limpo: nome normal de novo.' }); } }
 /* abate de mob do servidor: XP para a party de quem mais bateu (membros a ate 40 m, total com bonus do L2 dividido por igual), drop para quem mais bateu */
 function abateMundo(c, W, m){
+  if(m.lacaio) return; if(m.prime){ primeCaiu(c, m); return; }          /* [prime] premio = Bau da Prime (sem XP nem drop solto) */
   if(m.guarda) return;                                                /* [siege etapa 3] guarda nao da XP, drop, insignia nem tarefa */
   if(W.dg){ claChefe(c, m.tipo);                                      /* [dg-servidor] DG: regra antiga: todo mundo do grupo/canal ganha o XP cheio e os drops dele (sem divisao nem bonus de party) */
     for(const P of c.jog.values()){ if(!P.pers) continue; const v = Math.max(1, Prog.xpAbate(m.dif, m.tipo, P.pers.level)); ganhaXp(P, v); premia(P, m.tipo, m.dif, v); karmaMob(P, v); } return;
@@ -363,8 +391,19 @@ function statusBase(J, t){
 /* [fase5] golpe de mob do L2 em jogador: formula nativa (P.Atk do mob / P.Def do jogador); marcas de chefe/skills do mob mantem o multiplicador do JSON */
 function statusMob(mo){ if(!mo._st) mo._st = SL2.statusMob(mo.tipo, mo.T.l2 && mo.T.l2.nivel); return mo._st; }
 /* [skills-mob 23/12/2026] golpe do mob no jogador; debuff (Decrease Speed / Atk.Spd.) entra pela chance do aCis (calcSkillSuccess: 80 x MEN x M.Atk/M.Def x nivel) */
+/* [prime 26/12/2026] efeitos das skills dos chefes, conferidos pela posicao na marca: atordoar/prender 2 s (regra do Dragon Nest), Orfen puxa e Zaken joga longe, Cancel tira ate 5 buffs, Absorb HP MP */
+function efeitoMob(c, W, Q, ev){
+  const s = Mobs.habDe(ev.sk.fx), mo = W.mobDe(ev.de), z = ev.z, t = agora(); if(!s || !mo || mo.morto || Q.morto || Q.godMode || t < (Q.imune || 0) || !W.dentroMarca({ k: z[0], x: z[1], z: z[2], ang: z[3], a: z[4], b: z[5] }, Q.x, Q.z, .35)) return;
+  if(s.fala && t - (mo.falaT || 0) > 3){ mo.falaT = t; const F = ["$s1. Stop kidding yourself about your own powerlessness!", "$s1. I'll make you feel what true fear is!", "You're really stupid to have challenged me. $s1! Get ready!", "$s1. Do you think that's going to work?!"]; falaChefe(mo.T.name, F[Math.random() * F.length | 0].replace('$s1', Q.nome)); }      /* Orfen.java */
+  if(s.roubo){ const e = mdmgNativo(W, Q, Object.assign({}, ev)); mo.hp = Math.min(mo.max, mo.hp + Math.round(e.dmg * s.roubo)); }
+  if(s.mpx && Q.pers && !Q.isBot && NATIVO){ mpIni(Q); Q.mp = Math.max(0, Q.mp - s.mpx); envia(Q, { t: 'mp', v: Math.floor(Q.mp), max: Q.mpMax, cp: Math.floor(Q.cp || 0), cpm: Q.cpMax || 0 }); }
+  if(s.cancela && Q.bL2){ const gs = []; for(const k in Q.bL2){ if(gs.length >= s.cancela) break; if(!Q.bL2[k].deb){ delete Q.bL2[k]; gs.push(k); } } if(gs.length) envia(Q, { t: 'bfim', gs }); }
+  if(s.leva && !Q.isBot){ const G = (W.subDe ? W.subDe(mo.id) : W).G, L = s.leva === 'perto'; for(let i = 0; i < 12; i++){ const a = Math.random() * 6.283, r = L ? 3.2 : 16 + Math.random() * 8, bx = L ? mo.x : mo.hx, bz = L ? mo.z : mo.hz, x = bx + Math.sin(a) * r, zz = bz + Math.cos(a) * r, y = G.chao(x, zz, mo.y); if(y === null || Math.abs(y - mo.hy) > 3) continue; Q.x = x; Q.z = zz; Q.y = y; difunde(c, { t: 'cc', k: 'leva', v: Q.id, x: r2(x), z: r2(zz), y: r2(y) }); break; } }
+  if(s.cc) ccJog(c, mo, Q, s.cc, t);
+}
 function fereMob(c, W, Q, ev){
-  const k = ev.sk && ev.sk.deb; if(!k){ const e = mdmgNativo(W, Q, ev), mg = ev.sk && ev.sk.m; if(Q.bL2 && !mg) (Q.mdU = Q.mdU || {})[ev.de] = { d: e.dmg, t: agora() }; return envia(Q, e); }
+  if(ev.sk && ev.sk.fx){ efeitoMob(c, W, Q, ev); if(ev.sk.so) return; }
+  let k = ev.sk && ev.sk.deb; if(!k){ const e = mdmgNativo(W, Q, ev), mg = ev.sk && ev.sk.m; if(Q.bL2 && !mg) (Q.mdU = Q.mdU || {})[ev.de] = { d: e.dmg, t: agora() }; envia(Q, e); k = ev.sk && ev.sk.tb; if(!k) return; }      /* [prime] tb: golpe que fere e tambem debilita (Queen Ant: Decrease Speed) */
   const mo = W.mobDe(ev.de), s = Mobs.habDe(k), t = agora(), z = ev.z; if(!mo || !s || !W.dentroMarca({ k: z[0], x: z[1], z: z[2], ang: z[3], a: z[4], b: z[5] }, Q.x, Q.z, .35)) return;
   const A = comBuffs(mo, statusMob(mo), t), V = statusDe(Q, t), dl = s.nivel + s.dep - (V.lv || 1), men = (V.atr && V.atr.men) || 25;
   const ch = Math.max(1, Math.min(99, s.poder * (2 - Math.sqrt(SL2.bonus('men', men))) * Math.sqrt(A.mAtk) / Math.max(1, V.mDef) * 11 * (1 + (dl < 0 ? .01 : .005) * dl))); if(Math.random() * 100 >= ch) return;
@@ -440,11 +479,11 @@ function fere(c, A, V, base, t, pid, tipo){
   if(V.isBot) V.atacante = A.id;                                                  /* [fakes] bot revida quem o atacou */
   difunde(c, { t: 'hit', v: V.id, a: A.id, d: dano + cpAbs, hp: V.hp, b: bloqueio ? 1 : 0, p: pid || 0, c: critico ? 1 : 0, dot: tipo && tipo.dot ? 1 : undefined, fx: (tipo && tipo.fx) || undefined, cp: NATIVO ? Math.floor(V.cp || 0) : undefined, cpm: NATIVO ? (V.cpMax || 0) : undefined });
   if(duelo && V.hp <= 1){ fimDuelo(c, V, A); }
-  else if(V.hp <= 0){ V.morto = true; V.conj = null; V.tMorte = t; A.abates = (A.abates || 0) + 1; V.mortes = (V.mortes || 0) + 1; V.mortoPorJog = t;
+  else if(V.hp <= 0){ V.morto = true; V.conj = null; V.tMorte = t; V.prGuerra = guerraAqui(c, V); A.abates = (A.abates || 0) + 1; V.mortes = (V.mortes || 0) + 1; V.mortoPorJog = t;
     if(aberto && !A.isBot && !V.isBot) fimPk(c, A, V, inocente);                                 /* [pk] karma / vitoria / item do PK */
     else if(A.pers && !A.isBot){
       A.pers.pvp = (A.pers.pvp | 0) + 1;
-      ganhaXp(A, Math.round(Prog.xpMob(V.lv || 1) * 3));
+      if(!guerraAqui(c, V)) ganhaXp(A, Math.round(Prog.xpMob(V.lv || 1) * 3));
     }
     difunde(c, { t: 'die', v: V.id, a: A.id, nv: V.nome, na: A.nome, tv: V.team, ta: A.team }); }
 }
@@ -1276,9 +1315,9 @@ setInterval(() => {
   for(const c of todosCanais()){
     for(const J of c.jog.values()){
       const eP = estadoPk(J, t), kP = J.pers ? J.pers.karma | 0 : 0; if(eP !== J.stPk || kP !== J.kPk){ J.stPk = eP; J.kPk = kP; envia(J, { t: 'pkst', st: eP, karma: kP }); }      /* [pk] meu estado */
-      const lSg = J.morto && c.mapa === 'cidade' && noSiege(c, J) ? (ladoSiege(J) || 'n') : '';      /* [siege etapa 4c] morreu no castelo durante a siege: atacante volta em 10 s na cidade; defensor volta em 4 s no patio do castelo (restart points do aCis) */
+      const lSg = J.morto && c.mapa === 'cidade' && noSiege(c, J) ? (ladoSiege(J) || 'n') : J.morto && J.prGuerra ? 'a' : '';      /* [siege etapa 4c] morreu no castelo durante a siege: atacante volta em 10 s na cidade; defensor volta em 4 s no patio do castelo (restart points do aCis) */
       if(lSg === 'a' && !J.resAviso){ J.resAviso = true; sisSiege(J, 'Você reaparecerá na cidade em ' + RESP_ATACANTE + ' s.'); }
-      if(J.morto && !MAPAS[c.mapa].aberto && t - J.tMorte >= (lSg === 'a' ? RESP_ATACANTE : RESP_S)){ J.resAviso = false; let sp = posSpawn(c, J), yR; if(lSg === 'd'){ const q = DONO_SPAWN[Math.floor(Math.random() * DONO_SPAWN.length)]; sp = { x: q[0], z: q[1] }; yR = q[2]; } J.x = sp.x; J.z = sp.z; J.hp = J.pmax; J.morto = false; J.cargas = 0; J.bL2 = null; J.imune = t + 2; cpCheio(J); difunde(c, { t: 'resp', id: J.id, x: r2(J.x), z: r2(J.z), y: yR, hp: J.hp }); }
+      if(J.morto && !MAPAS[c.mapa].aberto && t - J.tMorte >= (lSg === 'a' ? RESP_ATACANTE : RESP_S)){ J.resAviso = false; let sp = posSpawn(c, J), yR; if(lSg === 'd'){ const q = DONO_SPAWN[Math.floor(Math.random() * DONO_SPAWN.length)]; sp = { x: q[0], z: q[1] }; yR = q[2]; } J.x = sp.x; J.z = sp.z; J.hp = J.pmax; J.morto = false; J.prGuerra = false; J.cargas = 0; J.bL2 = null; J.imune = t + 2; cpCheio(J); difunde(c, { t: 'resp', id: J.id, x: r2(J.x), z: r2(J.z), y: yR, hp: J.hp }); }
       const d = J.duelo;
       if(d){
         const V = c.jog.get(d.com);

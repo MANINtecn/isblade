@@ -475,8 +475,8 @@ export const Net = (function(){
     } else if(m.t === 'pkmsg'){ try { if(window.Chat) Chat.sistema(m.m); else ctx.sysMsg(m.m); } catch(e){}
     } else if(m.t === 'anuncio'){                                       /* [anuncio] aviso do servidor: banner na hora; ao trocar de mapa so no chat (uma vez por sessao) */
       var ja = ''; try { ja = sessionStorage.getItem('isblade.anuncio') || ''; } catch(e){}
-      if(m.novo || ja !== m.txt){ ctx.banner('AVISO DO SERVIDOR', m.txt, '#f5c451'); try { sessionStorage.setItem('isblade.anuncio', m.txt); } catch(e){} }
-      try { if(window.Chat) Chat.sistema('[Servidor] ' + m.txt); else ctx.sysMsg(m.txt); } catch(e){}
+      if(m.novo || ja !== m.txt){ ctx.banner(m.prime ? 'PRIME DE DION' : 'AVISO DO SERVIDOR', m.txt, '#f5c451'); if(m.som && window.PrimeUI) PrimeUI.som(m.som); try { sessionStorage.setItem('isblade.anuncio', m.txt); } catch(e){} }
+      try { if(window.Chat) Chat.sistema((m.prime ? '[Prime] ' : '[Servidor] ') + m.txt); else ctx.sysMsg(m.txt); } catch(e){}
     } else if(m.t === 'duelrecusou'){ ctx.sysMsg(m.nome + ' recusou o duelo');
     } else if(m.t === 'duelstart'){
       if(m.a === N.id || m.b === N.id){ N.duelo = { nome: m.a === N.id ? m.nb : m.na, seg: m.seg, ini: Date.now() + m.seg * 1000 }; ctx.banner('DUELO', 'contra ' + N.duelo.nome, '#ffd166'); ctx.sysMsg('Duelo contra ' + N.duelo.nome + ' - comeca em ' + m.seg + ' s'); }
@@ -492,6 +492,8 @@ export const Net = (function(){
     } else if(m.t === 'inv'){ if(ctx.inv) ctx.inv(m);
     } else if(m.t === 'gkok'){ if(window.__gkOk) window.__gkOk(m.dest); }
     else if(m.t === 'drop'){ if(ctx.drop) ctx.drop(m); }
+    else if(m.t === 'prime'){ if(window.PrimeUI) PrimeUI.msg(m); }      /* [prime] */
+    else if(m.t === 'primebau'){ if(window.PrimeUI) PrimeUI.bau(m, ctx); }
     else if(m.t === 'siege'){ if(window.SiegeUI) SiegeUI.msg(m); }
     else if(m.t === 'trono' || m.t === 'selo'){ if(window.TronoUI) TronoUI.msg(m, N); }      /* [siege etapa 4] */
     else if(m.t === 'canalsiege'){ if(N.mapa === 'cidade' && N.canal !== 1) N.entrar('cidade', 1); }

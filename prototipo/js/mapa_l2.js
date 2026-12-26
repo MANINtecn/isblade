@@ -248,6 +248,14 @@ window.MapaL2 = (function(){
         if(q[0] < -40 || q[1] < -10 || q[0] > W + 40 || q[1] > H + 10) return; texto(c, r.t, q[0], q[1] + 1, '#f6ecd0', aba === 'vila' ? 11 : 10);
       });
     }
+    // [prime] chefe da Prime vivo (zona de guerra) ou o proximo a nascer
+    if(window.PrimeUI) PrimeUI.lista().forEach(function(b){
+      var q = S.apply(null, proj(b.x, b.z)), x = q[0], y = q[1], b2 = S.apply(null, proj(b.x + PrimeUI.raio(), b.z)), r = Math.max(9, Math.hypot(b2[0] - x, b2[1] - y)); if(x < -40 || y < -40 || x > W + 40 || y > H + 40) return;
+      c.save(); c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = b.hora ? 'rgba(255,217,138,.10)' : 'rgba(200,20,40,.22)'; c.strokeStyle = b.hora ? 'rgba(255,217,138,.7)' : '#ff5060'; c.lineWidth = 1.5; c.fill(); c.stroke();
+      c.translate(x, y); c.rotate(Math.PI / 4); c.fillStyle = b.hora ? '#8a6a30' : '#e01030'; c.strokeStyle = '#ffe9c2'; c.shadowColor = 'rgba(0,0,0,.8)'; c.shadowBlur = 4; c.fillRect(-6, -6, 12, 12); c.strokeRect(-6, -6, 12, 12); c.restore();
+      texto(c, b.nome + (b.hora ? ' · ' + b.hora : ' · ' + b.hp + '%'), x, y - 15, b.hora ? '#ffe3a0' : '#ff9aa6', 12);
+      hits.push({ x: x, y: y, r: 12, h: '<b>' + esc(b.nome) + '</b><br>Prime de Dion' + (b.hora ? ' — nasce às ' + b.hora : ' — zona de guerra') });
+    });
     // destino marcado
     if(pin){
       var dq = S.apply(null, proj(pin.x, pin.z)), dd = distPin(P);
@@ -344,6 +352,10 @@ window.MapaL2 = (function(){
       if(rl > lim){ rx *= lim / rl; rz *= lim / rl; }
       c.save(); c.shadowColor = 'rgba(0,0,0,.9)'; c.shadowBlur = 3; c.drawImage(IMG.pin, R + rx - 9, R + rz - 17, 18, 18); c.restore();
     }
+    if(window.PrimeUI) PrimeUI.lista().forEach(function(b){      /* [prime] losango do chefe no radar; longe, fica na borda apontando o lado */
+      if(b.hora) return; var ax = (b.x - P.x) * u, az = (b.z - P.z) * u, rx = ax * Math.cos(ang) - az * Math.sin(ang), rz = ax * Math.sin(ang) + az * Math.cos(ang), rl = Math.hypot(rx, rz), lim = R - 12; if(rl > lim){ rx *= lim / rl; rz *= lim / rl; }
+      c.save(); c.translate(R + rx, R + rz); c.rotate(Math.PI / 4); c.fillStyle = '#e01030'; c.strokeStyle = '#ffe9c2'; c.lineWidth = 1.2; c.shadowColor = 'rgba(0,0,0,.9)'; c.shadowBlur = 3; c.fillRect(-5, -5, 10, 10); c.strokeRect(-5, -5, 10, 10); c.restore();
+    });
     seta(c, R, R, P.f + ang, 1.6);
     c.restore();
     // N do radar (nativo): sobre o aro, na direcao do norte

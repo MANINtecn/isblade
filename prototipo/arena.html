@@ -464,12 +464,12 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/mago_fx.js?v=4"></script>
 <script src="js/mago_fx2.js?v=1"></script>
 <script src="js/clerigo_fx.js?v=9"></script>
-<script src="js/l2fx.js?v=24"></script>
+<script src="js/l2fx.js?v=25"></script>
 <script src="js/marca_area.js?v=1"></script><script src="js/veneno_l2.js?v=3"></script>
 <script src="js/morte_l2.js?v=1"></script>
 <script src="js/vfx_l2.js?v=3"></script>
 <script src="js/levelup_l2.js?v=3"></script>
-<script src="js/mob_fx.js?v=2"></script>
+<script src="js/mob_fx.js?v=3"></script>
 <script src="js/elemental_fx.js?v=17"></script>
 <script src="js/guerreiro_fx.js?v=28"></script>
 <script src="js/l2_cache.js?v=1"></script>
@@ -484,7 +484,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/arma_grau.js?v=53"></script><script src="js/armadura_l2.js?v=2"></script>
 <script src="js/expedicao.js?v=8"></script>
 <script src="js/modo_camera.js?v=1"></script>
-<script src="js/inventario_ui.js?v=47"></script>
+<script src="js/inventario_ui.js?v=48"></script>
 <script src="js/skills_ui.js?v=43"></script>
 <script src="js/brilho_encanto.js?v=2"></script>
 <script src="js/sons_l2.js?v=2"></script>
@@ -718,7 +718,7 @@ import * as THREE from './lib/vendor.js';
 window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [assets-web] troca a origem pela entrega (meshopt + WebP/KTX2); regras em REGRAS_ASSETS_WEB.md */
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 import { Guardiao } from './js/guardiao.js?v=54';
-import { Net } from './js/net.js?v=96';
+import { Net } from './js/net.js?v=97';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -737,7 +737,7 @@ function ckSet(k,v){try{localStorage.setItem(ck(k),v);}catch(_){}}
 import { Torre } from './js/torre.js?v=10';
 var TORRE_MODE=/[?&]mapa=torre/.test(location.search);var MAPA_ABERTO=(location.search.match(/[?&]mapa=(fortress|blazing_swamp|curuma|dion)/)||[])[1]||null;/* [mapas-abertos] */var TORRE_DG=!/[?&]dg=classica/.test(location.search);/* DG da torre: portal -> dificuldade -> torre (?dg=classica volta as salas antigas) */window.Torre=Torre;/* >>> CLAUDE [torre] mapa da torre do Baium (3 andares); ?mapa=torre&cenario=0 */
 /* <<< CLAUDE [guardiao] */
-import { MuHud } from './js/mu_hud.js?v=67';
+import { MuHud } from './js/mu_hud.js?v=68';
 
 window.THREE = THREE;
 
@@ -1467,7 +1467,7 @@ function loadWeaponSkills(){
   });
   ajustaBarraL2();/* [skill-nova] skill nova so avisa; atalhos de outra classe sao refeitos pelo nome */
 
-  SKEY={};SK.forEach(function(s,i){SKEY[s.key.toLowerCase()]=i;});
+  SKEY={};SK.forEach(function(s){s.key='';});try{if(window.L2Hud&&L2Hud.initialized)L2Hud.sync();}catch(_){}/* [atalho-unico 26/12/2026] so a barra manda nas teclas: antes o mapa voltava para a ordem da classe e o slot VAZIO lancava skill de outro */
 
 }
 
@@ -8140,10 +8140,10 @@ window.addEventListener('keydown',function(e){
 
   if(e.repeat)return;
 
-  if(KEYMAP[e.key])req('stroke',KEYMAP[e.key]);
+  if(false){}/* [atalho-unico 26/12/2026] os numeros sao so dos slots da barra: antes soltavam os golpes do prototipo antigo mesmo com o slot vazio */
 
   else if(typeof MuHud!=='undefined'&&MuHud.keyTrigger(k)){}/* [atalhos] item da barra */
-  else if(SKEY[k]!==undefined){S.skHeld=SKEY[k];/* >>> CLAUDE [guardiao] tecla da skill segurada (canalizacao do Escudo de Energia) <<< */req('skill',SKEY[k]);}
+  else if(SKEY[k]!==undefined){S.skHeld=SKEY[k];/* [atalho-unico] quem lanca e a barra (l2_hud.js) */}/* >>> CLAUDE [guardiao] tecla da skill segurada (canalizacao do Escudo de Energia) <<< */
 
   else if(k==='i')toggleInv();
 

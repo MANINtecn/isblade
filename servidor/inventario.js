@@ -122,7 +122,7 @@ function garante(pers){
 }
 
 /* ---- loja (data/loja.json): comprar consumivel, vender equipamento, usar consumivel ---- */
-const MAX_PILHA = 999, pilhaDe = id => (ehTiro(id) || (LJ && LJ.consumiveis[id] && LJ.consumiveis[id].flecha) || (LJ && LJ.consumiveis[id] && LJ.consumiveis[id].siege) ? 99999 : MAX_PILHA), precoL2 = b => Math.max(1, Math.round((b.preco || 0) * 1.15));      /* [fase5] preco de compra do L2 = preco do item x 1,15 */
+const MAX_PILHA = 999, pilhaDe = id => (ehTiro(id) || (LJ && LJ.consumiveis[id] && LJ.consumiveis[id].flecha) || (LJ && LJ.consumiveis[id] && (LJ.consumiveis[id].siege || LJ.consumiveis[id].bau)) ? 99999 : MAX_PILHA), precoL2 = b => Math.max(1, Math.round((b.preco || 0) * 1.15));      /* [fase5] preco de compra do L2 = preco do item x 1,15 */
 function comprar(pers, loja, id, qtd){
   const inv = garante(pers); if(!inv || !LJ) return 'Loja indisponivel.';
   const lista = LJ.lojas[loja]; if(!lista || lista.indexOf(id) < 0) return 'Esse comerciante nao vende isso.';
@@ -149,6 +149,7 @@ function usar(pers, J, id, agora){
   const inv = garante(pers); if(!inv || !LJ) return { erro: 'Indisponivel.' };
   const c = LJ.consumiveis[id]; if(!c) return { erro: 'Item desconhecido.' };
   if(c.siege) return { erro: c.nome + ': entregue ao Arauto de Dion para inscrever o seu clã na siege.' };      /* [siege] */
+  if(c.bau) return { erro: 'O ' + c.nome + ' ainda está lacrado: guarde os seus, a lista de prêmios vai ser anunciada.' };      /* [prime 26/12/2026] a lista do bau sera definida pelo dono */
   if(c.flecha) return { erro: c.nome + ': vai sozinha com o arco do mesmo grau (1 por tiro).' };      /* [arco 05/12/2026] */
   if(c.ss){      /* [soulshot 05/12/2026] como no L2: usar = ligar/desligar o uso automatico */
     if(inv.auto.indexOf(id) >= 0){ inv.auto = inv.auto.filter(k => k !== id); return { erro: '', id, nome: c.nome, ssAuto: 0 }; }

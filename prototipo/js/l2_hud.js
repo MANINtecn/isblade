@@ -449,7 +449,7 @@ export const L2Hud = {
         slotIdx = parseInt(k.substring(1), 10) - 1;
       }
 
-      if (slotIdx >= 0 && slotIdx < 12 && self.slots[slotIdx]) {
+      if (slotIdx >= 0 && slotIdx < 12 && self.slots[slotIdx] && !(e.repeat && self.slots[slotIdx].type === 'item')) {
         self.triggerSlot(slotIdx);
       }
     });
@@ -517,7 +517,7 @@ export const L2Hud = {
           data.svg = recoveredSvg;
           iconEl.innerHTML = '<div style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;pointer-events:none;">' + recoveredSvg + '</div>';
         } else {
-          iconEl.innerHTML = '';
+          var nm = document.createElement('div'); nm.style.cssText = 'width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:#1a1210;color:#f4e9d2;font:bold 9px Tahoma,Arial;pointer-events:none'; nm.textContent = String(data.name || '?').slice(0, 5); iconEl.innerHTML = ''; iconEl.appendChild(nm);      /* [atalho-unico] slot com skill nunca parece vazio, mesmo sem icone */
         }
         if (autoEl) autoEl.style.display = 'none';
       } else if (data.type === 'item') {
@@ -664,10 +664,7 @@ export const L2Hud = {
     var kLow = (k || '').toLowerCase();
     for (var i = 0; i < 12; i++) {
       if ((this.keys[i] || '').toLowerCase() === kLow) {
-        if (this.slots[i] && this.slots[i].type === 'item') {
-          this.triggerSlot(i);
-          return true;
-        }
+        if (this.slots[i] && this.slots[i].type === 'item') return true;      /* [atalho-unico 26/12/2026] so avisa que a tecla e de um item: quem usa e o ouvinte da barra (antes o item era usado duas vezes) */
       }
     }
     return false;

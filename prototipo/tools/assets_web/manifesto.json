@@ -10936,6 +10936,24 @@
    "para": 438976,
    "k": 1
   },
+  "assets/mobs/modelos/l2_ant.glb": {
+   "h": "c13140d997",
+   "de": 435296,
+   "para": 250952,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_archangel.glb": {
+   "h": "a60d46b265",
+   "de": 3432344,
+   "para": 1959900,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_baium.glb": {
+   "h": "a335340257",
+   "de": 9851244,
+   "para": 2654904,
+   "k": 1
+  },
   "assets/mobs/modelos/l2_blue_eye.glb": {
    "h": "21f5013831",
    "de": 803680,
@@ -10954,6 +10972,18 @@
    "para": 340432,
    "k": 1
   },
+  "assets/mobs/modelos/l2_core.glb": {
+   "h": "080c3ed1a7",
+   "de": 1113692,
+   "para": 181580,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_cruel_rider.glb": {
+   "h": "c9c151fd8a",
+   "de": 3392072,
+   "para": 1578176,
+   "k": 1
+  },
   "assets/mobs/modelos/l2_cutie_cat.glb": {
    "h": "69fd0fbe9c",
    "de": 681616,
@@ -10966,10 +10996,28 @@
    "para": 348588,
    "k": 1
   },
+  "assets/mobs/modelos/l2_death_blader.glb": {
+   "h": "3843821c29",
+   "de": 1800272,
+   "para": 720264,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_death_knight.glb": {
+   "h": "f18108fece",
+   "de": 1788964,
+   "para": 665372,
+   "k": 1
+  },
   "assets/mobs/modelos/l2_dire_wolf.glb": {
    "h": "e2c107851f",
    "de": 603588,
    "para": 298184,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_doll_blader.glb": {
+   "h": "479fc7dfc5",
+   "de": 1566344,
+   "para": 656252,
    "k": 1
   },
   "assets/mobs/modelos/l2_doll_master.glb": {
@@ -11074,10 +11122,40 @@
    "para": 444076,
    "k": 1
   },
+  "assets/mobs/modelos/l2_orfen.glb": {
+   "h": "697a534b4e",
+   "de": 1727780,
+   "para": 676924,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_pirates_zombie.glb": {
+   "h": "72418be3c9",
+   "de": 1364668,
+   "para": 544980,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_pirates_zombie_captain.glb": {
+   "h": "5f23a67a10",
+   "de": 1766912,
+   "para": 757244,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_queen_ant.glb": {
+   "h": "46b3504b8c",
+   "de": 1509360,
+   "para": 572552,
+   "k": 1
+  },
   "assets/mobs/modelos/l2_queen_of_cat.glb": {
    "h": "c19d3847ba",
    "de": 1297576,
    "para": 590772,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_raikel.glb": {
+   "h": "8e717c2c97",
+   "de": 1818424,
+   "para": 639728,
    "k": 1
   },
   "assets/mobs/modelos/l2_shadeless.glb": {
@@ -11122,6 +11200,12 @@
    "para": 387436,
    "k": 1
   },
+  "assets/mobs/modelos/l2_susceptor.glb": {
+   "h": "02eac61a5b",
+   "de": 968344,
+   "para": 374424,
+   "k": 1
+  },
   "assets/mobs/modelos/l2_sylph.glb": {
    "h": "ae602d4127",
    "de": 950272,
@@ -11146,6 +11230,12 @@
    "para": 372648,
    "k": 1
   },
+  "assets/mobs/modelos/l2_vale_master.glb": {
+   "h": "eb2257d278",
+   "de": 2074232,
+   "para": 901408,
+   "k": 1
+  },
   "assets/mobs/modelos/l2_virud_lizardman.glb": {
    "h": "d44449a8f7",
    "de": 895652,
@@ -11168,6 +11258,12 @@
    "h": "12b7f0e0a2",
    "de": 683532,
    "para": 293344,
+   "k": 1
+  },
+  "assets/mobs/modelos/l2_zaken.glb": {
+   "h": "8d68d07be4",
+   "de": 2479840,
+   "para": 1141496,
    "k": 1
   },
   "assets/mobs/modelos/l2_zenta_lizardman_matriarch.glb": {

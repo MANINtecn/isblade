@@ -23,7 +23,7 @@ def candidatos_anim(base):
 malhas = {}
 for m in TAB:
     pk, mesh = m['mesh'].split('.', 1)
-    e = malhas.setdefault(mesh, {'pk': pk, 'grupos': set(), 'tex': set(), 'ordem': list(m.get('tex') or [])}); e['grupos'].add(m['grupo']); e['tex'].update(m.get('tex') or [])
+    e = malhas.setdefault(mesh, {'pk': pk, 'grupos': set(), 'tex': set(), 'ordem': list(m.get('tex') or [])}); e['grupos'].add(m['grupo']); e['arma'] = m.get('arma') or e.get('arma'); e['tex'].update(m.get('tex') or [])
 quais = sys.argv[1:] or sorted(malhas)
 os.makedirs(SAIDA, exist_ok=True); res = {}
 for mesh in quais:
@@ -61,10 +61,14 @@ for mesh in quais:
         subprocess.run([UMODEL, '-path=' + CLIENTE, '-export', '-psk', '-obj=' + an, pk + '.ukx', '-out=' + d], stdout=subprocess.DEVNULL)
         cand = glob.glob(os.path.join(d, '**', an + '.psa'), recursive=True)
         if cand: psa = cand[0]; break
-    if not psa: print(mid, 'SEM ANIMACAO (tentou %s)' % candidatos_anim(mesh)); res[mid] = 'sem animacao'; continue
+    if not psa and mesh != 'core_m00': print(mid, 'SEM ANIMACAO (tentou %s)' % candidatos_anim(mesh)); res[mid] = 'sem animacao'; continue
     mt = MAX_TRIS['chefe'] if info['grupos'] & {'chefe', 'chefe_opcao'} else 4500
     out = os.path.join(SAIDA, mid + '.glb')
-    r = subprocess.run([BLENDER, '-b', '--python', os.path.join(RAIZ, 'tools', 'blender_mobs', 'montar_mob.py'), '--', psk, psa, d, out, '1.0', '0', str(mt)], capture_output=True, text=True)
+    env = dict(os.environ)
+    if info.get('arma'):                                               # [prime 26/12/2026] arma nativa (rHand do NPC) presa no osso Sword Bone
+        subprocess.run([UMODEL, '-path=' + CLIENTE, '-export', '-psk', '-png', '-obj=' + info['arma'], 'LineageWeapons.ukx', '-out=' + d + '_arma'], stdout=subprocess.DEVNULL); env['MOB_ARMA'] = d + '_arma'
+        for tx_ in ('', '_ori'): subprocess.run([UMODEL, '-path=' + CLIENTE, '-export', '-png', '-obj=' + info['arma'].replace('_m00', '_t00') + tx_, 'LineageWeaponsTex.utx', '-out=' + d + '_arma'], stdout=subprocess.DEVNULL)
+    r = subprocess.run([BLENDER, '-b', '--python', os.path.join(RAIZ, 'tools', 'blender_mobs', 'montar_mob.py'), '--', psk, psa or '-', d, out, '1.0', '0', str(mt)], capture_output=True, text=True, env=env)
     linha = [l for l in r.stdout.splitlines() if l.startswith(('MOB', 'EXPORTADO', 'decimate'))]
     ok = os.path.exists(out); res[mid] = 'ok' if ok else 'falhou'
     print(mid, '|', ' | '.join(linha) if linha else 'FALHOU: ' + r.stdout[-300:] + r.stderr[-200:], flush=True)

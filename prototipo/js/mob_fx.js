@@ -6,7 +6,7 @@
    a hora do golpe quem mostra e o proprio mob (gesto e efeito nas maos). Aviso curto (so chefes) fica como era: enche ate o dano. Tempo, area e dano do golpe nao mudam. */
 (function(){
   var D = null, H = {}, C = null, vivos = [], voos = [], chefes = [], G_F = null, VOO = 18, COR = { 0: [1, .30, .16], 1: [.42, .95, .78], 2: [1, .46, .10], 3: [.36, .66, 1], 4: [.86, .62, .30], 5: [1, .92, .62], 6: [.70, .34, 1] };
-  fetch('data/skills_mobs.json?v=1').then(function(r){ return r.json(); }).then(function(j){ D = j.skills; H = j.mobs; }).catch(function(){});
+  fetch('data/skills_mobs.json?v=2').then(function(r){ return r.json(); }).then(function(j){ D = j.skills; H = j.mobs; }).catch(function(){});
   var VS = 'attribute vec2 aM; varying vec2 vM; void main(){ vM = aM; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
   /* vM = posicao dentro da marca em metros: x de lado, y para a frente. A distancia ate a borda sai por conta exata em cada ponto (canto e curva sempre limpos). uF: 0 faixa, 1 leque, 2 circulo. */
   var FS = ['uniform vec3 uCor; uniform float uU, uFim, uT, uA, uB, uF, uE, uO; varying vec2 vM;',
@@ -55,13 +55,17 @@
     s.solto = true; s.tf = 0; s.fx.forEach(function(h){ h.para(); }); s.fx = []; var q = s.q; if(!q) return;
     if(q[0] === 'rect'){ var p = { x: q[1], z: q[2], ang: q[4] }, y = q[3] + altura(s.m) * .6, no = { parent: true, userData: { face: q[4] }, getWorldPosition: function(v){ return v.set(p.x, p.y, p.z); } }; p.y = y;
       voos.push({ s: s, p: p, no: no, d: 0, y0: altura(s.m) * .6, h: fx(s.D.fx.fl, { segue: no, voa: true, face: q[4], escala: 1.2 }), g: s.D.proj ? proj(s.D.proj) : null}); return; }
-    if(q[0] === 'hex'){ estoura(s, { x: q[1], z: q[2], y: q[3] }, q[4]); return; }
+    if(q[0] === 'hex'){ estoura(s, { x: q[1], z: q[2], y: q[3] }, q[4]);
+      var nv = s.D.varios ? (C.fraco && C.fraco() ? 3 : s.D.varios) : 0;      /* [prime] area grande do Baium: o mesmo efeito em mais pontos, um logo depois do outro */
+      for(var iv = 0; iv < nv; iv++) (function(j){ setTimeout(function(){ var av = j / nv * 6.283 + .5; estoura(s, { x: q[1] + Math.sin(av) * q[5] * .62, z: q[2] + Math.cos(av) * q[5] * .62, y: q[3] }, av); }, 70 * (j + 1)); })(iv);
+      return; }
     var L = alvos().filter(function(a){ return dentro(q, a.x, a.z); }); if(L.length) L.slice(0, 1).forEach(function(a){ estoura(s, a, q[4]); });
     else estoura(s, { x: q[1] + Math.sin(q[4]) * q[5] * .6, z: q[2] + Math.cos(q[4]) * q[5] * .6, y: q[3] }, q[4]); }      /* errou: o golpe pega o ar na frente do mob */
   window.MobFx = {
     limpo: limpo, forca: forca,
     estilo: 0,      /* 0 = miolo com energia; 1 = so o contorno e a onda */
-    recebe: function(e, ctx){ if(!C) C = ctx(); if(!D) return; var m = C.mob(e.id); if(!m || m.dead) return; var S = C.eu(); if(Math.hypot(m.x - S.px, m.z - S.pz) > 70) return;
+    recebe: function(e, ctx){ if(!C) C = ctx(); if(!D) return; var m = C.mob(e.id); if(!m || m.dead) return; var S = C.eu(); if(e.f === 4){ m.x = m.tx = e.p[0]; m.z = m.tz = e.p[2]; m._px = m.x; m._pz = m.z; if(C.pula) C.pula(m, e.p); return; }      /* [prime] Zaken some e aparece noutro ponto */
+      if(Math.hypot(m.x - S.px, m.z - S.pz) > 70) return;
       if(e.f === 2){ if(m.hab){ some(m.hab.g); m.hab.g = null; m.hab.fim = true; acaba(m.hab); } return; }
       if(e.f === 0){ if(!D[e.k]) return; if(m.hab) acaba(m.hab); var s = m.hab = { m: m, k: e.k, D: D[e.k], t: 0, T: e.T, fx: [], q: null, g: null, w: 0 };
         var no = s.no = { parent: true, userData: { face: m.face }, getWorldPosition: function(v){ this.userData.face = m.face; return v.set(m.x, m.g.position.y + altura(m) * .55, m.z); } };
@@ -69,9 +73,9 @@
       if(e.f === 3){ var v = C.mob(e.a); if(v && D[e.k]) fx(D[e.k].fx.ta, { x: v.x, y: v.g.position.y + altura(v) * .5, z: v.z, face: v.face }); return; }      /* cura */
       var h = m.hab; if(!h || h.solto) return; h.q = local(e.q); h.w = e.w; h.t = Math.max(h.t, h.T - e.w); h.tm = 0; h.g = marca(h.q, h.D.tipo === 'deb' ? 6 : h.D.el); },
     /* clipe do mob enquanto conjura; true = cuidei da animacao */
-    anim: function(m){ var s = m.hab, a = m.acoes; if(!s) return false; var nome = a.hab ? 'hab' : 'atk', cl = a[nome] && a[nome].getClip(); if(!cl) return false; var dur = cl.duration / 1.25, ini = Math.min(s.T, dur * .55);
+    anim: function(m){ var s = m.hab, a = m.acoes; if(!s) return false; var nome = s.D.clipe && a[s.D.clipe] ? s.D.clipe : a.hab ? 'hab' : 'atk', cl = a[nome] && a[nome].getClip(); if(!cl) return false; var dur = cl.duration / 1.25, gp = nome === s.D.clipe ? s.D.golpe : .55, ini = Math.min(s.T, dur * gp);      /* [prime] gesto proprio da skill, no instante do golpe que o cliente marca */
       if(!s.gesto && s.t < s.T - ini){ C.toca(m, 'atkwait', { vel: 1.25, fade: .2 }); return true; }
-      if(!s.gesto){ s.gesto = true; C.toca(m, nome, { uma: true, forcar: true, fade: .12, vel: 1.25 * Math.max(1, dur * .55 / Math.max(.2, s.T - s.t)) }); }
+      if(!s.gesto){ s.gesto = true; C.toca(m, nome, { uma: true, forcar: true, fade: .12, vel: 1.25 * Math.max(1, dur * gp / Math.max(.2, s.T - s.t)) }); }
       return true; },
     tick: function(dt){ if(!C) return; var i;
       for(i = vivos.length - 1; i >= 0; i--){ var s = vivos[i], u; s.t += dt;
