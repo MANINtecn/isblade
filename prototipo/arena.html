@@ -458,7 +458,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
   <script src="js/pwa.js" defer></script>
   <!-- <<< CLAUDE [pwa] -->
 <script src="js/conta.js?v=5"></script><script>Conta.fluxo();</script>
-<script src="js/mobile.js?v=53"></script>
+<script src="js/mobile.js?v=54"></script>
 <script src="js/qualidade.js?v=5"></script>
 <script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=7"></script><script src="js/dano_tela.js?v=12"></script><script src="js/ss_l2.js?v=3"></script>
 <script src="js/mago_fx.js?v=4"></script>
@@ -4369,7 +4369,7 @@ function perform(id,q){
    PC: ponto do chao sob a mira (ou o alvo sob a mira). Celular: inimigo mais proximo dentro do alcance. Sem nada: 5,7 m a frente (como antes). */
 function pontoMira(sk){
   var mn=sk.mira_min||2,mx=sk.mira_max||10,ax=null,az=null;
-  if(!MOUSE.touch){
+  if(!soToque()){
     if(NAV.mode==='dn'&&S.aimT&&!S.dead&&BOSS_ON){ax=S.ex;az=S.ez;}
     else if(NAV.mode==='dn'&&S.aimM&&!S.aimM.dead){ax=S.aimM.x;az=S.aimM.z;}
     else if(MOUSE.g){ax=MOUSE.g.x;az=MOUSE.g.z;}
@@ -4758,13 +4758,23 @@ var NAV={mode:'dn',view:'tp',locked:false,tpDist:7.5};
 
 if(/[?&]view=fp/.test(location.search))NAV.view='fp';
 
+/* [camera-segue 26/12/2026] dono: no celular o jogador alterna entre a camera livre com mira automatica (como sempre foi) e a camera que segue o personagem, com o V da mira na tela (a mesma camera e a mesma mira do PC). Botao ao lado do lapis (js/mobile.js); escolha guardada no aparelho */
+try{NAV.segue=localStorage.getItem('isblade.cam_segue')==='1';}catch(_){}
+function soToque(){return MOUSE.touch&&!NAV.segue;}
+window.__camSegue=function(v){if(v!==undefined){NAV.segue=!!v;try{localStorage.setItem('isblade.cam_segue',v?'1':'0');}catch(_){}S.aimM=null;S.aimT=false;if(window.BordaAlvo)BordaAlvo.alvo(null);applyMode();}return !!NAV.segue;};
+window.__camSegue.cam=cam;window.__camSegue.mobs=function(){return MOBS;};/* para os testes */
+function coneMira(x,z){var d=Math.hypot(x-S.px,z-S.pz),df=Math.abs(angDiff(cam.yaw+Math.PI,Math.atan2(x-S.px,z-S.pz)));return d>Math.max(14,alcanceBasico(.5))||df>(d<3?.7:.38)?1e9:d+df*14;}
+function camSegue(dt){/* o analogico para o lado gira a camera junto; em frente ou para tras nao gira. Dedo na camera manda; com um mob ao alcance na mira gira devagar, para nao perder ele */
+  if(!MOUSE.touch||!NAV.segue||!joy||S.pdead)return;var ag=performance.now();if(clickDrag&&clickDrag.moved){S.camMao=ag;return;}if(ag-(S.camMao||0)<500)return;
+  var x=joy.dx,a=Math.abs(x);if(a<.2)return;cam.yaw-=(x>0?1:-1)*(a-.2)/.8*2*(xhEl.classList.contains('lock')?.4:1)*Math.min(dt,.05);
+}
 function applyMode(){
 
-  var dn=NAV.mode==='dn'&&!MOUSE.touch;
+  var dn=NAV.mode==='dn'&&!soToque();
 
   document.getElementById('xhair').style.display=dn?'block':'none';
 
-  document.getElementById('lockhint').style.display=(dn&&!NAV.locked)?'block':'none';
+  document.getElementById('lockhint').style.display=(dn&&!NAV.locked&&!MOUSE.touch)?'block':'none';
 
   if(dn){cam.dist=NAV.tpDist;cam.pitch=clamp(cam.pitch,-.35,1.25);}
 
@@ -4903,7 +4913,7 @@ function getMobileSoftLockAngle(){/* [toque] mira assistida (js/mira_toque.js): 
 function aimAngle(){
   if(ORBIT)return Math.PI;
   /* [toque] celular: com Soft-Lock inteligente (busca automaticamente alvo proximo em cone frontal) */
-  if(MOUSE.touch){
+  if(soToque()){
     var softAng = getMobileSoftLockAngle();
     if(softAng !== null) return softAng;
     var mv=moveVec();if(mv.m>.15)return Math.atan2(mv.x,mv.z);return (S.mdir!==undefined)?S.mdir:S.face;
@@ -8271,7 +8281,7 @@ gc.addEventListener('pointermove',function(e){
 
     if(clickDrag.moved&&!clickDrag.atk&&e.pointerType!=='mouse'){
 
-      cam.yaw-=cdx*.006;cam.pitch=clamp(cam.pitch+cdy*.005,.05,1.3);
+      cam.yaw-=cdx*.006;cam.pitch=clamp(cam.pitch+cdy*.005,NAV.segue?-.35:.05,NAV.segue?1.25:1.3);
 
       clickDrag.x=e.clientX;clickDrag.y=e.clientY;
 
@@ -8437,7 +8447,7 @@ function bloomInit(){
 
 /* [borda-alvo 24/12/2026] celular: acende o mob que a mira assistida escolheria agora, se o ataque padrao alcanca (nao mexe no S.softAlvo das skills) */
 function bordaToque(){
-  if(!window.BordaAlvo)return;if(NAV.mode!=='dn'){BordaAlvo.alvo(null);return;}if(!MOUSE.touch)return;
+  if(!window.BordaAlvo)return;if(NAV.mode!=='dn'){BordaAlvo.alvo(null);return;}if(!soToque())return;
   var sa=S.softAlvo,b=null;if(!S.pdead){getMobileSoftLockAngle();b=S.softAlvo;S.softAlvo=sa;}
   if(b&&BOSS_ON&&!S.dead&&b.x===S.ex&&b.z===S.ez){BordaAlvo.alvo(Math.hypot(S.ex-S.px,S.ez-S.pz)<=alcanceBasico(.5,true)?enemy:null);return;}
   var m=b&&MOBS.filter(function(q){return !q.dead&&q.x===b.x&&q.z===b.z;})[0];
@@ -8575,7 +8585,7 @@ function frame2(dt,T){
 
   if(tmark.visible)tmark.scale.setScalar(1+.12*Math.sin(T*8));
 
-  MOUSE.g=(NAV.mode==='dn'&&NAV.locked&&!MOUSE.touch)?groundAt(innerWidth/2,innerHeight/2):(MOUSE.has?groundAt(MOUSE.x,MOUSE.y):null);
+  MOUSE.g=(NAV.mode==='dn'&&(MOUSE.touch?NAV.segue:NAV.locked))?groundAt(innerWidth/2,innerHeight/2):(MOUSE.has?groundAt(MOUSE.x,MOUSE.y):null);
 
   if(S.buf){
 
@@ -8739,13 +8749,13 @@ function frame2(dt,T){
 
   rings.visible=showRings;if(showRings)rings.position.set(S.px,.06,S.pz);
 
-  bordaToque();if(NAV.mode==='dn'&&!MOUSE.touch){
+  bordaToque();if(NAV.mode==='dn'&&!soToque()){
 
     /* mira vermelha/dourada quando o chefe esta sob o centro da tela, com a distancia em unidades */
 
     ray.setFromCamera(new THREE.Vector2(0,0.08),camera);
 
-    var onT=!S.dead&&BOSS_ON&&ray.ray.distanceToPoint(new THREE.Vector3(S.ex,S.ey+1.6,S.ez))<1.5;
+    var onT=!S.dead&&BOSS_ON&&(ray.ray.distanceToPoint(new THREE.Vector3(S.ex,S.ey+1.6,S.ez))<1.5||(MOUSE.touch&&coneMira(S.ex,S.ez)<1e9));
 
     S.aimT=onT;
 
@@ -8753,7 +8763,7 @@ function frame2(dt,T){
 
     S.aimM=null;
 
-    if(!onT&&MOBS.length){var bd=1.3;MOBS.forEach(function(m){if(m.dead)return;var dd=ray.ray.distanceToPoint(new THREE.Vector3(m.x,1.3*m.T.size,m.z));if(dd<bd){bd=dd;S.aimM=m;}});}
+    if(!onT&&MOBS.length){var bd=MOUSE.touch?2.1:1.3;MOBS.forEach(function(m){if(m.dead)return;var dd=ray.ray.distanceToPoint(new THREE.Vector3(m.x,1.3*m.T.size,m.z));if(dd<bd){bd=dd;S.aimM=m;}});}if(MOUSE.touch&&!onT&&!S.aimM){var bC=1e9;MOBS.forEach(function(m){if(m.dead)return;var q=coneMira(m.x,m.z);if(q<bC){bC=q;S.aimM=m;}});}/* [camera-segue] no dedo: sem ninguem exatamente no V, vale o mais alinhado */
 
     var _dA=onT?Math.hypot(S.ex-S.px,S.ez-S.pz):(S.aimM?Math.hypot(S.aimM.x-S.px,S.aimM.z-S.pz):1e9);var _al=_dA<=alcanceBasico((S.aimM&&S.aimM.r)||.5,onT);xhEl.classList.toggle('lock',_al);/* [mira-alcance] */if(window.BordaAlvo)BordaAlvo.alvo(_al?(onT?enemy:(S.aimM&&(S.aimM.modelo||S.aimM.g))):null);/* [borda-alvo] */
 
@@ -9120,7 +9130,7 @@ function frameBody(nowMs){
 
   S.shake=Math.max(0,S.shake-dt*1.8);
 
-  if(NAV.mode==='dn'&&!MOUSE.touch&&!ORBIT){
+  camSegue(dt);if(NAV.mode==='dn'&&!soToque()&&!ORBIT){
 
     /* camera de mira: 3a pessoa por cima do ombro direito, ou 1a pessoa na altura da cabeca; o centro da tela e a mira */
 

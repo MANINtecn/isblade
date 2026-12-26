@@ -775,7 +775,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
   <script src="js/pwa.js" defer></script>
   <!-- <<< CLAUDE [pwa] -->
 <script src="js/conta.js?v=5"></script><script>Conta.fluxo();</script>
-<script src="js/mobile.js?v=53"></script>
+<script src="js/mobile.js?v=54"></script>
 <script src="js/qualidade.js?v=5"></script>
 <script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=7"></script><script src="js/dano_tela.js?v=12"></script><script src="js/ss_l2.js?v=3"></script>
 <script src="js/aura_chefe.js?v=2"></script>
@@ -9387,7 +9387,7 @@ function magoBasicoHit(an){
 
 function pontoMira(sk){
   var mn=sk.mira_min||2,mx=sk.mira_max||10,ax=null,az=null;
-  if(!MOUSE.touch){
+  if(!soToque()){
     if(NAV.mode==='dn'&&S.aimT&&!S.dead&&BOSS_ON){ax=S.ex;az=S.ez;}
     else if(NAV.mode==='dn'&&S.aimM&&!S.aimM.dead){ax=S.aimM.x;az=S.aimM.z;}
     else if(MOUSE.g){ax=MOUSE.g.x;az=MOUSE.g.z;}
@@ -10148,11 +10148,21 @@ if(/[?&]view=fp/.test(location.search))NAV.view='fp';
 
 
 
+/* [camera-segue 26/12/2026] dono: no celular o jogador alterna entre a camera livre com mira automatica (como sempre foi) e a camera que segue o personagem, com o V da mira na tela (a mesma camera e a mesma mira do PC). Botao ao lado do lapis (js/mobile.js); escolha guardada no aparelho */
+try{NAV.segue=localStorage.getItem('isblade.cam_segue')==='1';}catch(_){}
+function soToque(){return MOUSE.touch&&!NAV.segue;}
+window.__camSegue=function(v){if(v!==undefined){NAV.segue=!!v;try{localStorage.setItem('isblade.cam_segue',v?'1':'0');}catch(_){}S.aimM=null;S.aimT=false;if(window.BordaAlvo)BordaAlvo.alvo(null);applyMode();}return !!NAV.segue;};
+window.__camSegue.cam=cam;window.__camSegue.mobs=function(){return MOBS;};/* para os testes */
+function coneMira(x,z){var d=Math.hypot(x-S.px,z-S.pz),df=Math.abs(angDiff(cam.yaw+Math.PI,Math.atan2(x-S.px,z-S.pz)));return d>Math.max(14,alcanceBasico(.5))||df>(d<3?.7:.38)?1e9:d+df*14;}
+function camSegue(dt){/* o analogico para o lado gira a camera junto; em frente ou para tras nao gira. Dedo na camera manda; com um mob ao alcance na mira gira devagar, para nao perder ele */
+  if(!MOUSE.touch||!NAV.segue||!joy||S.pdead)return;var ag=performance.now();if(clickDrag&&clickDrag.moved){S.camMao=ag;return;}if(ag-(S.camMao||0)<500)return;
+  var x=joy.dx,a=Math.abs(x);if(a<.2)return;cam.yaw-=(x>0?1:-1)*(a-.2)/.8*2*(xhEl.classList.contains('lock')?.4:1)*Math.min(dt,.05);
+}
 function applyMode(){
 
 
 
-  var dn=NAV.mode==='dn'&&!MOUSE.touch;
+  var dn=NAV.mode==='dn'&&!soToque();
 
 
 
@@ -10160,7 +10170,7 @@ function applyMode(){
 
 
 
-  document.getElementById('lockhint').style.display=(dn&&!NAV.locked)?'block':'none';
+  document.getElementById('lockhint').style.display=(dn&&!NAV.locked&&!MOUSE.touch)?'block':'none';
 
 
 
@@ -10419,7 +10429,7 @@ function getMobileSoftLockAngle(){/* [toque] mira assistida (js/mira_toque.js): 
 function aimAngle(){
   if(ORBIT)return Math.PI;
   /* [toque] celular: com Soft-Lock inteligente (busca automaticamente alvo proximo em cone frontal) */
-  if(MOUSE.touch){
+  if(soToque()){
     var softAng = getMobileSoftLockAngle();
     if(softAng !== null) return softAng;
     var mv=moveVec();if(mv.m>.15)return Math.atan2(mv.x,mv.z);return (S.mdir!==undefined)?S.mdir:S.face;
@@ -15560,7 +15570,7 @@ gc.addEventListener('pointermove',function(e){
 
 
 
-      cam.yaw-=cdx*.006;cam.pitch=clamp(cam.pitch+cdy*.005,.05,1.3);
+      cam.yaw-=cdx*.006;cam.pitch=clamp(cam.pitch+cdy*.005,NAV.segue?-.35:.05,NAV.segue?1.25:1.3);
 
 
 
@@ -15877,7 +15887,7 @@ function bloomInit(){
 
 /* [borda-alvo 24/12/2026] celular: acende o mob que a mira assistida escolheria agora, se o ataque padrao alcanca (nao mexe no S.softAlvo das skills) */
 function bordaToque(){
-  if(!window.BordaAlvo)return;if(NAV.mode!=='dn'){BordaAlvo.alvo(null);return;}if(!MOUSE.touch)return;
+  if(!window.BordaAlvo)return;if(NAV.mode!=='dn'){BordaAlvo.alvo(null);return;}if(!soToque())return;
   var sa=S.softAlvo,b=null;if(!S.pdead){getMobileSoftLockAngle();b=S.softAlvo;S.softAlvo=sa;}
   if(b&&BOSS_ON&&!S.dead&&b.x===S.ex&&b.z===S.ez){BordaAlvo.alvo(Math.hypot(S.ex-S.px,S.ez-S.pz)<=alcanceBasico(.5,true)?enemy:null);return;}
   var m=b&&MOBS.filter(function(q){return !q.dead&&q.x===b.x&&q.z===b.z;})[0];
@@ -16349,7 +16359,7 @@ function frame2(dt,T){
 
 
 
-  MOUSE.g=(NAV.mode==='dn'&&NAV.locked&&!MOUSE.touch)?groundAt(innerWidth/2,innerHeight/2):(MOUSE.has?groundAt(MOUSE.x,MOUSE.y):null);
+  MOUSE.g=(NAV.mode==='dn'&&(MOUSE.touch?NAV.segue:NAV.locked))?groundAt(innerWidth/2,innerHeight/2):(MOUSE.has?groundAt(MOUSE.x,MOUSE.y):null);
 
 
 
@@ -16668,7 +16678,7 @@ function frame2(dt,T){
 
 
 
-  bordaToque();if(NAV.mode==='dn'&&!MOUSE.touch){
+  bordaToque();if(NAV.mode==='dn'&&!soToque()){
 
 
 
@@ -16680,7 +16690,7 @@ function frame2(dt,T){
 
 
 
-    var onT=!S.dead&&BOSS_ON&&ray.ray.distanceToPoint(new THREE.Vector3(S.ex,S.ey+1.6,S.ez))<1.5;
+    var onT=!S.dead&&BOSS_ON&&(ray.ray.distanceToPoint(new THREE.Vector3(S.ex,S.ey+1.6,S.ez))<1.5||(MOUSE.touch&&coneMira(S.ex,S.ez)<1e9));
 
 
 
@@ -16696,7 +16706,7 @@ function frame2(dt,T){
 
 
 
-    if(!onT&&MOBS.length){var bd=1e9;MOBS.forEach(function(m){if(m.dead)return;var H=alturaMob(m),gy=m.g?m.g.position.y:0,folga=Math.max(1.3,Math.min(5,H*.35)),dd=ray.ray.distanceToPoint(new THREE.Vector3(m.x,gy+H*.5,m.z));if(dd<folga&&dd/folga<bd){bd=dd/folga;S.aimM=m;}});}if(S.aimM){S.miraM=S.aimM;S.miraMT=performance.now();}/* [alvo 05/12] folga pelo tamanho (Queen Ant) */
+    if(!onT&&MOBS.length){var bd=1e9;MOBS.forEach(function(m){if(m.dead)return;var H=alturaMob(m),gy=m.g?m.g.position.y:0,folga=Math.max(1.3,Math.min(5,H*.35))*(MOUSE.touch?1.6:1),dd=ray.ray.distanceToPoint(new THREE.Vector3(m.x,gy+H*.5,m.z));if(dd<folga&&dd/folga<bd){bd=dd/folga;S.aimM=m;}});}if(MOUSE.touch&&!onT&&!S.aimM){var bC=1e9;MOBS.forEach(function(m){if(m.dead)return;var q=coneMira(m.x,m.z);if(q<bC){bC=q;S.aimM=m;}});}/* [camera-segue] no dedo: sem ninguem exatamente no V, vale o mais alinhado */if(S.aimM){S.miraM=S.aimM;S.miraMT=performance.now();}/* [alvo 05/12] folga pelo tamanho (Queen Ant) */
     if(S.aimM&&S.aimM!==S.alvoM){if(S.aimM!==S._miraFix){S._miraFix=S.aimM;S._miraFixT=performance.now();}else if(performance.now()-S._miraFixT>500)poeAlvo(S.aimM);}else S._miraFix=null;/* mirou ~0,5 s = alvo fixo *//* [gm 03/12] ultimo mob mirado: o botao Deletar do F10 usa (abrir o painel solta o mouse) */
 
 
@@ -17436,7 +17446,7 @@ function frameBody(nowMs){
 
 
 
-  if(NAV.mode==='dn'&&!MOUSE.touch&&!ORBIT){
+  camSegue(dt);if(NAV.mode==='dn'&&!soToque()&&!ORBIT){
 
 
 

@@ -34,6 +34,7 @@
     '#mbfs{left:64px;top:98px;height:30px;padding:0 10px}' +
     '#mbedit{right:196px;top:6px;width:34px;height:34px;font-size:15px}' +
     '#mbfs:active,#mbedit:active{background:rgba(190,40,50,.5)}' +
+    '#mbcam{position:fixed;z-index:75;right:236px;top:6px;width:34px;height:34px;padding:0;border:1px solid rgba(205,170,110,.5);border-radius:4px;background:rgba(14,8,8,.66);color:#e8dcc0;display:none;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}#mbcam svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#mbcam.on{border-color:#ffd166;color:#ffd166;background:rgba(96,30,16,.75)}body.is-touch #mbcam{display:flex}#mbcamDica{position:fixed;right:196px;top:46px;z-index:76;max-width:250px;padding:6px 10px;border:1px solid rgba(205,170,110,.5);border-radius:3px;background:rgba(10,6,6,.86);color:#f4e9d2;font:12px/1.35 Tahoma,Arial,sans-serif;pointer-events:none}#mbcamDica b{display:block;color:#ffd166}' +
     'body.is-touch #mbedit{display:flex!important}body.is-touch #mbfs{display:flex}' +
     '#mbbar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:80;display:none;gap:8px;align-items:center;padding:6px 10px;border-radius:10px;background:rgba(7,12,24,.82);box-shadow:inset 0 0 0 1px rgba(255,214,102,.7);color:#ffe9b0;font:600 12px system-ui,sans-serif}' +
     '#mbbar button{font:700 12px system-ui,sans-serif;padding:6px 10px;border-radius:7px;border:0;background:rgba(120,196,255,.25);color:#fff}body.mb-janela #mbfs,body.mb-janela #expBox,body.mb-janela #chatBox:not(.on){visibility:hidden}body.is-touch #lojaWin{max-height:none!important}body.is-touch #netMenu{z-index:9000;top:8px;left:calc(50% - min(46vw,215px));max-height:calc(100vh - 16px)}body.is-touch #netMenu .h small{display:none}body.is-touch #netMenu .h button{width:44px;height:32px;font-size:24px}body.mb-edit #mbbar{display:flex}body.mb-equipa #mb{z-index:9600}body.mb-equipa #mb .sk{outline:2px solid #ffd166;opacity:1}' +
@@ -111,6 +112,18 @@
     try { history.pushState({ g: 1 }, '', location.href); window.addEventListener('popstate', function(){ try { history.pushState({ g: 1 }, '', location.href); } catch(e){} }); } catch(e){}      /* gesto/botao voltar sem querer nao fecha o jogo */
     if(pagina !== 'outra'){
       var be = document.createElement('button'); be.id = 'mbedit'; be.type = 'button'; be.textContent = '✎'; be.title = 'Editar botoes'; be.onclick = function(){ editar(true); }; document.body.appendChild(be);
+      /* [camera-segue 26/12/2026] dono: ao lado do lapis, alterna a camera livre (mira automatica) e a que segue o personagem com o V da mira na tela (cidade/arena: __camSegue) */
+      if(/cidade|arena/.test(location.pathname)){
+        var bc = document.createElement('button'), dc = null; bc.id = 'mbcam'; bc.type = 'button'; bc.title = 'Trocar a câmera'; bc.setAttribute('aria-label', 'Trocar a câmera');
+        bc.innerHTML = '<svg viewBox="0 0 24 24"><rect x="2.5" y="8" width="12" height="9" rx="1.5"/><path d="M14.5 11.5l6-3v8l-6-3"/><path d="M5 5a8 8 0 0 1 9-1M14.6 1.6V4.4H11.8"/></svg>';
+        try { bc.classList.toggle('on', localStorage.getItem('isblade.cam_segue') === '1'); } catch(_){}
+        bc.onclick = function(){
+          if(!window.__camSegue) return;      /* o jogo ainda esta carregando */ var v = window.__camSegue(!window.__camSegue()); bc.classList.toggle('on', v); if(dc) dc.remove();
+          dc = document.createElement('div'); dc.id = 'mbcamDica'; dc.innerHTML = v ? '<b>Câmera segue o personagem</b>O golpe vai onde está o V da mira.' : '<b>Câmera livre</b>A mira escolhe o alvo mais perto.'; document.body.appendChild(dc);
+          var d0 = dc; setTimeout(function(){ d0.remove(); }, 2600);
+        };
+        document.body.appendChild(bc);
+      }
       var bar = document.createElement('div'); bar.id = 'mbbar'; bar.innerHTML = 'Arraste os botões &nbsp;<button type="button" id="mbsalva">Salvar</button><button type="button" id="mbpadrao">Padrão</button>'; document.body.appendChild(bar);
       bar.querySelector('#mbsalva').onclick = function(){ editar(false); };
       bar.querySelector('#mbpadrao').onclick = function(){ try { localStorage.removeItem(LAY); } catch(e){} posiciona(); };
