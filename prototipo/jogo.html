@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#05060d">
+<title>L2 Ikarus</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavior:none}#tela{position:fixed;inset:0;width:100%;height:100%;border:0;background:#000}</style>
+</head>
+<body>
+<!-- [casca] 26/12/2026: moldura fixa do celular; segura a tela cheia e a trava deitada enquanto as paginas do jogo trocam aqui dentro (ver js/casca.js) -->
+<iframe id="tela" title="L2 Ikarus" allow="fullscreen; autoplay; screen-wake-lock; microphone; gamepad; clipboard-write"></iframe>
+<script src="js/giro.js?v=4"></script>
+<script>
+(function(){
+  var OK = /^(carregando|selecao|criacao|cidade|arena)(\.html)?(\?[^#]*)?$/, t = document.getElementById('tela');
+  window.__casca = { toque: function(){ if(window.__giroToque) window.__giroToque(); }, cheia: function(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); } };
+  var p = location.hash.slice(1); if(!OK.test(p)) p = 'carregando.html';
+  t.addEventListener('load', function(){                       /* recarregar a aba volta para a pagina em que o jogador estava */
+    try { var l = t.contentWindow.location, a = l.pathname.split('/').pop() + l.search; if(OK.test(a)) history.replaceState(history.state, '', '#' + a); t.contentWindow.focus(); } catch(e){}
+  });
+  t.contentWindow.location.replace(p);
+})();
+</script>
+</body>
+</html>

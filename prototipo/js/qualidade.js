@@ -24,7 +24,13 @@
   /* ratio acima do dpr da tela nao muda nada (a pagina usa min(dpr, ratio)): limita ao dpr real, senao a "resolucao dinamica" gira em falso e dispara resize inutil */
   try { var dpr = window.devicePixelRatio || 1; if (base.ratio > dpr) base = Object.assign({}, base, { ratio: Math.max(1, dpr) }); } catch(e){}
   var Q = window.QUAL = { nivel: nome, touch: touch, ratio: base.ratio, max: base.ratio, aa: base.aa, bloom: base.bloom, cull: base.cull, fps: 0, fpsMax: base.fps, mobMult: base.mobs, animRaio: base.anim, nevoa: base.nevoa,
-    escolher: function(n){ try { localStorage.setItem('isblade.qualidade', n); } catch(e){} location.reload(); } };
+    
+    /* [volta 26/12/2026] (dono) trocar a qualidade nao pode "deslogar": em Dion a pagina guarda a cena (window.__antesRecarregar), recarrega por tras dela e devolve o jogador ao mesmo ponto.
+       Na arena, na dungeon e no Baium recarregar encerraria a luta: la o que da muda na hora (nitidez, brilho, quadros/s) e o resto entra na proxima carga. */
+    recarrega: function(){ var vai = function(){ location.reload(); }; try { if(window.__antesRecarregar) return window.__antesRecarregar(vai); } catch(e){} vai(); },
+    escolher: function(n){ if(!NIVEIS[n]) return; try { localStorage.setItem('isblade.qualidade', n); } catch(e){} if(/arena/.test(location.pathname)) Q.aoVivo(n); else Q.recarrega(); },
+    aoVivo: function(n){ var b = NIVEIS[n]; manual = true; Q.max = Q.ratio = Math.min(b.ratio, Math.max(1, window.devicePixelRatio || 1)); Q.fpsMax = b.fps; Q.bloom = b.bloom; Q.animRaio = b.anim; boa = ruim = 0;
+      try { window.dispatchEvent(new CustomEvent('isblade:qualidade', { detail: n })); window.dispatchEvent(new Event('resize')); } catch(e){} } };
 
   /* resolucao dinamica: mede o intervalo medio dos quadros a cada 2 s */
   var ult = 0, soma = 0, n = 0, boa = 0, ruim = 0;

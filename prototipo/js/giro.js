@@ -8,15 +8,18 @@
   var touch = false;
   try { touch = window.matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window && navigator.maxTouchPoints > 1 && !window.matchMedia('(any-pointer: fine)').matches); } catch(e){}
   if(!touch) return;
+  if(window.__casca){ ['pointerdown', 'touchend', 'click'].forEach(function(ev){ document.addEventListener(ev, window.__casca.toque, { capture: true, passive: true }); }); return; }      /* [casca] dentro de jogo.html quem cuida da tela e a moldura */
   var de = document.documentElement, ult = 0;
   function trava(){ try { var p = screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape'); if(p && p.catch) p.catch(function(){}); } catch(e){} }
   function telaCheia(){
+      if(navigator.userActivation && !navigator.userActivation.isActive) return trava();      /* no toque so vale quando o dedo solta: pedir ao encostar era recusado e ainda travava o pedido certo por 1,5 s */
     var fs = document.fullscreenElement || document.webkitFullscreenElement, t = Date.now();
     var rf = de.requestFullscreen || de.webkitRequestFullscreen;
     if(!fs && rf && t - ult > 1500){ ult = t;
       try { var r = rf.call(de, { navigationUI: 'hide' }); if(r && r.then) r.then(trava, trava); else trava(); } catch(e){ trava(); } }
     else trava();
   }
+  window.__giroToque = telaCheia;
   /* [giro-toque] 17/11/2026: onde da' para travar (Android: tela cheia + trava), o aviso vira "Toque para jogar": um toque e a tela deita sozinha.
      iPhone/iPad nao deixam travar: continua "Gire o celular". Usado tambem pelo aviso do mobile.js (#mbgira). */
   var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -27,7 +30,7 @@
       : '<img src="icons/capa.jpg" alt="L2 Ikarus" class="gCapa"><span class="gFone"></span><strong>Gire o celular</strong><small>O jogo é jogado com o celular deitado. Se a tela não girar, desligue o bloqueio de rotação.</small>';
   };
   trava();
-  ['pointerdown', 'touchend'].forEach(function(ev){ document.addEventListener(ev, telaCheia, { capture: true, passive: true }); });
+  ['pointerdown', 'touchend', 'click'].forEach(function(ev){ document.addEventListener(ev, telaCheia, { capture: true, passive: true }); });
   document.addEventListener('fullscreenchange', trava);
   window.addEventListener('orientationchange', trava);
   document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible') trava(); });

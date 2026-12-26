@@ -11,6 +11,7 @@
 
 
 <meta charset="utf-8">
+<script src="js/casca.js?v=1"></script>
 
 
 
@@ -774,8 +775,8 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
   <script src="js/pwa.js" defer></script>
   <!-- <<< CLAUDE [pwa] -->
 <script src="js/conta.js?v=5"></script><script>Conta.fluxo();</script>
-<script src="js/mobile.js?v=49"></script>
-<script src="js/qualidade.js?v=4"></script>
+<script src="js/mobile.js?v=50"></script>
+<script src="js/qualidade.js?v=5"></script>
 <script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=7"></script><script src="js/dano_tela.js?v=11"></script><script src="js/ss_l2.js?v=3"></script>
 <script src="js/aura_chefe.js?v=2"></script>
 <script src="js/mago_fx.js?v=4"></script>
@@ -814,7 +815,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/ceu_l2.js?v=7"></script>
 <script src="js/agua_l2.js?v=2"></script>
 <script src="js/status.js?v=37"></script>
-<script src="js/opcoes_l2.js?v=3"></script>
+<script src="js/opcoes_l2.js?v=4"></script>
 <script src="js/l2_teleport.js?v=6"></script>
 <script src="js/mapa_l2.js?v=12"></script>
 <script src="js/siege_ui.js?v=2"></script>
@@ -872,6 +873,9 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
   </div>
 
 </div>
+<script>/* [volta 26/12/2026] recarga por troca de qualidade/interface: no lugar da capa de Dion fica a propria cena, congelada, so com a barra */
+window.__cenaCongela=function(tl,u){tl.style.background='#000 url("'+u+'") center center / 100% 100% no-repeat';tl.style.transition='opacity .45s ease';var f=tl.children;f[0].style.background='linear-gradient(180deg,transparent 72%,rgba(0,0,0,.55))';var c=f[1].children;c[0].style.display='none';c[1].style.display='none';document.getElementById('l2LoadingStatus').style.display='none';f[1].style.width='min(420px,70vw)';tl.style.paddingBottom='26px';};
+(function(){try{var j=JSON.parse(sessionStorage.getItem('isblade.cena')||'null');sessionStorage.removeItem('isblade.cena');if(j&&Date.now()-j.t<60000&&/^data:image\/jpeg;base64,/.test(j.u)){window.__CENA=1;window.__cenaCongela(document.getElementById('l2LoadingScreen'),j.u);}}catch(_){}})();</script>
 
 
 
@@ -3924,7 +3928,7 @@ function finishL2Loading(){
     if(screen){ screen.style.opacity = '0'; screen.style.pointerEvents = 'none'; setTimeout(function(){ screen.style.display = 'none'; }, 850); }
   };
   var _esperaDion = function(){
-    if(_querDion && !window.__DION_PRONTO && performance.now() - _t0Dion < 150000){
+    if((_querDion && !window.__DION_PRONTO && performance.now() - _t0Dion < 150000) || (typeof VOLTA !== 'undefined' && VOLTA && !VOLTA.ok && performance.now() - _t0Dion < 25000)){      /* [volta] so abre com vida, camera e direcao ja devolvidas */
             setTimeout(_esperaDion, 200); return;
     }
     _saiTela();
@@ -11498,6 +11502,24 @@ function posSalva(sp){
 }
 function salvaPos(){try{var k=posSalvaChave();if(!k||!window.S)return;if(S.pdead||S.dead){localStorage.removeItem(k);return;}if(window.DG&&DG.on)return;if(!window.__DION_PRONTO)return;localStorage.setItem(k,JSON.stringify({x:Math.round(S.px*100)/100,z:Math.round(S.pz*100)/100,y:Math.round((S.py||0)*100)/100,t:Date.now()}));}catch(_){}}
 setInterval(salvaPos,2000);window.addEventListener('pagehide',salvaPos);
+/* [volta 26/12/2026] (dono) recarregar devolve ao momento exato: alem da posicao, vida, estamina, recargas, direcao e camera (sessionStorage, 3 min). MP, CP, buffs e servitor voltam pelo servidor (guardaVolta em server.js).
+   Troca de qualidade ou de interface: a cena congela (foto do ultimo quadro) e a carga acontece por tras dela, sem a tela de entrada em Dion. */
+var VOLTA=null;try{VOLTA=JSON.parse(sessionStorage.getItem('isblade.volta')||'null');sessionStorage.removeItem('isblade.volta');if(VOLTA&&(Date.now()-VOLTA.t>18e4||VOLTA.id!==localStorage.getItem('isblade_active_character_id')))VOLTA=null;}catch(_){VOLTA=null;}
+function guardaVolta(){try{sessionStorage.removeItem('isblade.volta');if(!window.__DION_PRONTO||S.pdead||S.dead||!(S.php>0)||!S.nat||(VOLTA&&!VOLTA.ok)||(window.DG&&DG.on))return;
+  sessionStorage.setItem('isblade.volta',JSON.stringify({t:Date.now(),id:localStorage.getItem('isblade_active_character_id'),face:S.face,yaw:cam.yaw,pitch:cam.pitch,dist:cam.dist,hp:S.php,pmax:S.pmax,st:S.st,w:WPN,cd:S.cd.slice(),cdT:(S.cdT||[]).slice()}));}catch(_){}}
+window.addEventListener('pagehide',guardaVolta);
+function voltaCamera(){if(!VOLTA)return;S.face=VOLTA.face;cam.yaw=VOLTA.yaw;cam.pitch=VOLTA.pitch;}
+if(VOLTA)(function(){var t0=performance.now(),iv=setInterval(function(){
+  if(performance.now()-t0>12e4){clearInterval(iv);VOLTA.ok=1;return;}
+  if(!window.__DION_PRONTO||!window.Net||!Net.on||!S.nat)return;clearInterval(iv);
+  setTimeout(function(){try{voltaCamera();var p=(Date.now()-VOLTA.t)/1000;S.php=Math.max(1,VOLTA.hp>=VOLTA.pmax-.5?S.pmax:Math.min(S.pmax,VOLTA.hp));if(isFinite(VOLTA.st))S.st=VOLTA.st;
+    if(VOLTA.w===WPN)for(var i=0;i<VOLTA.cd.length;i++)if(VOLTA.cd[i]>p){S.cd[i]=VOLTA.cd[i]-p;(S.cdT=S.cdT||[])[i]=VOLTA.cdT[i]||VOLTA.cd[i];}
+    renderHud();}catch(e){console.warn('volta',e);}VOLTA.ok=1;},400);},100);})();
+window.__antesRecarregar=function(vai){
+  try{if(window.toggleCfg)toggleCfg(false);renderFrame();var o=renderer.domElement,k=Math.min(1,1280/o.width),c=document.createElement('canvas');c.width=Math.round(o.width*k);c.height=Math.round(o.height*k);c.getContext('2d').drawImage(o,0,0,c.width,c.height);
+    var u=c.toDataURL('image/jpeg',.82);sessionStorage.setItem('isblade.cena',JSON.stringify({t:Date.now(),u:u}));var tl=document.getElementById('l2LoadingScreen');if(tl){tl.style.transition='none';tl.style.display='flex';tl.style.opacity='1';tl.style.pointerEvents='all';window.__cenaCongela(tl,u);}
+  }catch(e){try{sessionStorage.removeItem('isblade.cena');}catch(_){}}
+  requestAnimationFrame(function(){setTimeout(vai,60);});};
 function cidadePos(){var d=(window.MapaVivo&&MapaVivo.on&&!/[?&]talking=1/.test(location.search))?MapaVivo.spawn('dion'):null;return d?[d[0],d[1],d[2]]:[0,8,0];}
 function resetDuel(){
 
@@ -14425,7 +14447,7 @@ function buildPad(){
 
 
 
-  var ch=$('#cfgHud');if(ch){try{ch.value=localStorage.getItem('isblade.hud')==='clean'?'clean':'classica';}catch(_){}ch.addEventListener('change',function(){try{localStorage.setItem('isblade.hud',ch.value);}catch(_){}location.reload();});}/* [hud-clean] */
+  var ch=$('#cfgHud');if(ch){try{ch.value=localStorage.getItem('isblade.hud')==='clean'?'clean':'classica';}catch(_){}ch.addEventListener('change',function(){try{localStorage.setItem('isblade.hud',ch.value);}catch(_){}QUAL.recarrega();});}/* [hud-clean] */
   var btnSel=$('#cfgSelectChar');if(btnSel)btnSel.addEventListener('click',function(e){e.stopPropagation();if(window.Conta&&Conta.enviar)Conta.enviar(true);window.location.href='selecao.html';});
   var btnLog=$('#cfgLogout');if(btnLog)btnLog.addEventListener('click',function(e){e.stopPropagation();if(window.Conta&&Conta.sair){Conta.sair();}else{if(confirm('Deseja realmente sair da conta?')){try{localStorage.removeItem('isblade.conta_token');localStorage.removeItem('isblade.conta_user');localStorage.removeItem('isblade_active_character_id');}catch(_){}window.location.href='login.html';}}});
   var bInv=$('#cfgBtnInv');if(bInv)bInv.addEventListener('click',function(e){e.stopPropagation();if(typeof toggleInv==='function')toggleInv();else{var ib=$('#invBtn');if(ib)ib.click();}});
@@ -17572,7 +17594,7 @@ buildPad();buildSkills();renderMastery();initInv();renderHud();renderChain();ren
 
 
 
-if(NAV.mode==='dn'){cam.pitch=.28;cam.yaw=0;}
+if(NAV.mode==='dn'){cam.pitch=.28;cam.yaw=0;}voltaCamera();/* [volta] */
 
 
 

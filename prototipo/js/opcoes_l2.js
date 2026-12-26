@@ -81,7 +81,7 @@
     caixa(pgs[0], 86, guarda.querySelector('#cfgCombo') || null, 'Modo combo');
     var at = guarda.querySelector('#cfgAtualizar');
     if(at){ at.removeAttribute('style'); at.className = 'btn largo'; at.textContent = 'Atualizar o jogo'; at.style.top = '150px'; pgs[0].appendChild(at);
-      var d = el('div', 'dica', 'Qualidade e atualização recarregam a página.'); d.style.top = '180px'; pgs[0].appendChild(d); }
+      var d = el('div', 'dica', 'Ao trocar a qualidade, você volta ao mesmo ponto.'); d.style.top = '180px'; pgs[0].appendChild(d); }
     /* Audio (option2_back: quadro de cima) */
     var vol = guarda.querySelector('#cfgVol'), vv = guarda.querySelector('#cfgVolV');
     linha(pgs[1], 14, 'Volume', vol);

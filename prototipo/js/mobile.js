@@ -80,16 +80,19 @@
       return (!ios && (d.requestFullscreen || d.webkitRequestFullscreen) && screen.orientation && screen.orientation.lock)
         ? '<img src="icons/capa.jpg" alt="L2 Ikarus" class="gCapa"><span class="gBt">Toque para jogar</span><small>A tela deita sozinha e abre em tela cheia.</small>'
         : '<img src="icons/capa.jpg" alt="L2 Ikarus" class="gCapa"><span class="gFone"></span><strong>Gire o celular</strong><small>O jogo é jogado com o celular deitado. Se a tela não girar, desligue o bloqueio de rotação.</small>';
-    })(); document.body.appendChild(g);
+    })(); if(!window.__casca) document.body.appendChild(g);      /* [casca] em jogo.html o aviso e da moldura */
     var de = document.documentElement, f = document.createElement('button'); f.id = 'mbfs'; f.type = 'button'; f.textContent = 'tela cheia';
-    f.onclick = function(){ try { (de.requestFullscreen || de.webkitRequestFullscreen).call(de); } catch(e){} try { screen.orientation.lock('landscape'); } catch(e){} f.style.display = 'none'; };
+    f.onclick = function(){ if(window.__casca) return window.__casca.toque(); try { (de.requestFullscreen || de.webkitRequestFullscreen).call(de); } catch(e){} try { screen.orientation.lock('landscape'); } catch(e){} f.style.display = 'none'; };
     document.addEventListener('fullscreenchange', function(){ f.style.display = document.fullscreenElement ? 'none' : ''; });
     if(!(de.requestFullscreen || de.webkitRequestFullscreen)) f.style.display = 'none';          /* iPhone: sem tela cheia; instalar o app (PWA) resolve */
+    if(window.__casca) f.style.display = 'none';
     document.body.appendChild(f);
     /* ---- giro FORCADO: horizontal sempre, sem pedir; segura o celular em pe ou mexendo nao tira do jogo ---- */
-    function travaGiro(){ try { var pr = screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape'); if(pr && pr.catch) pr.catch(function(){}); } catch(e){} }
+    function travaGiro(){ if(window.__casca) return; try { var pr = screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape'); if(pr && pr.catch) pr.catch(function(){}); } catch(e){} }
     var ultFs = 0;
     function forcaTelaCheia(){
+      if(window.__casca) return window.__casca.toque();
+      if(navigator.userActivation && !navigator.userActivation.isActive) return travaGiro();      /* no toque so vale quando o dedo solta: pedir ao encostar era recusado e ainda travava o pedido certo por 1,5 s */
       var fs = document.fullscreenElement || document.webkitFullscreenElement, t = Date.now();
       if(!fs && t - ultFs > 1500 && (de.requestFullscreen || de.webkitRequestFullscreen)){ ultFs = t;
         try { var r = (de.requestFullscreen || de.webkitRequestFullscreen).call(de, { navigationUI: 'hide' }); if(r && r.then) r.then(travaGiro, travaGiro); else travaGiro(); } catch(e){ travaGiro(); } }
@@ -98,7 +101,7 @@
     var luz = null;
     function mantemTelaLigada(){ try { if(navigator.wakeLock && !luz && document.visibilityState === 'visible') navigator.wakeLock.request('screen').then(function(l){ luz = l; l.addEventListener('release', function(){ luz = null; }); }).catch(function(){}); } catch(e){} }
     travaGiro();                                                    /* app instalado (PWA): trava na hora; no navegador exige tela cheia (primeiro toque) */
-    ['pointerdown', 'touchend'].forEach(function(ev){ document.addEventListener(ev, function(){ forcaTelaCheia(); mantemTelaLigada(); }, { capture: true, passive: true }); });
+    ['pointerdown', 'touchend', 'click'].forEach(function(ev){ document.addEventListener(ev, function(){ forcaTelaCheia(); mantemTelaLigada(); }, { capture: true, passive: true }); });
     document.addEventListener('fullscreenchange', travaGiro);
     document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible'){ travaGiro(); mantemTelaLigada(); } });
     window.addEventListener('orientationchange', travaGiro);

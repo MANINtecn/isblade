@@ -897,6 +897,26 @@ const srv = http.createServer((req, res) => {
   });
 });
 
+/* [volta 26/12/2026] quem recarrega a pagina (troca de qualidade, F5, queda) volta como estava: MP, CP, buffs e debuffs, recargas, cargas, servitor e cubics ficam guardados por VOLTA_S.
+   So no mundo (cidade), so com o personagem vivo. Vida, camera e direcao voltam pelo navegador (cidade.html, [volta]). Antes recarregar enchia tudo e apagava os buffs. */
+const VOLTA_S = 180, VOLTAS = new Map();
+function guardaVolta(c, J){
+  if(!J.pers || J.isBot || c.mapa !== 'cidade'){ return; } if(J.morto){ VOLTAS.delete(J.cid); return; }
+  const t = agora(); for(const [k, v] of VOLTAS) if(t - v.t > VOLTA_S) VOLTAS.delete(k);
+  VOLTAS.set(J.cid, { t, lv: J.pers.level, classe: J.pers.classe, mp: J.mp, cp: J.cp, bL2: J.bL2, cd: J.cd, cargas: J.cargas, cargasT: J.cargasT, flagAte: J.flagAte, pet: J.pet, cubos: J.cubos });
+}
+function devolveVolta(c, J){
+  if(!J.pers || c.mapa !== 'cidade') return; const v = VOLTAS.get(J.cid), t = agora(); if(!v) return; VOLTAS.delete(J.cid);
+  if(t - v.t > VOLTA_S || v.classe !== J.pers.classe) return;
+  J.cd = v.cd || {}; if(v.flagAte > t) J.flagAte = v.flagAte;      /* recarregar nao limpa o roxo de PvP */
+  if(v.bL2){ J.bL2 = {}; for(const g in v.bL2) if(v.bL2[g].ate > t) J.bL2[g] = v.bL2[g]; }
+  for(const g in J.bL2 || {}){ const b = J.bL2[g]; envia(J, { t: 'sup', k: 'buffl2', de: J.id, x: r2(J.x), z: r2(J.z), l: [J.id], dur: r2(b.ate - t), atk: 0, def: 0, n: b.n, st: b.st, id: b.id || undefined, g, deb: b.deb ? 1 : undefined, mudo: 1 }); }
+  if(v.cargas){ J.cargas = v.cargas; J.cargasT = v.cargasT; envia(J, { t: 'cargas', n: J.cargas }); }
+  if(v.cubos) J.cubos = v.cubos.filter(k => k.ate > t);
+  const P = v.pet; if(P && !P.morto && P.ate > t){ P.dono = J; P.c = c; P.id = Pets.PID + J.id; P.x = J.x - Math.sin(J.f || 0) * 1.6; P.z = J.z - Math.cos(J.f || 0) * 1.6; P.y = J.y; P.traiAte = 0; P.traiDe = null; J.pet = P; }
+  if(NATIVO && v.lv === J.pers.level){ J.mp = v.mp; J.cp = v.cp; J._st = null; mpIni(J); cpIni(J); envia(J, { t: 'mp', v: Math.floor(J.mp || 0), max: J.mpMax || 0, cp: Math.floor(J.cp || 0), cpm: J.cpMax || 0 }); }
+}
+
 /* ---- WebSocket ---- */
 /* [ia] jogador IA (servidor/ia_jogador.js): o servidor o liga se servidor/ia_config.json disser "ligada": true. Ele conecta pela propria maquina com um
    segredo gerado a cada partida (nao precisa de Origin). Se o processo da IA cair, liga de novo em 30 s; ele se desliga sozinho se este servidor parar. */
@@ -935,6 +955,7 @@ wss.on('connection', (ws, req) => {
       if(c.mapa === 'masmorra' && c.dg && c.gid){ const gg = grupos.get(c.gid); if(gg && gg.lider !== J.sid){ envia(J, { t: 'dg', k: 'start', key: c.dg.key, de: 0 }); if(c.dg.boss) envia(J, { t: 'dg', k: 'boss', de: 0 }); if(c.dg.clear) envia(J, { t: 'dg', k: 'clear', de: 0 }); } }
       if(mapa === 'cidade'){ try { envia(J, { t: 'dion_obj', lista: Admin.objetosDion() }); envia(J, { t: 'dion_portoes', estados: Admin.portoesDion() }); } catch(e){} }      /* [portoes-dion] estado dos portoes do castelo/fortaleza */      /* [dion] NPCs e feixes colocados pelo GM */
       if(pers && Inv.garante(pers)){ Contas.grava(); envia(J, { t: 'inv', inv: pers.inv }); if(NATIVO){ J._st = null; enviaProg(J); } }      /* kit novo: o status do L2 ja conta a arma e as pecas recebidas */
+      devolveVolta(c, J);
       for(const p of c.pocas || []) envia(J, pocaMsg(p, agora()));      /* [area-veneno] quem chega ve as areas ja lancadas */
       if(ANUNCIO) envia(J, { t: 'anuncio', txt: ANUNCIO });                 /* [anuncio] */
       if(Siege.emAndamento()) envia(J, { t: 'anuncio', txt: Siege.avisoEntrada() });      /* [siege] quem entra no meio fica sabendo */
@@ -1220,6 +1241,7 @@ wss.on('connection', (ws, req) => {
       if(J.duelo && !J.duelo.fim){ const V = c.jog.get(J.duelo.com); fimDuelo(c, J, V, 'saiu'); if(V) V.duelo = null; }
       const gg = grupoDe(J); if(gg){ const mm = gg.membros.get(J.sid); if(mm && mm.J === J){ mm.J = null; mm.ausente = agora(); envieGrupo(gg); } }          /* grupo guarda o lugar por 90 s */
       if(c.mapa === 'masmorra' && c.dg){ const gg = c.gid && grupos.get(c.gid); if(!gg || gg.lider === J.sid){ difunde(c, { t: 'dg', k: 'end', de: J.id }, J); c.dg = null; if(gg){ gg.dg = null; envieGrupo(gg); } } }      /* o lider saiu: a dungeon acaba para todos */
+      guardaVolta(c, J);
       c.jog.delete(J.id); difunde(c, { t: 'l', id: J.id }); console.log(`- ${J.nome} ${c.mapa} canal ${c.n} [${c.jog.size}/${CAP}]`);
     }
   });

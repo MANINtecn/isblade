@@ -7,6 +7,7 @@
 <script>/* [pagina-unica] 09/11/2026: Cruma, Fortaleza e Pantano agora ficam no mundo aberto da cidade (sem trocar de pagina) */(function(){var m=/[?&]mapa=(fortress|blazing_swamp|curuma)/.exec(location.search);if(m)location.replace('cidade.html?local='+({curuma:'curuma',fortress:'fortress',blazing_swamp:'pantano'})[m[1]]);})();</script>
 
 <meta charset="utf-8">
+<script src="js/casca.js?v=1"></script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 
@@ -457,8 +458,8 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
   <script src="js/pwa.js" defer></script>
   <!-- <<< CLAUDE [pwa] -->
 <script src="js/conta.js?v=5"></script><script>Conta.fluxo();</script>
-<script src="js/mobile.js?v=49"></script>
-<script src="js/qualidade.js?v=4"></script>
+<script src="js/mobile.js?v=50"></script>
+<script src="js/qualidade.js?v=5"></script>
 <script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=7"></script><script src="js/dano_tela.js?v=11"></script><script src="js/ss_l2.js?v=3"></script>
 <script src="js/mago_fx.js?v=4"></script>
 <script src="js/mago_fx2.js?v=1"></script>
@@ -7888,7 +7889,7 @@ function buildPad(){
   var bSk=$('#cfgBtnSkills');if(bSk)bSk.addEventListener('click',function(e){e.stopPropagation();if(typeof toggleSk==='function')toggleSk();else{var sb=$('#skBtn');if(sb)sb.click();}});
   var bSt=$('#cfgBtnStatus');if(bSt)bSt.addEventListener('click',function(e){e.stopPropagation();if(window.Status&&Status.toggle)Status.toggle();});
   var bMp=$('#cfgBtnMap');if(bMp)bMp.addEventListener('click',function(e){e.stopPropagation();});
-  var cq=$('#cfgQual');if(cq){cq.value=QUAL.nivel;cq.addEventListener('change',function(){QUAL.escolher(cq.value);});}var cat=$('#cfgAtualizar');if(cat)cat.addEventListener('click',function(){cat.textContent='Atualizando...';cat.disabled=true;if(window.ISPWA&&ISPWA.atualizar)ISPWA.atualizar();else location.reload();});/* [qualidade] */
+  var cq=$('#cfgQual');if(cq){cq.value=QUAL.nivel;cq.addEventListener('change',function(){QUAL.escolher(cq.value);});window.addEventListener('isblade:qualidade',function(){try{var b=localStorage.getItem('isblade.bloom');BLOOM.on=b==='1'||(QUAL.bloom&&b!=='0');}catch(_){}try{Chat.sistema('Qualidade ajustada sem sair da luta. O restante entra quando você voltar a Dion.');}catch(_){}});}var cat=$('#cfgAtualizar');if(cat)cat.addEventListener('click',function(){cat.textContent='Atualizando...';cat.disabled=true;if(window.ISPWA&&ISPWA.atualizar)ISPWA.atualizar();else location.reload();});/* [qualidade] */
   var cb2=$('#cfgBloom');cb2.checked=BLOOM.on;cb2.addEventListener('change',function(){BLOOM.on=cb2.checked;try{localStorage.setItem('isblade.bloom',BLOOM.on?'1':'0');}catch(_){}});
 
   /* som */
