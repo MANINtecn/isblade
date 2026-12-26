@@ -392,6 +392,65 @@ function setSexo(c, J, targetId, sexoDesejado){
   broadcastSis(c, `👑 [ADMIN] Sexo de ${alvo.nome} alterado para ${novoSexo === 'F' ? 'Feminino ♀️' : 'Masculino ♂️'} (${novaRacaBase})!`);
 }
 
+/* [26/12/2026] sets oficiais do L2 (armorSets.xml); peca que o set nao pede (luva/bota/elmo) = a do mesmo nome ou a de loja do grau. shield = escudo dos tanks. chest sem legs = peca inteira */
+const SETS_L2 = {
+  sem: { heavy: { chest: 26, legs: 34, helmet: 1148, gloves: 51, boots: 39, shield: 18 }, light: { chest: 27, legs: 33, helmet: 1148, gloves: 51, boots: 39, shield: 18 }, robe: { chest: 1101, legs: 1104, helmet: 44, gloves: 51, boots: 39, shield: 18 } },
+  D: { heavy: { chest: 352, legs: 2378, helmet: 2411, gloves: 2449, boots: 2425, shield: 2493 }, light: { chest: 395, legs: 417, helmet: 2412, gloves: 2448, boots: 2424, shield: 2493 }, robe: { chest: 437, legs: 470, helmet: 2412, gloves: 2450, boots: 2426, shield: 2493 } },
+  C: { heavy: { chest: 356, helmet: 2414, gloves: 2462, boots: 2438, shield: 2497 }, light: { chest: 401, helmet: 2414, gloves: 2461, boots: 2437, shield: 2497 }, robe: { chest: 442, legs: 473, helmet: 2414, gloves: 2463, boots: 603, shield: 2497 } },
+  B: { heavy: { chest: 2381, helmet: 2417, gloves: 5722, boots: 5738, shield: 110 }, light: { chest: 2392, helmet: 2417, gloves: 5723, boots: 5739, shield: 110 }, robe: { chest: 2399, legs: 2404, helmet: 2417, gloves: 5724, boots: 5740, shield: 110 } },
+  A: { heavy: { chest: 374, helmet: 2418, gloves: 5771, boots: 5783, shield: 2498 }, light: { chest: 2395, helmet: 2419, gloves: 5775, boots: 5787, shield: 2498 }, robe: { chest: 2409, helmet: 2419, gloves: 5776, boots: 5788, shield: 2498 } },
+  S: { heavy: { chest: 6373, legs: 6374, helmet: 6378, gloves: 6375, boots: 6376, shield: 6377 }, light: { chest: 6379, helmet: 6382, gloves: 6380, boots: 6381, shield: 6377 }, robe: { chest: 6383, helmet: 6386, gloves: 6384, boots: 6385, shield: 6377 } }
+};
+/* a melhor arma de loja do grau por tipo (sem as de heroi): S = Forgotten Blade, Draconic Bow, Tallum Blade*Dark Legion's Edge, Saint Spear, Angel Slayer, Arcana Mace */
+const ARMAS_L2 = {
+  sem: { SWORD: 68, MAGO: 177 },
+  D: { SWORD: 2499, BOW: 280, DUAL: 2529, POLE: 297, DAGGER: 225, MAGO: 187 },
+  C: { SWORD: 135, BOW: 286, DUAL: 2572, POLE: 299, DAGGER: 228, MAGO: 7888 },
+  B: { SWORD: 79, BOW: 287, DUAL: 2626, POLE: 97, DAGGER: 234, MAGO: 7889 },
+  A: { SWORD: 8678, BOW: 8684, DUAL: 8938, POLE: 8683, DAGGER: 8682, MAGO: 8686 },
+  S: { SWORD: 6364, BOW: 7575, DUAL: 6580, POLE: 6370, DAGGER: 6367, MAGO: 6579 }
+};
+const grauDoNivel = lv => lv >= 76 ? 'S' : lv >= 61 ? 'A' : lv >= 52 ? 'B' : lv >= 40 ? 'C' : lv >= 20 ? 'D' : 'sem';
+
+/* classes que o F10 pode dar: { c, nome, raca, nv } (nv = nivel da profissao: 1, 20, 40 ou 76), tirado da mesma arvore da troca no mestre */
+function listaClasses(){
+  if(listaClasses._l || !CTX || !CTX.RAMO) return listaClasses._l || [];
+  const nv = {}, R = CTX.Contas.RACAS, base = ['humanfighter', 'humanmystic', 'elvenfighter', 'elvenmystic', 'darkfighter', 'darkmystic'], P = (CTX.Prog && CTX.Prog.dados().classes) || {};
+  const desce = (k, n) => { nv[k] = n; for(const f of CTX.RAMO[k] || []) desce(f, CTX.NV_RAMO[k] || 20); }; for(const k of base) desce(k, 1);
+  return (listaClasses._l = Object.keys(nv).map(k => ({ c: k, nome: (P[k] && P[k].nome) || k, raca: R.RACA_DA_CLASSE[k], mago: R.MISTICO.has(k) ? 1 : 0, nv: nv[k] })).sort((a, b) => a.nv - b.nv || a.mago - b.mago));
+}
+
+/* [26/12/2026] F10 > Preparar jogador (dono): "vou selecionar a pessoa, a classe e o nivel, e o sistema ja da o kit da classe". Troca a classe (so as da raca do personagem, como no L2),
+   poe o nivel (sobe ate o da profissao), enche a vida e entrega arma + set do grau do nivel. Sem joia e sem pocao. Quem foi escolhido precisa existir: nunca cai no proprio GM por engano. */
+function preparar(c, J, m){
+  if(!CTX || !J || !c) return;
+  const id = String(m.alvo === undefined || m.alvo === null ? '' : m.alvo), eu = id === 'eu' || id === String(J.id);
+  let A = eu ? J : (c.jog.get(parseInt(id, 10)) || null);
+  if(!A && id && isNaN(+id)) for(const o of c.jog.values()) if(o.nome && o.nome.toLowerCase() === id.toLowerCase()) A = o;
+  if(!A){ sis(J, 'Escolha o jogador na lista ou clicando nele no jogo. Ninguém foi alterado.'); return; }
+  if(A.isBot || !A.pers){ sis(J, 'Isso só vale para jogador de verdade. ' + A.nome + ' é um bot.'); return; }
+  const R = CTX.Contas.RACAS, P = A.pers, cl = String(m.classe || P.classe || '').toLowerCase(), info = listaClasses().find(x => x.c === cl);
+  if(!info){ sis(J, 'Classe desconhecida: ' + (cl || '(vazia)') + '.'); return; }
+  const raca = R.RACA_L2[P.charType || P.race];
+  if(raca && raca !== info.raca){ sis(J, info.nome + ' é da raça ' + R.NOME_RACA[info.raca] + ' e ' + A.nome + ' é ' + R.NOME_RACA[raca] + '. Escolha uma classe da raça dele.'); return; }
+  const lv = Math.max(info.nv, Math.min(80, Math.floor(+m.lv) || info.nv)), antes = P.classe, trocou = antes !== cl;
+  if(CTX.Inv && CTX.Inv.garante) CTX.Inv.garante(P);
+  if(((P.inv && P.inv.items) || []).length > 72){ sis(J, 'A mochila de ' + A.nome + ' está cheia. Peça para liberar espaço (8 lugares) e tente de novo. Nada foi alterado.'); return; }
+  if(trocou){
+    const corpo = R.corpoDe(info.raca, R.MISTICO.has(cl), /(_f|_female)$/.test(String(P.charType || P.race || '')));
+    P.classe = cl; P.weapon = R.ARMA_CLASSE[cl]; P.charType = corpo; P.race = corpo; A.arma = cl; A.raca = corpo; A.cls = /magic/.test(corpo) ? 'magic' : 'fighter'; A.cd = {}; A._st = null;
+    if(CTX.soltaPet) CTX.soltaPet(A);
+    console.log('[admin] ' + J.nome + ': ' + A.nome + ' ' + antes + ' -> ' + cl);
+  }
+  if(A.morto || A.hp <= 0) ress(c, J, A.id);
+  setLevel(c, J, lv, A.id);
+  darKit(c, J, grauDoNivel(lv), A.id);
+  if(CTX.enche) CTX.enche(A);
+  CTX.Contas.grava();
+  if(trocou) CTX.envia(A, { t: 'admin_classe', classe: cl, raca: P.charType, nome: info.nome, lv });      /* o jogador recarrega ja com o corpo, as skills e a barra da classe nova */
+  sis(J, 'Pronto: ' + A.nome + ' é ' + info.nome + ' Nv ' + lv + ' com o kit do grau ' + grauDoNivel(lv) + '.');
+}
+
 /* 6. Dar Kit de Equipamento por Grau (Lineage 2) */
 function darKit(c, J, grauKey, targetId){
   if(!CTX || !J) return;
@@ -445,21 +504,15 @@ function darKit(c, J, grauKey, targetId){
   const cont = {}; for(const s of skillsCls) for(const a of ((s.l2 && s.l2.armas) || [])) cont[a] = (cont[a] || 0) + 1;
   const tipoArm = ((ITD.armaduraClasse || {})[classe] || ['light'])[0];                 /* heavy | light | robe */
   const ehMago = tipoArm === 'robe';
-  let wTipo = 'SWORD'; const precisaEscudo = !!cont.SHIELD;
+  let wTipo = 'SWORD'; const precisaEscudo = !!cont.SHIELD || CTX.Contas.RACAS.ARMA_CLASSE[classe] === 'shield';
   if(!ehMago) for(const t of ['BOW', 'DUAL', 'POLE', 'DAGGER']) if((cont[t] || 0) >= 3){ wTipo = t; break; }
-  const gKit = (kit.grau === 'sem' ? 'sem' : kit.grau), ruim = /Monster|Shadow|Traveler|Temporary|Kamex|Apprentice|Bone/i;
-  const melhor = (lista, chave) => lista.reduce((m, x) => (!m || chave(x) > chave(m)) ? x : m, null);
-  const okGrau = x => (x.grau || 'sem') === gKit && (x.preco || 0) > 0 && !ruim.test((x.name || '') + (x.desc || ''));
-  let wItem;
-  if(ehMago) wItem = melhor(ITD.bases.filter(x => x.slot === 'weapon' && okGrau(x) && /cajado \(mago\)/.test((x.l2 && x.l2.tipo) || '')), x => (x.l2.mAtk || 0));
-  else wItem = melhor(ITD.bases.filter(x => x.slot === 'weapon' && okGrau(x) && x.l2 && x.l2.arma === wTipo && !/mago/.test(x.l2.tipo || '')), x => (x.l2.pAtk || 0));
-  const sItem = precisaEscudo ? melhor(ITD.bases.filter(x => x.slot === 'shield' && okGrau(x)), x => (x.stats && x.stats.defesa) || 0) : null;
-  const pecas = {}; let inteira = false;
-  for(const slot of ['chest', 'helmet', 'gloves', 'boots', 'legs']){
-    if(slot === 'legs' && inteira) continue;
-    const it = melhor(ITD.bases.filter(x => x.slot === slot && ((slot === 'chest' || slot === 'legs') ? x.tipo === tipoArm : true) && okGrau(x)), x => (x.l2 && x.l2.pDef) || (x.stats && x.stats.defesa) || 0);
-    if(it){ pecas[slot] = it; if(slot === 'chest' && it.full) inteira = true; }
-  }
+  if(!ehMago && wTipo === 'SWORD' && tipoArm === 'light' && cont.DAGGER) wTipo = 'DAGGER';      /* Rogue, Elven Scout e Assassin: adaga */
+  /* [26/12/2026] itens CERTOS do Interlude: set oficial (armorSets.xml do aCis) e a melhor arma de loja do grau. Antes era "a maior defesa/ataque": o Grau S misturava arma de heroi (Infinity)
+     com peca que nao e do Interlude (Dark Knight...), e o set nunca fechava. */
+  const gKit = kit.grau || 'sem', porId = id => ITD.bases.find(x => x.id === 'l2_' + id) || null;
+  const wItem = porId((ARMAS_L2[gKit] || {})[ehMago ? 'MAGO' : wTipo] || ARMAS_L2[gKit].SWORD);
+  const setK = SETS_L2[gKit][tipoArm] || SETS_L2[gKit].light, sItem = precisaEscudo ? porId(setK.shield) : null, pecas = {};
+  for(const slot of ['chest', 'legs', 'helmet', 'gloves', 'boots']){ const it = setK[slot] && porId(setK[slot]); if(it) pecas[slot] = it; }
   const genUid = () => 'k' + crypto.randomBytes(5).toString('hex');
   const bagMax = ITD.bagMax || 80;
   const poe = (it, en) => {
@@ -701,6 +754,7 @@ function comando(c, J, txt){
         godMode: !!J.godMode,
         speed: J.adminSpeed || 1,
         lv: J.lv || (J.pers && J.pers.level) || 1,
+        classes: listaClasses(),
         destinos: DESTINOS
       });
       sis(J, '👑 Painel de Administração aberto! Você também pode usar a tecla F10.');
@@ -716,6 +770,7 @@ function comando(c, J, txt){
 function executa(c, J, m){
   if(!CTX || !J) return;
   const acao = String(m.acao || '').toLowerCase();
+  if(m.alvo !== undefined && m.alvo !== 'eu' && m.alvo !== J.id && /^(setlevel|setkit|enchant|adena|kill|setnick|setsexo|heal|ress)$/.test(acao) && !c.jog.has(parseInt(m.alvo, 10))){ sis(J, 'Nenhum jogador selecionado (ou ele saiu). Escolha na lista do F10 ou clique nele. Ninguém foi alterado.'); return; }      /* [26/12/2026] antes caia no proprio GM */
 
   switch(acao){
     case 'setlevel':
@@ -736,6 +791,10 @@ function executa(c, J, m){
 
     case 'setsexo':
       setSexo(c, J, m.alvo, m.sexo);
+      break;
+
+    case 'preparar':
+      preparar(c, J, m);
       break;
 
     case 'setkit':
@@ -849,6 +908,7 @@ function executa(c, J, m){
         godMode: !!J.godMode,
         speed: J.adminSpeed || 1,
         lv: J.lv || (J.pers && J.pers.level) || 1,
+        classes: listaClasses(),
         destinos: DESTINOS
       });
       break;
@@ -867,6 +927,8 @@ module.exports = {
   defPortoes,
   defPortao,
   setLevel,
+  preparar,
+  listaClasses,
   ress,
   heal,
   setNick,

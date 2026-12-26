@@ -95,6 +95,7 @@ function garante(pers){
   inv.items = inv.items.filter(i => i && baseDe(i.base, pers) && D.rarities[i.rar]);
   const mx = (LJ && LJ.encantar && LJ.encantar.max) || 16; for(const i of inv.items){ const e = Math.floor(+i.en || 0); if(e > 0) i.en = Math.min(mx, e); else delete i.en; }
   for(const s of Object.keys(inv.equip)) if(!inv.items.some(i => i.uid === inv.equip[s])) delete inv.equip[s];
+  if(inv.equip.shield && inv.equip.weapon){ const w = inv.items.find(i => i.uid === inv.equip.weapon); if(w && duasMaos(baseDe(w.base))) delete inv.equip.shield; }      /* [26/12/2026] quem ja estava com os dois: o escudo volta para a mochila */
   inv.adena = Math.max(0, Math.floor(+inv.adena || 0));
   if(inv.adena < 1000) inv.adena = 1000;      /* adena inicial para compras/testes */
   if(!inv.consum || typeof inv.consum !== 'object') inv.consum = {};
@@ -207,6 +208,7 @@ function encantar(pers, uid){
   return { erro: '', ok: false, quebrou: true, nivel: atual, nome: b.name, slot: b.slot, equipado: eq };
 }
 /* encantamento da arma equipada (para o brilho que os outros jogadores veem) */
+const duasMaos = b => !!(b && b.l2 && /^(BOW|DUAL|DUALFIST|POLE|BIGSWORD|BIGBLUNT)$/.test(b.l2.arma || ''));
 function armaTipo(pers){ const inv = pers && pers.inv; if(!inv || !inv.equip) return ''; const it = (inv.items || []).find(i => i.uid === inv.equip.weapon), b = it && baseDe(it.base); return (b && b.l2 && b.l2.arma) || ''; }      /* [humanos 04/12] tipo da arma na mao no aCis (SWORD, DUAL, POLE...): skills do L2 pedem a arma certa */
 function armaduraTipo(pers){ const inv = pers && pers.inv; if(!inv || !inv.equip) return ''; const it = (inv.items || []).find(i => i.uid === inv.equip.chest), b = it && baseDe(it.base); return b ? ({ heavy: 'HEAVY', light: 'LIGHT', robe: 'MAGIC' })[b.tipo] || '' : ''; }      /* [passivas 05/12] tipo da armadura (pela peca do peito, como no aCis): Heavy/Light/Robe Mastery */
 function armaBase(pers){ const inv = pers && pers.inv; if(!inv || !inv.equip) return ''; const it = (inv.items || []).find(i => i.uid === inv.equip.weapon); return it ? it.base : ''; }      /* [graus] arma equipada (os outros veem o modelo do grau) */
@@ -251,6 +253,8 @@ function pedido(pers, m){
       if(slot === 'rfinger' && inv.equip.rfinger && !inv.equip.lfinger) slot = 'lfinger';
       if(slot === 'legs'){ const ch = inv.items.find(i => i.uid === inv.equip.chest), bc = ch && baseDe(ch.base); if(bc && bc.full) delete inv.equip.chest; }      /* L2: calca com peca inteira vestida tira a peca inteira */
       if(b.full) delete inv.equip.legs;
+      if(slot === 'weapon' && duasMaos(b)) delete inv.equip.shield;                                                   /* [26/12/2026] L2: arma de duas maos (arco, lanca, duais, 2 maos) tira o escudo... */
+      if(slot === 'shield'){ const w = inv.items.find(i => i.uid === inv.equip.weapon); if(w && duasMaos(baseDe(w.base))) delete inv.equip.weapon; }      /* ...e por o escudo tira a arma de duas maos */
       inv.equip[slot] = it.uid; return '';
     }
     if(b.slot === 'weapon' && b.weapon){

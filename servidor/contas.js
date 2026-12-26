@@ -277,5 +277,5 @@ const nivelInicial = () => Math.max(1, Math.min(NIVEL_MAX, ((process.env.NIVEL_I
   }
   const persPorId = id => { for(const u in DB.contas){ const p = (DB.contas[u].pers || []).find(q => q.id === id); if(p) return p; } return null; };
   const contaDoPers = id => { for(const u in DB.contas){ const c = DB.contas[u]; if((c.pers || []).some(q => q.id === id)) return c; } return null; };      /* armazem: o bau e da CONTA (c.arm) */
-  return { http, validaToken, persPorId, contaDoPers, grava, total: () => Object.keys(DB.contas).length };
+  return { RACAS: { RACA_DA_CLASSE, RACA_L2, ARMA_CLASSE, MISTICO, corpoDe, NOME_RACA }, http, validaToken, persPorId, contaDoPers, grava, total: () => Object.keys(DB.contas).length };
 };

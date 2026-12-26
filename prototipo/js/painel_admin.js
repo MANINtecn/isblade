@@ -352,6 +352,27 @@
           </div>
         </div>
 
+        <!-- [26/12/2026] PREPARAR JOGADOR: classe + nivel + kit de uma vez -->
+        <div class="pa-section" id="pa-prep" style="border-color:#c9a24a;">
+          <div class="pa-sec-title">⚔️ Preparar Jogador (classe, nível e kit)</div>
+          <div id="pa-prep-quem" style="font-size:12px; color:#e2e8f0; margin-top:-2px;"></div>
+          <select id="pa-prep-classe" aria-label="Classe" style="width:100%; background:#0f172a; color:#f8fafc; border:1px solid #475569; border-radius:6px; padding:8px 10px; font-size:12px; font-weight:600; cursor:pointer;"></select>
+          <div class="pa-grid-btns">
+            <button class="pa-btn" data-plv="20">Nv 20</button>
+            <button class="pa-btn" data-plv="40">Nv 40</button>
+            <button class="pa-btn" data-plv="52">Nv 52</button>
+            <button class="pa-btn" data-plv="61">Nv 61</button>
+            <button class="pa-btn" data-plv="76">Nv 76</button>
+            <button class="pa-btn" data-plv="80">Nv 80</button>
+          </div>
+          <div class="pa-slider-row">
+            <input type="range" id="pa-prep-lv" min="1" max="80" value="80" aria-label="Nível">
+            <div class="pa-val-box" id="pa-prep-lv-txt">Nv 80</div>
+          </div>
+          <button class="pa-btn pa-btn-gold" id="pa-prep-ok" style="width:100%; padding:10px 14px; font-size:13px;"></button>
+          <div id="pa-prep-info" style="font-size:11px; color:#94a3b8;"></div>
+        </div>
+
         <!-- 1. IDENTIDADE & APARÊNCIA (NICK E SEXO) -->
         <div class="pa-section">
           <div class="pa-sec-title">🎭 Identidade & Aparência (Nick e Sexo)</div>
@@ -475,7 +496,42 @@
     vincularEventos();
   }
 
+  /* ---- Preparar jogador: o servidor manda a lista de classes (admin_info.classes) e confere tudo de novo ---- */
+  var CLASSES = [], prepLv = 80, prepCls = '', prepAlvo = null;
+  var RACA_CORPO = { human_fighter: 'human', human_fighter_female: 'human', magic_m: 'human', magic_f: 'human', elf_m: 'elven', elf_f: 'elven', darkelf_m: 'dark', darkelf_f: 'dark' };
+  var RACA_NOME = { human: 'Humano', elven: 'Elfo', dark: 'Elfo Negro' };
+  function grauDe(lv){ return lv >= 76 ? 'S' : lv >= 61 ? 'A' : lv >= 52 ? 'B' : lv >= 40 ? 'C' : lv >= 20 ? 'D' : 'sem grau'; }
+  function quemPrep(){
+    if(modoAlvo === 'eu') return { id: 'eu', nome: localStorage.getItem('isblade.player_name') || 'Você', raca: localStorage.getItem('isblade.char_type') || '', arma: (window.S && S.classe) || localStorage.getItem('isblade.weapon') || '', lv: (window.S && S.lvl) || nivelAtual };
+    var id = obterAlvoId(), l = (window.Net && Net.obterListaEntidades) ? Net.obterListaEntidades() : [];
+    return l.find(function(x){ return String(x.id) === String(id); }) || null;
+  }
+  function classeInfo(c){ return CLASSES.find(function(x){ return x.c === c; }) || null; }
+  function atualizarPrep(){
+    var sel = document.getElementById('pa-prep-classe'); if(!sel) return;
+    var q = quemPrep(), quem = document.getElementById('pa-prep-quem'), ok = document.getElementById('pa-prep-ok'), inf = document.getElementById('pa-prep-info');
+    var raca = q && !q.isBot ? RACA_CORPO[String(q.raca).toLowerCase()] : null, chave = q ? q.id + '|' + raca + '|' + CLASSES.length : '';
+    if(chave !== prepAlvo){                                              /* outro jogador: so as classes da raca dele; comeca na que ele ja tem */
+      prepAlvo = chave; prepCls = '';
+      var h = '<option value="">Escolha a classe...</option>';
+      if(q && !q.isBot) [[76, '3ª profissão (Nv 76)'], [40, '2ª profissão (Nv 40)'], [20, '1ª profissão (Nv 20)'], [1, 'Classe inicial']].forEach(function(g){
+        var L = CLASSES.filter(function(x){ return (!raca || x.raca === raca) && x.nv === g[0]; }); if(!L.length) return;
+        h += '<optgroup label="' + g[1] + '">' + L.map(function(x){ return '<option value="' + x.c + '">' + x.nome + (x.mago ? ' (mago)' : '') + '</option>'; }).join('') + '</optgroup>';
+      });
+      sel.innerHTML = h; sel.value = '';
+    }
+    var a = q && classeInfo(q.arma), ci = classeInfo(prepCls);
+    if(quem) quem.textContent = !q ? 'Escolha o jogador na lista acima ou clique nele no jogo.' : q.isBot ? q.nome + ' é um bot: escolha um jogador.' : q.nome + ' · ' + (RACA_NOME[raca] || 'corpo antigo') + ' · hoje: ' + (a ? a.nome : q.arma || '?') + ' Nv ' + (q.lv || 1);
+    var sl = document.getElementById('pa-prep-lv'), min = ci ? ci.nv : 1; sl.min = min; if(prepLv < min) prepLv = min; sl.value = prepLv;
+    document.getElementById('pa-prep-lv-txt').textContent = 'Nv ' + prepLv;
+    container.querySelectorAll('[data-plv]').forEach(function(b){ var v = +b.dataset.plv; b.disabled = v < min; b.style.opacity = v < min ? .35 : 1; b.classList.toggle('active', v === prepLv); });
+    var pode = !!(q && !q.isBot && ci); ok.disabled = !pode; ok.style.opacity = pode ? 1 : .5;
+    ok.textContent = pode ? 'Dar ' + ci.nome + ' Nv ' + prepLv + ' a ' + q.nome : 'Escolha o jogador e a classe';
+    if(inf) inf.textContent = pode ? 'Recebe todas as skills até o Nv ' + prepLv + ' e arma + set do grau ' + grauDe(prepLv) + '. Sem joia e sem poção.' : '';
+  }
+
   function atualizarVisualAlvo(){
+    setTimeout(atualizarPrep, 0);
     var bEu = document.getElementById('pa-btn-alvo-eu');
     var bTarget = document.getElementById('pa-btn-alvo-target');
     if(bEu) bEu.classList.toggle('active', modoAlvo === 'eu');
@@ -525,7 +581,7 @@
     } else if(alvoAtualObj && alvoAtualObj.id && sel.querySelector('option[value="' + alvoAtualObj.id + '"]')){
       sel.value = String(alvoAtualObj.id);
     } else {
-      sel.value = modoAlvo === 'eu' ? 'eu' : (sel.options.length > 1 ? sel.options[1].value : 'eu');
+      sel.value = 'eu'; modoAlvo = 'eu'; alvoAtualObj = null;      /* [26/12/2026] sem alvo (ou ele saiu): volta para mim; antes pegava o primeiro da lista sem avisar */
     }
   }
 
@@ -562,6 +618,7 @@
       var sel = document.getElementById('pa-select-target');
       if(sel && sel.value === 'eu' && sel.options.length > 1){
         sel.value = sel.options[1].value;
+        alvoAtualObj = ((window.Net && Net.obterListaEntidades) ? Net.obterListaEntidades() : []).find(function(x){ return String(x.id) === sel.value; }) || null;
       }
       atualizarVisualAlvo();
     };
@@ -625,6 +682,16 @@
       som('power');
       cmd('setsexo', { sexo: 'toggle', alvo: obterAlvoId() });
     };
+
+    // Preparar jogador
+    document.getElementById('pa-prep-classe').onchange = function(){ prepCls = this.value; atualizarPrep(); };
+    document.getElementById('pa-prep-lv').oninput = function(){ prepLv = parseInt(this.value, 10); atualizarPrep(); };
+    container.querySelectorAll('[data-plv]').forEach(function(b){ b.onclick = function(){ som('click'); prepLv = +b.dataset.plv; atualizarPrep(); }; });
+    document.getElementById('pa-prep-ok').onclick = function(){
+      var q = quemPrep(); if(!q || !prepCls) return;
+      som('power'); cmd('preparar', { alvo: q.id, classe: prepCls, lv: prepLv });
+    };
+    atualizarPrep();
 
     // Kits por Grau
     container.querySelectorAll('[data-kit]').forEach(function(b){
@@ -873,6 +940,7 @@
 
   function atualizar(info){
     renderModal();
+    if(info.classes) CLASSES = info.classes;
     if(typeof info.godMode === 'boolean'){
       godModeAtivo = info.godMode;
       var bGod = document.getElementById('pa-btn-god');

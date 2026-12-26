@@ -430,7 +430,7 @@ function danoMob(J, mo, m, t){
     const mag = s.l2tipo ? /MDAM|DRAIN|DEATHLINK/.test(s.l2tipo) : SL2.ehMago(CLASSE_DA_ARMA[J.arma] || ''), r = mag ? SL2.magico(sA, sM, poder, { ss }) : SL2.fisico(sA, sM, { poder, ss }); if(mag) r.dano *= elemMag(J, mo, s.el, t); else r.dano += elemFis(J, mo, t);
     return { dano: Math.max(1, Math.round(r.dano * buffMob(J, mo, t) / Math.max(1, s.nh || 1))), crit: r.crit };      /* o dano da skill e repartido entre os golpes dela */
   }
-  const mb = BASICO[J.arma];
+  const mb = basicoDe(J);
   if(mb && mb.l2 && mb.l2.niveis){ const r = SL2.magico(sA, sM, poderL2(mb.l2, J), { ss }); return { dano: Math.max(1, Math.round(r.dano * elemMag(J, mo, mb.l2.el, t))), crit: r.crit }; }      /* ataque padrao de mago do L2 = magia */
   if(mb) return null;                                                                                                             /* mago antigo: segue o dano do cliente */
   const r = SL2.fisico(sA, sM, { ss }); return { dano: Math.max(1, Math.round((r.dano + elemFis(J, mo, t)) * buffMob(J, mo, t))), crit: r.crit };
@@ -508,7 +508,7 @@ function criaProj(c, A, d, idx){
   const p = d.proj, dx = Math.sin(A.f), dz = Math.cos(A.f);
   const pr = { basico: idx < 0 && !d.magia, id: proxProj++, A, x: A.x + dx * 1.2, z: A.z + dz * 1.2, dx, dz, v: Math.max(4, Math.min(40, +p.speed || 12)), w: Math.max(.3, Math.min(4, +p.width || 1)), range: Math.max(2, Math.min(40, d.range || 12)), d: 0, dmg: d.dmg, pierce: !!p.pierce, hit: new Set(), tl: agora(), par: +p.paralisa || 0, zona: d.zona || null, nat: d.nat || null, natFrac: d.natFrac || 1, cura: +d.cura || 0, passaAliado: !!p.passaAliado, cc: d.cc || (d.atord ? { e: 'stun', t: d.atord } : null), so: d.so || null, roubo: d.roubo || 0, l2id: d.l2id || 0 };
   (c.proj = c.proj || []).push(pr); if(c.proj.length > 200) c.proj.shift();
-  difunde(c, { t: 'proj', pid: pr.id, a: A.id, ar: A.arma, i: idx, x: r2(pr.x), z: r2(pr.z), dx: r2(dx), dz: r2(dz), v: pr.v, r: pr.range }, A);
+  difunde(c, { t: 'proj', pid: pr.id, a: A.id, ar: A.arma, i: idx, x: r2(pr.x), z: r2(pr.z), dx: r2(dx), dz: r2(dz), v: pr.v, r: pr.range, fl: p.flecha ? 1 : undefined }, A);
 }
 function passaProj(c, t){
   const L = c.proj; if(!L || !L.length) return;
@@ -857,8 +857,10 @@ function quebraConj(c, V, dano, t){
   j.quebra = true; difunde(c, { t: 'conjfim', id: V.id, q: 1 });
 }
 /* [ritmo-l2 26/12/2026] ataque padrao no ritmo do L2 (500 / vel. de ataque, com buffs): o servidor recusa quem bate mais rapido. Guarda a hora em que o proximo golpe pode sair e tolera 0,5 s de rede embolada, sem deixar a media passar do limite */
+/* [26/12/2026] ataque padrao de magia da classe; com ARCO na mao, qualquer classe atira flecha (como no L2) */
+function basicoDe(A){ return A.pers && !A.isBot && Inv.armaTipo(A.pers) === 'BOW' ? null : BASICO[A.arma]; }
 function ritmoGolpe(A, k, t){
-  if(!NATIVO || !A.pers || A.isBot || BASICO[A.arma]) return true;
+  if(!NATIVO || !A.pers || A.isBot || basicoDe(A)) return true;
   const s = statusDe(A, t), I = 500 / Math.max(50, s.atkSpd * (s.dexB || 1)); if((A[k] || 0) > t + .5) return false;
   A[k] = Math.max(t, A[k] || 0) + I; return true;
 }
@@ -868,17 +870,17 @@ function ataque(c, A, m){
   if(A.conj && !((m.p | 0) > 1)){ const j = A.conj; if(j.arma === A.arma && j.i === (m.k === 'b' ? -1 : m.i | 0) && t < j.fim + 3){
       if(j.quebra || t < j.ini + j.T * .8 - .3){ if(j.quebra) A.conj = null; return; }      /* interrompida, ou soltou antes da hora (folga para a rede) */
       conjOk = true; corpoCj = j.corpo; } A.conj = null; }
-  if(m.k === 'b' && BASICO[A.arma] && BASICO[A.arma].proj){                  /* [clerigo] ataque basico de projetil (Lamina de Luz): voa de verdade, cura aliado e fere inimigo */
+  if(m.k === 'b' && basicoDe(A) && BASICO[A.arma].proj){                  /* [clerigo] ataque basico de projetil (Lamina de Luz): voa de verdade, cura aliado e fere inimigo */
     const mb = BASICO[A.arma]; if(!mb.niveis[m.id] || t - A.ultB < .22) return; A.ultB = t; if(typeof m.f === 'number') A.f = m.f;
     if(mb.l2 && mb.l2.niveis){ if(NATIVO && !gastaMp(A, mpSkill(mb.l2, A, mb.l2.id))) return; const sb = A.ssUlt = tiro(A); A.ssT = t;      /* [23/12/2026] anota o tiro: sem isto o dano no mob (danoMob) saia sem o bonus */
       criaProj(c, A, { dmg: Math.round(poderL2(mb.l2, A) * (1 + sb)), range: mb.range, proj: mb.proj, magia: true, nat: NATIVO ? { mag: true, ss: ssNat(A, sb), poder: poderL2(mb.l2, A), el: mb.l2.el } : null }, -1); return; }      /* [classes-l2] ataque padrao = magia do L2 (Wind Strike, Aura Bolt...): dano pela formula da skill com o poder do nivel, nao pelo golpe da arma */
     criaProj(c, A, { dmg: Math.round(mb.dmg * (1 + tiro(A))), range: mb.range, proj: mb.proj, cura: mb.cura }, -1); return;
   }
-  if(m.k === 'b' && BASICO[A.arma]){ ataqueMira(c, A, m, t); return; }
+  if(m.k === 'b' && basicoDe(A)){ ataqueMira(c, A, m, t); return; }
   if(m.k === 'b' && !A.isBot && A.pers && Inv.armaTipo(A.pers) === 'BOW'){      /* [arco 05/12/2026] arco do L2: o golpe basico e uma flecha que voa (gasta 1 flecha do grau do arco; sem flecha nao sai) */
     if(t - A.ultB < .22 || !ritmoGolpe(A, 'rtAtk', t)) return; const fl = Inv.flecha(A.pers); if(!fl){ envia(A, { t: 'skfalha', i: -1, m: 'flecha' }); return; }
     A.ultB = t; if(typeof m.f === 'number') A.f = m.f; envia(A, { t: 'ss', id: fl.id, n: fl.n });
-    const sb = A.ssUlt = tiro(A); A.ssT = t; criaProj(c, A, { dmg: Math.round(18 * (1 + sb)), range: ARCO_ALC, proj: { speed: 32, width: .7 }, nat: NATIVO ? { mag: false, ss: ssNat(A, sb), poder: 0 } : null }, -1); return;
+    const sb = A.ssUlt = tiro(A); A.ssT = t; criaProj(c, A, { dmg: Math.round(18 * (1 + sb)), range: ARCO_ALC, proj: { speed: 32, width: .7, flecha: 1 }, nat: NATIVO ? { mag: false, ss: ssNat(A, sb), poder: 0 } : null }, -1); return;
   }
   if(m.k === 'b'){ d = BASIC[m.id]; if(!d || t - A.ultB < .22 || !ritmoGolpe(A, 'rtAtk', t)) return; A.ultB = t; d = Object.assign({ golpe: m.id }, d); }
   else if(m.k === 's'){
@@ -893,7 +895,7 @@ function ataque(c, A, m){
   A.f = typeof m.f === 'number' ? m.f : A.f;
   const ss = parte2 ? (A.ssUlt || 0) : (A.ssUlt = tiro(A)); if(!parte2) A.ssT = t; if(ss) d = Object.assign({}, d, { dmg: Math.round(d.dmg * (1 + ss)) });
   if(NATIVO && sk && sk.niveis && sk.l2){ const tp = sk.l2tipo; d = Object.assign({}, d, { nat: { mag: tp ? /MDAM|DRAIN|DEATHLINK/.test(tp) : SL2.ehMago(CLASSE_DA_ARMA[A.arma] || ''), ss: ssNat(A, ss), poder: poderL2(sk, A) * (d.cargaMc || 1), el: sk.el } }); }      /* [fase5] skill do L2: poder do nivel + formula nativa */
-  else if(NATIVO && m.k === 'b' && !BASICO[A.arma]) d = Object.assign({}, d, { nat: { mag: false, ss: ss > 0, poder: 0 } });      /* soulshot: o 2o golpe da skill usa o mesmo tiro */
+  else if(NATIVO && m.k === 'b' && !basicoDe(A)) d = Object.assign({}, d, { nat: { mag: false, ss: ss > 0, poder: 0 } });      /* soulshot: o 2o golpe da skill usa o mesmo tiro */
   if(d.suporte){ if(!parte2) suporteSkill(c, A, d, m, t); return; }                                          /* [clerigo] escudo / purificacao / prece */
   if(d.area){ if(!parte2) areaSkill(c, A, Object.assign({}, d, { conj: conjOk, sk }), m); return; }                                                    /* [mago] skill de area: aviso e dano no ponto mirado */
   if(!parte2) difunde(c, { t: 'atk', id: A.id, k: m.k, v: m.k === 'b' ? m.id : (m.i | 0), f: r2(A.f) });       /* so para o visual dos outros */
@@ -921,7 +923,13 @@ function ataque(c, A, m){
   if(m.atraso > 0 && !parte2) setTimeout(() => { if(!A.morto && c.jog.has(A.id)) aplica(agora()); }, Math.min(.8, m.atraso) * 1000); else aplica(t);
 }
 Fakes.init({ canais, ARENA_PVP, agora, r2, envia, difunde, info, ataque, conjura, fere, podeFerir, aliadoDe, curaJog, ficha: fichaDe });
-Admin.init({ canais, ARENA_PVP, agora, r2, envia, difunde, info, Contas, Prog, Inv, Fakes, pmaxMax });
+/* arvore de classes do L2 (classe -> proximas) e o nivel da troca; usada pela troca no mestre e pelo F10 (Admin.preparar) */
+const RAMO = {      /* [racas 04/12] sem o Fighter/Mystic generico (qualquer raca -> qualquer classe): contas.js acertaPers converte para a classe base da raca */
+        humanfighter: ['warrior', 'knight', 'rogue'], elvenfighter: ['elfknight', 'elvenscout'], darkfighter: ['palusknight', 'assassin'], humanmystic: ['humanwizard', 'cleric'], elvenmystic: ['elvenwizard', 'elvenoracle'], darkmystic: ['darkwizard', 'shillienoracle'],      /* [classes-l2] 29/11/2026 igual ao L2: 1a profissao no Nv 20 */
+        knight: ['paladin', 'darkavenger'], elfknight: ['templeknight', 'swordsinger'], elvenscout: ['plainswalker', 'silverranger'], palusknight: ['shillienknight', 'bladedancer'], assassin: ['abysswalker', 'phantomranger'], humanwizard: ['elemental', 'necromancer', 'warlock'], cleric: ['bishop', 'prophet'], warrior: ['gladiator', 'warlord'], rogue: ['treasurehunter', 'hawkeye'], elvenwizard: ['spellsinger', 'elementalsummoner'], elvenoracle: ['elvenelder'], darkwizard: ['spellhowler', 'phantomsummoner'], shillienoracle: ['shillienelder'],      /* classe final no Nv 40 */
+        gladiator: ['duelist'], warlord: ['dreadnought'], paladin: ['phoenixknight'], darkavenger: ['hellknight'], treasurehunter: ['adventurer'], hawkeye: ['sagittarius'], elemental: ['archmage'], necromancer: ['soultaker'], warlock: ['arcanalord'], bishop: ['cardinal'], prophet: ['hierophant'], templeknight: ['evastemplar'], swordsinger: ['swordmuse'], plainswalker: ['windrider'], silverranger: ['moonlightsentinel'], spellsinger: ['mysticmuse'], elementalsummoner: ['elementalmaster'], elvenelder: ['evassaint'], shillienknight: ['shillientemplar'], bladedancer: ['spectraldancer'], abysswalker: ['ghosthunter'], phantomranger: ['ghostsentinel'], spellhowler: ['stormscreamer'], phantomsummoner: ['spectralmaster'], shillienelder: ['shilliensaint'] },      /* [humanos 04/12] 3a profissao no Nv 76 */
+        NV_RAMO = { assassin: 40, shillienoracle: 40, shillienknight: 76, bladedancer: 76, abysswalker: 76, phantomranger: 76, spellhowler: 76, phantomsummoner: 76, shillienelder: 76, elvenscout: 40, elvenoracle: 40, templeknight: 76, swordsinger: 76, plainswalker: 76, silverranger: 76, spellsinger: 76, elementalsummoner: 76, elvenelder: 76, warrior: 40, rogue: 40, gladiator: 76, warlord: 76, paladin: 76, darkavenger: 76, treasurehunter: 76, hawkeye: 76, elemental: 76, necromancer: 76, warlock: 76, bishop: 76, prophet: 76, knight: 40, elfknight: 40, palusknight: 40, humanwizard: 40, cleric: 40, elvenwizard: 40, darkwizard: 40 };
+Admin.init({ canais, ARENA_PVP, agora, r2, envia, difunde, info, Contas, Prog, Inv, Fakes, pmaxMax, RAMO, NV_RAMO, soltaPet: J => Pets.solta(J), enche: J => { if(!NATIVO) return; J._st = null; J.mp = J.cp = undefined; mpIni(J); cpCheio(J); } });
 
 /* ---- HTTP estatico ---- */
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json', '.vrm': 'model/gltf-binary', '.fbx': 'application/octet-stream', '.wasm': 'application/wasm', '.ogg': 'audio/ogg', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.bin': 'application/octet-stream', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
@@ -1068,11 +1076,7 @@ wss.on('connection', (ws, req) => {
       const t = agora(); if(t - (J.attrT || 0) < .1) return; J.attrT = t; if(J.pers && Prog.distribui(J.pers, m.v)) Contas.grava(); enviaProg(J);
     }
     else if(m.t === 'classe'){                                       /* [classes-l2] 28/11/2026: no Nv 20 a classe base do L2 (Fighter/Mystic) escolhe a classe final; definitivo */
-      const P = J.pers, RAMO = {      /* [racas 04/12] sem o Fighter/Mystic generico (qualquer raca -> qualquer classe): contas.js acertaPers converte para a classe base da raca */
-        humanfighter: ['warrior', 'knight', 'rogue'], elvenfighter: ['elfknight', 'elvenscout'], darkfighter: ['palusknight', 'assassin'], humanmystic: ['humanwizard', 'cleric'], elvenmystic: ['elvenwizard', 'elvenoracle'], darkmystic: ['darkwizard', 'shillienoracle'],      /* [classes-l2] 29/11/2026 igual ao L2: 1a profissao no Nv 20 */
-        knight: ['paladin', 'darkavenger'], elfknight: ['templeknight', 'swordsinger'], elvenscout: ['plainswalker', 'silverranger'], palusknight: ['shillienknight', 'bladedancer'], assassin: ['abysswalker', 'phantomranger'], humanwizard: ['elemental', 'necromancer', 'warlock'], cleric: ['bishop', 'prophet'], warrior: ['gladiator', 'warlord'], rogue: ['treasurehunter', 'hawkeye'], elvenwizard: ['spellsinger', 'elementalsummoner'], elvenoracle: ['elvenelder'], darkwizard: ['spellhowler', 'phantomsummoner'], shillienoracle: ['shillienelder'],      /* classe final no Nv 40 */
-        gladiator: ['duelist'], warlord: ['dreadnought'], paladin: ['phoenixknight'], darkavenger: ['hellknight'], treasurehunter: ['adventurer'], hawkeye: ['sagittarius'], elemental: ['archmage'], necromancer: ['soultaker'], warlock: ['arcanalord'], bishop: ['cardinal'], prophet: ['hierophant'], templeknight: ['evastemplar'], swordsinger: ['swordmuse'], plainswalker: ['windrider'], silverranger: ['moonlightsentinel'], spellsinger: ['mysticmuse'], elementalsummoner: ['elementalmaster'], elvenelder: ['evassaint'], shillienknight: ['shillientemplar'], bladedancer: ['spectraldancer'], abysswalker: ['ghosthunter'], phantomranger: ['ghostsentinel'], spellhowler: ['stormscreamer'], phantomsummoner: ['spectralmaster'], shillienelder: ['shilliensaint'] },      /* [humanos 04/12] 3a profissao no Nv 76 */
-        NV_RAMO = { assassin: 40, shillienoracle: 40, shillienknight: 76, bladedancer: 76, abysswalker: 76, phantomranger: 76, spellhowler: 76, phantomsummoner: 76, shillienelder: 76, elvenscout: 40, elvenoracle: 40, templeknight: 76, swordsinger: 76, plainswalker: 76, silverranger: 76, spellsinger: 76, elementalsummoner: 76, elvenelder: 76, warrior: 40, rogue: 40, gladiator: 76, warlord: 76, paladin: 76, darkavenger: 76, treasurehunter: 76, hawkeye: 76, elemental: 76, necromancer: 76, warlock: 76, bishop: 76, prophet: 76, knight: 40, elfknight: 40, palusknight: 40, humanwizard: 40, cleric: 40, elvenwizard: 40, darkwizard: 40 }, op = P && RAMO[P.classe];
+      const P = J.pers, op = P && RAMO[P.classe];
       if(!op || !op.includes(String(m.c)) || (P.level | 0) < (NV_RAMO[P.classe] || 20)) return;
       P.classe = String(m.c); J.arma = P.classe; if(P.classe in { paladin: 1, darkavenger: 1, templeknight: 1, shillienknight: 1, knight: 1, elfknight: 1, palusknight: 1, phoenixknight: 1, hellknight: 1, evastemplar: 1, shillientemplar: 1 }) P.weapon = 'shield'; else if(P.weapon === 'shield') P.weapon = 'sword'; Contas.grava();      /* [elfos 05/12] Elf Knight -> Swordsinger larga o escudo */      /* [classes-l2] tank: espada e escudo */ console.log('[classe] ' + J.nome + ' virou ' + P.classe); enviaProg(J);
     }
@@ -1088,7 +1092,7 @@ wss.on('connection', (ws, req) => {
       const W = mundoDe(c); if(!W || J.morto) return; const t = agora(); J.mhT = (J.mhT || []).filter(x => t - x[0] < 1); const mid = m.id | 0; if(J.mhT.length >= 150 || J.mhT.filter(x => x[1] === mid).length >= 15) return; J.mhT.push([t, mid]); Pets.marcaMob(J, mid, t);      /* [tufao 25/11/2026] skill de area com varios hits (Tufao: 3 por giro): ate 15 hits/s em CADA mob e 150/s no total (antes 30/s no total cortava dano com 4+ mobs em volta) */
       if(mid >= Obras.BASE){ bateObra(c, J, mid, m, t); return; }      /* [siege etapa 2] portao ou torre */
       if(Siege.andamento() && defensor(J)){ const g = W.mobDe && W.mobDe(mid); if(g && g.guarda) return; }      /* [siege etapa 4] defensor nao bate nos proprios guardas */
-      if(m.k === 'b' && !BASICO[J.arma] && t - (J.rtMobT || 0) > .2){ if(!ritmoGolpe(J, 'rtMob', t)) return; J.rtMobT = t; }      /* [ritmo-l2] um golpe pega varios mobs no mesmo instante: conta uma vez so */
+      if(m.k === 'b' && !basicoDe(J) && t - (J.rtMobT || 0) > .2){ if(!ritmoGolpe(J, 'rtMob', t)) return; J.rtMobT = t; }      /* [ritmo-l2] um golpe pega varios mobs no mesmo instante: conta uma vez so */
       let dn = +m.d || 0, nat = false, crN = false; const mo0 = NATIVO && W.mobDe ? W.mobDe(m.id | 0) : null;
       { const sg = m.k === 's' && mo0 && (SKILLS[J.arma] || [])[m.i | 0]; if(sg && sg.area && sg.area.gruda){      /* [veneno] o cliente diz quem estava na marca; daqui em diante o dano e do servidor */
           if(mo0.morto || J.ultSk !== J.arma + (m.i | 0) || t - (J.ultSkT || 0) > 4 || (sg.area.um && J.dotT === J.ultSkT) || Math.hypot(J.x - mo0.x, J.z - mo0.z) > (sg.range || 18) * 1.85 + 3) return; J.dotT = J.ultSkT; if(W.acorda) W.acorda(J, mid);

@@ -484,7 +484,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/arma_grau.js?v=53"></script><script src="js/armadura_l2.js?v=2"></script>
 <script src="js/expedicao.js?v=8"></script>
 <script src="js/modo_camera.js?v=1"></script>
-<script src="js/inventario_ui.js?v=48"></script>
+<script src="js/inventario_ui.js?v=49"></script>
 <script src="js/skills_ui.js?v=43"></script>
 <script src="js/brilho_encanto.js?v=2"></script>
 <script src="js/sons_l2.js?v=2"></script>
@@ -492,7 +492,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/status.js?v=38"></script>
 <script src="js/l2_teleport.js"></script>
 <script src="js/painel_bots.js?v=8"></script>
-<script src="js/painel_admin.js?v=15"></script>
+<script src="js/painel_admin.js?v=16"></script>
 <script src="js/ui_janelas.js?v=3"></script>
 <link rel="stylesheet" href="css/barra_l2.css?v=4">
 </head>
@@ -718,7 +718,7 @@ import * as THREE from './lib/vendor.js';
 window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [assets-web] troca a origem pela entrega (meshopt + WebP/KTX2); regras em REGRAS_ASSETS_WEB.md */
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 import { Guardiao } from './js/guardiao.js?v=54';
-import { Net } from './js/net.js?v=97';
+import { Net } from './js/net.js?v=98';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -2144,8 +2144,8 @@ var _maoU=null,_maoR='1HS';function maoMago(){try{var u=INV&&INV.equip&&INV.equi
 function getPlayerIdleClip(){
 
   if(vrm&&vrm.isL2){
-    if(wpnCaster()){var _mi=Guardiao.clipeMago(vrm,'idle',maoMago());if(_mi)return _mi;}/* [poses-mago] parado nativo da raca com a arma na mao (1HS varinha, 2HS cajado) */if(WPN==='none'||WPN==='staff'||WPN==='book'||L2CLS[WPN])return (vrm.clips['idle_hand'] ? 'idle_hand' : 'idle');
-    if(L2LUTA[WPN]){var _gp=gripL2();if(_gp&&vrm.clips['Wait_'+_gp])return 'Wait_'+_gp;}/* [humanos 04/12] parado nativo da arma */
+    if(wpnCaster()&&!comArco()){var _mi=Guardiao.clipeMago(vrm,'idle',maoMago());if(_mi)return _mi;}/* [poses-mago] parado nativo da raca com a arma na mao (1HS varinha, 2HS cajado) */if(WPN==='none'||WPN==='staff'||WPN==='book'||(L2CLS[WPN]&&!comArco()))return (vrm.clips['idle_hand'] ? 'idle_hand' : 'idle');
+    if(usaGrip()){var _gp=gripL2();if(_gp&&vrm.clips['Wait_'+_gp])return 'Wait_'+_gp;}/* [humanos 04/12] parado nativo da arma */
     /* >>> CLAUDE [guardiao] 2026-10-27 — parado do Guardiao: descanso (escudo de lado) ou guarda de combate */
     if(wpnEscudo()){var _gc=Guardiao.clipeLoco('shield',vrm,'idle');if(_gc&&vrm.clips[_gc])return _gc;return 'idle';}
     /* <<< CLAUDE [guardiao] */
@@ -2771,7 +2771,7 @@ var CM={
 };
 
 function clipeSkillL2(pose){if(!(L2ESC[WPN]||L2LUTA[WPN])||!/^e_s[1-9]$/.test(pose)||!vrm||!vrm.clips||!DATA.armas||!DATA.armas[WPN])return null;var s=DATA.armas[WPN].skills[+pose.slice(3)-1];if(!s)return null;var l=s.l2||{},esc=!!L2ESC[WPN],c;var _gs=!esc&&gripL2(),_gl={Dual:['SpAtk01','SpAtk03','SpAtk18','SpAtk19','SpAtk20','SpAtk21','SpAtk22'],'2HS':['SpAtk01','SpAtk03','SpAtk18','SpAtk19'],Pole:['SpAtk01','SpAtk03'],Bow:['SpAtk01','SpAtk02']}[_gs]||[],_gc=_gl.length?_gl[(l.id|0)%_gl.length]+'_'+_gs:'';/* [humanos 04/12] golpe nativo da arma na mao, variando por skill */if(s.fx==='golpe'&&_gc&&vrm.clips[_gc])c={c:_gc,sp:1.2,hit:.6,cut:.9,lg:.6};else if(s.fx==='golpe')c=(l.id===92&&esc)?{c:'ShieldAtk_1HS',sp:1.6,hit:.528,cut:.709,lg:.6}:((!esc&&vrm.clips.SpAtk01_2HS)?{c:'SpAtk01_2HS',sp:1.2,hit:.64,cut:.9,lg:.6}:{c:'SpAtk01_1HS',sp:1.3,hit:.5,cut:.8,lg:.6});else c=l.alvo==='TARGET_ONE'?{c:'Magicshot',sp:1,hit:.445,cut:.58,lg:0}:{c:'MagicNotarget',sp:1,hit:.4,cut:.62,lg:0};return vrm.clips[c.c]?c:null;}/* [classes-l2] 29/11/2026 (dono): skills dos tanks e do Fighter com a animacao NATIVA do L2: Shield Stun = escudada, golpe = SpAtk01, magia com alvo = Magicshot, buff/aura = MagicNotarget (antes caiam no golpe generico e o corpo deitava no chao) */
-function getClipConfig(pose){var _cn=clipeSkillL2(pose);if(_cn)return _cn;if(L2LUTA[WPN]&&vrm&&vrm.isL2&&vrm.clips){var _gq=gripL2();if(_gq){var _nb2=_gq==='Bow'?'Atk01_':{sweep:'Atk01_',thrust:'Atk02_',spin:(vrm.clips['Atk03_'+_gq]?'Atk03_':'SpAtk01_')}[pose];/* [arco 05/12/2026] arco: o tiro nativo nos 3 golpes */if(_nb2&&vrm.clips[_nb2+_gq])return {c:_nb2+_gq,sp:1.6*velGolpeL2(),hit:.52,cut:.8,lg:0};}}/* [humanos 04/12] ataque padrao = golpes nativos da arma na mao */if(WPN==='sword'&&/^w_[sn][0-9]$/.test(pose)&&vrm&&vrm.wClips&&vrm.wClips[pose]&&vrm.clips&&vrm.clips[pose])return vrm.wClips[pose];if(WPN==='sword'&&vrm&&vrm.isL2&&vrm.clips){var _nb={sweep:'Atk01_2HS',thrust:'Atk02_2HS',spin:'Atk03_2HS'}[pose];if(_nb&&vrm.clips[_nb])return {c:_nb,sp:1.6,hit:.52,cut:.8,lg:0};}/* [basico-l2] ataque padrao do Guerreiro = golpes nativos do L2 (Atk01 > Atk02 > Atk03); hit = pico medido da ponta da espada *//* [guerreiro] clipe do Blender (so Humano M) */
+function getClipConfig(pose){var _cn=clipeSkillL2(pose);if(_cn)return _cn;if(usaGrip()&&vrm&&vrm.isL2&&vrm.clips){var _gq=gripL2();if(_gq){var _nb2=_gq==='Bow'?'Atk01_':{sweep:'Atk01_',thrust:'Atk02_',spin:(vrm.clips['Atk03_'+_gq]?'Atk03_':'SpAtk01_')}[pose];/* [arco 05/12/2026] arco: o tiro nativo nos 3 golpes */if(_nb2&&vrm.clips[_nb2+_gq])return {c:_nb2+_gq,sp:1.6*velGolpeL2(),hit:.52,cut:.8,lg:0};}}/* [humanos 04/12] ataque padrao = golpes nativos da arma na mao */if(WPN==='sword'&&/^w_[sn][0-9]$/.test(pose)&&vrm&&vrm.wClips&&vrm.wClips[pose]&&vrm.clips&&vrm.clips[pose])return vrm.wClips[pose];if(WPN==='sword'&&vrm&&vrm.isL2&&vrm.clips){var _nb={sweep:'Atk01_2HS',thrust:'Atk02_2HS',spin:'Atk03_2HS'}[pose];if(_nb&&vrm.clips[_nb])return {c:_nb,sp:1.6,hit:.52,cut:.8,lg:0};}/* [basico-l2] ataque padrao do Guerreiro = golpes nativos do L2 (Atk01 > Atk02 > Atk03); hit = pico medido da ponta da espada *//* [guerreiro] clipe do Blender (so Humano M) */
 
   /* >>> CLAUDE [guardiao] 2026-10-27 — clipes do Guardiao (Blender) */
   if(wpnEscudo()){var _gm=Guardiao.clipeConfig(pose,vrm);if(_gm)return _gm;}
@@ -2910,9 +2910,9 @@ function playerLoco(){
   } else if(S.walking){
 
     if(WPN === 'none' && vrm && vrm.isL2 && vrm.clips.run_hand) want = 'run_hand';
-    else if(wpnCaster() && vrm && vrm.isL2 && Guardiao.clipeMago(vrm,'run',maoMago())) want = Guardiao.clipeMago(vrm,'run',maoMago());/* [poses-mago] corrida nativa com a arma do mago */
+    else if(wpnCaster() && !comArco() && vrm && vrm.isL2 && Guardiao.clipeMago(vrm,'run',maoMago())) want = Guardiao.clipeMago(vrm,'run',maoMago());/* [poses-mago] corrida nativa com a arma do mago */
 
-    else if(L2LUTA[WPN] && vrm && gripL2() && vrm.clips['Run_'+gripL2()]) want = 'Run_'+gripL2();/* [humanos 04/12] corrida nativa da arma (duas espadas, lanca, 2 maos, arco) */
+    else if(usaGrip() && vrm && gripL2() && vrm.clips['Run_'+gripL2()]) want = 'Run_'+gripL2();/* [humanos 04/12] corrida nativa da arma (duas espadas, lanca, 2 maos, arco) */
     else if(L2ESC[WPN] && vrm && vrm.clips.Run_1HS) want = 'Run_1HS';/* [classes-l2] 29/11/2026 (dono): os 4 tanks nativos do L2 correm com a corrida NATIVA de espada e escudo (Run_1HS), sem passar pelo Guardiao */
 
 
@@ -3235,7 +3235,7 @@ function spawnProj(sk,dmg,o){
 
 /* [pvp-proj] projetil de outro jogador: so o desenho voando na velocidade real (o servidor decide o acerto); some quando o servidor avisa que acertou */
 function projRemoto(m){
-  var w=DATA.armas&&DATA.armas[m.ar],sk=w&&(m.i<0?(w.basico&&w.basico.proj?Object.assign({name:'Lamina de Luz'},w.basico):null):(w.skills&&w.skills[m.i]));if(!sk||!sk.proj)return;/* [clerigo] i<0 = ataque basico de projetil */
+  var w=DATA.armas&&DATA.armas[m.ar],sk=w&&(m.i<0?(!m.fl&&w.basico&&w.basico.proj?Object.assign({name:'Lamina de Luz'},w.basico):{name:'Flecha',range:15,proj:{speed:32,width:.7,flecha:true},css:'#f0e2b8'}):(w.skills&&w.skills[m.i]));if(!sk||!sk.proj)return;/* [clerigo] i<0 = ataque basico de projetil */
   var sk2=Object.assign({},sk,{range:m.r,proj:Object.assign({},sk.proj,{speed:m.v})});
   spawnProj(sk2,0,{x:m.x,z:m.z,face:Math.atan2(m.dx,m.dz),off:0,vis:true,pid:m.pid});
 }
@@ -4350,8 +4350,8 @@ function perform(id,q){
   S.anim=mkAnim(id,dmg,sk,perfect,null);
   if(WPN==='staff'&&window.MagoFX&&MagoFX.basico&&S.anim.clipMode&&(id==='sweep'||id==='thrust'||id==='spin')&&vrm&&vrm.mCast)magoBasicoIni(id);/* [mago] */
   if(WPN==='book'&&S.anim&&S.anim.clipMode&&(id==='sweep'||id==='thrust'||id==='spin'))clerigoBasicoIni(id);/* [clerigo] */
-  if(L2CLS[WPN]&&S.anim&&S.anim.clipMode&&(id==='sweep'||id==='thrust'||id==='spin')){elementalBasicoIni(id);conjIni();}/* [classes-l2] ataque padrao de projetil */
-  if(L2LUTA[WPN]&&gripL2()==='Bow'&&S.anim&&(id==='sweep'||id==='thrust'||id==='spin')){if(!arcoBasicoIni(id)){S.anim=null;return;}}/* [arco 05/12/2026] arco do L2: o basico e uma flecha */
+  if(L2CLS[WPN]&&!comArco()&&S.anim&&S.anim.clipMode&&(id==='sweep'||id==='thrust'||id==='spin')){elementalBasicoIni(id);conjIni();}/* [classes-l2] ataque padrao de projetil */
+  if(usaGrip()&&gripL2()==='Bow'&&S.anim&&(id==='sweep'||id==='thrust'||id==='spin')){if(!arcoBasicoIni(id)){S.anim=null;return;}}/* [arco 05/12/2026] arco do L2: o basico e uma flecha */
   /* >>> CLAUDE [guardiao] 2026-10-28 — efeitos de antes do golpe do ataque padrao (rastro, poeira) */ if(WPN==='shield')Guardiao.aoAtacar(S.anim); /* <<< CLAUDE [guardiao] */
 
   /* [hud-clean] aviso 'Combo interrompido' removido: poluia a tela */
@@ -4393,6 +4393,9 @@ function miraAtualiza(){
 /* <<< CLAUDE [mira] */
 /* >>> [19/12] copiado da cidade.html: arma/cargas/vida exigidas pela skill do L2 (a arena nao checava: skill de arco funcionava com espada) */
 var NOME_ARMA_L2={SWORD:'espada',BLUNT:'maça',DUAL:'duas espadas',BIGSWORD:'espada de 2 mãos',BIGBLUNT:'maça de 2 mãos',DAGGER:'adaga',POLE:'lança',BOW:'arco',FIST:'punhos',ETC:'arma'};
+/* [26/12/2026] pose e golpe pela arma na mao: o tank (espada e escudo) que pega arco, lanca, duais ou 2 maos tambem segue a arma, como no L2 */
+function comArco(){return gripL2()==='Bow';}
+function usaGrip(){return !!L2LUTA[WPN]||(!!L2ESC[WPN]&&/^(Bow|Pole|Dual|2HS)$/.test(gripL2()||''))||(!!L2CLS[WPN]&&comArco());}
 var _gripU=null,_gripR=null;function gripL2(){try{var u=INV&&INV.equip&&INV.equip.weapon;if(u!==_gripU){_gripU=u;var it=u&&findItem(u),bb=it&&baseOf(it.base),a=bb&&bb.l2&&bb.l2.arma||'';_gripR={DUAL:'Dual',POLE:'Pole',BIGSWORD:'2HS',BIGBLUNT:'2HS',BOW:'Bow',SWORD:'1HS',BLUNT:'1HS',DAGGER:'1HS'}[a]||null;/* [06/12] espada, maca e adaga de 1 mao = pose 1HS (antes caiam na pose de duas espadas) */}}catch(_){}return _gripR;}/* [humanos 04/12] o corpo segue a ARMA na mao, como no L2: duas espadas, lanca, 2 maos, arco (clipes nativos Wait/Run/Atk/SpAtk_<tipo>) */
 /* [sons-l2 05/12/2026] dono: 'mago batendo padrao da barulho de espada... quando o bicho morre da uns barulhos de bolha; tinha que ser nativo do L2'.
    somGolpe: som do golpe padrao pelo tipo da arma do L2 (campo l2.arma do item). morteMob: grito de morte do proprio mob (MonSound do cliente,
@@ -7630,7 +7633,7 @@ function initInv(){
   var _fwB = _fwIt && baseOf(_fwIt.base);
   var w = _fwB ? _fwB.weapon : (WPN === 'shield' ? 'shield' : 'none');
 
-  if(!/[?&]wpn=/.test(location.search))setWeapon(w);
+  if(!/[?&]wpn=/.test(location.search))setWeapon(wpnDoItem(w));/* [26/12/2026] classe do L2 manda: com o item cru ('sword') a entrada passava pelas skills antigas do Guerreiro e podia ficar nelas */
 
   applyStats();
 
@@ -8508,8 +8511,8 @@ var focus=new THREE.Vector3(0,1,6);
    corpo a corpo = MRANGE do 1o golpe + 0,6 do corpo (hitMobs); cajado antigo = ponto mirado + raio. A mira so acende com o alvo dentro disto (antes acendia a qualquer distancia). */
 function alcanceBasico(r,chefe){/* chefe antigo: projetil pega a 1,1 m dele e o corpo a corpo conta ate o centro */
   var b=DATA.armas&&DATA.armas[WPN]&&DATA.armas[WPN].basico;
-  if((L2CLS[WPN]||WPN==='book')&&b&&b.proj)return b.range+(chefe?1.1:r);
-  if(L2LUTA[WPN]&&gripL2()==='Bow')return 15+(chefe?1.1:r);
+  if(((L2CLS[WPN]&&!comArco())||WPN==='book')&&b&&b.proj)return b.range+(chefe?1.1:r);
+  if(usaGrip()&&gripL2()==='Bow')return 15+(chefe?1.1:r);
   if(WPN==='staff')return ((b&&b.alcance)||10)+1.4+r*.6;
   return MRANGE.sweep[0]+(chefe?0:r*.6);
 }
@@ -8530,7 +8533,7 @@ function getBasicCombo(){
 
 /* [mobile 25/12/2026] botao ATACAR do celular = o mesmo ataque padrao do botao esquerdo do mouse (antes mandava as teclas 3/4/6, que viraram atalhos de skill). Segurar repete. */
 /* [ritmo-l2 26/12/2026] dono: ritmo do L2 no ataque padrao. Intervalo entre golpes = 500 / vel. de ataque (aCis: 500000 ms), com Haste e arma; conta do inicio de um golpe ao inicio do outro. Mago fica com o tempo da conjuracao */
-function golpeRitmo(){var I=(!wpnCaster()&&S.nat)?500/Math.max(50,conjNatS().spd):0,an=S.anim;S.proxB=I?performance.now()/1000+I:0;WINDOW=Math.max(1.6,I+.7);
+function golpeRitmo(){var I=((!wpnCaster()||comArco())&&S.nat)?500/Math.max(50,conjNatS().spd):0,an=S.anim;S.proxB=I?performance.now()/1000+I:0;WINDOW=Math.max(1.6,I+.7);
   if(I&&an&&an.clipMode&&an.total>I*.95){var f=an.total/(I*.95);an.total/=f;an.hitT/=f;an.sp=(an.sp||1)*f;if(an.act&&an.act.setEffectiveTimeScale)an.act.setEffectiveTimeScale(an.sp);}/* muito rapido: a animacao acelera junto e cabe no intervalo */
 }
 function basicoSeq(){var now=performance.now()/1000,d=(now-S.lastT>WINDOW||S.node===root)?0:S.node.depth,q=getBasicCombo();return q[d%q.length];}

@@ -536,6 +536,11 @@ export const Net = (function(){
       }
       if(window.PainelAdmin && PainelAdmin.atualizarListaAlvos) PainelAdmin.atualizarListaAlvos();
     }
+    else if(m.t === 'admin_classe'){      /* [26/12/2026] F10 > Preparar jogador: entra de novo ja com o corpo, as skills e a barra da classe nova */
+      try { localStorage.setItem('isblade.weapon', m.classe); localStorage.setItem('isblade.char_type', m.raca); } catch(e){}
+      try { ctx.sysMsg('Agora você é ' + m.nome + ' Nv ' + m.lv + '. Entrando de novo...'); } catch(e){}
+      setTimeout(function(){ location.reload(); }, 1500);
+    }
     else if(m.t === 'admin_sexo'){
       if(m.id === N.id || m.eu){
         localStorage.setItem('isblade.char_type', m.raca);

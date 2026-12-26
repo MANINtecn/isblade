@@ -36,12 +36,21 @@ const ARQ_REM = path.join(process.env.DATA_DIR || path.join(__dirname, 'dados'),
 function removidos(){ try { const a = JSON.parse(fs.readFileSync(ARQ_REM, 'utf8')); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
 function salvaRemovidos(a){ try { fs.mkdirSync(path.dirname(ARQ_REM), { recursive: true }); fs.writeFileSync(ARQ_REM, JSON.stringify(a, null, 1)); return ''; } catch(e){ console.error('mobs_mundo: nao salvou removidos', e.message); return e.message; } }
 const mesmoSpot = (q, r) => q.tipo === r.tipo && Math.abs(q.x - r.x) < .3 && Math.abs(q.z - r.z) < .3;
-function semRemovidos(lista){
+/* [spots 26/12/2026] dono: "duplicar ou triplicar os mobs, ter mais mobs juntos; com bastante gente o pessoal nao pode ficar esperando nascer". No L2 os mobs de Dion ficam quase um a um:
+   aqui cada ponto real vira um grupo do MESMO mob (x3; x2 onde ja ha muitos mobs por perto, para o celular aguentar; no canto dos iniciantes nasce um 2o grupo ao lado, senao o cla inteiro cai em cima do novato). Mesmo lugar, nivel, vida, drop e respawn; chefe nao muda. */
+const GRUPO = 3, GRUPO_RAIO = 10, CHEIO = 20;      /* CHEIO = mobs originais em 80 m a partir de que o grupo e x2 */
+function adensa(base){
+  const ini = new Set((SP.dion_inicio && SP.dion_inicio.spots) || []), perto = s => base.reduce((a, o) => a + (!o.chefe && Math.hypot(o.x - s.x, o.z - s.z) < 80 ? (o.n | 0 || 1) : 0), 0), k = new Map(base.map(s => [s, s.chefe || ini.has(s) ? 1 : perto(s) >= CHEIO ? 2 : GRUPO])), G = grade('dion'), irmaos = [];
+  for(const s of ini) if(!s.chefe && G){ let m = null, md = 14; for(const R of [22, 26, 30]) for(let a = 0; a < 6.28; a += .52){ const x = Math.round((s.x + Math.cos(a) * R) * 10) / 10, z = Math.round((s.z + Math.sin(a) * R) * 10) / 10, h = G.chao(x, z, s.h + 1); if(h === null || Math.abs(h - s.h) > 2.5) continue; if([0, 1, 2, 3].some(q => G.chao(x + [5, -5, 0, 0][q], z + [0, 0, 5, -5][q], h + 1) === null)) continue; const d = base.concat(irmaos).reduce((k, o) => Math.min(k, Math.hypot(o.x - x, o.z - z)), 99); if(d > md){ md = d; m = { x, z, h: Math.round(h * 100) / 100 }; } } if(m) irmaos.push(Object.assign({}, s, m)); }
+  const mult = L => L.map(s => { const f = k.get(base.find(b => b.tipo === s.tipo && b.x === s.x && b.z === s.z)) || 1; return f < 2 ? s : Object.assign({}, s, { n: (s.n | 0 || 1) * f, raio: Math.max(s.raio || 0, GRUPO_RAIO) }); });
+  return semRemovidos(mult(semRemovidos(base, r => !r.grupo)).concat(irmaos), r => !!r.grupo);      /* /delmob antigo apagava o ponto inteiro (1 mob); o novo tira 1 mob do grupo */
+}
+function semRemovidos(lista, vale){
   const out = lista.map(s => Object.assign({}, s));
-  for(const r of removidos()){ const s = out.find(q => (q.n | 0 || 1) > 0 && mesmoSpot(q, r)); if(s) s.n = (s.n | 0 || 1) - 1; }
+  for(const r of removidos()){ if(vale && !vale(r)) continue; const s = out.find(q => (q.n | 0 || 1) > 0 && mesmoSpot(q, r)); if(s) s.n = (s.n | 0 || 1) - 1; }
   return out.filter(s => s.n === undefined || s.n > 0);
 }
-function carrega(){ try { HAB = J('data/skills_mobs.json'); } catch(e){ console.warn('sem skills_mobs.json:', e.message); } try { SP = J('data/spots.json'); DG = J('data/dungeon.json'); SP.dion = { dif: 'dion', respawn: 30, ativa: 80, solta: 110, spots: semRemovidos(((SP.dion_l2 && SP.dion_l2.spots) || []).concat((SP.dion_inicio && SP.dion_inicio.spots) || [])).concat(spotsDion().map(q => Object.assign({}, q, { adm: 1 }))) };      /* [dion-l2 28/11/2026] spawns REAIS do L2 (data/spots.json dion_l2) + canto dos iniciantes (dion_inicio) + os do GM (F10); respawn ~ L2 (24-30 s) */ } catch(e){ console.error('mobs_mundo: dados', e.message); } }
+function carrega(){ try { HAB = J('data/skills_mobs.json'); } catch(e){ console.warn('sem skills_mobs.json:', e.message); } try { SP = J('data/spots.json'); DG = J('data/dungeon.json'); SP.dion = { dif: 'dion', respawn: 30, ativa: 80, solta: 110, spots: adensa(((SP.dion_l2 && SP.dion_l2.spots) || []).concat((SP.dion_inicio && SP.dion_inicio.spots) || [])).concat(spotsDion().map(q => Object.assign({}, q, { adm: 1 }))) };      /* [dion-l2 28/11/2026] spawns REAIS do L2 (data/spots.json dion_l2) + canto dos iniciantes (dion_inicio) + os do GM (F10); respawn ~ L2 (24-30 s) */ } catch(e){ console.error('mobs_mundo: dados', e.message); } }
 carrega();
 
 /* [campo] 09/11/2026: Campo de Talking Island (mundo aberto): relevo e spots vem do mapa-mundi (prototipo/assets/mundo/mundo_grade.*, tools/blender_mundo/exporta_mundo.py).
@@ -139,7 +148,7 @@ class Mundo {
     sp.v.splice(sp.v.findIndex(vg => vg.m === m), 1); this.mobs.delete(m.id); if(!sp.v.length) this.L.splice(this.L.indexOf(sp), 1);
     let erro = '';
     if(sp.s.adm){ const a = spotsDion(), i = a.findIndex(q => mesmoSpot(q, reg)); if(i >= 0){ if((a[i].n | 0) > 1) a[i].n--; else a.splice(i, 1); const r = salvaSpotsDion(a); erro = r.erro || ''; } }
-    else { const a = removidos(); a.push(Object.assign({ quando: new Date().toISOString() }, reg)); erro = salvaRemovidos(a); }
+    else { const a = removidos(); a.push(Object.assign({ quando: new Date().toISOString(), grupo: 1 }, reg)); erro = salvaRemovidos(a); }
     (this.apagados = this.apagados || []).push({ sp, reg, adm: !!sp.s.adm });
     return { ok: 1, nome: m.T.name, tipo: reg.tipo, x: reg.x, z: reg.z, resta: sp.v.length, gm: !!sp.s.adm, erro };
   }
@@ -161,8 +170,9 @@ class Mundo {
   /* ponto livre no chao do spot */
   ponto(s){ for(let k = 0; k < 30; k++){ const a = Math.random() * 6.283, d = Math.sqrt(Math.random()) * s.raio, x = s.x + Math.cos(a) * d, z = s.z + Math.sin(a) * d, h = this.G.chao(x, z, s.h); if(h !== null && Math.abs(h - s.h) < 1.5) return [x, z, h]; } return null; }
   nasce(sp, vg, jog){
-    const s = sp.s, T = tipoMob(s.tipo); if(!T) return; const p = this.ponto(s); if(!p) return;
-    for(const P of jog) if(Math.hypot(P.x - p[0], P.z - p[1]) < (s.adm ? 2.5 : 9)) return;           /* nao nasce colado em ninguem (spots do GM: so 2,5 m, para voltarem a nascer perto de quem acabou de entrar) */
+    const s = sp.s, T = tipoMob(s.tipo); if(!T) return; let p = null, md = -1;
+    for(let i = 0; i < 8 && md < 9; i++){ const q = this.ponto(s); if(!q) break; const d = jog.reduce((a, P) => Math.min(a, Math.hypot(P.x - q[0], P.z - q[1])), 99); if(d > md){ md = d; p = q; } }      /* [spots 26/12] com gente parada no meio do spot o mob nao voltava: tenta 8 pontos e fica no mais longe */
+    if(!p || md < (s.adm ? 2.5 : 4)) return;           /* nao nasce colado em ninguem (spots do GM: so 2,5 m, para voltarem a nascer perto de quem acabou de entrar) */
     const m = { id: this.novoId ? this.novoId() : this.prox++, dif: s.dif || this.difMapa, tipo: s.tipo, T, x: p[0], z: p[1], y: p[2], hx: p[0], hz: p[1], hy: p[2], f: Math.random() * 6.283, hp: hpNativo(T, s.tipo), max: hpNativo(T, s.tipo),
       agr: !!(s.chefe || T.agressivo || Math.random() < (s.agr || 0)), engaj: false, volta: false, vt: 0, st: 0, stT: 0, alvo: 0, dano: new Map(), foco: null, morto: false, mT: 0, chefe: !!s.chefe };
     this.mobs.set(m.id, m); vg.m = m;

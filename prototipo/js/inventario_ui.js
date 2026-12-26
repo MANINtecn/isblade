@@ -43,7 +43,7 @@
     var id = typeof b === 'string' ? b : (b && (b.id || b.base));
     var t = typeof b === 'string' ? b : tipoDe(b);
     var tam = o.tam || 32;
-    var iconKey = id || t || 'sword_long';
+    var iconKey = (b && b.ico) || id || t || 'sword_long';      /* [26/12/2026] ico = icone nativo do L2 (assets/icones/n), ligado por tools/exportar_icones_itens.py */
     var slot = (b && b.slot) || o.slot;
     if(!slot && typeof b === 'string'){
       if(b.indexOf('pant') >= 0 || b.indexOf('leg') >= 0 || b.indexOf('gaiter') >= 0) slot = 'legs';
@@ -205,7 +205,7 @@
         pergaminho_volta: { name: 'Pergaminho de Retorno', ico: 'pergaminho_volta', id: 'pergaminho_volta' }
       };
       var ldC = (E.lojaDados && E.lojaDados.consumiveis) || {}, ssAuto = E.ssAuto || [];      /* [soulshot 05/12/2026] todos os tiros (grau, Blessed) vem da loja.json */
-      Object.keys(ldC).forEach(function(k){ if(ldC[k].ss || ldC[k].siege || ldC[k].bau) consumDefs[k] = { name: ldC[k].nome, ico: k, id: k, ss: ldC[k].ss ? 1 : 0 }; });      /* [siege] a Insignia do Trono tambem aparece na mochila */
+      Object.keys(ldC).forEach(function(k){ if(ldC[k].ss || ldC[k].siege || ldC[k].bau || ldC[k].flecha) consumDefs[k] = { name: ldC[k].nome, ico: k, id: k, ss: ldC[k].ss ? 1 : 0, fl: ldC[k].flecha ? 1 : 0 }; });      /* [siege] a Insignia do Trono tambem aparece na mochila */
       for(var cKey in consumDefs){
         var qtd = consums[cKey];
         if(qtd !== undefined && qtd > 0){
@@ -235,7 +235,7 @@
           if(it.isConsum){
             var ssOn = ssAuto.indexOf(it.base) >= 0;
             h.push(
-              '<div class="l2-item-slot' + (sel === it.uid ? ' sel' : '') + '" draggable="true" data-u="' + esc(it.uid) + '" data-bag="1" title="' + esc(it.name) + ' (x' + it.qtd + ') - ' + (consumDefs[it.base] && consumDefs[it.base].ss ? 'Clique direito liga/desliga o uso automático' + (ssOn ? ' (LIGADO)' : '') : 'Clique direito para usar') + '" style="left:' + sx + 'px;top:' + sy + 'px;' + (TOQ ? 'touch-action:none;' : '') + (ssOn ? 'box-shadow:0 0 0 2px #ffe066,0 0 8px rgba(255,224,102,.85);' : '') + '">' +
+              '<div class="l2-item-slot' + (sel === it.uid ? ' sel' : '') + '" draggable="true" data-u="' + esc(it.uid) + '" data-bag="1" title="' + esc(it.name) + ' (x' + it.qtd + ') - ' + (consumDefs[it.base] && consumDefs[it.base].ss ? 'Clique direito liga/desliga o uso automático' + (ssOn ? ' (LIGADO)' : '') : consumDefs[it.base] && consumDefs[it.base].fl ? 'Munição do arco do mesmo grau (gasta sozinha)' : 'Clique direito para usar') + '" style="left:' + sx + 'px;top:' + sy + 'px;' + (TOQ ? 'touch-action:none;' : '') + (ssOn ? 'box-shadow:0 0 0 2px #ffe066,0 0 8px rgba(255,224,102,.85);' : '') + '">' +
                 '<img src="assets/icones/' + it.ico + '.png" width="32" height="32" alt="" style="display:block;width:32px;height:32px;pointer-events:none;" onerror="this.onerror=null;this.src=\'assets/icones/pocao_vida.png\';"/>' +
                 '<span class="en" style="color:#ffd166;font-size:8px;">' + (it.qtd > 999 ? (it.qtd / 1000).toFixed(0) + 'k' : it.qtd) + '</span>' +
               '</div>'
@@ -271,7 +271,7 @@
             '<div class="l2-inv-tooltip">',
             '  <b style="color:#ffd166">' + esc(cDef.name) + '</b>',
             '  <small>Consumível · Quantidade: ' + qtdC + '</small>',
-            '  <small style="color:#8fa4c2;margin-top:4px;display:block;">' + (cDef.ss ? (TOQ ? 'Uso automático (' : 'Clique direito liga/desliga o uso automático (') + (ssAuto.indexOf(cKey) >= 0 ? 'LIGADO' : 'desligado') + '). Só vale no grau da sua arma.' : TOQ ? '' : 'Dica: Clique com o botão direito para usar imediatamente.') + '</small>',
+            '  <small style="color:#8fa4c2;margin-top:4px;display:block;">' + (cDef.ss ? (TOQ ? 'Uso automático (' : 'Clique direito liga/desliga o uso automático (') + (ssAuto.indexOf(cKey) >= 0 ? 'LIGADO' : 'desligado') + '). Só vale no grau da sua arma.' : cDef.fl ? 'Munição do arco do mesmo grau: gasta 1 por tiro.' : TOQ ? '' : 'Dica: Clique com o botão direito para usar imediatamente.') + '</small>',
             '  <div class="l2-inv-tooltip-bts">',
             '    <button type="button" class="l2-inv-btn" data-a="usar" data-v="' + esc(cDef.id) + '">' + (cDef.ss ? (ssAuto.indexOf(cKey) >= 0 ? 'DESLIGAR' : 'LIGAR') : 'USAR') + '</button>',
             (TOQ ? '    <button type="button" class="l2-inv-btn" data-a="atalho" data-v="' + esc(sel) + '">ATALHO</button>' : ''),
@@ -422,7 +422,7 @@
           id: iconKey,
           base: it.base,
           name: op.nome(it),
-          ico: 'assets/icones/' + iconKey + '.png',
+          ico: 'assets/icones/' + ((b && b.ico) || iconKey) + '.png',
           slot: slot || (b && b.slot) || '',
           isEquipped: isEquipped
         });
