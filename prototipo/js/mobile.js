@@ -157,12 +157,7 @@
       var b = botao('s' + i, 'sk', '<span class="ic"></span><span class="k"></span><span class="cd"></span><span class="ct"></span>', function(){
         var n = i + pag * 6, H = window.L2Hud;
         if(window._selectedSkillToPlace && H){
-          H.slots[n] = Object.assign({}, window._selectedSkillToPlace);
-          H.saveSlots(); H.sync(); espelha();
-          window._selectedSkillToPlace = null; document.body.classList.remove('mb-equipa');
-          document.querySelectorAll('.l2-sk-row.selected').forEach(function(el){ el.classList.remove('selected'); });
-          try { if(window.banner) window.banner('ATALHO PRONTO', 'Atalho ' + (n + 1), '#ffd166'); } catch(_) {}
-          return;
+          guarda(n); return;
         }
         if(H && typeof H.triggerSlot === 'function') H.triggerSlot(n);
         else if(window.MuHudRef) window.MuHudRef.triggerSlot(n);
@@ -171,6 +166,18 @@
       mb.appendChild(b); sk.push(b);
     })(i); }
     document.body.appendChild(mb); posiciona();
+    function guarda(n){
+      var H = window.L2Hud; if(!H || !window._selectedSkillToPlace) return;
+      H.slots[n] = Object.assign({}, window._selectedSkillToPlace);
+      H.saveSlots(); H.sync(); espelha();
+      window._selectedSkillToPlace = null; document.body.classList.remove('mb-equipa');
+      document.querySelectorAll('.l2-sk-row.selected').forEach(function(el){ el.classList.remove('selected'); });
+      try { if(window.banner) window.banner('ATALHO PRONTO', 'Atalho ' + (n + 1), '#ffd166'); } catch(_) {}
+    }
+    window.__mbSolta = function(x, y){      /* [arrasta-toque 26/12/2026] item da mochila solto com o dedo em cima de um botao de atalho (js/inventario_ui.js) */
+      for(var i = 0; i < 6; i++){ var r = sk[i].getBoundingClientRect(), dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2); if(dx * dx + dy * dy <= Math.pow(r.width / 2 + 5, 2)){ guarda(i + pag * 6); return true; } }
+      return false;
+    };
     setInterval(function(){                                       /* espelha icone e recarga da barra; troca ATACAR por ENTRAR/ABRIR perto de portal, bau ou porta */
       var pr = document.getElementById('portal-prompt'), ver = !editando && !!(pr && getComputedStyle(pr).display !== 'none' && pr.textContent.trim());
       modoUsar = ver; atk.classList.toggle('usar', ver); var tx = ver ? rotulo(pr.textContent) : 'ATACAR'; if(atk.textContent !== tx) atk.textContent = tx;

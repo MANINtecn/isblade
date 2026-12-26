@@ -527,11 +527,24 @@ export const L2Hud = {
     });
   },
 
+  /* [item-acabou 26/12/2026] dono: pocao, pergaminho ou tiro que acaba SOME do atalho (como no L2: o item destruido leva o atalho junto). Vale no PC e no celular, que espelha a barra.
+     So limpa depois que o servidor mandou o inventario. */
+  tiraAcabados: function() {
+    var I = typeof window.__invDados === 'function' ? window.__invDados() : null, L = window.Loja && window.Loja.dados && window.Loja.dados(), mudou = false;
+    if (!I || !I.srv || !L || !L.consumiveis) return;
+    for (var i = 0; i < 12; i++) {
+      var d = this.slots[i], id = d && d.type === 'item' && !d.uid && (d.consumKey || d.id);
+      if (id && L.consumiveis[id] && !((I.consum[id] | 0) > 0)) { this.slots[i] = null; mudou = true; }
+    }
+    if (mudou) { this.saveSlots(); this.sync(); }
+  },
+
   hookUpdates: function() {
     var self = this;
     setInterval(function() {
       var S = window.S;
       if (!S) return;
+      self.tiraAcabados();
       self.marcaTiros();
 
       // 1. Atualiza StatusWnd (CP, HP, MP, EXP, Nível, Nome)

@@ -775,7 +775,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
   <script src="js/pwa.js" defer></script>
   <!-- <<< CLAUDE [pwa] -->
 <script src="js/conta.js?v=5"></script><script>Conta.fluxo();</script>
-<script src="js/mobile.js?v=50"></script>
+<script src="js/mobile.js?v=51"></script>
 <script src="js/qualidade.js?v=5"></script>
 <script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=7"></script><script src="js/dano_tela.js?v=11"></script><script src="js/ss_l2.js?v=3"></script>
 <script src="js/aura_chefe.js?v=2"></script>
@@ -802,7 +802,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/arma_grau.js?v=53"></script><script src="js/armadura_l2.js?v=2"></script>
 <script src="js/expedicao.js?v=7"></script>
 <script src="js/modo_camera.js?v=1"></script>
-<script src="js/inventario_ui.js?v=45"></script>
+<script src="js/inventario_ui.js?v=46"></script>
 <script src="js/skills_ui.js?v=42"></script>
 <script src="js/moradores.js?v=2"></script>
 <script src="js/cor_viva.js?v=1"></script>
@@ -1316,7 +1316,7 @@ function ckSet(k,v){try{localStorage.setItem(ck(k),v);}catch(_){}}
 
 /* <<< CLAUDE [guardiao] */
 
-import { MuHud } from './js/mu_hud.js?v=64';
+import { MuHud } from './js/mu_hud.js?v=65';
 
 
 
@@ -11508,7 +11508,7 @@ var VOLTA=null;try{VOLTA=JSON.parse(sessionStorage.getItem('isblade.volta')||'nu
 function guardaVolta(){try{sessionStorage.removeItem('isblade.volta');if(!window.__DION_PRONTO||S.pdead||S.dead||!(S.php>0)||!S.nat||(VOLTA&&!VOLTA.ok)||(window.DG&&DG.on))return;
   sessionStorage.setItem('isblade.volta',JSON.stringify({t:Date.now(),id:localStorage.getItem('isblade_active_character_id'),face:S.face,yaw:cam.yaw,pitch:cam.pitch,dist:cam.dist,hp:S.php,pmax:S.pmax,st:S.st,w:WPN,cd:S.cd.slice(),cdT:(S.cdT||[]).slice()}));}catch(_){}}
 window.addEventListener('pagehide',guardaVolta);
-function voltaCamera(){if(!VOLTA)return;S.face=VOLTA.face;cam.yaw=VOLTA.yaw;cam.pitch=VOLTA.pitch;}
+function voltaCamera(){if(!VOLTA)return;S.face=VOLTA.face;cam.yaw=VOLTA.yaw;cam.pitch=VOLTA.pitch;if(isFinite(VOLTA.dist)&&NAV.mode==='dn')NAV.tpDist=cam.dist=VOLTA.dist;}
 if(VOLTA)(function(){var t0=performance.now(),iv=setInterval(function(){
   if(performance.now()-t0>12e4){clearInterval(iv);VOLTA.ok=1;return;}
   if(!window.__DION_PRONTO||!window.Net||!Net.on||!S.nat)return;clearInterval(iv);
@@ -13351,7 +13351,7 @@ function statTxt(stats){return Object.keys(stats).map(function(k){var s=ITM.stat
 
 function saveInv(){if(INV_SRV)return;try{ckSet('isblade.inv',JSON.stringify(INV));}catch(_){}}
 /* [inventario-servidor] online, o inventario e a adena vem do servidor (servidor/inventario.js): aqui so se pede e se mostra */
-var INV_SRV=false,ADENA=0,CONSUM={},SS_AUTO=[];window.__ssAuto=function(){return SS_AUTO;};/* [soulshot 05/12/2026] tiros ligados (o servidor manda em inv.auto) */window.__invDados=function(){return {itm:ITM,inv:INV,consum:CONSUM};};/* [fase5] peso do L2 na janela de status (js/status.js) */
+var INV_SRV=false,ADENA=0,CONSUM={},SS_AUTO=[];window.__ssAuto=function(){return SS_AUTO;};/* [soulshot 05/12/2026] tiros ligados (o servidor manda em inv.auto) */window.__invDados=function(){return {itm:ITM,inv:INV,consum:CONSUM,srv:INV_SRV};};/* [fase5] peso do L2 na janela de status (js/status.js) */
 function invDoServidor(m){
   if(!m||!m.inv||!Array.isArray(m.inv.items))return;
   INV={items:m.inv.items,equip:m.inv.equip||{}};window.INV=INV;ADENA=m.inv.adena|0;CONSUM=m.inv.consum||{};SS_AUTO=Array.isArray(m.inv.auto)?m.inv.auto:[];INV_SRV=true;
@@ -13414,7 +13414,7 @@ function cargasHud(){var el=document.getElementById('cargasL2');var tem=SK.some(
   el.innerHTML=h;el.style.display='flex';}
 function cargasRecebidas(m){S.cargas=m.n|0;if(m.max)S.cargasMax=m.max;cargasHud();}
 function skFalhaRecebida(m){if(SK[m.i|0])S.cd[m.i|0]=0;floatText(m.m==='pet'?'Nenhum servitor invocado':m.m==='longe'?'Servitor longe demais':m.m==='semalvo'?'Nenhum servitor inimigo na mira':m.m==='flecha'?'Sem flechas':m.m==='escudo'?'Precisa de escudo':m.m==='hpcusto'?'Vida insuficiente':m.m==='mudo'?'Skills físicas bloqueadas':m.m==='corpo'?'Nenhum corpo por perto':m.m==='grupo'?'Mire um membro do grupo':m.m==='alvo'?'Nenhum alvo na mira':m.m==='arma'?'Arma errada para essa skill':m.m==='buffforte'?'Já há um buff mais forte desse tipo':m.m==='hp'?('Só com a vida até '+(m.hp||0)+'%'):(m.m==='cheia'?'Cargas no máximo':'Cargas insuficientes'),'#ffb27a',16,'p');}
-function ssRecebido(m){if(!m||!m.id)return;var tinha=CONSUM[m.id]|0;if(m.n>0)CONSUM[m.id]=m.n;else delete CONSUM[m.id];if(m.fim){SS_AUTO=SS_AUTO.filter(function(k){return k!==m.id;});try{Chat.sistema((window.Loja?Loja.nome(m.id):m.id)+(m.n>0?': nao tem o bastante para a sua arma; uso automatico desligado.':' acabou; uso automatico desligado.'));}catch(_){}}try{Loja.atualiza();}catch(_){}}
+function ssRecebido(m){if(!m||!m.id)return;var tinha=CONSUM[m.id]|0;if(m.n>0)CONSUM[m.id]=m.n;else delete CONSUM[m.id];if(m.fim){SS_AUTO=SS_AUTO.filter(function(k){return k!==m.id;});try{Chat.sistema((window.Loja?Loja.nome(m.id):m.id)+(m.n>0?': nao tem o bastante para a sua arma; uso automatico desligado.':' acabou; uso automatico desligado.'));}catch(_){}}try{Loja.atualiza();if(!(m.n>0))renderInv();/* [item-acabou] some tambem da mochila aberta */}catch(_){}}
 function curaDoServidor(hp,m){if(typeof hp==='number'){S.php=hp;renderHud();if(m&&m.de&&(m.q|0)>0)floatText('+'+(m.q|0),'#7dff9a',22,'p');}}/* [clerigo] cura de outro jogador mostra o valor */
 function dropRecebido(m){if(m&&(m.adena>0||(m.itens&&m.itens.length)))try{Expedicao.ev('drop');}catch(_){}/* [pagina-unica] */
   var R=ITM.rarities;
@@ -15673,13 +15673,19 @@ gc.addEventListener('pointercancel',pointerEnd);
 gc.addEventListener('wheel',function(e){e.preventDefault();if(NAV.mode==='dn'&&!MOUSE.touch){NAV.tpDist=clamp(NAV.tpDist+e.deltaY*.01,3.5,14);cam.dist=NAV.tpDist;}else cam.dist=clamp(cam.dist+e.deltaY*.02,8,30);},{passive:false});
 /* >>> CLAUDE [zoom-toque] celular: camera mais afastada por padrao (campo de visao maior) e pinca com 2 dedos no lado direito para aproximar/afastar */
 (function(){
-  var lim=[6,24];
-  if(window.QUAL&&QUAL.touch){setTouch(true);NAV.tpDist=10;cam.dist=10;}
+  /* [26/12/2026] (dono) a pinca vale na tela toda: antes os 2 dedos tinham de estar no lado direito, embaixo dos botoes, e um dedo de cada lado virava andar + girar.
+     Quem ja anda (dedo na esquerda ha mais de 0,35 s, ou em cima do analogico) continua andando e girando; a distancia escolhida fica guardada no aparelho. */
+  var lim=[6,24],CH='isblade.zoomToque';
+  function lido(p){try{var v=parseFloat(localStorage.getItem(CH));return isFinite(v)?clamp(v,lim[0],lim[1]):p;}catch(_){return p;}}
+  if(window.QUAL&&QUAL.touch){setTouch(true);NAV.tpDist=lido(10);cam.dist=NAV.tpDist;}
   var P={},d0=0;
   function dd(){var k=Object.keys(P);if(k.length<2)return 0;var a=P[k[0]],b=P[k[1]];return Math.hypot(a[0]-b[0],a[1]-b[1]);}
-  gc.addEventListener('pointerdown',function(e){if(e.pointerType!=='touch'||e.clientX<innerWidth*.4)return;P[e.pointerId]=[e.clientX,e.clientY];if(Object.keys(P).length===2){d0=dd();clickDrag=null;}});
-  gc.addEventListener('pointermove',function(e){if(!P[e.pointerId])return;P[e.pointerId]=[e.clientX,e.clientY];if(Object.keys(P).length<2||!d0)return;var d=dd();if(d<10)return;var f=d0/d;d0=d;NAV.tpDist=clamp(NAV.tpDist*f,lim[0],lim[1]);cam.dist=NAV.tpDist;});
-  ['pointerup','pointercancel'].forEach(function(n){gc.addEventListener(n,function(e){delete P[e.pointerId];d0=Object.keys(P).length===2?dd():0;});});
+  gc.addEventListener('pointerdown',function(e){if(e.pointerType!=='touch')return;var esq=e.clientX<innerWidth*.4,ag=performance.now();
+    for(var k in P)if(P[k][2]&&ag-P[k][3]>350)delete P[k];/* esse dedo esta andando */
+    if(esq&&(Math.hypot(e.clientX-84,e.clientY-(innerHeight-76))<80||Object.keys(P).some(function(k){return ag-P[k][3]>350;})))return;
+    P[e.pointerId]=[e.clientX,e.clientY,esq,ag];if(Object.keys(P).length===2){d0=dd();clickDrag=null;joy=null;}});
+  gc.addEventListener('pointermove',function(e){if(!P[e.pointerId])return;P[e.pointerId][0]=e.clientX;P[e.pointerId][1]=e.clientY;if(Object.keys(P).length<2||!d0)return;var d=dd();if(d<10)return;var f=d0/d;d0=d;NAV.tpDist=clamp(NAV.tpDist*f,lim[0],lim[1]);cam.dist=NAV.tpDist;});
+  ['pointerup','pointercancel'].forEach(function(n){gc.addEventListener(n,function(e){if(d0&&P[e.pointerId])try{localStorage.setItem(CH,NAV.tpDist.toFixed(1));}catch(_){}delete P[e.pointerId];d0=Object.keys(P).length===2?dd():0;});});
 })();
 /* <<< CLAUDE [zoom-toque] */
 
