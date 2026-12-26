@@ -148,7 +148,10 @@
       "desc": "Concentra forca para um golpe feroz. Usada com espada ou arma de impacto. Over-hit possivel. Aqui: golpe a frente.",
       "fxl2": {
         "ca": [
-          "at_power_strike_cs"
+          "s_u002_a"
+        ],
+        "ta": [
+          "p_u004_a"
         ]
       }
     },
@@ -209,8 +212,10 @@
       "desc": "Um ataque potencialmente mortal. Exige adaga. Aqui: golpe a frente.",
       "fxl2": {
         "ca": [
-          "at_mortal_blow_ca",
-          "at_mortal_blow_cs"
+          "s_u001_a"
+        ],
+        "ta": [
+          "s_u001_b"
         ]
       }
     },
@@ -276,7 +281,15 @@
       "fx": "golpe",
       "cores": "aura",
       "som": "au_golpe",
-      "desc": "Uma rajada mortal disparada com arco. Over-hit possivel. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Uma rajada mortal disparada com arco. Over-hit possivel. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "s_u003_a"
+        ],
+        "ta": [
+          "s_u003_b"
+        ]
+      }
     },
     {
       "name": "War Cry",
@@ -506,7 +519,15 @@
       "fx": "golpe",
       "cores": "aura",
       "som": "au_golpe",
-      "desc": "Wild Sweep"
+      "desc": "Wild Sweep",
+      "fxl2": {
+        "ca": [
+          "s_u002_a"
+        ],
+        "ta": [
+          "p_u004_a"
+        ]
+      }
     },
     {
       "name": "Power Smash",
@@ -577,7 +598,16 @@
       "fx": "golpe",
       "cores": "aura",
       "som": "au_golpe",
-      "desc": "Power Smash"
+      "desc": "Power Smash",
+      "fxl2": {
+        "ca": [
+          "s_u010_b",
+          "s_u010_a"
+        ],
+        "ta": [
+          "p_u004_a"
+        ]
+      }
     },
     {
       "name": "Battle Roar",
@@ -948,7 +978,16 @@
       "fx": "golpe",
       "cores": "aura",
       "som": "au_golpe",
-      "desc": "Whirlwind"
+      "desc": "Whirlwind",
+      "fxl2": {
+        "ca": [
+          "s_u010_b",
+          "s_u010_a"
+        ],
+        "ta": [
+          "p_u004_a"
+        ]
+      }
     },
     {
       "name": "Thunder Storm",
@@ -2927,6 +2966,834 @@
           "s_u807_ta"
         ]
       }
+    },
+    {
+      "name": "Accuracy",
+      "pose": "e_s6",
+      "cd": 0.5,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#ffe08a",
+      "iconPng": "skill256",
+      "l2": {
+        "id": 256,
+        "tipo": "CONT",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 0,
+        "minLvl": 24,
+        "niveis": [
+          [24, 0]
+        ],
+        "stNiveis": [
+          [
+            24,
+            {
+              "accCombat": [
+                "add",
+                3.0
+              ],
+              "grupo": [
+                "set",
+                "liga256"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 24,
+      "suporte": {
+        "tipo": "buffl2",
+        "liga": 1,
+        "nome": "Accuracy",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 86400,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "accCombat": [
+            "add",
+            3.0
+          ],
+          "grupo": [
+            "set",
+            "liga256"
+          ],
+          "ordem": [
+            "set",
+            1
+          ]
+        }
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Accuracy"
+    },
+    {
+      "name": "Vicious Stance",
+      "pose": "e_s6",
+      "cd": 0.5,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#ffe08a",
+      "iconPng": "skill312",
+      "l2": {
+        "id": 312,
+        "tipo": "CONT",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 0,
+        "minLvl": 20,
+        "niveis": [
+          [20, 0],
+          [24, 0],
+          [28, 0],
+          [32, 0],
+          [36, 0],
+          [40, 0],
+          [43, 0],
+          [46, 0],
+          [49, 0],
+          [52, 0],
+          [55, 0],
+          [58, 0],
+          [60, 0],
+          [62, 0],
+          [64, 0],
+          [66, 0],
+          [68, 0],
+          [70, 0],
+          [72, 0],
+          [74, 0]
+        ],
+        "stNiveis": [
+          [
+            20,
+            {
+              "cAtkAdd": [
+                "add",
+                35.0
+              ],
+              "grupo": [
+                "set",
+                "liga312"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            24,
+            {
+              "cAtkAdd": [
+                "add",
+                48.0
+              ],
+              "grupo": [
+                "set",
+                "liga312"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            28,
+            {
+              "cAtkAdd": [
+                "add",
+                64.0
+              ],
+              "grupo": [
+                "set",
+                "liga312"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            32,
+            {
+              "cAtkAdd": [
+                "add",
+                84.0
+              ],
+              "grupo": [
+                "set",
+                "liga312"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            36,
+            {
+              "cAtkAdd": [
+                "add",
+                109.0
+              ],
+              "grupo": [
+                "set",
+                "liga312"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            40,
+            {
+              "cAtkAdd": [
+                "add",
+                139.0
+              ],
+              "grupo": [
+                "set",
+                "liga312"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            43,
+            {
+              "cAtkAdd": [
+                "add",
+                166.0
+              ],
+              "grupo": [
+                "set",
+                "liga312"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            46,
+            {
+              "cAtkAdd": [
+                "add",
+                196.0
+              ],
+              "grupo": [
+                "set",
+                "liga312"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            49,
+            {
+              "cAtkAdd": [
+                "add",
+                229.0
+              ],
+              "grupo": [
+                "set",
+                "liga312"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            52,
+            {
+              "cAtkAdd": [
+                "add",
+                266.0
+              ],
+              "grupo": [
+                "set",
+                "liga312"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            55,
+            {
+              "cAtkAdd": [
+                "add",
+                306.0
+              ],
+              "grupo": [
+                "set",
+                "liga312"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            58,
+            {
+              "cAtkAdd": [
+                "add",
+                349.0
+              ],
+              "grupo": [
+                "set",
+                "liga312"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            60,
+            {
+              "cAtkAdd": [
+                "add",
+                379.0
+              ],
+              "grupo": [
+                "set",
+                "liga312"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            62,
+            {
+              "cAtkAdd": [
+                "add",
+                410.0
+              ],
+              "grupo": [
+                "set",
+                "liga312"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            64,
+            {
+              "cAtkAdd": [
+                "add",
+                443.0
+              ],
+              "grupo": [
+                "set",
+                "liga312"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            66,
+            {
+              "cAtkAdd": [
+                "add",
+                475.0
+              ],
+              "grupo": [
+                "set",
+                "liga312"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            68,
+            {
+              "cAtkAdd": [
+                "add",
+                509.0
+              ],
+              "grupo": [
+                "set",
+                "liga312"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            70,
+            {
+              "cAtkAdd": [
+                "add",
+                542.0
+              ],
+              "grupo": [
+                "set",
+                "liga312"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            72,
+            {
+              "cAtkAdd": [
+                "add",
+                576.0
+              ],
+              "grupo": [
+                "set",
+                "liga312"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            74,
+            {
+              "cAtkAdd": [
+                "add",
+                609.0
+              ],
+              "grupo": [
+                "set",
+                "liga312"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 20,
+      "suporte": {
+        "tipo": "buffl2",
+        "liga": 1,
+        "nome": "Vicious Stance",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 86400,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "cAtkAdd": [
+            "add",
+            609.0
+          ],
+          "grupo": [
+            "set",
+            "liga312"
+          ],
+          "ordem": [
+            "set",
+            1
+          ]
+        }
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Vicious Stance"
+    },
+    {
+      "name": "Parry Stance",
+      "pose": "e_s6",
+      "cd": 0.5,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#ffe08a",
+      "iconPng": "skill339",
+      "l2": {
+        "id": 339,
+        "tipo": "CONT",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 0,
+        "minLvl": 78,
+        "niveis": [
+          [78, 0]
+        ],
+        "stNiveis": [
+          [
+            78,
+            {
+              "pDef": [
+                "mul",
+                1.25
+              ],
+              "mDef": [
+                "mul",
+                1.25
+              ],
+              "pAtkSpd": [
+                "mul",
+                0.8
+              ],
+              "runSpd": [
+                "mul",
+                0.9
+              ],
+              "accCombat": [
+                "add",
+                -4.0
+              ],
+              "grupo": [
+                "set",
+                "liga339"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 78,
+      "suporte": {
+        "tipo": "buffl2",
+        "liga": 1,
+        "nome": "Parry Stance",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 86400,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "pDef": [
+            "mul",
+            1.25
+          ],
+          "mDef": [
+            "mul",
+            1.25
+          ],
+          "pAtkSpd": [
+            "mul",
+            0.8
+          ],
+          "runSpd": [
+            "mul",
+            0.9
+          ],
+          "accCombat": [
+            "add",
+            -4.0
+          ],
+          "grupo": [
+            "set",
+            "liga339"
+          ],
+          "ordem": [
+            "set",
+            1
+          ]
+        }
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Parry Stance"
+    },
+    {
+      "name": "Polearm Accuracy",
+      "pose": "e_s6",
+      "cd": 0.5,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#ffe08a",
+      "iconPng": "skill422",
+      "l2": {
+        "id": 422,
+        "tipo": "CONT",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 0,
+        "minLvl": 58,
+        "niveis": [
+          [58, 0],
+          [66, 0],
+          [74, 0]
+        ],
+        "stNiveis": [
+          [
+            58,
+            {
+              "accCombat": [
+                "add",
+                2.0,
+                [
+                  "POLE"
+                ]
+              ],
+              "grupo": [
+                "set",
+                "liga422"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            66,
+            {
+              "accCombat": [
+                "add",
+                3.0,
+                [
+                  "POLE"
+                ]
+              ],
+              "grupo": [
+                "set",
+                "liga422"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            74,
+            {
+              "accCombat": [
+                "add",
+                4.0,
+                [
+                  "POLE"
+                ]
+              ],
+              "grupo": [
+                "set",
+                "liga422"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 58,
+      "suporte": {
+        "tipo": "buffl2",
+        "liga": 1,
+        "nome": "Polearm Accuracy",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 86400,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "accCombat": [
+            "add",
+            4.0,
+            [
+              "POLE"
+            ]
+          ],
+          "grupo": [
+            "set",
+            "liga422"
+          ],
+          "ordem": [
+            "set",
+            1
+          ]
+        }
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Polearm Accuracy"
+    },
+    {
+      "name": "War Frenzy",
+      "pose": "e_s6",
+      "cd": 0.5,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#ffe08a",
+      "iconPng": "skill424",
+      "l2": {
+        "id": 424,
+        "tipo": "CONT",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 0,
+        "minLvl": 58,
+        "niveis": [
+          [58, 0],
+          [66, 0],
+          [74, 0]
+        ],
+        "stNiveis": [
+          [
+            58,
+            {
+              "resCC": [
+                "add",
+                20.0
+              ],
+              "grupo": [
+                "set",
+                "liga424"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            66,
+            {
+              "resCC": [
+                "add",
+                40.0
+              ],
+              "grupo": [
+                "set",
+                "liga424"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            74,
+            {
+              "resCC": [
+                "add",
+                60.0
+              ],
+              "grupo": [
+                "set",
+                "liga424"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 58,
+      "suporte": {
+        "tipo": "buffl2",
+        "liga": 1,
+        "nome": "War Frenzy",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 86400,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "resCC": [
+            "add",
+            60.0
+          ],
+          "grupo": [
+            "set",
+            "liga424"
+          ],
+          "ordem": [
+            "set",
+            1
+          ]
+        }
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "War Frenzy"
     }
   ],
   "passivas": [

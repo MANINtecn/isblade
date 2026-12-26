@@ -1155,7 +1155,12 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Invoca uma Shadow. Gasta 3 Crystals: D-Grade e 30% do XP ganho. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Invoca uma Shadow. Gasta 3 Crystals: D-Grade e 30% do XP ganho. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "e_u011_a"
+        ]
+      }
     },
     {
       "name": "Aura Burn",
@@ -1400,7 +1405,12 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Invoca uma Silhouette, que ajuda no combate com magia de ataque. Gasta 1 Crystal: D-Grade e 90% do XP ganho. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Invoca uma Silhouette, que ajuda no combate com magia de ataque. Gasta 1 Crystal: D-Grade e 90% do XP ganho. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "e_u011_a"
+        ]
+      }
     },
     {
       "name": "Sleep",
@@ -2095,7 +2105,7 @@
         "speed": 120,
         "width": 1.1,
         "pierce": false,
-        "visual": "energy_bolt",
+        "visual": "l2:|m_u006_c|",
         "escala": 1.1
       },
       "golpe": {
@@ -2104,7 +2114,15 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
-      "desc": "Dispara um ataque magico das trevas. Over-hit possivel. Aqui: na mira (ate 22.5 m)."
+      "desc": "Dispara um ataque magico das trevas. Over-hit possivel. Aqui: na mira (ate 22.5 m).",
+      "fxl2": {
+        "ca": [
+          "m_u003_a"
+        ],
+        "ta": [
+          "m_u006_c"
+        ]
+      }
     },
     {
       "name": "Corpse Life Drain",
@@ -3875,7 +3893,7 @@
         "speed": 120,
         "width": 1.1,
         "pierce": false,
-        "visual": "energy_bolt",
+        "visual": "l2:|m_u006_c|",
         "escala": 1.1
       },
       "golpe": {
@@ -3884,7 +3902,15 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
-      "desc": "Dispara um ataque magico das trevas. Over-hit possivel. Aqui: na mira (ate 27 m)."
+      "desc": "Dispara um ataque magico das trevas. Over-hit possivel. Aqui: na mira (ate 27 m).",
+      "fxl2": {
+        "ca": [
+          "m_u003_a"
+        ],
+        "ta": [
+          "m_u006_c"
+        ]
+      }
     },
     {
       "name": "Death Spike",
@@ -3944,7 +3970,7 @@
         "speed": 120,
         "width": 1.1,
         "pierce": false,
-        "visual": "energy_bolt",
+        "visual": "l2:|m_u000_c|",
         "escala": 1.1
       },
       "golpe": {
@@ -3953,7 +3979,15 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
-      "desc": "Death Spike"
+      "desc": "Death Spike",
+      "fxl2": {
+        "ca": [
+          "m_u003_a"
+        ],
+        "ta": [
+          "m_u000_c"
+        ]
+      }
     },
     {
       "name": "Tempest",
@@ -4219,7 +4253,15 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
-      "desc": "Seed of Wind"
+      "desc": "Seed of Wind",
+      "fxl2": {
+        "ca": [
+          "m_u038_a"
+        ],
+        "ta": [
+          "m_u022_b"
+        ]
+      }
     },
     {
       "name": "Aura Symphony",
@@ -4648,7 +4690,102 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
-      "desc": "Cyclone"
+      "desc": "Cyclone",
+      "fxl2": {
+        "ca": [
+          "s_u807_mage_ca"
+        ]
+      }
+    },
+    {
+      "name": "Arcane Power",
+      "pose": "e_s6",
+      "cd": 0.5,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#ffe08a",
+      "iconPng": "skill337",
+      "l2": {
+        "id": 337,
+        "tipo": "CONT",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 0,
+        "minLvl": 78,
+        "niveis": [
+          [78, 0]
+        ],
+        "stNiveis": [
+          [
+            78,
+            {
+              "MagicalMpConsumeRate": [
+                "mul",
+                1.1
+              ],
+              "mAtk": [
+                "mul",
+                1.3
+              ],
+              "grupo": [
+                "set",
+                "liga337"
+              ],
+              "ordem": [
+                "set",
+                1
+              ],
+              "hpGasta": [
+                "set",
+                150
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 78,
+      "suporte": {
+        "tipo": "buffl2",
+        "liga": 1,
+        "nome": "Arcane Power",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 86400,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "MagicalMpConsumeRate": [
+            "mul",
+            1.1
+          ],
+          "mAtk": [
+            "mul",
+            1.3
+          ],
+          "grupo": [
+            "set",
+            "liga337"
+          ],
+          "ordem": [
+            "set",
+            1
+          ],
+          "hpGasta": [
+            "set",
+            150
+          ]
+        }
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Arcane Power"
     }
   ],
   "passivas": [
@@ -7701,17 +7838,41 @@
         [
           20,
           1,
-          [["mReuse", "mul", 0.9, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.9,
+              null,
+              null
+            ]
+          ]
         ],
         [
           30,
           2,
-          [["mReuse", "mul", 0.85, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.85,
+              null,
+              null
+            ]
+          ]
         ],
         [
           48,
           3,
-          [["mReuse", "mul", 0.8, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.8,
+              null,
+              null
+            ]
+          ]
         ]
       ]
     },

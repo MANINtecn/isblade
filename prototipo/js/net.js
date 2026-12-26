@@ -492,6 +492,7 @@ export const Net = (function(){
     } else if(m.t === 'inv'){ if(ctx.inv) ctx.inv(m);
     } else if(m.t === 'gkok'){ if(window.__gkOk) window.__gkOk(m.dest); }
     else if(m.t === 'drop'){ if(ctx.drop) ctx.drop(m); }
+    else if(m.t === 'sahp' || m.t === 'saok' || m.t === 'cristal' || m.t === 'scuso'){ if(ctx.sa) ctx.sa(m); }      /* [sa 26/12/2026] SA da arma e Soul Crystal */
     else if(m.t === 'prime'){ if(window.PrimeUI) PrimeUI.msg(m); }      /* [prime] */
     else if(m.t === 'primebau'){ if(window.PrimeUI) PrimeUI.bau(m, ctx); }
     else if(m.t === 'siege'){ if(window.SiegeUI) SiegeUI.msg(m); }
@@ -536,11 +537,11 @@ export const Net = (function(){
       }
       if(window.PainelAdmin && PainelAdmin.atualizarListaAlvos) PainelAdmin.atualizarListaAlvos();
     }
-    else if(m.t === 'admin_classe'){      /* [26/12/2026] F10 > Preparar jogador: entra de novo ja com o corpo, as skills e a barra da classe nova */
-      try { localStorage.setItem('isblade.weapon', m.classe); localStorage.setItem('isblade.char_type', m.raca); } catch(e){}
-      try { ctx.sysMsg('Agora você é ' + m.nome + ' Nv ' + m.lv + '. Entrando de novo...'); } catch(e){}
-      setTimeout(function(){ location.reload(); }, 1500);
+    else if(m.t === 'admin_classe'){      /* [troca-na-hora 26/12/2026] F10 deu a classe: o corpo muda na hora (skills e barra ja vieram no 'prog'); a arena ainda entra de novo */
+      if(window.trocaClasseAoVivo){ trocaClasseAoVivo(m.classe, m.raca); try { if(window.PainelAdmin && PainelAdmin.prepPronto) PainelAdmin.prepPronto(); } catch(e){} try { ctx.sysMsg('Agora você é ' + m.nome + ' Nv ' + m.lv + '.'); } catch(e){} }
+      else { try { localStorage.setItem('isblade.weapon', m.classe); localStorage.setItem('isblade.char_type', m.raca); } catch(e){} setTimeout(function(){ location.reload(); }, 800); }
     }
+    else if(m.t === 'classe_fx'){ e = remotos.get(m.id); if(e && e.grp && window.L2FX) L2FX.toca('e_u544_levelup_ca', { segue: e.grp }); }      /* outro jogador trocou de classe: a aura do L2 aparece nele */
     else if(m.t === 'admin_sexo'){
       if(m.id === N.id || m.eu){
         localStorage.setItem('isblade.char_type', m.raca);
@@ -950,7 +951,7 @@ export const Net = (function(){
   N.claPede = function(k, o){ if(!N.on) return false; send(Object.assign({ t: 'cla', k: k }, o || {})); return true; };      /* [cla-npc] janela do Mestre de Clas */
   N.siege = function(k, o){ if(!N.on) return false; send(Object.assign({ t: 'siege', k: k }, o || {})); return true; };      /* [siege] Arauto de Dion */
   N.arm = function(k, o){ if(!N.on) return false; send(Object.assign({ t: 'arm', k: k }, o || {})); return true; };
-  N.usar = function(id){ if(!N.on) return false; send({ t: 'usar', id: id }); return true; };
+  N.usar = function(id, alvo){ if(!N.on) return false; send({ t: 'usar', id: id, m: alvo || undefined }); return true; };
   N.chat = function(txt, c){ if(N.on) send({ t: 'chat', m: String(txt).slice(0, 120), c: c || '' }); return N.on; };      /* chat: '' geral, 'g' grupo */
   if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){ N._dbgSend = send; N._dbgRemotos = remotos; }      /* so testes locais */
   N.mhit = function(id, d, an){      /* [fase5] alem do dano do cliente (usado so em mob que nao e do L2), diz QUAL golpe acertou: o servidor calcula o dano pela formula do L2 */
@@ -958,7 +959,7 @@ export const Net = (function(){
     if(an){ if(an.skill && an.skill.bas) o.k = 'b';      /* [dano-tela 25/12] ataque padrao que voa (Wind Strike do mago, flecha, Lamina de Luz): ia sem dizer o golpe, entao nao tinha numero nem a formula do L2 */
       else if(an.skill){ var sk = ctx.skills(), i = -1; for(var j = 0; j < sk.length; j++) if(sk[j].name === an.skill.name){ i = j; break; } if(i >= 0){ o.k = 's'; o.i = i; if(typeof an.mc === 'number') o.mc = an.mc; } } else if(an.id && BASICOS[an.id]) o.k = 'b'; }
     send(o); };
-  N.mfx = function(id, o){ if(N.on) send({ t: 'mfx', id: id, k: o.k, x: Math.round((o.x || 0) * 100) / 100, z: Math.round((o.z || 0) * 100) / 100, s: o.s || 0, so: o.so || undefined }); };
+  N.mfx = function(id, o){ if(N.on) send({ t: 'mfx', id: id, k: o.k, x: Math.round((o.x || 0) * 100) / 100, z: Math.round((o.z || 0) * 100) / 100, s: o.s || 0, so: o.so || undefined, a: o.a || undefined }); };
   N.refleteMob = function(de){ if(N.on) send({ t: 'mrefl', de: de }); };      /* [24/12/2026] o golpe do mob entrou com Reflect ligado */
   N.fenix = function(){ if(N.on) send({ t: 'fenix' }); };      /* [05/12/2026] Soul of the Phoenix gasto na morte por mob */      /* [puxao] efeito de skill num mob do servidor */      /* [mobs-servidor] dano num mob do servidor */
   N.mconv = function(n, txt){ if(N.on) send({ t: 'mconv', n: n, m: String(txt || '').slice(0, 160) }); };      /* [moradores] conversa */

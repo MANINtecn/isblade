@@ -148,7 +148,10 @@
       "desc": "Concentra forca para um golpe feroz. Usada com espada ou arma de impacto. Over-hit possivel. Aqui: golpe a frente.",
       "fxl2": {
         "ca": [
-          "at_power_strike_cs"
+          "s_u002_a"
+        ],
+        "ta": [
+          "p_u004_a"
         ]
       }
     },
@@ -209,8 +212,10 @@
       "desc": "Um ataque potencialmente mortal. Exige adaga. Aqui: golpe a frente.",
       "fxl2": {
         "ca": [
-          "at_mortal_blow_ca",
-          "at_mortal_blow_cs"
+          "s_u001_a"
+        ],
+        "ta": [
+          "s_u001_b"
         ]
       }
     },
@@ -276,7 +281,15 @@
       "fx": "golpe",
       "cores": "aura",
       "som": "au_golpe",
-      "desc": "Uma rajada mortal disparada com arco. Over-hit possivel. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Uma rajada mortal disparada com arco. Over-hit possivel. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "s_u003_a"
+        ],
+        "ta": [
+          "s_u003_b"
+        ]
+      }
     },
     {
       "name": "Drain Health",
@@ -443,7 +456,7 @@
       "name": "Shield Stun",
       "pose": "e_s6",
       "cd": 12.0,
-      "dmg": 5,
+      "dmg": 217,
       "dur": 0.3,
       "range": 3.2,
       "half": 0.9,
@@ -482,7 +495,7 @@
         ]
       },
       "unlock": 20,
-      "sono": 2,
+      "niveis": [[20, 125], [20, 130], [20, 135], [24, 145], [24, 151], [24, 155], [28, 166], [28, 171], [28, 176], [32, 187], [32, 191], [32, 197], [36, 207], [36, 212], [36, 217]], "_dc": 1, "sono": 2,
       "golpe": {
         "e": "stun",
         "t": 2

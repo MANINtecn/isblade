@@ -148,7 +148,10 @@
       "desc": "Concentra forca para um golpe feroz. Usada com espada ou arma de impacto. Over-hit possivel. Aqui: golpe a frente.",
       "fxl2": {
         "ca": [
-          "at_power_strike_cs"
+          "s_u002_a"
+        ],
+        "ta": [
+          "p_u004_a"
         ]
       }
     },
@@ -209,8 +212,10 @@
       "desc": "Um ataque potencialmente mortal. Exige adaga. Aqui: golpe a frente.",
       "fxl2": {
         "ca": [
-          "at_mortal_blow_ca",
-          "at_mortal_blow_cs"
+          "s_u001_a"
+        ],
+        "ta": [
+          "s_u001_b"
         ]
       }
     },
@@ -276,7 +281,15 @@
       "fx": "golpe",
       "cores": "aura",
       "som": "au_golpe",
-      "desc": "Uma rajada mortal disparada com arco. Over-hit possivel. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Uma rajada mortal disparada com arco. Over-hit possivel. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "s_u003_a"
+        ],
+        "ta": [
+          "s_u003_b"
+        ]
+      }
     },
     {
       "name": "Defense Aura",
@@ -2094,7 +2107,15 @@
       "fx": "golpe",
       "cores": "aura",
       "som": "au_golpe",
-      "desc": "Sword Symphony"
+      "desc": "Sword Symphony",
+      "fxl2": {
+        "ca": [
+          "m_u013_a"
+        ],
+        "ta": [
+          "m_u013_c"
+        ]
+      }
     },
     {
       "name": "Song of Earth",
@@ -2287,7 +2308,15 @@
       "fx": "golpe",
       "cores": "aura",
       "som": "au_golpe",
-      "desc": "Psycho Symphony"
+      "desc": "Psycho Symphony",
+      "fxl2": {
+        "ca": [
+          "sp_decay_ca"
+        ],
+        "ta": [
+          "ph_zero_g_ta"
+        ]
+      }
     },
     {
       "name": "Song of Water",
@@ -2688,6 +2717,80 @@
           "s_u009_a"
         ]
       }
+    },
+    {
+      "name": "Holy Blade",
+      "pose": "e_s6",
+      "cd": 0.5,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#ffe08a",
+      "iconPng": "skill196",
+      "l2": {
+        "id": 196,
+        "tipo": "CONT",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 0,
+        "minLvl": 43,
+        "niveis": [
+          [43, 0]
+        ],
+        "stNiveis": [
+          [
+            43,
+            {
+              "holyPower": [
+                "add",
+                10.0
+              ],
+              "grupo": [
+                "set",
+                "liga196"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 43,
+      "suporte": {
+        "tipo": "buffl2",
+        "liga": 1,
+        "nome": "Holy Blade",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 86400,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "holyPower": [
+            "add",
+            10.0
+          ],
+          "grupo": [
+            "set",
+            "liga196"
+          ],
+          "ordem": [
+            "set",
+            1
+          ]
+        }
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Holy Blade"
     }
   ],
   "passivas": [

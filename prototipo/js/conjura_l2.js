@@ -39,7 +39,9 @@
   /* nat = { cast, spd, mre }: status do personagem com os buffs. Skill fisica do aCis (marca 1) usa o Atk. Spd. e nao gasta spiritshot */
   function vel(q, nat){ return Math.max(50, (q[9] & 1 ? nat.spd : nat.cast) || 333); }
   function tempo(sk, nat, ss){ var q = sons(sk), h = q && q[6]; if(!h) return 0; if(q[9] & 4) return h / 1000; var t = h / 1000 * 333 / vel(q, nat) * (ss && !(q[9] & 1) ? .7 : 1); return h >= 500 ? Math.max(.5, t) : t; }
-  function recarga(sk, nat){ var q = sons(sk); if(!q || (q[9] & 2)) return sk.cd; return sk.cd * ((q[9] & 1 ? 1 : nat.mre) || 1) * 333 / vel(q, nat); }
+  var EF = null; fetch('data/efeitos_skills_l2.json?v=1').then(function(r){ return r.json(); }).then(function(j){ EF = j.skills; }).catch(function(){});      /* [26/12/2026] tempos das skills de guerreiro */
+  function recarga(sk, nat){ var q = sons(sk); if(!q){ var f = EF && sk.l2 && EF[sk.l2.id]; if(!f || (f.t[1] & 2)) return sk.cd; return sk.cd * ((f.t[1] & 1 ? nat.pre : nat.mre) || 1) * 333 / Math.max(50, (f.t[1] & 1 ? nat.spd : nat.cast) || 333); }
+    if(q[9] & 2) return sk.cd; return sk.cd * ((q[9] & 1 ? 1 : nat.mre) || 1) * 333 / vel(q, nat); }
   function quebra(an, dano, men, cancel){ var P = an && an.conj, q = P && sons(an.skill); if(!q || (q[9] & 1) || an.hit || !(dano > 0) || an.tt >= an.hitT - .2) return false;
     var bm = Math.floor(Math.pow(1.01, (men || 25) + .06) * 100 + .5) / 100, r = 15 + Math.sqrt(13 * dano) - (bm * 100 - 100) + (cancel || 0); return Math.random() * 100 < Math.max(1, Math.min(99, r)); }
   /* monta as fases; devolve false se a raca nao tem o pacote (ai o clipe antigo so estica) */

@@ -2718,7 +2718,7 @@
       "cd": 120,
       "dmg": 0,
       "dur": 0.28,
-      "range": 6,
+      "range": 18.0,
       "half": 0.3,
       "ifr": 0,
       "intr": 1,
@@ -2747,12 +2747,21 @@
         "tipo": "revive",
         "vida": 0.3,
         "canal": 2,
-        "imune": 2
+        "imune": 2,
+        "fx": "m_u023_b"
       },
       "fx": "conjura",
       "cores": "cura",
       "som": "au_cura",
-      "desc": "Ressuscita os aliados mortos. Aqui: golpe a frente."
+      "desc": "Ressuscita os aliados mortos. Aqui: golpe a frente.",
+      "fxl2": {
+        "ca": [
+          "m_u023_a"
+        ],
+        "ta": [
+          "m_u023_b"
+        ]
+      }
     },
     {
       "name": "Purify",
@@ -2871,7 +2880,7 @@
       "cd": 120.0,
       "dmg": 0,
       "dur": 0.28,
-      "range": 6,
+      "range": 18.0,
       "half": 0.3,
       "ifr": 0,
       "intr": 1,
@@ -4506,12 +4515,21 @@
             "set",
             3.0
           ]
-        }
+        },
+        "fx": "wh_shield_ta"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Divine Protection"
+      "desc": "Divine Protection",
+      "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
+        "ta": [
+          "wh_shield_ta"
+        ]
+      }
     },
     {
       "name": "Mass Block Shield",
@@ -4576,12 +4594,21 @@
             "set",
             100.0
           ]
-        }
+        },
+        "fx": "su_sleep_ta"
       },
       "fx": "conjura",
       "cores": "fogo",
       "som": "au_mag",
-      "desc": "Mass Block Shield"
+      "desc": "Mass Block Shield",
+      "fxl2": {
+        "ca": [
+          "su_empower_ca"
+        ],
+        "ta": [
+          "su_sleep_ta"
+        ]
+      }
     },
     {
       "name": "Mass Block Wind Walk",
@@ -4646,12 +4673,21 @@
             "set",
             100.0
           ]
-        }
+        },
+        "fx": "su_sleep_ta"
       },
       "fx": "conjura",
       "cores": "fogo",
       "som": "au_mag",
-      "desc": "Mass Block Wind Walk"
+      "desc": "Mass Block Wind Walk",
+      "fxl2": {
+        "ca": [
+          "su_empower_ca"
+        ],
+        "ta": [
+          "su_sleep_ta"
+        ]
+      }
     },
     {
       "name": "Cleanse",
@@ -4874,6 +4910,96 @@
           "wh_bless_the_body_ta"
         ]
       }
+    },
+    {
+      "name": "Arcane Wisdom",
+      "pose": "e_s6",
+      "cd": 0.5,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#ffe08a",
+      "iconPng": "skill336",
+      "l2": {
+        "id": 336,
+        "tipo": "CONT",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 0,
+        "minLvl": 78,
+        "niveis": [
+          [78, 0]
+        ],
+        "stNiveis": [
+          [
+            78,
+            {
+              "mAtkSpd": [
+                "mul",
+                0.9
+              ],
+              "MagicalMpConsumeRate": [
+                "mul",
+                0.7
+              ],
+              "grupo": [
+                "set",
+                "liga336"
+              ],
+              "ordem": [
+                "set",
+                1
+              ],
+              "hpGasta": [
+                "set",
+                150
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 78,
+      "suporte": {
+        "tipo": "buffl2",
+        "liga": 1,
+        "nome": "Arcane Wisdom",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 86400,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "mAtkSpd": [
+            "mul",
+            0.9
+          ],
+          "MagicalMpConsumeRate": [
+            "mul",
+            0.7
+          ],
+          "grupo": [
+            "set",
+            "liga336"
+          ],
+          "ordem": [
+            "set",
+            1
+          ],
+          "hpGasta": [
+            "set",
+            150
+          ]
+        }
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Arcane Wisdom"
     }
   ],
   "passivas": [
@@ -7926,17 +8052,41 @@
         [
           20,
           1,
-          [["mReuse", "mul", 0.9, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.9,
+              null,
+              null
+            ]
+          ]
         ],
         [
           30,
           2,
-          [["mReuse", "mul", 0.85, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.85,
+              null,
+              null
+            ]
+          ]
         ],
         [
           48,
           3,
-          [["mReuse", "mul", 0.8, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.8,
+              null,
+              null
+            ]
+          ]
         ]
       ]
     },

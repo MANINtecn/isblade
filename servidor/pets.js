@@ -177,4 +177,6 @@ function snap(c, A, aoi){
   return { p, q };
 }
 function solta(J){ J.pet = null; J.cubos = null; }
-module.exports = { carrega, liga, suporte, apanha, marcaMob, marcaJog, tick, comPets, snap, solta, PID, dados: () => D };
+/* [26/12/2026] Transfer Pain (transDam do aCis): `pct`% do dano do dono vai para o servitor perto (30 uu x .03 = 27 m), que fica com pelo menos 1 de vida */
+function divide(J, dano, pct, t){ const P = J && J.pet; if(!(pct > 0) || !P || P.morto || Math.hypot(P.x - J.x, P.z - J.z) > 27) return dano; const q = Math.min(Math.floor(P.hp - 1), Math.floor(dano * pct / 100)); if(q <= 0) return dano; P.hp -= q; dep.envia(J, { t: 'pet', k: 'dano', id: P.id, d: q }); return Math.max(1, dano - q); }
+module.exports = { divide, carrega, liga, suporte, apanha, marcaMob, marcaJog, tick, comPets, snap, solta, PID, dados: () => D };

@@ -155,7 +155,10 @@
       "desc": "Concentra forca para um golpe feroz. Usada com espada ou arma de impacto. Over-hit possivel. Aqui: golpe a frente.",
       "fxl2": {
         "ca": [
-          "at_power_strike_cs"
+          "s_u002_a"
+        ],
+        "ta": [
+          "p_u004_a"
         ]
       }
     },
@@ -216,8 +219,10 @@
       "desc": "Um ataque potencialmente mortal. Exige adaga. Aqui: golpe a frente.",
       "fxl2": {
         "ca": [
-          "at_mortal_blow_ca",
-          "at_mortal_blow_cs"
+          "s_u001_a"
+        ],
+        "ta": [
+          "s_u001_b"
         ]
       }
     },
@@ -275,7 +280,15 @@
       "fx": "golpe",
       "cores": "aura",
       "som": "fg3",
-      "desc": "Golpeia o alvo com um punho de ferro. Exige arma de punho. Over-hit possivel. Aqui: golpe a frente."
+      "desc": "Golpeia o alvo com um punho de ferro. Exige arma de punho. Over-hit possivel. Aqui: golpe a frente.",
+      "fxl2": {
+        "ca": [
+          "s_u006_a"
+        ],
+        "ta": [
+          "s_u006_b"
+        ]
+      }
     },
     {
       "name": "Drain Health",

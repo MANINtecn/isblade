@@ -5,27 +5,31 @@
         ItemInfo.html(baseId, encanto) -> HTML das linhas (sem o nome);  data-ii="baseId|encanto" em qualquer elemento = janela ao passar o mouse (no toque: tocar no nome, nas listas). */
 window.ItemInfo = (function(){
   var I = {}, D = null, op = {}, cx = null, alvo = null;
-  var MAGOS = 'humanmystic elvenmystic darkmystic humanwizard elvenwizard darkwizard cleric elemental spellsinger spellhowler bishop l2mystic mago clerico necromancer warlock prophet archmage soultaker arcanalord cardinal hierophant elvenoracle elementalsummoner elvenelder mysticmuse elementalmaster evassaint shillienoracle phantomsummoner shillienelder stormscreamer spectralmaster shilliensaint'.split(' ');      /* = servidor/status_l2.js */
   var TIPO = { SWORD: 'Sword', BIGSWORD: 'Sword', BLUNT: 'Blunt', BIGBLUNT: 'Blunt', DAGGER: 'Dagger', BOW: 'Bow', POLE: 'Pole', DUAL: 'Dual Sword', DUALFIST: 'Fist' }, DUAS = { BIGSWORD: 1, BIGBLUNT: 1, BOW: 1, POLE: 1, DUAL: 1, DUALFIST: 1 };
   var LUGAR = { chest: 'Upper Body', legs: 'Lower Body', helmet: 'Headgear', gloves: 'Gloves', boots: 'Boots', shield: 'Shield', neck: 'Necklace', rear: 'Earring', lear: 'Earring', rfinger: 'Ring', lfinger: 'Ring' }, MAT = { heavy: 'Heavy', light: 'Light', robe: 'Robe' };
   function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function n(v){ return (v | 0).toLocaleString('en-US'); }
   function lin(r, v, mais){ return '<div class="ii-l"><i>' + r + ' :</i> ' + v + (mais ? ' <u>(+' + mais + ')</u>' : '') + '</div>'; }
   function vel(v){ return v >= 500 ? 'Very Fast' : v >= 400 ? 'Fast' : v >= 350 ? 'Normal' : v >= 250 ? 'Slow' : 'Very Slow'; }
+  /* encantamento do L2 (FuncEnchant), igual ao servidor/status_l2.js: ate +3 vale um tanto; do +4 em diante o dobro na arma e o triplo na armadura, na joia e no escudo */
+  var ENP = { S: [5, 6, 10], A: [4, 5, 8], B: [3, 4, 6], C: [3, 4, 6], D: [2, 2, 4] }, ENM = { S: 4, A: 3, B: 3, C: 3, D: 2 };
+  function enA(v, en){ return en > 0 && v ? v * (Math.min(3, en) + 2 * Math.max(0, en - 3)) : 0; }
+  function enP(g, arma, en){ return ENP[g] ? enA(ENP[g][arma === 'BOW' ? 2 : /^(BIGBLUNT|BIGSWORD|DUALFIST|DUAL)$/.test(arma || '') ? 1 : 0], en) : 0; }
+  function enD(en){ return en > 0 ? Math.min(3, en) + 3 * Math.max(0, en - 3) : 0; }
   I.pronto = fetch('data/l2_itens_info.json?v=1').then(function(r){ return r.json(); }).then(function(j){ D = j; if(alvo) mostra(alvo); }).catch(function(e){ console.warn('[item-info]', e); });
   I.init = function(o){ op = o || {}; };
   I.html = function(id, en){
     var b = op.base && op.base(id), l = b && b.l2, h = ''; if(!l) return ''; en = en | 0;
-    var x = (D && D.itens[l.id]) || {}, mago = MAGOS.indexOf(String(op.classe ? op.classe() : '')) >= 0;
+    var x = (D && D.itens[l.id]) || {};
     if(x.x) h += '<div class="ii-x">' + esc(x.x) + '</div>';
     if(b.slot === 'weapon'){
       h += '<div class="ii-t">' + (TIPO[l.arma] || 'Etc') + ' / ' + (DUAS[l.arma] ? 'Two Handed' : 'One Handed') + '</div>' +
-        lin('P. Atk.', n(l.pAtk), en && !mago ? en * 3 : 0) + lin('M. Atk.', n(l.mAtk), en && mago ? en * 4 : 0) + lin('Atk. Spd.', vel(l.pAtkSpd));      /* o encantamento soma o mesmo que o servidor usa no combate (status_l2.js) */
+        lin('P. Atk.', n(l.pAtk), enP(b.grau, l.arma, en)) + lin('M. Atk.', n(l.mAtk), enA(ENM[b.grau], en)) + lin('Atk. Spd.', vel(l.pAtkSpd));      /* o encantamento soma o mesmo que o servidor usa no combate (status_l2.js) */
       if(x.s) h += lin('Soulshot Used', 'X ' + x.s); if(x.e) h += lin('Spiritshot Used', 'X ' + x.e);
     } else {
       h += '<div class="ii-t">' + (MAT[b.tipo] ? MAT[b.tipo] + ' / ' : '') + (b.full ? 'Upper and Lower Body' : LUGAR[b.slot] || '') + '</div>';
-      if(x.d) h += lin('P. Def.', n(x.d)) + lin('DEF Rate', n(x.r));
-      if(l.pDef) h += lin('P. Def.', n(l.pDef)); if(l.mDef) h += lin('M. Def.', n(l.mDef)); if(l.maxMp) h += lin('MP Increase', n(l.maxMp));
+      if(x.d) h += lin('P. Def.', n(x.d), enD(en)) + lin('DEF Rate', n(x.r));
+      if(l.pDef) h += lin('P. Def.', n(l.pDef), enD(en)); if(l.mDef) h += lin('M. Def.', n(l.mDef), enD(en)); if(l.maxMp) h += lin('MP Increase', n(l.maxMp));
     }
     if(x.p) h += lin('Weight', n(x.p));
     if(x.t) h += '<div class="ii-d">' + esc(x.t).replace(/\n/g, '<br>') + '</div>';
@@ -38,6 +42,7 @@ window.ItemInfo = (function(){
   };
   /* uma linha (aviso de drop): P. Atk. 10 - M. Atk. 9 */
   I.linha = function(id){ var b = op.base && op.base(id), l = b && b.l2; if(!l) return ''; var x = (D && D.itens[l.id]) || {}, o = []; if(l.pAtk) o.push('P. Atk. ' + n(l.pAtk)); if(l.mAtk) o.push('M. Atk. ' + n(l.mAtk)); if(x.d) o.push('P. Def. ' + n(x.d)); if(l.pDef) o.push('P. Def. ' + n(l.pDef)); if(l.mDef) o.push('M. Def. ' + n(l.mDef)); return o.join('  -  '); };
+  I.saTexto = function(id){ var b = op.base && op.base(id), x = (b && b.l2 && D && D.itens[b.l2.id]) || {}; return String(x.t || '').replace(/<[^>]*>\s*/g, '').trim(); };      /* [sa] o que o efeito da arma faz (texto do L2) */
   /* consumivel: texto da loja.json (o efeito daqui) + peso do L2 */
   I.consumo = function(c){ var x = c && D && D.itens[c.l2]; return '<div class="ii">' + (x && x.p ? lin('Weight', n(x.p)) : '') + (c && c.desc ? '<div class="ii-d">' + esc(c.desc) + '</div>' : '') + '</div>'; };
 

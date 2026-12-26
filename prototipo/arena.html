@@ -14,7 +14,7 @@
 <title>L2 Ikarus - Arena</title>
 
 <link rel="stylesheet" href="css/l2_hud.css?v=49">
-<link rel="stylesheet" href="css/mu_hud.css?v=38">
+<link rel="stylesheet" href="css/mu_hud.css?v=39">
 <link rel="stylesheet" href="css/hud_clean.css?v=7">
 
 <script>
@@ -460,17 +460,17 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/conta.js?v=5"></script><script>Conta.fluxo();</script>
 <script src="js/mobile.js?v=54"></script>
 <script src="js/qualidade.js?v=5"></script>
-<script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=7"></script><script src="js/dano_tela.js?v=12"></script><script src="js/ss_l2.js?v=3"></script>
+<script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=8"></script><script src="js/dano_tela.js?v=12"></script><script src="js/ss_l2.js?v=3"></script>
 <script src="js/mago_fx.js?v=4"></script>
 <script src="js/mago_fx2.js?v=1"></script>
 <script src="js/clerigo_fx.js?v=9"></script>
-<script src="js/l2fx.js?v=25"></script>
+<script src="js/l2fx.js?v=26"></script>
 <script src="js/marca_area.js?v=1"></script><script src="js/veneno_l2.js?v=3"></script>
 <script src="js/morte_l2.js?v=1"></script>
-<script src="js/vfx_l2.js?v=3"></script>
+<script src="js/vfx_l2.js?v=4"></script>
 <script src="js/levelup_l2.js?v=3"></script>
 <script src="js/mob_fx.js?v=3"></script>
-<script src="js/elemental_fx.js?v=17"></script>
+<script src="js/elemental_fx.js?v=18"></script>
 <script src="js/guerreiro_fx.js?v=28"></script>
 <script src="js/l2_cache.js?v=1"></script>
 <script src="js/remote_vis.js?v=6"></script>
@@ -480,19 +480,19 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/chat.js?v=5"></script>
 <script src="js/musica.js?v=2"></script>
 <script src="js/alvo_l2.js?v=30"></script>
-<script src="js/item_info.js?v=1"></script><script src="js/loja.js?v=11"></script>
+<script src="js/item_info.js?v=3"></script><script src="js/loja.js?v=12"></script>
 <script src="js/arma_grau.js?v=53"></script><script src="js/armadura_l2.js?v=2"></script>
 <script src="js/expedicao.js?v=8"></script>
 <script src="js/modo_camera.js?v=1"></script>
-<script src="js/inventario_ui.js?v=50"></script>
+<script src="js/inventario_ui.js?v=51"></script>
 <script src="js/skills_ui.js?v=43"></script>
-<script src="js/brilho_encanto.js?v=2"></script>
-<script src="js/sons_l2.js?v=2"></script>
+<script src="js/brilho_encanto.js?v=3"></script>
+<script src="js/sons_l2.js?v=3"></script>
 <script src="js/ceu_l2.js?v=6"></script>
-<script src="js/status.js?v=38"></script>
+<script src="js/status.js?v=39"></script>
 <script src="js/l2_teleport.js"></script>
 <script src="js/painel_bots.js?v=8"></script>
-<script src="js/painel_admin.js?v=16"></script>
+<script src="js/painel_admin.js?v=17"></script>
 <script src="js/ui_janelas.js?v=3"></script>
 <link rel="stylesheet" href="css/barra_l2.css?v=4">
 </head>
@@ -718,7 +718,7 @@ import * as THREE from './lib/vendor.js';
 window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [assets-web] troca a origem pela entrega (meshopt + WebP/KTX2); regras em REGRAS_ASSETS_WEB.md */
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 import { Guardiao } from './js/guardiao.js?v=54';
-import { Net } from './js/net.js?v=98';
+import { Net } from './js/net.js?v=99';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -737,7 +737,7 @@ function ckSet(k,v){try{localStorage.setItem(ck(k),v);}catch(_){}}
 import { Torre } from './js/torre.js?v=10';
 var TORRE_MODE=/[?&]mapa=torre/.test(location.search);var MAPA_ABERTO=(location.search.match(/[?&]mapa=(fortress|blazing_swamp|curuma|dion)/)||[])[1]||null;/* [mapas-abertos] */var TORRE_DG=!/[?&]dg=classica/.test(location.search);/* DG da torre: portal -> dificuldade -> torre (?dg=classica volta as salas antigas) */window.Torre=Torre;/* >>> CLAUDE [torre] mapa da torre do Baium (3 andares); ?mapa=torre&cenario=0 */
 /* <<< CLAUDE [guardiao] */
-import { MuHud } from './js/mu_hud.js?v=68';
+import { MuHud } from './js/mu_hud.js?v=69';
 
 window.THREE = THREE;
 
@@ -2849,6 +2849,7 @@ function mkAnim(pose,dmg,sk,perfect,skill){
 
   if(clip){
 
+    if(skill&&skill.l2&&S.nat&&!wpnCaster()){var kV=Math.max(1,Math.min(1.8,conjNatS().spd/Math.max(300,S.nat.spd||417)*Math.max(1,(S.nat.spd||417)/440)));if(kV>1.01)cm=Object.assign({},cm,{sp:cm.sp*kV});}/* [26/12/2026] Haste e arma rapida aceleram o gesto da skill do guerreiro (aCis: hitTime x 333 / Atk. Spd.) */
     var base=clip.duration/cm.sp;
 
     an.clipMode=true;an.tt=0;an.hitT=base*cm.hit;an.total=base*cm.cut;an.lg=cm.lg;if(cm.rm){an.rm=cm.rm;an.rmSp=cm.sp||1;an.rmP=0;}/* [guerreiro] curva do corpo do Blender */if(cm.ini||cm.pausas){an.ini=(cm.ini||0)/(cm.sp||1);an.pausas=cm.pausas;an.tt=an.ini;if(an.rm){var q0=Math.min(an.rm.length-1,Math.floor((cm.ini||0)*48));an.rmP=an.rm[q0];}}/* [ritmo] sem a espera parada do inicio */
@@ -2872,7 +2873,7 @@ function mkAnim(pose,dmg,sk,perfect,skill){
 /* [conjuracao-l2 23/12/2026] conjuracao nativa dos magos (js/conjura_l2.js): animacao, barrinha, sons, voz e o TEMPO do L2 (hitTime x 333 / Casting Spd., x0,7 com spiritshot): a magia so sai no fim. Dono: '1 segue como e no L2' */
 var _cjV=null;
 function conjNat(sk,fase){return !!(window.ConjuraL2&&wpnCaster()&&ConjuraL2.trata(sk,fase));}
-function conjNatS(){var n=S.nat?window.natComBuffL2(S.nat):null,r={cast:(n&&n.cast)||333,spd:(n&&n.spd)||333,mre:(S.nat&&S.nat.mre)||1};r.mre*=bStL2('mReuse').mul;return r;}
+function conjNatS(){var n=S.nat?window.natComBuffL2(S.nat):null,r={cast:(n&&n.cast)||333,spd:(n&&n.spd)||333,mre:(S.nat&&S.nat.mre)||1,pre:(S.nat&&S.nat.pre)||1};r.mre*=bStL2('mReuse').mul;r.pre*=bStL2('pReuse').mul;return r;}
 function conjI(sk){return SK.indexOf(sk);}/* -1 = ataque padrao */
 function conjIni(){try{if(window.ConjuraL2&&wpnCaster())ConjuraL2.inicio(S.anim,{rig:vrm,nat:conjNatS(),avisa:function(){Net.conj(conjI(S.anim.skill));},cancela:function(){Net.conjFim();conjApaga(this.anM);},anM:S.anim,toca:playClip,pernas:function(){return Guardiao.clipeMago(vrm,'run',maoMago());},corpo:function(){return {x:S.px,y:supChaoConj(),z:S.pz,f:S.face,vx:S.vx,vz:S.vz,anda:S.walking};}});}catch(e){console.warn('[conjura]',e);}}
 function conjApaga(an){try{if(an&&an.apagaMarca)an.apagaMarca();}catch(_){}}
@@ -2886,7 +2887,7 @@ function conjSolta(an){/* a magia sai AGORA: mira de agora (nao a de quando come
   if(sk&&sk.mira){var a=an.alvo||pontoMira(sk);if(a){S.face=Math.hypot(a.x-S.px,a.z-S.pz)>.3?Math.atan2(a.x-S.px,a.z-S.pz):S.face;an.alvo=a;}}else S.face=aimAngle();}/* [marca-fixa 24/12] dono: a skill cai onde a marca foi posta no comeco, mesmo que ele ande */
 function supChaoConj(){try{return Math.max(getGroundHeight(S.px,S.pz,S.py),S.py||0);}catch(_){return 0;}}
 /* a recarga conta do COMECO da conjuracao e segue o Casting Spd. (o servidor faz a mesma conta) */
-function conjRecarga(i,sk){var r=window.ConjuraL2&&wpnCaster()?ConjuraL2.recarga(sk,conjNatS()):sk.cd;(S.cdT=S.cdT||[])[i]=r;return r;}
+function conjRecarga(i,sk){var r=window.ConjuraL2?ConjuraL2.recarga(sk,conjNatS()):sk.cd;/* [26/12/2026] vale tambem para guerreiro: mais Atk. Spd. = skill volta antes (aCis) */(S.cdT=S.cdT||[])[i]=r;return r;}
 /* dano interrompe a magia (aCis, calcCastBreak): golpe de mob sorteia aqui; golpe de jogador, no servidor (aviso conjfim) */
 function conjQuebra(){if(!S.anim||!S.anim.conj||S.anim.hit)return;S.anim=null;S.buf=null;sysMsg('Sua conjuração foi interrompida.');}
 function conjDano(d){try{if(S.anim&&S.anim.conj&&ConjuraL2.quebra(S.anim,d,S.nat&&S.nat.atr&&S.nat.atr.men,bStL2('cancel').add))conjQuebra();}catch(_){}}
@@ -3317,6 +3318,7 @@ function updateProj(dt){
 
   }
 
+  rangeLine.children[0].visible=!S.nat;/* [26/12/2026] a tira clara no chao embaixo do tiro era do prototipo: no L2 nao existe */
   if(rangeLine.visible){
 
     rangeLine.userData.t+=dt;var u=rangeLine.userData.t/.6;
@@ -3417,7 +3419,7 @@ function makeTrail(color,N){
 
 }
 
-function trailStep(tr,active,a,b){
+function trailStep(tr,active,a,b){if(active&&Math.abs(a.x-b.x)+Math.abs(a.y-b.y)+Math.abs(a.z-b.z)<.25)active=false;/* [26/12/2026] espada antiga encolhida nas classes do L2: a faixa saia sem largura, so um fio branco no ar */
 
   if(active){tr.pts.unshift([a.x,a.y,a.z,b.x,b.y,b.z]);if(tr.pts.length>tr.N)tr.pts.pop();}
 
@@ -4110,7 +4112,7 @@ function skillSwingFx(an){
 
 /* efeito no alvo quando o golpe da skill acerta */
 
-function skillHitFx(an,hx,hz){
+function skillHitFx(an,hx,hz,tam){if(an.skill.fx==='golpe'&&/^e_/.test(an.skill.pose)&&window.VfxL2&&VfxL2.golpe){VfxL2.golpe(an.skill,hx,hz,{px:S.px,pz:S.pz,face:S.face,part:an.part,parts:an.parts,tam:tam,meu:!REMOTEFX});return;}/* [vfx-golpe 26/12/2026] corte, estocada, escudada e giro com impacto proprio (js/vfx_l2.js) */
 
   var sk=an.skill,last=!an.part||an.part===an.parts;
 
@@ -4408,7 +4410,7 @@ var _golU=-1,_golS='swing';function somGolpe(){try{var u=INV&&INV.equip&&INV.equ
 var SOM_ARMA={};try{fetch('data/sons_armas_l2.json?v=1').then(function(r){return r.json();}).then(function(j){SOM_ARMA=j.armas||{};_golU=-1;}).catch(function(){});}catch(_){}
 function flechaDoArco(){var L=window.Loja&&Loja.dados(),C=L&&L.consumiveis;if(!C)return null;var w=INV&&INV.equip&&findItem(INV.equip.weapon),b=w&&baseOf(w.base),g=(b&&b.grau)||'sem';for(var k in C)if(C[k].flecha&&(C[k].grau||'sem')===g&&(CONSUM[k]|0)>0)return k;return null;}
 function arcoBasicoIni(id){var an=S.anim;if(!an)return false;if(!flechaDoArco()){floatText('Sem flechas','#ffb08a',18,'p');try{Chat.sistema('Sem flechas do grau do arco: compre na loja (Lara ou Mammon).');}catch(_){}return false;}
-  var pm=pontoMira({mira_min:2,mira_max:15});S.face=pm.ang;an.skill={bas:1,name:'Flecha',range:15,proj:{speed:32,width:.7,flecha:true},css:'#f0e2b8',pose:'arco',half:.3};an.clerB=1;return true;}
+  var pm=pontoMira({mira_min:2,mira_max:15+((S.nat&&S.nat.arc)||0)});S.face=pm.ang;an.skill={bas:1,name:'Flecha',range:15+((S.nat&&S.nat.arc)||0),proj:{speed:32,width:.7,flecha:true},css:'#f0e2b8',pose:'arco',half:.3};an.clerB=1;return true;}
 function bStL2(stat){var mul=1,add=0,b=SUP.bL2,now=performance.now()/1000,arma;if(b)for(var k in b){if(b[k].ate<=now){delete b[k];buffsHud();continue;}var v=b[k].st[stat];if(!v)continue;if(v[2]){if(arma===undefined)arma=armaTipoL2();if(v[2].indexOf(arma)<0)continue;}/* <using kind> do aCis (Rapid Shot so com arco) */if(v[0]==='mul')mul*=v[1];else add+=v[1];}return {mul:mul,add:add};}
 window.natComBuffL2=function(n){/* [buffs 05/12] janela de status (Alt+T) com os buffs, como no L2: mul primeiro, depois add (mesma conta do servidor, comBuffs) */
   var b=SUP.bL2,now=performance.now()/1000,arma,M={pAtk:'pa',pDef:'pd',mAtk:'ma',mDef:'md',accCombat:'acc',rEvas:'eva',pAtkSpd:'spd',runSpd:'run',mAtkSpd:'cast'},ops=[];
@@ -4434,7 +4436,7 @@ function cargasHud(){var el=document.getElementById('cargasL2');var tem=SK.some(
   var n=S.cargas|0,mx=Math.max(n,S.cargasMax||0,1),h='';SK.forEach(function(s){if(s&&s.l2&&s.l2.ganha&&(s.unlock||0)<=(S.lvl||1))mx=Math.max(mx,maxCargasL2(s.l2));});for(var i=0;i<mx;i++)h+='<i style="width:11px;height:11px;transform:rotate(45deg);border:1px solid #ffcf7a;background:'+(i<n?'radial-gradient(#fff6d8,#ffb43a 60%,#c2580e)':'rgba(0,0,0,.35)')+';box-shadow:'+(i<n?'0 0 8px #ffb43a':'none')+'"></i>';
   el.innerHTML=h;el.style.display='flex';}
 function cargasRecebidas(m){S.cargas=m.n|0;if(m.max)S.cargasMax=m.max;cargasHud();}
-function skFalhaRecebida(m){if(SK[m.i|0])S.cd[m.i|0]=0;floatText(m.m==='pet'?'Nenhum servitor invocado':m.m==='longe'?'Servitor longe demais':m.m==='semalvo'?'Nenhum servitor inimigo na mira':m.m==='flecha'?'Sem flechas':m.m==='escudo'?'Precisa de escudo':m.m==='hpcusto'?'Vida insuficiente':m.m==='mudo'?'Skills físicas bloqueadas':m.m==='corpo'?'Nenhum corpo por perto':m.m==='grupo'?'Mire um membro do grupo':m.m==='alvo'?'Nenhum alvo na mira':m.m==='arma'?'Arma errada para essa skill':m.m==='buffforte'?'Já há um buff mais forte desse tipo':m.m==='hp'?('Só com a vida até '+(m.hp||0)+'%'):(m.m==='cheia'?'Cargas no máximo':'Cargas insuficientes'),'#ffb27a',16,'p');}
+function skFalhaRecebida(m){if(SK[m.i|0])S.cd[m.i|0]=0;floatText(m.m==='mestre'?'Skill pronta de novo!':m.m==='pet'?'Nenhum servitor invocado':m.m==='longe'?'Servitor longe demais':m.m==='semalvo'?'Nenhum servitor inimigo na mira':m.m==='flecha'?'Sem flechas':m.m==='escudo'?'Precisa de escudo':m.m==='hpcusto'?'Vida insuficiente':m.m==='mudo'?'Skills físicas bloqueadas':m.m==='corpo'?'Nenhum corpo por perto':m.m==='grupo'?'Mire um membro do grupo':m.m==='alvo'?'Nenhum alvo na mira':m.m==='arma'?'Arma errada para essa skill':m.m==='buffforte'?'Já há um buff mais forte desse tipo':m.m==='hp'?('Só com a vida até '+(m.hp||0)+'%'):(m.m==='cheia'?'Cargas no máximo':'Cargas insuficientes'),'#ffb27a',16,'p');}
 /* <<< */
 function castSkill(i){
 
@@ -4521,7 +4523,7 @@ var REGEN={ult:-1,comb:0,acc:0};
 function regenTick(dt){
   var now=performance.now()/1000,rdt=Math.min(.5,Math.max(0,now-(REGEN.t||now)));REGEN.t=now;if(S.stun>(REGEN.stun0||0)+.01){var rc=bStL2('resCC').add;if(rc>0)S.stun=(REGEN.stun0||0)+(S.stun-(REGEN.stun0||0))*Math.max(0,1-rc/100);}REGEN.stun0=S.stun;/* [warlord 05/12] Lionheart: o stun/sono que chega dura menos (resCC %) */if(SUP.ccAte>now&&S.stun>0)S.stun=0;/* [clerigo] Purificacao: imune a controle */if(S.php<REGEN.ult-.01)REGEN.comb=now;REGEN.ult=S.php;
   if(S.pdead||S.php<=0||S.php>=S.pmax||now-REGEN.comb<6)return;
-  var anda=Math.hypot(S.vx||0,S.vz||0)>.3;REGEN.acc+=S.pmax*(anda?.01:.03)*rdt;/* relogio real: nao depende do fps */
+  var anda=Math.hypot(S.vx||0,S.vz||0)>.3;REGEN.acc+=S.pmax*(anda?.01:.03)*rdt+((S.nat&&S.nat.rha)||0)/3*rdt;/* relogio real: nao depende do fps */
   if(REGEN.acc>=1){var q=Math.floor(REGEN.acc);REGEN.acc-=q;S.php=Math.min(S.pmax,S.php+q);REGEN.ult=S.php;try{renderHud();}catch(_){}}
 }
 /* <<< CLAUDE [regen] */
@@ -4593,7 +4595,7 @@ var soVisual=S.dead&&!MOBS.length&&!(an.skill&&(an.skill.proj||an.skill.area)&&!
   var mobsHit=DG.on?hitMobs(an,rng,half):0;
   /* >>> CLAUDE [guardiao] 2026-10-27 — dano causado em mobs marca combate */ if(mobsHit)Guardiao.tocar('dano causado'); /* <<< CLAUDE [guardiao] */
 
-  if(!BOSS_ON||S.dead){if(!mobsHit&&!an.noRange&&!MOBS.length)floatText('Errou','#7f8db0',16,'p');return;}/* sala sem chefe: so os mobs contam */
+  if(!BOSS_ON||S.dead){if(!mobsHit&&!an.noRange&&(!an.part||an.part===1))floatText('Errou','#7f8db0',16,'p');return;}/* sala sem chefe: so os mobs contam */
 
   var bossReach = Math.max(0, reach - 1.5);
   var foraBoss=(an.p0&&an.skill&&an.skill.caminho)?(distSeg(S.ex,S.ez,an.p0.x,an.p0.z,S.px,S.pz)>1.5+(an.skill.half||1.3)):an.alvo?(Math.max(0,Math.hypot(S.ex-an.alvo.x,S.ez-an.alvo.z)-3)>raioMira(an)):(bossReach>rng||(half<3.1&&cone>half+(an.skill&&an.skill.larg?Math.atan2(1.5+an.skill.larg,Math.max(reach,.5)):0)));/* [mira] circulo no ponto mirado; [feixe-escudo] corpo do chefe + folga */
@@ -5819,7 +5821,7 @@ function teleDentro(q,px,pz,mg){
 function supMobs(m){/* [24/12/2026] maldicao, calma e medo em mob: o efeito nativo do L2 sai em cima dele (antes so aparecia em jogador) */(m.mb||[]).forEach(function(id){var mo=mobPorId(id);if(!mo)return;var y=(window.fxChao?fxChao(mo.x,mo.z):getGroundHeight(mo.x,mo.z));try{if(m.fx&&window.L2FX&&L2FX.tem(m.fx))L2FX.toca(m.fx,{x:mo.x,y:y+1,z:mo.z});}catch(_){}if(m.n)floatText(m.n.toUpperCase(),'#d9b8ff',18,{x:mo.x,z:mo.z,y:2.8*((mo.T&&mo.T.size)||1)*(mo.esc||1)});});}
 function mobSrvDano(m){if(S.pdead)return;if(m.z&&!teleDentro(m.z,S.px,S.pz,.35))return;/* [chefes-marcados] golpe marcado: so pega quem esta dentro da marca */var hp0=S.php;playerTakeHit({dmg:m.dmg,cost:m.cost||24,parry:!!m.parry,aoe:!!m.aoe,interrupt:!!m.interrupt,stun:m.stun||0,onParry:function(){}});if(S.php<hp0&&m.de&&window.Net&&Net.refleteMob&&bStL2('reflectDam').add>0)Net.refleteMob(m.de);/* [24/12] Blazing Skin / Reflect Damage contra mob */}
 /* <<< [chefes-marcados] */
-function mobSrvFxRes(m){try{var mo=MOBS.filter(function(x){return x.nid===m.id;})[0];if(!mo)return;floatText(m.ok?(m.k==='dorme'?'DORMINDO':m.k==='prende'?'PRESO':m.k==='medo'?'MEDO':'PUXADO'):(m.mt==='imune'?'IMUNE':'RESISTIU'),m.ok?'#ffc83a':'#c8d0e0',20,{x:mo.x,z:mo.z,y:2.8*((mo.T&&mo.T.size)||1)*(mo.esc||1)});}catch(_){}}/* [puxao] resultado do servidor */
+function mobSrvFxRes(m){try{var mo=MOBS.filter(function(x){return x.nid===m.id;})[0];if(!mo)return;floatText(m.ok?(m.k==='dorme'?'DORMINDO':m.k==='stun'?'ATORDOADO':m.k==='para'?'PARALISADO':m.k==='prende'?'PRESO':m.k==='medo'?'MEDO':m.k==='letal'?'LETHAL STRIKE':'PUXADO'):(m.mt==='imune'?'IMUNE':'RESISTIU'),m.ok?'#ffc83a':'#c8d0e0',20,{x:mo.x,z:mo.z,y:2.8*((mo.T&&mo.T.size)||1)*(mo.esc||1)});}catch(_){}}/* [puxao] resultado do servidor */
 function mobSrvDano(m){if(S.pdead)return;if(m.z&&!teleDentro(m.z,S.px,S.pz,.35))return;/* [chefes-marcados] golpe marcado: so pega quem esta dentro da marca */var hp0=S.php;playerTakeHit({dmg:m.dmg,cost:m.cost||24,parry:!!m.parry,aoe:!!m.aoe,interrupt:!!m.interrupt,stun:m.stun||0,onParry:function(){}});if(S.php<hp0&&m.de&&window.Net&&Net.refleteMob&&bStL2('reflectDam').add>0)Net.refleteMob(m.de);/* [24/12] Blazing Skin / Reflect Damage contra mob */}
 function mobSrvTiro(e){/* projetil angular (cristal) do mob a distancia ate o alvo; o dano chega depois como mdmg */
   var mo=mobPorId(e.id);if(!mo)return;var cor=parseInt(((mo.T&&mo.T.css)||'#43d9ff').slice(1),16);
@@ -5885,7 +5887,7 @@ function damageMob(m,dmg,an){
   if(m&&!m.dead){var crit=an.crit=!an.dome&&critDoGolpe(an);if(crit)dmg=Math.round(dmg*(P.critMult||1.5));/* [critico] sorteado a cada golpe; numero azul */}
   if(m&&!m.dead){S.ultMob=m;S.ultMobT=performance.now();}/* [alvo] */
   if(m.dead)return;
-  if(m.net&&window.Net){if(m.srv){Net.mhit(m.nid,dmg,an);m._euT=performance.now()/1000;}else Net.dg({k:'hit',id:m.nid,d:dmg});}/* [dg-grupo] a vida do mob e do lider; [mobs-servidor] ou do servidor */
+  if(m.net&&window.Net){if(m.srv){Net.mhit(m.nid,dmg,an);m._euT=performance.now()/1000;if(an.skill&&Net.mfx){if(an.skill.sono)Net.mfx(m.nid,{k:'dorme',s:an.skill.sono,a:an.skill.golpe&&an.skill.golpe.e==='stun'||(an.skill.l2&&an.skill.l2.tipo==='STUN')?1:0});if(an.skill.cc)Net.mfx(m.nid,{k:an.skill.cc.e,s:an.skill.cc.t,so:an.skill.so});}/* [26/12/2026] atordoar, dormir, prender e medo no mob do servidor, igual a cidade */}else Net.dg({k:'hit',id:m.nid,d:dmg});}/* [dg-grupo] a vida do mob e do lider; [mobs-servidor] ou do servidor */
   mobEngaja(m);/* [agressao] apanhou: ataca (e chama so os vizinhos parados) */
 
   if(m.stun>0)dmg=Math.round(dmg*1.35);
@@ -5953,8 +5955,9 @@ function hitMobs(an,rng,half){
 
   if(!MOBS.length||an.noRange)return 0;
 
+  if(!an.skill&&S.nat&&armaTipoL2()==='POLE'){if(S.nat.alc)rng*=80/66;if(S.nat.ang)half=Math.min(Math.PI,half*1.5);}/* [sa] Long Blow e Wide Blow */
   var n=0,full=half>=3.1,capL=0,LISTA=MOBS;
-  if(!an.skill&&S.nat&&armaTipoL2()==='POLE'){capL=1+(S.nat.ac|0)+(bStL2('atkCountMax').add|0);LISTA=MOBS.slice().sort(function(a,b){return Math.hypot(a.x-S.px,a.z-S.pz)-Math.hypot(b.x-S.px,b.z-S.pz);});}/* [05/12/2026] lanca do L2: acerta 1 + Polearm Mastery (5/10) + Fell Swoop (1-5) alvos, os mais perto */
+  if(!an.skill&&S.nat&&armaTipoL2()==='POLE'){capL=1+(S.nat.ac|0)+(bStL2('atkCountMax').add|0);LISTA=MOBS.slice().sort(function(a,b){return Math.hypot(a.x-S.px,a.z-S.pz)-Math.hypot(b.x-S.px,b.z-S.pz);});}else if(!an.skill){capL=1;var nM=function(q){var x=q.x-S.px,z=q.z-S.pz;return Math.hypot(x,z)+Math.abs(angDiff(S.face,Math.atan2(x,z)))*2.5;};LISTA=MOBS.slice().sort(function(a,b){return nM(a)-nM(b);});}/* [um-alvo 26/12/2026] dono: o ataque padrao pega UM alvo so, como no L2 (o que esta na mira); so a lanca pega varios *//* [05/12/2026] lanca do L2: acerta 1 + Polearm Mastery (5/10) + Fell Swoop (1-5) alvos, os mais perto */
 
   LISTA.forEach(function(m){
 
@@ -7279,6 +7282,13 @@ function ssTiro(an){/* [soulshot] o servidor desconta; aqui aplica o bonus no da
 }
 function ssRecebido(m){if(!m||!m.id)return;if(m.fim)SS_AUTO=SS_AUTO.filter(function(k){return k!==m.id;});var tinha=CONSUM[m.id]|0;if(m.n>0)CONSUM[m.id]=m.n;else{delete CONSUM[m.id];if(tinha){try{Chat.sistema('Seus '+(window.Loja?Loja.nome(m.id):m.id)+' acabaram.');}catch(_){}}}try{Loja.atualiza();if(!(m.n>0))renderInv();/* [item-acabou] some tambem da mochila aberta */}catch(_){}}
 function curaDoServidor(hp,m){if(typeof hp==='number'){S.php=hp;renderHud();if(m&&m.de&&(m.q|0)>0)floatText('+'+(m.q|0),'#7dff9a',22,'p');}}/* [clerigo] cura de outro jogador mostra o valor */
+/* [sa 26/12/2026] avisos do servidor: vida que a arma da ou tira, SA colocado no ferreiro, Soul Crystal que subiu e o uso do cristal no mob (skill 2096 do L2: 1,2 s) */
+function saRecebe(m){
+  if(m.t==='sahp'){if(S.pdead||S.php<=0)return;S.php=clamp(S.php+(+m.d||0),1,S.pmax);if(m.d>0)floatText('+'+Math.round(m.d),'#7dff9a',15,'p');renderHud();return;}
+  if(m.t==='saok'){if(!som('classe'))som('moeda');banner('SPECIAL ABILITY',m.nome,'#ffd166');return;}
+  if(m.t==='cristal'){som('classe');banner('SOUL CRYSTAL','Subiu para o nível '+m.nv,{red:'#ff7a6b',green:'#7ddc8a',blue:'#7fb6ff'}[m.cor]||'#ffd166');return;}
+  if(m.t==='scuso'&&typeof pergIni==='function')pergIni({nome:'Soul Crystal',conj:+m.d||1.2});
+}
 function dropRecebido(m){if(m&&(m.adena>0||(m.itens&&m.itens.length)))try{Expedicao.ev('drop');}catch(_){}
   var R=ITM.rarities;
   if(m.adena>0){som('moeda');try{Chat.sistema('Você obteve '+m.adena+' Adena.');}catch(_){}}
@@ -7294,7 +7304,7 @@ function applyStats(){
 
   var AT=(function(){if(S.nat)return null;/* [L2] dono 02/12/2026: atributos so do L2 - pontos antigos nao mexem em dano/defesa/estamina/corrida */var PR=DATA.prog,c=PR&&PR.classes&&PR.classes[S.classe],e=PR&&PR.efeitos;if(!c||!e||!S.atr)return null;var b=c.inicial,d=function(k){return Math.max(0,(S.atr[k]|0)-(b[k]|0));};return {dano:d(c.danoAttr)*e.danoPct,vida:d('vit')*e.vidaPorVit+((S.lvl||1)-1)*(e.vidaPorNivel||0),defesa:d('vit')*e.defesaPorVit,estamina:d('vit')*e.estaminaPorVit,run:Math.min(e.corridaMax,d('agi')*e.corridaPorAgi)};})();/* [atributos] pontos do status (U) */
   if(AT){ST.dano+=AT.dano;ST.vida+=AT.vida;ST.defesa+=AT.defesa;ST.estamina+=AT.estamina;}
-  var CJ=null;try{CJ=ArmaGrau.conjunto(ITM,INV.equip,baseOf,findItem);}catch(_){}S.conj=CJ;
+  var CJ=null;try{CJ=S.nat?null:ArmaGrau.conjunto(ITM,INV.equip,baseOf,findItem);}catch(_){}S.conj=CJ;/* com os status do L2 o set completo vem do servidor (l2_conjuntos.json) */
   if(CJ){
     if(CJ.dano) ST.dano += CJ.dano;
     if(CJ.defesa) ST.defesa = (ST.defesa || 0) + CJ.defesa;
@@ -7988,7 +7998,7 @@ function buildPad(){
 
   var host=location.hostname;if(host!=='localhost'&&host!=='127.0.0.1')return;
 
-  window.__dbg={cam:cam,camera:camera,player:player,vrm:function(){return vrm;},boss:function(){return boss;},enemy:enemy,scene:scene,fx:{slashArc:slashArc,groundRing:groundRing,lightColumn:lightColumn,streak:streak,spark:spark,burst:burst},applyHit:applyHit,dgHub:dgHub,dgStart:dgStart,killMob:typeof killMob!=='undefined'?killMob:removeMob,DG:DG,MOBS:MOBS,OBST:OBST,dgLoadRoom:dgLoadRoom,BOSS:function(){return BOSS_ON;},SFX:SFX,S:S,P:P,INV:function(){return INV;},ST:function(){return ST;},dropLoot:dropLoot,mkItem:mkItem,addItem:addItem,equipItem:equipItem,setWeapon:setWeapon,addMastery:addMastery,mast:function(){return {lv:mastLevel(),xp:mastXp()};}};/* so localhost: permite testes automaticos ler/alterar o estado */
+  window.__dbg={cam:cam,camera:camera,player:player,vrm:function(){return vrm;},boss:function(){return boss;},enemy:enemy,scene:scene,fx:{slashArc:slashArc,groundRing:groundRing,lightColumn:lightColumn,streak:streak,spark:spark,burst:burst},applyHit:applyHit,dgHub:dgHub,dgStart:dgStart,killMob:typeof killMob!=='undefined'?killMob:removeMob,DG:DG,MOBS:MOBS,OBST:OBST,dgLoadRoom:dgLoadRoom,BOSS:function(){return BOSS_ON;},SFX:SFX,S:S,P:P,INV:function(){return INV;},ST:function(){return ST;},dropLoot:dropLoot,mkItem:mkItem,addItem:addItem,equipItem:equipItem,setWeapon:setWeapon,addMastery:addMastery,mast:function(){return {lv:mastLevel(),xp:mastXp()};},castSkill:castSkill,SK:function(){return SK;}};/* so localhost: permite testes automaticos ler/alterar o estado */
 
   var box=document.createElement('div');box.id='dev';box.style.cssText='position:fixed;left:10px;top:10px;bottom:10px;width:min(340px,92vw);z-index:7;overflow:auto;display:none;pointer-events:auto;background:rgba(8,14,30,.94);border:1px solid #f5c451;border-radius:6px;padding:10px 12px;font:11px system-ui;color:#e8f0ff';
 
@@ -8512,7 +8522,7 @@ var focus=new THREE.Vector3(0,1,6);
 function alcanceBasico(r,chefe){/* chefe antigo: projetil pega a 1,1 m dele e o corpo a corpo conta ate o centro */
   var b=DATA.armas&&DATA.armas[WPN]&&DATA.armas[WPN].basico;
   if(((L2CLS[WPN]&&!comArco())||WPN==='book')&&b&&b.proj)return b.range+(chefe?1.1:r);
-  if(usaGrip()&&gripL2()==='Bow')return 15+(chefe?1.1:r);
+  if(usaGrip()&&gripL2()==='Bow')return 15+((S.nat&&S.nat.arc)||0)+(chefe?1.1:r);
   if(WPN==='staff')return ((b&&b.alcance)||10)+1.4+r*.6;
   return MRANGE.sweep[0]+(chefe?0:r*.6);
 }
@@ -10013,7 +10023,7 @@ try{MagoFX.init(THREE,scene);}catch(_){}/* [mago] efeitos da Shuriken de Vento *
 try{MagoFX2.init(THREE,scene);}catch(_){}try{ClerigoFX.init(THREE,scene);}catch(_){}try{Object.keys(DATA.armas||{}).forEach(function(k){var w=DATA.armas[k];if(w&&w.sons)SFX.addSons(w.sons,k===WPN);});}catch(_){}/* [classes-l2] sons nativos de cada classe (so baixa os da sua) */try{L2FX.init(THREE,scene);}catch(_){}/* [l2fx] efeitos nativos do L2 (posicao absoluta) */try{ElementalFX.init(THREE,scene);}catch(_){}/* [elemental] */try{GuerreiroFX.init(THREE,scene);}catch(_){}try{RemoteVis.init(THREE,scene);}catch(_){}try{GuerreiroFX.preparar({renderer:renderer,camera:camera,scene:scene,rt:function(){if(BLOOM.on){bloomInit();return BLOOM.rt;}return null;},rig:function(){return WPN==='sword'?vrm:null;}});}catch(_){}/* [guerreiro] sobe texturas e compila os shaders dos efeitos antes da 1a skill *//* [guerreiro] *//* [clerigo] *//* [mago] skills 2 a 5 (js/mago_fx2.js) */
 try{PerfLog.init(renderer,scene,function(){var o={pg:'arena'};try{var st=Net.status();o.mapa=st.mapa;o.canal=st.canal;o.rem=st.remotos;}catch(e){}try{o.mobs=MOBS.length;}catch(e){}try{o.dg=!!DG.on;}catch(e){}try{o.boss=!!BOSS_ON;}catch(e){}return o;});}catch(_){}/* [perf] log de desempenho (so no aparelho; Config > LOG DE DESEMPENHO) */
 try{Chat.init({enviar:function(t,c){if(!Net.chat(t,c))Chat.sistema('Sem conexao com o servidor: a mensagem nao foi enviada.');}});}catch(_){}/* [chat] Enter abre; # = grupo */
-try{ItemInfo.init({base:baseOf,classe:function(){return S.classe;},veste:function(id){return Object.keys(INV.equip).some(function(s){var i=INV.equip[s]&&findItem(INV.equip[s]);return !!(i&&i.base==='l2_'+id);});}});}catch(e){console.warn('ItemInfo',e);}/* [item-info] status dos itens como no L2 */try{Loja.init({estado:lojaEstado,comprar:function(l,id,q){Net.loja('comprar',{loja:l,id:id,qtd:q});},vender:function(uid){Net.loja('vender',{uid:uid});},encantar:function(uid){Net.loja('encantar',{uid:uid});},arm:function(k,o){Net.arm(k,o);},desc:function(i){var b=baseOf(i.base),r=ITM.rarities[i.rar]||{};return {nome:b?b.name:i.base,cor:r.css,raridade:r.name};},usar:usarConsumivel,equip:function(id){var b=baseOf(id);if(!b||(b.weapon&&!armaServe(b)))return null;if(b.tipo&&ITM.armaduraClasse&&S.classe){var _tp=ITM.armaduraClasse[S.classe];if(_tp&&_tp.indexOf(b.tipo)<0)return null;}return {preco:b.l2&&b.preco>0?Math.round(b.preco*1.15):0,nome:b.name,slot:b.slot,grau:b.grau||'sem',tag:grauTag(b),stats:statTxt(b.stats),tipo:ITM.slots[b.slot],ico:window.InvUI?InvUI.icone(b,{tam:30}):''};}});}catch(_){}/* [loja] tecla H = pocao; [graus] equipamento a venda */
+try{ItemInfo.init({base:baseOf,classe:function(){return S.classe;},veste:function(id){return Object.keys(INV.equip).some(function(s){var i=INV.equip[s]&&findItem(INV.equip[s]);return !!(i&&i.base==='l2_'+id);});}});}catch(e){console.warn('ItemInfo',e);}/* [item-info] status dos itens como no L2 */try{Loja.init({estado:lojaEstado,comprar:function(l,id,q){Net.loja('comprar',{loja:l,id:id,qtd:q});},vender:function(uid){Net.loja('vender',{uid:uid});},encantar:function(uid){Net.loja('encantar',{uid:uid});},sa:function(uid,alvo){Net.loja('sa',{uid:uid,alvo:+alvo});},cristal:function(cor){Net.loja('cristal',{cor:cor});},arm:function(k,o){Net.arm(k,o);},desc:function(i){var b=baseOf(i.base),r=ITM.rarities[i.rar]||{};return {nome:b?b.name:i.base,cor:r.css,raridade:r.name};},usar:usarConsumivel,equip:function(id){var b=baseOf(id);if(!b||(b.weapon&&!armaServe(b)))return null;if(b.tipo&&ITM.armaduraClasse&&S.classe){var _tp=ITM.armaduraClasse[S.classe];if(_tp&&_tp.indexOf(b.tipo)<0)return null;}return {preco:b.l2&&b.preco>0?Math.round(b.preco*1.15):0,nome:b.name,slot:b.slot,grau:b.grau||'sem',tag:grauTag(b),stats:statTxt(b.stats),tipo:ITM.slots[b.slot],ico:window.InvUI?InvUI.icone(b,{tam:30}):''};}});}catch(_){}/* [loja] tecla H = pocao; [graus] equipamento a venda */
 try{Expedicao.init({pagina:'arena',mapa:MAPA_ABERTO,S:function(){return S;}});}catch(_){}/* [expedicao] tutorial ate o Nv 20 (js/expedicao.js) */
 setTimeout(function(){try{Chat.sistema('Você entrou em: '+((function(){var q=location.search;if(/[?&]go=pvp/.test(q))return 'Arena PvP - Casa do Baium';if(/[?&]mode=duel/.test(q))return 'Casa do Baium';var m=/[?&]mapa=(fortress|blazing_swamp|curuma|dion)/.exec(q);if(m)return {fortress:'Fortaleza',blazing_swamp:'Pântano Flamejante',curuma:'Torre de Cruma'}[m[1]];if(/[?&]go=/.test(q))return 'Torre do Baium';return 'Santuário';})())+'.');}catch(_){}},2500);/* [chat] aviso de zona */
 try{Musica.init({lugar:function(){var q=location.search;if(/[?&]go=pvp/.test(q))return 'pvp';var m=/[?&]mapa=(fortress|blazing_swamp|curuma|dion)/.exec(q);if(m)return m[1];if(BOSS_ON&&!S.dead)return 'chefe';return 'torre';},mudo:function(){return SFX.isMuted();}});}catch(_){}/* [musica] faixas do L2 por lugar (data/musica.json) */
@@ -10024,7 +10034,7 @@ Net.init({
   armaRemota:function(rig,b){try{ArmaGrau.aplica(rig,b?baseOf(b):null,attachL2Item);}catch(_){}},/* [graus] arma do grau nos outros jogadores */
   ms:mobSrvSnap,mdmg:mobSrvDano,mtiro:mobSrvTiro,mtele:function(e){if(window.MobFx)MobFx.chefe(e,mobFxCtx);},mhab:function(e){if(window.MobFx)MobFx.recebe(e,mobFxCtx);},/* [skills-mob] */mfxr:mobSrvFxRes,dgs:dgsRecebe,/* [mobs-servidor] [dg-servidor] */
   getY:function(){return Torre.on?Torre.y:undefined;},alturaRemota:function(y){return Torre.on?y-Torre.baseY:0;},chaoRemoto:function(x,z){return 0;},/* [mapas-multi] arena baium chao fixo em 0 */
-  inv:invDoServidor,drop:dropRecebido,usou:usouRecebido,curaSrv:curaDoServidor,enc:encRecebido,ss:ssRecebido,cargas:cargasRecebidas,skfalha:skFalhaRecebida,bfim:buffFimRecebido,hpc:hpcRecebido,arm:function(m){try{Loja.armazem(m);}catch(_){}},/* [inventario-servidor] */
+  inv:invDoServidor,drop:dropRecebido,sa:saRecebe,/* [sa] */usou:usouRecebido,curaSrv:curaDoServidor,enc:encRecebido,ss:ssRecebido,cargas:cargasRecebidas,skfalha:skFalhaRecebida,bfim:buffFimRecebido,hpc:hpcRecebido,arm:function(m){try{Loja.armazem(m);}catch(_){}},/* [inventario-servidor] */
   THREE:THREE,scene:scene,camera:function(){return camera;},getS:function(){return S;},getVrm:function(){return vrm;},getWPN:function(){return WPN;},
   nome:function(){return localStorage.getItem('isblade.player_name')||'Heroi';},tipo:function(){return localStorage.getItem('isblade.char_type')||'fighter';},
   loadL2:function(url,cb){loadL2Player(url,{blade:0xdfe8ff,emis:0x3a5fb0,glow:0x5aa9ff,guard:0x8b7bff},cb);},

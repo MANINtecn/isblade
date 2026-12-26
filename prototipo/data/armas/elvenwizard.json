@@ -1360,7 +1360,12 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Invoca Boxer the Unicorn, que repoe MP. Gasta 3 Crystals: D-Grade e 30% do XP ganho enquanto estiver ativo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Invoca Boxer the Unicorn, que repoe MP. Gasta 3 Crystals: D-Grade e 30% do XP ganho enquanto estiver ativo. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "e_u011_a"
+        ]
+      }
     },
     {
       "name": "Summon Mirage the Unicorn",
@@ -1406,7 +1411,12 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Invoca Mirage the Unicorn, que ajuda no combate com magia de ataque. Gasta 1 Crystal: D-Grade e 90% do XP ganho. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Invoca Mirage the Unicorn, que ajuda no combate com magia de ataque. Gasta 1 Crystal: D-Grade e 90% do XP ganho. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "e_u011_a"
+        ]
+      }
     },
     {
       "name": "Energy Bolt",
@@ -2690,12 +2700,28 @@
         [
           20,
           1,
-          [["mReuse", "mul", 0.9, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.9,
+              null,
+              null
+            ]
+          ]
         ],
         [
           30,
           2,
-          [["mReuse", "mul", 0.85, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.85,
+              null,
+              null
+            ]
+          ]
         ]
       ]
     },

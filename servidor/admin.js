@@ -325,7 +325,7 @@ function heal(c, J, targetId){
 function setNick(c, J, novoNick, targetId){
   if(!CTX || !J) return;
   const limpo = String(novoNick || '').trim();
-  if(!limpo || limpo.length < 2 || limpo.length > 20){
+  if(!limpo || limpo.length < 2 || limpo.length > 20 || /[<>&"'`]/.test(limpo)){
     sis(J, '⚠️ Nick inválido! Deve conter entre 2 e 20 caracteres.');
     return;
   }
@@ -433,7 +433,7 @@ function preparar(c, J, m){
   if(!info){ sis(J, 'Classe desconhecida: ' + (cl || '(vazia)') + '.'); return; }
   const raca = R.RACA_L2[P.charType || P.race];
   if(raca && raca !== info.raca){ sis(J, info.nome + ' é da raça ' + R.NOME_RACA[info.raca] + ' e ' + A.nome + ' é ' + R.NOME_RACA[raca] + '. Escolha uma classe da raça dele.'); return; }
-  const lv = Math.max(info.nv, Math.min(80, Math.floor(+m.lv) || info.nv)), antes = P.classe, trocou = antes !== cl;
+  const lv = Math.max(info.nv, Math.min(80, Math.floor(+m.lv) || info.nv)), antes = P.classe, corpoA = P.charType, trocou = antes !== cl;
   if(CTX.Inv && CTX.Inv.garante) CTX.Inv.garante(P);
   if(((P.inv && P.inv.items) || []).length > 72){ sis(J, 'A mochila de ' + A.nome + ' está cheia. Peça para liberar espaço (8 lugares) e tente de novo. Nada foi alterado.'); return; }
   if(trocou){
@@ -447,7 +447,8 @@ function preparar(c, J, m){
   darKit(c, J, grauDoNivel(lv), A.id);
   if(CTX.enche) CTX.enche(A);
   CTX.Contas.grava();
-  if(trocou) CTX.envia(A, { t: 'admin_classe', classe: cl, raca: P.charType, nome: info.nome, lv });      /* o jogador recarrega ja com o corpo, as skills e a barra da classe nova */
+  if(trocou) CTX.difunde(c, { t: 'classe_fx', id: A.id }); if(trocou && P.charType !== corpoA) CTX.difunde(c, { t: 'ent_update', id: A.id, raca: P.charType });
+  if(trocou) CTX.envia(A, { t: 'admin_classe', classe: cl, raca: P.charType, nome: info.nome, lv });      /* troca na hora, sem recarregar */
   sis(J, 'Pronto: ' + A.nome + ' é ' + info.nome + ' Nv ' + lv + ' com o kit do grau ' + grauDoNivel(lv) + '.');
 }
 
@@ -528,7 +529,7 @@ function darKit(c, J, grauKey, targetId){
   { const suf = kit.grau === 'sem' ? '' : '_' + String(kit.grau).toLowerCase(); if(!inv.consum || typeof inv.consum !== 'object') inv.consum = {};
     const dar = id => { if(!(inv.consum[id] >= 1000)) inv.consum[id] = 1000; };
     if(wTipo === 'BOW' && !ehMago) dar('flecha' + suf);
-    dar((ehMago ? 'spiritshot' : 'soulshot') + suf); }
+    const tiro = (ehMago ? 'spiritshot' : 'soulshot') + suf; dar(tiro); inv.auto = [tiro]; }      /* [26/12/2026] ja entrega ligado: sem ele o golpe sai pela metade */
   alvo.en = kit.en;
   alvo.enV = kit.en;
   alvo.wb = wpnBase;

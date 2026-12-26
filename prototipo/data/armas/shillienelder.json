@@ -3647,12 +3647,21 @@
             "set",
             3.0
           ]
-        }
+        },
+        "fx": "wh_mental_shield_ta"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Holy Resistance"
+      "desc": "Holy Resistance",
+      "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
+        "ta": [
+          "wh_mental_shield_ta"
+        ]
+      }
     },
     {
       "name": "Wild Magic",
@@ -6806,17 +6815,41 @@
         [
           20,
           1,
-          [["mReuse", "mul", 0.9, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.9,
+              null,
+              null
+            ]
+          ]
         ],
         [
           30,
           2,
-          [["mReuse", "mul", 0.85, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.85,
+              null,
+              null
+            ]
+          ]
         ],
         [
           48,
           3,
-          [["mReuse", "mul", 0.8, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.8,
+              null,
+              null
+            ]
+          ]
         ]
       ]
     },

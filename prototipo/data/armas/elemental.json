@@ -1970,7 +1970,12 @@
       "cores": "aura",
       "som": "au_buff",
       "desc": "Invoca Mew the Cat, que ajuda no combate com magia de ataque. Gasta 1 Crystal: D-Grade e 90% do XP ganho. Aqui: em breve (a mecanica ainda nao existe no jogo).",
-      "auto": true
+      "auto": true,
+      "fxl2": {
+        "ca": [
+          "e_u011_a"
+        ]
+      }
     },
     {
       "name": "Energy Bolt",
@@ -3946,19 +3951,19 @@
         "reuse": 6000.0,
         "minLvl": 48,
         "niveis": [
-          [48, 770],
-          [56, 940],
-          [64, 1080],
-          [74, 1180]
+          [48, 1155],
+          [56, 1410],
+          [64, 1620],
+          [74, 1770]
         ],
         "el": 4
       },
       "unlock": 48,
       "niveis": [
-        [48, 770],
-        [56, 940],
-        [64, 1080],
-        [74, 1180]
+        [48, 1155],
+        [56, 1410],
+        [64, 1620],
+        [74, 1770]
       ],
       "mira": true,
       "mira_min": 3,
@@ -3973,17 +3978,27 @@
         "raio": 4.5,
         "ticks": [
           0,
+          1,
+          2,
           3,
+          4,
+          5,
           6,
+          7,
+          8,
           9,
+          10,
+          11,
           12,
-          15,
-          18,
-          21,
-          24,
-          27
+          13,
+          14
         ],
         "peso": [
+          1,
+          1,
+          1,
+          1,
+          1,
           1,
           1,
           1,
@@ -4042,7 +4057,15 @@
       "cores": "aura",
       "som": "au_mag",
       "desc": "Seed of Fire",
-      "auto": true
+      "auto": true,
+      "fxl2": {
+        "ca": [
+          "m_u006_a"
+        ],
+        "ta": [
+          "m_u022_b"
+        ]
+      }
     },
     {
       "name": "Aura Symphony",
@@ -7331,17 +7354,41 @@
         [
           20,
           1,
-          [["mReuse", "mul", 0.9, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.9,
+              null,
+              null
+            ]
+          ]
         ],
         [
           30,
           2,
-          [["mReuse", "mul", 0.85, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.85,
+              null,
+              null
+            ]
+          ]
         ],
         [
           48,
           3,
-          [["mReuse", "mul", 0.8, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.8,
+              null,
+              null
+            ]
+          ]
         ]
       ]
     },

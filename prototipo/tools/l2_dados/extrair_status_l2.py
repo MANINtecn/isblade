@@ -5,7 +5,7 @@ Saida: prototipo/data/l2_status.json. Uso: python tools/l2_dados/extrair_status_
 import re, os, glob, json, statistics
 ACIS = r"C:\TECX SOFTHOUSE\L2 IKARUS INTERCROW\L2 IKARUS PVP 300x\aCis 384 Dev V4\aCis 384 Dev V4\gameserver\data\xml"
 RAIZ = os.path.join(os.path.dirname(__file__), '..', '..')
-cls = {}
+cls, tabelas = {}, {}
 for f in glob.glob(os.path.join(ACIS, 'classes', '*.xml')):
     t = open(f, encoding='utf8').read(); n = os.path.basename(f)[:-4]
     g = lambda k: float(re.search(r'\b%s="([\d.]+)"' % k, t).group(1))
@@ -13,6 +13,9 @@ for f in glob.glob(os.path.join(ACIS, 'classes', '*.xml')):
     cls[n]['hp'] = [round(float(x), 2) for x in re.search(r'hpTable="([^"]+)"', t).group(1).split(';')]
     cls[n]['mp'] = [round(float(x), 2) for x in re.search(r'mpTable="([^"]+)"', t).group(1).split(';')]
     cls[n]['cp'] = [round(float(x), 2) for x in re.search(r'cpTable="([^"]+)"', t).group(1).split(';')]
+    for _c in re.finditer(r'<class><!--\s*(.*?)\s*-->(.*?)</class>', t, re.S):      # [26/12/2026] cada profissao tem a SUA tabela de vida, MP e CP (antes todas usavam a da classe inicial)
+        _n = {'shillensaint': 'shilliensaint', 'elffighter': 'elvenfighter', 'sorcerer': 'elemental', 'ghostsentinel': 'ghostsentinel'}.get(re.sub(r"[^a-z]", '', _c[1].lower()), re.sub(r"[^a-z]", '', _c[1].lower()))
+        tabelas[_n] = {k: [round(float(x), 2) for x in re.search(r'%sTable="([^"]+)"' % k, _c[2]).group(1).split(';')] for k in ('hp', 'mp', 'cp')}
     cls[n]['atkSpdBase'] = 300
     cls[n]['runSpd'] = g('runSpd'); cls[n]['hpReg'] = 1.5      # hpRegen nao vem no xml da classe: padrao do CreatureTemplate (1.5)
 D = json.load(open(os.path.join(RAIZ, 'data', 'dungeon.json'), encoding='utf8'))['mobs']
@@ -46,5 +49,6 @@ med = {}
 for lv, L in sorted(porNivel.items()):
     med[lv] = {k: round(statistics.median(x[k] for x in L), 2) for k in ('hp', 'mp', 'pAtk', 'pDef', 'mAtk', 'mDef', 'atkSpd', 'crit', 'str', 'con', 'dex', 'int', 'wit', 'men')}
 out = {'_nota': 'Gerado por tools/l2_dados/extrair_status_l2.py a partir do aCis. classes = template por raca/base; mobs = mobs do jogo (tipo l2_*); porNivel = mediana dos monstros do L2 do nivel (mobs que nao sao do L2).', 'classes': cls, 'mobs': mobs, 'porNivel': med}
+out['tabelas'] = tabelas
 open(os.path.join(RAIZ, 'data', 'l2_status.json'), 'w', encoding='utf8', newline='\n').write(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
-print('classes', len(cls), 'mobs do jogo', len(mobs), 'niveis', len(med))
+print('classes', len(cls), 'tabelas', len(tabelas), 'mobs do jogo', len(mobs), 'niveis', len(med))

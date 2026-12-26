@@ -33,7 +33,11 @@
   function chao(x, z){ try { return window.fxChao ? window.fxChao(x, z) || 0 : 0; } catch(e){ return 0; } }
   function l2(nomes, o){ if(!window.L2FX || !L2FX.pronto || !nomes) return false; var ok = false; (Array.isArray(nomes) ? nomes : [nomes]).forEach(function(n){ if(n && L2FX.tem(n) && L2FX.toca(n, o)) ok = true; }); return ok; }
   E.l2 = l2;
-  E.l2Conjura = function(sk, x, z, face){ return !!(sk && sk.fxl2 && l2(sk.fxl2.ca, { x: x, y: chao(x, z) + 1.0, z: z, face: face, dura: 1.0 })); };
+  /* golpe em volta (Whirlwind, Thunder Storm, Tribunal) ganha a onda no chao; `jaConjurou` = o efeito de conjurar ja saiu no comeco do proprio golpe (VfxL2.acompanha), aqui so o do instante do acerto (_cs, _ra) [26/12/2026] */
+  E.l2Conjura = function(sk, x, z, face){ if(!sk || !sk.fxl2) return false; var L = sk.fxl2.ca || [], V = window.VfxL2;
+    if(V && V.jaConjurou && V.jaConjurou(sk)) L = L.filter(function(n){ return /_(cs|ra)$/.test(n); });
+    if(V && V.giro && sk.fx === 'golpe' && !sk.proj && !sk.area && sk.half >= 3) V.giro(sk, x, z);
+    return l2(L, { x: x, y: chao(x, z) + 1.0, z: z, face: face, dura: 1.0 }); };
   E.l2Alvo = function(sk, x, z, face, y){ return !!(sk && sk.fxl2 && l2(sk.fxl2.ta, { x: x, y: (y != null ? y : chao(x, z) + 1.0), z: z, face: face })); };
   /* projetil 'l2:<voa>|<alvo>|<reserva>': o que voa e o efeito do L2 preso ao projetil; no acerto toca o do alvo */
   function criarL2(vis, escala){
@@ -300,7 +304,7 @@
   }
   E.swing = function(fx, x, z, face, sk){
     if(!T || !cena) return; var R = (sk && sk.range) || 6;
-    if(sk && sk.fxl2 && window.L2FX && L2FX.pronto){ var foi = E.l2Conjura(sk, x, z, face); if(!sk.proj && !sk.area && !sk.suporte && sk.fxl2.ta){ var d = Math.min(R, 3) * (sk.half >= 3 ? 0 : 0.8); E.l2Alvo(sk, x + Math.sin(face) * d, z + Math.cos(face) * d, face); foi = true; } return; }      /* conjuracao (e golpe a frente) nativos. [29/11/2026 dono] skill do L2 com efeito nativo = SO o nativo: sem clarao/particulas nossas por cima */
+    if(sk && sk.fxl2 && window.L2FX && L2FX.pronto){ var foi = E.l2Conjura(sk, x, z, face); if(!sk.proj && !sk.area && !sk.suporte && sk.fxl2.ta){ var d = Math.min(R, 3) * (sk.half >= 3 ? 0 : 0.8); E.l2Alvo(sk, x + Math.sin(face) * d, z + Math.cos(face) * d, face); if(sk.fx === 'golpe' && sk.half < 3 && window.VfxL2 && VfxL2.golpe) VfxL2.golpe(sk, x + Math.sin(face) * d, z + Math.cos(face) * d, { px: x, pz: z, face: face, nativo: false }); foi = true; } return; }      /* conjuracao (e golpe a frente) nativos. [29/11/2026 dono] skill do L2 com efeito nativo = SO o nativo: sem clarao/particulas nossas por cima */
     if(fx === 'aura_flare'){ auraFlare(x, z, face, sk); return; }
     if(fx === 'aura_flash'){ auraFlash(x, z, R); return; }
     if(fx === 'aura_burn'){ auraFlare(x, z, face, sk, P.aura); return; }

@@ -148,7 +148,10 @@
       "desc": "Concentra forca para um golpe feroz. Usada com espada ou arma de impacto. Over-hit possivel. Aqui: golpe a frente.",
       "fxl2": {
         "ca": [
-          "at_power_strike_cs"
+          "s_u002_a"
+        ],
+        "ta": [
+          "p_u004_a"
         ]
       }
     },
@@ -239,8 +242,10 @@
       "desc": "Um ataque potencialmente mortal. Exige adaga. Aqui: golpe a frente.",
       "fxl2": {
         "ca": [
-          "at_mortal_blow_ca",
-          "at_mortal_blow_cs"
+          "s_u001_a"
+        ],
+        "ta": [
+          "s_u001_b"
         ]
       }
     },
@@ -336,7 +341,15 @@
       "fx": "golpe",
       "cores": "aura",
       "som": "au_golpe",
-      "desc": "Uma rajada mortal disparada com arco. Over-hit possivel. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Uma rajada mortal disparada com arco. Over-hit possivel. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "s_u003_a"
+        ],
+        "ta": [
+          "s_u003_b"
+        ]
+      }
     },
     {
       "name": "Defense Aura",
@@ -717,7 +730,15 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
-      "desc": "Unlock"
+      "desc": "Unlock",
+      "fxl2": {
+        "ca": [
+          "m_u004_a"
+        ],
+        "ta": [
+          "m_u004_b"
+        ]
+      }
     },
     {
       "name": "Poison Recovery",
@@ -1195,7 +1216,16 @@
       "fx": "golpe",
       "cores": "aura",
       "som": "au_golpe",
-      "desc": "Stunning Shot"
+      "desc": "Stunning Shot",
+      "fxl2": {
+        "ca": [
+          "s_u505_a"
+        ],
+        "ta": [
+          "s_u505_b",
+          "s_u003_b"
+        ]
+      }
     },
     {
       "name": "Entangle",
@@ -1276,6 +1306,226 @@
           "ph_zero_g_ta"
         ]
       }
+    },
+    {
+      "name": "Accuracy",
+      "pose": "e_s6",
+      "cd": 0.5,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#ffe08a",
+      "iconPng": "skill256",
+      "l2": {
+        "id": 256,
+        "tipo": "CONT",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 0,
+        "minLvl": 24,
+        "niveis": [
+          [24, 0]
+        ],
+        "stNiveis": [
+          [
+            24,
+            {
+              "accCombat": [
+                "add",
+                3.0
+              ],
+              "grupo": [
+                "set",
+                "liga256"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 24,
+      "suporte": {
+        "tipo": "buffl2",
+        "liga": 1,
+        "nome": "Accuracy",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 86400,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "accCombat": [
+            "add",
+            3.0
+          ],
+          "grupo": [
+            "set",
+            "liga256"
+          ],
+          "ordem": [
+            "set",
+            1
+          ]
+        }
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Accuracy"
+    },
+    {
+      "name": "Vicious Stance",
+      "pose": "e_s6",
+      "cd": 0.5,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#ffe08a",
+      "iconPng": "skill312",
+      "l2": {
+        "id": 312,
+        "tipo": "CONT",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 0,
+        "minLvl": 20,
+        "niveis": [
+          [20, 0],
+          [24, 0],
+          [28, 0],
+          [32, 0],
+          [36, 0]
+        ],
+        "stNiveis": [
+          [
+            20,
+            {
+              "cAtkAdd": [
+                "add",
+                35.0
+              ],
+              "grupo": [
+                "set",
+                "liga312"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            24,
+            {
+              "cAtkAdd": [
+                "add",
+                48.0
+              ],
+              "grupo": [
+                "set",
+                "liga312"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            28,
+            {
+              "cAtkAdd": [
+                "add",
+                64.0
+              ],
+              "grupo": [
+                "set",
+                "liga312"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            32,
+            {
+              "cAtkAdd": [
+                "add",
+                84.0
+              ],
+              "grupo": [
+                "set",
+                "liga312"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            36,
+            {
+              "cAtkAdd": [
+                "add",
+                109.0
+              ],
+              "grupo": [
+                "set",
+                "liga312"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 20,
+      "suporte": {
+        "tipo": "buffl2",
+        "liga": 1,
+        "nome": "Vicious Stance",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 86400,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "cAtkAdd": [
+            "add",
+            109.0
+          ],
+          "grupo": [
+            "set",
+            "liga312"
+          ],
+          "ordem": [
+            "set",
+            1
+          ]
+        }
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Vicious Stance"
     }
   ],
   "passivas": [

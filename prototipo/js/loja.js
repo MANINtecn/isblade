@@ -54,6 +54,29 @@
     });
     return out;
   }
+  /* [sa 26/12/2026] SA (Special Ability) no ferreiro, como no L2: arma + Soul Crystal da cor e do nivel + Gemstones + adena. data/l2_sa.json so e baixado quando a aba abre */
+  var SAD = null, saPed = false, saArma = '', CORC = { red: ['Vermelho', '#ff7a6b'], green: ['Verde', '#7ddc8a'], blue: ['Azul', '#7fb6ff'] };
+  function icoSA(id){ return window.InvUI ? InvUI.icone(id, { tam: 32 }) : '<img src="assets/icones/' + id + '.png" width="32" height="32" alt="">'; }
+  function abaSA(s){
+    if(!SAD){ if(!saPed){ saPed = true; fetch('data/l2_sa.json?v=1').then(function(r){ return r.json(); }).then(function(j){ SAD = j.armas; desenha(); }).catch(function(){ saPed = false; }); } return '<div class="msg">Carregando...</div>'; }
+    var cons = s.consum || {}, meu = Object.keys(cons).filter(function(k){ return /^sc_/.test(k) && cons[k] > 0; }), h = '';
+    h += '<div class="tt"><span>Seu Soul Crystal</span></div>';
+    if(!meu.length) h += '<div class="info"><small>Escolha a cor do cristal que a sua arma pede. Ele sobe de nível absorvendo a alma dos monstros: até o nível 5 em Dion (monstros 30 ou mais) e acima disso só na Prime.</small><div style="display:flex;gap:6px;margin-top:6px">' + ['red', 'green', 'blue'].map(function(c){ return '<button type="button" data-sc="' + c + '" style="color:' + CORC[c][1] + '">' + CORC[c][0] + '</button>'; }).join('') + '</div></div>';
+    else meu.forEach(function(k){ var c = D.consumiveis[k] || {}; h += '<div class="ln"><span class="ico">' + icoSA(k) + '</span><div class="n"><b style="color:' + (CORC[c.cor] || ['', '#fff'])[1] + '">' + esc(c.nome || k) + '</b><small>Nível ' + (c.cristal | 0) + '. ' + ((c.cristal | 0) < 5 ? 'Use no monstro nível 30 ou mais com menos da metade da vida e derrube-o.' : (c.cristal | 0) < 10 ? 'Sobe nos chefes e nos monstros da Prime.' : (c.cristal | 0) < 12 ? 'Sobe só com Zaken e Baium.' : (c.cristal | 0) < 15 ? 'Sobe só com o Baium.' : 'Nível máximo.') + '</small></div></div>'; });
+    var P = {}; for(var a in SAD){ var x = SAD[a]; if(x.de && !x.sem) (P[x.de] = P[x.de] || []).push([a, x]); }
+    var L2 = (s.todos || []).filter(function(i){ return /^l2_/.test(i.base || '') && P[i.base.slice(3)]; });
+    h += '<div class="tt"><span>Armas que recebem SA</span><span>' + L2.length + '</span></div>';
+    if(!L2.length) return h + '<div class="msg">Nenhuma arma sua recebe SA. No L2 ele entra em armas de grau C, B, A e S.</div>';
+    if(!L2.some(function(i){ return i.uid === saArma; })) saArma = L2[0].uid;
+    h += '<div class="gr" style="min-height:44px">' + L2.map(function(i){ return '<div class="cel' + (i.uid === saArma ? ' sel' : '') + '" data-saa="' + esc(i.uid) + '" data-ii="' + esc(i.base) + '|' + (i.en | 0) + '">' + (i.ico || icoSA(i.base)) + ((i.en | 0) ? '<span class="qt">+' + (i.en | 0) + '</span>' : '') + '</div>'; }).join('') + '</div>';
+    var it = L2.filter(function(i){ return i.uid === saArma; })[0]; h += '<div class="tt"><span style="color:#ffd166">' + ((it.en | 0) ? '+' + (it.en | 0) + ' ' : '') + esc(it.nome) + '</span><span>o encantamento fica</span></div>';
+    P[it.base.slice(3)].forEach(function(q){
+      var e = q[1], cid = 'sc_' + e.cor + '_' + e.nv, g = e.gem || [], tg = cons[g[0]] | 0, okC = (cons[cid] | 0) > 0, okG = tg >= g[1], okA = (s.adena | 0) >= (e.ad || 0), pode = okC && okG && okA, v = function(b){ return b ? '#7dff9a' : '#ff9a7a'; }, tx = window.ItemInfo && ItemInfo.saTexto ? ItemInfo.saTexto('l2_' + q[0]) : '';
+      h += '<div class="ln" style="align-items:flex-start"><div class="n"><b style="color:#ffd166">' + esc(e.n) + '</b>' + (tx ? '<small style="color:#cfc6b4">' + esc(tx) + '</small>' : '') +
+        '<small><span style="color:' + v(okC) + '">Cristal ' + CORC[e.cor][0].toLowerCase() + ' nível ' + e.nv + '</span> · <span style="color:' + v(okG) + '">' + tg.toLocaleString('pt-BR') + '/' + (g[1] | 0).toLocaleString('pt-BR') + ' ' + esc((D.consumiveis[g[0]] || {}).nome || '') + '</span>' + (e.ad ? ' · <span style="color:' + v(okA) + '">' + e.ad.toLocaleString('pt-BR') + ' A</span>' : '') + '</small></div>' +
+        '<button type="button" data-sam="' + esc(q[0]) + '"' + (pode ? '' : ' disabled style="opacity:.45"') + '>Colocar</button></div>'; });
+    return h;
+  }
   function vazias(n, col){ var r = Math.max(col * 2, Math.ceil(n / col) * col) - n, h = ''; for(var i = 0; i < r; i++) h += '<div class="cel vz"></div>'; return h; }
   function poe(id, q){ var cc = D.consumiveis[id]; if(cc && cc.lote) q = q * cc.lote; var x = null;      /* [soulshot 05/12/2026] tiro entra de lote em lote (100) */ cesta.forEach(function(c){ if(c.id === id && D.consumiveis[id]) x = c; }); if(x) x.q += q; else cesta.push({ id: id, q: q }); desenha(); }
   function info(sel, it8, s){
@@ -69,6 +92,7 @@
     el.classList.toggle('l2g', lojaAtual !== 'altran' && lojaAtual !== 'wilford');
     var s = op.estado ? op.estado() : {}, fer = lojaAtual === 'altran', h = '<div class="hd"><b>' + (quemAtual ? quemAtual.toUpperCase() + (fer ? ' · FORJA' : lojaAtual === 'wilford' ? ' · ARMAZÉM' : '') : fer ? 'ALTRAN · FORJA' : lojaAtual === 'wilford' ? 'WILFORD · ARMAZÉM' : lojaAtual === 'mammon' ? 'MAMMON' : 'GALLADUCCI') + '</b><span class="ad">Adena: ' + ((s.adena | 0).toLocaleString('pt-BR')) + '</span><button type="button" data-x="1">Fechar</button></div>' +
       (fer || lojaAtual === 'wilford' ? '' : '<div style="display:flex;gap:6px;margin-bottom:6px"><button type="button" data-aba="comprar" class="' + (aba === 'comprar' ? 'on' : '') + '">Comprar</button><button type="button" data-aba="vender" class="' + (aba === 'vender' ? 'on' : '') + '">Vender</button></div>');
+    if(fer) h += '<div style="display:flex;gap:6px;margin-bottom:6px"><button type="button" data-aba="comprar" class="' + (aba !== 'sa' ? 'on' : '') + '">Encantar</button><button type="button" data-aba="sa" class="' + (aba === 'sa' ? 'on' : '') + '">Special Ability (SA)</button></div>';
     if(!s.srv) h += '<div class="msg">' + (fer ? 'A forja' : 'A loja') + ' só funciona conectado ao servidor.</div>';
     else if(!D) h += '<div class="msg">Carregando...</div>';
     else if(lojaAtual === 'wilford'){
@@ -86,6 +110,7 @@
         mo.forEach(function(it){ h += '<div class="ln"><div class="n"><b' + (it.base ? ' data-ii-toque="1" data-ii="' + esc(it.base) + '|' + (it.en | 0) + '"' : '') + ' style="color:' + esc(it.cor || '#fff') + '">' + ((it.en | 0) ? '+' + (it.en | 0) + ' ' : '') + esc(it.nome) + '</b> <small>' + esc(it.raridade || it.rar) + '</small></div><span class="pr">' + C.taxa + ' A</span><button type="button" data-g="' + esc(it.uid) + '">Guardar</button></div>'; });
       }
     }
+    else if(fer && aba === 'sa') h += abaSA(s);
     else if(fer){
       var e = E();
       h += '<div class="msg" style="margin:0 0 6px">Até +' + e.seguro + ' é seguro. Depois, se falhar, o item <b style="color:#ff8a5a">quebra</b>. A arma brilha a partir de +4.</div>';
@@ -129,6 +154,9 @@
     el.innerHTML = h;
     el.querySelector('[data-x]').onclick = L.fechar;
     [].forEach.call(el.querySelectorAll('[data-aba]'), function(x){ x.onclick = function(){ aba = x.getAttribute('data-aba'); L._msg = ''; selG = null; desenha(); }; });
+    [].forEach.call(el.querySelectorAll('[data-sc]'), function(x){ x.onclick = function(){ if(op.cristal) op.cristal(x.getAttribute('data-sc')); }; });
+    [].forEach.call(el.querySelectorAll('[data-saa]'), function(x){ x.onclick = function(){ saArma = x.getAttribute('data-saa'); desenha(); }; });
+    [].forEach.call(el.querySelectorAll('[data-sam]'), function(x){ x.onclick = function(){ if(!x.getAttribute('data-ok')){ x.setAttribute('data-ok', '1'); x.textContent = 'Confirmar?'; return; } if(op.sa) op.sa(saArma, x.getAttribute('data-sam')); }; });
     [].forEach.call(el.querySelectorAll('[data-c]'), function(x){ x.onclick = function(){ if(op.comprar) op.comprar(lojaAtual, x.getAttribute('data-c'), +x.getAttribute('data-q')); }; });
     [].forEach.call(el.querySelectorAll('[data-v]'), function(x){ x.onclick = function(){ if(op.vender) op.vender(x.getAttribute('data-v')); }; });
     function dois(x, um, dois_){ var k = [].map.call(x.attributes, function(a){ return a.name + a.value; }).filter(function(v){ return /^data-g/.test(v); })[0]; x.onclick = function(){ var n = performance.now(); if(toqueAnt.k === k && n - toqueAnt.t < 350){ toqueAnt = {}; dois_(); } else { toqueAnt = { k: k, t: n }; um(); } }; }      /* toque = marca; dois toques = move (como o duplo clique do L2); a grade e redesenhada no 1o toque, por isso a memoria fica fora */

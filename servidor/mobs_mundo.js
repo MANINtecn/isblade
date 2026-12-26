@@ -1,4 +1,6 @@
 'use strict';
+/* [26/12/2026] Silent Move (aCis): mob agressivo nao percebe quem anda em silencio */
+const silencioso = (Q, t) => { if(Q.bL2) for(const k in Q.bL2) if(Q.bL2[k].ate > t && Q.bL2[k].st.silencio) return true; return false; };
 /* Mobs dos mapas abertos simulados no SERVIDOR (como no L2: todo mundo no canal ve e luta com os mesmos monstros). 08/11/2026, pedido do dono.
    Dados: prototipo/data/spots.json (spots por mapa), dungeon.json (mobs, agressao), progressao.json (XP), walkgrid do mapa (relevo/colisao).
    Um Mundo por canal de mapa aberto. O jogo (cliente) desenha os mobs pelo snapshot `ms` e manda o dano que causou (`mhit`);
@@ -218,7 +220,7 @@ class Mundo {
   alvoDe(m, t, vivos){
     if(m.foco && t < m.foco.ate){ const P = this.porId(vivos, m.foco.id); if(P) return P; }
     if(m.alvo){ const P = this.porId(vivos, m.alvo); if(P) return P; }
-    let b = null, bd = 1e9; for(const P of vivos){ const d = Math.hypot(P.x - m.x, P.z - m.z); if(d < bd){ bd = d; b = P; } } return b;
+    let b = null, bd = 1e9; for(const P of vivos){ if(silencioso(P, t) && !m.dano.has(P.id)) continue; const d = Math.hypot(P.x - m.x, P.z - m.z); if(d < bd){ bd = d; b = P; } } return b;
   }
   /* [passeio 23/12/2026] (Icaro: 'os mobs ficam parados, nao tem vida') aCis, AttackableAI.thinkActive: a cada segundo, 1 chance em 30 (RandomWalkRate) de ANDAR ate um ponto a ate
      200 unidades (MaxDriftRange = 10 m) de onde nasceu, na walkSpd do mob (escala 0,05 = a do personagem). Chefe e guarda nao passeiam (setNoRndWalk). O snap manda estado 3 = passeando. */
@@ -284,7 +286,7 @@ class Mundo {
     }
     let P = null;
     if(!m.engaj){
-      if(m.agr){ for(const Q of vivos) if(!(m.paz && m.paz[Q.id] > t) && !(m.poupa && m.poupa(Q)) && Math.hypot(Q.x - m.x, Q.z - m.z) <= (m.visao || this.A.visao) && Math.abs((Q.y || m.y) - m.y) < 4){ m.alvo = Q.id; this.engaja(m); break; } }
+      if(m.agr){ for(const Q of vivos) if(!silencioso(Q, t) && !(m.paz && m.paz[Q.id] > t) && !(m.poupa && m.poupa(Q)) && Math.hypot(Q.x - m.x, Q.z - m.z) <= (m.visao || this.A.visao) && Math.abs((Q.y || m.y) - m.y) < 4){ m.alvo = Q.id; this.engaja(m); break; } }
       if(!m.engaj){ this.passeia(m, dt, vk); return; }
     }
     m.dest = null;

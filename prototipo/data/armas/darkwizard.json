@@ -1147,7 +1147,12 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Invoca uma Shadow. Gasta 3 Crystals: D-Grade e 30% do XP ganho. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Invoca uma Shadow. Gasta 3 Crystals: D-Grade e 30% do XP ganho. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "e_u011_a"
+        ]
+      }
     },
     {
       "name": "Aura Burn",
@@ -1392,7 +1397,12 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Invoca uma Silhouette, que ajuda no combate com magia de ataque. Gasta 1 Crystal: D-Grade e 90% do XP ganho. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Invoca uma Silhouette, que ajuda no combate com magia de ataque. Gasta 1 Crystal: D-Grade e 90% do XP ganho. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "e_u011_a"
+        ]
+      }
     },
     {
       "name": "Sleep",
@@ -1790,7 +1800,7 @@
         "speed": 120,
         "width": 1.1,
         "pierce": false,
-        "visual": "energy_bolt",
+        "visual": "l2:|m_u006_c|",
         "escala": 1.1
       },
       "golpe": {
@@ -1799,7 +1809,15 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
-      "desc": "Dispara um ataque magico das trevas. Over-hit possivel. Aqui: na mira (ate 22.5 m)."
+      "desc": "Dispara um ataque magico das trevas. Over-hit possivel. Aqui: na mira (ate 22.5 m).",
+      "fxl2": {
+        "ca": [
+          "m_u003_a"
+        ],
+        "ta": [
+          "m_u006_c"
+        ]
+      }
     },
     {
       "name": "Corpse Life Drain",
@@ -2891,12 +2909,28 @@
         [
           20,
           1,
-          [["mReuse", "mul", 0.9, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.9,
+              null,
+              null
+            ]
+          ]
         ],
         [
           30,
           2,
-          [["mReuse", "mul", 0.85, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.85,
+              null,
+              null
+            ]
+          ]
         ]
       ]
     },

@@ -38,6 +38,9 @@
     '#stp .ms .ic.tr{filter:grayscale(1) brightness(.55);cursor:default;}',
     '#stp .ms .ic.sel{outline:1px solid #f5c451;}',
     '#stp .ms .ic b{position:absolute;right:0;bottom:-1px;font:bold 9px Tahoma,Arial;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000;}',
+    /* [descricao 26/12/2026] dono: "nao consigo clicar nelas e abrir a descricao": janela de informacao no molde da do item do L2 */
+    '#skInf{position:fixed;z-index:10020;display:none;width:236px;max-width:calc(100vw - 16px);box-sizing:border-box;padding:8px 10px;background:rgba(10,9,8,.95);border:1px solid #6b5a3a;box-shadow:0 0 0 1px #000,0 6px 18px rgba(0,0,0,.6);font:11px/1.45 Tahoma,Arial,sans-serif;color:#dcdcdc;pointer-events:none;}',
+    '#skInf .si-n{font-weight:bold;font-size:12px;color:#fff;}#skInf .si-n u{text-decoration:none;color:#ffd969;}#skInf .si-t{color:#b09b79;margin-bottom:3px;}#skInf i{font-style:normal;color:#a3a3a3;}#skInf .si-d{margin-top:5px;padding-top:5px;border-top:1px solid #3a3222;color:#e6dcc3;}#skInf .si-x{color:#ff8f7a;margin-top:3px;}',
     '#stp .ms .vz{position:absolute;left:0;top:120px;width:239px;text-align:center;color:#8a8a8a;}',
     '#stp .ac{position:absolute;left:0;top:65px;width:256px;height:335px;background:url("' + T + 'action_back.png") no-repeat 0 0 / 256px 512px;}',
     '#stp .ac .ic{position:absolute;width:32px;height:32px;background:#000 center/32px 32px no-repeat;cursor:pointer;}',
@@ -109,8 +112,13 @@
       if(a === 'aba'){ var f = ABAS[+b.getAttribute('data-i')][1]; if(f){ el._skH = null; f(); } }
       if(a === 'ac'){ var q = ACOES[+b.getAttribute('data-i')]; if(q) executaAcao(q[2], q[3]); return; }
       if(a === 'ska' || a === 'skp'){ skAba = a === 'ska' ? 'a' : 'p'; el._skH = null; render(); }
+      if(a === 'ic') infoSk(b, true);
       if(a === 'ic' && skAba === 'a' && !b.classList.contains('tr') && typeof window.__skParaBarra === 'function'){ var on = b.classList.contains('sel'); [].forEach.call(el.querySelectorAll('.ic.sel'), function(q){ q.classList.remove('sel'); }); window.__skParaBarra(on ? -1 : +b.getAttribute('data-i')); if(!on) b.classList.add('sel'); }
     });
+    el.addEventListener('pointerover', function(ev){ if(ev.pointerType !== 'mouse') return; var b = ev.target.closest && ev.target.closest('.ms .ic'); if(b) infoSk(b); else if(infEl && !infEl._fixo) someInfo(); });
+    el.addEventListener('pointerleave', function(ev){ if(ev.pointerType === 'mouse') someInfo(); });
+    document.addEventListener('pointerdown', function(ev){ if(infEl && infEl.style.display !== 'none' && !(ev.target.closest && ev.target.closest('#stp .ms .ic'))) someInfo(); }, true);
+    el.addEventListener('dragstart', someInfo);
     el.addEventListener('mouseover', function(ev){ var b = ev.target.closest && ev.target.closest('.aba'); if(b && !b.classList.contains('on')) b.style.backgroundImage = 'url("' + T + 'mainwndtabbtn' + (+b.getAttribute('data-i') + 1) + '_over.png")'; });
     el.addEventListener('mouseout', function(ev){ var b = ev.target.closest && ev.target.closest('.aba'); if(b) b.style.backgroundImage = 'url("' + TK + 'MainWndTabBtn' + (+b.getAttribute('data-i') + 1) + (b.classList.contains('on') ? 'On' : '') + '.png")'; });
     /* [arrasta-toque 26/12/2026] celular: puxa a skill com o dedo ate o botao de atalho */
@@ -178,16 +186,43 @@
 
   /* [skills 05/12/2026] MagicSkillWnd do L2 (xdat: 256x335 em y=65 da MainWnd, fundo SkillWnd.skill_back, TabCtrl 12,8, grade ItemWindow 239x280 em 9,40:
      6 colunas de 32 px, passo 37 x 35). Ativas = skills aprendidas (arrastar para a barra ou clicar e tocar no slot); Passivas = passivas do aCis da classe. */
-  function renderSk(){
+  var infEl = null, DESC = null, NUM = null, skLista = [];
+  function carregaDesc(){ if(DESC) return; DESC = {}; NUM = {};
+    fetch('data/skills_desc.json?v=2').then(function(r){ return r.json(); }).then(function(j){ DESC = j; }).catch(function(e){ console.warn('[skills]', e); });
+    fetch('data/l2_skills.json?v=3').then(function(r){ return r.json(); }).then(function(j){ NUM = j.skills || {}; }).catch(function(e){ console.warn('[skills]', e); }); }
+  function someInfo(){ if(infEl) infEl.style.display = 'none'; }
+  function seg(ms){ return String(Math.round(ms / 100) / 10).replace('.', ',') + ' s'; }
+  /* linhas na ordem da janela do L2: nome e nivel, tipo, MP, alcance, tempos e o texto da skill */
+  function infoSk(b){
+    var k = skLista[+b.getAttribute('data-j')]; if(!k) return; carregaDesc();
+    if(!infEl){ infEl = document.createElement('div'); infEl.id = 'skInf'; document.body.appendChild(infEl); }
+    var n = (NUM && NUM[k.id]) || {}, mp = n.mp && (n.mp[Math.min(n.mp.length, k.lv) - 1] | 0), h = '', lin = function(r, v){ h += '<div><i>' + r + ' :</i> ' + v + '</div>'; };
+    h += '<div class="si-n">' + esc(k.name) + ' <u>Lv ' + k.lv + '</u></div><div class="si-t">' + (k.passiva ? 'Passive Skill' : 'Active Skill') + '</div>';
+    if(!k.passiva){
+      if(mp) lin('MP Consumption', mp);
+      if(k.poder) lin('Power', k.poder);
+      if(k.alcance) lin('Range', String(k.alcance).replace('.', ',') + ' m');
+      if(k.hit || n.hit) lin('Casting Time', seg(k.hit || n.hit));
+      if(k.cd) lin('Reuse Delay', seg(k.cd * 1000));
+    }
+    var d = (DESC && DESC[k.id]) || (k.desc && k.desc !== k.name ? k.desc : '');
+    if(d) h += '<div class="si-d">' + esc(d) + '</div>'; if(k.trava) h += '<div class="si-x">' + esc(k.trava) + '</div>';
+    infEl.innerHTML = h; infEl.style.display = 'block';
+    var r = b.getBoundingClientRect(), J = el.getBoundingClientRect(), w = infEl.offsetWidth, a = infEl.offsetHeight, x = J.right + 6, y = r.top;
+    if(x + w > innerWidth - 4) x = J.left - w - 6; if(x < 4){ x = Math.max(4, Math.min(innerWidth - w - 4, r.left)); y = r.bottom + 6; if(y + a > innerHeight - 4) y = r.top - a - 6; }
+    infEl.style.left = x + 'px'; infEl.style.top = Math.max(4, Math.min(innerHeight - a - 4, y)) + 'px';
+  }
+  function renderSk(){ carregaDesc();
     var D = typeof window.__skJanela === 'function' ? window.__skJanela() : { ativas: [], passivas: [] }, L = skAba === 'a' ? D.ativas : D.passivas, h = [], NV = aberto && skAba === 'a' && window.L2Hud && L2Hud.viuNovas ? L2Hud.viuNovas() : {};      /* [skill-nova] */
     h.push('<div class="tb"><b>Skills &amp; Magic</b><button type="button" class="x" data-a="x" title="Fechar (Esc)"></button></div><div class="abas">');
     ABAS.forEach(function(a, i){ h.push('<button type="button" class="aba' + (i === 1 ? ' on' : '') + '" data-a="aba" data-i="' + i + '" title="' + esc(a[0]) + '" style="left:' + (12 + i * 45) + 'px;background-image:url(\'' + TK + 'MainWndTabBtn' + (i + 1) + (i === 1 ? 'On' : '') + '.png\');' + (a[1] ? '' : 'opacity:.55;cursor:default;') + '"></button>'); });
     h.push('</div><div class="ms">',
       '<button type="button" class="tab' + (skAba === 'a' ? ' on' : '') + '" data-a="ska" style="left:12px">Active Skills</button>',
       '<button type="button" class="tab' + (skAba === 'p' ? ' on' : '') + '" data-a="skp" style="left:107px">Passive Skills</button><div class="gr">');
+    skLista = L;
     L.forEach(function(k, j){
       var x = 1 + (j % 6) * 37, y = 1 + Math.floor(j / 6) * 35, dica = k.name + ' (Lv ' + k.lv + ')' + (k.trava ? ' — travada: ' + k.trava : '') + (k.desc ? '\n' + k.desc : '');
-      h.push('<div class="ic' + (k.trava ? ' tr' : '') + (NV[k.name] && !k.trava ? ' nova' : '') + '" data-a="ic" data-i="' + (k.i == null ? -1 : k.i) + '"' + (skAba === 'a' && !k.trava ? ' draggable="true"' : '') + ' title="' + esc(dica) + '" style="left:' + x + 'px;top:' + y + 'px;background-image:url(\'' + esc(k.ico) + '\')"><b>' + k.lv + '</b></div>');
+      h.push('<div class="ic' + (k.trava ? ' tr' : '') + (NV[k.name] && !k.trava ? ' nova' : '') + '" data-a="ic" data-i="' + (k.i == null ? -1 : k.i) + '"' + (skAba === 'a' && !k.trava ? ' draggable="true"' : '') + ' data-j="' + j + '" aria-label="' + esc(dica) + '" style="left:' + x + 'px;top:' + y + 'px;background-image:url(\'' + esc(k.ico) + '\')"><b>' + k.lv + '</b></div>');
     });
     if(!L.length) h.push('<div class="vz">' + (skAba === 'a' ? 'Nenhuma skill aprendida.' : 'Nenhuma passiva aprendida.') + '</div>');
     h.push('</div></div>');
@@ -214,7 +249,7 @@
       carrega(function(){
         if(!el) build();
         aberto = (f === undefined) ? !aberto : !!f;
-        el.classList.toggle('on', aberto);
+        el.classList.toggle('on', aberto); if(!aberto) someInfo();
         clearInterval(timer); timer = null;
         if(aberto){
           try { document.exitPointerLock && document.exitPointerLock(); } catch(e){}

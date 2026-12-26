@@ -10,7 +10,7 @@
     sistema_abre: 'system_open_01', sistema_fecha: 'system_close_01', janela_abre: 'window_open', janela_fecha: 'window_close', aceitar: 'quest_accept_01',
     enc_ok: 'sys_enchant_success', enc_falha: 'sys_enchant_failed', troca: 'sys_exchange_success', impossivel: 'sys_impossible', falta: 'sys_shortage',
     falhou: 'sys_failed', grupo_entra: 'sys_party_join', grupo_convite: 'sys_party_invite',
-    pocao: 'itemequip_etc_potion', equipar: 'itemequip_shield_metal', joia: 'itemequip_etc_jewel', pegar: 'Pickup', pergaminho: 'Scroll', lixo: 'trash_basket', moeda: 'itemdrop_money'
+    pocao: 'itemequip_etc_potion', equipar: 'itemequip_shield_metal', joia: 'itemequip_etc_jewel', classe: 'quest_fanfare_2', classe3: 'quest_fanfare_1', pegar: 'Pickup', pergaminho: 'Scroll', lixo: 'trash_basket', moeda: 'itemdrop_money'
   };
   var GANHO = { clique: .5, janela_abre: .6, janela_fecha: .6, falta: .8, impossivel: .7 };
   /* [ambiente-zonas] 10/11/2026: ambiente por ZONA do mundo aberto (antes era um so: vento, ondas e gaivotas ate no meio do campo). Nomes do L2: ad_ = dia (passaros, sapo),

@@ -1274,7 +1274,7 @@
       if(!SCENE_REF || !LOADER_REF || !n) return null;
       var nome = n.nome, ops = [];
       if(n.papel === 'gk') ops.push({ label: 'Teleporte', action: function(renderSub){ GK_DATA.options[0].action(function(h){ renderSub(h.split('Clarissa').join(nome)); }); } });
-      else if(n.papel === 'ferreiro') ops.push({ label: 'Forja (encantar equipamento)', action: function(){ closeDialog(); if(window.Loja) Loja.abrir('altran', nome); } });
+      else if(n.papel === 'ferreiro') ops.push({ label: 'Forja (encantar e colocar SA)', action: function(){ closeDialog(); if(window.Loja) Loja.abrir('altran', nome); } });
       else if(n.papel === 'armazem') ops.push({ label: 'Armazém (depositar / retirar)', action: function(){ closeDialog(); if(window.Loja) Loja.abrir('wilford', nome); } });
       else if(n.papel === 'loja'){ var lj = n.loja || 'galladucci', rot = { sabrin: 'Comprar armas', casey: 'Comprar armaduras', sonia: 'Comprar joias', lara: 'Comprar consumíveis' }[lj] || 'Comprar';      /* cada Trader com a lista dele do L2 (data/loja.json) */
         ops.push({ label: rot, action: function(){ closeDialog(); if(window.Loja) Loja.abrir(lj, nome); } }, { label: 'Vender', action: function(){ closeDialog(); if(window.Loja) Loja.abrir(lj, nome, 'vender'); } }); }
@@ -1467,5 +1467,6 @@
     closeDialog: closeDialog
   };
 
+  window.L2Npcs.openDialog = openDialog; window.L2Npcs.closeDialog = closeDialog;      /* [26/12/2026] a troca de classe usa a mesma janela do L2 */
 })();
 

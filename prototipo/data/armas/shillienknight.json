@@ -1059,7 +1059,10 @@
       "desc": "Concentra forca para um golpe feroz. Usada com espada ou arma de impacto. Over-hit possivel. Aqui: golpe a frente.",
       "fxl2": {
         "ca": [
-          "at_power_strike_cs"
+          "s_u002_a"
+        ],
+        "ta": [
+          "p_u004_a"
         ]
       }
     },
@@ -1120,8 +1123,10 @@
       "desc": "Um ataque potencialmente mortal. Exige adaga. Aqui: golpe a frente.",
       "fxl2": {
         "ca": [
-          "at_mortal_blow_ca",
-          "at_mortal_blow_cs"
+          "s_u001_a"
+        ],
+        "ta": [
+          "s_u001_b"
         ]
       }
     },
@@ -1187,7 +1192,15 @@
       "fx": "golpe",
       "cores": "aura",
       "som": "au_golpe",
-      "desc": "Uma rajada mortal disparada com arco. Over-hit possivel. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Uma rajada mortal disparada com arco. Over-hit possivel. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "s_u003_a"
+        ],
+        "ta": [
+          "s_u003_b"
+        ]
+      }
     },
     {
       "name": "Defense Aura",
@@ -2105,7 +2118,12 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Invoca um Phantom Cubic, que diminui o P. Atk, a P. Def e a velocidade de ataque do inimigo. Gasta 2 Crystals: D-Grade. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Invoca um Phantom Cubic, que diminui o P. Atk, a P. Def e a velocidade de ataque do inimigo. Gasta 2 Crystals: D-Grade. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "e_u011_a"
+        ]
+      }
     },
     {
       "name": "Hex",
@@ -2492,7 +2510,12 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Summon Vampiric Cubic"
+      "desc": "Summon Vampiric Cubic",
+      "fxl2": {
+        "ca": [
+          "e_u011_a"
+        ]
+      }
     },
     {
       "name": "Corpse Plague",
@@ -2622,7 +2645,12 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Summon Viper Cubic"
+      "desc": "Summon Viper Cubic",
+      "fxl2": {
+        "ca": [
+          "e_u011_a"
+        ]
+      }
     },
     {
       "name": "Judgment",
@@ -2873,6 +2901,318 @@
           "pm_lightening_strike_ta"
         ]
       }
+    },
+    {
+      "name": "Guard Stance",
+      "pose": "e_s6",
+      "cd": 0.5,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#ffe08a",
+      "iconPng": "skill288",
+      "l2": {
+        "id": 288,
+        "tipo": "CONT",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 0,
+        "minLvl": 43,
+        "niveis": [
+          [43, 0],
+          [52, 0],
+          [62, 0],
+          [70, 0]
+        ],
+        "stNiveis": [
+          [
+            43,
+            {
+              "pDef": [
+                "add",
+                121.8
+              ],
+              "rShld": [
+                "mul",
+                1.5
+              ],
+              "grupo": [
+                "set",
+                "liga288"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            52,
+            {
+              "pDef": [
+                "add",
+                161.1
+              ],
+              "rShld": [
+                "mul",
+                1.5
+              ],
+              "grupo": [
+                "set",
+                "liga288"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            62,
+            {
+              "pDef": [
+                "add",
+                212.1
+              ],
+              "rShld": [
+                "mul",
+                1.5
+              ],
+              "grupo": [
+                "set",
+                "liga288"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            70,
+            {
+              "pDef": [
+                "add",
+                256.5
+              ],
+              "rShld": [
+                "mul",
+                1.5
+              ],
+              "grupo": [
+                "set",
+                "liga288"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 43,
+      "suporte": {
+        "tipo": "buffl2",
+        "liga": 1,
+        "nome": "Guard Stance",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 86400,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "pDef": [
+            "add",
+            256.5
+          ],
+          "rShld": [
+            "mul",
+            1.5
+          ],
+          "grupo": [
+            "set",
+            "liga288"
+          ],
+          "ordem": [
+            "set",
+            1
+          ]
+        }
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "tk_maj",
+      "desc": "Guard Stance"
+    },
+    {
+      "name": "Shield Fortress",
+      "pose": "e_s6",
+      "cd": 0.5,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#ffe08a",
+      "iconPng": "skill322",
+      "l2": {
+        "id": 322,
+        "tipo": "CONT",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 0,
+        "minLvl": 64,
+        "niveis": [
+          [64, 0],
+          [66, 0],
+          [68, 0],
+          [70, 0],
+          [72, 0],
+          [74, 0]
+        ],
+        "stNiveis": [
+          [
+            64,
+            {
+              "sDef": [
+                "add",
+                446.0
+              ],
+              "grupo": [
+                "set",
+                "liga322"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            66,
+            {
+              "sDef": [
+                "add",
+                468.0
+              ],
+              "grupo": [
+                "set",
+                "liga322"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            68,
+            {
+              "sDef": [
+                "add",
+                491.0
+              ],
+              "grupo": [
+                "set",
+                "liga322"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            70,
+            {
+              "sDef": [
+                "add",
+                514.0
+              ],
+              "grupo": [
+                "set",
+                "liga322"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            72,
+            {
+              "sDef": [
+                "add",
+                537.0
+              ],
+              "grupo": [
+                "set",
+                "liga322"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            74,
+            {
+              "sDef": [
+                "add",
+                560.0
+              ],
+              "grupo": [
+                "set",
+                "liga322"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 64,
+      "suporte": {
+        "tipo": "buffl2",
+        "liga": 1,
+        "nome": "Shield Fortress",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 86400,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "sDef": [
+            "add",
+            560.0
+          ],
+          "grupo": [
+            "set",
+            "liga322"
+          ],
+          "ordem": [
+            "set",
+            1
+          ]
+        }
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "tk_maj",
+      "desc": "Shield Fortress"
     }
   ],
   "passivas": [

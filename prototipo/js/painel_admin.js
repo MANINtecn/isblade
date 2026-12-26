@@ -30,7 +30,7 @@
   var nivelAtual = 1;
 
   // Estado de Alvo
-  var modoAlvo = 'target'; // 'eu' ou 'target'
+  var modoAlvo = 'eu'; // 'eu' ou 'target' (vira 'target' ao clicar em alguem no jogo ou na lista)
   var alvoAtualObj = null;
 
   var DESTINOS = {
@@ -53,6 +53,19 @@
     var st = document.createElement('style');
     st.id = 'painel-admin-css';
     st.textContent = `
+      .pa-jog { border-color:#c9a24a !important; }
+      .pa-passo { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:800; color:#ffe6a8; margin-top:6px; }
+      .pa-passo b { width:20px; height:20px; border-radius:50%; background:#c9a24a; color:#14110c; display:flex; align-items:center; justify-content:center; font-size:12px; }
+      .pa-passo small { color:#94a3b8; font-weight:600; font-size:11px; }
+      .pa-rot { font-size:11px; font-weight:700; color:#94a3b8; margin:2px 0 -2px; }
+      .pa-linha { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+      .pa-linha select, .pa-linha input { flex:1; min-width:130px; background:#0f172a; color:#f8fafc; border:1px solid #475569; border-radius:6px; padding:8px 10px; font-size:12px; font-weight:600; }
+      .pa-quem { font-size:12px; color:#e2e8f0; padding:7px 10px; background:rgba(0,0,0,.45); border-radius:6px; }
+      .pa-nvs .pa-btn { flex:1 1 44px; min-width:44px; }
+      .pa-classes { display:flex; flex-direction:column; gap:6px; }
+      .pa-cls { display:grid; grid-template-columns:repeat(auto-fill,minmax(126px,1fr)); gap:6px; }
+      .pa-cls .pa-btn i { font-style:normal; font-size:10px; opacity:.65; }
+      .pa-vazio { font-size:12px; color:#94a3b8; padding:8px 0; }
       #gm-trigger-btn {
         position: fixed;
         top: 56px;
@@ -326,108 +339,78 @@
       <div class="pa-mobs-host" id="pa-mobs-host"></div>
 
       <div class="pa-body">
-        <!-- 0. CONTROLE DE ALVO (TARGET / GM) -->
-        <div class="pa-section" style="border-color: rgba(255, 215, 0, 0.45); background: rgba(255, 215, 0, 0.04);">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div class="pa-sec-title">🎯 Controle de Alvo (Target)</div>
-            <div style="display:flex; gap:6px;">
-              <button class="pa-btn" id="pa-btn-alvo-eu" style="padding:4px 10px; font-size:11px;">👤 Em Mim</button>
-              <button class="pa-btn active" id="pa-btn-alvo-target" style="padding:4px 10px; font-size:11px;">🎯 No Alvo</button>
-            </div>
+        <!-- [26/12/2026] dono: "tudo que e focado no jogador estava separado". Um bloco so, na ordem: quem -> nivel -> classe (o kit vem junto) -> o resto desse mesmo jogador -->
+        <div class="pa-section pa-jog" id="pa-prep">
+          <div class="pa-passo"><b>1</b>Quem</div>
+          <div class="pa-linha">
+            <button class="pa-btn" id="pa-btn-alvo-eu">Eu</button>
+            <select id="pa-select-target" aria-label="Jogador"><option value="eu">Eu mesmo</option></select>
+            <button class="pa-btn" id="pa-btn-atualizar-alvos" title="Atualizar a lista">Atualizar</button>
           </div>
-          
-          <div id="pa-alvo-status-box" style="padding:8px 12px; background:rgba(0,0,0,0.55); border:1px solid #334155; border-radius:6px; font-size:12px; display:flex; justify-content:space-between; align-items:center;">
-            <div id="pa-alvo-status-txt">
-              <span style="color:#94a3b8;">Alvo Ativo:</span> <b style="color:#ffd700;" id="pa-txt-alvo-nome">Nenhum (Selecione no jogo ou na lista)</b>
-            </div>
-            <div id="pa-alvo-status-hp" style="font-weight:800; color:#4ade80;"></div>
-          </div>
+          <div id="pa-prep-quem" class="pa-quem"></div>
 
-          <div style="display:flex; gap:8px; align-items:center;">
-            <select id="pa-select-target" style="flex:1; background:#0f172a; color:#f8fafc; border:1px solid #475569; border-radius:6px; padding:7px 10px; font-size:12px; font-weight:600; cursor:pointer;">
-              <option value="eu">👤 Eu Mesmo (Você)</option>
-            </select>
-            <button class="pa-btn" id="pa-btn-focar-jogo" style="white-space:nowrap; padding:7px 12px;">🎯 Focar no Jogo</button>
-            <button class="pa-btn" id="pa-btn-atualizar-alvos" title="Atualizar Lista de Alvos" style="padding:7px 10px;">🔄</button>
-          </div>
-        </div>
-
-        <!-- [26/12/2026] PREPARAR JOGADOR: classe + nivel + kit de uma vez -->
-        <div class="pa-section" id="pa-prep" style="border-color:#c9a24a;">
-          <div class="pa-sec-title">⚔️ Preparar Jogador (classe, nível e kit)</div>
-          <div id="pa-prep-quem" style="font-size:12px; color:#e2e8f0; margin-top:-2px;"></div>
-          <select id="pa-prep-classe" aria-label="Classe" style="width:100%; background:#0f172a; color:#f8fafc; border:1px solid #475569; border-radius:6px; padding:8px 10px; font-size:12px; font-weight:600; cursor:pointer;"></select>
-          <div class="pa-grid-btns">
-            <button class="pa-btn" data-plv="20">Nv 20</button>
-            <button class="pa-btn" data-plv="40">Nv 40</button>
-            <button class="pa-btn" data-plv="52">Nv 52</button>
-            <button class="pa-btn" data-plv="61">Nv 61</button>
-            <button class="pa-btn" data-plv="76">Nv 76</button>
-            <button class="pa-btn" data-plv="80">Nv 80</button>
+          <div class="pa-passo"><b>2</b>Nível</div>
+          <div class="pa-grid-btns pa-nvs">
+            <button class="pa-btn" data-plv="1">1</button>
+            <button class="pa-btn" data-plv="20">20</button>
+            <button class="pa-btn" data-plv="40">40</button>
+            <button class="pa-btn" data-plv="52">52</button>
+            <button class="pa-btn" data-plv="61">61</button>
+            <button class="pa-btn" data-plv="76">76</button>
+            <button class="pa-btn" data-plv="80">80</button>
           </div>
           <div class="pa-slider-row">
             <input type="range" id="pa-prep-lv" min="1" max="80" value="80" aria-label="Nível">
             <div class="pa-val-box" id="pa-prep-lv-txt">Nv 80</div>
+            <button class="pa-btn" id="pa-btn-aplicar-lv">Dar só o nível</button>
           </div>
-          <button class="pa-btn pa-btn-gold" id="pa-prep-ok" style="width:100%; padding:10px 14px; font-size:13px;"></button>
+
+          <div class="pa-passo"><b>3</b>Classe <small>o kit do grau vem junto</small></div>
+          <div id="pa-prep-classes" class="pa-classes"></div>
+          <button class="pa-btn pa-btn-gold" id="pa-prep-ok" style="width:100%; padding:11px 14px; font-size:13px;"></button>
           <div id="pa-prep-info" style="font-size:11px; color:#94a3b8;"></div>
-        </div>
 
-        <!-- 1. IDENTIDADE & APARÊNCIA (NICK E SEXO) -->
-        <div class="pa-section">
-          <div class="pa-sec-title">🎭 Identidade & Aparência (Nick e Sexo)</div>
-          <div style="display:flex; gap:8px; align-items:center;">
-            <input type="text" id="pa-input-nick" placeholder="Novo Nick do Personagem / Bot..." maxlength="20" style="flex:1; background:#0f172a; color:#f8fafc; border:1px solid #475569; border-radius:6px; padding:7px 12px; font-size:12px; font-weight:700;">
-            <button class="pa-btn pa-btn-gold" id="pa-btn-aplicar-nick" style="white-space:nowrap; padding:7px 14px;">✏️ Alterar Nick</button>
-          </div>
+          <div class="pa-passo"><b>4</b>Outras coisas neste jogador</div>
           <div class="pa-grid-btns">
-            <button class="pa-btn" id="pa-btn-sex-m">♂️ Masculino</button>
-            <button class="pa-btn" id="pa-btn-sex-f">♀️ Feminino</button>
-            <button class="pa-btn pa-btn-gold" id="pa-btn-sex-toggle">🔄 Alternar Sexo</button>
+            <button class="pa-btn pa-btn-heal" id="pa-btn-heal">Curar tudo</button>
+            <button class="pa-btn pa-btn-ress" id="pa-btn-ress">Ressuscitar</button>
+            <button class="pa-btn pa-btn-kill" id="pa-btn-kill">Matar</button>
           </div>
-        </div>
-
-        <!-- 2. KITS DE EQUIPAMENTO POR GRAU (LINEAGE 2) -->
-        <div class="pa-section">
-          <div class="pa-sec-title">📦 Kits de Equipamento por Grau (Lineage 2)</div>
-          <div style="font-size:11px; color:#94a3b8; margin-top:-4px;">Equipa set de armadura completo e arma da classe com encantamento oficial:</div>
-          <div class="pa-grid-btns">
-            <button class="pa-btn" data-kit="sem" style="border-color:#94a3b8;">⚪ No-Grade (Nv 1 · +0)</button>
-            <button class="pa-btn" data-kit="D" style="border-color:#7fd6a0; color:#7fd6a0;">🟢 Grau D (Nv 20 · +4 Azul)</button>
-            <button class="pa-btn" data-kit="C" style="border-color:#ffd36a; color:#ffd36a;">🟡 Grau C (Nv 40 · +7 Vívido)</button>
-            <button class="pa-btn" data-kit="B" style="border-color:#5aa9ff; color:#93c5fd;">🔵 Grau B (Nv 52 · +10 Púrpura)</button>
-            <button class="pa-btn pa-btn-gold" data-kit="A" style="border-color:#ffd700; color:#ffd700;">🟣 Grau A (Nv 61+ · Tallum / DS +16)</button>
-            <button class="pa-btn pa-btn-gold" data-kit="S" style="border-color:#ff7a59; color:#ff9d84;">🔴 Grau S (Nv 76+ · +16)</button>
+          <div class="pa-rot">Só o kit, sem mudar a classe</div>
+          <div class="pa-grid-btns pa-nvs">
+            <button class="pa-btn" data-kit="sem">Sem grau</button>
+            <button class="pa-btn" data-kit="D">D</button>
+            <button class="pa-btn" data-kit="C">C</button>
+            <button class="pa-btn" data-kit="B">B</button>
+            <button class="pa-btn" data-kit="A">A</button>
+            <button class="pa-btn" data-kit="S">S</button>
           </div>
-        </div>
-
-        <!-- 3. DEFINIÇÃO DE NÍVEL -->
-        <div class="pa-section">
-          <div class="pa-sec-title">⚡ Nível do Personagem (Atributos & Grau)</div>
-          <div class="pa-grid-btns">
-            <button class="pa-btn" data-lv="20">Nv 20 (D)</button>
-            <button class="pa-btn" data-lv="40">Nv 40 (C)</button>
-            <button class="pa-btn" data-lv="52">Nv 52 (B)</button>
-            <button class="pa-btn" data-lv="61">Nv 61 (A)</button>
-            <button class="pa-btn" data-lv="76">Nv 76 (S)</button>
-            <button class="pa-btn" data-lv="80">Nv 80 (maximo)</button>
+          <div class="pa-rot">Encantamento da arma</div>
+          <div class="pa-grid-btns pa-nvs">
+            <button class="pa-btn" data-en="4">+4</button>
+            <button class="pa-btn" data-en="7">+7</button>
+            <button class="pa-btn" data-en="10">+10</button>
+            <button class="pa-btn" data-en="16">+16</button>
           </div>
-          <div class="pa-slider-row">
-            <input type="range" id="pa-slider-lv" min="1" max="80" value="40">
-            <div class="pa-val-box" id="pa-txt-lv">Nv 40</div>
-            <button class="pa-btn pa-btn-gold" id="pa-btn-aplicar-lv" style="padding: 6px 14px;">⚡ Aplicar Nível</button>
+          <div class="pa-rot">Adena</div>
+          <div class="pa-grid-btns pa-nvs">
+            <button class="pa-btn" data-adena="100000">+100 mil</button>
+            <button class="pa-btn" data-adena="1000000">+1 milhão</button>
+          </div>
+          <div class="pa-rot">Nome e sexo</div>
+          <div class="pa-linha">
+            <input type="text" id="pa-input-nick" placeholder="Novo nome" maxlength="20" aria-label="Novo nome">
+            <button class="pa-btn" id="pa-btn-aplicar-nick">Mudar nome</button>
+          </div>
+          <div class="pa-grid-btns pa-nvs">
+            <button class="pa-btn" id="pa-btn-sex-m">Masculino</button>
+            <button class="pa-btn" id="pa-btn-sex-f">Feminino</button>
           </div>
         </div>
 
-        <!-- 4. SOBREVIVÊNCIA & COMBATE -->
         <div class="pa-section">
-          <div class="pa-sec-title">💚 Sobrevivência & Combate</div>
-          <div class="pa-grid-btns">
-            <button class="pa-btn pa-btn-ress" id="pa-btn-ress">⚡ Ressuscitar (Ress)</button>
-            <button class="pa-btn pa-btn-heal" id="pa-btn-heal">💖 Curar Tudo (Heal)</button>
-            <button class="pa-btn" id="pa-btn-god">🛡️ God Mode: OFF</button>
-            <button class="pa-btn pa-btn-kill" id="pa-btn-kill">💀 Matar Alvo</button>
-          </div>
+          <div class="pa-sec-title">Só para o GM</div>
+          <div class="pa-grid-btns"><button class="pa-btn" id="pa-btn-god">God Mode: OFF</button></div>
         </div>
 
         <!-- 5. VELOCIDADE GM -->
@@ -438,19 +421,6 @@
             <button class="pa-btn" data-sp="1.5">1.5x Rápido</button>
             <button class="pa-btn" data-sp="2">2x Super</button>
             <button class="pa-btn" data-sp="3">3x Flash</button>
-          </div>
-        </div>
-
-        <!-- 6. ECONOMIA & ENCANTAMENTO -->
-        <div class="pa-section">
-          <div class="pa-sec-title">💰 Economia & Glow de Arma</div>
-          <div class="pa-grid-btns">
-            <button class="pa-btn pa-btn-gold" data-adena="100000">+100k Adena</button>
-            <button class="pa-btn pa-btn-gold" data-adena="1000000">+1M Adena</button>
-            <button class="pa-btn" data-en="4">Arma +4 (Azul)</button>
-            <button class="pa-btn" data-en="7">Arma +7 (Vívido)</button>
-            <button class="pa-btn" data-en="10">Arma +10 (Púrpura)</button>
-            <button class="pa-btn" data-en="16">Arma +16 (Hero)</button>
           </div>
         </div>
 
@@ -496,67 +466,52 @@
     vincularEventos();
   }
 
-  /* ---- Preparar jogador: o servidor manda a lista de classes (admin_info.classes) e confere tudo de novo ---- */
-  var CLASSES = [], prepLv = 80, prepCls = '', prepAlvo = null;
-  var RACA_CORPO = { human_fighter: 'human', human_fighter_female: 'human', magic_m: 'human', magic_f: 'human', elf_m: 'elven', elf_f: 'elven', darkelf_m: 'dark', darkelf_f: 'dark' };
+  /* ---- O jogador: o servidor manda a lista de classes (admin_info.classes) e confere tudo de novo ---- */
+  var CLASSES = [], prepLv = 80, prepCls = '', prepAlvo = null, chaveCls = '';
+  var RACA_CORPO = { human_fighter: 'human', human_fighter_female: 'human', human_m: 'human', fighter: 'human', starter: 'human', imperial: 'human', magic_m: 'human', magic_f: 'human', elf_m: 'elven', elf_f: 'elven', darkelf: 'dark', darkelf_m: 'dark', darkelf_f: 'dark' };
   var RACA_NOME = { human: 'Humano', elven: 'Elfo', dark: 'Elfo Negro' };
+  function escT(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function grauDe(lv){ return lv >= 76 ? 'S' : lv >= 61 ? 'A' : lv >= 52 ? 'B' : lv >= 40 ? 'C' : lv >= 20 ? 'D' : 'sem grau'; }
   function quemPrep(){
-    if(modoAlvo === 'eu') return { id: 'eu', nome: localStorage.getItem('isblade.player_name') || 'Você', raca: localStorage.getItem('isblade.char_type') || '', arma: (window.S && S.classe) || localStorage.getItem('isblade.weapon') || '', lv: (window.S && S.lvl) || nivelAtual };
+    var ci0 = window.classeL2Info ? classeL2Info() : {};
+    if(modoAlvo === 'eu') return { id: 'eu', nome: localStorage.getItem('isblade.player_name') || 'Você', raca: localStorage.getItem('isblade.char_type') || '', arma: ci0.classe || (window.__dbgS && __dbgS.classe) || (window.S && S.classe) || localStorage.getItem('isblade.weapon') || '', lv: ci0.lvl || (window.__dbgS && __dbgS.lvl) || (window.S && S.lvl) || nivelAtual };
     var id = obterAlvoId(), l = (window.Net && Net.obterListaEntidades) ? Net.obterListaEntidades() : [];
     return l.find(function(x){ return String(x.id) === String(id); }) || null;
   }
   function classeInfo(c){ return CLASSES.find(function(x){ return x.c === c; }) || null; }
   function atualizarPrep(){
-    var sel = document.getElementById('pa-prep-classe'); if(!sel) return;
+    var cx = document.getElementById('pa-prep-classes'); if(!cx) return;
     var q = quemPrep(), quem = document.getElementById('pa-prep-quem'), ok = document.getElementById('pa-prep-ok'), inf = document.getElementById('pa-prep-info');
-    var raca = q && !q.isBot ? RACA_CORPO[String(q.raca).toLowerCase()] : null, chave = q ? q.id + '|' + raca + '|' + CLASSES.length : '';
-    if(chave !== prepAlvo){                                              /* outro jogador: so as classes da raca dele; comeca na que ele ja tem */
-      prepAlvo = chave; prepCls = '';
-      var h = '<option value="">Escolha a classe...</option>';
-      if(q && !q.isBot) [[76, '3ª profissão (Nv 76)'], [40, '2ª profissão (Nv 40)'], [20, '1ª profissão (Nv 20)'], [1, 'Classe inicial']].forEach(function(g){
+    var a = q && classeInfo(q.arma), raca = q && !q.isBot ? (RACA_CORPO[String(q.raca).toLowerCase()] || (a && a.raca)) : null, chave = q ? q.id + '|' + raca : '';
+    if(chave !== prepAlvo){ prepAlvo = chave; prepCls = ''; }              /* outro jogador: comeca sem classe escolhida */
+    var ci = classeInfo(prepCls); if(ci && ci.nv > prepLv){ prepCls = ''; ci = null; }
+    /* so as classes da raca dele, da profissao mais alta que o nivel escolhido permite para baixo */
+    var k2 = chave + '|' + CLASSES.length + '|' + (prepLv >= 76 ? 76 : prepLv >= 40 ? 40 : prepLv >= 20 ? 20 : 1) + '|' + (a ? a.c : '');
+    if(k2 !== chaveCls){
+      chaveCls = k2; var h = '';
+      if(!q) h = '';
+      else if(q.isBot) h = '<div class="pa-vazio">' + escT(q.nome) + ' é um bot. Classe só vale para jogador.</div>';
+      else if(!CLASSES.length) h = '<div class="pa-vazio">Buscando a lista de classes no servidor...</div>';
+      else [[76, '3ª profissão'], [40, '2ª profissão'], [20, '1ª profissão'], [1, 'Classe inicial']].forEach(function(g){
+        if(g[0] > prepLv) return;
         var L = CLASSES.filter(function(x){ return (!raca || x.raca === raca) && x.nv === g[0]; }); if(!L.length) return;
-        h += '<optgroup label="' + g[1] + '">' + L.map(function(x){ return '<option value="' + x.c + '">' + x.nome + (x.mago ? ' (mago)' : '') + '</option>'; }).join('') + '</optgroup>';
+        h += '<div class="pa-rot">' + g[1] + '</div><div class="pa-cls">' + L.map(function(x){ return '<button type="button" class="pa-btn" data-cl="' + x.c + '">' + escT(x.nome) + (a && a.c === x.c ? ' <i>atual</i>' : '') + '</button>'; }).join('') + '</div>';
       });
-      sel.innerHTML = h; sel.value = '';
+      cx.innerHTML = h;
     }
-    var a = q && classeInfo(q.arma), ci = classeInfo(prepCls);
-    if(quem) quem.textContent = !q ? 'Escolha o jogador na lista acima ou clique nele no jogo.' : q.isBot ? q.nome + ' é um bot: escolha um jogador.' : q.nome + ' · ' + (RACA_NOME[raca] || 'corpo antigo') + ' · hoje: ' + (a ? a.nome : q.arma || '?') + ' Nv ' + (q.lv || 1);
-    var sl = document.getElementById('pa-prep-lv'), min = ci ? ci.nv : 1; sl.min = min; if(prepLv < min) prepLv = min; sl.value = prepLv;
-    document.getElementById('pa-prep-lv-txt').textContent = 'Nv ' + prepLv;
-    container.querySelectorAll('[data-plv]').forEach(function(b){ var v = +b.dataset.plv; b.disabled = v < min; b.style.opacity = v < min ? .35 : 1; b.classList.toggle('active', v === prepLv); });
+    cx.querySelectorAll('[data-cl]').forEach(function(b){ b.classList.toggle('active', b.dataset.cl === prepCls); });
+    if(quem) quem.innerHTML = !q ? 'Esse jogador saiu. Escolha outro.' : '<b>' + escT(q.nome) + '</b> · ' + (q.isBot ? 'bot' : (RACA_NOME[raca] || 'corpo antigo')) + ' · ' + escT(a ? a.nome : q.arma || '?') + ' Nv ' + (q.lv || 1);
+    document.getElementById('pa-prep-lv').value = prepLv; document.getElementById('pa-prep-lv-txt').textContent = 'Nv ' + prepLv;
+    container.querySelectorAll('[data-plv]').forEach(function(b){ b.classList.toggle('active', +b.dataset.plv === prepLv); });
     var pode = !!(q && !q.isBot && ci); ok.disabled = !pode; ok.style.opacity = pode ? 1 : .5;
-    ok.textContent = pode ? 'Dar ' + ci.nome + ' Nv ' + prepLv + ' a ' + q.nome : 'Escolha o jogador e a classe';
-    if(inf) inf.textContent = pode ? 'Recebe todas as skills até o Nv ' + prepLv + ' e arma + set do grau ' + grauDe(prepLv) + '. Sem joia e sem poção.' : '';
+    ok.textContent = pode ? 'Dar ' + ci.nome + ' Nv ' + prepLv + ' com o kit ' + grauDe(prepLv) + ' a ' + q.nome : 'Escolha a classe';
+    if(inf) inf.textContent = pode ? 'Vem com todas as skills até o Nv ' + prepLv + ' e arma + set do grau ' + grauDe(prepLv) + '. Sem joia e sem poção.' : '';
   }
 
   function atualizarVisualAlvo(){
     setTimeout(atualizarPrep, 0);
     var bEu = document.getElementById('pa-btn-alvo-eu');
-    var bTarget = document.getElementById('pa-btn-alvo-target');
     if(bEu) bEu.classList.toggle('active', modoAlvo === 'eu');
-    if(bTarget) bTarget.classList.toggle('active', modoAlvo === 'target');
-
-    var txtNome = document.getElementById('pa-txt-alvo-nome');
-    var txtHp = document.getElementById('pa-alvo-status-hp');
-
-    if(modoAlvo === 'eu'){
-      var meuNome = (localStorage.getItem('isblade.player_name') || 'Você (GM)');
-      if(txtNome) txtNome.textContent = '👤 ' + meuNome + ' (Você)';
-      if(txtHp) txtHp.textContent = '100% HP';
-    } else {
-      if(alvoAtualObj){
-        var n = alvoAtualObj.nome || 'Heroi';
-        var lv = alvoAtualObj.lv || 1;
-        var hpPct = Math.round(((alvoAtualObj.hp || 0) / (alvoAtualObj.pmax || 100)) * 100);
-        var tipo = alvoAtualObj.isBot ? 'Bot' : 'Player';
-        if(txtNome) txtNome.textContent = '🎯 [Lv ' + lv + '] ' + n + ' (' + tipo + ')';
-        if(txtHp) txtHp.textContent = hpPct + '% HP';
-      } else {
-        if(txtNome) txtNome.textContent = 'Nenhum (Selecione no jogo ou na lista)';
-        if(txtHp) txtHp.textContent = '';
-      }
-    }
   }
 
   function atualizarListaAlvos(){
@@ -564,14 +519,14 @@
     if(!sel) return;
 
     var curVal = sel.value;
-    var opts = '<option value="eu">👤 Eu Mesmo (Você)</option>';
+    var opts = '<option value="eu">Eu mesmo</option>';
 
     if(window.Net && Net.obterListaEntidades){
       var lista = Net.obterListaEntidades();
       lista.forEach(function(e){
-        var t = e.isBot ? 'Bot' : 'Player';
+        var t = e.isBot ? 'bot' : 'jogador';
         var tm = e.team ? (e.team === 'A' ? '[Azul] ' : '[Vermelho] ') : '';
-        opts += '<option value="' + e.id + '">🎯 [Lv ' + (e.lv || 1) + '] ' + tm + e.nome + ' (' + t + ')</option>';
+        opts += '<option value="' + e.id + '">[Nv ' + (e.lv || 1) + '] ' + tm + escT(e.nome) + ' (' + t + ')</option>';
       });
     }
 
@@ -612,17 +567,6 @@
       atualizarVisualAlvo();
     };
 
-    document.getElementById('pa-btn-alvo-target').onclick = function(){
-      som('click');
-      modoAlvo = 'target';
-      var sel = document.getElementById('pa-select-target');
-      if(sel && sel.value === 'eu' && sel.options.length > 1){
-        sel.value = sel.options[1].value;
-        alvoAtualObj = ((window.Net && Net.obterListaEntidades) ? Net.obterListaEntidades() : []).find(function(x){ return String(x.id) === sel.value; }) || null;
-      }
-      atualizarVisualAlvo();
-    };
-
     // Select de Alvo
     var selAlvo = document.getElementById('pa-select-target');
     selAlvo.onchange = function(){
@@ -638,15 +582,6 @@
         }
       }
       atualizarVisualAlvo();
-    };
-
-    // Focar no jogo
-    document.getElementById('pa-btn-focar-jogo').onclick = function(){
-      som('click');
-      var id = obterAlvoId();
-      if(window.Net && Net.focarAlvo){
-        Net.focarAlvo(id === 'eu' ? 0 : id);
-      }
     };
 
     // Atualizar Lista
@@ -678,13 +613,8 @@
       som('power');
       cmd('setsexo', { sexo: 'F', alvo: obterAlvoId() });
     };
-    document.getElementById('pa-btn-sex-toggle').onclick = function(){
-      som('power');
-      cmd('setsexo', { sexo: 'toggle', alvo: obterAlvoId() });
-    };
-
     // Preparar jogador
-    document.getElementById('pa-prep-classe').onchange = function(){ prepCls = this.value; atualizarPrep(); };
+    document.getElementById('pa-prep-classes').onclick = function(ev){ var b = ev.target.closest && ev.target.closest('[data-cl]'); if(!b) return; som('click'); prepCls = b.dataset.cl; atualizarPrep(); };
     document.getElementById('pa-prep-lv').oninput = function(){ prepLv = parseInt(this.value, 10); atualizarPrep(); };
     container.querySelectorAll('[data-plv]').forEach(function(b){ b.onclick = function(){ som('click'); prepLv = +b.dataset.plv; atualizarPrep(); }; });
     document.getElementById('pa-prep-ok').onclick = function(){
@@ -702,26 +632,7 @@
       };
     });
 
-    // Slider de Nível
-    var slider = document.getElementById('pa-slider-lv');
-    var txtLv = document.getElementById('pa-txt-lv');
-    slider.oninput = function(){
-      txtLv.textContent = 'Nv ' + slider.value;
-    };
-
-    // Botões rápidos de nível
-    container.querySelectorAll('[data-lv]').forEach(function(b){
-      b.onclick = function(){
-        var lv = parseInt(b.dataset.lv, 10);
-        slider.value = lv;
-        txtLv.textContent = 'Nv ' + lv;
-        aplicarNivel(lv);
-      };
-    });
-
-    document.getElementById('pa-btn-aplicar-lv').onclick = function(){
-      aplicarNivel(parseInt(slider.value, 10));
-    };
+    document.getElementById('pa-btn-aplicar-lv').onclick = function(){ aplicarNivel(prepLv); };
 
     // Ressuscitar
     document.getElementById('pa-btn-ress').onclick = function(){
@@ -790,7 +701,7 @@
     // Bots PvP & Guerra de Times
     document.getElementById('pa-btn-bots-1v1').onclick = function(){
       som('click');
-      var lv = parseInt(slider.value, 10) || 40;
+      var lv = prepLv || 40;
       if(window.PainelBots && PainelBots.duelo1v1){
         PainelBots.duelo1v1(lv);
       } else if(window.Net && Net.botCmd){
@@ -799,14 +710,14 @@
     };
     document.getElementById('pa-btn-bots-times').onclick = function(){
       som('click');
-      var lv = parseInt(slider.value, 10) || 40;
+      var lv = prepLv || 40;
       if(window.Net && Net.botCmd){
         Net.botCmd({ acao: 'spawn_times', qtdPorTime: 5, lv: lv, comHealer: true });
       }
     };
     document.getElementById('pa-btn-bots-spawn').onclick = function(){
       som('click');
-      var lv = parseInt(slider.value, 10) || 40;
+      var lv = prepLv || 40;
       if(window.Net && Net.botCmd){
         Net.botCmd({ acao: 'spawn', qtd: 10, lv: lv, modo: 'pvp', comHealer: true });
       }
@@ -945,7 +856,7 @@
       godModeAtivo = info.godMode;
       var bGod = document.getElementById('pa-btn-god');
       if(bGod){
-        bGod.textContent = godModeAtivo ? '🛡️ God Mode: ON' : '🛡️ God Mode: OFF';
+        bGod.textContent = godModeAtivo ? 'God Mode: ON' : 'God Mode: OFF';
         bGod.classList.toggle('active', godModeAtivo);
       }
     }
@@ -958,12 +869,6 @@
     }
     if(typeof info.lv === 'number'){
       nivelAtual = info.lv;
-      var slider = document.getElementById('pa-slider-lv');
-      var txtLv = document.getElementById('pa-txt-lv');
-      if(slider && txtLv){
-        slider.value = nivelAtual;
-        txtLv.textContent = 'Nv ' + nivelAtual;
-      }
     }
     atualizarListaAlvos();
     atualizarVisualAlvo();
@@ -1065,6 +970,7 @@
     toggle: toggle,
     atualizar: atualizar,
     atualizarAlvo: atualizarAlvo,
+    prepPronto: function(){ prepCls = ''; chaveCls = ''; toggle(false); },      /* trocou a propria classe: fecha para a aura aparecer; ao abrir de novo ja vem com a classe e o nivel novos */
     atualizarListaAlvos: atualizarListaAlvos,
     aplicarSpeed: aplicarSpeed,
     onTeleport: onTeleport

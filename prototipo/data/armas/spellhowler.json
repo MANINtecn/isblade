@@ -805,7 +805,7 @@
         "speed": 14,
         "width": 1.5,
         "pierce": false,
-        "visual": "sombra",
+        "visual": "l2:|m_u006_c|",
         "escala": 1.2
       },
       "golpe": {
@@ -814,7 +814,15 @@
       "fx": "conjura",
       "cores": "sombra",
       "som": "sh7",
-      "desc": "Dispara um ataque magico das trevas. Over-hit possivel. Aqui: na mira (ate 27 m)."
+      "desc": "Dispara um ataque magico das trevas. Over-hit possivel. Aqui: na mira (ate 27 m).",
+      "fxl2": {
+        "ca": [
+          "m_u003_a"
+        ],
+        "ta": [
+          "m_u006_c"
+        ]
+      }
     },
     {
       "name": "Self Heal",
@@ -1813,7 +1821,12 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Invoca uma Shadow. Gasta 3 Crystals: D-Grade e 30% do XP ganho. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Invoca uma Shadow. Gasta 3 Crystals: D-Grade e 30% do XP ganho. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "e_u011_a"
+        ]
+      }
     },
     {
       "name": "Flame Strike",
@@ -1921,7 +1934,12 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Invoca uma Silhouette, que ajuda no combate com magia de ataque. Gasta 1 Crystal: D-Grade e 90% do XP ganho. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Invoca uma Silhouette, que ajuda no combate com magia de ataque. Gasta 1 Crystal: D-Grade e 90% do XP ganho. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "e_u011_a"
+        ]
+      }
     },
     {
       "name": "Servitor Recharge",
@@ -2434,7 +2452,7 @@
         "speed": 120,
         "width": 1.1,
         "pierce": false,
-        "visual": "energy_bolt",
+        "visual": "l2:|m_u006_c|",
         "escala": 1.1
       },
       "golpe": {
@@ -2443,7 +2461,15 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
-      "desc": "Dispara um ataque magico das trevas. Over-hit possivel. Aqui: na mira (ate 22.5 m)."
+      "desc": "Dispara um ataque magico das trevas. Over-hit possivel. Aqui: na mira (ate 22.5 m).",
+      "fxl2": {
+        "ca": [
+          "m_u003_a"
+        ],
+        "ta": [
+          "m_u006_c"
+        ]
+      }
     },
     {
       "name": "Corpse Life Drain",
@@ -4001,7 +4027,7 @@
         "speed": 120,
         "width": 1.1,
         "pierce": false,
-        "visual": "energy_bolt",
+        "visual": "l2:|m_u000_c|",
         "escala": 1.1
       },
       "golpe": {
@@ -4010,7 +4036,15 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
-      "desc": "Death Spike"
+      "desc": "Death Spike",
+      "fxl2": {
+        "ca": [
+          "m_u003_a"
+        ],
+        "ta": [
+          "m_u000_c"
+        ]
+      }
     },
     {
       "name": "Tempest",
@@ -4276,7 +4310,15 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
-      "desc": "Seed of Wind"
+      "desc": "Seed of Wind",
+      "fxl2": {
+        "ca": [
+          "m_u038_a"
+        ],
+        "ta": [
+          "m_u022_b"
+        ]
+      }
     },
     {
       "name": "Aura Symphony",
@@ -7490,17 +7532,41 @@
         [
           20,
           1,
-          [["mReuse", "mul", 0.9, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.9,
+              null,
+              null
+            ]
+          ]
         ],
         [
           30,
           2,
-          [["mReuse", "mul", 0.85, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.85,
+              null,
+              null
+            ]
+          ]
         ],
         [
           48,
           3,
-          [["mReuse", "mul", 0.8, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.8,
+              null,
+              null
+            ]
+          ]
         ]
       ]
     },

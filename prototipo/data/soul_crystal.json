@@ -1,0 +1,13 @@
+{
+ "_nota": "Regras do dono para o SA (26/12/2026). servidor/soul_crystal.js le daqui. nivelArmaS: cristal que a arma S pede (no L2 = 13; dono mandou 15) - mudou aqui, rode tools/l2_dados/extrair_sa.py. chance = subir 1 nivel por abate (aCis: 0.15 mob, 0.10 chefe). niveis = niveis do cristal que aquele mob aceita. usar 1 = tem que usar o cristal no mob com menos da metade da vida (regra do L2). gemas = [item, chance, min, max] por abate; no chefe, para cada um que ganhou bau (o cla do topo leva o dobro).",
+ "nivelMin": 40,
+ "nivelArmaS": 15,
+ "campo": { "nivelMob": 30, "niveis": [0, 1, 2, 3, 4], "chance": 0.15, "usar": 1, "gemas": [["gemstone_c", 0.08, 1, 3]] },
+ "lacaios": { "niveis": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "chance": 0.15, "usar": 1, "gemas": [["gemstone_c", 0.25, 1, 4], ["gemstone_b", 0.15, 1, 3], ["gemstone_a", 0.05, 1, 2]] },
+ "chefes": {
+  "padrao": { "niveis": [5, 6, 7, 8, 9], "chance": 0.10 },
+  "zaken": { "niveis": [5, 6, 7, 8, 9, 10, 11], "chance": 0.10 },
+  "baium": { "niveis": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14], "chance": 0.10 },
+  "gemas": [["gemstone_b", 1, 10, 20], ["gemstone_a", 1, 6, 12], ["gemstone_s", 1, 2, 5]]
+ }
+}

@@ -12,7 +12,7 @@
   function leve(){ return !!(window.QUAL && (QUAL.nivel === 'baixa' || QUAL.touch)); }
   F.init = function(THREE_, cena_){
     if(T) return; T = THREE_; cena = cena_;
-    fetch('data/fx_l2.json?v=9').then(function(r){ return r.json(); }).then(function(j){ DB = j; TEXEXT = j._tex || {}; refina(DB); F.pronto = true; }).catch(function(e){ console.warn('L2FX: sem data/fx_l2.json', e); });
+    fetch('data/fx_l2.json?v=10').then(function(r){ return r.json(); }).then(function(j){ DB = j; TEXEXT = j._tex || {}; refina(DB); F.pronto = true; }).catch(function(e){ console.warn('L2FX: sem data/fx_l2.json', e); });
   };
   /* ACABAMENTO sobre o efeito nativo (refinar, nao substituir): o emissor do L2 fica, so muda o que fica estranho no nosso voo (mais lento que o FlyingTime do L2).
      Hurricane (dono 02/12/2026: "deveria ser melhor visivelmente do que o Twister"): os aneis FlowIn nasciam inclinados ao acaso e ficavam para tras
@@ -98,9 +98,10 @@
     '  else mv.xy += c;' +
     '  gl_Position = projectionMatrix * mv; }';
   /* quadros da textura contados por COLUNA, como no Unreal [24/12/2026]: antes era por linha e quase toda skill mostrava o pedaco errado */
+  /* [26/12/2026] o quase preto da textura (ate 0,055) nao soma luz: a borda do quadrado aparecia nos feixes */
   var FS = 'uniform sampler2D uTex; uniform vec2 uSub; uniform float uAlfa; uniform float uLum; varying vec2 vUv; varying vec4 vC; varying float vF;' +
     ' void main(){ vec2 uv = vUv; if(uSub.x * uSub.y > 1.0){ float f = floor(vF + 0.5); uv = vec2((floor(f / uSub.y) + vUv.x) / uSub.x, 1.0 - (mod(f, uSub.y) + (1.0 - vUv.y)) / uSub.y); }' +
-    '  vec4 t = texture2D(uTex, uv); if(uLum > 0.5) t.a = max(t.r, max(t.g, t.b)); if(uAlfa > 0.5){ gl_FragColor = vec4(t.rgb * vC.rgb, t.a * vC.a); if(gl_FragColor.a < 0.01) discard; } else { gl_FragColor = vec4(t.rgb * vC.rgb * vC.a, 1.0); } }';
+    '  vec4 t = texture2D(uTex, uv); if(uLum > 0.5) t.a = max(t.r, max(t.g, t.b)); if(uAlfa > 0.5){ gl_FragColor = vec4(t.rgb * vC.rgb, t.a * vC.a); if(gl_FragColor.a < 0.01) discard; } else { gl_FragColor = vec4(max(t.rgb - 0.055, 0.0) * 1.058 * vC.rgb * vC.a, 1.0); } }';
   function estilo(ds){ ds = ds == null ? 3 : ds; return (ds === 1 || ds === 4 || ds === 0) ? 'alfa' : (ds === 5 || ds === 2) ? 'escurece' : 'soma'; }
   function matSprite(E){
     var st = estilo(E.DrawStyle), m = new T.ShaderMaterial({ vertexShader: VS, fragmentShader: FS.replace(/}\s*$/, st === 'escurece' ? '\n gl_FragColor.rgb = 1.0 - gl_FragColor.rgb;\n#include <colorspace_fragment>\n gl_FragColor.rgb = 1.0 - gl_FragColor.rgb;\n}' : st === 'soma' ? '}' : '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'), transparent: true, depthWrite: false, side: T.DoubleSide,      /* mesma cor na qualidade baixa (desenho direto na tela, sem o passo final) [24/12/2026: em todos os efeitos]. Luz somada vai sem converter: convertida, somava demais e estourava para branco */
@@ -147,7 +148,7 @@
     p.l = ue(ul); p.v = ue(vel);
     if(!this.relativo){ var w = this.ef.paraMundo(p.l), wv = this.ef.dirMundo(p.v); p.l = w; p.v = wv; }
     p.perda = ue(rv(E.VelocityLossRange)).map(Math.abs);
-    var sz = rv(E.StartSizeRange || { X: { Min: 100, Max: 100 } }); if(E.UniformSize || !E.StartSizeRange || !E.StartSizeRange.Y) sz[1] = sz[2] = sz[0]; p.sz = sz;
+    var szP = this.malha || this.vmal ? 1 : 100, sz = rv(E.StartSizeRange || { X: { Min: szP, Max: szP } });      /* [26/12/2026] malha sem tamanho no cliente = tamanho natural (saia 100x maior) */ if(E.UniformSize || !E.StartSizeRange || !E.StartSizeRange.Y) sz[1] = sz[2] = sz[0]; p.sz = sz;
     var cw = E.SpinCCWorCW ? E.SpinCCWorCW[0] : 0.5, dir = Math.random() < cw ? -1 : 1;
     p.r0 = rv(E.StartSpinRange).map(function(x){ return x * 6.2832; }); p.rs = rv(E.SpinsPerSecondRange).map(function(x, i){ return x * 6.2832 * (E._ue ? (Math.random() >= (E.SpinCCWorCW ? E.SpinCCWorCW[i] : 0.5) ? -1 : 1) : dir); });      /* _ue: sentido por eixo, so inverte quando o sorteio passa de SpinCCWorCW */
     p.cm = E.ColorMultiplierRange ? rv(E.ColorMultiplierRange) : [1, 1, 1];

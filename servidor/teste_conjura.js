@@ -21,7 +21,7 @@ const pos = (b, x, z, f) => b.send({ t: 'st', x, z, f, a: 'idle', g: 0, w: b.arm
   await esp(1500);
   /* ---- dois magos ---- */
   const A = await entra('Ana', 'humanmystic', 'pvp'), B = await entra('Bia', 'humanmystic', 'pvp'), P = [A.w.eu.x, A.w.eu.z];
-  for(let i = 0; i < 22; i++){ pos(A, -28.4, -56, 0); pos(B, -28.4, -52, Math.PI); await esp(110); } await esp(3000);
+  for(let i = 0; i < 40; i++){ pos(A, -28.4, -56, 0); pos(B, -28.4, -52, Math.PI); await esp(110); } await esp(3000);
   A.send({ t: 'conj', i: -1, f: 0 }); await esp(150); let cj = ult(B, 'conj');
   ok(!!cj && cj.id === A.w.id && cj.i === -1 && cj.d > .9, `Bia ve a Ana conjurar o ataque padrao (${cj && cj.d} s)`); ok(!ult(A, 'conj'), 'quem conjura nao recebe o proprio aviso');
   A.send({ t: 'atk', k: 'b', id: 'sweep', f: 0 }); await esp(200); ok(!ult(B, 'proj'), 'soltar antes da hora e recusado');

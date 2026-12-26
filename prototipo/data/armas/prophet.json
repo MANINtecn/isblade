@@ -2696,12 +2696,21 @@
       },
       "unlock": 40,
       "suporte": {
-        "tipo": "volta"
+        "tipo": "volta",
+        "fx": "e_u005_a"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Return"
+      "desc": "Return",
+      "fxl2": {
+        "ca": [
+          "e_u031_a"
+        ],
+        "ta": [
+          "e_u005_a"
+        ]
+      }
     },
     {
       "name": "Guidance",
@@ -4351,12 +4360,21 @@
             "set",
             3.0
           ]
-        }
+        },
+        "fx": "wh_mental_shield_ta"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Holy Resistance"
+      "desc": "Holy Resistance",
+      "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
+        "ta": [
+          "wh_mental_shield_ta"
+        ]
+      }
     },
     {
       "name": "Unholy Resistance",
@@ -4461,12 +4479,21 @@
             "set",
             3.0
           ]
-        }
+        },
+        "fx": "wh_mental_shield_ta"
       },
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Unholy Resistance"
+      "desc": "Unholy Resistance",
+      "fxl2": {
+        "ca": [
+          "wh_heal_ca"
+        ],
+        "ta": [
+          "wh_mental_shield_ta"
+        ]
+      }
     },
     {
       "name": "Resist Poison",
@@ -7638,17 +7665,41 @@
         [
           20,
           1,
-          [["mReuse", "mul", 0.9, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.9,
+              null,
+              null
+            ]
+          ]
         ],
         [
           30,
           2,
-          [["mReuse", "mul", 0.85, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.85,
+              null,
+              null
+            ]
+          ]
         ],
         [
           48,
           3,
-          [["mReuse", "mul", 0.8, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.8,
+              null,
+              null
+            ]
+          ]
         ]
       ]
     },

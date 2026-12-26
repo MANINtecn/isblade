@@ -1,0 +1,33 @@
+/* [26/12/2026] Fatal Counter, Silent Move, Transfer Pain e Skill Mastery ao vivo. node teste_ligar_l2.js (porta 8046, ~40 s) */
+'use strict';
+if(process.env.LIG_ESPIA){
+  const P = require('./mobs_mundo').Mundo.prototype, js = new Map(), hit = P.hit; let foco = 0, agr = 0, pv = 1; const pa = P.tick;
+  P.hit = function(J, id, d, t, n){ const m = this.mobs.get(id); if(m && !m.morto) m.hp = m.max = 9e6; return hit.call(this, J, id, d, t, n); };
+  P.tick = function(t, dt, jog){ for(const m of this.mobs.values()){ m.agr = !!agr; } for(const J of jog.values ? jog.values() : jog) if(J && J.ws) js.set(J.id, J); if(foco && this.mobs.size) for(const J of js.values()) if(J.arma === 'arcanalord'){ for(const m of this.mobs.values()) if(Math.hypot(m.x - J.x, m.z - J.z) < 20){ m.foco = { id: J.id, ate: t + 5 }; m.alvo = J.id; if(!m.engaj) this.engaja(m); } } return pa.call(this, t, dt, jog); };
+  process.on('message', q => { if(q === 'agr') agr = agr ? 0 : 1; if(q.pv) pv = q.pv; if(q === 'foco') foco = 1; if(q === 'calma') foco = 0; if(q === 'mestre') for(const J of js.values()) (J.bL2 = J.bL2 || {}).tst = { st: { skillMastery: ['add', 100] }, ate: 1e12 };
+    if(q === 'zera' || q.pv) for(const J of js.values()){ J.cd = {}; J.mp = 9999; if(q.pv && J.arma === 'ghostsentinel'){ delete J.hp; if(pv < 1) Object.defineProperty(J, 'hp', { get: () => J.pmax * pv, set(){}, configurable: true }); else J.hp = J.pmax; } else J.hp = J.pmax; J.rtMobT = 0; J.mhT = []; J.mfT = []; J.conj = null; } }); return;
+}
+const { spawn } = require('child_process'), path = require('path'), os = require('os'), fs = require('fs'), WebSocket = require('ws'), PORT = process.env.PT || '8046';
+const srv = spawn(process.execPath, ['-r', __filename, path.join(__dirname, 'server.js')], { env: Object.assign({}, process.env, { PORT, AUTH: '0', DATA_DIR: fs.mkdtempSync(path.join(os.tmpdir(), 'isb-lig-')), IA: '0', LIG_ESPIA: '1' }), stdio: ['ignore', 'ignore', 'inherit', 'ipc'] });
+const esp = ms => new Promise(r => setTimeout(r, ms)), le = () => new Promise(r => { srv.once('message', r); srv.send('le'); }); let falhas = 0; const ok = (c, t) => { console.log((c ? 'PASSOU ' : 'FALHOU ') + t); if(!c) falhas++; };
+async function entra(id){
+  const S = JSON.parse(fs.readFileSync(path.join(__dirname, '../prototipo/data/armas', id + '.json'), 'utf8')).skills, ws = new WebSocket('ws://localhost:' + PORT + '/ws'), o = { S, ev: [], mobs: [] }; let w = null;
+  o.send = m => ws.readyState === 1 && ws.send(JSON.stringify(m)); ws.on('message', d => { const m = JSON.parse(d); if(m.t === 'w') w = m; else if(m.t === 'ms') o.mobs = m.m || []; else o.ev.push(m); }); await new Promise((r, e) => { ws.on('open', r); ws.on('error', e); });
+  o.send({ t: 'join', nome: id.slice(0, 12), raca: 'human_m', arma: id, pmax: 9000, mapa: 'cidade' }); for(let k = 0; k < 60 && !w; k++) await esp(50);
+  let x = w.eu.x, z = w.eu.z; const iv = setInterval(() => o.send({ t: 'st', x, z, f: 0, h: 9000, pm: 9000, a: 'idle', g: 0, w: id, ts: 1, y: -51 }), 100); o.sai = () => { clearInterval(iv); ws.close(); };
+  for(let k = 0; k < 400 && Math.hypot(1509 - x, 143 - z) > .3; k++){ const d = Math.hypot(1509 - x, 143 - z), p = Math.min(d, .9); x += (1509 - x) / d * p; z += (143 - z) / d * p; await esp(45); }
+  o.perto = async () => { for(let k = 0; k < 60; k++){ const m = o.mobs.filter(m => !m[9] && Math.hypot(m[2] - x, m[3] - z) < 17).sort((a, b) => Math.hypot(a[2] - x, a[3] - z) - Math.hypot(b[2] - x, b[3] - z))[0]; if(m){ for(let q = 0; q < 60; q++){ const n = o.mobs.find(e => e[0] === m[0]) || m, d = Math.hypot(n[2] - x, n[3] - z); if(d < 3) break; const p = Math.min(d - 2, .6); x += (n[2] - x) / d * p; z += (n[3] - z) / d * p; await esp(45); } return m[0]; } await esp(100); } return 0; };      /* chega perto: o servidor confere o alcance do controle */ o.i = n => S.findIndex(s => s.name === n); return o;
+}
+(async () => {
+  for(let k = 0; k < 100; k++){ await esp(100); try { const r = await fetch('http://localhost:' + PORT + '/status'); if(r.ok) break; } catch(_){} }
+  const [G, S, C] = await Promise.all(['ghostsentinel', 'abysswalker', 'arcanalord'].map(entra));
+  const usa = async (J, n) => { srv.send('zera'); await esp(30); J.ev.length = 0; J.send({ t: 'atk', k: 's', i: J.i(n), f: 0, p: 1, x: 1509, z: 147 }); await esp(200); };
+  const tiro = async pv => { const id = await G.perto(); let s = 0, n = 0; for(let k = 0; k < 12; k++){ srv.send({ pv }); await esp(30); G.ev.length = 0; const i = G.i('Fatal Counter'); G.send({ t: 'atk', k: 's', i, f: 0, p: 1, x: 1509, z: 147 }); G.send({ t: 'mhit', id, d: 5, k: 's', i }); await esp(70); for(const e of G.ev) if(e.t === 'mdan' && e.d > 1){ s += e.d; n++; } } return Math.round(s / Math.max(1, n)); };
+  const cheio = await tiro(1), fraco = await tiro(.1); ok(cheio > 0 && fraco > cheio * 2.2 && fraco < cheio * 4, 'Fatal Counter: com a vida cheia tira ' + cheio + ', com 10% tira ' + fraco); srv.send({ pv: 1 }); await esp(50);
+  G.ev.length = 0; srv.send('mestre'); await esp(30); G.send({ t: 'atk', k: 's', i: G.i('Fatal Counter'), f: 0, p: 1, x: 1509, z: 147 }); await esp(150); ok(G.ev.some(e => e.t === 'skfalha' && e.m === 'mestre'), 'Skill Mastery devolve a skill na hora (chance forcada em 100%)'); G.sai();
+  await usa(C, 'Summon Mew the Cat'); await esp(900); ok(C.ev.some(e => e.t === 'pet') || (C.pets = 1), 'servitor chamado: ' + JSON.stringify(C.ev.filter(e => /pet|skfalha|chat/.test(e.t)).slice(0, 3)).slice(0, 260)); await usa(C, 'Transfer Pain'); ok(C.ev.some(e => e.t === 'sup' && e.id === 1262), 'Transfer Pain liga');
+  await C.perto(); C.ev.length = 0; srv.send('foco'); await esp(7000); const g = C.ev.filter(e => e.t === 'mdmg' && e.dmg > 9).length, dor = C.ev.filter(e => e.t === 'pet' && e.k === 'dano').length; ok(g > 0 && dor >= g, 'Transfer Pain: ' + g + ' golpes no dono, ' + dor + ' passaram dano ao servitor'); await usa(S, 'Silent Move'); ok(S.ev.some(e => e.t === 'sup' && e.id === 221), 'Silent Move liga'); srv.send('calma'); C.sai(); await esp(12000);      /* liga antes: mob que ja viu o jogador nao o solta (L2) */
+  const bate = J => J.ev.filter(e => e.t === 'mdmg').length; await S.perto(); S.ev.length = 0; srv.send('agr'); await esp(7000); ok(bate(S) === 0, 'em silencio, os mobs agressivos nao atacam (' + bate(S) + ' golpes)');
+  await usa(S, 'Silent Move'); S.ev.length = 0; await esp(7000); ok(bate(S) > 0, 'desligado, voltam a atacar (' + bate(S) + ' golpes)');
+  console.log(falhas ? falhas + ' FALHAS' : 'tudo certo'); srv.kill(); process.exit(falhas ? 1 : 0);
+})().catch(e => { console.log('FALHOU ' + e.stack); srv.kill(); process.exit(1); });

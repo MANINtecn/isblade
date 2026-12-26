@@ -2785,7 +2785,7 @@
       "cd": 120,
       "dmg": 0,
       "dur": 0.28,
-      "range": 6,
+      "range": 18.0,
       "half": 0.3,
       "ifr": 0,
       "intr": 1,
@@ -2814,12 +2814,21 @@
         "tipo": "revive",
         "vida": 0.3,
         "canal": 2,
-        "imune": 2
+        "imune": 2,
+        "fx": "m_u023_b"
       },
       "fx": "conjura",
       "cores": "cura",
       "som": "au_cura",
-      "desc": "Ressuscita os aliados mortos. Aqui: golpe a frente."
+      "desc": "Ressuscita os aliados mortos. Aqui: golpe a frente.",
+      "fxl2": {
+        "ca": [
+          "m_u023_a"
+        ],
+        "ta": [
+          "m_u023_b"
+        ]
+      }
     },
     {
       "name": "Purify",
@@ -2938,7 +2947,7 @@
       "cd": 120.0,
       "dmg": 0,
       "dur": 0.28,
-      "range": 6,
+      "range": 18.0,
       "half": 0.3,
       "ifr": 0,
       "intr": 1,
@@ -7448,17 +7457,41 @@
         [
           20,
           1,
-          [["mReuse", "mul", 0.9, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.9,
+              null,
+              null
+            ]
+          ]
         ],
         [
           30,
           2,
-          [["mReuse", "mul", 0.85, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.85,
+              null,
+              null
+            ]
+          ]
         ],
         [
           48,
           3,
-          [["mReuse", "mul", 0.8, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.8,
+              null,
+              null
+            ]
+          ]
         ]
       ]
     },

@@ -62,9 +62,9 @@ export const L2Hud = {
     var m = this._bMap || {}, now = performance.now() / 1000, h = [], ks = Object.keys(m);
     for (var i = 0; i < ks.length; i++) {
       var b = m[ks[i]]; if (!b || b.ate <= now) continue;
-      var r = Math.max(0, Math.ceil(b.ate - now)), tx = r >= 60 ? Math.ceil(r / 60) + 'm' : r + 's';
+      var r = Math.max(0, Math.ceil(b.ate - now)), tx = r > 40000 ? '' : r >= 60 ? Math.ceil(r / 60) + 'm' : r + 's';
       var ic = b.id ? 'assets/icones/skills/skill' + b.id + '.png?v=1' : '';
-      h.push('<div class="bf' + (r <= 10 ? ' fim' : '') + (b.deb ? ' deb' : '') + '" title="' + String(b.n || 'Buff').replace(/"/g, '') + ' (' + (r >= 60 ? Math.floor(r / 60) + ' min ' + (r % 60) + ' s' : r + ' s') + ')" style="' + (ic ? "background-image:url('" + ic + "')" : '') + '"><i>' + tx + '</i></div>');
+      h.push('<div class="bf' + (r <= 10 ? ' fim' : '') + (b.deb ? ' deb' : '') + '" title="' + String(b.n || 'Buff').replace(/"/g, '') + (r > 40000 ? '' : ' (' + (r >= 60 ? Math.floor(r / 60) + ' min ' + (r % 60) + ' s' : r + ' s') + ')') + '" style="' + (ic ? "background-image:url('" + ic + "')" : '') + '"><i>' + tx + '</i></div>');
     }
     var html = h.join(''); if (el._h !== html) { el.innerHTML = html; el._h = html; }
     el.style.display = h.length ? 'flex' : 'none';

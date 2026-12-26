@@ -55,7 +55,7 @@
       var m0 = m.material; if(!m0) return;
       if(Array.isArray(m0)) return;
       if(!m0.emissive) return;
-      var mm = m0.clone(); mm.emissive = mm.emissive.clone().set(c); mm.emissiveIntensity = forca(r.n); m.userData.__bm0 = m0; m.material = mm; r.ms.push(m);
+      var mm = m0.clone(); mm.emissive = mm.emissive.clone().set(c); if(m0.map && !mm.emissiveMap) mm.emissiveMap = m0.map;      /* [26/12/2026] o brilho passa pela textura da arma: antes o +16 virava uma mancha laranja chapada */ mm.emissiveIntensity = forca(r.n); m.userData.__bm0 = m0; m.material = mm; r.ms.push(m);
     });
   }
   B.aplica = function(k, get, n){ var r = REG[k] || (REG[k] = { ms: [] }); r.get = get; if(r.n !== (n | 0)){ r.n = n | 0; r.sig = ''; } confere(k); };

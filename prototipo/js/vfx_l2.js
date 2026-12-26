@@ -2,6 +2,7 @@
    Como liga: L2FX.toca(nome) chama VfxL2.toca; TEMAS diz o acabamento pelo nome do efeito nativo. Quem nao esta em TEMAS continua so com o nativo.
    Custo: TODAS as particulas saem num unico desenho (a conta do movimento e da placa de video); sem luz nova na cena (reaproveita a lampada que ja existe).
    volta({x, y, z, alvo(), d, morcego, chegou}) = a vida roubada vindo do alvo ate quem lancou, seguindo a pessoa.
+   golpe(sk, x, z, {px, pz, face, part, parts, tam, meu}) = impacto de skill de golpe no alvo; o rastro da arma e do escudo sai sozinho (acompanha).
    init({THREE, cena, chao(x,z), luz}); tick(dt) */
 (function(){
   var V = window.VfxL2 = {}, o = null, T, N = 700, t = 0, prox = 0, ate = 0, geo, mat, malha, A = {}, voos = [], vivos = [], luz = { k: 0, d: .2, t: 9 };
@@ -26,7 +27,7 @@
     ['a0', 'a1', 'a2', 'a3'].forEach(function(k){ A[k] = new T.InstancedBufferAttribute(new Float32Array(N * 4), 4); A[k].setUsage(T.DynamicDrawUsage); geo.setAttribute(k, A[k]); });
     mat = new T.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, transparent: true, depthWrite: false, blending: T.AdditiveBlending, uniforms: { uT: { value: 0 } } });
     malha = new T.Mesh(geo, mat); malha.frustumCulled = false; malha.renderOrder = 7; malha.visible = false; o.cena.add(malha);
-    if(window.L2FX) L2FX.aoTocar = V.toca;
+    iniGolpes(); if(window.L2FX) L2FX.aoTocar = V.toca;
   };
   /* solta uma particula: p posicao, v velocidade, l vida, s tamanho, c cor, f forma, g cresce ate, a arrasto, q queda, b atraso */
   function solta(p, v, l, s, c, f, g, a, q, b){
@@ -105,6 +106,23 @@
   TEMAS.s_u009_a = function(p){ bencao(p, OURO, 1.4, 10); };
   TEMAS.s_u012_a = function(p){ bencao(p, [1, .3, .24], 1.4, 10); };
   TEMAS.s_u017_b = function(p){ estouro(p, CLARO, 0, 14); bencao(p, CLARO, .1, 8); };
+  /* [26/12/2026] buffs, curas e provocacoes dos tanks: coluna de luz curta, brilho que sobe e onda no chao, na cor do efeito nativo */
+  function pilar(p, cor, at, h){ var y = o.chao(p[0], p[2]), i; for(i = 0; i < n(10); i++){ var a = i / n(10) * 6.283, R = r(.55, .95); solta([p[0] + Math.cos(a) * R, y + r(0, .3), p[2] + Math.sin(a) * R], [0, r(3.4, 5) * (h || 1), 0], r(.5, .8), r(.4, .7), cor, 1, .2, 1.4, 0, at + r(0, .25)); } }
+  function ondaChao(p, cor, at, R){ placa([p[0], o.chao(p[0], p[2]) + .09, p[2]], [1, 0, 0], [0, 0, 1], R * 2, .5, cor, 0, at); }
+  var SANTO = [1, .86, .56], LARANJA = [1, .5, .22], FERRO = [.95, .62, .72], SOL = [1, .58, .16];
+  TEMAS.wh_holy_weapon_ta = function(p){ ondaChao(p, SANTO, 0, 2.6); ondaChao(p, escuro(SANTO, .6), .18, 3.4); pilar(p, SANTO, 0, 1.2); bencao(p, SANTO, .1, 26); };      /* Angelic Icon e Holy Weapon (o cliente usa o mesmo efeito) */
+  TEMAS.mo_ultimate_defence_ca = function(p, e){ if(!e.o._par && window.L2FX) L2FX.toca('mo_ultimate_defence_ta', { x: p[0], y: p[1], z: p[2], _par: true }); ondaChao(p, FERRO, 0, 2.4); pilar(p, FERRO, .05, .7); estouro(p, FERRO, 0, 16); bencao(p, FERRO, .15, 12); };      /* no L2 os dois saem juntos no alvo; o servidor so manda o primeiro */
+  TEMAS.mo_vengence_ca = function(p){ ondaChao(p, LARANJA, 0, 3); ondaChao(p, escuro(RUBRO, .8), .15, 4.4); estouro(p, LARANJA, .05, 26); pilar(p, LARANJA, .05, .8); };
+  TEMAS.wh_greater_heal_ta = function(p){ ondaChao(p, SANTO, .05, 1.7); bencao(p, SANTO, .1, 20); };
+  TEMAS.wh_heal_ta = function(p){ bencao(p, SANTO, .1, 10); };
+  TEMAS.mo_majesty_ta = function(p){ ondaChao(p, SOL, 0, 2); pilar(p, SOL, 0, .8); bencao(p, SOL, .1, 10); };
+  TEMAS.mo_iron_will_ta = function(p){ ondaChao(p, CLARO, 0, 1.8); bencao(p, CLARO, .1, 12); };
+  TEMAS.mo_war_cry_ta = function(p){ ondaChao(p, SOL, 0, 2.2); estouro(p, SOL, 0, 12); };
+  TEMAS.mo_battle_roar_ta = function(p){ ondaChao(p, SOL, 0, 2.4); estouro(p, SOL, 0, 16); };
+  TEMAS.mo_reflect_damage_ta = function(p){ estouro(p, FERRO, .1, 14); bencao(p, FERRO, .1, 8); };
+  TEMAS.ph_hate_ta = function(p){ ondaChao(p, RUBRO, 0, 2.2); estouro(p, LARANJA, 0, 14); };
+  TEMAS.wh_resurrection_ta = function(p){ bencao(p, SANTO, 0, 14); ondaChao(p, SANTO, 2.75, 2.4); pilar(p, SANTO, 2.75, 1.2); };
+  TEMAS.at_shield_slam_ta = function(p){ if(V._emGolpe) return; var S = window.S || {}, perto = Math.hypot(p[0] - S.px, p[2] - S.pz) < 6; V.golpe({ l2: { id: 353 }, fxl2: { ta: ['at_shield_slam_ta'] } }, p[0], p[2], { px: perto ? S.px : p[0], pz: perto ? S.pz : p[2] - 1, nativo: false, meu: perto }); };      /* chega pelo aviso do servidor (debuff), sem direcao */
   TEMAS.m_u003_a = TEMAS.s_u020_a = function(p){ junta(p, SANGUE, 16, .7); };
   TEMAS.s_u020_b = function(p){ estouro(p, SANGUE, 0, 12); };
   /* [corpo 24/12/2026] drenos de cadaver: ta = o que estoura no corpo, vo = o que voa ate quem lancou (Corpse Life Drain = o morcego preto do L2; Life Scavenge = a gota de vida) */
@@ -148,8 +166,118 @@
       bs.forEach(function(b){ b.solta(); }); if(!acabou && !fim){ fim = true; for(var i = 0; i < n(12); i++){ var a = r(0, 6.283); solta([al.x + Math.cos(a) * .45, al.y - r(.2, .9), al.z + Math.sin(a) * .45], [0, r(.8, 1.8), 0], r(.4, .7), r(.09, .17), SANGUE, i % 3 ? 0 : 1, .3, 1, 0, r(0, .15)); } acende(al.x, al.y, al.z, SANGUE, 3, .3); if(q.chegou) q.chegou(); }
       return true; });
   };
+  /* ================= [26/12/2026] PESO NOS GOLPES (dono: "Shield Stun, ele mexe o braco e so"; "toda skill tem efeito") =================
+     Vale para TODA skill de golpe, pelo tipo dela (V.tipo), por cima do efeito nativo do alvo (at_shield_stun_ta, p_u004_a...): clarao curto no contato, faiscas na direcao do golpe,
+     onda de choque na escudada e no atordoamento, risco do corte/estocada e rastro da arma ou do escudo. So visual: nada aqui muda tempo, recarga nem area.
+     V.golpe(sk, x, z, {px, pz, face, part, parts, tam, meu, nativo})  = o golpe acertou em (x, z).   Custo: 1 desenho a mais (placas) + 1 do rastro, sempre os mesmos objetos. */
+  var NP = 28, pg, pm, pB = {}, pprox = 0, pate = 0, fita = null;
+  /* placa: forma 0 onda (anel que abre), 1 risco do corte (meia-lua que varre), 2 risco reto (estocada, flecha) */
+  var PVS = 'attribute vec4 b0; attribute vec4 b1; attribute vec4 b2; attribute vec4 b3; uniform float uT; varying vec2 q; varying vec3 vC; varying float vU; varying float vF; varying float vS;' +
+    ' void main(){ float u = (uT - b0.w) / b1.w; if(u < 0.0 || u >= 1.0){ gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; } q = position.xy * 2.0; vC = b3.xyz; vU = u; vF = b3.w; vS = b0.w * 7.3 + b2.w;' +
+    ' vec3 p = b0.xyz + (b1.xyz * position.x + b2.xyz * position.y) * b2.w; vec4 mv = viewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * mv; if(b1.y == 0.0 && b2.y == 0.0){ vec4 g = projectionMatrix * vec4(mv.xyz * (1.0 - 0.7 / max(1.5, length(mv.xyz))), 1.0); gl_Position.z = g.z / g.w * gl_Position.w; } }';      /* onda deitada: a profundidade vem 0,7 m para a camera, senao o relevo corta o anel */
+  var PFS = 'varying vec2 q; varying vec3 vC; varying float vU; varying float vF; varying float vS; void main(){ float k = 0.0, b = 0.0, f = 1.0 - vU;' +
+    ' if(vF < 0.5){ float r = length(q), R = 0.94 - 0.76 * f * f * f, w = 0.05 + 0.2 * f, d = R - r; if(d < -0.05 || r > 1.0) discard; float a = atan(q.y, q.x); float fio = 0.62 + 0.38 * sin(a * 11.0 + vS) * sin(a * 23.0 - vS * 2.0);' +
+    '   k = (d < 0.0 ? 1.0 + d * 20.0 : exp(-d / w) * mix(1.0, fio, min(1.0, d * 6.0))) * f * sqrt(f); b = exp(-abs(d) * 30.0) * f; }' +
+    ' else if(vF < 1.5){ float x = q.x, c = 0.62 * (1.0 - x * x) - 0.3, larg = max(0.001, 0.3 * (1.0 - x * x)); float d = (c - q.y) / larg; if(d < -0.25 || d > 1.0) discard;' +
+    '   float cab = min(1.0, vU * 3.4) * 2.6 - 1.3, atr = clamp((cab - x) * 3.0, 0.0, 1.0), sai = clamp(1.0 - (vU * 2.4 - 0.7 - x * 0.7), 0.0, 1.0); k = (d < 0.0 ? 1.0 + d * 4.0 : (1.0 - d) * (1.0 - d)) * atr * sai * (1.0 - x * x); b = exp(-abs(d) * 9.0) * atr * sai * (1.0 - x * x); }' +
+    ' else { float x = q.x, y = abs(q.y), larg = 0.34 * (1.0 - abs(x)) * (0.35 + 0.65 * f); if(y > larg) discard; float d = y / larg; k = (1.0 - d) * (1.0 - d) * f * (0.4 + 0.6 * smoothstep(-1.0, 0.4, x)); b = exp(-d * 7.0) * f; }' +
+    ' gl_FragColor = vec4((vC * k + vec3(1.0) * b * 0.55) * 1.35, 1.0); }';
+  function iniGolpes(){
+    pg = new T.InstancedBufferGeometry(); pg.copy(new T.PlaneGeometry(1, 1)); pg.instanceCount = NP;
+    ['b0', 'b1', 'b2', 'b3'].forEach(function(k){ pB[k] = new T.InstancedBufferAttribute(new Float32Array(NP * 4), 4); pB[k].setUsage(T.DynamicDrawUsage); pg.setAttribute(k, pB[k]); }); for(var i = 0; i < NP; i++){ pB.b0.setW(i, -99); pB.b1.setW(i, 1); }
+    var mt = new T.ShaderMaterial({ vertexShader: PVS, fragmentShader: PFS, transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, uniforms: { uT: mat.uniforms.uT } });
+    pm = new T.Mesh(pg, mt); pm.frustumCulled = false; pm.renderOrder = 7; pm.visible = false; o.cena.add(pm); fita = novaFita();
+  }
+  /* placa em p, com os lados ao longo de U e V (vetores de tamanho 1), s metros de lado */
+  function placa(p, U, W, s, l, c, f, b){ var i = pprox; pprox = (pprox + 1) % NP; b = b || 0; pB.b0.setXYZW(i, p[0], p[1], p[2], t + b); pB.b1.setXYZW(i, U[0], U[1], U[2], l); pB.b2.setXYZW(i, W[0], W[1], W[2], s); pB.b3.setXYZW(i, c[0], c[1], c[2], f); pate = Math.max(pate, t + b + l); V._sujoP = true; }
+  /* ---------- rastro da arma ou do escudo: uma fita so, com curva suave entre os quadros ---------- */
+  function novaFita(){
+    var P = 10, SUB = 3, N2 = (P - 1) * SUB + 1, g = new T.BufferGeometry(), I = [], uv = new Float32Array(N2 * 4), i; for(i = 0; i < N2 - 1; i++){ var q = i * 2; I.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); }
+    for(i = 0; i < N2; i++){ uv[i * 4] = uv[i * 4 + 2] = i / (N2 - 1); uv[i * 4 + 3] = 1; }
+    g.setAttribute('position', new T.BufferAttribute(new Float32Array(N2 * 6), 3).setUsage(T.DynamicDrawUsage)); g.setAttribute('uv', new T.BufferAttribute(uv, 2)); g.setIndex(I);
+    var m = new T.Mesh(g, new T.ShaderMaterial({ vertexShader: 'varying vec2 q; void main(){ q = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, uniforms: { uC: { value: new T.Vector3(1, 1, 1) }, uK: { value: 0 }, uE: { value: 0 } },
+      fragmentShader: 'uniform vec3 uC; uniform float uK; uniform float uE; varying vec2 q; void main(){ float a = (1.0 - q.x) * smoothstep(0.0, mix(0.03, 0.3, uE), q.x), y = q.y, corpo = mix(y * y * y * 0.75, (1.0 - (y * 2.0 - 1.0) * (y * 2.0 - 1.0)) * 0.55, uE), fio = mix(smoothstep(0.86, 0.97, y) * (1.0 - smoothstep(0.985, 1.0, y)), pow(1.0 - abs(y * 2.0 - 1.0), 6.0) * 0.4, uE); gl_FragColor = vec4((uC * corpo * a * a * 0.8 + vec3(1.0) * fio * a * a * a * 0.8) * uK, 1.0); }' }));
+    m.frustumCulled = false; m.renderOrder = 7; m.visible = false; o.cena.add(m); return { m: m, P: P, SUB: SUB, pts: [], k: 0 };
+  }
+  function fitaTick(on, a, b, cor, esc, dt){
+    var F = fita, L = F.pts, i, j, s; if(on){ if(!F.k) L.length = 0; F.k = 1; L.unshift([a.x, a.y, a.z, b.x, b.y, b.z]); if(L.length > F.P) L.length = F.P; F.m.material.uniforms.uC.value.set(cor[0], cor[1], cor[2]); F.m.material.uniforms.uE.value = esc ? 1 : 0; }
+    else if(F.k){ F.k = Math.max(0, F.k - dt / .16); if(!F.k) L.length = 0; }
+    var n2 = L.length; F.m.visible = n2 > 2 && F.k > 0; if(!F.m.visible) return; F.m.material.uniforms.uK.value = F.k;
+    var A2 = F.m.geometry.attributes.position, X = A2.array, k = 0, Q = function(i){ return L[Math.max(0, Math.min(n2 - 1, i))]; };
+    for(i = 0; i < F.P - 1; i++) for(s = 0; s < F.SUB + (i === F.P - 2 ? 1 : 0); s++){ var u = s / F.SUB, p0 = Q(i - 1), p1 = Q(i), p2 = Q(i + 1), p3 = Q(i + 2); for(j = 0; j < 6; j++) X[k++] = .5 * (2 * p1[j] + (p2[j] - p0[j]) * u + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * u * u + (3 * p1[j] - p0[j] - 3 * p2[j] + p3[j]) * u * u * u); }
+    A2.needsUpdate = true;
+  }
+  /* ---------- que golpe e este ---------- */
+  var DOURADO = [1, .74, .42], ACO = [.55, .72, 1], AZULF = [.3, .62, 1], RUBRO = [1, .36, .14], SONICO = [1, .5, .74], VENTOF = [.7, .85, 1];
+  var CORTA = { at_shield_stun_ta: DOURADO, at_shield_slam_ta: DOURADO, at_stun_attack_ta: DOURADO, at_shock_blast_ta: RUBRO, at_shock_blast_ra: RUBRO, at_sting_ta: RUBRO, s_u001_b: AZULF, p_u004_a: ACO, at_fatal_strike_ta: ACO, s_u015_a: SONICO, s_u015_b: SONICO, at_sonic_rage_ta: SONICO, m_u006_d: RUBRO, m_u006_e: RUBRO, s_u003_b: VENTOF, s_u509_b: [1, .62, .3], s_u509_c: [1, .62, .3] };      /* cor tirada do efeito nativo do alvo */
+  V.tipo = function(sk){
+    var l = sk.l2 || {}, f = sk.fxl2 || {}, ta = (f.ta || [])[0] || '';
+    if(sk.proj && sk.proj.flecha || (l.armas || []).indexOf('BOW') >= 0 && (l.armas || []).length === 1) return 'flecha';
+    if(l.id === 92 || l.id === 352 || l.id === 353) return 'escudo';
+    if(/stun_attack|shield_stun|shock_blast/.test(ta) || l.tipo === 'STUN') return 'pancada';
+    if(l.tipo === 'BLOW' || /at_sting/.test(ta)) return 'estocada';
+    return 'corte'; };
+  V.cor = function(sk){ var f = (sk.fxl2 && sk.fxl2.ta) || []; for(var i = 0; i < f.length; i++) if(CORTA[f[i]]) return CORTA[f[i]]; return ACO; };
+  function norm(v){ var l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }
+  function cone(p, D, abre, q, v0, v1, c, s0, s1, cai){ for(var i = 0; i < n(q); i++){ var e = esfera(abre), d = norm([D[0] + e[0], D[1] + e[1], D[2] + e[2]]), v = r(v0, v1); var k = r(.2, .55), g = r(.45, .8); solta([p[0] + d[0] * k, p[1] + d[1] * k, p[2] + d[2] * k], [d[0] * v, d[1] * v, d[2] * v], r(.22, .46), r(s0, s1), [c[0] * g, c[1] * g, c[2] * g], 1, .3, 3.2, cai == null ? 7 : cai); } }
+  function poeira(x, z, q, v, c){ var y = o.chao(x, z); for(var i = 0; i < n(q); i++){ var a = r(0, 6.283), w = r(v * .6, v); solta([x + Math.cos(a) * .35, y + .18, z + Math.sin(a) * .35], [Math.cos(a) * w, r(.1, .5), Math.sin(a) * w], r(.5, .85), r(.7, 1.1), c || [.34, .29, .22], 3, 1.9, 2.4, 0); } }
+  V.golpe = function(sk, x, z, q){
+    if(!o || !pm || !sk) return; q = q || {}; try {
+      var tp = V.tipo(sk), c = V.cor(sk), tam = Math.max(.7, Math.min(2.6, q.tam || 1)), dx = x - (q.px != null ? q.px : x), dz = z - (q.pz != null ? q.pz : z), L = Math.hypot(dx, dz), face = L > .2 ? Math.atan2(dx, dz) : (q.face || 0);
+      var D = [Math.sin(face), 0, Math.cos(face)], S2 = [Math.cos(face), 0, -Math.sin(face)], C2 = [0, 1, 0], y0 = o.chao(x, z), rec = Math.min(L * .5, .45 * tam), p = [x - D[0] * rec, y0 + 1.15 * tam, z - D[2] * rec], fim = !q.part || q.part === q.parts, m = Math.min(1.5, .75 + tam * .25);
+      if(t - (V._tG || -9) > .25){ V._tG = t; V._nG = 0; } var nG = V._nG++;      /* golpe em area pegando muitos: do 4o alvo em diante so o basico */
+      if(q.nativo !== false && nG < (leve() ? 2 : 4) && sk.fxl2 && window.L2FX && (!q.part || q.part === 1 || !leve())){ V._emGolpe = true; try { (sk.fxl2.ta || []).forEach(function(nm){ if(L2FX.tem(nm)) L2FX.toca(nm, { x: p[0], y: p[1], z: p[2], face: face, escala: Math.min(1.7, m) }); }); } finally { V._emGolpe = false; } }
+      if(nG > 6) return;
+      if(tp === 'escudo' || tp === 'pancada'){
+        solta(p, [0, 0, 0], .1, 1 * m, [.3, .23, .13], 0, 1.7); placa(p, S2, C2, 2.7 * m, .26, escuro(c, .7), 0); placa([p[0] + D[0] * .5, p[1], p[2] + D[2] * .5], S2, C2, 3.4 * m, .32, escuro(c, .3), 0, .05);
+        if(nG < 3){ placa([x, y0 + .09, z], [1, 0, 0], [0, 0, 1], 4.2 * m, .4, escuro(c, .5), 0, .03); poeira(x, z, 8, 3.2); }
+        cone(p, D, .75, 18, 5, 12, escuro(c, .75), .26, .48); cone(p, C2, 1, 8, 2, 5, [1, .9, .7], .2, .32, 12);
+        if(tp === 'pancada') risco(p, D, S2, c, 2.6 * m, q);
+        acende(p[0], p[1] + .2, p[2], c, 7, .22);
+      } else if(tp === 'estocada'){
+        solta(p, [0, 0, 0], .1, .9 * m, escuro(c, .5), 0, 1.6); placa([p[0] + D[0] * .35, p[1], p[2] + D[2] * .35], D, C2, 3 * m, .2, c, 2); placa([p[0] + D[0] * .35, p[1], p[2] + D[2] * .35], D, S2, 3 * m, .2, c, 2); placa(p, S2, C2, 1.5 * m, .22, escuro(c, .8), 0);
+        cone(p, D, .32, 18, 7, 14, c, .28, .5, 4); acende(p[0], p[1], p[2], c, 5, .18);
+      } else if(tp === 'flecha'){
+        solta(p, [0, 0, 0], .1, .8 * m, escuro(c, .5), 0, 1.5); placa(p, D, C2, 2.2 * m, .16, c, 2); placa(p, S2, C2, 1.7 * m, .24, escuro(c, .8), 0); cone(p, [-D[0], .35, -D[2]], .7, 12, 3, 7, c, .22, .38); 
+        for(var i = 0; i < n(5); i++){ var e = esfera(1); solta(p, [e[0] * 2 - D[0] * 1.5, r(1, 3), e[2] * 2 - D[2] * 1.5], r(.4, .6), r(.1, .17), [.8, .68, .5], 2, .8, .8, 9.5); } acende(p[0], p[1], p[2], c, 4, .16);
+      } else {
+        solta(p, [0, 0, 0], .1, 1 * m, escuro(c, .45), 0, 1.6); var Dc = risco(p, D, S2, c, 3 * m, q); cone(p, norm([D[0] * .55 + Dc[0], D[1] * .55 + Dc[1], D[2] * .55 + Dc[2]]), .42, fim ? 20 : 11, 6, 13, c, .28, .52, 5); if(fim && nG < 3) placa(p, S2, C2, 1.9 * m, .22, escuro(c, .45), 0); acende(p[0], p[1], p[2], c, 5, .18);
+      }
+      if(q.meu && window.S && nG < 1) window.S.shake = Math.max(window.S.shake || 0, tp === 'escudo' || tp === 'pancada' ? .3 : tp === 'flecha' ? .08 : .18);
+    } catch(e){ if(!V._av3){ V._av3 = 1; console.warn('VfxL2 golpe', e); } }
+  };
+  /* o risco do corte segue o caminho de verdade da lamina; sem lamina a vista, alterna a inclinacao a cada golpe */
+  function risco(p, D, S2, c, s, q){
+    var U = null, L = q.meu && fita && !fita.m.material.uniforms.uE.value ? fita.pts : []; if(L.length > 3){ var a = L[0], b = L[Math.min(L.length - 1, 4)], v = [a[3] - b[3], a[4] - b[4], a[5] - b[5]], k = v[0] * D[0] + v[2] * D[2]; v = [v[0] - D[0] * k, v[1], v[2] - D[2] * k]; if(Math.hypot(v[0], v[1], v[2]) > .35) U = norm(v); }
+    if(!U){ var g = ((q.part || 1) % 2 ? -.55 : .55) + r(-.12, .12), sg = (q.part || 1) % 2 ? 1 : -1; U = [S2[0] * Math.cos(g) * sg, Math.sin(g) * sg, S2[2] * Math.cos(g) * sg]; }
+    var W = [D[1] * U[2] - D[2] * U[1], D[2] * U[0] - D[0] * U[2], D[0] * U[1] - D[1] * U[0]], dt2 = .35; W = norm([W[0] + D[0] * dt2, W[1] + D[1] * dt2, W[2] + D[2] * dt2]); placa(p, U, W, s, .24, c, 1); return U; }
+  /* golpe girando em volta (Whirlwind, Thunder Storm, Tribunal...): onda no chao ate o alcance da skill */
+  V.giro = function(sk, x, z){ if(!o || !pm) return; var c = V.cor(sk), y = o.chao(x, z), R = Math.min(9, (sk.range || 3) + .6); placa([x, y + .1, z], [1, 0, 0], [0, 0, 1], R * 2, .38, escuro(c, .75), 0); placa([x, y + 1, z], [1, 0, 0], [0, 0, 1], R * 1.8, .3, escuro(c, .4), 0, .03); poeira(x, z, 10, R * 1.6); };
+  /* ---------- acompanha o golpe do proprio jogador: rastro e o efeito de conjurar (Casting do L2), que nos lutadores so saia no acerto (golpe) ou nunca (buff, cura, provocar) ---------- */
+  var ult = null, tA, tB, tM;
+  function ehGolpe(sk){ return sk.fx === 'golpe' && !sk.suporte; }
+  V.jaConjurou = function(sk){ var a = window.S && window.S.anim; return !!(a && a.skill === sk && a._vfxCa); };
+  function acompanha(dt){
+    var a = window.S && window.S.anim, rig = window.vrm, on = false, sk = a && a.skill; if(!rig || !rig.root) return;
+    if(a !== ult){ ult = a; if(sk && sk.fxl2 && !a.conj && !a.item && /^e_s/.test(sk.pose || '') && window.L2FX && L2FX.pronto){ a._vfxCa = true; if(ehGolpe(sk) || sk.suporte) (sk.fxl2.ca || []).forEach(function(nm){ if(!/_(cs|ra)$/.test(nm) && L2FX.tem(nm)) L2FX.toca(nm, { segue: rig.root, y0: 1, face: window.S.face, dura: Math.max(.4, a.hitT || .5) }); }); } }
+    if(sk && sk.suporte && a._vfxCa && a.hit && !a._vfxCs){ a._vfxCs = true; (sk.fxl2.ca || []).forEach(function(nm){ if(/_(cs|ra)$/.test(nm) && L2FX.tem(nm)) L2FX.toca(nm, { segue: rig.root, y0: 1, face: window.S.face, dura: .5 }); }); }
+    if(sk && ehGolpe(sk) && !sk.proj && !sk.area && a.clipMode && a.tt > a.hitT * .4 && a.tt < a.hitT + .14){
+      if(!tA){ tA = new T.Vector3(); tB = new T.Vector3(); tM = new T.Vector3(); }
+      var esc = V.tipo(sk) === 'escudo', ob = esc ? (rig._ossoEsc || (rig._ossoEsc = rig.root.getObjectByName('Shield_L_Bone') || rig.root.getObjectByName('Bip01_L_Hand'))) : arma(rig);
+      if(ob){ ob.updateWorldMatrix(true, false); if(esc){ ob.getWorldPosition(tA); tB.copy(tA); tA.y -= .42; tB.y += .42; } else { var pt = ponta(ob); tA.copy(pt).multiplyScalar(.3); tB.copy(pt); ob.localToWorld(tA); ob.localToWorld(tB); } on = true; fitaTick(true, tA, tB, V.cor(sk), esc, dt); }
+    }
+    if(!on) fitaTick(false, null, null, null, 0, dt);
+  }
+  function arma(rig){ var L = [rig.swd1h, rig.stfL2, rig.sword, rig.stf]; for(var i = 0; i < L.length; i++) if(L[i] && L[i].visible && L[i].parent) return L[i]; return null; }
+  /* ponta da arma no espaco dela: o canto mais longe da mao ao longo do lado comprido (medido uma vez por modelo) */
+  function ponta(ob){
+    var g0 = null; ob.traverse(function(c){ if(!g0 && c.isMesh && c.visible) g0 = c.geometry; }); if(!g0) return tM.set(-1, 0, 0); if(ob._ptG === g0) return ob._pt;
+    var B = new T.Box3(), b = new T.Box3(), M = new T.Matrix4(), inv = new T.Matrix4(); ob.updateWorldMatrix(true, true); inv.copy(ob.matrixWorld).invert();
+    ob.traverse(function(c){ if(c.isMesh && c.geometry){ if(!c.geometry.boundingBox) c.geometry.computeBoundingBox(); b.copy(c.geometry.boundingBox).applyMatrix4(M.multiplyMatrices(inv, c.matrixWorld)); B.union(b); } });
+    var e = ['x', 'y', 'z'].map(function(k){ var a = B.min[k], z = B.max[k]; return { k: k, v: Math.abs(a) > Math.abs(z) ? a : z, s: z - a }; }).sort(function(a, z){ return z.s - a.s; })[0];
+    ob._pt = new T.Vector3(); ob._pt[e.k] = e.v; ob._ptG = g0; return ob._pt; }
   V.tick = function(dt){
-    if(!o) return; dt = Math.min(dt, .1); t += dt; var i;
+    if(!o) return; dt = Math.min(dt, .1); t += dt; var i; try { acompanha(dt); } catch(e){ if(!V._av4){ V._av4 = 1; console.warn('VfxL2 rastro', e); } }
     for(i = vivos.length - 1; i >= 0; i--){ var f = true; try { f = vivos[i](dt); } catch(e){ if(!V._av2){ V._av2 = 1; console.warn('VfxL2', e); } } if(f) vivos.splice(i, 1); }
     for(i = voos.length - 1; i >= 0; i--){
       var w = voos[i], ob = w.e.o.segue; w.t += dt; if(!ob || !ob.parent || w.e.parando || w.t > 6){ voos.splice(i, 1); continue; }
@@ -158,6 +286,7 @@
         solta([p[0] + (ant[0] - p[0]) * u - s * h, p[1] + (ant[1] - p[1]) * u + Math.sin(g) * R, p[2] + (ant[2] - p[2]) * u - c * h], [-s * Math.cos(g) * .5 + c * 2.4, Math.sin(g) * .5, -c * Math.cos(g) * .5 - s * 2.4], r(.28, .46), r(.2, .34), [.26, .42, .62], 1, .3, 2, 0); }
       w.p = p; acende(p[0], p[1], p[2], w.cor, 2.4, .12);
     }
+    pm.visible = t < pate; if(V._sujoP){ V._sujoP = false; for(var k2 in pB) pB[k2].needsUpdate = true; }
     mat.uniforms.uT.value = t; malha.visible = t < ate; if(V._sujo){ V._sujo = false; for(var k in A) A[k].needsUpdate = true; }
     if(o.luz && luz.k){ luz.t += dt; var f2 = 1 - luz.t / luz.d; if(f2 <= 0){ o.luz.intensity = 0; luz.k = 0; } else { o.luz.position.set(luz.x, luz.y, luz.z); o.luz.color.setRGB(luz.cor[0], luz.cor[1], luz.cor[2]); o.luz.intensity = luz.k * f2 * 3; } }
   };

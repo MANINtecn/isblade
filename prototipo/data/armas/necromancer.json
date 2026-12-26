@@ -1657,7 +1657,12 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Invoca Mew the Cat, que ajuda no combate com magia de ataque. Gasta 1 Crystal: D-Grade e 90% do XP ganho. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Invoca Mew the Cat, que ajuda no combate com magia de ataque. Gasta 1 Crystal: D-Grade e 90% do XP ganho. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "e_u011_a"
+        ]
+      }
     },
     {
       "name": "Energy Bolt",
@@ -2993,7 +2998,12 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Summon Corrupted Man"
+      "desc": "Summon Corrupted Man",
+      "fxl2": {
+        "ca": [
+          "e_u011_a"
+        ]
+      }
     },
     {
       "name": "Curse Discord",
@@ -3275,7 +3285,12 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Summon Reanimated Man"
+      "desc": "Summon Reanimated Man",
+      "fxl2": {
+        "ca": [
+          "e_u011_a"
+        ]
+      }
     },
     {
       "name": "Death Spike",
@@ -3335,7 +3350,7 @@
         "speed": 120,
         "width": 1.1,
         "pierce": false,
-        "visual": "energy_bolt",
+        "visual": "l2:|m_u000_c|",
         "escala": 1.1
       },
       "golpe": {
@@ -3344,7 +3359,15 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
-      "desc": "Death Spike"
+      "desc": "Death Spike",
+      "fxl2": {
+        "ca": [
+          "m_u003_a"
+        ],
+        "ta": [
+          "m_u000_c"
+        ]
+      }
     },
     {
       "name": "Forget",
@@ -4755,6 +4778,152 @@
           "bl_curse_poison_ta"
         ]
       }
+    },
+    {
+      "name": "Transfer Pain",
+      "pose": "e_s6",
+      "cd": 0.5,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#ffe08a",
+      "iconPng": "skill1262",
+      "l2": {
+        "id": 1262,
+        "tipo": "CONT",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 0,
+        "minLvl": 40,
+        "niveis": [
+          [40, 0],
+          [48, 0],
+          [56, 0],
+          [58, 0],
+          [70, 0]
+        ],
+        "stNiveis": [
+          [
+            40,
+            {
+              "transDam": [
+                "add",
+                10.0
+              ],
+              "grupo": [
+                "set",
+                "liga1262"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            48,
+            {
+              "transDam": [
+                "add",
+                20.0
+              ],
+              "grupo": [
+                "set",
+                "liga1262"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            56,
+            {
+              "transDam": [
+                "add",
+                30.0
+              ],
+              "grupo": [
+                "set",
+                "liga1262"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            58,
+            {
+              "transDam": [
+                "add",
+                40.0
+              ],
+              "grupo": [
+                "set",
+                "liga1262"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            70,
+            {
+              "transDam": [
+                "add",
+                50.0
+              ],
+              "grupo": [
+                "set",
+                "liga1262"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 40,
+      "suporte": {
+        "tipo": "buffl2",
+        "liga": 1,
+        "nome": "Transfer Pain",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 86400,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "transDam": [
+            "add",
+            50.0
+          ],
+          "grupo": [
+            "set",
+            "liga1262"
+          ],
+          "ordem": [
+            "set",
+            1
+          ]
+        }
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Transfer Pain"
     }
   ],
   "passivas": [
@@ -7807,17 +7976,41 @@
         [
           20,
           1,
-          [["mReuse", "mul", 0.9, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.9,
+              null,
+              null
+            ]
+          ]
         ],
         [
           30,
           2,
-          [["mReuse", "mul", 0.85, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.85,
+              null,
+              null
+            ]
+          ]
         ],
         [
           48,
           3,
-          [["mReuse", "mul", 0.8, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.8,
+              null,
+              null
+            ]
+          ]
         ]
       ]
     },

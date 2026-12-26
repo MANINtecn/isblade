@@ -1,0 +1,1052 @@
+{
+ "1": {
+  "nome": "Triple Slash",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "s_u010_b",
+    "s_u010_a"
+   ]
+  }
+ },
+ "3": {
+  "nome": "Power Strike",
+  "org": "engine.dll",
+  "jogo": {
+   "ca": [
+    "at_power_strike_cs"
+   ]
+  },
+  "nativo": {
+   "ca": [
+    "s_u002_a"
+   ],
+   "ta": [
+    "p_u004_a"
+   ]
+  }
+ },
+ "5": {
+  "nome": "Double Sonic Slash",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "s_u010_b",
+    "s_u010_a"
+   ],
+   "ta": [
+    "s_u015_b"
+   ]
+  }
+ },
+ "6": {
+  "nome": "Sonic Blaster",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "s_u010_a"
+   ],
+   "ta": [
+    "s_u015_a"
+   ]
+  }
+ },
+ "7": {
+  "nome": "Sonic Storm",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "s_u010_a"
+   ],
+   "ta": [
+    "s_u015_a"
+   ]
+  }
+ },
+ "9": {
+  "nome": "Sonic Buster",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "s_u010_a"
+   ],
+   "ta": [
+    "m_u006_d",
+    "m_u006_e"
+   ]
+  }
+ },
+ "10": {
+  "nome": "Summon Storm Cubic",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "e_u011_a"
+   ]
+  }
+ },
+ "16": {
+  "nome": "Mortal Blow",
+  "org": "engine.dll",
+  "jogo": {
+   "ca": [
+    "at_mortal_blow_ca",
+    "at_mortal_blow_cs"
+   ]
+  },
+  "nativo": {
+   "ca": [
+    "s_u001_a"
+   ],
+   "ta": [
+    "s_u001_b"
+   ]
+  }
+ },
+ "19": {
+  "nome": "Double Shot",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "s_u010_a",
+    "s_u003_a"
+   ],
+   "ta": [
+    "s_u003_b"
+   ]
+  }
+ },
+ "22": {
+  "nome": "Summon Vampiric Cubic",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "e_u011_a"
+   ]
+  }
+ },
+ "24": {
+  "nome": "Burst Shot",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "s_u003_a"
+   ],
+   "ta": [
+    "s_u003_b"
+   ]
+  }
+ },
+ "27": {
+  "nome": "Unlock",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "m_u004_a"
+   ],
+   "ta": [
+    "m_u004_b"
+   ]
+  }
+ },
+ "29": {
+  "nome": "Iron Punch",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "s_u006_a"
+   ],
+   "ta": [
+    "s_u006_b"
+   ]
+  }
+ },
+ "30": {
+  "nome": "Backstab",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "s_u010_b",
+    "s_u010_a"
+   ],
+   "ta": [
+    "p_u004_a"
+   ]
+  }
+ },
+ "33": {
+  "nome": "Summon Phantom Cubic",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "e_u011_a"
+   ]
+  }
+ },
+ "36": {
+  "nome": "Whirlwind",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "s_u010_b",
+    "s_u010_a"
+   ],
+   "ta": [
+    "p_u004_a"
+   ]
+  }
+ },
+ "49": {
+  "nome": "Holy Strike",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "m_u017_a"
+   ],
+   "ta": [
+    "m_u017_b"
+   ]
+  }
+ },
+ "51": {
+  "nome": "Lure",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "m_u018_a"
+   ],
+   "ta": [
+    "m_u018_b"
+   ]
+  }
+ },
+ "56": {
+  "nome": "Power Shot",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "s_u003_a"
+   ],
+   "ta": [
+    "s_u003_b"
+   ]
+  }
+ },
+ "67": {
+  "nome": "Summon Life Cubic",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "e_u011_a"
+   ]
+  }
+ },
+ "70": {
+  "nome": "Drain Health",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "s_u019_a"
+   ],
+   "ta": [
+    "s_u019_b",
+    "s_u019_c"
+   ]
+  }
+ },
+ "84": {
+  "nome": "Poison Blade Dance",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "s_u010_a"
+   ],
+   "ta": [
+    "m_u006_d",
+    "m_u006_e"
+   ]
+  }
+ },
+ "98": {
+  "nome": "Sword Symphony",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "m_u013_a"
+   ],
+   "ta": [
+    "m_u013_c"
+   ]
+  }
+ },
+ "101": {
+  "nome": "Stunning Shot",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "s_u505_a"
+   ],
+   "ta": [
+    "s_u505_b",
+    "s_u003_b"
+   ]
+  }
+ },
+ "103": {
+  "nome": "Corpse Plague",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "m_u021_a"
+   ],
+   "ta": [
+    "m_u021_b"
+   ]
+  }
+ },
+ "129": {
+  "nome": "Poison",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "m_u007_a"
+   ],
+   "ta": [
+    "m_u007_b"
+   ]
+  }
+ },
+ "245": {
+  "nome": "Wild Sweep",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "s_u002_a"
+   ],
+   "ta": [
+    "p_u004_a"
+   ]
+  }
+ },
+ "255": {
+  "nome": "Power Smash",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "s_u010_b",
+    "s_u010_a"
+   ],
+   "ta": [
+    "p_u004_a"
+   ]
+  }
+ },
+ "261": {
+  "nome": "Triple Sonic Slash",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "s_u010_b",
+    "s_u010_a"
+   ],
+   "ta": [
+    "s_u015_b"
+   ]
+  }
+ },
+ "278": {
+  "nome": "Summon Viper Cubic",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "e_u011_a"
+   ]
+  }
+ },
+ "283": {
+  "nome": "Summon Dark Panther",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "e_u011_a"
+   ]
+  }
+ },
+ "289": {
+  "nome": "Life Leech",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "s_u020_a"
+   ],
+   "ta": [
+    "s_u020_b",
+    "s_u020_c"
+   ]
+  }
+ },
+ "314": {
+  "nome": "Fatal Counter",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "s_u010_a"
+   ],
+   "ta": [
+    "s_u003_b"
+   ]
+  }
+ },
+ "343": {
+  "nome": "Lethal Shot",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "s_u509_a"
+   ],
+   "ta": [
+    "s_u509_c",
+    "s_u509_b"
+   ]
+  }
+ },
+ "354": {
+  "nome": "Hamstring Shot",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "s_u509_a"
+   ],
+   "ta": [
+    "s_u509_c",
+    "s_u509_b"
+   ]
+  }
+ },
+ "365": {
+  "nome": "Siren's Dance",
+  "org": "skillgrp skill.ph.271 -> phenomenon.271",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "ph_dance_of_warrior_ta"
+   ]
+  }
+ },
+ "366": {
+  "nome": "Dance of Shadows",
+  "org": "skillgrp skill.ph.271 -> phenomenon.271",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "ph_dance_of_warrior_ta"
+   ]
+  }
+ },
+ "369": {
+  "nome": "Evade Shot",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "s_u010_a"
+   ],
+   "ta": [
+    "s_u003_b"
+   ]
+  }
+ },
+ "406": {
+  "nome": "Angelic Icon",
+  "org": "skillgrp skill.wh.1043 -> White.1043",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "wh_heal_ca"
+   ],
+   "ta": [
+    "wh_holy_weapon_ta"
+   ]
+  }
+ },
+ "407": {
+  "nome": "Psycho Symphony",
+  "org": "skillgrp skill.ph.102 -> phenomenon.102",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "sp_decay_ca"
+   ],
+   "ta": [
+    "ph_zero_g_ta"
+   ]
+  }
+ },
+ "411": {
+  "nome": "Stealth",
+  "org": "skillgrp skill.mo.72 -> moment.72",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "mo_iron_will_ca"
+   ],
+   "ta": [
+    "mo_iron_will_ta"
+   ]
+  }
+ },
+ "1050": {
+  "nome": "Return",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "e_u031_a"
+   ],
+   "ta": [
+    "e_u005_a"
+   ]
+  }
+ },
+ "1072": {
+  "nome": "Sleeping Cloud",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "m_u018_a"
+   ],
+   "ta": [
+    "m_u018_b"
+   ]
+  }
+ },
+ "1128": {
+  "nome": "Summon Shadow",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "e_u011_a"
+   ]
+  }
+ },
+ "1129": {
+  "nome": "Summon Reanimated Man",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "e_u011_a"
+   ]
+  }
+ },
+ "1147": {
+  "nome": "Vampiric Touch",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "m_u003_a"
+   ],
+   "ta": [
+    "m_u003_c",
+    "m_u003_b"
+   ]
+  }
+ },
+ "1148": {
+  "nome": "Death Spike",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "m_u003_a"
+   ],
+   "ta": [
+    "m_u000_c"
+   ]
+  }
+ },
+ "1154": {
+  "nome": "Summon Corrupted Man",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "e_u011_a"
+   ]
+  }
+ },
+ "1155": {
+  "nome": "Corpse Burst",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "m_u003_a"
+   ],
+   "ta": [
+    "m_u006_e",
+    "m_u006_d"
+   ]
+  }
+ },
+ "1225": {
+  "nome": "Summon Mew the Cat",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "e_u011_a"
+   ]
+  }
+ },
+ "1226": {
+  "nome": "Summon Boxer the Unicorn",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "e_u011_a"
+   ]
+  }
+ },
+ "1227": {
+  "nome": "Summon Mirage the Unicorn",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "e_u011_a"
+   ]
+  }
+ },
+ "1228": {
+  "nome": "Summon Silhouette",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "e_u011_a"
+   ]
+  }
+ },
+ "1234": {
+  "nome": "Vampiric Claw",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "m_u003_a"
+   ],
+   "ta": [
+    "m_u003_c",
+    "m_u003_b"
+   ]
+  }
+ },
+ "1254": {
+  "nome": "Mass Resurrection",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "m_u023_a"
+   ],
+   "ta": [
+    "m_u023_b"
+   ]
+  }
+ },
+ "1255": {
+  "nome": "Party Recall",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "e_u031_a"
+   ],
+   "ta": [
+    "e_u005_a"
+   ]
+  }
+ },
+ "1266": {
+  "nome": "Shadow Spark",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "m_u003_a"
+   ],
+   "ta": [
+    "m_u006_c"
+   ]
+  }
+ },
+ "1267": {
+  "nome": "Shadow Flare",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "m_u003_a"
+   ],
+   "ta": [
+    "m_u006_c"
+   ]
+  }
+ },
+ "1276": {
+  "nome": "Summon Kai the Cat",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "e_u011_a"
+   ]
+  }
+ },
+ "1277": {
+  "nome": "Summon Merrow the Unicorn",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "e_u011_a"
+   ]
+  }
+ },
+ "1278": {
+  "nome": "Summon Soulless",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "e_u011_a"
+   ]
+  }
+ },
+ "1279": {
+  "nome": "Summon Binding Cubic",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "e_u011_a"
+   ]
+  }
+ },
+ "1280": {
+  "nome": "Summon Aqua Cubic",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "e_u011_a"
+   ]
+  }
+ },
+ "1281": {
+  "nome": "Summon Spark Cubic",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "e_u011_a"
+   ]
+  }
+ },
+ "1285": {
+  "nome": "Seed of Fire",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "m_u006_a"
+   ],
+   "ta": [
+    "m_u022_b"
+   ]
+  }
+ },
+ "1287": {
+  "nome": "Seed of Wind",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "m_u038_a"
+   ],
+   "ta": [
+    "m_u022_b"
+   ]
+  }
+ },
+ "1338": {
+  "nome": "Arcane Chaos",
+  "org": "skillgrp skill.sp.1069 -> su.1069",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "su_empower_ca"
+   ],
+   "ta": [
+    "su_sleep_ta"
+   ]
+  }
+ },
+ "1344": {
+  "nome": "Mass Warrior Bane",
+  "org": "skillgrp skill.sp.1069 -> su.1069",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "su_empower_ca"
+   ],
+   "ta": [
+    "su_sleep_ta"
+   ]
+  }
+ },
+ "1345": {
+  "nome": "Mass Mage Bane",
+  "org": "skillgrp skill.sp.1069 -> su.1069",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "su_empower_ca"
+   ],
+   "ta": [
+    "su_sleep_ta"
+   ]
+  }
+ },
+ "1350": {
+  "nome": "Warrior Bane",
+  "org": "skillgrp skill.sp.1069 -> su.1069",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "su_empower_ca"
+   ],
+   "ta": [
+    "su_sleep_ta"
+   ]
+  }
+ },
+ "1351": {
+  "nome": "Mage Bane",
+  "org": "skillgrp skill.sp.1069 -> su.1069",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "su_empower_ca"
+   ],
+   "ta": [
+    "su_sleep_ta"
+   ]
+  }
+ },
+ "1352": {
+  "nome": "Elemental Protection",
+  "org": "skillgrp skill.sp.1040 -> wh.1040",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "wh_heal_ca"
+   ],
+   "ta": [
+    "wh_shield_ta"
+   ]
+  }
+ },
+ "1353": {
+  "nome": "Divine Protection",
+  "org": "skillgrp skill.sp.1040 -> wh.1040",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "wh_heal_ca"
+   ],
+   "ta": [
+    "wh_shield_ta"
+   ]
+  }
+ },
+ "1354": {
+  "nome": "Arcane Protection",
+  "org": "skillgrp skill.sp.1040 -> wh.1040",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "wh_heal_ca"
+   ],
+   "ta": [
+    "wh_shield_ta"
+   ]
+  }
+ },
+ "1358": {
+  "nome": "Block Shield",
+  "org": "skillgrp skill.sp.1069 -> su.1069",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "su_empower_ca"
+   ],
+   "ta": [
+    "su_sleep_ta"
+   ]
+  }
+ },
+ "1359": {
+  "nome": "Block Wind Walk",
+  "org": "skillgrp skill.sp.1069 -> su.1069",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "su_empower_ca"
+   ],
+   "ta": [
+    "su_sleep_ta"
+   ]
+  }
+ },
+ "1360": {
+  "nome": "Mass Block Shield",
+  "org": "skillgrp skill.sp.1069 -> su.1069",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "su_empower_ca"
+   ],
+   "ta": [
+    "su_sleep_ta"
+   ]
+  }
+ },
+ "1361": {
+  "nome": "Mass Block Wind Walk",
+  "org": "skillgrp skill.sp.1069 -> su.1069",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "su_empower_ca"
+   ],
+   "ta": [
+    "su_sleep_ta"
+   ]
+  }
+ },
+ "1392": {
+  "nome": "Holy Resistance",
+  "org": "skillgrp skill.wh.1035 -> White.1035",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "wh_heal_ca"
+   ],
+   "ta": [
+    "wh_mental_shield_ta"
+   ]
+  }
+ },
+ "1393": {
+  "nome": "Unholy Resistance",
+  "org": "skillgrp skill.wh.1035 -> White.1035",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "wh_heal_ca"
+   ],
+   "ta": [
+    "wh_mental_shield_ta"
+   ]
+  }
+ },
+ "1420": {
+  "nome": "Cyclone",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "s_u807_mage_ca"
+   ]
+  }
+ },
+ "1421": {
+  "nome": "Raging Waves",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "s_u807_mage_ca"
+   ]
+  }
+ },
+ "1422": {
+  "nome": "Day of Doom",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "s_u807_mage_ca"
+   ]
+  }
+ },
+ "1423": {
+  "nome": "Gehenna",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "s_u807_mage_ca"
+   ]
+  }
+ },
+ "1424": {
+  "nome": "Anti-Summoning Field",
+  "org": "engine.dll",
+  "jogo": {},
+  "nativo": {
+   "ca": [
+    "s_u807_mage_ca"
+   ]
+  }
+ }
+}

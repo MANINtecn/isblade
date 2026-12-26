@@ -10,6 +10,8 @@ function carrega(raiz){ try { D = JSON.parse(fs.readFileSync(path.join(raiz, 'da
 const fisica = id => !!(D[id] && (D[id][9] & 1));
 const vel = (id, s) => Math.max(50, (fisica(id) ? s.atkSpd * (s.dexB || 1) : s.castSpd) || 333);
 function tempo(id, s, ss){ const h = D[id] && D[id][6]; if(!h) return 0; if(D[id][9] & 4) return h / 1000; const t = h / 1000 * 333 / vel(id, s) * (ss && !fisica(id) ? .7 : 1); return h >= 500 ? Math.max(.5, t) : t; }
-function recarga(id, cd, s){ if(!D[id] || (D[id][9] & 2)) return cd; return cd * ((fisica(id) ? s.pReuse : s.mReuse) || 1) * 333 / vel(id, s); }
+let E = null; try { E = require('./efeitos_l2'); } catch(e){}
+function recarga(id, cd, s){ if(!D[id]){ const f = E && E.de(id); if(!f || (f.t[1] & 2)) return cd; const fis = f.t[1] & 1; return cd * ((fis ? s.pReuse : s.mReuse) || 1) * 333 / Math.max(50, (fis ? s.atkSpd * (s.dexB || 1) : s.castSpd) || 333); }      /* [26/12/2026] skills dos guerreiros: a recarga tambem cai com o Atk. Spd. (aCis Creature.doCast) */
+  if(D[id][9] & 2) return cd; return cd * ((fisica(id) ? s.pReuse : s.mReuse) || 1) * 333 / vel(id, s); }
 function chance(dano, bonusMen, cancel){ return Math.max(1, Math.min(99, 15 + Math.sqrt(13 * Math.max(0, dano)) - (bonusMen * 100 - 100) + (cancel || 0))); }
 module.exports = { carrega, fisica, tempo, recarga, chance };

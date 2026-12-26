@@ -2204,7 +2204,12 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Invoca Boxer the Unicorn, que repoe MP. Gasta 3 Crystals: D-Grade e 30% do XP ganho enquanto estiver ativo. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Invoca Boxer the Unicorn, que repoe MP. Gasta 3 Crystals: D-Grade e 30% do XP ganho enquanto estiver ativo. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "e_u011_a"
+        ]
+      }
     },
     {
       "name": "Summon Mirage the Unicorn",
@@ -2250,7 +2255,12 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Invoca Mirage the Unicorn, que ajuda no combate com magia de ataque. Gasta 1 Crystal: D-Grade e 90% do XP ganho. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Invoca Mirage the Unicorn, que ajuda no combate com magia de ataque. Gasta 1 Crystal: D-Grade e 90% do XP ganho. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "e_u011_a"
+        ]
+      }
     },
     {
       "name": "Servitor Recharge",
@@ -3755,7 +3765,15 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
-      "desc": "Faz os inimigos proximos dormirem na hora. Se o alvo ja estiver dormindo, nao tem efeito. Aqui: no ponto da mira (ate 15 m)."
+      "desc": "Faz os inimigos proximos dormirem na hora. Se o alvo ja estiver dormindo, nao tem efeito. Aqui: no ponto da mira (ate 15 m).",
+      "fxl2": {
+        "ca": [
+          "m_u018_a"
+        ],
+        "ta": [
+          "m_u018_b"
+        ]
+      }
     },
     {
       "name": "Freezing Shackle",
@@ -3779,19 +3797,19 @@
         "reuse": 6000.0,
         "minLvl": 44,
         "niveis": [
-          [44, 770],
-          [52, 940],
-          [64, 1080],
-          [74, 1180]
+          [44, 1155],
+          [52, 1410],
+          [64, 1620],
+          [74, 1770]
         ],
         "el": 3
       },
       "unlock": 44,
       "niveis": [
-        [44, 770],
-        [52, 940],
-        [64, 1080],
-        [74, 1180]
+        [44, 1155],
+        [52, 1410],
+        [64, 1620],
+        [74, 1770]
       ],
       "mira": true,
       "mira_min": 3,
@@ -3806,17 +3824,27 @@
         "raio": 4.5,
         "ticks": [
           0,
+          1,
+          2,
           3,
+          4,
+          5,
           6,
+          7,
+          8,
           9,
+          10,
+          11,
           12,
-          15,
-          18,
-          21,
-          24,
-          27
+          13,
+          14
         ],
         "peso": [
+          1,
+          1,
+          1,
+          1,
+          1,
           1,
           1,
           1,
@@ -7574,17 +7602,41 @@
         [
           20,
           1,
-          [["mReuse", "mul", 0.9, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.9,
+              null,
+              null
+            ]
+          ]
         ],
         [
           30,
           2,
-          [["mReuse", "mul", 0.85, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.85,
+              null,
+              null
+            ]
+          ]
         ],
         [
           48,
           3,
-          [["mReuse", "mul", 0.8, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.8,
+              null,
+              null
+            ]
+          ]
         ]
       ]
     },

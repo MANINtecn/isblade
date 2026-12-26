@@ -1519,7 +1519,12 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Invoca Mew the Cat, que ajuda no combate com magia de ataque. Gasta 1 Crystal: D-Grade e 90% do XP ganho. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Invoca Mew the Cat, que ajuda no combate com magia de ataque. Gasta 1 Crystal: D-Grade e 90% do XP ganho. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "e_u011_a"
+        ]
+      }
     },
     {
       "name": "Energy Bolt",
@@ -2357,7 +2362,12 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Invoca um Storm Cubic, que ataca o inimigo com magia. Gasta 5 Crystals: D-Grade. Aqui: em breve (a mecanica ainda nao existe no jogo)."
+      "desc": "Invoca um Storm Cubic, que ataca o inimigo com magia. Gasta 5 Crystals: D-Grade. Aqui: em breve (a mecanica ainda nao existe no jogo).",
+      "fxl2": {
+        "ca": [
+          "e_u011_a"
+        ]
+      }
     },
     {
       "name": "Servitor Physical Shield",
@@ -2524,7 +2534,12 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Summon Kai the Cat"
+      "desc": "Summon Kai the Cat",
+      "fxl2": {
+        "ca": [
+          "e_u011_a"
+        ]
+      }
     },
     {
       "name": "Summon Binding Cubic",
@@ -2583,7 +2598,12 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_buff",
-      "desc": "Summon Binding Cubic"
+      "desc": "Summon Binding Cubic",
+      "fxl2": {
+        "ca": [
+          "e_u011_a"
+        ]
+      }
     },
     {
       "name": "Servitor Cure",
@@ -3578,12 +3598,21 @@
         ],
         "so_tira": true,
         "um": true,
-        "cancela": -1
+        "cancela": -1,
+        "fx": "su_sleep_ta"
       },
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "Warrior Bane"
+      "desc": "Warrior Bane",
+      "fxl2": {
+        "ca": [
+          "su_empower_ca"
+        ],
+        "ta": [
+          "su_sleep_ta"
+        ]
+      }
     },
     {
       "name": "Spell Force",
@@ -3785,12 +3814,21 @@
         ],
         "so_tira": true,
         "um": true,
-        "cancela": -1
+        "cancela": -1,
+        "fx": "su_sleep_ta"
       },
       "fx": "conjura",
       "cores": "sombra",
       "som": "au_mag",
-      "desc": "Mage Bane"
+      "desc": "Mage Bane",
+      "fxl2": {
+        "ca": [
+          "su_empower_ca"
+        ],
+        "ta": [
+          "su_sleep_ta"
+        ]
+      }
     },
     {
       "name": "Final Servitor",
@@ -3969,7 +4007,256 @@
       "fx": "conjura",
       "cores": "aura",
       "som": "au_mag",
-      "desc": "Anti-Summoning Field"
+      "desc": "Anti-Summoning Field",
+      "fxl2": {
+        "ca": [
+          "s_u807_mage_ca"
+        ]
+      }
+    },
+    {
+      "name": "Arcane Agility",
+      "pose": "e_s6",
+      "cd": 0.5,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#ffe08a",
+      "iconPng": "skill338",
+      "l2": {
+        "id": 338,
+        "tipo": "CONT",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 0,
+        "minLvl": 78,
+        "niveis": [
+          [78, 0]
+        ],
+        "stNiveis": [
+          [
+            78,
+            {
+              "mAtkSpd": [
+                "mul",
+                1.2
+              ],
+              "mReuse": [
+                "mul",
+                0.9
+              ],
+              "MagicalMpConsumeRate": [
+                "mul",
+                1.1
+              ],
+              "grupo": [
+                "set",
+                "liga338"
+              ],
+              "ordem": [
+                "set",
+                1
+              ],
+              "hpGasta": [
+                "set",
+                150
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 78,
+      "suporte": {
+        "tipo": "buffl2",
+        "liga": 1,
+        "nome": "Arcane Agility",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 86400,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "mAtkSpd": [
+            "mul",
+            1.2
+          ],
+          "mReuse": [
+            "mul",
+            0.9
+          ],
+          "MagicalMpConsumeRate": [
+            "mul",
+            1.1
+          ],
+          "grupo": [
+            "set",
+            "liga338"
+          ],
+          "ordem": [
+            "set",
+            1
+          ],
+          "hpGasta": [
+            "set",
+            150
+          ]
+        }
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Arcane Agility"
+    },
+    {
+      "name": "Transfer Pain",
+      "pose": "e_s6",
+      "cd": 0.5,
+      "dmg": 0,
+      "dur": 0.28,
+      "range": 6,
+      "half": 0.3,
+      "ifr": 0,
+      "intr": 1,
+      "hitk": 0.5,
+      "css": "#ffe08a",
+      "iconPng": "skill1262",
+      "l2": {
+        "id": 1262,
+        "tipo": "CONT",
+        "alvo": "TARGET_SELF",
+        "castRange": null,
+        "skillRadius": null,
+        "reuse": 0,
+        "minLvl": 40,
+        "niveis": [
+          [40, 0],
+          [48, 0],
+          [56, 0],
+          [58, 0],
+          [70, 0]
+        ],
+        "stNiveis": [
+          [
+            40,
+            {
+              "transDam": [
+                "add",
+                10.0
+              ],
+              "grupo": [
+                "set",
+                "liga1262"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            48,
+            {
+              "transDam": [
+                "add",
+                20.0
+              ],
+              "grupo": [
+                "set",
+                "liga1262"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            56,
+            {
+              "transDam": [
+                "add",
+                30.0
+              ],
+              "grupo": [
+                "set",
+                "liga1262"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            58,
+            {
+              "transDam": [
+                "add",
+                40.0
+              ],
+              "grupo": [
+                "set",
+                "liga1262"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ],
+          [
+            70,
+            {
+              "transDam": [
+                "add",
+                50.0
+              ],
+              "grupo": [
+                "set",
+                "liga1262"
+              ],
+              "ordem": [
+                "set",
+                1
+              ]
+            }
+          ]
+        ]
+      },
+      "unlock": 40,
+      "suporte": {
+        "tipo": "buffl2",
+        "liga": 1,
+        "nome": "Transfer Pain",
+        "alvo": "eu",
+        "raio": 30.0,
+        "dur": 86400,
+        "atk": 0,
+        "def": 0,
+        "st": {
+          "transDam": [
+            "add",
+            50.0
+          ],
+          "grupo": [
+            "set",
+            "liga1262"
+          ],
+          "ordem": [
+            "set",
+            1
+          ]
+        }
+      },
+      "fx": "conjura",
+      "cores": "aura",
+      "som": "au_mag",
+      "desc": "Transfer Pain"
     }
   ],
   "passivas": [
@@ -7022,17 +7309,41 @@
         [
           20,
           1,
-          [["mReuse", "mul", 0.9, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.9,
+              null,
+              null
+            ]
+          ]
         ],
         [
           30,
           2,
-          [["mReuse", "mul", 0.85, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.85,
+              null,
+              null
+            ]
+          ]
         ],
         [
           48,
           3,
-          [["mReuse", "mul", 0.8, null, null]]
+          [
+            [
+              "mReuse",
+              "mul",
+              0.8,
+              null,
+              null
+            ]
+          ]
         ]
       ]
     },
