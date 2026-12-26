@@ -63,7 +63,7 @@
         var x=(v.x*.5+.5)*innerWidth,y=(-v.y*.5+.5)*innerHeight,tam=TAM[tipo]*(innerWidth<700?.85:1);
         /* [dano-tela 23/11/2026] pilha por alvo: o numero NOVO nasce embaixo e empurra os anteriores para cima (ate 8); a pilha some junta quando os hits param */
         y=Math.max(tam*3.2,Math.min(innerHeight-70,y));      /* [dano-tela 24/11/2026] o numero NOVO sempre cabe na tela (chefe grande perto da camera empurrava tudo para cima do topo) */
-        var k=chave||'_',P=PILHA[k]||(PILHA[k]=[]),i,passo=tam*(tipo==='v'||tipo==='s'?.72:.45),mx=tipo==='v'||tipo==='s'?3:MAXP;      /* [dano-tela 25/11/2026] ESCADINHA do Cabal (video 1:44, quadro a quadro): o hit novo fica NA FRENTE e cobre a parte de baixo do anterior; do de cima aparece ~metade. Sem tremido, sem desvio lateral */
+        var k=chave||'_',P=PILHA[k]||(PILHA[k]=[]),i,passo=tam*.3,mx=tipo==='v'||tipo==='s'?4:MAXP;      /* [encavala 25/12/2026] dono: 'um dano encavala em cima do outro, como no Cabal'. O algarismo mede 0,64 do tamanho da letra: passo 0,3 = o novo cobre metade do anterior, em TODO tipo de dano (o veneno usava 0,72 e virava uma coluna sem encostar) */      /* [dano-tela 25/11/2026] ESCADINHA do Cabal (video 1:44, quadro a quadro): o hit novo fica NA FRENTE e cobre a parte de baixo do anterior; do de cima aparece ~metade. Sem tremido, sem desvio lateral */
         for(i=P.length-1;i>=0;i--)if(!P[i].isConnected)P.splice(i,1);
         var d=document.createElement('div');d.className='dn '+tipo;d.style.fontSize=tam+'px';
         if(rotulo){var r=document.createElement('i');r.textContent=rotulo;d.appendChild(r);}
@@ -72,7 +72,7 @@
         P.unshift(d);      /* o mais novo entra por ultimo no DOM: fica na frente sem mexer no z-index (que e baixo de proposito, abaixo do HUD) */
         P.forEach(function(e,n){
           if(n>=mx){e.classList.add('sai');setTimeout(function(){e.remove();},320);return;}
-          e.style.left=x+'px';e.style.top=(y-n*passo)+'px';
+          e.style.left=x+'px';e.style.top=(y-n*passo)+'px';if(n){var ro=e.querySelector('i');if(ro)ro.style.visibility='hidden';}      /* rotulo (BLOQUEOU, FRAQUEZA) so no mais novo: nos cobertos ele cairia em cima dos algarismos */
         });
         if(P.length>mx)P.length=mx;
         camada().appendChild(d);setTimeout(function(){d.remove();},6000);      /* seguranca */

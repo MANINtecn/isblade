@@ -9,7 +9,7 @@ window.MapaL2 = (function(){
   var el = null, cv = null, cx2 = null, vp = null, tip = null, info = null, loopId = 0, aberto = false;
   var aba = 'regiao';
   var view = { regiao: { ix: 512, iy: 512, k: 0.42 }, vila: { ix: 320, iy: 300, k: 0.85 } };
-  var opt = { zonas: true, npcs: true }, hits = [], W = 552, H = 410, dpr = 1, centrou = false;
+  var opt = { zonas: true, npcs: true }, hits = [], W = 552, H = 410, dpr = 1, centrou = false, segue = true;      /* segue: o mapa acompanha o jogador ate ele arrastar; abrir ou 'Centralizar em voce' volta a acompanhar */
   var ICO = 18, NOME_ICO = { gatekeeper: 'Gatekeeper (teleporte)', templo: 'Templo', ferreiro: 'Ferreiro', orc: 'Guilda dos Orcs', armas: 'Armas e Armaduras',
     guerreiro: 'Guilda dos Guerreiros', armazem: 'Armazém', mercearia: 'Mercearia', darkelf: 'Guilda dos Elfos Negros' };
   var RAIOS = [70, 120, 200, 350], mm = { z: 1, rot: true };
@@ -39,13 +39,16 @@ window.MapaL2 = (function(){
   }
 
   /* ---------------- jogador ---------------- */
+  var CAM = null, VD = null;      /* camera do jogo: cidade.html entrega em MapaL2.radar(camera) */
   function eu(){
     var S = window.S; if(!S || typeof S.px !== 'number') return null;
     var x = S.px - 1500, z = S.pz;
     var dentro = D && x > D.regiao.x0 - 20 && x < D.regiao.x1 + 20 && z > D.regiao.z0 - 20 && z < D.regiao.z1 + 20;
-    var h = 0, c = window.camera;
-    try { if(c && c.getWorldDirection){ var v = c.getWorldDirection(new c.position.constructor()); h = Math.atan2(v.x, -v.z); } } catch(_){}
-    return { x: x, z: z, h: h, dentro: !!dentro, nv: S.lvl || 1 };
+    /* [25/12] h = para onde a CAMERA olha; f = para onde o CORPO do personagem esta virado (0 = norte, sentido horario).
+       Antes lia window.camera, que nao existe: h ficava 0, a seta apontava sempre para o norte e o radar nunca girava. */
+    var h = 0, c = CAM;
+    try { if(c && c.getWorldDirection){ var v = c.getWorldDirection(VD || (VD = new c.position.constructor())); h = Math.atan2(v.x, -v.z); } } catch(_){}
+    return { x: x, z: z, h: h, f: Math.PI - (S.face || 0), dentro: !!dentro, nv: S.lvl || 1 };
   }
   function imgReg(x, z){ var R = D.regiao; return [(x - R.x0) / (R.x1 - R.x0) * R.n, (z - R.z0) / (R.z1 - R.z0) * R.n]; }
   function vilaUn(px, py){ var C = D.vila; return [(px - C.bx) / C.ax, (py - C.bz) / C.az]; }
@@ -75,16 +78,19 @@ window.MapaL2 = (function(){
   function sis(t){ try { if(window.Chat && Chat.sistema) Chat.sistema(t); } catch(_){} }
   function distPin(P){ if(!pin || !P) return null; var dx = pin.x - P.x, dz = pin.z - P.z; return { dx: dx, dz: dz, d: Math.sqrt(dx * dx + dz * dz) }; }
   /* seta-guia NATIVA das missoes do L2 (engine.dll, Canvas.DrawQuestArrow): efeito LineageEffect.e_u088_a preso ao personagem, a 0,75 da altura de colisao acima do centro dele,
-     girado para o destino; a 128 uu (6,4 m) do destino ele some e entra o e_u088_b (chegada). */
+     girado para o destino; perto do destino (128 uu = 6,4 m no L2; aqui CHEGA) ele some e entra o e_u088_b (chegada). */
+  var CHEGA = 15, chegouAte = 0;      /* dono 25/12: o destino some um pouco antes de chegar em cima (no L2 sao 6,4 m, e o ponto pode cair dentro de casa ou muro) */
   var guiaFx = null, ALT = 1.0;      /* dono 23/12: na cintura (no L2 fica acima, a 0,75 da colisao; estava na cabeca) */
   function tiraGuia(){ if(guiaFx){ guiaFx.para(); guiaFx.ef.em.forEach(function(e){ e.P.length = 0; }); guiaFx = null; } }
   function guia(THREE, scene, S, agora){
+    if(chegouAte && guiaG && S && typeof S.px === 'number'){ if(agora > chegouAte) chegouAte = 0; else { guiaG.position.set(S.px, (S.py || 0) + ALT, S.pz); guiaG.updateMatrixWorld(); } }      /* o efeito de chegada acompanha o personagem */
     if(!pin || !S || typeof S.px !== 'number' || S.px < 800){ tiraGuia(); return; }
-    if(!window.L2FX || !L2FX.pronto || !window.__skillsQuentes) return;      /* so depois do aquecimento das skills: ele tira da cena tudo o que nasceu durante a carga */
+    var dx = pin.x + 1500 - S.px, dz = pin.z - S.pz, chegou = Math.sqrt(dx * dx + dz * dz) < CHEGA;
+    if(chegou){ limpaPin(false); sis('Você chegou ao destino marcado.'); }      /* primeiro tira o pino: nao depende de o efeito estar carregado */
+    if(!window.L2FX || !L2FX.pronto || !window.__skillsQuentes){ if(chegou) tiraGuia(); return; }      /* so depois do aquecimento das skills: ele tira da cena tudo o que nasceu durante a carga */
     if(!guiaG){ guiaG = new THREE.Object3D(); scene.add(guiaG); }
-    var dx = pin.x + 1500 - S.px, dz = pin.z - S.pz;
     guiaG.position.set(S.px, (S.py || 0) + ALT, S.pz); guiaG.userData.face = Math.atan2(dx, dz); guiaG.updateMatrixWorld();
-    if(Math.sqrt(dx * dx + dz * dz) < 6.4){ tiraGuia(); L2FX.toca('e_u088_b', { segue: guiaG, preso: true, face: guiaG.userData.face, dura: 1.6 }); limpaPin(false); sis('Você chegou ao destino marcado.'); return; }
+    if(chegou){ tiraGuia(); chegouAte = agora + 1700; if(L2FX.carregado('e_u088_b')) L2FX.toca('e_u088_b', { segue: guiaG, preso: true, face: guiaG.userData.face, dura: 1.6 }); return; }
     if(!guiaFx && L2FX.carregado('e_u088_a') && L2FX.carregado('e_u088_b')) guiaFx = L2FX.toca('e_u088_a', { segue: guiaG, preso: true, face: guiaG.userData.face });
   }
 
@@ -104,7 +110,7 @@ window.MapaL2 = (function(){
     el.querySelectorAll('.ab').forEach(function(b){ b.addEventListener('click', function(){ trocaAba(b.getAttribute('data-a')); }); });
     el.querySelector('.zm.in').addEventListener('click', function(){ zoom(1.35); });
     el.querySelector('.zm.out').addEventListener('click', function(){ zoom(1 / 1.35); });
-    el.querySelector('.zm.eu').addEventListener('click', function(){ centraEu(); });
+    el.querySelector('.zm.eu').addEventListener('click', function(){ segue = true; centraEu(); });
     var bp = el.querySelector('.zm.pin');
     bp.addEventListener('click', function(){ modoPin = !modoPin; bp.classList.toggle('on', modoPin); vp.classList.toggle('mira', modoPin); });
     vp.addEventListener('contextmenu', function(e){ e.preventDefault(); limpaPin(true); });
@@ -118,22 +124,24 @@ window.MapaL2 = (function(){
     var arr = null;
     vp.addEventListener('pointerdown', function(e){ arr = { x: e.clientX, y: e.clientY, ix: view[aba].ix, iy: view[aba].iy, mov: false }; vp.classList.add('arr'); try { vp.setPointerCapture(e.pointerId); } catch(_){} });
     vp.addEventListener('pointermove', function(e){
-      if(arr){ var dx = e.clientX - arr.x, dy = e.clientY - arr.y; if(Math.abs(dx) + Math.abs(dy) > 2) arr.mov = true; var v = view[aba]; v.ix = arr.ix - dx / v.k; v.iy = arr.iy - dy / v.k; tip.style.display = 'none'; return; }
+      if(arr){ var qe = ponto(e).q, dx = (e.clientX - arr.x) * qe, dy = (e.clientY - arr.y) * qe; if(Math.abs(dx) + Math.abs(dy) > 5){ arr.mov = true; segue = false; } if(!arr.mov) return; var v = view[aba]; v.ix = arr.ix - dx / v.k; v.iy = arr.iy - dy / v.k; tip.style.display = 'none'; return; }
       dica(e);
     });
     var solta = function(e){
       if(arr && !arr.mov && modoPin && e && e.type === 'pointerup'){
-        var r = vp.getBoundingClientRect(), v = view[aba], ix = v.ix + (e.clientX - r.left - W / 2) / v.k, iy = v.iy + (e.clientY - r.top - H / 2) / v.k, R = D.regiao, x, z;
+        var pt = ponto(e), v = view[aba], ix = v.ix + (pt.x - W / 2) / v.k, iy = v.iy + (pt.y - H / 2) / v.k, R = D.regiao, x, z;
         if(aba === 'vila'){ var u = vilaUn(ix, iy); x = u[0]; z = u[1]; } else { x = R.x0 + ix / R.n * (R.x1 - R.x0); z = R.z0 + iy / R.n * (R.z1 - R.z0); }
         poePin(x, z); modoPin = false; el.querySelector('.zm.pin').classList.remove('on'); vp.classList.remove('mira');
       }
       arr = null; vp.classList.remove('arr');
     };
     vp.addEventListener('pointerup', solta); vp.addEventListener('pointercancel', solta); vp.addEventListener('pointerleave', function(){ tip.style.display = 'none'; });
-    vp.addEventListener('wheel', function(e){ e.preventDefault(); var r = vp.getBoundingClientRect(); zoom(e.deltaY < 0 ? 1.18 : 1 / 1.18, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+    vp.addEventListener('wheel', function(e){ e.preventDefault(); var pt = ponto(e); zoom(e.deltaY < 0 ? 1.18 : 1 / 1.18, pt.x, pt.y); }, { passive: false });
     if(window.L2Drag && L2Drag.makeDraggable) L2Drag.makeDraggable(el, { id: 'mapa', storageKey: 'isblade.pos_l2_mapa', width: 568, height: 500, defaultPos: function(){ return { x: Math.max(0, (innerWidth - 568) / 2), y: 50 }; },
       canDrag: function(e){ return !!(e.target && e.target.closest && e.target.closest('.mp-tb') && !e.target.closest('button')); } });
   }
+  /* ponto do toque/mouse em px do mapa. No celular a janela e encolhida (scale) para caber: sem dividir pela escala o pino caia longe do dedo */
+  function ponto(e){ var r = vp.getBoundingClientRect(), q = r.width ? vp.offsetWidth / r.width : 1; return { x: (e.clientX - r.left) * q, y: (e.clientY - r.top) * q, q: q }; }
   function limites(){ return aba === 'vila' ? [0.55, 4] : [0.4, 4.5]; }
   function zoom(f, sx, sy){
     var v = view[aba], L = limites(), nk = Math.max(L[0], Math.min(L[1], v.k * f)); if(sx == null){ sx = W / 2; sy = H / 2; }
@@ -163,9 +171,14 @@ window.MapaL2 = (function(){
     c.beginPath(); c.moveTo(0, -11 * s); c.lineTo(7.5 * s, 8 * s); c.lineTo(0, 4 * s); c.lineTo(-7.5 * s, 8 * s); c.closePath();
     c.fillStyle = '#d4283e'; c.strokeStyle = '#fff3d6'; c.lineWidth = 1.6; c.shadowColor = 'rgba(0,0,0,.8)'; c.shadowBlur = 4; c.fill(); c.stroke(); c.restore();
   }
+  /* cone de visao nativo (radar_arrow do cliente): para onde a camera olha */
+  function cone(c, x, y, ang, t, alfa){
+    var i = IMG.arrow; if(!i || !i.width) return; c.save(); c.translate(x, y); c.rotate(ang); c.globalAlpha = alfa; c.drawImage(i, -t / 2, -t / 2, t, t); c.restore();
+  }
   function desenha(){
     if(!pronto || !cv) return; ajustaCanvas();
     var c = cx2, v = view[aba], k = v.k, P = eu(); hits = [];
+    if(segue && P && P.dentro){ var sg = proj(P.x, P.z); if(aba !== 'vila' || (sg[0] > 0 && sg[0] < 640 && sg[1] > 0 && sg[1] < 640)){ v.ix = sg[0]; v.iy = sg[1]; } }
     c.setTransform(dpr, 0, 0, dpr, 0, 0); c.fillStyle = '#16110e'; c.fillRect(0, 0, W, H);
     var tx = W / 2 - v.ix * k, ty = H / 2 - v.iy * k;
     c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
@@ -248,7 +261,7 @@ window.MapaL2 = (function(){
       var pq = S.apply(null, proj(P.x, P.z)), px = pq[0], py = pq[1], tt = performance.now() / 1000;
       if(px > -30 && py > -30 && px < W + 30 && py < H + 30){
         c.save(); c.beginPath(); c.arc(px, py, 11 + (tt * 9 % 10), 0, 7); c.strokeStyle = 'rgba(255,90,110,' + (0.7 - (tt * 9 % 10) / 16).toFixed(2) + ')'; c.lineWidth = 2; c.stroke(); c.restore();
-        seta(c, px, py, P.h, 1.05);
+        cone(c, px, py, P.h, 84, .5); seta(c, px, py, P.f, 1.05);
       }
     }
     // linha de informacoes
@@ -261,7 +274,7 @@ window.MapaL2 = (function(){
     if(aba === 'vila' && P && P.dentro){ var vv = imgVila(P.x, P.z); if(vv[0] < 0 || vv[0] > 640 || vv[1] < 0 || vv[1] > 640) info.innerHTML += '<br>Você está fora da vila: veja a aba Região.'; }
   }
   function dica(e){
-    var r = vp.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, ach = null;
+    var pt = ponto(e), x = pt.x, y = pt.y, ach = null;
     for(var i = hits.length - 1; i >= 0; i--){ var h = hits[i], dx = h.x - x, dy = h.y - y; if(dx * dx + dy * dy <= h.r * h.r){ ach = h; break; } }
     if(!ach){ tip.style.display = 'none'; return; }
     tip.innerHTML = ach.h; tip.style.display = 'block'; var tw = tip.offsetWidth, th = tip.offsetHeight;
@@ -269,11 +282,11 @@ window.MapaL2 = (function(){
   }
 
   /* ---------------- abrir / fechar ---------------- */
-  function loop(){ if(!aberto) return; desenha(); loopId = setTimeout(function(){ requestAnimationFrame(loop); }, 66); }
+  function loop(){ if(!aberto) return; desenha(); loopId = setTimeout(function(){ requestAnimationFrame(loop); }, 24); }
   function abre(){
     carrega(function(){
       monta(); try { document.exitPointerLock(); } catch(_){}
-      el.classList.add('on'); aberto = true; if(window.L2Drag && L2Drag.restore) L2Drag.restore('mapa'); if(window.L2Drag && L2Drag.bringToFront) L2Drag.bringToFront(el);
+      el.classList.add('on'); aberto = true; segue = true; if(window.L2Drag && L2Drag.restore) L2Drag.restore('mapa'); if(window.L2Drag && L2Drag.bringToFront) L2Drag.bringToFront(el);
       if(!centrou){ centrou = true; centraEu(); view.regiao.k = Math.max(view.regiao.k, 0.55); var P = eu(); if(!(P && P.dentro)){ view.regiao.ix = 512; view.regiao.iy = 512; view.regiao.k = 0.42; } }
       clearTimeout(loopId); loop();
     });
@@ -302,7 +315,8 @@ window.MapaL2 = (function(){
     var br = b('rot', 'Radar: gira com a câmera / norte fixo', function(x){ mm.rot = !mm.rot; x.classList.toggle('fix', !mm.rot); salvaMM(); }); br.classList.toggle('fix', !mm.rot);
     b('map', 'Mapa (Alt+M)', function(){ alterna(); });
   }
-  function radar(){
+  function radar(camera){
+    if(camera) CAM = camera;
     rc = rc || document.getElementById('minimap'); if(!rc) return false;
     botoesRadar(); if(!pronto){ carrega(); return true; }
     if(!rctx){ rc.width = 208; rc.height = 208; rctx = rc.getContext('2d'); }
@@ -323,14 +337,14 @@ window.MapaL2 = (function(){
     });
     c.rotate(-ang);   // volta ao referencial da tela
     c.setTransform(1, 0, 0, 1, 0, 0);
-    // cone de visao (radar_arrow nativo) e marca do jogador
-    var hd = mm.rot ? 0 : P.h;
-        if(pin){
+    // cone de visao (camera) e seta do jogador (corpo)
+    cone(c, R, R, P.h + ang, 128, .5);
+    if(pin){
       var qd = distPin(P), ax = qd.dx * u, az = qd.dz * u, ra = ang; var rx = ax * Math.cos(ra) - az * Math.sin(ra), rz = ax * Math.sin(ra) + az * Math.cos(ra), rl = Math.sqrt(rx * rx + rz * rz), lim = R - 14;
       if(rl > lim){ rx *= lim / rl; rz *= lim / rl; }
       c.save(); c.shadowColor = 'rgba(0,0,0,.9)'; c.shadowBlur = 3; c.drawImage(IMG.pin, R + rx - 9, R + rz - 17, 18, 18); c.restore();
     }
-    seta(c, R, R, hd, 1.9);
+    seta(c, R, R, P.f + ang, 1.6);
     c.restore();
     // N do radar (nativo): sobre o aro, na direcao do norte
     var na = ang; c.drawImage(IMG.n, R + Math.sin(na) * (R - 9) - 8, R - Math.cos(na) * (R - 9) - 8, 16, 16);

@@ -22,7 +22,7 @@
 
 
 
-<link rel="stylesheet" href="css/l2_hud.css?v=47">
+<link rel="stylesheet" href="css/l2_hud.css?v=48">
 <link rel="stylesheet" href="css/mu_hud.css?v=38">
 <link rel="stylesheet" href="css/hud_l2c.css?v=10">
 <link rel="stylesheet" href="css/mapa_l2.css?v=3">
@@ -776,7 +776,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/conta.js?v=5"></script><script>Conta.fluxo();</script>
 <script src="js/mobile.js?v=49"></script>
 <script src="js/qualidade.js?v=4"></script>
-<script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=7"></script><script src="js/dano_tela.js?v=10"></script><script src="js/ss_l2.js?v=3"></script>
+<script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=7"></script><script src="js/dano_tela.js?v=11"></script><script src="js/ss_l2.js?v=3"></script>
 <script src="js/aura_chefe.js?v=2"></script>
 <script src="js/mago_fx.js?v=4"></script>
 <script src="js/mago_fx2.js?v=1"></script>
@@ -816,7 +816,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/status.js?v=37"></script>
 <script src="js/opcoes_l2.js?v=3"></script>
 <script src="js/l2_teleport.js?v=6"></script>
-<script src="js/mapa_l2.js?v=11"></script>
+<script src="js/mapa_l2.js?v=12"></script>
 <script src="js/siege_ui.js?v=2"></script>
 <script src="js/cla_ui.js?v=1"></script>
 <script src="js/l2_npcs.js?v=21"></script>
@@ -1312,7 +1312,7 @@ function ckSet(k,v){try{localStorage.setItem(ck(k),v);}catch(_){}}
 
 /* <<< CLAUDE [guardiao] */
 
-import { MuHud } from './js/mu_hud.js?v=63';
+import { MuHud } from './js/mu_hud.js?v=64';
 
 
 
@@ -14801,7 +14801,7 @@ var miniCtx = miniCanvas ? miniCanvas.getContext('2d') : null;
 
 
 function updateCityMinimap() {
-  if (window.MapaL2 && MapaL2.radar()) return; /* [mapa-l2] radar nativo de Dion (js/mapa_l2.js); o desenho antigo abaixo e so reserva */
+  if (window.MapaL2 && MapaL2.radar(camera)) return; /* [mapa-l2] radar nativo de Dion (js/mapa_l2.js); o desenho antigo abaixo e so reserva */
 
 
 
@@ -16302,7 +16302,7 @@ function frame2(dt,T){
 
 
 
-  if(QUAL.nivel==='alta'||((window.__fc||0)%4)===0)updateCityMinimap();/* [perf] minimapa 15 vezes/s no celular */
+  if(QUAL.nivel==='alta'||((window.__fc||0)%(QUAL.nivel==='baixa'?4:2))===0)updateCityMinimap();/* [perf] minimapa: todo quadro na alta, a cada 2 na media, a cada 4 na baixa */
 
 
 

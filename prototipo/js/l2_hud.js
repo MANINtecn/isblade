@@ -178,7 +178,7 @@ export const L2Hud = {
         <div class="l2-bar-track cp"><div class="l2-bar-fill cp" id="l2CpFill" style="width:100%"></div><span id="l2CpVal">100 / 100</span></div>
         <div class="l2-bar-track hp"><div class="l2-bar-fill hp" id="l2HpFill" style="width:100%"></div><span id="l2HpVal">100 / 100</span></div>
         <div class="l2-bar-track mp"><div class="l2-bar-fill mp" id="l2MpFill" style="width:100%"></div><span id="l2MpVal">100 / 100</span></div>
-        <div class="l2-bar-track exp"><div class="l2-bar-fill exp" id="l2ExpFill" style="width:0%"></div></div>
+        <div class="l2-bar-track exp"><div class="l2-bar-fill exp" id="l2ExpFill" style="width:0%"></div><span id="l2ExpVal">0.00%</span></div>
       `;
       document.body.appendChild(stWnd);
     }
@@ -578,6 +578,8 @@ export const L2Hud = {
       var xpPct = Math.min(100, Math.max(0, ((S.xp || 0) / xpNeed) * 100));
       var expFill = document.getElementById('l2ExpFill');
       if (expFill) expFill.style.width = xpPct.toFixed(1) + '%';
+      var expVal = document.getElementById('l2ExpVal'), expTxt = (Math.floor(xpPct * 100) / 100).toFixed(2) + '%';      /* [exp-l2 25/12/2026] porcentagem com 2 casas, como no L2 (igual a janela de Status); corta sem arredondar para nao dar 100% antes da hora */
+      if (expVal && expVal.textContent !== expTxt) expVal.textContent = expTxt;
 
       // 2. Sincroniza Cooldowns na ShortcutWnd
       var origSkillBtns = document.querySelectorAll('#skills button');

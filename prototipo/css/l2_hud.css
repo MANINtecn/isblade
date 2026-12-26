@@ -105,7 +105,7 @@
 
 #l2-status-wnd .l2-bar-track.exp {
   top: 69px;
-  height: 5px;
+  height: 10px;
   background: #050608 url("../assets/ui/ps_expbar_back.png") repeat-x center;
   border: 1px solid #11141a;
 }
