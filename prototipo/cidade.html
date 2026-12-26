@@ -16475,7 +16475,7 @@ function frame2(dt,T){
 
 
 
-  var canWalk=!S.pdead&&S.stun<=0&&S.rollT<0&&(!an0||!animRoot)&&!(an0&&an0.item&&!an0.hit);
+  var canWalk=!S.pdead&&S.stun<=0&&S.rollT<0&&(!an0||!animRoot)&&!(an0&&(an0.item||an0.conj)&&!an0.hit);/* [conjura-parado 26/12/2026] dono: conjurou, fica parado como no L2 ate a magia sair (esquiva cancela) */
 
 
 

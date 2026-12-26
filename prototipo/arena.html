@@ -8643,7 +8643,7 @@ function frame2(dt,T){
   if(an0&&an0.rm&&mv.m>0&&(an0.hitList?an0.hi>=an0.hitList.length:an0.hit)){S.anim=null;an0=null;}/* [ritmo] golpe ja saiu: andar encerra a pose final */
   var animRoot=!!an0&&((an0.rm&&!(an0.skill&&an0.skill.mover))/* [guerreiro] skill do Blender: so a curva do Blender move o corpo */||(an0.skill&&an0.skill.armor&&!an0.skill.mover)||((an0.clipMode?an0.lg:(POSE[an0.id]?POSE[an0.id].lg:0))>2.2));
 
-  var canWalk=!S.pdead&&S.stun<=0&&S.rollT<0&&(!an0||!animRoot)&&!(an0&&an0.item&&!an0.hit);
+  var canWalk=!S.pdead&&S.stun<=0&&S.rollT<0&&(!an0||!animRoot)&&!(an0&&(an0.item||an0.conj)&&!an0.hit);/* [conjura-parado 26/12/2026] dono: conjurou, fica parado como no L2 ate a magia sair (esquiva cancela) */
 
   S.walking=false;S.mvm=0;
 

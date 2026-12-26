@@ -855,6 +855,7 @@ function tick(t, dt){
       }
 
       if(bot.conj) soltaConj(c, bot, t);
+      if(bot.conj){ bot.a = 'idle'; bot.guarda = false; continue; }      /* [conjura-parado 26/12/2026] dono: mago conjurando fica parado como no L2; bot segue a mesma regra */
 
       // Modo treino ou ordem de pausa
       if(bot.modo === 'treino' || bot.ordem === 'pausar'){
