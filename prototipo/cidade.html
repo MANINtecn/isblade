@@ -23,9 +23,9 @@
 
 
 
-<link rel="stylesheet" href="css/l2_hud.css?v=48">
+<link rel="stylesheet" href="css/l2_hud.css?v=49">
 <link rel="stylesheet" href="css/mu_hud.css?v=38">
-<link rel="stylesheet" href="css/hud_l2c.css?v=10">
+<link rel="stylesheet" href="css/hud_l2c.css?v=11">
 <link rel="stylesheet" href="css/mapa_l2.css?v=3">
 <link rel="stylesheet" href="css/hud_clean.css?v=7">
 
@@ -775,7 +775,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
   <script src="js/pwa.js" defer></script>
   <!-- <<< CLAUDE [pwa] -->
 <script src="js/conta.js?v=5"></script><script>Conta.fluxo();</script>
-<script src="js/mobile.js?v=51"></script>
+<script src="js/mobile.js?v=52"></script>
 <script src="js/qualidade.js?v=5"></script>
 <script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=7"></script><script src="js/dano_tela.js?v=12"></script><script src="js/ss_l2.js?v=3"></script>
 <script src="js/aura_chefe.js?v=2"></script>
@@ -800,10 +800,10 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/alvo_l2.js?v=30"></script>
 <script src="js/loja.js?v=10"></script>
 <script src="js/arma_grau.js?v=53"></script><script src="js/armadura_l2.js?v=2"></script>
-<script src="js/expedicao.js?v=7"></script>
+<script src="js/expedicao.js?v=8"></script>
 <script src="js/modo_camera.js?v=1"></script>
-<script src="js/inventario_ui.js?v=46"></script>
-<script src="js/skills_ui.js?v=42"></script>
+<script src="js/inventario_ui.js?v=47"></script>
+<script src="js/skills_ui.js?v=43"></script>
 <script src="js/moradores.js?v=2"></script>
 <script src="js/cor_viva.js?v=1"></script>
 <script src="js/solo_detalhe.js?v=4"></script>
@@ -814,7 +814,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/sons_l2.js?v=2"></script>
 <script src="js/ceu_l2.js?v=7"></script>
 <script src="js/agua_l2.js?v=2"></script>
-<script src="js/status.js?v=37"></script>
+<script src="js/status.js?v=38"></script>
 <script src="js/opcoes_l2.js?v=4"></script>
 <script src="js/l2_teleport.js?v=6"></script>
 <script src="js/mapa_l2.js?v=12"></script>
@@ -1316,7 +1316,7 @@ function ckSet(k,v){try{localStorage.setItem(ck(k),v);}catch(_){}}
 
 /* <<< CLAUDE [guardiao] */
 
-import { MuHud } from './js/mu_hud.js?v=65';
+import { MuHud } from './js/mu_hud.js?v=66';
 
 
 
@@ -2607,7 +2607,7 @@ function skillCands(slot){var w=(DATA.armas&&DATA.armas[WPN])||DATA.armas.sword;
 
 
 
-function ajustaBarraL2(){(function aj(n){try{if(window.L2Hud&&L2Hud.ajustaSkills&&L2Hud.initialized){L2Hud.ajustaSkills(SK,mastLevel());return;}}catch(_){}if(n<40)setTimeout(function(){aj(n+1);},500);})(0);}/* [classes-l2] 29/11/2026: skill nova aprendida entra no 1o atalho livre (espera o HUD carregar os atalhos salvos) */
+function ajustaBarraL2(){(function aj(n){try{if(window.L2Hud&&L2Hud.ajustaSkills&&L2Hud.initialized){L2Hud.ajustaSkills(SK,mastLevel());return;}}catch(_){}if(n<40)setTimeout(function(){aj(n+1);},500);})(0);}/* [skill-nova] 26/12/2026: skill nova so avisa no botao de Habilidades (espera o HUD carregar os atalhos salvos) */
 function loadWeaponSkills(){
 
 
@@ -2637,7 +2637,7 @@ function loadWeaponSkills(){
 
 
   });
-  ajustaBarraL2();/* [classes-l2] 29/11/2026: skill nova aprendida entra no 1o atalho livre; atalhos de outra classe sao refeitos pelo nome */
+  ajustaBarraL2();/* [skill-nova] skill nova so avisa; atalhos de outra classe sao refeitos pelo nome */
 
 
 

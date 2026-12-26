@@ -125,7 +125,7 @@ export const L2Hud = {
     }
   },
 
-  /* [classes-l2] 29/11/2026 (dono): como no L2, skill nova aprendida entra no 1o atalho livre (so uma vez: se o jogador tirar, nao volta);
+  /* [classes-l2] 29/11/2026 (dono): REVOGADO em 26/12: a skill nova entrava no 1o atalho livre; agora so avisa ([skill-nova]);
      atalhos que apontam para skill de outra classe (troca de classe no Nv 20/40) sao refeitos pelo nome ou limpos. */
   ajustaSkills: function(SK, nivel) {
     if (!this.initialized || !SK || !SK.length || !SK[0].l2) return;      /* so depois de carregar os atalhos salvos; so classes do L2 */
@@ -141,22 +141,41 @@ export const L2Hud = {
     }
     var chave = 'isblade.skauto.' + (localStorage.getItem('isblade_active_character_id') || 'x'), vistos = {};
     try { vistos = JSON.parse(localStorage.getItem(chave) || '{}') || {}; } catch (_) {}
-    var naBarra = {};
+    /* [skill-nova 26/12/2026] dono: skill aprendida NAO entra mais sozinha na barra. Fica na janela de Habilidades, o botao do menu acende com a quantidade e o jogador poe no slot que quiser.
+       novas[nome]: 1 = ainda nao viu (conta no botao), 2 = ja abriu a janela (so o destaque no icone, ate por na barra) */
+    var naBarra = {}, N = this.lerNovas(), nm = false, nomes = {};
     for (i = 0; i < 12; i++) if (this.slots[i] && this.slots[i].type === 'skill') naBarra[this.slots[i].name] = 1;
     for (k = 0; k < SK.length; k++) {
-      var sk = SK[k];
+      var sk = SK[k]; if (sk && sk.name) nomes[sk.name] = 1;
       if (!sk || sk.pronta === false || (sk.unlock || 0) > nivel || vistos[sk.name] || naBarra[sk.name]) continue;
-      var livre = -1;
-      for (i = 0; i < 12; i++) if (!this.slots[i]) { livre = i; break; }
-      if (livre < 0) break;
-      this.slots[livre] = { type: 'skill', skillSlot: k, name: sk.name, ico: sk.iconPng ? 'assets/icones/skills/' + sk.iconPng + '.png?v=1' : '' };
-      vistos[sk.name] = 1; naBarra[sk.name] = 1; mudou = true;
+      vistos[sk.name] = 1; N[sk.name] = 1; nm = true;
     }
+    for (k in N) if (!nomes[k] || naBarra[k]) { delete N[k]; nm = true; }      /* trocou de classe ou ja esta na barra */
+    if (nm) this.gravaNovas(N); else this.pintaNovas();
     try { localStorage.setItem(chave, JSON.stringify(vistos)); } catch (_) {}
     if (mudou) { this.saveSlots(); this.sync(); }
   },
 
+  lerNovas: function() { try { return JSON.parse(localStorage.getItem(perChar('isblade.sknovas')) || '{}') || {}; } catch (_) { return {}; } },
+  gravaNovas: function(N) {
+    try { localStorage.setItem(perChar('isblade.sknovas'), JSON.stringify(N)); } catch (_) {}
+    this.pintaNovas(); try { if (window.Status && Status.refresh) Status.refresh(); } catch (_) {} document.querySelectorAll('.l2-sk-row.nova').forEach(function(e) { if (!N[e.title]) e.classList.remove('nova'); });
+  },
+  pintaNovas: function() {
+    var N = this.lerNovas(), n = 0, b = document.getElementById('l2BtnSkill'); for (var k in N) if (N[k] === 1) n++;
+    if (b) { if (n) b.setAttribute('data-novas', n); else b.removeAttribute('data-novas'); b.title = n ? (n > 1 ? n + ' habilidades novas (K)' : 'Habilidade nova (K)') : 'Habilidades & Magias (K)'; }
+  },
+  /* a janela de Habilidades abriu: apaga o numero do botao e devolve quais ainda ganham destaque */
+  viuNovas: function() {
+    var N = this.lerNovas(), m = false; for (var k in N) if (N[k] === 1) { N[k] = 2; m = true; }
+    if (m) { try { localStorage.setItem(perChar('isblade.sknovas'), JSON.stringify(N)); } catch (_) {} this.pintaNovas(); }
+    return N;
+  },
+
   saveSlots: function() {
+    var N = this.lerNovas(), tirou = false;
+    this.slots.forEach(function(d) { if (d && d.type === 'skill' && N[d.name]) { delete N[d.name]; tirou = true; } });
+    if (tirou) this.gravaNovas(N);
     try {
       localStorage.setItem(perChar(STORAGE_KEY), JSON.stringify(this.slots));
       localStorage.setItem(perChar(AUTO_SS_KEY), this.autoSoulshot ? '1' : '0');

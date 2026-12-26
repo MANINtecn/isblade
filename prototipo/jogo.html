@@ -12,7 +12,18 @@
 <body>
 <!-- [casca] 26/12/2026: moldura fixa do celular; segura a tela cheia e a trava deitada enquanto as paginas do jogo trocam aqui dentro (ver js/casca.js) -->
 <iframe id="tela" title="L2 Ikarus" allow="fullscreen; autoplay; screen-wake-lock; microphone; gamepad; clipboard-write"></iframe>
-<script src="js/giro.js?v=4"></script>
+<script src="js/pwa.js"></script>
+<script src="js/giro.js?v=5"></script>
+<script>
+/* [instala] 26/12/2026: pagina de navegador nao consegue esconder o aviso "para sair da tela cheia, arraste..." (e do Chrome); o app instalado abre direto, sem ele. A opcao fica so na capa. */
+window.addEventListener('beforeinstallprompt', function(){
+  var c = document.getElementById('giroAviso'); if(!c || document.getElementById('instala')) return;
+  var b = document.createElement('button'); b.id = 'instala'; b.type = 'button'; b.textContent = 'Instalar o jogo no celular';
+  b.style.cssText = 'margin-top:10px;min-height:44px;padding:0 18px;border:0;background:none;color:#cdaa6e;font:600 15px system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px';
+  b.addEventListener('click', function(e){ e.stopPropagation(); window.ISPWA.instalar().then(function(ok){ if(ok) b.remove(); }); });
+  c.appendChild(b);
+});
+</script>
 <script>
 (function(){
   var OK = /^(carregando|selecao|criacao|cidade|arena)(\.html)?(\?[^#]*)?$/, t = document.getElementById('tela');

@@ -78,20 +78,21 @@
     var g = document.createElement('div'); g.id = 'mbgira'; g.innerHTML = (function(){                    /* [giro-toque] Android: o 1o toque ja entra em tela cheia e deita a tela (abaixo); iPhone nao deixa travar */
       var d = document.documentElement, ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       return (!ios && (d.requestFullscreen || d.webkitRequestFullscreen) && screen.orientation && screen.orientation.lock)
-        ? '<img src="icons/capa.jpg" alt="L2 Ikarus" class="gCapa"><span class="gBt">Toque para jogar</span><small>A tela deita sozinha e abre em tela cheia.</small>'
+        ? '<img src="icons/capa.jpg" alt="L2 Ikarus" class="gCapa"><span class="gBt">Toque para jogar</span>'
         : '<img src="icons/capa.jpg" alt="L2 Ikarus" class="gCapa"><span class="gFone"></span><strong>Gire o celular</strong><small>O jogo é jogado com o celular deitado. Se a tela não girar, desligue o bloqueio de rotação.</small>';
     })(); if(!window.__casca) document.body.appendChild(g);      /* [casca] em jogo.html o aviso e da moldura */
     var de = document.documentElement, f = document.createElement('button'); f.id = 'mbfs'; f.type = 'button'; f.textContent = 'tela cheia';
     f.onclick = function(){ if(window.__casca) return window.__casca.toque(); try { (de.requestFullscreen || de.webkitRequestFullscreen).call(de); } catch(e){} try { screen.orientation.lock('landscape'); } catch(e){} f.style.display = 'none'; };
     document.addEventListener('fullscreenchange', function(){ f.style.display = document.fullscreenElement ? 'none' : ''; });
     if(!(de.requestFullscreen || de.webkitRequestFullscreen)) f.style.display = 'none';          /* iPhone: sem tela cheia; instalar o app (PWA) resolve */
-    if(window.__casca) f.style.display = 'none';
+    if(window.__casca || window.matchMedia('(display-mode: fullscreen)').matches) f.style.display = 'none';
     document.body.appendChild(f);
     /* ---- giro FORCADO: horizontal sempre, sem pedir; segura o celular em pe ou mexendo nao tira do jogo ---- */
     function travaGiro(){ if(window.__casca) return; try { var pr = screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape'); if(pr && pr.catch) pr.catch(function(){}); } catch(e){} }
     var ultFs = 0;
     function forcaTelaCheia(){
       if(window.__casca) return window.__casca.toque();
+      if(!document.fullscreenElement && window.matchMedia('(display-mode: fullscreen)').matches) return travaGiro();      /* [aviso-tela 26/12/2026] app instalado JA abre em tela cheia: pedir de novo so fazia o navegador mostrar 'para sair da tela cheia, arraste...' */
       if(navigator.userActivation && !navigator.userActivation.isActive) return travaGiro();      /* no toque so vale quando o dedo solta: pedir ao encostar era recusado e ainda travava o pedido certo por 1,5 s */
       var fs = document.fullscreenElement || document.webkitFullscreenElement, t = Date.now();
       if(!fs && t - ultFs > 1500 && (de.requestFullscreen || de.webkitRequestFullscreen)){ ultFs = t;
@@ -174,6 +175,27 @@
       document.querySelectorAll('.l2-sk-row.selected').forEach(function(el){ el.classList.remove('selected'); });
       try { if(window.banner) window.banner('ATALHO PRONTO', 'Atalho ' + (n + 1), '#ffd166'); } catch(_) {}
     }
+    /* [arrasta-toque 26/12/2026] o dedo puxa um item da mochila ou uma skill da janela e solta no botao de atalho (o arrastar do navegador nao existe no toque). Usado por inventario_ui, status e skills_ui */
+    window.__mbArrasta = function(ev, carga){
+      if(ev.pointerType === 'mouse') return; var x0 = ev.clientX, y0 = ev.clientY, pid = ev.pointerId, g = null;
+      function anda(e){
+        if(e.pointerId !== pid) return;
+        if(!g){
+          if(Math.hypot(e.clientX - x0, e.clientY - y0) < 8) return;
+          g = document.createElement('div'); g.style.cssText = 'position:fixed;width:40px;height:40px;margin:-20px 0 0 -20px;z-index:2147480001;pointer-events:none;border:1px solid #ffd166;box-shadow:0 2px 8px #000;background:#000 center/cover no-repeat;overflow:hidden';
+          if(carga.ico) g.style.backgroundImage = 'url("' + carga.ico + '")'; else g.innerHTML = carga.svg || ''; document.body.appendChild(g);
+          window._selectedSkillToPlace = carga; document.body.classList.add('mb-equipa');      /* acende os botoes e passa eles para a frente da janela */
+        }
+        g.style.left = e.clientX + 'px'; g.style.top = e.clientY + 'px';
+      }
+      function solta(e){
+        if(e.pointerId !== pid) return;
+        window.removeEventListener('pointermove', anda, true); window.removeEventListener('pointerup', solta, true); window.removeEventListener('pointercancel', solta, true);
+        if(!g) return; g.remove();
+        if(!(e.type === 'pointerup' && window.__mbSolta(e.clientX, e.clientY))){ window._selectedSkillToPlace = null; document.body.classList.remove('mb-equipa'); }
+      }
+      window.addEventListener('pointermove', anda, true); window.addEventListener('pointerup', solta, true); window.addEventListener('pointercancel', solta, true);
+    };
     window.__mbSolta = function(x, y){      /* [arrasta-toque 26/12/2026] item da mochila solto com o dedo em cima de um botao de atalho (js/inventario_ui.js) */
       for(var i = 0; i < 6; i++){ var r = sk[i].getBoundingClientRect(), dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2); if(dx * dx + dy * dy <= Math.pow(r.width / 2 + 5, 2)){ guarda(i + pag * 6); return true; } }
       return false;

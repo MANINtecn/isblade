@@ -19,7 +19,7 @@
 
   SUI.render = function(box, weapon, skills, ml, op){
     if(!box) return;
-    op = op || {};
+    op = op || {}; var NV = box.classList.contains('open') && window.L2Hud && L2Hud.viuNovas ? L2Hud.viuNovas() : {};      /* [skill-nova] */
 
     var h = [
       '<div class="l2-sk-title">Skills</div>',
@@ -41,10 +41,10 @@
           var svgIcon = op.skillIconSVG ? op.skillIconSVG(cand, 32) : '';
 
           h.push(
-            '<div class="l2-sk-row' + (on ? ' on' : '') + (lock ? ' lock' : '') + '" ' +
+            '<div class="l2-sk-row' + (on ? ' on' : '') + (lock ? ' lock' : '') + (NV[cand.name] && !lock ? ' nova' : '') + '" ' +
                  'draggable="' + (!lock ? 'true' : 'false') + '" ' +
                  'data-slot="' + i + '" data-idx="' + idx + '" title="' + esc(cand.name) + '">' +
-              '<div class="l2-sk-ico">' + (cand.ico ? '<img src="' + esc(cand.ico) + '" width="30" height="30" style="display:block;border-radius:2px;pointer-events:none;" alt="">' : svgIcon) + '</div>' +
+              '<div class="l2-sk-ico"' + (window.QUAL && QUAL.touch ? ' style="touch-action:none"' : '') + '>' + (cand.ico ? '<img src="' + esc(cand.ico) + '" width="30" height="30" style="display:block;border-radius:2px;pointer-events:none;" alt="">' : svgIcon) + '</div>' +
               '<div class="l2-sk-desc">' +
                 '<b class="l2-sk-name">' + esc(cand.name) + (on ? ' <span class="chk">✓</span>' : '') + '</b>' +
                 '<small class="l2-sk-sub">' + (lock ? '<span class="lk">Maestria Nv ' + cand.unlock + '</span>' : esc(cand.desc || (cand.proj ? 'Alcance ' + cand.range : 'Ataque Físico'))) + '</small>' +
@@ -80,11 +80,16 @@
     box.innerHTML = h.join('');
 
     // Previne que cliques vazem para o jogo
-    box.onpointerdown = function(e){ e.stopPropagation(); };
+    box.onpointerdown = function(e){
+      e.stopPropagation(); if(!(window.QUAL && QUAL.touch && window.__mbArrasta)) return;
+      var r = e.target.closest('.l2-sk-ico') && e.target.closest('.l2-sk-row[data-slot]'), s = r && !r.classList.contains('lock') && skills[+r.getAttribute('data-slot')];      /* [arrasta-toque 26/12/2026] pelo icone; o resto da linha rola a lista */
+      if(s) window.__mbArrasta(e, { type: 'skill', skillSlot: +r.getAttribute('data-slot'), name: s.name, ico: s.ico || '', svg: op.skillIconSVG ? op.skillIconSVG(s, 32) : '' });
+    };
     box.onmousedown = function(e){ e.stopPropagation(); };
 
     // Drag & Drop livre da skill para qualquer slot da hotbar
     box.ondragstart = function(ev){
+      if(window.QUAL && QUAL.touch){ ev.preventDefault(); return; }
       var row = ev.target.closest('.l2-sk-row');
       if(!row || row.classList.contains('lock')) return;
       var sIdx = +row.getAttribute('data-slot');

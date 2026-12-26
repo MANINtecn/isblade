@@ -22,7 +22,7 @@
   #pct{color:var(--gold-2);font-weight:600;font-family:'Cinzel',serif;letter-spacing:.08em}
   .pula{margin-top:22px;font-size:12px;color:var(--ink-3);display:none}.pula a{border-bottom:1px solid var(--edge)}
 </style>
-<script src="js/giro.js?v=4"></script>
+<script src="js/giro.js?v=5"></script>
 </head>
 <body>
 <main class="centro">
@@ -78,7 +78,7 @@
   function pinta(){ BarraCarga.alvo(Math.min(99, feito / total * 100)); }
   function terminou(){
     if(fim) return; fim = true; feito = total; BarraCarga.fim('Tudo pronto! Entrando no lobby…');
-    pull.then(function(){ setTimeout(function(){ location.href = 'selecao.html'; }, Math.max(700, 3200 - (Date.now() - t0))); });       /* mostra pelo menos 3 s: da tempo de ler uma dica */
+    pull.then(function(){ setTimeout(function(){ location.href = 'selecao.html'; }, Math.max(window.__casca || window.matchMedia('(pointer: coarse)').matches ? 250 : 700, (window.__casca || window.matchMedia('(pointer: coarse)').matches ? 0 : 3200) - (Date.now() - t0))); });       /* PC: mostra pelo menos 3 s, da tempo de ler uma dica; celular: entra assim que termina (dono 26/12/2026: agilizar) */
   }
   var baixado = 0;
   var cj = ('AbortController' in window) ? new AbortController() : null, tj = setTimeout(function(){ if(cj) cj.abort(); }, 8000);          /* lista de arquivos: 8 s ou segue sem pre-carga */

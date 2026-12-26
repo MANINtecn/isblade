@@ -400,25 +400,8 @@
     if(TOQ) box.onpointerdown = function(ev){
       if(ev.pointerType === 'mouse') return;
       var t = ev.target.closest('.l2-item-slot[data-u^="__c_"]'); if(!t) return;
-      var k = t.getAttribute('data-u').slice(4), d = consumDefs[k], x0 = ev.clientX, y0 = ev.clientY, pid = ev.pointerId, g = null; if(!d) return;
-      function anda(e){
-        if(e.pointerId !== pid) return;
-        if(!g){
-          if(Math.hypot(e.clientX - x0, e.clientY - y0) < 8) return;
-          g = document.createElement('img'); g.src = 'assets/icones/' + d.ico + '.png'; g.alt = '';
-          g.style.cssText = 'position:fixed;width:40px;height:40px;margin:-20px 0 0 -20px;z-index:2147480001;pointer-events:none;border:1px solid #ffd166;box-shadow:0 2px 8px #000'; document.body.appendChild(g);
-          window._selectedSkillToPlace = { type: 'item', id: d.id, name: d.name, ico: 'assets/icones/' + d.ico + '.png', isConsum: true, consumKey: k };      /* acende os botoes e passa eles para a frente da janela */
-          document.body.classList.add('mb-equipa');
-        }
-        g.style.left = e.clientX + 'px'; g.style.top = e.clientY + 'px';
-      }
-      function solta(e){
-        if(e.pointerId !== pid) return;
-        window.removeEventListener('pointermove', anda, true); window.removeEventListener('pointerup', solta, true); window.removeEventListener('pointercancel', solta, true);
-        if(!g) return; g.remove();
-        if(!(e.type === 'pointerup' && window.__mbSolta && window.__mbSolta(e.clientX, e.clientY))){ window._selectedSkillToPlace = null; document.body.classList.remove('mb-equipa'); }
-      }
-      window.addEventListener('pointermove', anda, true); window.addEventListener('pointerup', solta, true); window.addEventListener('pointercancel', solta, true);
+      var k = t.getAttribute('data-u').slice(4), d = consumDefs[k];
+      if(d && window.__mbArrasta) window.__mbArrasta(ev, { type: 'item', id: d.id, name: d.name, ico: 'assets/icones/' + d.ico + '.png', isConsum: true, consumKey: k });
     };
 
     box.ondragstart = function(ev){

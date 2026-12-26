@@ -793,3 +793,11 @@ body.is-touch #l2-menu-wnd {
     transform-origin: center center;
   }
 }
+
+/* [skill-nova 26/12/2026] numero vermelho no botao de Habilidades e moldura dourada na skill que ainda nao foi para a barra */
+#l2-menu-wnd .l2-mn-btn.skill[data-novas]::after { content: attr(data-novas); position: absolute; right: -3px; top: -4px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border: 1px solid #f0d9a0; border-radius: 9px; background: #c3202c; color: #fff; font: bold 11px/14px Tahoma, Arial, sans-serif; text-align: center; animation: l2nova 1.6s ease-in-out infinite; }
+@keyframes l2nova { 50% { box-shadow: 0 0 9px 2px rgba(255, 90, 80, .9); } }
+#stp .ms .ic.nova, .l2-sk-row.nova .l2-sk-ico { outline: 1px solid #ffd166; box-shadow: 0 0 8px 1px rgba(255, 209, 102, .85); }
+#stp .ms .ic.nova::after, .l2-sk-row.nova .l2-sk-ico::after { content: "NOVA"; position: absolute; left: 0; top: 0; padding: 0 2px; background: #c3202c; color: #fff; font: bold 8px/10px Tahoma, Arial, sans-serif; pointer-events: none; }
+.l2-sk-row.nova .l2-sk-ico { position: relative; }
+@media (prefers-reduced-motion: reduce) { #l2-menu-wnd .l2-mn-btn.skill[data-novas]::after { animation: none; } }

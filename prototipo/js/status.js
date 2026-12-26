@@ -113,7 +113,9 @@
     });
     el.addEventListener('mouseover', function(ev){ var b = ev.target.closest && ev.target.closest('.aba'); if(b && !b.classList.contains('on')) b.style.backgroundImage = 'url("' + T + 'mainwndtabbtn' + (+b.getAttribute('data-i') + 1) + '_over.png")'; });
     el.addEventListener('mouseout', function(ev){ var b = ev.target.closest && ev.target.closest('.aba'); if(b) b.style.backgroundImage = 'url("' + TK + 'MainWndTabBtn' + (+b.getAttribute('data-i') + 1) + (b.classList.contains('on') ? 'On' : '') + '.png")'; });
-    el.addEventListener('dragstart', function(ev){ var b = ev.target.closest && ev.target.closest('.ic'); if(!b || typeof window.__skPayload !== 'function') return; var pl = window.__skPayload(+b.getAttribute('data-i')); if(!pl){ ev.preventDefault(); return; } window._selectedSkillToPlace = pl; ev.dataTransfer.setData('text/plain', JSON.stringify(pl)); ev.dataTransfer.setData('application/json', JSON.stringify(pl)); });
+    /* [arrasta-toque 26/12/2026] celular: puxa a skill com o dedo ate o botao de atalho */
+    if(window.QUAL && QUAL.touch) el.addEventListener('pointerdown', function(ev){ var b = ev.target.closest && ev.target.closest('.ms .ic:not(.tr)'), pl = b && skAba === 'a' && typeof window.__skPayload === 'function' && window.__skPayload(+b.getAttribute('data-i')); if(pl && window.__mbArrasta) window.__mbArrasta(ev, pl); });
+    el.addEventListener('dragstart', function(ev){ if(window.QUAL && QUAL.touch){ ev.preventDefault(); return; } var b = ev.target.closest && ev.target.closest('.ic'); if(!b || typeof window.__skPayload !== 'function') return; var pl = window.__skPayload(+b.getAttribute('data-i')); if(!pl){ ev.preventDefault(); return; } window._selectedSkillToPlace = pl; ev.dataTransfer.setData('text/plain', JSON.stringify(pl)); ev.dataTransfer.setData('application/json', JSON.stringify(pl)); });
     if(window.L2Drag && L2Drag.makeDraggable) L2Drag.makeDraggable(el, { id: 'stp', storageKey: 'isblade.pos_l2_stp', width: 256, height: 401, defaultPos: { x: 20, y: 80 },
       canDrag: function(e){ return !!(e.target && e.target.closest && e.target.closest('.tb') && !e.target.closest('button')); } });
   }
@@ -177,7 +179,7 @@
   /* [skills 05/12/2026] MagicSkillWnd do L2 (xdat: 256x335 em y=65 da MainWnd, fundo SkillWnd.skill_back, TabCtrl 12,8, grade ItemWindow 239x280 em 9,40:
      6 colunas de 32 px, passo 37 x 35). Ativas = skills aprendidas (arrastar para a barra ou clicar e tocar no slot); Passivas = passivas do aCis da classe. */
   function renderSk(){
-    var D = typeof window.__skJanela === 'function' ? window.__skJanela() : { ativas: [], passivas: [] }, L = skAba === 'a' ? D.ativas : D.passivas, h = [];
+    var D = typeof window.__skJanela === 'function' ? window.__skJanela() : { ativas: [], passivas: [] }, L = skAba === 'a' ? D.ativas : D.passivas, h = [], NV = aberto && skAba === 'a' && window.L2Hud && L2Hud.viuNovas ? L2Hud.viuNovas() : {};      /* [skill-nova] */
     h.push('<div class="tb"><b>Skills &amp; Magic</b><button type="button" class="x" data-a="x" title="Fechar (Esc)"></button></div><div class="abas">');
     ABAS.forEach(function(a, i){ h.push('<button type="button" class="aba' + (i === 1 ? ' on' : '') + '" data-a="aba" data-i="' + i + '" title="' + esc(a[0]) + '" style="left:' + (12 + i * 45) + 'px;background-image:url(\'' + TK + 'MainWndTabBtn' + (i + 1) + (i === 1 ? 'On' : '') + '.png\');' + (a[1] ? '' : 'opacity:.55;cursor:default;') + '"></button>'); });
     h.push('</div><div class="ms">',
@@ -185,7 +187,7 @@
       '<button type="button" class="tab' + (skAba === 'p' ? ' on' : '') + '" data-a="skp" style="left:107px">Passive Skills</button><div class="gr">');
     L.forEach(function(k, j){
       var x = 1 + (j % 6) * 37, y = 1 + Math.floor(j / 6) * 35, dica = k.name + ' (Lv ' + k.lv + ')' + (k.trava ? ' — travada: ' + k.trava : '') + (k.desc ? '\n' + k.desc : '');
-      h.push('<div class="ic' + (k.trava ? ' tr' : '') + '" data-a="ic" data-i="' + (k.i == null ? -1 : k.i) + '"' + (skAba === 'a' && !k.trava ? ' draggable="true"' : '') + ' title="' + esc(dica) + '" style="left:' + x + 'px;top:' + y + 'px;background-image:url(\'' + esc(k.ico) + '\')"><b>' + k.lv + '</b></div>');
+      h.push('<div class="ic' + (k.trava ? ' tr' : '') + (NV[k.name] && !k.trava ? ' nova' : '') + '" data-a="ic" data-i="' + (k.i == null ? -1 : k.i) + '"' + (skAba === 'a' && !k.trava ? ' draggable="true"' : '') + ' title="' + esc(dica) + '" style="left:' + x + 'px;top:' + y + 'px;background-image:url(\'' + esc(k.ico) + '\')"><b>' + k.lv + '</b></div>');
     });
     if(!L.length) h.push('<div class="vz">' + (skAba === 'a' ? 'Nenhuma skill aprendida.' : 'Nenhuma passiva aprendida.') + '</div>');
     h.push('</div></div>');

@@ -710,7 +710,8 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--l2-bg); 
   .lb-seta { width:36px; }
   .lb-buttons { right:calc(8px + env(safe-area-inset-right)); bottom:8px; width:112px; gap:3px; }
   .lb-btn { height:34px; font-size:11px; border-width:8px; }
-  .lb-start { bottom:6px; height:36px; width:160px; margin-left:-80px; font-size:13px; }
+  /* [aviso-tela 26/12/2026] dono: o aviso do navegador (tela cheia) cobria o Iniciar no centro embaixo; no celular ele fica logo abaixo da ficha */
+  .lb-start { left:calc(8px + env(safe-area-inset-left)); top:162px; bottom:auto; height:48px; width:205px; margin-left:0; font-size:15px; }
 }
 .modal-actions .l2-btn, .modal-actions .l2-btn:hover, .modal-actions .l2-btn:active { background:transparent; border:10px solid; border-image:var(--lb-btn, none) 12 fill stretch; height:36px; min-width:96px; padding:0; filter:brightness(.9); }
 .modal-actions .l2-btn:hover { filter:brightness(1.3); }
@@ -725,7 +726,7 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--l2-bg); 
   <script src="js/pwa.js" defer></script>
   <!-- <<< CLAUDE [pwa] -->
 <script src="js/conta.js?v=5"></script><script>Conta.fluxo();</script><script>Conta.exigir();</script>
-<script src="js/mobile.js?v=51"></script>
+<script src="js/mobile.js?v=52"></script>
 <script src="js/musica.js?v=2"></script><script>Musica.init({lugar:function(){return 'lobby';}});</script>
 </head>
 <body>

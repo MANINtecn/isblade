@@ -11,7 +11,9 @@
   if(window.__casca){ ['pointerdown', 'touchend', 'click'].forEach(function(ev){ document.addEventListener(ev, window.__casca.toque, { capture: true, passive: true }); }); return; }      /* [casca] dentro de jogo.html quem cuida da tela e a moldura */
   var de = document.documentElement, ult = 0;
   function trava(){ try { var p = screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape'); if(p && p.catch) p.catch(function(){}); } catch(e){} }
-  function telaCheia(){
+  function telaCheia(ev){
+      if(ev && ev.target && ev.target.closest && ev.target.closest('#instala')) return;      /* o botao de instalar precisa do toque so para ele */
+      if(!document.fullscreenElement && window.matchMedia('(display-mode: fullscreen)').matches) return trava();      /* [aviso-tela 26/12/2026] app instalado JA abre em tela cheia: pedir de novo so fazia o navegador mostrar 'para sair da tela cheia, arraste...' */
       if(navigator.userActivation && !navigator.userActivation.isActive) return trava();      /* no toque so vale quando o dedo solta: pedir ao encostar era recusado e ainda travava o pedido certo por 1,5 s */
     var fs = document.fullscreenElement || document.webkitFullscreenElement, t = Date.now();
     var rf = de.requestFullscreen || de.webkitRequestFullscreen;
@@ -26,7 +28,7 @@
   var podeTravar = !ios && !!(de.requestFullscreen || de.webkitRequestFullscreen) && !!(screen.orientation && screen.orientation.lock);
   window.__giroTexto = function(){
     return podeTravar
-      ? '<img src="icons/capa.jpg" alt="L2 Ikarus" class="gCapa"><span class="gBt">Toque para jogar</span><small>A tela deita sozinha e abre em tela cheia.</small>'
+      ? '<img src="icons/capa.jpg" alt="L2 Ikarus" class="gCapa"><span class="gBt">Toque para jogar</span>'
       : '<img src="icons/capa.jpg" alt="L2 Ikarus" class="gCapa"><span class="gFone"></span><strong>Gire o celular</strong><small>O jogo é jogado com o celular deitado. Se a tela não girar, desligue o bloqueio de rotação.</small>';
   };
   trava();

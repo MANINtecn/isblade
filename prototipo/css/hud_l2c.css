@@ -266,6 +266,8 @@ html body #expBox .hd span { color: #b09b79 !important; font-weight: normal; }
 html body #expBox .bar { height: 4px !important; background: #1a1410 !important; }
 html body #expBox .bar i { height: 4px !important; background: url("../assets/ui/exported/L2UI_CH3/Texture/ps_expbar.png") 0 0 / 100% 16px !important; }
 html body #expBox button { color: #b09b79 !important; }
+html body #expBox.min { padding: 0 !important; background: none !important; }
+html body #expBox .hd { right: 6px; }
 html body #expBox.ok { box-shadow: 0 0 14px rgba(170,30,40,.6) !important; }
 
 /* celular deitado: a janela de Opcoes (480 px) encolhe para caber */
