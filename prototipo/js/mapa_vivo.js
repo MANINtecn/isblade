@@ -132,7 +132,7 @@ window.MapaVivo = (function(){
       var idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni), vo = 0, io = 0;
       L.forEach(function(o){ var g = o.geometry, cnt = g.attributes.position.count; if(g.index){ var ia = g.index.array; for(j = 0; j < ia.length; j++) idx[io++] = ia[j] + vo; } else { for(j = 0; j < cnt; j++) idx[io++] = vo + j; } vo += cnt; });
       G.setIndex(new THREE.BufferAttribute(idx, 1)); G.computeBoundingSphere();
-      var me = new THREE.Mesh(G, L[0].material); me.name = 'MAPA_FUSAO'; me.castShadow = false; me.receiveShadow = L[0].receiveShadow; me.visible = false; raiz.add(me); out.push(me);
+      var me = new THREE.Mesh(G, L[0].material); me.name = 'MAPA_FUSAO'; me.userData.pi = [].concat.apply([], L.map(function(o){ return o.userData.pi || []; })); me.castShadow = false; me.receiveShadow = L[0].receiveShadow; me.visible = false; raiz.add(me); out.push(me);
       L.forEach(function(o){ if(o.parent) o.parent.remove(o); o.geometry.dispose(); });
     });
     return resto.concat(out);
@@ -176,7 +176,7 @@ window.MapaVivo = (function(){
         lg(M, 'leu o GLB em ' + Math.round(performance.now() - t0) + ' ms');
         try { chamas(g.scene); } catch(e){ console.warn('[chamas]', e); }
         var fila = [], vistos = new Map(), dup = 0, tot = 0, lamb = new Map();
-        g.scene.traverse(function(o){ if(o.isMesh){ o.castShadow = false; o.receiveShadow = !opt.baixa; o.visible = false; (Array.isArray(o.material) ? o.material : [o.material]).forEach(function(m){ m.side = THREE.DoubleSide; }); fila.push(o);
+        g.scene.traverse(function(o){ if(o.isMesh){ o.castShadow = false; o.receiveShadow = !opt.baixa; o.visible = false; (Array.isArray(o.material) ? o.material : [o.material]).forEach(function(m){ m.side = THREE.DoubleSide; }); o.userData.pi = [fila.length]; fila.push(o);      /* [oclusao] numero da peca no GLB: a tabela de visibilidade (js/oclusao.js) usa */
           /* o three cria UMA textura por referencia do GLB (mesma imagem usada em varios materiais = varias subidas para a placa); junta as repetidas */
           if(opt.baixa && !Array.isArray(o.material) && o.material.isMeshStandardMaterial){      /* celular basico: Lambert (sem metal/rugosidade/normal), uma copia por material original */
             var mo = o.material, L = lamb.get(mo); if(!L){ L = new THREE.MeshLambertMaterial({ map: mo.map, color: mo.color, side: mo.side, transparent: mo.transparent, opacity: mo.opacity, alphaTest: mo.alphaTest, depthWrite: mo.depthWrite, emissive: mo.emissive, emissiveMap: mo.emissiveMap, emissiveIntensity: mo.emissiveIntensity, fog: mo.fog, vertexColors: mo.vertexColors }); L.userData.lamb = 1; L.name = mo.name;      /* [chao-dion] o nome identifica o chao (SoloDetalhe) */ lamb.set(mo, L); } o.material = L; }
@@ -260,6 +260,7 @@ window.MapaVivo = (function(){
   V.precarrega = function(id){ var M = V.mapas[id]; if(!M) return false; M.mantem = true; if(M.estado === 0) carrega(M); return true; };
   V.info = function(){ var o = {}; for(var id in V.mapas){ var M = V.mapas[id]; o[id] = { estado: M.estado, bytes: !!M.bytes, baixando: !!M.bpend, fila: M.fila ? M.fila.length : 0, usavel: !!M.usavel, dReg: Math.round(M.dReg) }; } return o; };
   V.pronto = function(id){ var M = V.mapas[id]; return !!(M && (M.estado === 2 || M.usavel)); };
+  V.pisos = function(id, x, z){ var M = V.mapas[id]; if(!M || !M.G) return []; var l = local(M, x, z), c = celula(M, l[0], l[1]); return (camadas(M, c[0], c[1]) || []).map(function(q){ return q.h + M.X.y; }).filter(function(h){ return h > M.C.chaoMin + M.X.y + .3; }); };      /* [oclusao] alturas dos pisos no ponto */
   V.porRegiao = function(r){ for(var id in CFG) if(CFG[id].regiao === r) return id; return null; };
   function foraDaRegiao(M, x, z){ if(M.C.fixo) return false; return !!(window.MundoCampo && MundoCampo.pronto && MundoCampo.regiao(x, z) !== M.C.regiao && MundoCampo.anda(x, z)); }
   V.chao = function(x, z, y){

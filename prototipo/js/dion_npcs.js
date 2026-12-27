@@ -27,7 +27,7 @@ window.DionNpcs = (function(){
     return lista;
   }
   function pisoVisivel(x, z, y, malhas){
-    if(!rc){ rc = new THREE.Raycaster(); BAIXO = new THREE.Vector3(0, -1, 0); }
+    if(!rc){ rc = new THREE.Raycaster(); rc.layers.enable(1);      /* [oclusao] peca escondida esta na camada 1 e continua valendo como piso */ BAIXO = new THREE.Vector3(0, -1, 0); }
     rc.set(new THREE.Vector3(x, y + 0.3, z), BAIXO); rc.far = 2.1;
     var h = rc.intersectObjects(malhas, false)[0];
     if(h && h.point.y < y - 0.25 && h.point.y > y - 1.8) return h.point.y;

@@ -808,7 +808,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/cor_viva.js?v=1"></script>
 <script src="js/solo_detalhe.js?v=4"></script>
 <script src="js/mundo_campo.js?v=6"></script>
-<script src="js/grama_dion.js?v=1"></script><script src="js/mapa_vivo.js?v=31"></script>
+<script src="js/grama_dion.js?v=1"></script><script src="js/mapa_vivo.js?v=32"></script><script src="lib/meshopt_simplifier.js"></script><script src="js/lod.js?v=1"></script><script src="js/oclusao.js?v=1"></script>
 <script src="js/lagos.js?v=2"></script>
 <script src="js/brilho_encanto.js?v=3"></script>
 <script src="js/sons_l2.js?v=3"></script>
@@ -821,7 +821,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/siege_ui.js?v=2"></script>
 <script src="js/cla_ui.js?v=1"></script>
 <script src="js/l2_npcs.js?v=22"></script>
-<script src="js/dion_npcs.js?v=12"></script>
+<script src="js/dion_npcs.js?v=13"></script>
 <script src="js/marca_alvo.js?v=1"></script>
 <script src="js/levelup_l2.js?v=3"></script>
 <script src="js/dion_objetos.js?v=6"></script>
@@ -3598,7 +3598,7 @@ if (window.MundoCampo) MundoCampo.carregar(THREE, scene, { baixa: QUAL.nivel ===
   if (/[?&]malha=1/.test(location.search)) MundoCampo.verMalha(true);/* [malha] */
   if (window.Lagos) Lagos.carregar(THREE, scene, { baixa: QUAL.nivel === 'baixa' }).catch(function(e){ console.warn('lagos', e); });/* [lagos] bacias fechadas do terreno, com agua propria (nao e o mar) */
   if (typeof waterMesh !== 'undefined') waterMesh.visible = false;/* [mar] o mar da ilha antiga (plano em -4,6) vazava no terreno novo (falsa lagoa perto da cidade, Pantano alagado); o mundo aberto e fechado por cordilheira e os mapas tem a propria agua */
-  if (window.MapaVivo && MapaVivo.init(THREE, scene, { baixa: QUAL.nivel === 'baixa', renderer: renderer, preparar: prepShaders })) { var _lc = /[?&]local=(curuma|fortress|pantano|dion)/.exec(location.search) || (/[?&]talking=1/.test(location.search) ? null : [0, 'dion']), _sp = _lc && MapaVivo.spawn(_lc[1]);      /* [dion] 21/11: sem ?local= o jogo comeca em Dion (a vila de Talking Island so com ?talking=1) */ if (_sp && _lc[1] === 'dion') { window.__DION_ESPERA = true; MapaVivo.precarrega('dion'); var _wd = setInterval(function () { if (MapaVivo.pronto('dion') || performance.now() > 90000) { clearInterval(_wd); var _gp = posSalva(_sp); S.px = _gp[0]; S.pz = _gp[1]; S.py = _gp[2]; S.vx = 0; S.vz = 0; MUNDO_ULT = [S.px, S.pz]; window.__DION_PRONTO = true;      /* [posicao 23/11/2026] recarregar a pagina continua onde estava */ } }, 150); } else if (_sp) { S.px = _sp[0]; S.pz = _sp[1]; S.py = _sp[2]; MUNDO_ULT = [S.px, S.pz]; } }/* [pagina-unica] */
+  if (window.MapaVivo && MapaVivo.init(THREE, scene, { baixa: QUAL.nivel === 'baixa', renderer: renderer, preparar: prepShaders })) { var _lc = /[?&]local=(curuma|fortress|pantano|dion)/.exec(location.search) || (/[?&]talking=1/.test(location.search) ? null : [0, 'dion']), _sp = _lc && MapaVivo.spawn(_lc[1]);      /* [dion] 21/11: sem ?local= o jogo comeca em Dion (a vila de Talking Island so com ?talking=1) */ if (_sp && _lc[1] === 'dion') { window.__DION_ESPERA = true; MapaVivo.precarrega('dion'); Oclusao.init('assets/maps/dion/dion_visivel.bin?v=2'); Lod.init({ baixa: QUAL.nivel === 'baixa' }); var _wd = setInterval(function () { if (MapaVivo.pronto('dion') || performance.now() > 90000) { clearInterval(_wd); var _gp = posSalva(_sp); S.px = _gp[0]; S.pz = _gp[1]; S.py = _gp[2]; S.vx = 0; S.vz = 0; MUNDO_ULT = [S.px, S.pz]; window.__DION_PRONTO = true;      /* [posicao 23/11/2026] recarregar a pagina continua onde estava */ } }, 150); } else if (_sp) { S.px = _sp[0]; S.pz = _sp[1]; S.py = _sp[2]; MUNDO_ULT = [S.px, S.pz]; } }/* [pagina-unica] */
   SAIDAS.forEach(function(s){ if (s.gate && s.gate.group) s.gate.group.visible = false; var bx = s.gx + s.nx, bz = s.gz + s.nz; for (var k = OBST.length - 1; k >= 0; k--) { if (Math.hypot(OBST[k].x - bx, OBST[k].z - bz) < 2.6) OBST.splice(k, 1); } });
 }).catch(function(e){ console.warn('mundo', e); if (window.PerfLog) PerfLog.marca('mundo_falhou', { m: String(e && e.message || e).slice(0, 120) }); });
 
@@ -11849,7 +11849,7 @@ function mob3dAnim(m,dt){
   else mobParado(m,dt);
   /* [perf] LOD de animacao: perto = todo quadro; medio (>18 m) = 1 a cada 2; longe (>32 m) = 1 a cada 4 (o dt acumulado mantem a velocidade) */
   var dd=Math.hypot(m.x-S.px,m.z-S.pz);
-  if(dd<45){m._ad=(m._ad||0)+dt;m._af=(m._af||0)+1;var cada=dd<18?1:(dd<32?2:4);if(m._af>=cada||m.dead){m.mixer.update(m._ad);m._ad=0;m._af=0;}}
+  if(dd<45){m._ad=(m._ad||0)+dt;m._af=(m._af||0)+1;var cada=m.g&&m.g.userData.foraTela?4:dd<18?1:(dd<32?2:4);/* [oclusao] fora da tela: anima 1 a cada 4 */if(m._af>=cada||m.dead){m.mixer.update(m._ad);m._ad=0;m._af=0;}}
 }
 function mobPorId(id){for(var i=0;i<MOBS.length;i++)if(MOBS[i].nid===id)return MOBS[i];return null;}window.PrimeCena={mob:mobPorId,chao:function(x,z,y){return getGroundHeight(x,z,y);}};/* [prime] js/prime.js */
 /* >>> CLAUDE [siege etapa 2] 08/12: portoes e torres de controle (servidor/siege_obras.js). Entram em MOBS como alvos parados do servidor (srv): golpes, skills e numeros de dano
@@ -15925,10 +15925,11 @@ function bordaToque(){
 }
 try{if(window.BordaAlvo)BordaAlvo.init(THREE,renderer,scene,function(o){if(BLOOM.on){bloomInit();renderer.setRenderTarget(BLOOM.rt);}renderer.compile(o,camera,scene);renderer.setRenderTarget(null);},window.QUAL&&QUAL.nivel==='baixa');}catch(e){console.warn('[borda-alvo] init',e);}/* [borda-alvo] */
 function renderFrame(){
+  Oclusao.tick(camera,_dionG());/* [oclusao] logo antes de desenhar, com a camera ja no lugar */
 
 
 
-  if(!BLOOM.on){renderer.render(scene,camera);return;}
+  if(!BLOOM.on){Oclusao.antes(scene,camera,renderer.shadowMap.enabled);renderer.render(scene,camera);Oclusao.depois();return;}
 
 
 
@@ -15936,7 +15937,7 @@ function renderFrame(){
 
 
 
-  renderer.setRenderTarget(BLOOM.rt);renderer.render(scene,camera);
+  renderer.setRenderTarget(BLOOM.rt);Oclusao.antes(scene,camera,renderer.shadowMap.enabled);renderer.render(scene,camera);Oclusao.depois();
 
 
 
@@ -16065,12 +16066,12 @@ function getBasicCombo(){
 
 /* [mobile 25/12/2026] botao ATACAR do celular = o mesmo ataque padrao do botao esquerdo do mouse (antes mandava as teclas 3/4/6, que viraram atalhos de skill). Segurar repete. */
 /* [mobile 25/12/2026] celular: pecas do mapa que ficariam com poucos pixels na tela (pequenas e longe) ou alem de 220 m nao sao desenhadas. Usa layers (camada 1) para nao brigar com o visible do MapaVivo. */
-var _corte={n:-1,L:[]};
+var _corte={n:-1,L:[]},_dionR=null;function _dionG(){if(!_dionR||!_dionR.parent)_dionR=scene.getObjectByName('MAPA_dion')||null;return _dionR;}
 function corteMapa(){
   var r=scene.getObjectByName('MAPA_dion'),n=0,i;if(!r)return;
   if((window.__fc%150)===0||_corte.r!==r){r.traverse(function(o){if(o.isMesh)n++;});if(n!==_corte.n||_corte.r!==r){_corte.n=n;_corte.r=r;_corte.L=[];r.updateMatrixWorld(true);r.traverse(function(o){if(!o.isMesh||!o.geometry)return;var g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();var s=g.boundingSphere.clone().applyMatrix4(o.matrixWorld);_corte.L.push({o:o,x:s.center.x,y:s.center.y,z:s.center.z,r:s.radius,v:true});});}}
   var c=camera.position,L=_corte.L;
-  for(i=0;i<L.length;i++){var e=L[i],d=Math.hypot(e.x-c.x,e.y-c.y,e.z-c.z)-e.r,f=e.v?1:.93,v=d<220*f&&(d<30||e.r>d*.03/f);if(v!==e.v){e.v=v;if(v)e.o.layers.enable(0);else{e.o.layers.disable(0);}}}
+  for(i=0;i<L.length;i++){var e=L[i],d=Math.hypot(e.x-c.x,e.y-c.y,e.z-c.z)-e.r,f=e.v?1:.93,v=d<220*f&&(d<30||e.r>d*.03/f);if(v!==e.v){e.v=v;e.o.userData.cortada=!v;Oclusao.aplica(e.o);/* [oclusao] js/oclusao.js junta os dois motivos */}}
 }
 /* [ritmo-l2 26/12/2026] dono: ritmo do L2 no ataque padrao. Intervalo entre golpes = 500 / vel. de ataque (aCis: 500000 ms), com Haste e arma; conta do inicio de um golpe ao inicio do outro. Mago fica com o tempo da conjuracao */
 function golpeRitmo(){var I=((!wpnCaster()||comArco())&&S.nat)?500/Math.max(50,conjNatS().spd):0,an=S.anim;S.proxB=I?performance.now()/1000+I:0;WINDOW=Math.max(1.6,I+.7);
