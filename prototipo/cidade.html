@@ -777,13 +777,13 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/conta.js?v=5"></script><script>Conta.fluxo();</script>
 <script src="js/mobile.js?v=54"></script>
 <script src="js/qualidade.js?v=5"></script>
-<script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=8"></script><script src="js/dano_tela.js?v=12"></script><script src="js/ss_l2.js?v=3"></script>
+<script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=8"></script><script src="js/dano_tela.js?v=13"></script><script src="js/ss_l2.js?v=3"></script>
 <script src="js/aura_chefe.js?v=3"></script>
 <script src="js/mago_fx.js?v=4"></script>
 <script src="js/mago_fx2.js?v=1"></script>
 <script src="js/clerigo_fx.js?v=9"></script>
 <script src="js/l2fx.js?v=26"></script>
-<script src="js/marca_area.js?v=1"></script><script src="js/veneno_l2.js?v=3"></script>
+<script src="js/marca_area.js?v=1"></script><script src="js/veneno_l2.js?v=4"></script>
 <script src="js/morte_l2.js?v=1"></script>
 <script src="js/vfx_l2.js?v=4"></script>
 <script src="js/mob_fx.js?v=3"></script>
@@ -1298,7 +1298,7 @@ window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 
 import { Guardiao } from './js/guardiao.js?v=54';
-import { Net } from './js/net.js?v=99';
+import { Net } from './js/net.js?v=100';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -9315,6 +9315,7 @@ var GCENA={add:function(o){var p=FXOFF;FXOFF=o&&o.isLight?0:fxChao(S.px,S.pz);tr
 var FXCENA={add:function(o){var p=FXOFF;FXOFF=o&&o.position?fxChao(o.position.x,o.position.z):0;try{return scene.add(o);}finally{FXOFF=p;}},remove:function(o){return scene.remove(o);}};/* cena dos modulos do mago (js/mago_fx*.js) */
 /* <<< CLAUDE [fx-chao] */
 function floatText(txt,color,size,who){
+  var _dt=/^\+(\d+)( XP)?$/.exec(txt);if(_dt&&who==='p'&&window.DanoTela){if(+_dt[1])DanoTela.num(+_dt[1],{x:S.px,y:(S.py||0)+2.4,z:S.pz},_dt[2]?'x':'h',_dt[2]?'xp':'cura','',camera);return;}/* [dano-tela 28/12/2026] cura e XP no motor nativo */
 
 
 
@@ -9953,7 +9954,7 @@ function applyHit(an){Net.atacou(an);REGEN.comb=performance.now()/1000;if(an.ski
 
 
 
-  DanoTela.num(dmg,{x:S.ex,y:3.0,z:S.ez},(crit||an.perfect)?'c':'n','boss',tag.trim(),camera);/* [dano-tela] modelo Cabal */try{hitsSoma('boss',an,dmg,crit,{x:S.ex,y:4.4,z:S.ez});}catch(_){}
+  DanoTela.num(dmg,{x:S.ex,y:3.0,z:S.ez},crit?'c':an.perfect?'q':'n','boss','',camera);/* [dano-tela] */try{hitsSoma('boss',an,dmg,crit,{x:S.ex,y:4.4,z:S.ez});}catch(_){}
 
 
 
@@ -11927,7 +11928,7 @@ function cuboFx(e){/* raio do Storm Cubic / laco do Binding Cubic: linha quebrad
   var t0=performance.now();(function f(){var k=(performance.now()-t0)/320;if(k>=1){scene.remove(l);g.dispose();l.material.dispose();return;}l.material.opacity=1-k;requestAnimationFrame(f);})();
   try{if(window.ElementalFX&&e.cid!==6)ElementalFX.cura(e.x,e.z,false);}catch(_){}
 }
-function petMsg(m){if(m.k==='dano'){for(var i=0;i<PETS.length;i++)if(PETS[i].nid===m.id){var P=PETS[i];DanoTela.num(m.d,{x:P.x,y:numY(P,2),z:P.z},'s','pet'+m.id,'',camera);}return;}/* [dano-tela 25/12] dano que o seu servitor leva */var n=m.n||'Servitor',tx={veio:n+' foi invocado ('+Math.round((m.vida||1200)/60)+' min).',cubo:n+' invocado ('+Math.round((m.vida||900)/60)+' min).',cura:'Servitor curado em '+(m.v|0)+'.',resistiu:n+' resistiu.',traiu:n+' traiu você por '+(m.s|0)+' s!',
+function petMsg(m){if(m.k==='dano'){for(var i=0;i<PETS.length;i++)if(PETS[i].nid===m.id){var P=PETS[i];DanoTela.num(m.d,{x:P.x,y:numY(P,2),z:P.z,seg:P},'s','pet'+m.id,'',camera);}return;}/* [dano-tela 25/12] dano que o seu servitor leva */var n=m.n||'Servitor',tx={veio:n+' foi invocado ('+Math.round((m.vida||1200)/60)+' min).',cubo:n+' invocado ('+Math.round((m.vida||900)/60)+' min).',cura:'Servitor curado em '+(m.v|0)+'.',resistiu:n+' resistiu.',traiu:n+' traiu você por '+(m.s|0)+' s!',
   foi:m.m==='tempo'?n+' foi embora (acabou o tempo).':m.m==='dispensado'?n+' foi dispensado.':m.m==='apagado'?n+' foi apagado por um inimigo.':n+' morreu.'}[m.k];
   if(!tx)return;try{Chat.sistema(tx);}catch(_){}if(m.k==='veio'||m.k==='foi'||m.k==='traiu')floatText(m.k==='veio'?n.toUpperCase():tx,m.k==='traiu'?'#ff9a7a':'#bfe4ff',m.k==='veio'?20:16,'p');}
 window.__pets=function(){return {PETS:PETS,CUBOS:CUBOS};};/* depuracao dos testes */
@@ -12110,7 +12111,7 @@ function rouboVida(an,d){var sk=an&&an.skill;return (sk&&sk.roubo&&d>0&&!sk.proj
 function damageMob(m,dmg,an){
   if(m&&!m.dead){var crit=an.crit=!an.dome&&critDoGolpe(an);if(crit)dmg=Math.round(dmg*(P.critMult||1.5));/* [critico] sorteado a cada golpe; numero azul */}
   if(m&&!m.dead){S.ultMob=m;S.ultMobT=performance.now();if(S.alvoM!==m)poeAlvo(m);}/* [alvo] acertou = vira o alvo fixo */
-  if(m&&m.srv){if(!m.dead&&window.Net){Net.mhit(m.nid,dmg,an);m._euT=performance.now()/1000;m.flash=1;try{if(!(S.nat&&m.T&&m.T.l2))DanoTela.num(dmg,{x:m.x,y:numY(m,2.2),z:m.z},(crit||an.perfect)?'c':'n','m'+m.nid,m.stun>0?'FRAQUEZA':'',camera);}catch(_){}/* [dano-tela] mob do servidor tambem mostra o numero */
+  if(m&&m.srv){if(!m.dead&&window.Net){Net.mhit(m.nid,dmg,an);m._euT=performance.now()/1000;m.flash=1;try{if(!(S.nat&&m.T&&m.T.l2))DanoTela.num(dmg,{x:m.x,y:numY(m,2.2),z:m.z,seg:m},crit?'c':an.perfect?'q':'n','m'+m.nid,'',camera);}catch(_){}/* [dano-tela] mob do servidor tambem mostra o numero */
     try{if(!(an.skill&&an.skill.l2&&!an.skill.niveis&&/^(STUN|ROOT|SLEEP|PARALYZE|FEAR)$/.test(an.skill.l2.tipo||'')))hitsSoma('m'+m.nid,an,dmg,crit,{x:m.x,y:numY(m,3.4),z:m.z});}catch(_){}/* [hits-cabal] total da skill */
     /* [skills 23/11/2026] o dreno e o puxao ficavam no caminho do mob LOCAL e o `return` abaixo os pulava: nos mobs do servidor (Dion inteira) nada disso funcionava */
     {var dr=Guardiao.drenar(dmg);dr+=rouboVida(an,dmg);if(dr>0){S.php=Math.min(S.pmax,S.php+dr);floatText('+'+dr,'#7dff9a',20,'p');}}
@@ -12151,7 +12152,7 @@ function damageMob(m,dmg,an){
 
 
 
-  DanoTela.num(dmg,{x:m.x,y:numY(m,2.2),z:m.z},(crit||an.perfect)?'c':'n','m'+(m.nid!=null?m.nid:MOBS.indexOf(m)),m.stun>0?'FRAQUEZA':'',camera);/* [dano-tela] modelo Cabal */try{hitsSoma('m'+(m.nid!=null?m.nid:MOBS.indexOf(m)),an,dmg,crit,{x:m.x,y:numY(m,3.4),z:m.z});}catch(_){}
+  DanoTela.num(dmg,{x:m.x,y:numY(m,2.2),z:m.z,seg:m},crit?'c':an.perfect?'q':'n','m'+(m.nid!=null?m.nid:MOBS.indexOf(m)),'',camera);/* [dano-tela] */try{hitsSoma('m'+(m.nid!=null?m.nid:MOBS.indexOf(m)),an,dmg,crit,{x:m.x,y:numY(m,3.4),z:m.z});}catch(_){}
 
 
 
@@ -18894,10 +18895,10 @@ Net.init({
   loadL2:function(url,cb){loadL2Player(url,{blade:0xdfe8ff,emis:0x3a5fb0,glow:0x5aa9ff,guard:0x8b7bff},cb);},
   conjQuebra:conjQuebra,skDe:function(a,i){if(a==='item')return {name:'',l2:{id:i}};var w=DATA.armas&&DATA.armas[a];return w&&(i<0?w.basico:w.skills&&w.skills[i])||null;},clipeMago:function(r,q){return Guardiao.clipeMago(r,q,'1HS')||Guardiao.clipeMago(r,q,'2HS');},/* [conjuracao-l2] */
   playClip:playClip,anexar:function(r,T){Guardiao.anexarClipes(r,T);},clipDaPose:function(pose,e){var oW=WPN,oV=vrm;try{WPN=e.arma;vrm=e.rig;var c=getClipConfig(pose);return c&&c.c?{c:c.c,sp:c.sp}:null;}catch(_){return null;}finally{WPN=oW;vrm=oV;}},ajusteRemoto:function(r,a,c,t,dt){Guardiao.ajusteRemoto(r,a,c,t,dt);},
-  skills:function(){return SK;},mp:function(m){if(m.v!==undefined){S.mp=m.v;S.mpMax=m.max;}if(m.cp!==undefined){S.cp=m.cp;S.cpMax=m.cpm;}if(m.falta){try{floatText('MP insuficiente','#6fa8ff',16,'p');}catch(_){}}},prog:aplicaProg,mdan:function(m){var mo=null;for(var q=0;q<MOBS.length;q++)if(MOBS[q].nid===m.id){mo=MOBS[q];break;}if(!mo)return;if(m.dot){if(window.VenenoL2){if(m.fx)VenenoL2.noMob(mo,m.fx);try{VenenoL2.numMob(mo,m.d,numY(mo,1.3),camera);}catch(_){}}return;}/* [24/12] dano continuo: numero pequeno a cada batida */try{DanoTela.num(m.d,{x:mo.x,y:numY(mo,2.2),z:mo.z},m.c?'c':'n','m'+m.id,mo.stun>0?'FRAQUEZA':'',camera);}catch(_){}},irDg:function(k){location.href='arena.html?mode=dungeon&go='+k;},fxSkill:skillFxRemoto,cc:ccRecebe,projRemoto:projRemoto,dreno:drenoVolta,projFim:projFim,fxBasico:fxBasicoRemoto,hitFx:hitFxRemoto,floatText:floatText,banner:banner,sysMsg:sysMsg,
+  skills:function(){return SK;},mp:function(m){if(m.v!==undefined){S.mp=m.v;S.mpMax=m.max;}if(m.cp!==undefined){S.cp=m.cp;S.cpMax=m.cpm;}if(m.falta){try{floatText('MP insuficiente','#6fa8ff',16,'p');}catch(_){}}},prog:aplicaProg,mdan:function(m){var mo=null;for(var q=0;q<MOBS.length;q++)if(MOBS[q].nid===m.id){mo=MOBS[q];break;}if(!mo)return;if(m.dot){if(window.VenenoL2){if(m.fx)VenenoL2.noMob(mo,m.fx);try{VenenoL2.numMob(mo,m.d,numY(mo,1.3),camera);}catch(_){}}return;}/* [24/12] dano continuo: numero pequeno a cada batida */try{DanoTela.num(m.d,{x:mo.x,y:numY(mo,2.2),z:mo.z,seg:mo},m.c?'c':'n','m'+m.id,'',camera);}catch(_){}},irDg:function(k){location.href='arena.html?mode=dungeon&go='+k;},fxSkill:skillFxRemoto,cc:ccRecebe,projRemoto:projRemoto,dreno:drenoVolta,projFim:projFim,fxBasico:fxBasicoRemoto,hitFx:hitFxRemoto,floatText:floatText,banner:banner,sysMsg:sysMsg,
   iHit:function(d){S.shake=Math.max(S.shake,.08);},
-  meHit:function(d,ratio,b,dot){
-    S.php=Math.max(0,Math.round(S.pmax*ratio));if(dot){DanoTela.num(d,{x:S.px,y:(S.py||0)+2.2,z:S.pz},'s','pdot','',camera);renderHud();return;}/* [area-veneno] */DanoTela.num(d,{x:S.px,y:(S.py||0)+3.2,z:S.pz},'r','p',b?'BLOQUEOU':'',camera);/* [dano-tela] */SFX.play(b?'block':'hurt');hurtFlash();S.shake=Math.max(S.shake,b?.1:.25);
+  meHit:function(d,ratio,b,dot,esq){if(esq){DanoTela.num(0,{x:S.px,y:(S.py||0)+3.2,z:S.pz},'n','p','Evaded',camera);return;}/* [dano-tela] Dodge */
+    S.php=Math.max(0,Math.round(S.pmax*ratio));if(dot){DanoTela.num(d,{x:S.px,y:(S.py||0)+2.2,z:S.pz},'s','pdot','',camera);renderHud();return;}/* [area-veneno] */DanoTela.num(d,{x:S.px,y:(S.py||0)+3.2,z:S.pz},'r','p',b?'Blocked':'',camera);/* [dano-tela] */SFX.play(b?'block':'hurt');hurtFlash();S.shake=Math.max(S.shake,b?.1:.25);
     if(!b&&d>=6&&clipsOn()&&!S.anim&&!S.pdead)playClip(vrm,'hit_small',{once:true,speed:1.5,fade:.05,hold:.4});
     if(S.php<=0&&!S.pdead){S.pdead=true;S.pdT=0;S.anim=null;S.buf=null;S.guard=false;SFX.play('playerDie');try{Voz.tocar('death');}catch(_){}banner('VOCE CAIU','Reaparece em instantes...','#ff4d6d');if(clipsOn())playClip(vrm,'death',{once:true,speed:.9,fade:.1,hold:99});try{if(document.exitPointerLock)document.exitPointerLock();}catch(_){}}
     renderHud();

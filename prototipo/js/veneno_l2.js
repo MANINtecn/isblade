@@ -36,7 +36,7 @@
   V.noJogador = function(id, nome){ var q = o && o.pos(id); if(q) V.corpo(nome, { x: q.x, y: q.y + 1.0, z: q.z, dura: 1.2 }); };
   V.dentro = function(x, z){ return L.some(function(p){ return Math.hypot(x - p.x, z - p.z) <= p.r; }); };
   /* numero de uma batida do dano continuo num mob */
-  V.numMob = function(m, d, y, cam){ if(m && window.DanoTela) DanoTela.num(d, { x: m.x, y: y, z: m.z }, 'v', 'dot' + (m.nid != null ? m.nid : m.id), '', cam); };
+  V.numMob = function(m, d, y, cam){ if(m && window.DanoTela) DanoTela.num(d, { x: m.x, y: y, z: m.z, seg: m }, 'v', 'dot' + (m.nid != null ? m.nid : m.id), '', cam); };
   V._L = L;
   V.tick = function(dt){
     if(!o) return;

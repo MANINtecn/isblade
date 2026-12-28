@@ -1,87 +1,87 @@
-/* [dano-tela] Numeros de dano na tela, modelo Cabal (14/11/2026).
-   Normal = amarelo, critico = azul (hoje: golpe PERFEITO), dano recebido = vermelho.
-   Numeros seguidos no mesmo alvo empilham para cima (sem total, como no Cabal).
-   Fonte provisoria: Teko 600 (OFL, assets/fonts/teko600.woff2); trocar pela fonte propria do IS BLADE depois.
-   Uso: DanoTela.num(valor, {x,y,z}, tipo, chave, rotulo, camera)  tipo: 'n' | 'c' | 'r' */
+/* [dano-tela 28/12/2026] Dano na tela NATIVO do L2 no estilo Essence, portado do cliente 300x do Icaro (OnScreenDamageWnd.uc + TargetDamage.uc + TargetDamageDigits.uc), com as texturas originais dele
+   (assets/ui/dano/dano_l2.webp, feita por tools/gerar_dano_tela.py). Substitui a coluna do modelo Cabal.
+   Como no original: numero branco no alvo; critico em dourado, 25% maior, com 'Critical!' ao lado; recebido em vermelho; cura '+' verde; MP azul; XP '+' dourado. Nasce pequeno, cresce, SOBE em diagonal e some em 2,2 s.
+   Golpes seguidos nascem em degraus (ciclo de 4). O numero fica preso no mundo e acompanha o alvo; o tamanho na tela nao muda com a distancia da camera.
+   Uso: DanoTela.num(valor, {x,y,z[,seg:alvo]}, tipo, chave, rotulo, camera)
+   tipo: n normal | c critico | q golpe perfeito (dourado, sem a palavra) | r recebido | v continuo no alvo | s continuo recebido | h cura | m MP | x XP
+   rotulo: 'Blocked' | 'Resisted' | 'Evaded' | 'OverHit!' (texturas originais). valor 0 com rotulo = so a palavra. */
 (function(){
-  var css=''
-  +"@font-face{font-family:'ISDano';src:url(assets/fonts/teko600.woff2) format('woff2');font-display:swap}"
-  +'.dn{position:fixed;pointer-events:none;z-index:3;white-space:nowrap;text-align:center;line-height:.9;'
-  +"font-family:'ISDano',Impact,'Arial Narrow',sans-serif;font-weight:600;letter-spacing:.04em;"
-  +'transform:translate(-50%,-50%) skewX(-8deg);animation:dnEntra .22s cubic-bezier(.2,.9,.3,1) forwards;transition:top .12s ease-out,left .12s ease-out}'
-  +'.dn.sai{animation:dnSai .28s ease-out forwards}'
-  +'.dn b{display:block;font-weight:600;-webkit-background-clip:text;background-clip:text;color:transparent}'
-  +'.dn i{display:block;font-style:normal;font-size:.42em;letter-spacing:.12em;color:#fff6dc;text-shadow:0 1px 2px #000,0 0 4px #000}'
-  /* amarelo: dano normal */
-  +'.dn.n b{background-image:linear-gradient(#fffbd6 0%,#ffe45a 42%,#ffb400 70%,#ff8a00 100%);'
-  +'filter:drop-shadow(2px 0 0 #3d1c00) drop-shadow(-2px 0 0 #3d1c00) drop-shadow(0 2px 0 #3d1c00) drop-shadow(0 -2px 0 #3d1c00) drop-shadow(0 2px 3px rgba(0,0,0,.8))}'
-  /* azul: critico */
-  +'.dn.c b{background-image:linear-gradient(#f0ffff 0%,#8ff0ff 40%,#2fb2ff 70%,#1462ff 100%);'
-  +'filter:drop-shadow(2px 0 0 #001a4d) drop-shadow(-2px 0 0 #001a4d) drop-shadow(0 2px 0 #001a4d) drop-shadow(0 -2px 0 #001a4d) drop-shadow(0 0 6px rgba(60,170,255,.75))}'
-  /* [hits-cabal 23/11/2026] dourado grande: TOTAL da skill de varios golpes (soma, quantos golpes e criticos) */
-  +'.dn.t b{background-image:linear-gradient(#fffef0 0%,#ffe27a 38%,#ffb000 68%,#ff6a00 100%);'
-  +'filter:drop-shadow(1px 0 0 #4a1f00) drop-shadow(-1px 0 0 #4a1f00) drop-shadow(0 1px 0 #4a1f00) drop-shadow(0 -1px 0 #4a1f00) drop-shadow(0 0 8px rgba(255,180,40,.8))}'
-  +'.dn.t{animation:dnTotal 2.2s cubic-bezier(.2,.9,.3,1) forwards}'
-  +'.dn.t i{font-size:.36em;color:#fff6dc}'
-  +'@keyframes dnTotal{0%{opacity:0;scale:2.4}9%{opacity:1;scale:1.15}16%{scale:1}72%{opacity:1;translate:0 -10px}100%{opacity:0;translate:0 -42px}}'
-  /* vermelho: dano recebido */
-  +'.dn.r b{background-image:linear-gradient(#ffe0d8 0%,#ff6a52 45%,#e01a10 75%,#9a0000 100%);'
-  +'filter:drop-shadow(2px 0 0 #2a0000) drop-shadow(-2px 0 0 #2a0000) drop-shadow(0 2px 0 #2a0000) drop-shadow(0 -2px 0 #2a0000) drop-shadow(0 2px 3px rgba(0,0,0,.8))}'
-  /* [veneno 24/12/2026] dano continuo (veneno, sangramento): numero pequeno e lilas, cada batida; recebido = vermelho pequeno. Coluna propria e curta para nao tapar a mira */
-  +'.dn.v b{background-image:linear-gradient(#fff4ff 0%,#e9b4ff 45%,#b65cf5 100%);'
-  +'filter:drop-shadow(1px 0 0 #24003d) drop-shadow(-1px 0 0 #24003d) drop-shadow(0 1px 0 #24003d) drop-shadow(0 -1px 0 #24003d) drop-shadow(0 1px 2px rgba(0,0,0,.8))}'
-  +'.dn.s b{background-image:linear-gradient(#ffe0d8 0%,#ff7a62 50%,#d01a10 100%);'
-  +'filter:drop-shadow(1px 0 0 #2a0000) drop-shadow(-1px 0 0 #2a0000) drop-shadow(0 1px 0 #2a0000) drop-shadow(0 -1px 0 #2a0000) drop-shadow(0 1px 2px rgba(0,0,0,.8))}'
-  +'@keyframes dnEntra{0%{opacity:0;scale:2}60%{opacity:1;scale:.95}100%{opacity:1;scale:1}}'      /* [dano-tela 25/11/2026] entra e FICA: quem tira e a pilha (some 1 s depois do ultimo hit, de cima para baixo) */
-  +'@keyframes dnSai{to{opacity:0;translate:0 -12px}}';
-  var st=document.createElement('style');if(window.QUAL&&QUAL.touch)css=css.replace(/drop-shadow\((-?)2px 0 0/g,'drop-shadow($11px 0 0').replace(/drop-shadow\(0 (-?)2px 0 /g,'drop-shadow(0 $11px 0 ');/* contorno fino no numero menor */st.textContent=css;document.head.appendChild(st);
+  var W=64,H=104,PAL={'Critical!':[0,208],'OverHit!':[256,208],'Blocked':[512,208],'Resisted':[0,312],'Evaded':[256,312]};
+  /* cor (null = textura pura), linha da folha, tamanho, sinal de + : cores do FlushDamageBuffer */
+  var TIPO={n:[null,0,1],c:[null,1,1.25],q:[null,1,1.25],r:['rgb(255,70,70)',0,1],v:['rgb(214,160,255)',0,.75],s:['rgb(255,70,70)',0,.75],h:['rgb(90,230,90)',0,.9,1],m:['rgb(90,150,255)',0,.9,1],x:['rgb(255,215,90)',0,.8,1]};
+  /* unidades do L2 em metros: o personagem tem 46 u e aqui uns 1,8 m */
+  var U=.039,SOBE=60*U,LADO=34*U,DEGRAU=26*U,DURA=2.2,VOO=.12,JUNTO=450,MAX=28;
+  var EU=/^(p|pdot|cura|xp)$/;      /* tudo do proprio jogador usa a mesma fila de degraus, como no original */
+  var FOLHA=new Image(),L=[],SEQ={},rodando=false,v3=null,TOQ=!!(window.QUAL&&QUAL.touch);
+  FOLHA.src='assets/ui/dano/dano_l2.webp?v=1';
 
-  var PILHA={},TAM={n:50,c:66,r:44,t:76,v:34,s:32},MAXP=6,OCIOSO=1000;      /* [dano-tela 25/11/2026] como no Cabal (video lido quadro a quadro): coluna de ate 6 linhas, some ~1 s depois do ultimo hit */      /* [dano-tela 23/11/2026] numeros maiores (eram 30/40/30) */
-  /* [dano-celular 26/12/2026] dono: 'no celular o dano esta em cima do personagem e do monstro, sujando a tela'. O tamanho era fixo em px (14% da altura do celular): agora acompanha a tela (metade em 360 px) e o
-     numero nasce ACIMA do ponto pedido, sem tapar o corpo nem a etiqueta. Veneno sai ao lado da coluna. No PC nada muda. */
-  var TOQ=!!(window.QUAL&&QUAL.touch);
-  function esc(){return TOQ?Math.max(.5,Math.min(1,innerHeight/720)):(innerWidth<700?.85:1);}
   function camada(){return document.getElementById('floats')||document.body;}
-  /* [hits-cabal] total de uma skill de varios golpes: numero dourado grande acima da pilha ('x7 GOLPES  2 CRIT') */
-  function total(valor,pos,n,c,chave,camera){
-    return;      /* [dano-tela 25/11/2026] o dono NAO quer total: o Cabal so mostra a coluna de hits. Mantido como funcao vazia (quem chama nao quebra). */
-    try{
-      if(!camera||!window.THREE||!pos)return;
-      var v=new THREE.Vector3(pos.x,pos.y,pos.z).project(camera);if(v.z>1)return;
-      var x=(v.x*.5+.5)*innerWidth,y=(-v.y*.5+.5)*innerHeight,tam=TAM.t*(innerWidth<700?.8:1);
-      y=Math.max(TAM.n*.64*5.4+tam,Math.min(innerHeight-70,y));      /* o total tambem sempre cabe na tela */
-      var d=document.createElement('div');d.className='dn t';d.style.left=x+'px';d.style.top=(y-TAM.n*.64*5.4)+'px';d.style.fontSize=tam+'px';
-      var r=document.createElement('i');r.textContent=n+' GOLPES'+(c?'  ·  '+c+' CRIT':'');d.appendChild(r);
-      var b=document.createElement('b');b.textContent=String(valor);d.appendChild(b);
-      camada().appendChild(d);setTimeout(function(){d.remove();},2300);
-    }catch(_){}
+  /* altura da celula na tela: no PC 5,6% da altura; no celular o numero e um pouco maior em proporcao, senao nao se le */
+  function alto(){return TOQ?Math.max(25,Math.min(44,innerHeight*.07)):Math.max(40,Math.min(76,innerHeight*.058));}
+
+  /* algarismos brancos multiplicados pela cor (ColorScale do original): uma tira por cor, feita uma vez */
+  var TIRAS={};
+  function tira(cor){
+    if(!cor)return FOLHA;if(TIRAS[cor])return TIRAS[cor];
+    var m=TIRAS[cor]=document.createElement('canvas'),g=m.getContext('2d');m.width=11*W;m.height=H;
+    g.drawImage(FOLHA,0,0,11*W,H,0,0,11*W,H);g.globalCompositeOperation='multiply';g.fillStyle=cor;g.fillRect(0,0,m.width,H);
+    g.globalCompositeOperation='destination-in';g.drawImage(FOLHA,0,0,11*W,H,0,0,11*W,H);return m;
   }
+
+  /* desenha uma vez num canvas pequeno; dai em diante so o navegador move (transform/opacity) */
+  function desenha(txt,T,rotulo,h){
+    var dpr=Math.min(2,window.devicePixelRatio||1),k=h*dpr/H,cv=document.createElement('canvas'),g,i,c,
+      pal=PAL[rotulo]||null,kp=k*.92,lp=pal?Math.ceil(246*kp):0,larg=Math.ceil(txt.length*W*k);
+    cv.width=Math.max(1,lp+larg);cv.height=Math.ceil(H*k);g=cv.getContext('2d');
+    for(i=0;i<txt.length;i++){c=txt[i]==='+'?10:+txt[i];g.drawImage(tira(T[0]),c*W,(T[0]||c===10?0:T[1])*H,W,H,lp+i*W*k,0,W*k,H*k);}
+    if(pal)g.drawImage(FOLHA,pal[0],pal[1],256,H,0,(H*k-H*kp)*.5,256*kp,H*kp);
+    cv.className='dn';cv.style.cssText='position:fixed;left:0;top:0;z-index:3;pointer-events:none;will-change:transform,opacity;opacity:0;width:'+cv.width/dpr+'px;height:'+cv.height/dpr+'px';
+    cv._cx=(larg?lp+larg/2:lp/2)/dpr;cv._cy=cv.height/2/dpr;      /* o NUMERO fica centrado no alvo; a palavra vai ao lado */
+    return cv;
+  }
+
+  function alvoDe(chave,pos){
+    if(pos.seg)return pos.seg;
+    try{
+      if(EU.test(chave))return {get x(){return S.px;},get z(){return S.pz;}};
+      if(chave==='boss'||chave==='dboss')return {get x(){return S.ex;},get z(){return S.ez;}};
+    }catch(_){}
+    return null;
+  }
+
+  function quadro(){
+    var agora=performance.now(),i,o,t,e,p,x,y,cam;
+    for(i=L.length-1;i>=0;i--){o=L[i];t=(agora-o.t0)/1000;if(t>=DURA||!o.el.isConnected){o.el.remove();L.splice(i,1);}}
+    if(!L.length){rodando=false;return;}
+    requestAnimationFrame(quadro);
+    for(i=0;i<L.length;i++){
+      o=L[i];t=(agora-o.t0)/1000;p=t/DURA;cam=o.cam;e=cam.matrixWorld.elements;
+      if(o.alvo){x=o.alvo.x-o.ax;y=o.alvo.z-o.az;if(x*x+y*y<64){o.dx=x;o.dz=y;}else o.alvo=null;}      /* alvo sumiu ou foi teleportado: o numero fica onde estava */
+      var hl=Math.hypot(e[0],e[2])||1,l=p*LADO;
+      v3.set(o.x+o.dx+e[0]/hl*l,o.y+p*SOBE,o.z+o.dz+e[2]/hl*l).project(cam);
+      if(v3.z>1){o.el.style.opacity=0;continue;}
+      x=(v3.x*.5+.5)*innerWidth;y=Math.max(o.h*.5+4,(-v3.y*.5+.5)*innerHeight);      /* chefe grande colado na camera: o numero nao sai pelo topo */
+      var q=Math.min(1,t/VOO),s=(1+.65*q*q)/1.65*(t<.5?.5+t:t<1.75?1-(t-.5)*.2:.75);
+      o.el.style.transform='translate('+(x-o.el._cx).toFixed(1)+'px,'+(y-o.el._cy).toFixed(1)+'px) scale('+s.toFixed(3)+')';
+      o.el.style.opacity=(Math.min(1,t/.08)*(t<1?1:Math.max(0,1-(t-1)/(DURA-1)))).toFixed(3);
+    }
+  }
+
   window.DanoTela={
-    total:total,
+    total:function(){},      /* o dono nao quer a soma da skill (25/11/2026); a chamada antiga continua valendo */
     num:function(valor,pos,tipo,chave,rotulo,camera){
       try{
-        if(!camera||!window.THREE||!pos)return;
-        tipo=TAM[tipo]?tipo:'n';
-        var v=new THREE.Vector3(pos.x,pos.y,pos.z).project(camera);
-        if(v.z>1)return;/* atras da camera */
-        var x=(v.x*.5+.5)*innerWidth,y=(-v.y*.5+.5)*innerHeight,tam=TAM[tipo]*esc()*(TOQ&&(tipo==='v'||tipo==='s')?1.15:1);
-        if(TOQ){y-=tam*.35;if(tipo==='v'||tipo==='s')x-=TAM.n*esc()*1.5;}
-        /* [dano-tela 23/11/2026] pilha por alvo: o numero NOVO nasce embaixo e empurra os anteriores para cima (ate 8); a pilha some junta quando os hits param */
-        y=Math.max(tam*3.2,Math.min(innerHeight-70,y));      /* [dano-tela 24/11/2026] o numero NOVO sempre cabe na tela (chefe grande perto da camera empurrava tudo para cima do topo) */
-        var k=chave||'_',P=PILHA[k]||(PILHA[k]=[]),i,passo=tam*.3,mx=tipo==='v'||tipo==='s'?4:MAXP;      /* [encavala 25/12/2026] dono: 'um dano encavala em cima do outro, como no Cabal'. O algarismo mede 0,64 do tamanho da letra: passo 0,3 = o novo cobre metade do anterior, em TODO tipo de dano (o veneno usava 0,72 e virava uma coluna sem encostar) */      /* [dano-tela 25/11/2026] ESCADINHA do Cabal (video 1:44, quadro a quadro): o hit novo fica NA FRENTE e cobre a parte de baixo do anterior; do de cima aparece ~metade. Sem tremido, sem desvio lateral */
-        for(i=P.length-1;i>=0;i--)if(!P[i].isConnected)P.splice(i,1);
-        var d=document.createElement('div');d.className='dn '+tipo;d.style.fontSize=tam+'px';
-        if(rotulo){var r=document.createElement('i');r.textContent=rotulo;d.appendChild(r);}
-        var b=document.createElement('b');b.textContent=String(valor);d.appendChild(b);
-        d.style.left=x+'px';d.style.top=y+'px';
-        P.unshift(d);      /* o mais novo entra por ultimo no DOM: fica na frente sem mexer no z-index (que e baixo de proposito, abaixo do HUD) */
-        P.forEach(function(e,n){
-          if(n>=mx){e.classList.add('sai');setTimeout(function(){e.remove();},320);return;}
-          e.style.left=x+'px';e.style.top=(y-n*passo)+'px';if(n){var ro=e.querySelector('i');if(ro)ro.style.visibility='hidden';}      /* rotulo (BLOQUEOU, FRAQUEZA) so no mais novo: nos cobertos ele cairia em cima dos algarismos */
-        });
-        if(P.length>mx)P.length=mx;
-        camada().appendChild(d);setTimeout(function(){d.remove();},6000);      /* seguranca */
-        clearTimeout(P.tm);P.tm=setTimeout(function(){var L=P.splice(0);for(var j=L.length-1,q=0;j>=0;j--,q++)(function(e,q){setTimeout(function(){e.classList.add('sai');setTimeout(function(){e.remove();},300);},q*60);})(L[j],q);},OCIOSO);      /* parou de chegar hit: some do topo para baixo */
+        if(!camera||!window.THREE||!pos||!FOLHA.complete||!FOLHA.naturalWidth)return;
+        v3=v3||new THREE.Vector3();
+        var T=TIPO[tipo]||TIPO.n,n=Math.round(+valor||0),txt=n>0?(T[3]?'+':'')+n:'',agora=performance.now(),k=chave||'_',f=EU.test(k)?'p':k,s=SEQ[f];
+        if(tipo==='c')rotulo='Critical!';
+        if(!txt&&!PAL[rotulo])return;
+        if(!s||agora-s.t>JUNTO)s=SEQ[f]={n:0};else s.n=(s.n+1)%4;s.t=agora;      /* HIT_STEP_HEIGHT / HIT_STEP_CYCLE */
+        var h=alto()*T[2],el=desenha(txt,T,rotulo,h),a=alvoDe(k,pos);el.style.transformOrigin=el._cx+'px '+el._cy+'px';
+        while(L.length>=MAX)L.shift().el.remove();
+        L.push({el:el,h:h,cam:camera,x:pos.x,y:pos.y+s.n*DEGRAU,z:pos.z,dx:0,dz:0,alvo:a,ax:a?a.x:0,az:a?a.z:0,t0:agora});
+        camada().appendChild(el);
+        if(!rodando){rodando=true;requestAnimationFrame(quadro);}
       }catch(_){}
     }
   };
