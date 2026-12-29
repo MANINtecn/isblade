@@ -27,6 +27,7 @@
     '#mb .sk{border-color:rgba(205,170,110,.7);color:#f4e9d2;opacity:.95}#mb .sk.vazio{opacity:.28}#mb .sk .ic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}#mb .sk .ic img{width:100%!important;height:100%!important;object-fit:cover;border-radius:50%!important}#mb .pg{font-size:12px;opacity:.86}#mb .sk.tiro{box-shadow:0 0 0 2px #6fb8ff,0 0 10px #6fb8ff}' +
     '#mb .poc.vazio{opacity:.85;border-style:dashed}#mb .poc.vazio .ic{filter:grayscale(.7);opacity:.6}#mb .poc .qt{position:absolute;left:0;right:0;bottom:1px;font:bold 11px/12px Tahoma,Arial,sans-serif;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 1px 2px #000;pointer-events:none}' +
     'body.mb-tira #mb{z-index:9600}body.mb-tira #mb .sk:not(.poc){outline:2px solid rgba(255,209,102,.7);opacity:1}#mb .sk.saindo .ic{opacity:.25}' +
+    '#mb .aca{border-radius:6px;opacity:.9;background:rgba(14,8,8,.5)}#mb .aca .ic{position:absolute;inset:0;pointer-events:none}#mb .aca .ic img{width:100%;height:100%;display:block}#mb .aca.vazio{opacity:.4;border-style:dashed}body.mb-equipa.mb-acao #mb .aca{opacity:1;outline:2px solid #ffd166}' +
     '#mb .sk svg{width:72%;height:72%}#mb .sk .k{display:none}' +
     '#mb .sk .cd{position:absolute;left:0;bottom:0;width:100%;background:rgba(0,0,0,.6);height:0}#mb .sk .ct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;text-shadow:0 1px 3px #000}' +
     'body.mb-edit #mb .b{outline:2px dashed rgba(255,214,102,.9);outline-offset:2px;opacity:1}' +
@@ -70,6 +71,7 @@
     function poe(id, graus, R, tam){ var a = graus * Math.PI / 180; tam = tam || w; L[id] = { r: Math.round(cx - R * k * Math.cos(a) - tam / 2), b: Math.max(4, Math.round(cy + R * k * Math.sin(a) - tam / 2)), w: tam }; }
     poe('esq', 188, 92); poe('s0', 153, 92); poe('s1', 118, 92); poe('s2', 84, 92);
     poe('pul', 190, 148); poe('s3', 168, 148); poe('s4', 146, 148); poe('s5', 124, 148); poe('pag', 104, 146, Math.round(36 * k)); poe('poc', 82, 142, Math.round(40 * k));      /* [pocao-extra] fora dos 6 de skill */
+    for(var q = 0; q < 3; q++) L['a' + q] = { r: 102 + (2 - q) * 42, b: innerHeight - 94, w: 34 };      /* [acoes 29/12/2026] 3 espacos de acao ao lado do radar */
     return L;
   }
   function salvo(){ try { return JSON.parse(localStorage.getItem(LAY) || 'null') || {}; } catch(e){ return {}; } }
@@ -187,6 +189,16 @@
     /* [pocao-extra 26/12/2026] dono: a pocao de HP nao pode tomar um slot de habilidade. Botao so dela, com a quantidade e a recarga; sem pocao fica a garrafa apagada, mostrando que o lugar e dela */
     var poc = botao('poc', 'sk poc vazio', '<span class="ic"><img src="assets/icones/pocao_vida.png" alt="Poção de vida"></span><span class="cd"></span><span class="ct"></span><span class="qt"></span>', function(){ if(!poc._n){ try { Chat.sistema('Sem poção de HP. Compre na loja: ela aparece aqui sozinha.'); } catch(_){} return; } if(window.usarConsumivel) window.usarConsumivel('pocao_vida'); });
     poc._cd = poc.querySelector('.cd'); poc._ct = poc.querySelector('.ct'); poc._qt = poc.querySelector('.qt'); poc._n = null; poc._ate = 0; mb.appendChild(poc);
+    /* [acoes 29/12/2026] dono: "3 slotzinhos pequenos" para acoes (pegar, dancar, sentar, grupo, montaria no futuro). Puxe a acao da janela Actions e solte aqui; segurar 0,6 s esvazia. Guardado no aparelho, por personagem */
+    var ac = [], AK = 'isblade.acoes_toque.' + (function(){ try { return localStorage.getItem('isblade_active_character_id') || ''; } catch(e){ return ''; } })(), AV = null;
+    try { AV = JSON.parse(localStorage.getItem(AK) || 'null'); } catch(e){} if(!Array.isArray(AV)) AV = ['Pickup', 'sitstand', 'socialdance'];
+    function acMostra(){ for(var i = 0; i < 3; i++){ var c = AV[i] && window.__acaoCarga ? window.__acaoCarga(AV[i]) : null; ac[i]._ic.innerHTML = c ? '<img src="' + c.ico + '" alt="' + c.name + '">' : ''; ac[i].classList.toggle('vazio', !c); } }
+    function acPoe(i, cmd){ AV[i] = cmd; try { localStorage.setItem(AK, JSON.stringify(AV)); } catch(e){} acMostra(); }
+    [0, 1, 2].forEach(function(i){
+      var tm = 0, b = botao('a' + i, 'aca', '<span class="ic"></span>', function(){ clearTimeout(tm); if(AV[i]) tm = setTimeout(function(){ tm = 0; acPoe(i, null); try { navigator.vibrate && navigator.vibrate(15); } catch(x){} }, 600); else tm = 0; if(!AV[i]) try { Chat.sistema('Espaço de ação: abra Actions e arraste uma ação para cá.'); } catch(_){} },
+        function(){ if(!tm) return; clearTimeout(tm); tm = 0; var c = window.__acaoCarga && window.__acaoCarga(AV[i]); if(c) window.__acaoL2(c.id, c.name); });
+      b._ic = b.querySelector('.ic'); mb.appendChild(b); ac.push(b);
+    }); acMostra();
     function pocao(){
       var I = window.__invDados && window.__invDados(); if(!I || !I.srv) return;
       var n = I.consum.pocao_vida | 0, L = window.Loja && Loja.dados && Loja.dados(), rc = ((L && L.consumiveis && L.consumiveis.pocao_vida) || {}).recarga || 10, ag = performance.now() / 1000;
@@ -260,13 +272,14 @@
     };
     window.__mbSolta = function(x, y){      /* [arrasta-toque 26/12/2026] item da mochila solto com o dedo em cima de um botao de atalho (js/inventario_ui.js) */
       var rp = poc.getBoundingClientRect(), cg = window._selectedSkillToPlace; if(cg && cg.type === 'item' && x >= rp.left - 5 && x <= rp.right + 5 && y >= rp.top - 5 && y <= rp.bottom + 5 && /pocao_vida/.test(JSON.stringify(cg))){ window._selectedSkillToPlace = null; document.body.classList.remove('mb-equipa'); return true; }      /* a pocao ja mora no botao dela: soltar ali nao ocupa habilidade */
+      if(cg && cg.type === 'acao') for(var a = 0; a < 3; a++){ var ra = ac[a].getBoundingClientRect(); if(x >= ra.left - 5 && x <= ra.right + 5 && y >= ra.top - 5 && y <= ra.bottom + 5){ window._selectedSkillToPlace = null; document.body.classList.remove('mb-equipa'); acPoe(a, cg.id); return true; } }
       for(var i = 0; i < 6; i++){ var r = sk[i].getBoundingClientRect(), dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2); if(dx * dx + dy * dy <= Math.pow(r.width / 2 + 5, 2)){ guarda(i + pag * 6); return true; } }
       return false;
     };
     setInterval(function(){                                       /* espelha icone e recarga da barra; troca ATACAR por ENTRAR/ABRIR perto de portal, bau ou porta */
       var pr = document.getElementById('portal-prompt'), ver = !editando && !!(pr && getComputedStyle(pr).display !== 'none' && pr.textContent.trim());
       modoUsar = ver; atk.classList.toggle('usar', ver); var tx = ver ? rotulo(pr.textContent) : 'ATACAR'; if(atk.textContent !== tx) atk.textContent = tx;
-      document.body.classList.toggle('mb-equipa', !!window._selectedSkillToPlace);
+      document.body.classList.toggle('mb-equipa', !!window._selectedSkillToPlace); document.body.classList.toggle('mb-acao', !!window._selectedSkillToPlace && window._selectedSkillToPlace.type === 'acao');
       espelha(); pocao();
     }, 150);
     function espelha(){

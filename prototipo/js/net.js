@@ -24,7 +24,7 @@ export const Net = (function(){
     dwarf_m: 'dwarf_m_nograde.glb?v=2', dwarf_m_nograde: 'dwarf_m_nograde.glb?v=2',
     darkelf_m: 'darkelf_m.glb?v=5', darkelf_f: 'darkelf_f.glb?v=5', darkelf: 'darkelf_f.glb?v=5'
   };
-  var ONCE = /^(m_cast|g_atk|g_skill|slash|punch|roll|g_roll|hit_|block_hit|parry|death|skill_|staff_|boss_|Atk0|ShieldAtk|SpAtk|C_CastShort|C_CastMid|C_CastLong|C_Magic)/;      /* [ataque-padrao 23/11/2026] clipes nativos de 1 mao do Guardiao tocam uma vez */
+  var ONCE = /^(Social_|Sit$|Stand$|PicItem|m_cast|g_atk|g_skill|slash|punch|roll|g_roll|hit_|block_hit|parry|death|skill_|staff_|boss_|Atk0|ShieldAtk|SpAtk|C_CastShort|C_CastMid|C_CastLong|C_Magic)/;      /* [ataque-padrao 23/11/2026] clipes nativos de 1 mao do Guardiao tocam uma vez */
   var BASICOS = { sweep: 1, thrust: 1, spin: 1, up: 1, down: 1, wedge: 1 };
   var COR_TIME = { A: '#6fb4ff', B: '#ff7b6b' };
   function r2(v){ return Math.round(v * 100) / 100; }
@@ -365,6 +365,7 @@ export const Net = (function(){
     /* [pose-remota] o bot (e quem manda o nome da pose) usa w_n0/g_s1/c_s2...: converte para o clipe real do modelo, com a velocidade da pose; sem isso a skill do outro ficava parada */
     if(!r.clips[c] && ctx.clipDaPose && /^[wgmc]_[sn]?\d|^dash$/.test(c)){ var q = ctx.clipDaPose(c, e); if(q && r.clips[q.c]){ c = q.c; vel = q.sp || vel; } }
     if(!r.clips[c] && /^[wgmc]_[sn]?\d|^dash$/.test(c)) c = r.clips.slash2 ? 'slash2' : (r.clips.slash1 ? 'slash1' : c);      /* conjurador sem clipe de cast na raca: golpe generico (melhor que ficar parado) */
+    if(!r.clips[c] && !r._social && /^(Social_|Sit|Stand$|PicItem)/.test(c) && ctx.social){ r._social = 1; ctx.social(r); }      /* [acoes] baixa as sociais da raca; no quadro seguinte ja toca */
     if(!r.clips[c]) c = /^g_/.test(c) ? (/atk|skill/.test(c) ? 'slash1' : 'idle') : 'idle'; if(!r.clips[c]) return;
     if(e.curA === c && !(e.curP !== nome && ONCE.test(c))) return; e.curA = c; e.curP = nome; ctx.playClip(r, c, { once: ONCE.test(c), speed: vel, fade: .12, hold: ONCE.test(c) ? 0 : 0 });
   }
@@ -1028,6 +1029,8 @@ export const Net = (function(){
   N.enviar = function(o){ send(o); };
   N.acao = function(cmd){
     if(cmd === 'Pickup'){ if(!window.ChaoItens || !ChaoItens.perto(20)) ctx.sysMsg('Nenhum item no chão por perto.'); return true; }      /* [chao] acao nativa Pick Up */
+    if(window.AcoesL2 && AcoesL2.faz(cmd)) return true;      /* [acoes 29/12/2026] sociais e sentar */
+    if(cmd === 'attack'){ if(window.__atkToque){ window.__atkToque(true); setTimeout(function(){ window.__atkToque(false); }, 120); } return true; }
     var al = alvo(), g = N.grupo, souLider = !!(g && g.lider === N.sid), sem = function(m){ ctx.sysMsg(m); return true; };
     if(cmd === 'targetnext'){ if(!N.on) return sem('Sem conexão com o servidor.'); selecionaMaisPerto(); if(!N.alvo) ctx.sysMsg('Ninguém por perto.'); return true; }
     if(cmd === 'partyinvite'){ if(!N.on) return sem('Sem conexão com o servidor.'); if(!al) return sem('Selecione um jogador (clique nele ou Tab).'); if(noGrupo(al.id)) return sem(al.nome + ' já está no seu grupo.'); if(g && !souLider) return sem('Só o líder do grupo convida.'); send({ t: 'pinvite', to: al.id }); return true; }

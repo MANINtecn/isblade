@@ -22,20 +22,26 @@
   };
   /* [brilho 29/12/2026] dono: "os itens nao estao brilhando; a adena quando cai fica brilhando, tem um brilhozinho". No cliente as moedas e cristais tem reflexo metalico (TexEnvMap no Shader do DropItemsTex);
      aqui o reflexo vira um lampejo em cruz que acende e apaga em cada item, mais uma luz fraca parada. UM desenho so para todos os itens (Points), leve no celular. */
-  var B = null, BMAX = 48;
+  var B = null, BMAX = 48, SOBE = 18;
   function brilho(dt){
     if(!B){
-      var g = new T3.BufferGeometry(); B = { p: new Float32Array(BMAX * 6), c: new Float32Array(BMAX * 6), f: new Float32Array(BMAX * 4), t: 0 };
+      var g = new T3.BufferGeometry(); B = { p: new Float32Array(BMAX * 24), c: new Float32Array(BMAX * 24), f: new Float32Array(BMAX * 16), t: 0 };
       g.setAttribute('position', new T3.BufferAttribute(B.p, 3)); g.setAttribute('cor', new T3.BufferAttribute(B.c, 3)); g.setAttribute('fase', new T3.BufferAttribute(B.f, 2)); g.setDrawRange(0, 0);
       B.m = new T3.ShaderMaterial({ transparent: true, depthWrite: false, blending: T3.AdditiveBlending, uniforms: { t: { value: 0 }, alt: { value: 700 } },
-        vertexShader: 'attribute vec3 cor;attribute vec2 fase;uniform float t,alt;varying vec3 vc;varying vec2 vf;void main(){vc=cor;float c=fract(t*.6+fase.x);vf=vec2(fase.y,fase.y>.5?pow(max(0.,1.-abs(c-.18)/.18),1.6):.75+.25*sin(t*2.6+fase.x*6.28));vec4 m=modelViewMatrix*vec4(position,1.);m.z+=.12;gl_Position=projectionMatrix*m;gl_PointSize=min(150.,(fase.y>.5?1.15*(.35+.65*vf.y):1.35)*projectionMatrix[1][1]*alt*.5/gl_Position.w);}',
-        fragmentShader: 'varying vec3 vc;varying vec2 vf;void main(){vec2 q=gl_PointCoord*2.-1.;float d=length(q),a;if(vf.x>.5){vec2 k=abs(q);a=max(0.,1.-k.x*1.02)*exp(-k.y*26.)+max(0.,1.-k.y*1.02)*exp(-k.x*26.)+exp(-d*d*42.);a*=vf.y;}else a=pow(max(0.,1.-d),2.4)*.5*vf.y;if(a<.004)discard;gl_FragColor=vec4(mix(vc,vec3(1.),vf.x*.45)*a,a);}' });
+        /* fase.y: 0 = luz parada, 1 = lampejo em cruz, 2 = brilho que sobe (so adena; fase.x = sorte de cada um), 3 = luz da adena */
+        vertexShader: 'attribute vec3 cor;attribute vec2 fase;uniform float t,alt;varying vec3 vc;varying vec2 vf;void main(){vc=cor;vec3 p=position;float tam,b,mn=0.;' +
+          'if(fase.y>1.5&&fase.y<2.5){float q=fase.x*7.31,c=fract(t*(.34+.16*fract(q*3.7))+fase.x),an=fase.x*41.+t*.7,r=.08+.36*fract(q);p+=vec3(cos(an)*r,c*(1.5+1.1*fract(q*5.1)),sin(an)*r);b=pow(sin(c*3.1416),.6)*(.6+.4*sin(t*11.+q*30.));tam=.3+.34*fract(q*9.3);mn=6.;b*=1.35;}' +
+          'else{float c=fract(t*.6+fase.x);b=fase.y>.5&&fase.y<1.5?pow(max(0.,1.-abs(c-.18)/.18),1.6):.75+.25*sin(t*2.6+fase.x*6.28);tam=fase.y>2.5?3.2:fase.y>.5?1.15*(.35+.65*b):1.35;}' +
+          'vf=vec2(fase.y,b);vec4 m=modelViewMatrix*vec4(p,1.);m.z+=fase.y>2.5?.5:.12;gl_Position=projectionMatrix*m;gl_PointSize=clamp(tam*projectionMatrix[1][1]*alt*.5/gl_Position.w,mn,170.);}',
+        fragmentShader: 'varying vec3 vc;varying vec2 vf;void main(){vec2 q=gl_PointCoord*2.-1.;float d=length(q),a;if(vf.x>.5&&vf.x<2.5){vec2 k=abs(q);a=max(0.,1.-k.x*1.02)*exp(-k.y*26.)+max(0.,1.-k.y*1.02)*exp(-k.x*26.)+exp(-d*d*42.);a*=vf.y;}else{if(q.y>0.)d=length(vec2(q.x,q.y*3.6));a=pow(max(0.,1.-d),2.4)*(vf.x>2.5?.85:.5)*vf.y;}/* embaixo e achatada: o chao nao corta a luz em linha reta */if(a<.004)discard;gl_FragColor=vec4(mix(vc,vec3(1.),(vf.x>2.5?0.:min(vf.x,1.)*.45))*a,a);}' });
       B.o = new T3.Points(g, B.m); B.o.frustumCulled = false; B.o.renderOrder = 5; B.o.name = 'brilho_itens'; op.scene.add(B.o);
     }
     B.t += dt; var n = 0, S = op.getS();
-    IT.forEach(function(i){ if(!i.obj || n + 2 > BMAX * 2) return; var p = i.obj.position, dx = p.x - S.px, dz = p.z - S.pz; if(dx * dx + dz * dz > 1156) return;
+    IT.forEach(function(i){ if(!i.obj || n + 2 + SOBE > BMAX * 8) return; var p = i.obj.position, dx = p.x - S.px, dz = p.z - S.pz; if(dx * dx + dz * dz > (i.k === 'adena' ? 2304 : 1156)) return;
       if(!i.cor){ var c = dados(i.k); i.cor = i.k === 'adena' ? [1, .8, .3] : c && c.preco >= 5000 ? [1, .68, .28] : [.62, .82, 1]; }
-      for(var j = 0; j < 2; j++, n++){ var a = i.id * 2.4 + Math.floor(B.t * .6 + ((i.id * .37) % 1)) * 1.9; B.p[n * 3] = p.x + (j ? Math.sin(a) * .1 : 0); B.p[n * 3 + 1] = p.y + (j ? .14 : .08); B.p[n * 3 + 2] = p.z + (j ? Math.cos(a) * .1 : 0); B.c.set(i.cor, n * 3); B.f[n * 2] = (i.id * .37) % 1; B.f[n * 2 + 1] = j; } });
+      for(var j = 0; j < 2; j++, n++){ var a = i.id * 2.4 + Math.floor(B.t * .6 + ((i.id * .37) % 1)) * 1.9; B.p[n * 3] = p.x + (j ? Math.sin(a) * .1 : 0); B.p[n * 3 + 1] = p.y + (j ? .14 : .08); B.p[n * 3 + 2] = p.z + (j ? Math.cos(a) * .1 : 0); B.c.set(i.cor, n * 3); B.f[n * 2] = (i.id * .37) % 1; B.f[n * 2 + 1] = j || (i.k === 'adena' ? 3 : 0); }
+      /* [adena 29/12/2026] dono: "a adena tem um brilho proprio dela, varios efeitos subindo, da para ver de longe" */
+      if(i.k === 'adena') for(j = 0; j < SOBE; j++, n++){ B.p[n * 3] = p.x; B.p[n * 3 + 1] = p.y + .05; B.p[n * 3 + 2] = p.z; B.c.set(i.cor, n * 3); B.f[n * 2] = (i.id * .37 + j * .618) % 1; B.f[n * 2 + 1] = 2; } });
     B.o.visible = n > 0; if(!n) return; B.m.uniforms.t.value = B.t; B.m.uniforms.alt.value = op.canvas.height || 700;
     var G = B.o.geometry; G.setDrawRange(0, n); G.attributes.position.needsUpdate = G.attributes.cor.needsUpdate = G.attributes.fase.needsUpdate = true;
   }
@@ -71,7 +77,7 @@
   C.lista = function(){ return Array.from(IT.values()); };
   function pega(i){
     var S = op.getS(), t = performance.now(); if(!i || S.pdead) return; var d = Math.hypot(i.x - S.px, i.z - S.pz);
-    if(d <= 2.4){ if(t - (i.ped || 0) < 900) return; i.ped = t; if(alvo === i){ alvo = null; op.para(); } op.envia({ t: 'pegar', id: i.id }); return; }
+    if(d <= 2.4){ if(t - (i.ped || 0) < 900) return; i.ped = t; if(alvo === i){ alvo = null; op.para(); } op.envia({ t: 'pegar', id: i.id }); if(op.agacha) op.agacha(); return; }
     alvo = i; tPed = t; op.anda(i.x, i.z);
   }
   C.pega = pega;

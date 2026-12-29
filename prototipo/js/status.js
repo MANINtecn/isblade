@@ -83,6 +83,10 @@
     if(!ok && window.Chat && Chat.sistema) Chat.sistema(nome + ': em breve.');
   }
 
+  /* [acoes 29/12/2026] dono: arrastar a acao para a barra (PC) ou para os 3 espacos do celular */
+  function cargaAcao(i){ var q = ACOES[i]; return q ? { type: 'acao', id: q[2], name: q[3], ico: 'assets/ui/acoes/action' + q[1] + '.png' } : null; }
+  window.__acaoL2 = executaAcao; window.__acaoCarga = function(cmd){ for(var i = 0; i < ACOES.length; i++) if(ACOES[i][2] === cmd) return cargaAcao(i); return null; };
+
   function css(){ var s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s); }
   function carrega(cb){
     var falta = 3, fim = function(){ if(--falta === 0) cb && cb(); };
@@ -122,8 +126,8 @@
     el.addEventListener('mouseover', function(ev){ var b = ev.target.closest && ev.target.closest('.aba'); if(b && !b.classList.contains('on')) b.style.backgroundImage = 'url("' + T + 'mainwndtabbtn' + (+b.getAttribute('data-i') + 1) + '_over.png")'; });
     el.addEventListener('mouseout', function(ev){ var b = ev.target.closest && ev.target.closest('.aba'); if(b) b.style.backgroundImage = 'url("' + TK + 'MainWndTabBtn' + (+b.getAttribute('data-i') + 1) + (b.classList.contains('on') ? 'On' : '') + '.png")'; });
     /* [arrasta-toque 26/12/2026] celular: puxa a skill com o dedo ate o botao de atalho */
-    if(window.QUAL && QUAL.touch) el.addEventListener('pointerdown', function(ev){ var b = ev.target.closest && ev.target.closest('.ms .ic:not(.tr)'), pl = b && skAba === 'a' && typeof window.__skPayload === 'function' && window.__skPayload(+b.getAttribute('data-i')); if(pl && window.__mbArrasta) window.__mbArrasta(ev, pl); });
-    el.addEventListener('dragstart', function(ev){ if(window.QUAL && QUAL.touch){ ev.preventDefault(); return; } var b = ev.target.closest && ev.target.closest('.ic'); if(!b || typeof window.__skPayload !== 'function') return; var pl = window.__skPayload(+b.getAttribute('data-i')); if(!pl){ ev.preventDefault(); return; } window._selectedSkillToPlace = pl; ev.dataTransfer.setData('text/plain', JSON.stringify(pl)); ev.dataTransfer.setData('application/json', JSON.stringify(pl)); });
+    if(window.QUAL && QUAL.touch) el.addEventListener('pointerdown', function(ev){ var ba = ev.target.closest && ev.target.closest('.ac .ic'); if(ba){ if(window.__mbArrasta) window.__mbArrasta(ev, cargaAcao(+ba.getAttribute('data-i'))); return; } var b = ev.target.closest && ev.target.closest('.ms .ic:not(.tr)'), pl = b && skAba === 'a' && typeof window.__skPayload === 'function' && window.__skPayload(+b.getAttribute('data-i')); if(pl && window.__mbArrasta) window.__mbArrasta(ev, pl); });
+    el.addEventListener('dragstart', function(ev){ if(window.QUAL && QUAL.touch){ ev.preventDefault(); return; } var b = ev.target.closest && ev.target.closest('.ic'); if(!b) return; var ac = b.getAttribute('data-a') === 'ac'; if(!ac && typeof window.__skPayload !== 'function') return; var pl = ac ? cargaAcao(+b.getAttribute('data-i')) : window.__skPayload(+b.getAttribute('data-i')); if(!pl){ ev.preventDefault(); return; } window._selectedSkillToPlace = pl; ev.dataTransfer.setData('text/plain', JSON.stringify(pl)); ev.dataTransfer.setData('application/json', JSON.stringify(pl)); });
     if(window.L2Drag && L2Drag.makeDraggable) L2Drag.makeDraggable(el, { id: 'stp', storageKey: 'isblade.pos_l2_stp', width: 256, height: 401, defaultPos: { x: 20, y: 80 },
       canDrag: function(e){ return !!(e.target && e.target.closest && e.target.closest('.tb') && !e.target.closest('button')); } });
   }
@@ -238,7 +242,7 @@
     ACOES.forEach(function(q, i){
       if(q[5] && raca.indexOf(q[5]) < 0) return;      /* oficina dos anoes: so anao */
       var j = n[q[0]]++, x = 18 + (j % 6) * 37, y = y0[q[0]] + Math.floor(j / 6) * 35;
-      h.push('<div class="ic" data-a="ac" data-i="' + i + '" title="' + esc(q[3] + '\n' + q[4]) + '" style="left:' + x + 'px;top:' + y + 'px;background-image:url(\'assets/ui/acoes/action' + q[1] + '.png\')"></div>');
+      h.push('<div class="ic" draggable="true" data-a="ac" data-i="' + i + '" title="' + esc(q[3] + '\n' + q[4]) + '" style="left:' + x + 'px;top:' + y + 'px;background-image:url(\'assets/ui/acoes/action' + q[1] + '.png\')"></div>');
     });
     h.push('</div>');
     var html = h.join(''); if(el._acH !== html){ el.innerHTML = html; el._acH = html; }

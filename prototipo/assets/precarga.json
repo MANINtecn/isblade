@@ -1,5 +1,5 @@
 {
-"total": 33130191,
+"total": 33130267,
 "itens": [
 {
 "u": "assets/audio/heavy_swing.wav",
@@ -437,8 +437,8 @@
 "e": 1
 },
 {
-"u": "assets_web/personagens/darkelf_m.glb?h=80617a4f09x",
-"b": 1067284,
+"u": "assets_web/personagens/darkelf_m.glb?h=97b05cc8c4x",
+"b": 1067324,
 "e": 1
 },
 {
@@ -447,8 +447,8 @@
 "e": 1
 },
 {
-"u": "assets_web/personagens/darkelf_f.glb?h=1059188e6ax",
-"b": 1116308,
+"u": "assets_web/personagens/darkelf_f.glb?h=b13457ff40x",
+"b": 1116344,
 "e": 1
 },
 {

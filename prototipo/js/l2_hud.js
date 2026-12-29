@@ -361,7 +361,7 @@ export const L2Hud = {
             self.sync();
             return;
           }
-          if (payload.type === 'skill' || payload.type === 'item') {
+          if (payload.type === 'skill' || payload.type === 'item' || payload.type === 'acao') {
             if (payload.type === 'skill' && !payload.svg) {
               var origBtns = document.querySelectorAll('#skills button');
               var ob = origBtns[payload.skillSlot];
@@ -449,7 +449,7 @@ export const L2Hud = {
         slotIdx = parseInt(k.substring(1), 10) - 1;
       }
 
-      if (slotIdx >= 0 && slotIdx < 12 && self.slots[slotIdx] && !(e.repeat && self.slots[slotIdx].type === 'item')) {
+      if (slotIdx >= 0 && slotIdx < 12 && self.slots[slotIdx] && !(e.repeat && self.slots[slotIdx].type !== 'skill')) {
         var dS = self.slots[slotIdx];      /* [mira-skill] segurar a tecla mostra a area; soltar usa */
         if (dS.type === 'skill' && window.MiraSkill && MiraSkill.aperta(dS.skillSlot, 'k' + (e.code || k))) return;
         self.triggerSlot(slotIdx);
@@ -475,6 +475,8 @@ export const L2Hud = {
           }, 60);
         }
       }
+    } else if (data.type === 'acao') {
+      if (window.__acaoL2) window.__acaoL2(data.id, data.name);      /* [acoes 29/12/2026] */
     } else if (data.type === 'item') {
       if (typeof window.usarConsumivel === 'function' && ehTiroL2(data)) {
         window.usarConsumivel(data.consumKey || data.id);      /* [soulshot 05/12/2026] liga/desliga no servidor (como no L2) */
@@ -523,7 +525,7 @@ export const L2Hud = {
           var nm = document.createElement('div'); nm.style.cssText = 'width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:#1a1210;color:#f4e9d2;font:bold 9px Tahoma,Arial;pointer-events:none'; nm.textContent = String(data.name || '?').slice(0, 5); iconEl.innerHTML = ''; iconEl.appendChild(nm);      /* [atalho-unico] slot com skill nunca parece vazio, mesmo sem icone */
         }
         if (autoEl) autoEl.style.display = 'none';
-      } else if (data.type === 'item') {
+      } else if (data.type === 'item' || data.type === 'acao') {      /* acao = icone da janela Actions */
         var itemIco = data.ico || (data.id || data.base ? ('assets/icones/' + (data.id || data.base) + '.png') : '');
         if (itemIco && itemIco.indexOf('sword_long') === -1) {
           iconEl.innerHTML = '<img src="' + itemIco + '" width="32" height="32" alt="" style="display:block;border-radius:2px;pointer-events:none;" onerror="this.onerror=null;this.parentNode.innerHTML=\'\';">';
@@ -667,7 +669,7 @@ export const L2Hud = {
     var kLow = (k || '').toLowerCase();
     for (var i = 0; i < 12; i++) {
       if ((this.keys[i] || '').toLowerCase() === kLow) {
-        if (this.slots[i] && this.slots[i].type === 'item') return true;      /* [atalho-unico 26/12/2026] so avisa que a tecla e de um item: quem usa e o ouvinte da barra (antes o item era usado duas vezes) */
+        if (this.slots[i] && this.slots[i].type !== 'skill') return true;      /* [atalho-unico 26/12/2026] so avisa que a tecla e de um item: quem usa e o ouvinte da barra (antes o item era usado duas vezes) */
       }
     }
     return false;

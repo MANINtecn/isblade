@@ -172,7 +172,7 @@ export const Guardiao = (function(){
         var c = src.clone(), tr = [];
         c.tracks.forEach(function(t){
           var dot = t.name.lastIndexOf('.'), node = t.name.slice(0, dot), prop = t.name.slice(dot + 1);
-          if(prop === 'scale') return;
+          if(prop === 'scale' || (outra && /^(Bone\d|Skirt|Dummy|Cape|Sheath|Shoulder)/i.test(node))) return;
           if(prop === 'position'){
             var ref = nos[node];
             if(ref){
@@ -202,20 +202,37 @@ export const Guardiao = (function(){
   /* [postura 23/11/2026] clipes NATIVOS do L2 de 1 mao (espada curta + escudo). O Humano M tem os 255 clipes do L2, mas os outros modelos (ex.: Humana F, so 51 clipes) vieram sem eles e o Guardiao caia nos
      clipes de DUAS maos (espada vertical/esticada, escudo nas costas). Aqui busca esses clipes no Humano M e os entrega a qualquer raca/sexo (so rotacoes + quadril na escala da raca, como o resto). */
   var NATIVOS_1H = ['Wait_1HS', 'AtkWait_1HS', 'Run_1HS', 'Walk_1HS', 'Atk01_1HS', 'Atk02_1HS', 'Atk03_1HS', 'ShieldAtk_1HS', 'SpAtk01_1HS', 'Magicshot', 'MagicNotarget', 'Wait_Dual', 'AtkWait_Dual', 'Run_Dual', 'Walk_Dual', 'Atk01_Dual', 'Atk02_Dual', 'SpAtk01_Dual', 'SpAtk03_Dual', 'SpAtk18_Dual', 'SpAtk19_Dual', 'SpAtk20_Dual', 'SpAtk21_Dual', 'SpAtk22_Dual', 'Wait_Pole', 'AtkWait_Pole', 'Run_Pole', 'Walk_Pole', 'Atk01_Pole', 'Atk02_Pole', 'Atk03_Pole', 'SpAtk01_Pole', 'SpAtk03_Pole', 'Wait_2HS', 'AtkWait_2HS', 'Run_2HS', 'Walk_2HS', 'Atk01_2HS', 'Atk02_2HS', 'Atk03_2HS', 'SpAtk01_2HS', 'SpAtk03_2HS', 'SpAtk18_2HS', 'SpAtk19_2HS', 'Wait_Bow', 'AtkWait_Bow', 'Run_Bow', 'Walk_Bow', 'Atk01_Bow', 'SpAtk01_Bow', 'SpAtk02_Bow'], natCache = null;      /* [humanos 04/12] + parado, corrida e golpes nativos de duas espadas, lanca, 2 maos e arco: o corpo segue a arma, como no L2 */      /* [classes-l2] + golpe e conjuracao nativos das skills dos tanks */
+  /* [raca 29/12/2026] cada raca com as animacoes DELA (dono: tira da saia da Elfa esticada ate o ombro). Os golpes e posturas eram emprestados do Humano M e os ossos de roupa e cabelo (Bone01..., Skirt...) tem o mesmo nome
+     em lugares diferentes do corpo de cada raca. assets/personagens/luta_l2/<PSA>.glb (tools/blender_fx/compacta_raca_l2.py); o que a raca nao tem no L2 continua do Humano, sem esses ossos. */
+  var OSSO_ROUPA = /^(Bone\d|Skirt|Dummy|Cape|Sheath|Shoulder)/i, psaCache = {};
+  function psaDe(rig){ var t = rig.tipo || ''; if(!t){ try { t = localStorage.getItem('isblade.char_type') || ''; } catch(e){} } return CONJ_PSA[String(t).toLowerCase()] || ''; }
+  function pacoteRaca(THREE, pasta, psa){
+    var k = pasta + '/' + psa, loader = (window._l2GltfLoader = window._l2GltfLoader || new THREE.GLTFLoader());
+    return psaCache[k] || (psaCache[k] = new Promise(function(ok){ loader.load('assets/personagens/' + k + '.glb?v=1', function(g){ ok(g.animations || []); }, undefined, function(){ delete psaCache[k]; ok([]); }); }));
+  }
+  /* sociais, sentar e pegar item: baixa so quando alguem usa */
+  G.social = function(rig){
+    var psa = rig && rig.clips && psaDe(rig); if(!psa || /Dwarf|Orc/.test(psa)) return Promise.resolve(0);
+    return pacoteRaca(window.THREE, 'social_l2', psa).then(function(L){ L.forEach(function(c){ if(!rig.clips[c.name]) rig.clips[c.name] = c; }); return L.length; });
+  };
   G.anexarNativos = function(rig, THREE){
+    var psaL = rig && rig.clips ? psaDe(rig) : ''; if(!psaL || /^MFighter$|Dwarf|Orc/.test(psaL)) psaL = '';
     if(!rig || !rig.clips || NATIVOS_1H.every(function(n){ return rig.clips[n]; })) return;                       /* ja tem (Humano M) */
     var loader = window.L2Cache ? window.L2Cache.loader() : (window._l2GltfLoader = window._l2GltfLoader || new THREE.GLTFLoader());
     natCache = natCache || nativosL2(THREE);
-    natCache.then(function(all){
+    Promise.all([natCache, psaL ? pacoteRaca(THREE, 'luta_l2', psaL) : []]).then(function(ab){
+      var all = ab[0], meus = {}; ab[1].forEach(function(c){ meus[c.name] = c; });
       var pelvis = null, bip = null; rig.root.traverse(function(o){ if(o.name === 'Bip01_Pelvis') pelvis = o; else if(o.name === 'Bip01') bip = o; });
       var ky = 1; if(pelvis){ rig.root.updateMatrixWorld(true); var wp = new THREE.Vector3(); pelvis.getWorldPosition(wp); ky = Math.max(.5, Math.min(1.6, (wp.y / rig.root.scale.y) / 25.9)); }
       var n = 0;
       NATIVOS_1H.forEach(function(nome){
-        var src = null; all.forEach(function(c){ if(c.name === nome || c.name === nome + '_MFighter') src = c; }); if(!src || rig.clips[nome]) return;
+        var src = null; all.forEach(function(c){ if(c.name === nome || c.name === nome + '_MFighter') src = c; }); if(rig.clips[nome]) return;
+        if(meus[nome]){ var p = meus[nome]; if(src && /Atk\d|ShieldAtk|^Magic/.test(nome) && Math.abs(p.duration - src.duration) > .01){ var kt = src.duration / p.duration; p = p.clone(); p.tracks.forEach(function(t){ t.times = t.times.map(function(x){ return x * kt; }); }); p.duration = src.duration; } rig.clips[nome] = p; n++; return; }      /* mesma duracao do golpe do Humano: o tempo do combate nao muda */
+        if(!src) return;
         var c = src.clone(), tr = [];
         c.tracks.forEach(function(t){
           var dot = t.name.lastIndexOf('.'), node = t.name.slice(0, dot), prop = t.name.slice(dot + 1);
-          if(prop === 'scale') return;
+          if(prop === 'scale' || (psaL && OSSO_ROUPA.test(node))) return;
           if(prop === 'position'){
             var ref = node === 'Bip01_Pelvis' ? pelvis : (node === 'Bip01' ? bip : null);        /* so o quadril/raiz guardam movimento: escalados para o corpo da raca */
             if(ref){ var v = t.values.slice(), x0 = v[0], y0 = v[1], z0 = v[2]; for(var i = 0; i < v.length; i += 3){ v[i] = ref.position.x + (v[i] - x0) * ky; v[i + 1] = ref.position.y + (v[i + 1] - y0) * ky; v[i + 2] = ref.position.z + (v[i + 2] - z0) * ky; } tr.push(new THREE.VectorKeyframeTrack(t.name, t.times, v)); }
@@ -244,12 +261,13 @@ export const Guardiao = (function(){
       var pelvis = null, feet = []; rig.root.traverse(function(o){ if(o.name === 'Bip01_Pelvis') pelvis = o; var n = o.name.toLowerCase(); if(n.indexOf('foot') >= 0 && n.indexOf('toe') < 0 && n.indexOf('nub') < 0) feet.push(o); });
       rig.root.updateMatrixWorld(true); var wp = new THREE.Vector3(), kxz = 1;
       if(pelvis){ pelvis.getWorldPosition(wp); kxz = Math.max(.5, Math.min(1.6, (wp.y / rig.root.scale.y) / 25.9)); }
+      var outroCorpo = psaDe(rig) !== 'MFighter';
       var ref0 = [0, 0, 0]; list.forEach(function(c){ if(c.name === 'g_idle') c.tracks.forEach(function(t){ if(t.name === 'Bip01_Pelvis.position') ref0 = [t.values[0], t.values[1], t.values[2]]; }); });
       function build(src, ky){
         var c = src.clone(), tr = [];
         c.tracks.forEach(function(t){
           var dot = t.name.lastIndexOf('.'), node = t.name.slice(0, dot), prop = t.name.slice(dot + 1);
-          if(prop === 'scale') return;
+          if(prop === 'scale' || (outroCorpo && OSSO_ROUPA.test(node))) return;
           if(prop === 'position'){
             if(node === 'Shield_L_Bone'){ tr.push(t); return; }
             if(node === 'Bip01_Pelvis' && pelvis){

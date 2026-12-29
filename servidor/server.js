@@ -375,12 +375,12 @@ function gastaMp(J, custo){ if(!NATIVO || !J.pers || J.isBot || !(custo > 0)) re
   if(J.mp < custo){ envia(J, { t: 'mp', v: Math.floor(J.mp), max: J.mpMax, falta: custo }); return false; }
   J.mp -= custo; envia(J, { t: 'mp', v: Math.floor(J.mp), max: J.mpMax, cp: Math.floor(J.cp || 0), cpm: J.cpMax || 0 }); return true; }
 if(NATIVO) setInterval(() => { const t = agora(); for(const k in canais) for(const c of canais[k]) for(const J of c.jog.values()){      /* regenera o MP a cada 3 s */
-  if(J.morto) continue; const anda = /run|walk|corr/i.test(J.a || '');
-  if(J.isBot || !J.pers){ const s = cpIni(J); J.cp = Math.min(J.cpMax, J.cp + s.cpReg * (anda ? .7 : 1.1)); continue; }      /* bot tambem tem CP (e Playable no L2) */
+  if(J.morto) continue; const anda = /run|walk|corr/i.test(J.a || ''), rit = anda ? .7 : /^Sit/.test(J.a || '') ? 1.5 : 1.1;      /* [acoes] sentado x1,5 (aCis) */
+  if(J.isBot || !J.pers){ const s = cpIni(J); J.cp = Math.min(J.cpMax, J.cp + s.cpReg * rit); continue; }      /* bot tambem tem CP (e Playable no L2) */
   const s = mpIni(J); cpIni(J); const antes = Math.floor(J.mp), cpA = Math.floor(J.cp);
   let mpB = 0, hpB = 0; if(J.bL2) for(const k in J.bL2){ const b = J.bL2[k]; if(b.ate > t && b.st.mpTempo) mpB += +b.st.mpTempo[1][0] || 0; if(b.ate > t && b.st.hpTempo) hpB += +b.st.hpTempo[1][0] || 0; if(b.ate > t && b.st.hpGasta){ const q = b.st.hpGasta[1]; if(J.hp <= q){ delete J.bL2[k]; envia(J, { t: 'bfim', gs: [k] }); } else { J.hp -= q; difunde(c, { t: 'hpc', v: J.id, d: q, hp: J.hp }); } } }      /* Arcane Power, Agility e Wisdom: 150 de vida a cada 3 s; sem vida, desliga */
   if(hpB > 0 && J.hp < J.pmax) curaJog(c, J, J, hpB, t);      /* [05/12/2026] Touch of Life: cura a cada 3 s (HealOverTime do aCis) */      /* Invocation: MP a cada 3 s (ManaHealOverTime do aCis) */
-  J.mp = Math.min(J.mpMax, J.mp + s.mpReg * (anda ? .7 : 1.1) + mpB); J.cp = Math.min(J.cpMax, J.cp + s.cpReg * (anda ? .7 : 1.1));
+  J.mp = Math.min(J.mpMax, J.mp + s.mpReg * rit + mpB); J.cp = Math.min(J.cpMax, J.cp + s.cpReg * rit);
   if(Math.floor(J.mp) !== antes || Math.floor(J.cp) !== cpA) envia(J, { t: 'mp', v: Math.floor(J.mp), max: J.mpMax, cp: Math.floor(J.cp), cpm: J.cpMax }); } }, 3000);      /* regenera MP e CP a cada 3 s */
 if(NATIVO) Prog.setNat(p => { const opsCla = ClaNv.ops(Clas.de(p)), s = aplicaOps(comPassivas(SL2.statusPers(Object.assign({}, p, { classe: p.classe || 'humanfighter' })), p.classe, p, p.level || 1), opsCla), A = { pers: p }, mb = BASICO[p.classe], sa = SC.saDe(A); { const W = JOG_DE.get(p), t = agora(); s.hpMax = Math.round(s.hpMax * (W ? bSt(W, 'maxHp', t).mul : 1)); s.mpMax = Math.round(s.mpMax * (W ? bSt(W, 'maxMp', t).mul : 1)); }
   const mpc = (SKILLS[p.classe] || []).map(sk => sk.l2 ? mpSkill(sk, A, sk.l2id) : 0), mpb = mb && mb.l2 && mb.l2.niveis ? mpSkill(mb.l2, A, mb.l2.id) : 0;      /* custo de MP de cada skill da barra (o cliente avisa antes de lancar) */
