@@ -14,7 +14,7 @@
   var TEX = { back21: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAKElEQVQYGWO0tLDsYMADWEByx08cx6mECacMVIJyBWA3AB1KyCYK5AGOtwRCqgBPvwAAAABJRU5ErkJggg==', back22: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAJElEQVQYGWO0tLDsYMADGIFyeBUw4dEMlqJcAQvQkYRsoVAeAPmOAnEI6dJpAAAAAElFTkSuQmCC', back23: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAJElEQVQYGWO0tLDsYMADGIFyOBUANTMw4dEMlqJcAQvIHtoCAH8XAxsoMPugAAAAAElFTkSuQmCC', magic: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAECAIAAAA8r+mnAAAAHklEQVQIHWMUqPzPgA2wRNtiE2ZgYMIuzMDAiMsoAOWOA7Hsfl6lAAAAAElFTkSuQmCC' };
   var COL = { MHFighter: 0, FHFighter: 1, MDElf: 2, FDElf: 3, MDwarf: 4, FDwarf: 5, MElf: 6, FElf: 7, MHMagician: 8, FHMagician: 9, MOFighter: 12, FOFighter: 13 };      /* ordem das vozes no cliente; mago orc = 12/13 */
   var D = null, bufs = {}, at = null, el = null, fill = null;
-  fetch('data/sons_skills_l2.json?v=7').then(function(r){ return r.json(); }).then(function(j){ D = j; }).catch(function(){});
+  fetch('data/sons_skills_l2.json?v=8').then(function(r){ return r.json(); }).then(function(j){ D = j; }).catch(function(){});
   function id(sk){ return sk ? sk.idL2 || (sk.l2 && sk.l2.id) || 0 : 0; }
   function sons(sk){ return D && D.skills[id(sk)] || null; }
   function url(n, v){ return v ? 'assets/vozes/conjura/' + n + '.ogg' : 'assets/audio/' + n + '.wav'; }
@@ -24,7 +24,10 @@
   function toca(u, g){ var b = bufs[u], c = window.Voz && Voz._ctx(), v = c ? Voz._vol() * g : 0; if(!b) pega(u); if(!b || b === 1 || b === 2 || v <= 0) return null;
     if(c.state === 'suspended') c.resume(); var s = c.createBufferSource(), a = c.createGain(); s.buffer = b; a.gain.value = v; s.connect(a); a.connect(c.destination); s.start(0); return { s: s, a: a, c: c }; }
   function cala(h, t){ if(!h) return; try { h.a.gain.setTargetAtTime(0, h.c.currentTime, t / 3); h.s.stop(h.c.currentTime + t); } catch(e){} }
-  function prepara(w){ if(!D || !w) return; [{ l2: { id: 2013 } }, w.basico].concat(w.skills || []).forEach(function(k){ var q = k && k.l2 && D.skills[k.l2.id]; if(!q) return;
+  /* [arqueiros 29/12/2026] skills fisicas (D.golpes): som ao puxar, ao soltar e no alvo, sem barra nem tempo de conjuracao */
+  var gp = null; function golpe(sk){ return D && ((D.golpes || {})[id(sk)] || null); }
+  function prepara(w, fis){ if(fis && D && w){ (w.skills || []).forEach(function(k){ var q = golpe(k); if(!q) return; for(var i = 0; i < 3; i++) if(q[i]) pega(url(q[i])); [q[3], q[4]].forEach(function(x){ var n = vozDe(x); if(n) pega(url(n, 1)); }); }); w = { skills: [] }; }
+    if(!D || !w) return; [{ l2: { id: 2013 } }, w.basico].concat(w.skills || []).forEach(function(k){ var q = k && k.l2 && D.skills[k.l2.id]; if(!q) return;
     for(var i = 0; i < 3; i++) if(q[i]) pega(url(q[i])); [q[3], q[4]].forEach(function(x){ var n = vozDe(x); if(n) pega(url(n, 1)); }); }); }
   function barra(){ if(el) return; el = document.createElement('div'); el.id = 'conjuraL2'; el.style.cssText = 'position:fixed;left:0;top:0;width:98px;height:4px;pointer-events:none;z-index:24;display:none;will-change:transform';
     function p(css){ var d = document.createElement('div'); d.style.cssText = 'position:absolute;top:0;height:4px;background-size:100% 100%;image-rendering:pixelated;' + css; el.appendChild(d); return d; }
@@ -84,7 +87,10 @@
     inicio: function(an, o){ if(!an || !an.skill || !an.clipMode) return; var q = sons(an.skill); if(!q) return; if(at) fim(); cfg = o; if(o) plano(an, q, o); var n = vozDe(q[3]);
       at = { an: an, q: q, o: o, solto: false, fx: o && an.conj ? efeitos(q[7], o, an.hitT) : [], som: q[0] ? toca(url(q[0]), .55) : null, voz: n ? toca(url(n, 1), .75) : null }; if(o && o.avisa && an.conj) o.avisa(an.conj.T); },
     /* a cada quadro: an = golpe atual (ou null); tela() -> [x, y] do ponto abaixo do nome, ou null */
-    tick: function(an, tela){ var ag = performance.now() / 1000, dt = Math.min(.1, ag - ult); ult = ag; if(cfg){ pernas(cfg, !!(an && an.conj && cfg.corpo().anda), dt, pn); if(at && an === at.an) fases(an, cfg); }
+    golpe: function(sk, fase){ var q = golpe(sk); if(!q) return false; if(fase === 'hit' && q[2]) toca(url(q[2]), .7); return true; },
+    golpeIni: function(an){ gp = null; var q = an && an.skill && golpe(an.skill); if(!q) return; var n = vozDe(q[3]); gp = { an: an, q: q, som: q[0] ? toca(url(q[0]), .55) : null, voz: n ? toca(url(n, 1), .75) : null }; },
+    tick: function(an, tela){ if(gp){ if(gp.an.hit || gp.an.hi > 0){ if(gp.q[1]) toca(url(gp.q[1]), .65); var vg = vozDe(gp.q[4]); if(vg) toca(url(vg, 1), .8); gp = null; } else if(an !== gp.an){ cala(gp.som, .15); cala(gp.voz, .1); gp = null; } }
+      var ag = performance.now() / 1000, dt = Math.min(.1, ag - ult); ult = ag; if(cfg){ pernas(cfg, !!(an && an.conj && cfg.corpo().anda), dt, pn); if(at && an === at.an) fases(an, cfg); }
       if(!at) return; if(an !== at.an){ if(at.an.hit || at.an.hi > 0) solta(); fim(); return; }
       var r = 1 - an.tt / Math.max(.01, an.hitT); if(an.hit || an.hi > 0 || r <= 0){ if(!an.hit && !(an.hi > 0)) return; solta(); if(el) el.style.display = 'none'; return; }
       var p = tela(); barra(); if(!p){ el.style.display = 'none'; return; }

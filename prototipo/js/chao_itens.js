@@ -14,12 +14,31 @@
     fetch('data/itens_chao.json?v=1').then(function(r){ return r.json(); }).then(function(j){ MAPA = j.itens; }).catch(function(){});
     o.loader.load('assets/itens_chao/itens_chao.glb?v=1', function(g){
       var M = {}, mats = {}; g.scene.traverse(function(n){ if(!n.isMesh) return; var p = n.parent && n.parent !== g.scene && n.parent.name ? n.parent : n, k = p.userData.name || p.name; (M[k] = M[k] || []).push(n);
-        var m = n.material; mats[m.uuid] = mats[m.uuid] || new T3.MeshLambertMaterial({ map: m.map, side: T3.DoubleSide, alphaTest: m.alphaTest || 0, emissive: 0xffffff, emissiveMap: m.map, emissiveIntensity: .22 }); n.material = mats[m.uuid]; });
+        var m = n.material; mats[m.uuid] = mats[m.uuid] || new T3.MeshLambertMaterial({ map: m.map, side: T3.DoubleSide, alphaTest: m.alphaTest || 0, emissive: 0xffffff, emissiveMap: m.map, emissiveIntensity: .34 }); n.material = mats[m.uuid]; });
       MODELOS = M; try { if(op.prepara) op.prepara(g.scene); } catch(_){}
       IT.forEach(function(i){ if(i.obj) veste(i); });
     }, undefined, function(e){ console.warn('[chao] sem modelos', e); });
     window.addEventListener('pointerdown', aperta, true); window.addEventListener('pointerup', solta, true);
   };
+  /* [brilho 29/12/2026] dono: "os itens nao estao brilhando; a adena quando cai fica brilhando, tem um brilhozinho". No cliente as moedas e cristais tem reflexo metalico (TexEnvMap no Shader do DropItemsTex);
+     aqui o reflexo vira um lampejo em cruz que acende e apaga em cada item, mais uma luz fraca parada. UM desenho so para todos os itens (Points), leve no celular. */
+  var B = null, BMAX = 48;
+  function brilho(dt){
+    if(!B){
+      var g = new T3.BufferGeometry(); B = { p: new Float32Array(BMAX * 6), c: new Float32Array(BMAX * 6), f: new Float32Array(BMAX * 4), t: 0 };
+      g.setAttribute('position', new T3.BufferAttribute(B.p, 3)); g.setAttribute('cor', new T3.BufferAttribute(B.c, 3)); g.setAttribute('fase', new T3.BufferAttribute(B.f, 2)); g.setDrawRange(0, 0);
+      B.m = new T3.ShaderMaterial({ transparent: true, depthWrite: false, blending: T3.AdditiveBlending, uniforms: { t: { value: 0 }, alt: { value: 700 } },
+        vertexShader: 'attribute vec3 cor;attribute vec2 fase;uniform float t,alt;varying vec3 vc;varying vec2 vf;void main(){vc=cor;float c=fract(t*.6+fase.x);vf=vec2(fase.y,fase.y>.5?pow(max(0.,1.-abs(c-.18)/.18),1.6):.75+.25*sin(t*2.6+fase.x*6.28));vec4 m=modelViewMatrix*vec4(position,1.);m.z+=.12;gl_Position=projectionMatrix*m;gl_PointSize=min(150.,(fase.y>.5?1.15*(.35+.65*vf.y):1.35)*projectionMatrix[1][1]*alt*.5/gl_Position.w);}',
+        fragmentShader: 'varying vec3 vc;varying vec2 vf;void main(){vec2 q=gl_PointCoord*2.-1.;float d=length(q),a;if(vf.x>.5){vec2 k=abs(q);a=max(0.,1.-k.x*1.02)*exp(-k.y*26.)+max(0.,1.-k.y*1.02)*exp(-k.x*26.)+exp(-d*d*42.);a*=vf.y;}else a=pow(max(0.,1.-d),2.4)*.5*vf.y;if(a<.004)discard;gl_FragColor=vec4(mix(vc,vec3(1.),vf.x*.45)*a,a);}' });
+      B.o = new T3.Points(g, B.m); B.o.frustumCulled = false; B.o.renderOrder = 5; B.o.name = 'brilho_itens'; op.scene.add(B.o);
+    }
+    B.t += dt; var n = 0, S = op.getS();
+    IT.forEach(function(i){ if(!i.obj || n + 2 > BMAX * 2) return; var p = i.obj.position, dx = p.x - S.px, dz = p.z - S.pz; if(dx * dx + dz * dz > 1156) return;
+      if(!i.cor){ var c = dados(i.k); i.cor = i.k === 'adena' ? [1, .8, .3] : c && c.preco >= 5000 ? [1, .68, .28] : [.62, .82, 1]; }
+      for(var j = 0; j < 2; j++, n++){ var a = i.id * 2.4 + Math.floor(B.t * .6 + ((i.id * .37) % 1)) * 1.9; B.p[n * 3] = p.x + (j ? Math.sin(a) * .1 : 0); B.p[n * 3 + 1] = p.y + (j ? .14 : .08); B.p[n * 3 + 2] = p.z + (j ? Math.cos(a) * .1 : 0); B.c.set(i.cor, n * 3); B.f[n * 2] = (i.id * .37) % 1; B.f[n * 2 + 1] = j; } });
+    B.o.visible = n > 0; if(!n) return; B.m.uniforms.t.value = B.t; B.m.uniforms.alt.value = op.canvas.height || 700;
+    var G = B.o.geometry; G.setDrawRange(0, n); G.attributes.position.needsUpdate = G.attributes.cor.needsUpdate = G.attributes.fase.needsUpdate = true;
+  }
   function chaveModelo(k){ var m = MAPA[k] || MAPA.mat_1865; return m ? m[0].replace(/[\[\]\.:\/]/g, '') : ''; }      /* o GLTFLoader limpa esses caracteres do nome */
   function veste(i){
     if(!MODELOS || i.vestido) return; var L = MODELOS[chaveModelo(i.k)]; if(!L) return; i.vestido = true;
@@ -89,6 +108,7 @@
         if(k >= 1){ i.t = -1; i.malha.rotation.x = 0; if(i.tag) i.tag.visible = true; if(d < 400) op.som((MAPA[i.k] || [])[1] || 'itemdrop_sack'); } }
     });
     for(var j = fila.length - 1; j >= 0; j--){ var f = fila[j]; f.sai -= dt; if(f.sai <= 0){ tira(f); fila.splice(j, 1); continue; } if(f.meu){ f.obj.position.x += (S.px - f.obj.position.x) * Math.min(1, dt * 12); f.obj.position.z += (S.pz - f.obj.position.z) * Math.min(1, dt * 12); f.obj.position.y += dt * 4; } f.malha.scale.setScalar(ESC * Math.max(.05, f.sai / .22)); }
+    if(IT.size || (B && B.o.visible)) brilho(dt);
     if(alvo){ if(!IT.has(alvo.id) || S.pdead || performance.now() - tPed > 9000) alvo = null; else if(Math.hypot(alvo.x - S.px, alvo.z - S.pz) <= 2) pega(alvo); else if(!op.andando()) alvo = null; }      /* andou com as teclas = desistiu */
   };
 })();

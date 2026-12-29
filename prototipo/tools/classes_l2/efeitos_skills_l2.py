@@ -85,5 +85,13 @@ for f in glob.glob('data/armas/*.json'):
                 if '<or>' in (resto or ''): continue
                 L.setdefault(x[1], []).append([stt, op, y, k, int(h.group(1)) if h else None])
         if L: PAS[p['id']] = L
-json.dump({'_nota': 'aCis; gerado por tools/classes_l2/efeitos_skills_l2.py', 'skills': SAI, 'niv': NIV, 'pas': PAS}, open('data/efeitos_skills_l2.json', 'w', encoding='utf8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
+# [arqueiros 29/12/2026] arcos: MP por flecha e recarga do proprio arco (ms). No Quick Recovery vale a recarga do arco sem SA: o ganho dele ja entra como velocidade (extrair_sa.py)
+ARCOS = {}; NOMES = {}
+for f in sorted(glob.glob(r"C:\TECX SOFTHOUSE\L2 IKARUS INTERCROW\L2 INTERLUDE ACIS\aCis_datapack\data\xml\items\*.xml")):
+    for m in re.finditer(r'<item id="(\d+)" type="Weapon" name="([^"]*)"(.*?)</item>', open(f, encoding='utf8').read(), re.S):
+        if '<set name="weapon_type" val="BOW"' not in m[3]: continue
+        q = dict(re.findall(r'<set name="(\w+)" val="([^"]*)"', m[3])); ARCOS[int(m[1])] = [int(q.get('mp_consume') or 0), int(q.get('reuse_delay') or 0)]; NOMES[m[2]] = int(m[1])
+for nome, i in NOMES.items():
+    if nome.endswith(' - Quick Recovery') and nome[:-17] in NOMES: ARCOS[i][1] = ARCOS[NOMES[nome[:-17]]][1]
+json.dump({'_nota': 'aCis; gerado por tools/classes_l2/efeitos_skills_l2.py', 'skills': SAI, 'niv': NIV, 'pas': PAS, 'arcos': ARCOS}, open('data/efeitos_skills_l2.json', 'w', encoding='utf8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
 print('skills', len(SAI), 'com 2o efeito', len(NIV)); print([(USO[i]['name'], [(e['k'], e['ch'], e.get('eu', 0)) for e in SAI[i].get('ef', [])]) for i in NIV]); print('passivas', PAS)

@@ -776,8 +776,8 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
   <!-- <<< CLAUDE [pwa] -->
 <script src="js/conta.js?v=5"></script><script>Conta.fluxo();</script>
 <script src="js/mobile.js?v=55"></script>
-<script src="js/qualidade.js?v=6"></script><script src="js/nomes_tela.js?v=1"></script><script src="js/chao_itens.js?v=1"></script>
-<script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=8"></script><script src="js/dano_tela.js?v=13"></script><script src="js/ss_l2.js?v=3"></script>
+<script src="js/qualidade.js?v=6"></script><script src="js/nomes_tela.js?v=1"></script><script src="js/chao_itens.js?v=2"></script>
+<script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=9"></script><script src="js/dano_tela.js?v=13"></script><script src="js/ss_l2.js?v=3"></script>
 <script src="js/aura_chefe.js?v=3"></script>
 <script src="js/mago_fx.js?v=4"></script>
 <script src="js/mago_fx2.js?v=1"></script>
@@ -6031,7 +6031,7 @@ function trocaClasseAoVivo(cl,corpo){
   if(DATA.armas[cl]&&WPN!==cl){
     S.anim=null;S.proxB=0;WPN=cl;loadWeaponSkills();buildFans();buildSkills();for(var i=0;i<S.cd.length;i++)S.cd[i]=0;for(i=S.cd.length;i<SK.length;i++)S.cd[i]=0;ajustaBarraL2();
     if(vrm){applyWeaponVis(vrm);if(vrm.drv&&!S.walking)playClip(vrm,getPlayerIdleClip(),{fade:.25});}
-    try{onSkillsChanged();}catch(_){}try{renderHud();renderMastery();}catch(_){}try{if(window.Status){Status.refresh();}}catch(_){}try{if(skOpen)renderSk();}catch(_){}try{if(window.ConjuraL2)ConjuraL2.prepara(wpnCaster()?DATA.armas[WPN]:{});}catch(_){}
+    try{onSkillsChanged();}catch(_){}try{renderHud();renderMastery();}catch(_){}try{if(window.Status){Status.refresh();}}catch(_){}try{if(skOpen)renderSk();}catch(_){}try{if(window.ConjuraL2)ConjuraL2.prepara(DATA.armas[WPN]||{},!wpnCaster());}catch(_){}
   }
   var c0='';try{c0=localStorage.getItem('isblade.char_type')||'';}catch(_){}
   if(corpo&&corpo!==c0&&window.switchCharacter)switchCharacter(corpo);
@@ -6062,6 +6062,7 @@ function poderSkill(s){if(!s||!s.niveis||!s.niveis.length)return s?s.dmg:0;var L
 /* [arco 05/12/2026] arco do L2: cada golpe basico solta uma flecha na mira (15 m = 500 do L2); gasta 1 flecha do grau do arco (o servidor desconta e recusa sem flecha) */
 function flechaDoArco(){var L=window.Loja&&Loja.dados(),C=L&&L.consumiveis;if(!C)return null;var w=INV&&INV.equip&&findItem(INV.equip.weapon),b=w&&baseOf(w.base),g=(b&&b.grau)||'sem';for(var k in C)if(C[k].flecha&&(C[k].grau||'sem')===g&&(CONSUM[k]|0)>0)return k;return null;}
 function arcoBasicoIni(id){var an=S.anim;if(!an)return false;if(!flechaDoArco()){floatText('Sem flechas','#ffb08a',18,'p');try{Chat.sistema('Sem flechas do grau do arco: compre na loja (Lara ou Mammon).');}catch(_){}return false;}
+  if(S.nat&&S.nat.fmp&&S.mp!==undefined&&S.mp<S.nat.fmp){floatText('MP insuficiente','#6fa8ff',16,'p');return false;}/* o arco do L2 gasta MP por flecha */
   var pm=pontoMira({mira_min:2,mira_max:15+((S.nat&&S.nat.arc)||0)});S.face=pm.ang;an.skill={bas:1,name:'Flecha',range:15+((S.nat&&S.nat.arc)||0),proj:{speed:32,width:.7,flecha:true},css:'#f0e2b8',pose:'arco',half:.3};an.clerB=1;return true;}
 function elementalBasicoIni(id){/* [elemental] Aura Bolt: cada golpe do combo dispara uma esfera de aura (data/armas/elemental.json -> basico) */
   var w=(DATA.armas[WPN]&&DATA.armas[WPN].basico)||null,an=S.anim;if(!w||!w.proj||!an)return;var nv=w.niveis[id]||{};
@@ -6514,8 +6515,9 @@ var CM={
 
 
 
-function clipeSkillL2(pose){if(!(L2ESC[WPN]||L2LUTA[WPN])||!/^e_s[1-9]$/.test(pose)||!vrm||!vrm.clips||!DATA.armas||!DATA.armas[WPN])return null;var s=DATA.armas[WPN].skills[+pose.slice(3)-1];if(!s)return null;var l=s.l2||{},esc=!!L2ESC[WPN],c;var _gs=!esc&&gripL2(),_gl={Dual:['SpAtk01','SpAtk03','SpAtk18','SpAtk19','SpAtk20','SpAtk21','SpAtk22'],'2HS':['SpAtk01','SpAtk03','SpAtk18','SpAtk19'],Pole:['SpAtk01','SpAtk03'],Bow:['SpAtk01','SpAtk02']}[_gs]||[],_gc=_gl.length?_gl[(l.id|0)%_gl.length]+'_'+_gs:'';/* [humanos 04/12] golpe nativo da arma na mao, variando por skill */if(s.fx==='golpe'&&_gc&&vrm.clips[_gc])c={c:_gc,sp:1.2,hit:.6,cut:.9,lg:.6};else if(s.fx==='golpe')c=(l.id===92&&esc)?{c:'ShieldAtk_1HS',sp:1.6,hit:.528,cut:.709,lg:.6}:((!esc&&vrm.clips.SpAtk01_2HS)?{c:'SpAtk01_2HS',sp:1.2,hit:.64,cut:.9,lg:.6}:{c:'SpAtk01_1HS',sp:1.3,hit:.5,cut:.8,lg:.6});else c=l.alvo==='TARGET_ONE'?{c:'Magicshot',sp:1,hit:.445,cut:.58,lg:0}:{c:'MagicNotarget',sp:1,hit:.4,cut:.62,lg:0};return vrm.clips[c.c]?c:null;}/* [classes-l2] 29/11/2026 (dono): skills dos tanks e do Fighter com a animacao NATIVA do L2: Shield Stun = escudada, golpe = SpAtk01, magia com alvo = Magicshot, buff/aura = MagicNotarget (antes caiam no golpe generico e o corpo deitava no chao) */
-function getClipConfig(pose){var _cn=clipeSkillL2(pose);if(_cn)return _cn;if(usaGrip()&&vrm&&vrm.isL2&&vrm.clips){var _gq=gripL2();if(_gq){var _nb2=_gq==='Bow'?'Atk01_':{sweep:'Atk01_',thrust:'Atk02_',spin:(vrm.clips['Atk03_'+_gq]?'Atk03_':'SpAtk01_')}[pose];/* [arco 05/12/2026] arco: o tiro nativo nos 3 golpes */if(_nb2&&vrm.clips[_nb2+_gq])return {c:_nb2+_gq,sp:1.6*velGolpeL2(),hit:.52,cut:.8,lg:0};}}/* [humanos 04/12] ataque padrao = golpes nativos da arma na mao */if(WPN==='sword'&&/^w_[sn][0-9]$/.test(pose)&&vrm&&vrm.wClips&&vrm.wClips[pose]&&vrm.clips&&vrm.clips[pose])return vrm.wClips[pose];if(WPN==='sword'&&vrm&&vrm.isL2&&vrm.clips){var _nb={sweep:'Atk01_2HS',thrust:'Atk02_2HS',spin:'Atk03_2HS'}[pose];if(_nb&&vrm.clips[_nb])return {c:_nb,sp:1.6,hit:.52,cut:.8,lg:0};}/* [basico-l2] ataque padrao do Guerreiro = golpes nativos do L2 (Atk01 > Atk02 > Atk03); hit = pico medido da ponta da espada *//* [guerreiro] clipe do Blender (so Humano M) */
+/* [arqueiros 29/12/2026] sk = a skill que saiu. A pose so vai de e_s1 a e_s7 e as classes tem ate 37 skills: pelo numero, a Lethal Shot e a Burst Shot saiam com gesto de magia. Arco: gesto do skillgrp do cliente (S = SpAtk01; T = SpAtk02, so a Double Shot) */
+function clipeSkillL2(pose,sk){if(!(L2ESC[WPN]||L2LUTA[WPN])||!/^e_s[1-9]$/.test(pose)||!vrm||!vrm.clips||!DATA.armas||!DATA.armas[WPN])return null;var s=sk&&sk.l2?sk:DATA.armas[WPN].skills[+pose.slice(3)-1];if(!s)return null;var l=s.l2||{},esc=!!L2ESC[WPN],c;var _gs=!esc&&gripL2(),_gl={Dual:['SpAtk01','SpAtk03','SpAtk18','SpAtk19','SpAtk20','SpAtk21','SpAtk22'],'2HS':['SpAtk01','SpAtk03','SpAtk18','SpAtk19'],Pole:['SpAtk01','SpAtk03'],Bow:['SpAtk01','SpAtk02']}[_gs]||[],_gc=_gl.length?_gl[_gs==='Bow'?(l.id===19?1:0):(l.id|0)%_gl.length]+'_'+_gs:'';/* [humanos 04/12] golpe nativo da arma na mao, variando por skill */if(s.fx==='golpe'&&_gc&&vrm.clips[_gc])c={c:_gc,sp:1.2,hit:.6,cut:.9,lg:.6};else if(s.fx==='golpe')c=(l.id===92&&esc)?{c:'ShieldAtk_1HS',sp:1.6,hit:.528,cut:.709,lg:.6}:((!esc&&vrm.clips.SpAtk01_2HS)?{c:'SpAtk01_2HS',sp:1.2,hit:.64,cut:.9,lg:.6}:{c:'SpAtk01_1HS',sp:1.3,hit:.5,cut:.8,lg:.6});else c=l.alvo==='TARGET_ONE'?{c:'Magicshot',sp:1,hit:.445,cut:.58,lg:0}:{c:'MagicNotarget',sp:1,hit:.4,cut:.62,lg:0};return vrm.clips[c.c]?c:null;}/* [classes-l2] 29/11/2026 (dono): skills dos tanks e do Fighter com a animacao NATIVA do L2: Shield Stun = escudada, golpe = SpAtk01, magia com alvo = Magicshot, buff/aura = MagicNotarget (antes caiam no golpe generico e o corpo deitava no chao) */
+function getClipConfig(pose,sk){var _cn=clipeSkillL2(pose,sk);if(_cn)return _cn;if(usaGrip()&&vrm&&vrm.isL2&&vrm.clips){var _gq=gripL2();if(_gq){var _nb2=_gq==='Bow'?'Atk01_':{sweep:'Atk01_',thrust:'Atk02_',spin:(vrm.clips['Atk03_'+_gq]?'Atk03_':'SpAtk01_')}[pose];/* [arco 05/12/2026] arco: o tiro nativo nos 3 golpes */if(_nb2&&vrm.clips[_nb2+_gq])return {c:_nb2+_gq,sp:1.6*velGolpeL2(),hit:.52,cut:.8,lg:0};}}/* [humanos 04/12] ataque padrao = golpes nativos da arma na mao */if(WPN==='sword'&&/^w_[sn][0-9]$/.test(pose)&&vrm&&vrm.wClips&&vrm.wClips[pose]&&vrm.clips&&vrm.clips[pose])return vrm.wClips[pose];if(WPN==='sword'&&vrm&&vrm.isL2&&vrm.clips){var _nb={sweep:'Atk01_2HS',thrust:'Atk02_2HS',spin:'Atk03_2HS'}[pose];if(_nb&&vrm.clips[_nb])return {c:_nb,sp:1.6,hit:.52,cut:.8,lg:0};}/* [basico-l2] ataque padrao do Guerreiro = golpes nativos do L2 (Atk01 > Atk02 > Atk03); hit = pico medido da ponta da espada *//* [guerreiro] clipe do Blender (so Humano M) */
 
 
 
@@ -6633,7 +6635,7 @@ function mkAnim(pose,dmg,sk,perfect,skill){
 
 
 
-  var cm=clipsOn()&&getClipConfig(pose);
+  var cm=clipsOn()&&getClipConfig(pose,skill);
 
   if(skill&&skill.taunt&&vrm&&vrm.isL2&&vrm.clips['skill_taunt_roar']){
 
@@ -6692,10 +6694,10 @@ function mkAnim(pose,dmg,sk,perfect,skill){
 
 /* [conjuracao-l2 23/12/2026] conjuracao nativa dos magos (js/conjura_l2.js): animacao, barrinha, sons, voz e o TEMPO do L2 (hitTime x 333 / Casting Spd., x0,7 com spiritshot): a magia so sai no fim. Dono: '1 segue como e no L2' */
 var _cjV=null;
-function conjNat(sk,fase){return !!(window.ConjuraL2&&wpnCaster()&&ConjuraL2.trata(sk,fase));}
+function conjNat(sk,fase){return !!(window.ConjuraL2&&(wpnCaster()?ConjuraL2.trata(sk,fase):ConjuraL2.golpe(sk,fase)));}
 function conjNatS(){var n=S.nat?window.natComBuffL2(S.nat):null,r={cast:(n&&n.cast)||333,spd:(n&&n.spd)||333,mre:(S.nat&&S.nat.mre)||1,pre:(S.nat&&S.nat.pre)||1};r.mre*=bStL2('mReuse').mul;r.pre*=bStL2('pReuse').mul;return r;}
 function conjI(sk){return SK.indexOf(sk);}/* -1 = ataque padrao */
-function conjIni(){try{if(window.ConjuraL2&&wpnCaster())ConjuraL2.inicio(S.anim,{rig:vrm,nat:conjNatS(),avisa:function(){Net.conj(conjI(S.anim.skill));},cancela:function(){Net.conjFim();conjApaga(this.anM);},anM:S.anim,toca:playClip,pernas:function(){return Guardiao.clipeMago(vrm,'run',maoMago());},corpo:function(){return {x:S.px,y:supChaoConj(),z:S.pz,f:S.face,vx:S.vx,vz:S.vz,anda:S.walking};}});}catch(e){console.warn('[conjura]',e);}}
+function conjIni(){try{if(window.ConjuraL2&&!wpnCaster())ConjuraL2.golpeIni(S.anim);if(window.ConjuraL2&&wpnCaster())ConjuraL2.inicio(S.anim,{rig:vrm,nat:conjNatS(),avisa:function(){Net.conj(conjI(S.anim.skill));},cancela:function(){Net.conjFim();conjApaga(this.anM);},anM:S.anim,toca:playClip,pernas:function(){return Guardiao.clipeMago(vrm,'run',maoMago());},corpo:function(){return {x:S.px,y:supChaoConj(),z:S.pz,f:S.face,vx:S.vx,vz:S.vz,anda:S.walking};}});}catch(e){console.warn('[conjura]',e);}}
 function conjApaga(an){try{if(an&&an.apagaMarca)an.apagaMarca();}catch(_){}}
 /* [pergaminho 24/12/2026] Scroll of Escape como no L2: barrinha de 20 s, animacao CastLong da raca, efeito e som nativos, parado. O servidor gasta, conta o tempo e teleporta. Esc (mouse livre) ou esquiva cancela; dano nao */
 function pergIni(m){if(S.pdead||!window.ConjuraL2||!vrm)return;S.guard=false;S.buf=null;S.vx=S.vz=0;
@@ -6712,7 +6714,7 @@ function conjRecarga(i,sk){var r=window.ConjuraL2?ConjuraL2.recarga(sk,conjNatS(
 function conjQuebra(){if(!S.anim||!S.anim.conj||S.anim.hit)return;S.anim=null;S.buf=null;sysMsg('Sua conjuração foi interrompida.');}
 function conjDano(d){try{if(S.anim&&S.anim.conj&&ConjuraL2.quebra(S.anim,d,S.nat&&S.nat.atr&&S.nat.atr.men,bStL2('cancel').add))conjQuebra();}catch(_){}}
 function conjTela(){var y=0;try{y=getGroundHeight(S.px,S.pz,S.py);}catch(_){}_cjV=(_cjV||new THREE.Vector3()).set(S.px,Math.max(y,S.py||0)+2.25,S.pz).project(camera);return _cjV.z>1?null:[(_cjV.x+1)/2*innerWidth,(1-_cjV.y)/2*innerHeight];}
-setInterval(function(){try{if(window.ConjuraL2)ConjuraL2.prepara(wpnCaster()?DATA.armas[WPN]:{});/* [pergaminho] o som do Scroll of Escape vale para todos */}catch(_){}},3000);
+setInterval(function(){try{if(window.ConjuraL2)ConjuraL2.prepara(DATA.armas[WPN]||{},!wpnCaster());/* [pergaminho] o som do Scroll of Escape vale para todos */}catch(_){}},3000);
 function playerLoco(){
 
 
@@ -7272,7 +7274,7 @@ function spawnProj(sk,dmg,o){
     PROJ.push({g:g,x:g.position.x,z:g.position.z,dx:f[0],dz:f[1],v:sk.proj.speed||32,range:sk.range,t:0,w:sk.proj.width||.7,dmg:dmg,sk:sk,hit:false,trailT:0,mh:[],vis:!!O.vis,pid:O.pid||0,ss:!O.vis&&!!(S.anim&&S.anim.ss)});
     rangeLine.visible=!O.vis;rangeLine.userData.t=0;if(!O.vis){rangeLine.position.set(S.px,.09,S.pz);rangeLine.rotation.y=S.face;}
     var rmf=rangeLine.children[0];rmf.scale.set(.9,sk.range,1);rmf.position.z=sk.range/2;rmf.material.opacity=.3;
-    SFX.play(somGolpe());return;
+    if(O.vis||!conjNat(sk,'swing'))SFX.play(somGolpe());return;
   }
   if(sk.proj && sk.proj.spear){
 
@@ -10177,7 +10179,9 @@ if(/[?&]view=fp/.test(location.search))NAV.view='fp';
 try{NAV.segue=localStorage.getItem('isblade.cam_segue')==='1';}catch(_){}
 function soToque(){return MOUSE.touch&&(!NAV.segue||NAV.iso);}
 /* [camera-teste 29/12/2026] dono: "colocaria uma camera isometrica" so para testar; a de sempre continua a padrao. combate = a mesma, mais alta e mais longe (gira normal). iso = de cima, travada, cursor livre e o golpe vai para o cursor (no celular, mira automatica). CONFIGURACOES > Camera */
-NAV.iso=false;NAV.alto=false;NAV.isoDist=QUAL.touch?11:17;/* celular: tela baixa, camera mais perto */
+NAV.iso=false;NAV.alto=false;NAV.isoDist=QUAL.touch?16:24;/* celular: tela baixa, camera mais perto */
+/* [iso 29/12/2026] dono: 'esta muito lateral e tem hora que muda muito para cima; uma diagonal como nos outros jogos'. 54 graus de cima, 45 de lado, lente fechada (34 em vez de 46: o alto da tela para de ver longe, de lado) e distancia maior para o mesmo enquadramento */
+NAV.isoAng=.94;NAV.isoFov=34;
 (function(){var g=document.getElementById('game')||null;var p=Element.prototype.requestPointerLock;if(p)Element.prototype.requestPointerLock=function(){if(NAV.iso)return Promise.resolve();return p.apply(this,arguments);};})();
 window.__camTipo=function(v,ini){
   if(v!==undefined){v=/^(combate|iso)$/.test(v)?v:'padrao';var era=NAV.iso?'iso':NAV.alto?'combate':'padrao';if(!ini)try{localStorage.setItem('isblade.cam_tipo',v);}catch(_){}
@@ -10216,7 +10220,7 @@ function applyMode(){
 
 
 
-    if(NAV.iso){cam.dist=NAV.isoDist;cam.pitch=.9;cam.yaw=Math.PI/4;}else if(MOUSE.touch&&NAV.mode==='dn'){cam.dist=NAV.tpDist;cam.pitch=clamp(cam.pitch,.05,1.25);}/* [mobile 25/12] mesmo angulo baixo do computador: ve o caminho e os mobs, nao so o chao */
+    if(NAV.iso){cam.dist=NAV.isoDist;cam.pitch=NAV.isoAng;cam.yaw=Math.PI/4;}else if(MOUSE.touch&&NAV.mode==='dn'){cam.dist=NAV.tpDist;cam.pitch=clamp(cam.pitch,.05,1.25);}/* [mobile 25/12] mesmo angulo baixo do computador: ve o caminho e os mobs, nao so o chao */
     else{cam.dist=15;cam.pitch=.62;}
 
 
@@ -10225,7 +10229,7 @@ function applyMode(){
 
 
 
-    player.visible=true;camera.fov=46;camera.userData.fovBase=46;camera.updateProjectionMatrix();
+    player.visible=true;camera.fov=camera.userData.fovBase=NAV.iso?NAV.isoFov:46;camera.updateProjectionMatrix();
 
 
 
@@ -15742,7 +15746,7 @@ gc.addEventListener('pointercancel',pointerEnd);
 
 
 
-gc.addEventListener('wheel',function(e){e.preventDefault();if(NAV.iso){cam.dist=NAV.isoDist=clamp(NAV.isoDist+e.deltaY*.01,11,24);return;}if(NAV.mode==='dn'&&!MOUSE.touch){NAV.tpDist=clamp(NAV.tpDist+e.deltaY*.01,3.5,NAV.alto?17:14);cam.dist=NAV.tpDist;}else cam.dist=clamp(cam.dist+e.deltaY*.02,8,30);},{passive:false});
+gc.addEventListener('wheel',function(e){e.preventDefault();if(NAV.iso){cam.dist=NAV.isoDist=clamp(NAV.isoDist+e.deltaY*.014,15,32);return;}if(NAV.mode==='dn'&&!MOUSE.touch){NAV.tpDist=clamp(NAV.tpDist+e.deltaY*.01,3.5,NAV.alto?17:14);cam.dist=NAV.tpDist;}else cam.dist=clamp(cam.dist+e.deltaY*.02,8,30);},{passive:false});
 /* >>> CLAUDE [zoom-toque] celular: camera mais afastada por padrao (campo de visao maior) e pinca com 2 dedos no lado direito para aproximar/afastar */
 (function(){
   /* [26/12/2026] (dono) a pinca vale na tela toda: antes os 2 dedos tinham de estar no lado direito, embaixo dos botoes, e um dedo de cada lado virava andar + girar.
@@ -15756,7 +15760,7 @@ gc.addEventListener('wheel',function(e){e.preventDefault();if(NAV.iso){cam.dist=
     for(var k in P)if(P[k][2]&&ag-P[k][3]>350)delete P[k];/* esse dedo esta andando */
     if(esq&&(Math.hypot(e.clientX-84,e.clientY-(innerHeight-76))<80||Object.keys(P).some(function(k){return ag-P[k][3]>350;})))return;
     P[e.pointerId]=[e.clientX,e.clientY,esq,ag];if(Object.keys(P).length===2){d0=dd();clickDrag=null;joy=null;}});
-  gc.addEventListener('pointermove',function(e){if(!P[e.pointerId])return;P[e.pointerId][0]=e.clientX;P[e.pointerId][1]=e.clientY;if(Object.keys(P).length<2||!d0)return;var d=dd();if(d<10)return;var f=d0/d;d0=d;if(NAV.iso){cam.dist=NAV.isoDist=clamp(NAV.isoDist*f,8,20);return;}NAV.tpDist=clamp(NAV.tpDist*f,lim[0],lim[1]);cam.dist=NAV.tpDist;});
+  gc.addEventListener('pointermove',function(e){if(!P[e.pointerId])return;P[e.pointerId][0]=e.clientX;P[e.pointerId][1]=e.clientY;if(Object.keys(P).length<2||!d0)return;var d=dd();if(d<10)return;var f=d0/d;d0=d;if(NAV.iso){cam.dist=NAV.isoDist=clamp(NAV.isoDist*f,12,28);return;}NAV.tpDist=clamp(NAV.tpDist*f,lim[0],lim[1]);cam.dist=NAV.tpDist;});
   ['pointerup','pointercancel'].forEach(function(n){gc.addEventListener(n,function(e){if(d0&&P[e.pointerId])try{localStorage.setItem(CH,NAV.tpDist.toFixed(1));}catch(_){}delete P[e.pointerId];d0=Object.keys(P).length===2?dd():0;});});
 })();
 /* <<< CLAUDE [zoom-toque] */
@@ -16103,12 +16107,12 @@ function corteMapa(){
   for(i=0;i<L.length;i++){var e=L[i],d=Math.hypot(e.x-c.x,e.y-c.y,e.z-c.z)-e.r,f=e.v?1:.93,v=d<220*f&&(d<30||e.r>d*.03/f);if(v!==e.v){e.v=v;e.o.userData.cortada=!v;Oclusao.aplica(e.o);/* [oclusao] js/oclusao.js junta os dois motivos */}}
 }
 /* [ritmo-l2 26/12/2026] dono: ritmo do L2 no ataque padrao. Intervalo entre golpes = 500 / vel. de ataque (aCis: 500000 ms), com Haste e arma; conta do inicio de um golpe ao inicio do outro. Mago fica com o tempo da conjuracao */
-function golpeRitmo(){var I=((!wpnCaster()||comArco())&&S.nat)?500/Math.max(50,conjNatS().spd):0,an=S.anim,T=I,dois=!!(I&&an&&an.clipMode&&!an.skill&&curtoBas());
+function golpeRitmo(){var I=((!wpnCaster()||comArco())&&S.nat)?500/Math.max(50,conjNatS().spd):0,an=S.anim,G=I,T=I=I&&S.nat.frec&&comArco()?I*(1+S.nat.frec*.00069):I,/* [arqueiros 29/12/2026] recarga do arco (aCis: + recarga x 345 / vel): o gesto G dura o tiro e o arqueiro anda e usa skill enquanto recarrega */dois=!!(I&&an&&an.clipMode&&!an.skill&&curtoBas());
   /* [golpe-duplo 29/12/2026] dono: "o ataque padrao esta lento, nao esta fluido". Dois golpes no intervalo do L2, cada um com metade do dano (como a espada dupla no aCis: doAttackHitByDual). Mesmo dano por segundo; Atk. Spd., Haste e arma contam igual.
      Muito rapido (gesto menor que .3 s): um gesto so com os dois acertos, para nao virar borrao. */
   if(dois){an.meia=1;an.dmg=Math.max(1,Math.round(an.dmg/2));if(I/2>=.3)T=I/2;}
   var ag=performance.now()/1000;S.proxB=I?(ag-(S.proxB||0)<.09?S.proxB:ag)+T:0;/* batendo sem parar, o atraso de um quadro e descontado no golpe seguinte: o ritmo nao cai em tela lenta */WINDOW=Math.max(1.6,T+.7);
-  if(I&&an&&an.clipMode){var al=T*(dois?.98:.95);if(an.total>al||(dois&&an.total<al)){var f=Math.max(dois?.7:0,an.total/al);an.total/=f;an.hitT/=f;an.sp=(an.sp||1)*f;if(an.act&&an.act.setEffectiveTimeScale)an.act.setEffectiveTimeScale(an.sp);}}/* o gesto preenche o intervalo: nem corta, nem sobra tempo parado */
+  if(I&&an&&an.clipMode){var al=(dois?T:G)*(dois?.98:.95);if(an.total>al||(dois&&an.total<al)){var f=Math.max(dois?.7:0,an.total/al);an.total/=f;an.hitT/=f;an.sp=(an.sp||1)*f;if(an.act&&an.act.setEffectiveTimeScale)an.act.setEffectiveTimeScale(an.sp);}}/* o gesto preenche o intervalo: nem corta, nem sobra tempo parado */
   if(dois&&T===I){var h1=an.total*.3;an.hitList=[{t:h1,dmg:an.dmg},{t:h1+I*.5,dmg:an.dmg}];an.hi=0;}
 }
 function basicoSeq(){var now=performance.now()/1000,d=(now-S.lastT>WINDOW||S.node===root)?0:S.node.depth,q=getBasicCombo();return q[d%q.length];}
@@ -17583,7 +17587,7 @@ function frameBody(nowMs){
 
 
 
-    if(camera.position.y < camGh + 0.75) camera.position.y = camGh + 0.75;
+    if(!NAV.iso && camera.position.y < camGh + 0.75) camera.position.y = camGh + 0.75;
 
 
 
@@ -18931,7 +18935,7 @@ Net.init({
   nome:function(){return localStorage.getItem('isblade.player_name')||'Heroi';},tipo:function(){return localStorage.getItem('isblade.char_type')||'fighter';},
   loadL2:function(url,cb){loadL2Player(url,{blade:0xdfe8ff,emis:0x3a5fb0,glow:0x5aa9ff,guard:0x8b7bff},cb);},
   conjQuebra:conjQuebra,skDe:function(a,i){if(a==='item')return {name:'',l2:{id:i}};var w=DATA.armas&&DATA.armas[a];return w&&(i<0?w.basico:w.skills&&w.skills[i])||null;},clipeMago:function(r,q){return Guardiao.clipeMago(r,q,'1HS')||Guardiao.clipeMago(r,q,'2HS');},/* [conjuracao-l2] */
-  playClip:playClip,anexar:function(r,T){Guardiao.anexarClipes(r,T);},clipDaPose:function(pose,e){var oW=WPN,oV=vrm;try{WPN=e.arma;vrm=e.rig;var c=getClipConfig(pose);return c&&c.c?{c:c.c,sp:c.sp}:null;}catch(_){return null;}finally{WPN=oW;vrm=oV;}},ajusteRemoto:function(r,a,c,t,dt){Guardiao.ajusteRemoto(r,a,c,t,dt);},
+  playClip:playClip,anexar:function(r,T){Guardiao.anexarClipes(r,T);},clipDaPose:function(pose,e,sk){var oW=WPN,oV=vrm;try{WPN=e.arma;vrm=e.rig;var c=getClipConfig(pose,sk);return c&&c.c?{c:c.c,sp:c.sp}:null;}catch(_){return null;}finally{WPN=oW;vrm=oV;}},ajusteRemoto:function(r,a,c,t,dt){Guardiao.ajusteRemoto(r,a,c,t,dt);},
   skills:function(){return SK;},mp:function(m){if(m.v!==undefined){S.mp=m.v;S.mpMax=m.max;}if(m.cp!==undefined){S.cp=m.cp;S.cpMax=m.cpm;}if(m.falta){try{floatText('MP insuficiente','#6fa8ff',16,'p');}catch(_){}}},prog:aplicaProg,mdan:function(m){var mo=null;for(var q=0;q<MOBS.length;q++)if(MOBS[q].nid===m.id){mo=MOBS[q];break;}if(!mo)return;if(m.dot){if(window.VenenoL2){if(m.fx)VenenoL2.noMob(mo,m.fx);try{VenenoL2.numMob(mo,m.d,numY(mo,1.3),camera);}catch(_){}}return;}/* [24/12] dano continuo: numero pequeno a cada batida */try{DanoTela.num(m.d,{x:mo.x,y:numY(mo,2.2),z:mo.z,seg:mo},m.c?'c':'n','m'+m.id,'',camera);}catch(_){}},irDg:function(k){location.href='arena.html?mode=dungeon&go='+k;},fxSkill:skillFxRemoto,cc:ccRecebe,projRemoto:projRemoto,dreno:drenoVolta,projFim:projFim,fxBasico:fxBasicoRemoto,hitFx:hitFxRemoto,floatText:floatText,banner:banner,sysMsg:sysMsg,
   iHit:function(d){S.shake=Math.max(S.shake,.08);},
   meHit:function(d,ratio,b,dot,esq){if(esq){DanoTela.num(0,{x:S.px,y:(S.py||0)+3.2,z:S.pz},'n','p','Evaded',camera);return;}/* [dano-tela] Dodge */

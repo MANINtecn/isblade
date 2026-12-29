@@ -70,6 +70,9 @@ function penalidadeGrau(lv, eqBases){
   return { arma, armadura: Math.min(4, armadura), expertise: ORDEM_GRAU[exp] };
 }
 
+/* [arqueiros 29/12/2026] por tipo de arma (aCis items/*.xml): precisao somada (accCombat) e variacao do dano (random_damage, %; as outras 10) */
+const ACC_ARMA = { BOW: -3, DAGGER: -3, POLE: -3, BLUNT: 4, BIGBLUNT: 4, DUALFIST: 4, FIST: 4 }, RND_ARMA = { BOW: 5, DAGGER: 5, DUALFIST: 5, FIST: 5, BLUNT: 20, BIGBLUNT: 20 };
+
 /* status completos de quem tem nivel, classe e itens (classe -> molde; bots usam o conjunto do grau) */
 function status(classe, lv, eqBases){
   const cjS = conjuntoDe(eqBases || {}), t0 = N.classes[molde(classe)], t = cjS.atr ? Object.assign({}, t0) : t0; if(cjS.atr) for(const k in cjS.atr) t[k] = Math.max(1, t[k] + cjS.atr[k]);      /* set que muda STR, CON, INT... */
@@ -88,7 +91,7 @@ function status(classe, lv, eqBases){
     cpMax: Math.round(noNv(tb.cp || tb.hp) * cT),                                       /* CP = tabela da classe x bonus CON (aCis FuncMaxCpMul) */
     cpReg: Math.max(1, ((t.hpReg || 1.5) + (L > 10 ? (L - 1) / 10 : .5)) * lm * cT),                                     /* CP a cada 3 s (aCis calcCpRegen; parado x1,1, correndo x0,7) */
     mpReg: Math.max(1, (0.9 + 0.3 * ((L - 1) / 10)) * lm * mT),                                                          /* MP a cada 3 s (aCis calcMpRegen; parado x1,1, correndo x0,7) */
-    acc: Math.floor(aE) - (pen.arma ? 20 : 0), eva: Math.floor(aE) - 2 * pen.armadura - (esc ? 8 : 0),                                                                             /* precisao e esquiva = raiz(DEX) x 6 + nivel (aCis FuncAtkAccuracy / FuncAtkEvasion) */
+    acc: Math.floor(aE) + ((v.arma && ACC_ARMA[v.arma.arma]) || 0) - (pen.arma ? 20 : 0), rnd: ((v.arma && RND_ARMA[v.arma.arma]) || 10) / 100, eva: Math.floor(aE) - 2 * pen.armadura - (esc ? 8 : 0),                                                                             /* precisao e esquiva = raiz(DEX) x 6 + nivel (aCis FuncAtkAccuracy / FuncAtkEvasion) */
     castSpd: Math.floor(333 * bonus('wit', t.wit) * pK), runSpd: Math.floor((t.runSpd || 115) * dB * pK), mReuse: 1, pReuse: 1,                /* conjuracao 333 x WIT; velocidade = runSpd da classe x DEX (x penalidade de grau) */
     shR: esc ? esc[0] : 0, shD: esc ? esc[1] + encDef(eS._en | 0) : 0, shA: 120, conjunto: cjS.nome || undefined, _ops: cjS.ops,      /* escudo: chance de bloqueio (x bonus DEX), defesa e angulo */
     pen,                                                                                                                  /* penalidade de grau: { arma, armadura (0-4), expertise } */
@@ -125,11 +128,11 @@ function statusMob(tipo, nivelPadrao){
 const aleat = (p) => 1 - (p || .1) + Math.random() * 2 * (p || .1);                     /* arma: random_damage 5-10% no aCis */
 function fisico(A, V, o){ o = o || {};
   if(o.blow){ if(o.esc === 2) return { dano: 1, crit: false }; if(o.esc) V = Object.assign({}, V, { pDef: V.pDef + (V.shD || 0) });      /* [26/12/2026] golpe de adaga (aCis calcBlowDamage): vale o poder da skill, sem somar o P.Atk; o dano critico (Death Whisper, Critical Power) entra sempre */
-    const db = 70 * ((o.poder || 0) * (o.ss ? o.ssb || 1 : 1) * (A.cAtk || 1) + (A.cAtkAdd || 0) * 6.5) / Math.max(1, V.pDef) * (o.semVar ? 1 : aleat(.1)); return { dano: Math.max(1, Math.round(db)), crit: true }; }
+    const db = 70 * ((o.poder || 0) * (o.ss ? o.ssb || 1 : 1) * (A.cAtk || 1) + (A.cAtkAdd || 0) * 6.5) / Math.max(1, V.pDef) * (o.semVar ? 1 : aleat(A.rnd || .1)); return { dano: Math.max(1, Math.round(db)), crit: true }; }
   const crit = o.crit !== undefined ? o.crit : Math.random() * 100 < (o.critSk !== undefined ? o.critSk * (A.strB || 1) : A.rCrit * (A.dexB || 1));      /* skill fisica: critico da propria skill x bonus STR (aCis baseCritRate); a maioria nao tem */      /* chance em % = rCrit x bonus DEX (aCis: FuncAtkCritical x10, calcCrit: taxa > rnd(1000)) */
   if(o.esc === 2) return { dano: 1, crit: false, bloq: 2 }; if(o.esc) V = Object.assign({}, V, { pDef: V.pDef + (V.shD || 0) });      /* escudo (aCis calcPhysDam): soma a defesa dele; bloqueio perfeito = 1 de dano */
   let atk = A.pAtk * (o.ss ? 2 : 1) + (o.poder || 0) * (o.ss ? o.ssb || 1 : 1), d = 70 * atk / Math.max(1, V.pDef) * (crit ? 2 * (A.cAtk || 1) : 1) + (A.cAtkAdd && crit ? A.cAtkAdd * 70 / Math.max(1, V.pDef) : 0);      /* cAtk: Death Whisper, Focus Attack (dano critico do aCis) */
-  d *= o.semVar ? 1 : aleat(.1); return { dano: Math.max(1, Math.round(d)), crit };
+  d *= o.semVar ? 1 : aleat(A.rnd || .1); return { dano: Math.max(1, Math.round(d)), crit };
 }
 function magico(A, V, poder, o){ o = o || {}; if(o.esc === 2) return { dano: 1, crit: false }; if(o.esc) V = Object.assign({}, V, { mDef: V.mDef + (V.shD || 0) });
   const crit = o.crit !== undefined ? o.crit : Math.random() * 100 < Math.min(20, 5 * (A.mCrit || 1)), m = A.mAtk * (o.ss === 2 ? 4 : o.ss ? 2 : 1);      /* [soulshot 05/12] Blessed Spiritshot: M.Atk x4 (aCis) */      /* critico magico base: 5% (aCis calcMCrit) */
