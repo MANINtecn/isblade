@@ -230,7 +230,7 @@ html body #cfg.l2opt {
 #cfg.l2opt .btn.ok { left: 171px; top: 402px; }
 #cfg.l2opt .btn.padrao { left: 91px; top: 402px; margin: 0 !important; }
 #cfg.l2opt .btn.largo { left: 14px; width: 228px; }
-#cfg.l2opt #cfgKeys.lista { position: absolute; left: 12px; top: 36px; width: 232px; height: 356px; overflow-y: auto; display: block !important; }
+#cfg.l2opt #cfgKeys.lista { position: absolute; left: 12px; top: 86px; width: 232px; height: 306px; overflow-y: auto; display: block !important; }
 #cfg.l2opt #cfgKeys .row { display: flex; align-items: center; height: 22px; gap: 6px; padding: 0 4px; }
 #cfg.l2opt #cfgKeys .row span { flex: 1; font-weight: normal !important; color: #c8c0b0; }
 #cfg.l2opt #cfgKeys button { height: 18px; min-width: 52px; padding: 0 6px; border: 0; border-radius: 0; cursor: pointer; color: #e0d8c8; font: 11px Tahoma, Arial, sans-serif;
@@ -272,3 +272,12 @@ html body #expBox.ok { box-shadow: 0 0 14px rgba(170,30,40,.6) !important; }
 
 /* celular deitado: a janela de Opcoes (480 px) encolhe para caber */
 @media (max-height: 520px) { html body #cfg.l2opt, #l2-sysmenu { zoom: .74; } }
+/* [29/12] no toque: janela mais baixa e maior, com aba e botao do tamanho do dedo */
+html body #cfg.l2opt.toque { height: 270px !important; zoom: 1.25; }
+#cfg.l2opt.toque .pg { height: 222px; background-size: 256px 432px; }
+#cfg.l2opt.toque .btn.ok { top: 194px; }
+#cfg.l2opt.toque #cfgAtualizar { top: 116px !important; }
+#cfg.l2opt.toque .dica { top: 146px !important; }
+#cfg.l2opt.toque .aba::after, #cfg.l2opt.toque .tb .x::after { content: ""; position: absolute; left: 0; right: 0; top: -6px; bottom: -8px; }
+#cfg.l2opt.toque .tb .x::after { left: -14px; right: -6px; }
+#cfg.l2opt.toque select { height: 22px !important; }

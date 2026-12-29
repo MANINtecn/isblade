@@ -24,19 +24,20 @@
   M.init = function(o){ ctx = o; T = o.THREE; };
   M.info = function(l){ (l || []).forEach(function(i){ INFO[i.n] = i; }); };
   function etiqueta(i){
-    var cv = document.createElement('canvas'); cv.width = 256; cv.height = 64; var g = cv.getContext('2d');
-    g.font = 'bold 26px system-ui,sans-serif'; g.textAlign = 'center'; g.lineWidth = 5; g.strokeStyle = 'rgba(0,0,0,.85)'; g.fillStyle = '#ffe6a8'; g.strokeText(i.nome, 128, 28); g.fillText(i.nome, 128, 28);
-    g.font = '18px system-ui,sans-serif'; g.fillStyle = '#9fd0ff'; g.strokeText(i.prof, 128, 54); g.fillText(i.prof, 128, 54);
-    var sp = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(cv), depthTest: false, transparent: true })); sp.scale.set(2.3, .58, 1); sp.position.y = 2.75; sp.renderOrder = 998; return sp;
+    var sp = NomesTela.cria(T, { w: 200, h: 34, longe: 38, pinta: function(g){      /* [nomes-nitidos 29/12] */
+      g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 3; g.strokeStyle = 'rgba(0,0,0,.85)';
+      g.font = 'bold 13px system-ui,sans-serif'; g.fillStyle = '#ffe6a8'; g.strokeText(i.nome, 100, 14); g.fillText(i.nome, 100, 14);
+      g.font = '11px system-ui,sans-serif'; g.fillStyle = '#9fd0ff'; g.strokeText(i.prof, 100, 29); g.fillText(i.prof, 100, 29); } });
+    sp.larg = 110; sp.position.y = 2.5; return sp;
   }
   function balao(e, txt){
-    if(e.bal){ e.grp.remove(e.bal); e.bal.material.map.dispose(); e.bal.material.dispose(); e.bal = null; }
+    if(e.bal){ e.grp.remove(e.bal); e.bal.apaga(); e.bal = null; }
     var pal = String(txt).split(' '), linhas = [], l = ''; pal.forEach(function(p){ if((l + ' ' + p).trim().length > 30){ linhas.push(l.trim()); l = p; } else l += ' ' + p; }); if(l.trim()) linhas.push(l.trim()); linhas = linhas.slice(0, 4);
-    var cv = document.createElement('canvas'); cv.width = 512; cv.height = 40 + linhas.length * 40; var g = cv.getContext('2d');
+    var AL = 40 + linhas.length * 40, sp = NomesTela.cria(T, { w: 512, h: AL, mundo: 3.6, min: 220, max: 300, longe: 45, prio: 4, pinta: function(g){
     g.fillStyle = 'rgba(8,12,24,.86)'; g.strokeStyle = '#ffd166'; g.lineWidth = 3;                                 /* balao retangular com cantos cortados (sem redondo) */
-    var w = cv.width, h = cv.height - 12, c = 12; g.beginPath(); g.moveTo(c, 0); g.lineTo(w - c, 0); g.lineTo(w, c); g.lineTo(w, h - c); g.lineTo(w - c, h); g.lineTo(w / 2 + 14, h); g.lineTo(w / 2, h + 12); g.lineTo(w / 2 - 14, h); g.lineTo(c, h); g.lineTo(0, h - c); g.lineTo(0, c); g.closePath(); g.fill(); g.stroke();
+    var w = 512, h = AL - 12, c = 12; g.beginPath(); g.moveTo(c, 0); g.lineTo(w - c, 0); g.lineTo(w, c); g.lineTo(w, h - c); g.lineTo(w - c, h); g.lineTo(w / 2 + 14, h); g.lineTo(w / 2, h + 12); g.lineTo(w / 2 - 14, h); g.lineTo(c, h); g.lineTo(0, h - c); g.lineTo(0, c); g.closePath(); g.fill(); g.stroke();
     g.font = '24px system-ui,sans-serif'; g.fillStyle = '#ffffff'; g.textAlign = 'center'; linhas.forEach(function(s, i){ g.fillText(s, w / 2, 34 + i * 40); });
-    var sp = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(cv), depthTest: false, transparent: true })); var k = 3.6 / w * cv.width; sp.scale.set(k, k * cv.height / cv.width, 1); sp.position.y = 3.35 + sp.scale.y / 2; sp.renderOrder = 999;
+    } }); sp.position.y = 3.2;
     e.grp.add(sp); e.bal = sp; e.balT = 6 + linhas.length * 1.2;
   }
   function cria(n){
@@ -65,7 +66,7 @@
       e.x += (e.tx - e.x) * k; e.z += (e.tz - e.z) * k; e.f = angLerp(e.f, e.tf, Math.min(1, dt * 8));
       e.grp.position.set(e.x, ctx.chao ? ctx.chao(e.x, e.z) : 0, e.z); e.grp.rotation.y = e.f;
       if(e.mix){ toca(e, e.a === 'run' ? 'run' : (e.a === 'walk' ? 'walk' : 'idle')); e.mix.update(dt); }
-      if(e.bal){ e.balT -= dt; if(e.balT <= 0){ e.grp.remove(e.bal); e.bal.material.map.dispose(); e.bal.material.dispose(); e.bal = null; } }
+      if(e.bal){ e.balT -= dt; if(e.balT <= 0){ e.grp.remove(e.bal); e.bal.apaga(); e.bal = null; } }
       var d = Math.hypot(e.x - S.px, e.z - S.pz); if(d < bd){ bd = d; melhor = e; } }
     perto = (melhor && !(window.L2Npcs && L2Npcs.perto && L2Npcs.perto()) && !conv) ? melhor : null;
     if(perto){ var pr = document.getElementById('portal-prompt'); if(pr){ pr.innerHTML = 'Pressione <b>[E]</b> para falar com <b>' + esc(perto.i.nome) + '</b> <small style="opacity:.7">(' + esc(perto.i.prof) + ')</small>'; pr.style.display = 'block'; } }

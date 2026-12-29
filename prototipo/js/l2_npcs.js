@@ -894,9 +894,9 @@
 
   function createNameplateSprite(subText, nameText, subColor, nameColor){
     var canvas = document.createElement('canvas');
-    canvas.width = 384;
-    canvas.height = 96;
-    var ctx = canvas.getContext('2d');
+    canvas.width = 768;      /* [nitidez 29/12] o dobro, com mipmap: perto nao borra, longe nao serrilha */
+    canvas.height = 192;
+    var ctx = canvas.getContext('2d'); ctx.scale(2, 2);
 
     // Fundo translúcido nobre
     ctx.fillStyle = 'rgba(5, 10, 22, 0.75)';
@@ -918,7 +918,6 @@
     ctx.fillText(nameText, 192, 74);
 
     var tex = new THREE.CanvasTexture(canvas);
-    tex.minFilter = THREE.LinearFilter;
     var mat = new THREE.SpriteMaterial({ map: tex, transparent: true });
     var sprite = new THREE.Sprite(mat);
     sprite.scale.set(2.0, 0.5, 1);

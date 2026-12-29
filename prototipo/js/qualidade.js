@@ -6,9 +6,9 @@
   var touch = false;
   try { touch = window.matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window && navigator.maxTouchPoints > 1 && !window.matchMedia('(any-pointer: fine)').matches); } catch(e){}
   var NIVEIS = {
-    baixa: { ratio: 1,    aa: false, bloom: false, cull: true,  fps: 30, mobs: .6, anim: 28, nevoa: [38, 95] },        /* aparelho basico (ex.: Redmi C13): 30 quadros/s travados, 60% dos monstros, anima so ate 28 m */
-    media: { ratio: 1.5,  aa: false, bloom: false, cull: true,  fps: 45, mobs: .85, anim: 36, nevoa: [48, 120] },
-    alta:  { ratio: 2,    aa: true,  bloom: true,  cull: false, fps: 0,  mobs: 1,  anim: 44, nevoa: [60, 150] }   /* nevoa = [inicio, fim] em metros (arena/DG); antes era 22-62 e escondia mobs */
+    baixa: { ratio: 1,    aa: false, bloom: false, cull: true,  fps: 30, mobs: .6, anim: 28, nevoa: [38, 95], aniso: 1 },        /* aparelho basico (ex.: Redmi C13): 30 quadros/s travados, 60% dos monstros, anima so ate 28 m */
+    media: { ratio: 2,    aa: true, bloom: false, cull: true,  fps: 45, mobs: .85, anim: 36, nevoa: [48, 120], aniso: 4 },      /* [nitidez 29/12/2026] (dono) 1,5 sem suavizar borrava em tela de 2,5 a 3,5; a resolucao dinamica desce se o aparelho nao aguentar */
+    alta:  { ratio: 2,    aa: true,  bloom: true,  cull: false, fps: 0,  mobs: 1,  anim: 44, nevoa: [60, 150], aniso: 4 }   /* nevoa = [inicio, fim] em metros (arena/DG); antes era 22-62 e escondia mobs */
   };
   var nome = null;
   try { var m = /[?&]q=(baixa|media|alta)/.exec(location.search); if(m){ nome = m[1]; localStorage.setItem('isblade.qualidade', nome); } } catch(e){}
@@ -23,7 +23,7 @@
   var base = NIVEIS[nome];
   /* ratio acima do dpr da tela nao muda nada (a pagina usa min(dpr, ratio)): limita ao dpr real, senao a "resolucao dinamica" gira em falso e dispara resize inutil */
   try { var dpr = window.devicePixelRatio || 1; if (base.ratio > dpr) base = Object.assign({}, base, { ratio: Math.max(1, dpr) }); } catch(e){}
-  var Q = window.QUAL = { nivel: nome, touch: touch, ratio: base.ratio, max: base.ratio, aa: base.aa, bloom: base.bloom, cull: base.cull, fps: 0, fpsMax: base.fps, mobMult: base.mobs, animRaio: base.anim, nevoa: base.nevoa,
+  var Q = window.QUAL = { nivel: nome, touch: touch, ratio: base.ratio, max: base.ratio, aa: base.aa, bloom: base.bloom, cull: base.cull, fps: 0, fpsMax: base.fps, mobMult: base.mobs, animRaio: base.anim, nevoa: base.nevoa, aniso: base.aniso,
     
     /* [volta 26/12/2026] (dono) trocar a qualidade nao pode "deslogar": em Dion a pagina guarda a cena (window.__antesRecarregar), recarrega por tras dela e devolve o jogador ao mesmo ponto.
        Na arena, na dungeon e no Baium recarregar encerraria a luta: la o que da muda na hora (nitidez, brilho, quadros/s) e o resto entra na proxima carga. */
@@ -33,10 +33,13 @@
       try { window.dispatchEvent(new CustomEvent('isblade:qualidade', { detail: n })); window.dispatchEvent(new Event('resize')); } catch(e){} } };
 
   /* resolucao dinamica: mede o intervalo medio dos quadros a cada 2 s */
-  var ult = 0, soma = 0, n = 0, boa = 0, ruim = 0;
+  var ult = 0, soma = 0, n = 0, boa = 0, ruim = 0, teto = 9, tetoT = 0, subiu = -1e9, livre = 0;
   function medir(t){
     requestAnimationFrame(medir);
     if(document.hidden){ ult = 0; return; }
+    /* [nitidez 29/12] a carga engasga por natureza e nao diz nada do aparelho: so mede 5 s depois de o mundo ficar pronto (ou aos 25 s de pagina) */
+    if(!livre){ if(window.__DION_PRONTO || t > 20000) livre = t + 5000; return; }
+    if(t < livre) return;
     if(ult){ var d = t - ult; if(d < 500){ soma += d; n++; } }
     ult = t;
     if(n >= 60){
@@ -44,10 +47,11 @@
       if(touch && !manual && nome === 'media'){ lentas = ms > 42 ? lentas + 1 : Math.max(0, lentas - 1); if(lentas === 8) try { localStorage.setItem('isblade.qualidadeAuto', 'baixa'); } catch(e){} }
       var mudou = false;
       /* piso 0.75 (antes 0.55 deixava a imagem borrada sem ganho: o log mostrou 20-25 fps mesmo a 0.55, ou seja, gargalo e CPU, nao pixel); exige 2 janelas ruins seguidas */
-      if(ms > 40 && Q.ratio > 0.75){ if(++ruim >= 2){ Q.ratio = Math.max(0.75, Math.round(Q.ratio * 0.8 * 100) / 100); ruim = 0; mudou = true; } boa = 0; }
+      if(ms > 40 && Q.ratio > 0.75){ if(++ruim >= 2){ if(t - subiu < 20000){ teto = Q.ratio * 0.9; tetoT = t + 90000; } Q.ratio = Math.max(0.75, Math.round(Q.ratio * 0.8 * 100) / 100); ruim = 0; mudou = true; } boa = 0; }
       else if(ms <= 40) ruim = 0;
       if(mudou){}
-      else if(ms < 20){ if(++boa >= 3 && Q.ratio < Q.max){ Q.ratio = Math.min(Q.max, Math.round(Q.ratio * 1.15 * 100) / 100); boa = 0; mudou = true; } }
+      /* [nitidez 29/12] so subia com menos de 20 ms: uma engasgada na entrada deixava a imagem borrada o resto do jogo. Subiu e engasgou = fica 90 s abaixo daquele ponto (sem vai e volta) */
+      else if(ms < 28){ var mx = t < tetoT ? Math.min(Q.max, teto) : Q.max, novo = Math.min(mx, Math.round(Q.ratio * 1.15 * 100) / 100); if(++boa >= 3 && novo > Q.ratio + .01){ Q.ratio = novo; boa = 0; subiu = t; mudou = true; } }
       else boa = 0;
       if(mudou) try { window.dispatchEvent(new Event('resize')); } catch(e){}      /* a pagina refaz o tamanho da tela com o novo ratio */
     }

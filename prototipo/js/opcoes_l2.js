@@ -88,8 +88,11 @@
     if(vv){ vv.removeAttribute('style'); vv.className = 'vv'; vv.style.top = '14px'; pgs[1].appendChild(vv); }
     caixa(pgs[1], 44, guarda.querySelector('#cfgMute'), 'Sem som');
     /* Jogo (option3_back): teclas dos 12 slots da barra */
-    var tk = guarda.querySelector('#cfgKeys');
-    pgs[2].appendChild(Object.assign(el('div', 'rot tit', 'Teclas da barra de atalhos'), { style: 'top:14px' }));
+    var tk = guarda.querySelector('#cfgKeys'), TOQUE = !!(window.QUAL && QUAL.touch);
+    linha(pgs[2], 14, 'Câmera', guarda.querySelector('#cfgCam'));      /* [29/12] tinha ficado so na janela antiga */
+    caixa(pgs[2], 40, guarda.querySelector('#cfgTelegrafo'), 'Mostrar alcance das skills no chão', 14);
+    if(TOQUE){ cfg.classList.add('toque'); cfg.appendChild(guarda); return; }      /* celular nao tem teclado: sem a lista de teclas */
+    pgs[2].appendChild(Object.assign(el('div', 'rot tit', 'Teclas da barra de atalhos'), { style: 'top:66px' }));
     if(tk){ tk.classList.add('lista'); pgs[2].appendChild(tk); }
     var rs = guarda.querySelector('#cfgKeysReset');
     if(rs){ rs.removeAttribute('style'); rs.className = 'btn padrao'; rs.textContent = 'Padrão'; pgs[2].appendChild(rs); }

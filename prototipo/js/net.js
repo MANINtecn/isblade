@@ -160,9 +160,9 @@ export const Net = (function(){
 
   function desenhaTag(e){
     if(!e.tag) return;
-    var c = e.tag.cv, g = c.getContext('2d');
-    g.clearRect(0, 0, 512, 144);
-
+    e.tag.sp.refaz(); e.hpDes = e.hp; atualizaTeamRing(e);
+  }
+  function pintaTag(e, g){
     var tm = e.team || '';
     if(!tm && e.nome){
       if(e.nome.indexOf('Azul_') === 0) tm = 'A';
@@ -281,9 +281,6 @@ export const Net = (function(){
     g.fillStyle = '#ffffff';
     g.fillText(hpTxt, 256, yBar + 13);
 
-    e.tag.tex.needsUpdate = true;
-    e.hpDes = e.hp;
-    atualizaTeamRing(e);
   }
   /* coroa dourada em cima do lider do grupo (sprite desenhado em canvas) */
   var coroaTex = null, coroaEu = null;
@@ -320,9 +317,9 @@ export const Net = (function(){
   N.hostil = function(e){ return !!e && !(e.team && N.eu && N.eu.team === e.team) && !noGrupo(e.id); };      /* [vis-remota] so inimigo ganha marca de aviso no chao */
   function noGrupo(id){ return !!(N.grupo && N.grupo.m && N.grupo.m.some(function(m){ return m.id === id; })); }
   function criaTag(e){
-    var cv = document.createElement('canvas'); cv.width = 512; cv.height = 144;
-    var tex = new THREE.CanvasTexture(cv), sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false }));
-    sp.scale.set(3.8, 1.15, 1); sp.position.y = 3.35; sp.renderOrder = 999; e.grp.add(sp); e.tag = { cv: cv, tex: tex, sp: sp }; desenhaTag(e);
+    /* [nomes-nitidos 29/12] desenhado na resolucao da tela (js/nomes_tela.js); antes era placa 3D */
+    var toque = !!(window.QUAL && QUAL.touch), sp = window.NomesTela.cria(THREE, { w: 512, h: 144, mundo: 3.8, min: 200, max: toque ? 230 : 330, longe: 70, prio: 1, pinta: function(g){ pintaTag(e, g); } });
+    sp.larg = 340; sp.position.y = 2.78; e.grp.add(sp); e.tag = { sp: sp }; desenhaTag(e);
   }
 
   /* ---------- jogadores remotos ---------- */
@@ -346,7 +343,7 @@ export const Net = (function(){
   function removeRemoto(id){
     var e = remotos.get(id); if(!e) return; ctx.scene.remove(e.grp); if(window.Brilho) Brilho.tira('r' + id);
     if(e.teamRing){ e.grp.remove(e.teamRing); if(e.teamRing.geometry) e.teamRing.geometry.dispose(); if(e.teamRing.material) e.teamRing.material.dispose(); e.teamRing = null; }
-    e.grp.traverse(function(o){ if(o.material && o.material.map && o === (e.tag && e.tag.sp)) { o.material.map.dispose(); o.material.dispose(); } });
+    if(e.tag) e.tag.sp.apaga();
     /* [l2-cache] geometrias e texturas do modelo sao COMPARTILHADAS (js/l2_cache.js): so os materiais copiados deste jogador sao descartados */
     e.grp.traverse(function(o){ if(o.isMesh && o.material && o !== (e.tag && e.tag.sp)){ (Array.isArray(o.material) ? o.material : [o.material]).forEach(function(m){ try{ m.dispose(); }catch(_){} }); } });
     if(e.cj) ConjuraL2.fimRemoto(e.cj);

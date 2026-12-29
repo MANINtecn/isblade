@@ -459,7 +459,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
   <!-- <<< CLAUDE [pwa] -->
 <script src="js/conta.js?v=5"></script><script>Conta.fluxo();</script>
 <script src="js/mobile.js?v=55"></script>
-<script src="js/qualidade.js?v=5"></script>
+<script src="js/qualidade.js?v=6"></script><script src="js/nomes_tela.js?v=1"></script>
 <script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=8"></script><script src="js/dano_tela.js?v=13"></script><script src="js/ss_l2.js?v=3"></script>
 <script src="js/mago_fx.js?v=4"></script>
 <script src="js/mago_fx2.js?v=1"></script>
@@ -719,7 +719,7 @@ import * as THREE from './lib/vendor.js';
 window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [assets-web] troca a origem pela entrega (meshopt + WebP/KTX2); regras em REGRAS_ASSETS_WEB.md */
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 import { Guardiao } from './js/guardiao.js?v=54';
-import { Net } from './js/net.js?v=101';
+import { Net } from './js/net.js?v=102';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -741,6 +741,7 @@ var TORRE_MODE=/[?&]mapa=torre/.test(location.search);var MAPA_ABERTO=(location.
 import { MuHud } from './js/mu_hud.js?v=70';
 
 window.THREE = THREE;
+THREE.Texture.DEFAULT_ANISOTROPY = QUAL.aniso || 1;/* [nitidez 29/12] chao, telhado e parede vistos de lado sem borrar */
 
 window.addEventListener('error',function(e){console.log('JSERR '+e.message+' @'+e.lineno+':'+e.colno);});
 
@@ -4769,7 +4770,7 @@ if(/[?&]view=fp/.test(location.search))NAV.view='fp';
 try{NAV.segue=localStorage.getItem('isblade.cam_segue')==='1';}catch(_){}
 function soToque(){return MOUSE.touch&&(!NAV.segue||NAV.iso);}
 /* [camera-teste 29/12/2026] dono: "colocaria uma camera isometrica" so para testar; a de sempre continua a padrao. combate = a mesma, mais alta e mais longe (gira normal). iso = de cima, travada, cursor livre e o golpe vai para o cursor (no celular, mira automatica). CONFIGURACOES > Camera */
-NAV.iso=false;NAV.alto=false;NAV.isoDist=17;
+NAV.iso=false;NAV.alto=false;NAV.isoDist=QUAL.touch?11:17;/* celular: tela baixa, camera mais perto */
 (function(){var g=document.getElementById('game')||null;var p=Element.prototype.requestPointerLock;if(p)Element.prototype.requestPointerLock=function(){if(NAV.iso)return Promise.resolve();return p.apply(this,arguments);};})();
 window.__camTipo=function(v,ini){
   if(v!==undefined){v=/^(combate|iso)$/.test(v)?v:'padrao';var era=NAV.iso?'iso':NAV.alto?'combate':'padrao';if(!ini)try{localStorage.setItem('isblade.cam_tipo',v);}catch(_){}
@@ -8396,7 +8397,7 @@ gc.addEventListener('wheel',function(e){e.preventDefault();if(NAV.iso){cam.dist=
     for(var k in P)if(P[k][2]&&ag-P[k][3]>350)delete P[k];/* esse dedo esta andando */
     if(esq&&(Math.hypot(e.clientX-84,e.clientY-(innerHeight-76))<80||Object.keys(P).some(function(k){return ag-P[k][3]>350;})))return;
     P[e.pointerId]=[e.clientX,e.clientY,esq,ag];if(Object.keys(P).length===2){d0=dd();clickDrag=null;joy=null;}});
-  gc.addEventListener('pointermove',function(e){if(!P[e.pointerId])return;P[e.pointerId][0]=e.clientX;P[e.pointerId][1]=e.clientY;if(Object.keys(P).length<2||!d0)return;var d=dd();if(d<10)return;var f=d0/d;d0=d;NAV.tpDist=clamp(NAV.tpDist*f,lim[0],lim[1]);cam.dist=NAV.tpDist;});
+  gc.addEventListener('pointermove',function(e){if(!P[e.pointerId])return;P[e.pointerId][0]=e.clientX;P[e.pointerId][1]=e.clientY;if(Object.keys(P).length<2||!d0)return;var d=dd();if(d<10)return;var f=d0/d;d0=d;if(NAV.iso){cam.dist=NAV.isoDist=clamp(NAV.isoDist*f,8,20);return;}NAV.tpDist=clamp(NAV.tpDist*f,lim[0],lim[1]);cam.dist=NAV.tpDist;});
   ['pointerup','pointercancel'].forEach(function(n){gc.addEventListener(n,function(e){if(d0&&P[e.pointerId])try{localStorage.setItem(CH,NAV.tpDist.toFixed(1));}catch(_){}delete P[e.pointerId];d0=Object.keys(P).length===2?dd():0;});});
 })();
 /* <<< CLAUDE [zoom-toque] */
@@ -9214,7 +9215,7 @@ function frameBody(nowMs){
     camera.position.set(focus.x+Math.sin(cam.yaw)*cp*dd+(Math.random()-.5)*S.shake,focus.y+Math.sin(cam.pitch)*dd+(Math.random()-.5)*S.shake*.6,focus.z+Math.cos(cam.yaw)*cp*dd);
 
     camera.lookAt(focus.x,focus.y+.6,focus.z);
-    if(NAV.iso){var nI=Math.max(.3,camera.position.distanceTo(focus)-3.2);if(!NAV.nearB)NAV.nearB=camera.near;if(Math.abs(camera.near-nI)>.05){camera.near=nI;camera.updateProjectionMatrix();}}/* [camera-teste] isometrica: parede, telhado ou arvore entre a camera e o personagem nao tampa a visao (nem e desenhada) */
+    if(NAV.iso){var _hf=camera.fov*Math.PI/360,_hi=camera.position.y-focus.y+.9,nI=Math.max(.3,Math.min(camera.position.distanceTo(focus)-3.2,_hi*Math.cos(_hf)/Math.sin(cam.pitch+_hf)-1.6));/* nunca corta o chao da beirada de baixo da tela */if(!NAV.nearB)NAV.nearB=camera.near;if(Math.abs(camera.near-nI)>.05){camera.near=nI;camera.updateProjectionMatrix();}}/* [camera-teste] isometrica: parede, telhado ou arvore entre a camera e o personagem nao tampa a visao (nem e desenhada) */
 
   }
 
@@ -9271,7 +9272,7 @@ function frameBody(nowMs){
   /* >>> CLAUDE [guardiao] 2026-10-27 — estado de combate e efeitos de estado do Guardiao */ Guardiao.tick(dt);Net.tick(dt); /* <<< CLAUDE [guardiao] */
 
 
-  if(window.BordaAlvo)BordaAlvo.desenha(camera,dt);renderFrame();
+  if(window.BordaAlvo)BordaAlvo.desenha(camera,dt);renderFrame();if(window.NomesTela)NomesTela.tick(camera);
 
 
 
