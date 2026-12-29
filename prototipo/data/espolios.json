@@ -1,0 +1,26 @@
+{
+  "_nota": "ESPOLIOS (29/12/2026, dono): o mob deixa pouca adena e materiais nativos do L2 para vender no comerciante (paga a metade do preco de tabela). Cada linha de `faixas` vale do nivel `nv` ate a proxima; cada categoria [chance %, [[item, min, max], ...]] sorteia no maximo 1 item, como no aCis. RateDropItems multiplica as chances. `chefes` = drop do chefe por nivel (`min`: miniChefe da DG usa a mesma lista com menos chance); `nativos` = o que o chefe deixa no aCis (sem equipamento, que so se compra no NPC). Metas: nivel 20 ~600 Adena em espolios por mob; conferir com node servidor/teste_espolios.js.",
+  "protecao": 15, "protecaoChefe": 300, "some": 600, "alcance": 5, "grupo": 45,
+  "faixas": [
+    { "nv": 1,  "cats": [[55, [["mat_1864",1,1],["mat_1867",1,1],["mat_1872",1,1],["mat_1868",1,1]]], [14, [["mat_1866",1,1],["mat_1873",1,1],["mat_1878",1,1]]], [4, [["mat_1882",1,1],["mat_1876",1,1]]], [1.5, [["mat_1874",1,1],["mat_1875",1,1]]]] },
+    { "nv": 8,  "cats": [[55, [["mat_1872",1,1],["mat_1869",1,1],["mat_1870",1,1],["mat_1867",1,1]]], [14, [["mat_1882",1,1],["mat_1895",1,1],["mat_1876",1,1]]], [4, [["mat_1877",1,1],["mat_5220",1,1]]], [1.5, [["mat_4043",1,2],["mat_4044",1,2],["mat_4039",1,2]]]] },
+    { "nv": 16, "cats": [[55, [["mat_1872",1,1],["mat_1869",1,1],["mat_1871",1,1],["mat_1866",1,1]]], [14, [["mat_1880",1,1],["mat_5549",1,1]]], [4, [["mat_4042",1,1],["mat_1894",2,2]]], [1.5, [["mat_4041",1,1]]]] },
+    { "nv": 26, "cats": [[55, [["mat_1866",1,1],["mat_1869",1,2],["mat_1865",1,2],["mat_1870",1,2]]], [14, [["mat_1880",1,2],["mat_5549",1,2],["mat_1885",1,2]]], [4, [["mat_4042",1,1],["mat_4043",2,2],["mat_4044",2,2]]], [2.2, [["mat_4041",1,1]]]] },
+    { "nv": 40, "cats": [[55, [["mat_1866",2,4],["mat_1884",2,4],["mat_1873",1,3]]], [14, [["mat_1874",1,3],["mat_1875",1,3],["mat_1889",1,3]]], [4, [["mat_4042",2,2],["mat_5550",1,2]]], [2.6, [["mat_4041",1,2]]]] },
+    { "nv": 52, "cats": [[55, [["mat_1882",1,3],["mat_1876",1,3],["mat_1879",1,3]]], [14, [["mat_1877",2,4],["mat_1894",2,4]]], [4, [["mat_4042",4,5],["mat_5550",3,4]]], [2.8, [["mat_4041",3,4]]]] },
+    { "nv": 61, "cats": [[55, [["mat_1881",2,4],["mat_1880",2,3],["mat_5549",2,3]]], [14, [["mat_1888",3,5],["mat_1887",3,4]]], [4, [["mat_4042",6,8],["mat_5550",5,7]]], [3, [["mat_4041",4,6]]]] },
+    { "nv": 76, "cats": [[55, [["mat_1874",3,5],["mat_1875",3,5],["mat_1889",3,5]]], [14, [["mat_4040",4,8],["mat_4042",4,6]]], [4, [["mat_5550",12,18],["mat_4042",15,20]]], [3, [["mat_4041",12,18]]]] }
+  ],
+  "chefes": [
+    { "nv": 1,  "cats": [[100, [["mat_1877",1,1],["mat_5220",1,1]]], [35, [["mat_4043",1,1],["mat_4044",1,1]]]] },
+    { "nv": 16, "cats": [[100, [["mat_4043",1,1],["mat_4044",1,1],["mat_4039",1,1]]], [15, [["mat_4041",1,1]]]] },
+    { "nv": 30, "cats": [[100, [["mat_4042",4,8],["mat_5550",3,6]]], [60, [["mat_4041",1,3]]]] },
+    { "nv": 61, "cats": [[100, [["mat_4042",5,8],["mat_5550",4,7]]], [60, [["mat_4041",3,5]]]] },
+    { "nv": 76, "cats": [[100, [["mat_4042",12,20],["mat_5550",10,16]]], [60, [["mat_4041",6,12]]]] }
+  ],
+  "miniChefe": 0.35,
+  "nativos": {
+    "l2_zombie_lord_farakelsus": [[59.5838, [["enc_955",1,1,64.2857],["enc_6575",1,1,3.5714],["enc_6576",1,1,32.1429]]]],
+    "l2_lizardmen_leader_hellion": [[53.9503, [["enc_951",1,3,100]]]]
+  }
+}

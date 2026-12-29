@@ -409,7 +409,7 @@ export const Net = (function(){
     if(m.t === 'w'){
       N.adm = !!m.adm;      /* [trava-admin] o servidor diz se esta conta e' super admin (F10/F8/B so abrem para ela; o servidor tambem recusa os comandos) */
       N.on = true; N.tentando = false; if(perdido){ perdido = false; tentativas = 0; avisoNet(false); } N.id = m.id; if(m.sid) N.sid = m.sid; if(m.prog && ctx.prog) ctx.prog(m.prog, true); N.grupo = m.grp || null; N.eu = m.eu; N.canal = m.canal; N.mapa = m.mapa; N.duelo = null; jaAvisou = false;
-      m.jog.forEach(addRemoto); ctx.onEntrou(m); atualizaHud(); ctx.sysMsg((m.mapa === 'pvp' ? 'Arena PvP' : 'Cidade') + ' - canal ' + m.canal + (m.eu.team ? ' - Time ' + (m.eu.team === 'A' ? 'Azul' : 'Vermelho') : ''));
+      if(ctx.chaoLimpa) ctx.chaoLimpa(); m.jog.forEach(addRemoto); ctx.onEntrou(m); atualizaHud(); ctx.sysMsg((m.mapa === 'pvp' ? 'Arena PvP' : 'Cidade') + ' - canal ' + m.canal + (m.eu.team ? ' - Time ' + (m.eu.team === 'A' ? 'Azul' : 'Vermelho') : ''));
     } else if(m.t === 's'){
       var vistos = {}; m.p.forEach(function(p){
         e = remotos.get(p[0]); if(!e) return; vistos[p[0]] = 1; e.dentro = true; e.tx = p[1]; e.tz = p[2]; e.tf = p[3]; e.a = p[4]; e.hp = p[5]; e.g = p[6]; var morreu = !!p[7]; e.ts = p[8] || 1; e.ty = p[9]; if((p[10] | 0) !== (e.pk | 0)){ e.pk = p[10] | 0; if(e.tag) desenhaTag(e); }
@@ -489,6 +489,7 @@ export const Net = (function(){
     } else if(m.t === 'inv'){ if(ctx.inv) ctx.inv(m);
     } else if(m.t === 'gkok'){ if(window.__gkOk) window.__gkOk(m.dest); }
     else if(m.t === 'drop'){ if(ctx.drop) ctx.drop(m); }
+    else if(m.t === 'chao' || m.t === 'chaosai' || m.t === 'chaonao'){ if(ctx.chaoSrv) ctx.chaoSrv(m); }      /* [chao 29/12/2026] itens no chao */
     else if(m.t === 'sahp' || m.t === 'saok' || m.t === 'cristal' || m.t === 'scuso'){ if(ctx.sa) ctx.sa(m); }      /* [sa 26/12/2026] SA da arma e Soul Crystal */
     else if(m.t === 'prime'){ if(window.PrimeUI) PrimeUI.msg(m); }      /* [prime] */
     else if(m.t === 'primebau'){ if(window.PrimeUI) PrimeUI.bau(m, ctx); }
@@ -679,6 +680,7 @@ export const Net = (function(){
     btnEl = document.createElement('button'); btnEl.id = 'netBtn'; btnEl.type = 'button'; btnEl.textContent = '☰ MENU (P)'; btnEl.onclick = function(){ alterna(); }; btnEl.style.display = 'none'; document.body.appendChild(btnEl);      /* [acoes 05/12] menu P saiu: as acoes nativas ficam na aba Actions (C) e o cla na aba Clan */
     menuEl = document.createElement('div'); menuEl.id = 'netMenu'; document.body.appendChild(menuEl);
     partyEl = document.createElement('div'); partyEl.id = 'netParty'; document.body.appendChild(partyEl);
+    partyEl.addEventListener('pointerdown', function(e){ if(e.target.closest && e.target.closest('[data-loot]') && N.grupo && N.grupo.lider === N.sid){ e.preventDefault(); e.stopPropagation(); send({ t: 'ploot', r: ((N.grupo.loot | 0) + 1) % 3 }); } });
     alvoEl = document.createElement('div'); alvoEl.id = 'netAlvo'; document.body.appendChild(alvoEl);
     pedEl = document.createElement('div'); pedEl.id = 'netPed'; document.body.appendChild(pedEl);
     pedEl.addEventListener('click', function(e){ var el = e.target.closest ? e.target.closest('[data-a]') : null; if(!el) return; var v = el.getAttribute('data-v'); if(el.getAttribute('data-a') === 'sim') aceitar(v); else recusar(v); desenhaPed(); });
@@ -848,6 +850,7 @@ export const Net = (function(){
   function renderParty(){
     if(!partyEl) return; var g = N.grupo; if(!N.on || !g || g.m.length < 2){ partyEl.innerHTML = ''; document.body.style.setProperty('--party-h', '0px'); return; } var S = ctx.getS(), h = '';
     g.m.forEach(function(m){ var r = m.id === N.id ? S.php / Math.max(1, S.pmax) : (m.pmax ? m.hp / m.pmax : 0); h += '<div class="m' + (m.on ? '' : ' off') + '"><span>' + (m.sid === g.lider ? '★ ' : '') + esc(m.nome) + '</span><span class="bar"><b style="width:' + Math.round(Math.max(0, Math.min(1, r)) * 100) + '%"></b></span></div>'; });
+    h += '<div class="m" style="pointer-events:' + (g.lider === N.sid ? 'auto;cursor:pointer' : 'none') + '" data-loot="1"' + (g.lider === N.sid ? ' title="Trocar a divisão dos itens"' : '') + '><span>Itens: ' + ['quem pega fica', 'sorteio', 'por vez'][g.loot | 0] + (g.lider === N.sid ? ' ⟳' : '') + '</span></div>';      /* [chao] regra do lider, como no L2 */
     partyEl.innerHTML = h; document.body.style.setProperty('--party-h', (partyEl.offsetHeight + 4) + 'px'); remotos.forEach(function(e){ e.hpDes = -1; });
   }
 
@@ -1020,7 +1023,9 @@ export const Net = (function(){
   N.minhaRaca = function(){ try { return ctx && ctx.tipo ? String(ctx.tipo() || '') : ''; } catch(e){ return ''; } };
   /* [acoes 05/12/2026] acoes nativas do L2 (aba Actions da janela de status): age no jogador selecionado (clique nele ou Tab), como no L2.
      Devolve false para o que ainda nao existe no jogo (a janela avisa "em breve"). */
+  N.enviar = function(o){ send(o); };
   N.acao = function(cmd){
+    if(cmd === 'Pickup'){ if(!window.ChaoItens || !ChaoItens.perto(20)) ctx.sysMsg('Nenhum item no chão por perto.'); return true; }      /* [chao] acao nativa Pick Up */
     var al = alvo(), g = N.grupo, souLider = !!(g && g.lider === N.sid), sem = function(m){ ctx.sysMsg(m); return true; };
     if(cmd === 'targetnext'){ if(!N.on) return sem('Sem conexão com o servidor.'); selecionaMaisPerto(); if(!N.alvo) ctx.sysMsg('Ninguém por perto.'); return true; }
     if(cmd === 'partyinvite'){ if(!N.on) return sem('Sem conexão com o servidor.'); if(!al) return sem('Selecione um jogador (clique nele ou Tab).'); if(noGrupo(al.id)) return sem(al.nome + ' já está no seu grupo.'); if(g && !souLider) return sem('Só o líder do grupo convida.'); send({ t: 'pinvite', to: al.id }); return true; }

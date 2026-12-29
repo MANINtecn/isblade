@@ -8,6 +8,7 @@ const LIMITES = { MaxLevel: [1, 99] };                     /* o resto: numero de
 function carrega(){
   try { base = JSON.parse(fs.readFileSync(PADRAO, 'utf8')); } catch(e){ console.error('rates: sem', PADRAO, e.message); base = { RateXp: 1, MaxLevel: 80 }; }
   let ov = {}; try { ov = JSON.parse(fs.readFileSync(path.join(DIR, 'rates.json'), 'utf8')); } catch(e){}
+  if((ov._economia | 0) !== (base._economia | 0)) delete ov.RateDropAdena;      /* [espolios 29/12/2026] valor da economia antiga (75) nao vale mais */
   R = {}; for(const k in base) if(k[0] !== '_') R[k] = (typeof ov[k] === 'number') ? ov[k] : base[k];
   return R;
 }
@@ -27,6 +28,7 @@ function muda(novos, quem){
   }
   if(!Object.keys(mud).length) return { ok: true, rates: atual };
   let ov = {}; try { ov = JSON.parse(fs.readFileSync(path.join(DIR, 'rates.json'), 'utf8')); } catch(e){}
+  if((ov._economia | 0) !== (base._economia | 0)){ delete ov.RateDropAdena; ov._economia = base._economia | 0; }
   for(const k in mud) ov[k] = mud[k][1];
   fs.mkdirSync(DIR, { recursive: true }); fs.writeFileSync(path.join(DIR, 'rates.json'), JSON.stringify(ov, null, 2));
   const linha = new Date().toISOString() + ' ' + (quem || '?') + ' ' + Object.keys(mud).map(k => k + ': ' + mud[k][0] + ' -> ' + mud[k][1]).join(', ') + '\n';

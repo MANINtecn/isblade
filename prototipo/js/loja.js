@@ -119,6 +119,8 @@
         h += '<div class="ln"><div class="n"><b' + (it.base ? ' data-ii-toque="1" data-ii="' + esc(it.base) + '|' + (it.en | 0) + '"' : '') + ' style="color:' + esc(it.cor || '#fff') + '">' + (n ? '+' + n + ' ' : '') + esc(it.nome) + '</b>' + (bc ? ' <span style="color:' + bc + '">◆</span>' : '') + (it.equip ? ' <small style="display:inline;color:#7dff9a">equipado</small>' : '') +
           '<small>' + (max ? 'Máximo' : '+' + alvo + ': ' + (ch >= 1 ? '<span style="color:#7dff9a">seguro</span>' : '<span style="color:#ffb35a">' + Math.round(ch * 100) + '% (falha quebra)</span>') + ' · bônus +' + Math.round(L.bonusEnc(alvo) * 100) + '% nos status') + '</small></div>' +
           '<span class="pr">' + (max ? '' : cu + ' A') + '</span>' + (max ? '' : '<button type="button" data-e="' + esc(it.uid) + '"' + (ch < 1 ? ' data-risco="1"' : '') + '>Encantar</button>') + '</div>';
+        if(!max) Object.keys(s.consum || {}).forEach(function(k){ var c = D.consumiveis[k], b = op.equip && it.base && D && window.__invDados && __invDados().itm.bases.filter(function(q){ return q.id === it.base; })[0]; if(!c || !c.encanta || !(s.consum[k] > 0) || !b || (b.grau || 'sem') !== c.grau || c.encanta !== (it.slot === 'weapon' ? 'arma' : 'armadura')) return;      /* [espolios] Scroll: Enchant que o chefe de campo deixa */
+          h += '<div class="ln" style="padding-left:14px"><span class="ico">' + icoSA(k) + '</span><div class="n"><b>' + esc(c.nome) + '</b> x' + s.consum[k] + '<small>' + (c.bless ? 'Sem Adena. Se falhar, volta para +0.' : 'Sem Adena. Se falhar, quebra.') + '</small></div><button type="button" data-ep="' + esc(k) + '" data-u="' + esc(it.uid) + '">Usar</button></div>'; });
       });
     }
     else if(aba === 'comprar'){                                         /* [grade L2] 03/12/2026 (dono: "mostra em lista e nao em multicell igual ao L2"): grade da loja em cima, lista de compra embaixo */
@@ -137,6 +139,12 @@
       var b = s.bolsa || [], tv = 0, prV = function(it){ return Math.round(((D.venda && D.venda[it.rar]) || 1) * (it.vm || 1)); };
       vendaSel = vendaSel.filter(function(u){ return b.some(function(it){ return it.uid === u; }); });
       var livres = b.filter(function(it){ return vendaSel.indexOf(it.uid) < 0; });
+      var EP = Object.keys(s.consum || {}).filter(function(k){ var c = D.consumiveis[k]; return c && (c.esp || c.encanta || c.gema) && (s.consum[k] | 0) > 0; }).sort(function(x, y){ return D.consumiveis[y].preco - D.consumiveis[x].preco; }), tE = 0;      /* [espolios 29/12/2026] materiais que os mobs deixam: o comerciante paga a metade do preco de tabela */
+      EP.forEach(function(k){ if(D.consumiveis[k].esp) tE += Math.floor(D.consumiveis[k].preco / 2) * s.consum[k]; });
+      if(EP.length){
+        h += '<div class="tt"><span>Espólios</span><span>' + EP.length + '</span></div><div class="gr min">' + EP.map(function(k){ var c = D.consumiveis[k], q = s.consum[k]; return '<div class="cel' + (selG === 'e:' + k ? ' sel' : '') + '" data-ge="' + esc(k) + '" title="' + esc(c.nome + ' · ' + Math.floor(c.preco / 2).toLocaleString('pt-BR') + ' A cada') + '">' + (window.InvUI ? InvUI.icone(k, { tam: 32 }) : '') + '<span class="qt">' + (q > 9999 ? Math.floor(q / 1000) + 'k' : q) + '</span></div>'; }).join('') + vazias(EP.length, 8) + '</div>';
+        h += '<div class="pe"><span class="tot">Espólios: <b>' + tE.toLocaleString('pt-BR') + '</b> A</span><button type="button" data-etudo="1"' + (tE ? '' : ' disabled') + '>Vender todos os espólios</button></div>';
+      }
       h += '<div class="tt"><span>Sua mochila</span><span>' + livres.length + '</span></div><div class="gr">';
       livres.forEach(function(it){ h += '<div class="cel' + (selG === 'v:' + it.uid ? ' sel' : '') + '" data-gv="' + esc(it.uid) + '" data-ii="' + esc(it.base) + '|' + (it.en | 0) + '" style="border-color:' + esc(it.cor || '#2e2a22') + '">' + (it.ico || '') + ((it.en | 0) ? '<span class="qt">+' + (it.en | 0) + '</span>' : '') + '</div>'; });
       h += vazias(livres.length, 8) + '</div>';
@@ -145,7 +153,8 @@
         h += '<div class="cel' + (selG === 'w:' + u ? ' sel' : '') + '" data-gw="' + esc(u) + '" data-ii="' + esc(it.base) + '|' + (it.en | 0) + '" style="border-color:' + esc(it.cor || '#2e2a22') + '">' + (it.ico || '') + '</div>'; });
       h += vazias(vendaSel.length, 8) + '</div>';
       var sv = selG && /^[vw]:/.test(selG) ? b.filter(function(q){ return q.uid === selG.slice(2); })[0] : null;
-      h += '<div class="info">' + (sv ? '<b style="color:' + esc(sv.cor || '#ffd166') + '">' + ((sv.en | 0) ? '+' + (sv.en | 0) + ' ' : '') + esc(sv.nome) + '</b><small>' + 'Vende por ' + prV(sv) + ' A</small>' + (window.ItemInfo ? ItemInfo.html(sv.base, sv.en) : '') +
+      var se = selG && selG.slice(0, 2) === 'e:' && (s.consum[selG.slice(2)] | 0) > 0 ? selG.slice(2) : '', ce = se && D.consumiveis[se], qe = se ? s.consum[se] | 0 : 0, ve = ce ? Math.floor(ce.preco / 2) : 0;
+      h += '<div class="info">' + (ce ? '<b>' + esc(ce.nome) + '</b><small>Você tem ' + qe.toLocaleString('pt-BR') + ' · vende por ' + ve.toLocaleString('pt-BR') + ' A cada</small><button type="button" data-e1="' + esc(se) + '" data-q="1">Vender 1</button>' + (qe > 1 ? '<button type="button" data-e1="' + esc(se) + '" data-q="' + qe + '">Vender ' + qe.toLocaleString('pt-BR') + ' por ' + (ve * qe).toLocaleString('pt-BR') + ' A</button>' : '') : sv ? '<b style="color:' + esc(sv.cor || '#ffd166') + '">' + ((sv.en | 0) ? '+' + (sv.en | 0) + ' ' : '') + esc(sv.nome) + '</b><small>' + 'Vende por ' + prV(sv) + ' A</small>' + (window.ItemInfo ? ItemInfo.html(sv.base, sv.en) : '') +
         (selG[0] === 'v' ? '<button type="button" data-addv="' + esc(sv.uid) + '">Pôr na lista</button>' : '<button type="button" data-remv="' + esc(sv.uid) + '">Tirar da lista</button>') :
         '<small>' + (b.length ? 'Toque num item para ver; toque duas vezes (ou "Pôr na lista") para vender.' : 'Nada para vender (o que está equipado não aparece).') + '</small>') + '</div>';
       h += '<div class="pe"><span class="tot">Total: <b>' + tv.toLocaleString('pt-BR') + '</b> A</span><button type="button" data-lp="1"' + (vendaSel.length ? '' : ' disabled') + '>Limpar</button><button type="button" data-ok="v"' + (vendaSel.length ? '' : ' disabled') + '>Vender</button></div>';
@@ -163,6 +172,10 @@
     [].forEach.call(el.querySelectorAll('[data-gc]'), function(x){ var id = x.getAttribute('data-gc'); dois(x, function(){ selG = 'c:' + id; desenha(); }, function(){ poe(id, 1); }); });
     [].forEach.call(el.querySelectorAll('[data-gk]'), function(x){ var k = +x.getAttribute('data-gk'); dois(x, function(){ selG = 'k:' + k; desenha(); }, function(){ cesta.splice(k, 1); selG = null; desenha(); }); });
     [].forEach.call(el.querySelectorAll('[data-gv]'), function(x){ var u = x.getAttribute('data-gv'); dois(x, function(){ selG = 'v:' + u; desenha(); }, function(){ vendaSel.push(u); selG = null; desenha(); }); });
+    [].forEach.call(el.querySelectorAll('[data-ge]'), function(x){ x.onclick = function(){ selG = 'e:' + x.getAttribute('data-ge'); desenha(); }; });
+    [].forEach.call(el.querySelectorAll('[data-e1]'), function(x){ x.onclick = function(){ if(op.venderEsp) op.venderEsp({ l: [[x.getAttribute('data-e1'), +x.getAttribute('data-q')]] }); }; });
+    [].forEach.call(el.querySelectorAll('[data-etudo]'), function(x){ x.onclick = function(){ if(op.venderEsp) op.venderEsp({ tudo: 1 }); }; });
+    [].forEach.call(el.querySelectorAll('[data-ep]'), function(x){ x.onclick = function(){ if(!x.getAttribute('data-ok')){ x.setAttribute('data-ok', '1'); x.textContent = 'Confirmar?'; return; } if(op.encantar) op.encantar(x.getAttribute('data-u'), x.getAttribute('data-ep')); }; });
     [].forEach.call(el.querySelectorAll('[data-gw]'), function(x){ var u = x.getAttribute('data-gw'); dois(x, function(){ selG = 'w:' + u; desenha(); }, function(){ vendaSel = vendaSel.filter(function(q){ return q !== u; }); selG = null; desenha(); }); });
     [].forEach.call(el.querySelectorAll('[data-add]'), function(x){ x.onclick = function(){ poe(x.getAttribute('data-add'), +x.getAttribute('data-q') || 1); }; });
     [].forEach.call(el.querySelectorAll('[data-rem]'), function(x){ x.onclick = function(){ cesta.splice(+x.getAttribute('data-rem'), 1); selG = null; desenha(); }; });

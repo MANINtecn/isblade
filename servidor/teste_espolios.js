@@ -1,0 +1,26 @@
+/* Espolios e itens no chao (29/12/2026): renda por nivel e regras de pegar. node servidor/teste_espolios.js */
+const Prog = require('./progressao'), Inv = require('./inventario'), Chao = require('./chao');
+let falhas = 0; const ok = (c, t) => { console.log((c ? 'ok   ' : 'FALHA ') + t); if(!c) falhas++; };
+const LJ = Inv.loja(), pr = k => Math.floor((LJ.consumiveis[k] || {}).preco / 2), T = Chao.tabela();
+for(const L of [...T.faixas, ...T.chefes]) for(const [, l] of L.cats) for(const d of l) if(!LJ.consumiveis[d[0]]) ok(false, 'item sem cadastro: ' + d[0]);
+const dir = require('os').tmpdir(); Prog.Rates.init(require('path').join(dir, 'sem_rates_' + process.pid));
+const P0 = require('../prototipo/data/l2_progressao.json').porNivel;
+const rend = {}; for(const nv of [1, 5, 10, 20, 25, 32, 40, 52, 61, 80]){ let v = 0, n = 60000; for(let i = 0; i < n; i++) for(const d of Chao.sorteia('x', nv, 'comum', 1, 1)) v += pr(d.id) * d.qtd; const a = P0[nv].adena; const ad = (a[0] + a[1]) / 2 * .7 * Prog.Rates.get().RateDropAdena; rend[nv] = v / n + ad; console.log('nivel', nv, 'espolios', Math.round(v / n), 'adena', Math.round(ad), '(' + Math.round(ad / rend[nv] * 100) + '%)'); }
+ok(rend[20] > 550 && rend[20] < 800, 'nivel 20 perto da meta (' + Math.round(rend[20]) + ')'); ok(rend[32] > 850 && rend[32] < 1100, 'nivel 32 perto da meta (' + Math.round(rend[32]) + ')');
+for(const [t, nv] of [['l2_kracha', 11], ['l2_zombie_lord_farakelsus', 20], ['l2_lizardmen_leader_hellion', 38]]){ let v = 0; const q = {}; for(let i = 0; i < 40000; i++) for(const d of Chao.sorteia(t, nv, 'chefeCampo', 1, 1)){ v += pr(d.id) * d.qtd; q[d.id] = (q[d.id] || 0) + 1; } console.log(t, 'vale', Math.round(v / 40000), Object.keys(q).filter(k => /enc/.test(k)).map(k => k + ' ' + (q[k] / 400).toFixed(1) + '%').join(' ')); }
+/* chao */
+let t = 100; const msgs = [], J = (id, x) => ({ id, nome: 'P' + id, x, z: 0, pers: { id: 'p' + id, level: 20, classe: 'fighter' } }), a = J(1, 0), b = J(2, 1), g = { loot: 0, membros: new Map() };
+let grupo = null; Chao.init({ Inv, agora: () => t, envia: (P, o) => msgs.push([P.id, o]), difunde: (c, o) => msgs.push([0, o]), grupoDe: P => grupo && [...grupo.membros.values()].some(m => m.J === P) ? grupo : null, grava: () => {} });
+const c = { jog: new Map([[1, a], [2, b]]) }, um = (id, q, o) => Chao.solta(c, [{ id, qtd: q }], 0, 0, a, o)[0], tem = (P, k) => Inv.garante(P.pers).consum[k] || 0, ult = P => (msgs.filter(m => m[0] === P.id).pop() || [])[1];
+let i = um('mat_1872', 3); Chao.pega(c, b, i.id); ok(!tem(b, 'mat_1872') && ult(b).m === 'dono', 'outro jogador nao pega nos primeiros 15 s'); Chao.pega(c, a, i.id); ok(tem(a, 'mat_1872') === 3 && !c.chao.size, 'quem matou pega');
+Chao.pega(c, a, i.id); ok(tem(a, 'mat_1872') === 3, 'nao da para pegar duas vezes'); i = um('mat_1872', 1); t += 16; Chao.pega(c, b, i.id); ok(tem(b, 'mat_1872') === 1, 'depois de 15 s qualquer um pega');
+i = um('mat_4042', 1, { chefe: true }); t += 100; Chao.pega(c, b, i.id); ok(!tem(b, 'mat_4042'), 'chefe: 5 min de preferencia'); a.x = 20; Chao.pega(c, a, i.id); ok(!tem(a, 'mat_4042') && ult(a).m === 'longe', 'longe nao pega'); a.x = 0; Chao.pega(c, a, i.id); ok(tem(a, 'mat_4042') === 1, 'perto pega');
+grupo = g; g.membros.set('a', { J: a }); g.membros.set('b', { J: b }); const ad = P => Inv.garante(P.pers).adena, a0 = ad(a), b0 = ad(b); i = um('adena', 101); Chao.pega(c, b, i.id); ok(ad(a) === a0 + 50 && ad(b) === b0 + 50, 'grupo: adena dividida por igual');
+g.loot = 2; const n0 = [tem(a, 'mat_1864'), tem(b, 'mat_1864')]; for(let k = 0; k < 6; k++) Chao.pega(c, a, um('mat_1864', 1).id); ok(tem(a, 'mat_1864') - n0[0] === 3 && tem(b, 'mat_1864') - n0[1] === 3, 'grupo: por vez divide 3 e 3');
+grupo = null; i = um('mat_1864', 1, { so: true }); t += 50; Chao.pega(c, b, i.id); ok(c.chao.size === 1, 'DG: so o dono pega'); t += 700; Chao.limpa({ x: [c] }); ok(!c.chao.size, 'some em 10 min');
+const x0 = ad(a), r = Inv.venderEsp(a.pers, 'tudo'); ok(!r.erro && ad(a) === x0 + r.valor && !Object.keys(a.pers.inv.consum).some(k => /^mat_/.test(k)), 'vender todos: ' + r.n + ' por ' + r.valor); ok(!!Inv.venderEsp(a.pers, 'tudo').erro, 'sem espolio avisa');
+/* pergaminho */
+const arma = Inv.loja().lojas.sabrin.find(k => Inv.base(k).grau === 'D'), it = { uid: 'w', base: arma, rar: 'normal', stats: {}, en: 9 }; a.pers.inv.items.push(it); Inv.dar(a.pers, 'enc_6575', 60); Inv.dar(a.pers, 'enc_956', 1); ok(/nao serve/.test(Inv.encantar(a.pers, 'w', 'enc_956').erro), 'pergaminho de armadura nao serve na arma'); let z = 0; for(let k = 0; k < 40; k++){ it.en = 9; if(Inv.encantar(a.pers, 'w', 'enc_6575').zerou) z++; } ok(z > 5 && a.pers.inv.items.includes(it) && tem(a, 'enc_6575') === 20, 'Blessed falha volta para +0 sem quebrar (' + z + '/40)');
+/* grau C a venda */
+for(const l of ['sabrin', 'casey', 'sonia']){ const n = LJ.lojas[l].filter(k => (Inv.base(k) || {}).grau === 'C').length; ok(n > 0, l + ' vende ' + n + ' pecas grau C'); } a.pers.inv.adena = 5e6; const cc = LJ.lojas.sabrin.find(k => (Inv.base(k) || {}).grau === 'C'); ok(Inv.comprar(a.pers, 'sabrin', cc, 1) === '' && a.pers.inv.items.some(q => q.base === cc), 'compra ' + Inv.nome(cc));
+console.log(falhas ? falhas + ' FALHAS' : 'tudo certo'); process.exit(falhas ? 1 : 0);

@@ -62,7 +62,7 @@
   var ACOES = [
     [1, '001', 'sitstand', 'Sit/Stand', 'Senta ou levanta. (/sit, /stand)'], [1, '002', 'walkrun', 'Walk/Run', 'Alterna entre andar e correr. (/walk, /run)'],
     [1, '003', 'attack', 'Attack', 'Ataca o alvo selecionado.'], [1, '005', 'trade', 'Exchange', 'Pede troca ao jogador selecionado. (/trade)'],
-    [1, '007', 'targetnext', 'Next Target', 'Seleciona o jogador mais próximo. (Tab)'], [1, '008', 'Pickup', 'Pick Up', 'Pega o item no chão.'],
+    [1, '007', 'targetnext', 'Next Target', 'Seleciona o jogador mais próximo. (Tab)'], [1, '008', 'Pickup', 'Pick Up', 'Pega o item mais perto no chão. (Z)'],
     [1, '010', 'assist', 'Assist', 'Seleciona o alvo de quem você selecionou. (/assist)'], [1, '018', 'vendor', 'Private Store - Sell', 'Abre uma loja particular de venda. (/vendor)'],
     [1, '028', 'buy', 'Private Store - Buy', 'Abre uma loja particular de compra. (/buy)'], [1, '042', 'manufacture', 'Dwarven Manufacture', 'Oficina dos anões. (/dwarvenmanufacture)', 'dwarf'],
     [1, '036', 'mountdismount', 'Mount/Dismount', 'Monta ou desmonta. (/mount, /dismount)'], [1, '040', 'commend', 'Recommend', 'Recomenda o jogador selecionado. (/evaluate)'],

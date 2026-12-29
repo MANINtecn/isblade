@@ -29,6 +29,7 @@ function adenaAbate(dif, tipo){
   const m = mobL2(dif, tipo); if(!m || !m.adena) return 0; const [a, b, ch] = m.adena;
   if(Math.random() * 1e6 >= ch) return 0; return Math.max(1, Math.round((a + Math.random() * (b - a)) * m.peso * Rates.get().RateDropAdena));
 }
+const nivelMob = (dif, tipo) => { const m = mobL2(dif, tipo); return m ? m.nivel : 0; };      /* [espolios] */
 const pontosTotais = L => (P.pontosPorNivel | 0) * Math.max(0, L - 1);
 const ATTRS = ['for', 'int', 'agi', 'vit'];
 const classeDe = p => (P.classes[p && p.classe] ? p.classe : 'guerreiro');
@@ -85,4 +86,4 @@ const reseta = p => { p.attr = { for: 0, int: 0, agi: 0, vit: 0 }; return true; 
 /* vida maxima que o servidor aceita do cliente: base + equipamento + nivel + vitalidade */
 const pmaxMax = p => NAT ? Math.max(50, NAT(p).hp) : 400 + (p.level | 0) * 20 + 6 * Math.max(0, statsDe(p).vit - ((P.classes[classeDe(p)] || { inicial: {} }).inicial.vit | 0)) + 200;
 
-module.exports = { setNat, perde, adenaAbate, Rates, recarrega: carrega, dados: () => P, NIVEL_MAX, xpNeed, xpMob, abates, pontosTotais, pontosLivres, statsDe, classeDe, xpAbate, info, ganha, distribui, reseta, pmaxMax, ATTRS };
+module.exports = { setNat, perde, adenaAbate, nivelMob, Rates, recarrega: carrega, dados: () => P, NIVEL_MAX, xpNeed, xpMob, abates, pontosTotais, pontosLivres, statsDe, classeDe, xpAbate, info, ganha, distribui, reseta, pmaxMax, ATTRS };

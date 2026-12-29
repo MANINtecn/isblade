@@ -259,6 +259,7 @@ class Jogador {
     else if(m.t === 'prog') this.prog(m, false);
     else if(m.t === 'inv') this.invDe(m.inv);
     else if(m.t === 'usou'){ if(typeof m.hp === 'number') this.hp = m.hp; else if(m.cura) this.hp = Math.min(this.pmax, this.hp + this.pmax * m.cura); }
+    else if(m.t === 'chao') (m.l || []).forEach((i, n) => setTimeout(() => { if(Math.hypot(i[3] - this.x, i[4] - this.z) < 30) this.send({ t: 'pegar', id: i[0] }); }, 1500 + n * 500));      /* [chao] recolhe o que derrubou */
     else if(m.t === 'drop'){ if((m.itens || []).some(i => i.rar !== 'normal') && Math.random() < .6) fala(this, 'drop', 'Voce acabou de pegar um item ' + m.itens.map(i => i.rar).join(', ') + ' de um monstro. Comente no chat, curto.'); }
     else if(m.t === 'hit' && m.v === this.id){ this.hp = Math.max(0, m.hp); if(m.a && m.a !== this.id){ if(this.pkAlvo !== m.a){ fala(this, 'pk', 'Um jogador acabou de te atacar do nada (PK). Reaja no chat, curto.'); } this.pkAlvo = m.a; this.pkAte = agora() + 20; } if(this.hp <= 0) this.morre(); }
     else if(m.t === 'die' && m.v === this.id) this.morre();

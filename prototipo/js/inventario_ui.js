@@ -205,7 +205,7 @@
         pergaminho_volta: { name: 'Pergaminho de Retorno', ico: 'pergaminho_volta', id: 'pergaminho_volta' }
       };
       var ldC = (E.lojaDados && E.lojaDados.consumiveis) || {}, ssAuto = E.ssAuto || [];      /* [soulshot 05/12/2026] todos os tiros (grau, Blessed) vem da loja.json */
-      Object.keys(ldC).forEach(function(k){ if(ldC[k].ss || ldC[k].siege || ldC[k].bau || ldC[k].flecha || ldC[k].gema || ldC[k].cristal !== undefined) consumDefs[k] = { name: ldC[k].nome, ico: k, id: k, ss: ldC[k].ss ? 1 : 0, fl: ldC[k].flecha ? 1 : 0 }; });      /* [siege] a Insignia do Trono tambem aparece na mochila */
+      Object.keys(ldC).forEach(function(k){ if(ldC[k].ss || ldC[k].siege || ldC[k].bau || ldC[k].flecha || ldC[k].gema || ldC[k].esp || ldC[k].encanta || ldC[k].cristal !== undefined) consumDefs[k] = { name: ldC[k].nome, ico: k, id: k, ss: ldC[k].ss ? 1 : 0, fl: ldC[k].flecha ? 1 : 0, esp: ldC[k].esp ? 1 : 0 }; });      /* [siege] a Insignia do Trono tambem aparece na mochila */
       for(var cKey in consumDefs){
         var qtd = consums[cKey];
         if(qtd !== undefined && qtd > 0){
@@ -270,12 +270,12 @@
           h.push(
             '<div class="l2-inv-tooltip">',
             '  <b style="color:#ffd166">' + esc(cDef.name) + '</b>',
-            '  <small>Consumível · Quantidade: ' + qtdC + '</small>',
+            '  <small>' + (cDef.esp ? 'Material' : 'Consumível') + ' · Quantidade: ' + qtdC + '</small>',
             (window.ItemInfo ? ItemInfo.consumo(ldC[cKey]) : ''),
-            '  <small style="color:#8fa4c2;margin-top:4px;display:block;">' + (cDef.ss ? (TOQ ? 'Uso automático (' : 'Clique direito liga/desliga o uso automático (') + (ssAuto.indexOf(cKey) >= 0 ? 'LIGADO' : 'desligado') + '). Só vale no grau da sua arma.' : cDef.fl ? 'Munição do arco do mesmo grau: gasta 1 por tiro.' : TOQ ? '' : 'Dica: Clique com o botão direito para usar imediatamente.') + '</small>',
+            '  <small style="color:#8fa4c2;margin-top:4px;display:block;">' + (cDef.ss ? (TOQ ? 'Uso automático (' : 'Clique direito liga/desliga o uso automático (') + (ssAuto.indexOf(cKey) >= 0 ? 'LIGADO' : 'desligado') + '). Só vale no grau da sua arma.' : cDef.fl ? 'Munição do arco do mesmo grau: gasta 1 por tiro.' : cDef.esp ? '' : TOQ ? '' : 'Dica: Clique com o botão direito para usar imediatamente.') + '</small>',
             '  <div class="l2-inv-tooltip-bts">',
-            '    <button type="button" class="l2-inv-btn" data-a="usar" data-v="' + esc(cDef.id) + '">' + (cDef.ss ? (ssAuto.indexOf(cKey) >= 0 ? 'DESLIGAR' : 'LIGAR') : 'USAR') + '</button>',
-            (TOQ ? '    <button type="button" class="l2-inv-btn" data-a="atalho" data-v="' + esc(sel) + '">ATALHO</button>' : ''),
+            cDef.esp ? '' : '    <button type="button" class="l2-inv-btn" data-a="usar" data-v="' + esc(cDef.id) + '">' + (cDef.ss ? (ssAuto.indexOf(cKey) >= 0 ? 'DESLIGAR' : 'LIGAR') : 'USAR') + '</button>',
+            (TOQ && !cDef.esp ? '    <button type="button" class="l2-inv-btn" data-a="atalho" data-v="' + esc(sel) + '">ATALHO</button>' : ''),
             '  </div>',
             '</div>'
           );

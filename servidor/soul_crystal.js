@@ -93,7 +93,7 @@ function montar(pers, uid, alvo){
 
 /* ---- cair e subir ---- */
 const faixa = (a, b) => a + Math.floor(sorte() * (b - a + 1));
-function gemas(J, L, n){ const g = []; for(const [id, ch, a, b] of L || []){ if(sorte() >= ch) continue; const q = X.Inv.dar(J.pers, id, faixa(a, b) * (n || 1)); if(q) g.push({ id, qtd: q }); } if(g.length){ X.envia(J, { t: 'drop', adena: 0, itens: [], cons: g }); X.envia(J, { t: 'inv', inv: J.pers.inv }); X.grava(); } return g; }
+function gemas(J, L, n, onde){ const g = []; for(const [id, ch, a, b] of L || []){ if(sorte() >= ch) continue; const w = faixa(a, b) * (n || 1), q = onde ? w : X.Inv.dar(J.pers, id, w); if(q) g.push({ id, qtd: q }); } if(g.length && onde) X.Chao.solta(onde.c, g, onde.x, onde.z, J); else if(g.length){ X.envia(J, { t: 'drop', adena: 0, itens: [], cons: g }); X.envia(J, { t: 'inv', inv: J.pers.inv }); X.grava(); } return g; }
 function sobe(J, F){      /* um abate, uma chance */
   const inv = J.pers.inv, L = cristais(inv); if(!L.length) return ''; if(L.length > 1 || inv.consum[L[0]] > 1){ fala(J, 'Os Soul Crystals causaram ressonância e não absorveram a alma.'); return 'ressonancia'; }
   const c = leC(L[0]); if(!F.niveis.includes(c.nv)){ fala(J, 'O Soul Crystal nível ' + c.nv + ' se recusa a absorver esta alma.'); return 'recusa'; }
@@ -101,7 +101,7 @@ function sobe(J, F){      /* um abate, uma chance */
   X.Inv.tirar(J.pers, L[0], 1); X.Inv.dar(J.pers, idC(c.cor, c.nv + 1), 1); X.grava(); X.envia(J, { t: 'inv', inv: J.pers.inv }); X.envia(J, { t: 'cristal', nv: c.nv + 1, cor: c.cor }); fala(J, 'O Soul Crystal absorveu a alma e subiu para o nível ' + (c.nv + 1) + '!'); return 'subiu';
 }
 const regra = (c, m) => m.lacaio ? (m.prime ? R.lacaios : null) : m.prime || m.guarda || c.mapa !== 'cidade' ? null : ((m.T && m.T.l2 && m.T.l2.nivel) | 0) >= R.campo.nivelMob ? R.campo : null;
-function abate(c, m, K){ const F = regra(c, m); if(!F || !K || !K.pers || K.isBot) return ''; gemas(K, F.gemas); const u = m.absorve && m.absorve[K.id]; return !F.usar || u ? sobe(K, F) : ''; }      /* LAST_HIT do aCis: so quem usou o cristal nele */
+function abate(c, m, K){ const F = regra(c, m); if(!F || !K || !K.pers || K.isBot) return ''; gemas(K, F.gemas, 1, X.Chao && typeof m.x === 'number' ? { c, x: m.x, z: m.z } : null); const u = m.absorve && m.absorve[K.id]; return !F.usar || u ? sobe(K, F) : ''; }      /* LAST_HIT do aCis: so quem usou o cristal nele */
 function chefe(id, quem){ const F = R.chefes[id] || R.chefes.padrao; for(const q of quem){ gemas(q.J, R.chefes.gemas, q.n); sobe(q.J, F); } }      /* chefe: FULL_PARTY, sem precisar usar o cristal */
 /* skill 2096 do aCis: 26 de MP, 1,2 s, recarga 3 s, alcance 300 (9 m) */
 function usar(c, J, id, alvo, t){

@@ -59,6 +59,7 @@ const Guardas = require('./siege_guardas');   /* [siege etapa 3] guardas do cast
 const Obras = require('./siege_obras');      /* [siege etapa 2] portoes com vida e torres de controle */
 const Prime = require('./prime');      /* [prime 26/12/2026] chefes de endgame em Dion, 20h as 22h */
 const Siege = require('./siege');      /* [siege 08/12] castelo de Dion: agenda e fases (SIEGE.md) */
+const Chao = require('./chao');      /* [chao 29/12/2026] itens no chao e espolios */
 const Fakes = require('./fakes');                                                                     /* [fakes] bots de PvP (comandos /bot e painel) */
 const Admins = require('./admins')({ dir: process.env.DATA_DIR || path.join(__dirname, 'dados'), liberaTodos: process.env.AUTH === '0' });      /* [trava-admin] quem pode usar os poderes de GM */
 const Admin = require('./admin');                                                                     /* [admin] poderes de GM (setlevel, ress, heal, god, speed, adena) */                       /* [mobs-servidor] mobs dos mapas abertos no servidor (todos veem os mesmos) */                         /* inventario e adena com autoridade do servidor */
@@ -67,11 +68,15 @@ function ganhaXp(J, v){
   if(!J || J.isBot || !J.pers || !(v > 0)) return; const subiu = Prog.ganha(J.pers, v);
   J.lv = J.pers.level; Contas.grava(); envia(J, Object.assign({ t: 'prog', subiu: subiu ? 1 : 0, ganhou: v }, Prog.info(J.pers)));
 }
-function premia(J, tipo, dif, xp){                                   /* adena (e itens do chefe) no abate: o servidor sorteia, guarda e avisa */
+function premia(J, tipo, dif, xp, onde){                                   /* adena (e itens do chefe) no abate: o servidor sorteia, guarda e avisa */
   if(tipo === 'boss' || /^chefe_/.test(tipo)) J.pers.chefes = (J.pers.chefes | 0) + 1;      /* [ranking] chefes derrotados (Baium, chefes de DG e de campo) */
-  const r = Inv.abate(J.pers, tipo, dif, xp, Prog.adenaAbate(dif, tipo), NATIVO ? (+Prog.Rates.get().RateDropItems || 0) : undefined); if(!r) return; Contas.grava();      /* [l2-xp] adena do L2 (faixa e chance do mob) x RateDropAdena */
-  const insig = Siege.drop(Inv.categoria(tipo)); if(insig && Inv.dar(J.pers, Siege.ITEM, insig)){ r.cons = (r.cons || []).concat({ id: Siege.ITEM, qtd: insig }); Contas.grava(); }      /* [siege] Insignia do Trono: qualquer mob */
-  envia(J, { t: 'drop', adena: r.adena, itens: r.itens, cons: r.cons || [], cheia: r.cheia ? 1 : 0 }); envia(J, { t: 'inv', inv: J.pers.inv });
+  /* [chao 29/12/2026] o mob deixa um pouco de adena e espolios (chao.js); com `onde` ({c, x, z, so}) cai no chao, sem ele (Baium, DG antiga) vai direto. A Insignia do Trono (siege) vai sempre para a mochila */
+  const RT = Prog.Rates.get(), nv = Prog.nivelMob(dif, tipo) || J.pers.level, cat = Inv.categoria(tipo), ad = Prog.adenaAbate(dif, tipo), L = Chao.sorteia(tipo, nv, cat, +RT.RateDropItems || 0, +RT.RateRaidDropItems || 0), td = Inv.tiroDrop(nv); if(td) L.push(td);
+  if(ad > 0) L.unshift({ id: 'adena', qtd: ad });
+  const cons = []; let adena = 0; const insig = Siege.drop(cat); if(insig && Inv.dar(J.pers, Siege.ITEM, insig)) cons.push({ id: Siege.ITEM, qtd: insig });      /* [siege] Insignia do Trono: qualquer mob */
+  if(onde) Chao.solta(onde.c, L, onde.x, onde.z, J, { chefe: cat !== 'comum', so: onde.so });
+  else for(const d of L){ if(d.id === 'adena'){ Inv.garante(J.pers).adena += d.qtd; adena += d.qtd; } else { const q = Inv.dar(J.pers, d.id, d.qtd); if(q) cons.push({ id: d.id, qtd: q }); } }
+  if(adena || cons.length){ Contas.grava(); envia(J, { t: 'drop', adena, itens: [], cons }); envia(J, { t: 'inv', inv: J.pers.inv }); }
 }
 function avisaEnc(c, J){ const e = Inv.encArma(J.pers); if(e !== (J.enV | 0)){ J.enV = e; difunde(c, { t: 'en', v: J.id, en: e }, J); }
   const wb = Inv.armaBase(J.pers); if(wb !== (J.wbV || '')){ J.wbV = wb; difunde(c, { t: 'wb', v: J.id, b: wb }, J); } }       /* [graus] modelo da arma pelo grau: os outros veem */       /* brilho da arma: os outros veem */
@@ -194,7 +199,7 @@ const info = J => ({ id: J.id, sid: J.sid, lv: J.lv || 1, nome: J.nome, raca: J.
 const grupos = new Map(); let proxGrupo = 1;                       /* gid -> { id, lider (sid), membros: Map(sid -> { nome, J, ausente }) } */
 const grupoDe = J => (J.party ? grupos.get(J.party) : null);
 let dgSeq = 0;
-function estadoGrupo(g){ return { t: 'party', id: g.id, lider: g.lider, dg: g.dg || null, m: [...g.membros].map(([sid, m]) => ({ sid, nome: m.nome, id: m.J ? m.J.id : 0, hp: m.J ? m.J.hp : 0, pmax: m.J ? m.J.pmax : 0, on: !!m.J, mapa: m.J ? m.J.mapa : '', canal: m.J ? m.J.canal : 0 })) }; }
+function estadoGrupo(g){ return { t: 'party', id: g.id, lider: g.lider, loot: g.loot | 0, dg: g.dg || null, m: [...g.membros].map(([sid, m]) => ({ sid, nome: m.nome, id: m.J ? m.J.id : 0, hp: m.J ? m.J.hp : 0, pmax: m.J ? m.J.pmax : 0, on: !!m.J, mapa: m.J ? m.J.mapa : '', canal: m.J ? m.J.canal : 0 })) }; }
 function juntaNaMasmorra(g){ for(const m of g.membros.values()) if(m.J && m.J.canalRef && m.J.mapa === 'masmorra' && m.J.canalRef.gid !== g.id) envia(m.J, { t: 'recanal' }); }
 function envieGrupo(g){ const o = estadoGrupo(g); for(const m of g.membros.values()) if(m.J) envia(m.J, o); }
 function tiraDoGrupo(sid, J, motivo){
@@ -331,14 +336,14 @@ function abateMundo(c, W, m){
   if(m.lacaio) return; if(m.prime){ primeCaiu(c, m); return; }          /* [prime] premio = Bau da Prime (sem XP nem drop solto) */
   if(m.guarda) return;                                                /* [siege etapa 3] guarda nao da XP, drop, insignia nem tarefa */
   if(W.dg){ claChefe(c, m.tipo);                                      /* [dg-servidor] DG: regra antiga: todo mundo do grupo/canal ganha o XP cheio e os drops dele (sem divisao nem bonus de party) */
-    for(const P of c.jog.values()){ if(!P.pers) continue; const v = Math.max(1, Prog.xpAbate(m.dif, m.tipo, P.pers.level)); ganhaXp(P, v); premia(P, m.tipo, m.dif, v); karmaMob(P, v); } return;
+    for(const P of c.jog.values()){ if(!P.pers) continue; const v = Math.max(1, Prog.xpAbate(m.dif, m.tipo, P.pers.level)); ganhaXp(P, v); premia(P, m.tipo, m.dif, v, { c, x: m.x, z: m.z, so: 1 }); karmaMob(P, v); } return;
   }
   const K = c.jog.get(W.dono(m)); if(!K || !K.pers) return;
   const quem = [...c.jog.values()].filter(P => P.pers && !P.morto && (P === K || (K.party && P.party === K.party)) && Math.hypot(P.x - m.x, P.z - m.z) <= 40);
   const n = Math.max(1, quem.length), classes = new Set(quem.map(P => Prog.classeDe(P.pers))).size, bc = 1 + .1 * Math.max(0, classes - 1);      /* [party] +10% por classe diferente (Guardiao + Mago + Guerreiro = +20%) */
   const f = (n > 1 ? (Mobs.BONUS_PT[Math.min(n, Mobs.BONUS_PT.length - 1)] / n) * Prog.Rates.get().RatePartyXp : 1) * bc, dif = m.dif || Mobs.dif(W.mapa);      /* [campo] pelo mapa do mundo de mobs (no canal da cidade e o 'campo') */
   for(const P of quem){ const v = Math.max(1, Math.round(Prog.xpAbate(dif, m.tipo, P.pers.level) * f)); ganhaXp(P, v); karmaMob(P, v); }
-  premia(K, m.tipo, dif, Prog.xpAbate(dif, m.tipo, K.pers.level));
+  premia(K, m.tipo, dif, Prog.xpAbate(dif, m.tipo, K.pers.level), { c, x: m.x, z: m.z });
   claAbate(c, K, m.tipo, m.x, m.z);
 }
 function fimDuelo(c, perdedor, vencedor, motivo){
@@ -1000,7 +1005,8 @@ function ataque(c, A, m){
   };
   if(m.atraso > 0 && !parte2) setTimeout(() => { if(!A.morto && c.jog.has(A.id)) aplica(agora()); }, Math.min(.8, m.atraso) * 1000); else aplica(t);
 }
-SC.init({ SL2, Inv, agora, r2, envia, difunde, statusDe, statusMobB: (mo, t) => comBuffs(mo, statusMob(mo), t), bSt, poeBuff, ccJog, continuo, fere, mundoDe, mobsDoMundo, gastaMp, enviaProg, grava: () => Contas.grava(),
+Chao.init({ Inv, agora, envia, difunde, grupoDe, grava: () => Contas.grava() }); setInterval(() => Chao.limpa(canais), 5000);
+SC.init({ Chao, SL2, Inv, agora, r2, envia, difunde, statusDe, statusMobB: (mo, t) => comBuffs(mo, statusMob(mo), t), bSt, poeBuff, ccJog, continuo, fere, mundoDe, mobsDoMundo, gastaMp, enviaProg, grava: () => Contas.grava(),
   dotMob: (c, W, A, mo, q, tp) => { const h0 = mo.hp, morto = W.hit({ id: A.id, x: mo.x, z: mo.z }, mo.id, q, agora(), true); envia(A, { t: 'mdan', id: mo.id, d: Math.max(1, Math.ceil(h0 - mo.hp)), c: 0, dot: 1, fx: tp === 'BLEED' ? 'a_u001_a' : 'corpo_veneno' }); if(morto){ abateMundo(c, W, morto); if(W.aoMatar) W.aoMatar(morto); } },
   magiaMob: (c, A, mo, pw, t) => { const W = mundoDe(c); if(!W || mo.morto) return; const r = SL2.magico(statusDe(A, t), comBuffs(mo, statusMob(mo), t), pw, {}); envia(A, { t: 'mdan', id: mo.id, d: r.dano, c: r.crit ? 1 : 0 }); const mt = W.hit(A, mo.id, r.dano, t, true); if(mt){ abateMundo(c, W, mt); if(W.aoMatar) W.aoMatar(mt); } } });      /* [sa 26/12/2026] */
 Fakes.init({ canais, ARENA_PVP, agora, r2, envia, difunde, info, ataque, conjura, fere, podeFerir, aliadoDe, curaJog, ficha: fichaDe });
@@ -1090,6 +1096,7 @@ wss.on('connection', (ws, req) => {
       if(mapa === 'cidade'){ try { envia(J, { t: 'dion_obj', lista: Admin.objetosDion() }); envia(J, { t: 'dion_portoes', estados: Admin.portoesDion() }); } catch(e){} }      /* [portoes-dion] estado dos portoes do castelo/fortaleza */      /* [dion] NPCs e feixes colocados pelo GM */
       if(pers && Inv.garante(pers)){ Contas.grava(); envia(J, { t: 'inv', inv: pers.inv }); if(NATIVO){ J._st = null; enviaProg(J); } }      /* kit novo: o status do L2 ja conta a arma e as pecas recebidas */
       if(J.pers) JOG_DE.set(J.pers, J); devolveVolta(c, J); { const b = Object.values(J.bL2 || {}).filter(b => b.st && (b.st.maxHp || b.st.maxMp)); if(b.length && J.pers) vidaBuff(J, Math.max(...b.map(x => x.ate)) - agora()); }      /* quem recarrega a pagina leva a vida da bencao junto e recebe o aviso do fim */
+      Chao.entra(c, J);      /* [chao] quem chega ve os itens ja caidos */
       for(const p of c.pocas || []) envia(J, pocaMsg(p, agora()));      /* [area-veneno] quem chega ve as areas ja lancadas */
       if(ANUNCIO) envia(J, { t: 'anuncio', txt: ANUNCIO });                 /* [anuncio] */
       if(Siege.emAndamento()) envia(J, { t: 'anuncio', txt: Siege.avisoEntrada() });      /* [siege] quem entra no meio fica sabendo */
@@ -1130,13 +1137,14 @@ wss.on('connection', (ws, req) => {
       const t = agora(); if(t - (J.lojaT || 0) < .15 || !J.pers) return; J.lojaT = t; let erro = '', aviso = '', gkOk = '';
       if(m.k === 'comprar'){ const id = String(m.id || '').slice(0, 32), q = m.qtd | 0; erro = Inv.comprar(J.pers, String(m.loja || '').slice(0, 32), id, q); if(!erro) aviso = Inv.loja().consumiveis[id] ? 'Você comprou ' + q + 'x ' + Inv.loja().consumiveis[id].nome + '.' : 'Você comprou ' + Inv.nome(id) + '.'; }
       else if(m.k === 'encantar'){                                   /* ferreiro Altran */
-        const r = Inv.encantar(J.pers, String(m.uid || '').slice(0, 64)); erro = r.erro;
-        if(!erro){ aviso = r.ok ? 'Encantamento bem-sucedido: ' + r.nome + ' +' + r.nivel + '.' : 'O encantamento falhou e ' + r.nome + ' +' + r.nivel + ' se quebrou.'; Contas.grava(); envia(J, { t: 'enc', ok: r.ok ? 1 : 0, nivel: r.nivel, nome: r.nome, slot: r.slot }); avisaEnc(c, J); }
+        const r = Inv.encantar(J.pers, String(m.uid || '').slice(0, 64), m.perg ? String(m.perg).slice(0, 16) : ''); erro = r.erro;
+        if(!erro){ aviso = r.ok ? 'Encantamento bem-sucedido: ' + r.nome + ' +' + r.nivel + '.' : r.zerou ? 'O encantamento falhou: ' + r.nome + ' voltou para +0.' : 'O encantamento falhou e ' + r.nome + ' +' + r.nivel + ' se quebrou.'; Contas.grava(); envia(J, { t: 'enc', ok: r.ok ? 1 : 0, zerou: r.zerou ? 1 : 0, nivel: r.nivel, nome: r.nome, slot: r.slot }); avisaEnc(c, J); }
       }
       else if(m.k === 'cristal'){ erro = SC.pedir(J.pers, String(m.cor || '')); if(!erro) aviso = 'Você recebeu um Soul Crystal. Use num mob com menos da metade da vida e derrube-o.'; }      /* [sa 26/12/2026] */
       else if(m.k === 'sa'){ const r = SC.montar(J.pers, String(m.uid || '').slice(0, 64), m.alvo | 0); erro = r.erro;
         if(!erro){ aviso = r.nome + ': efeito ' + r.efeito + ' colocado.'; J._st = null; mpIni(J); cpIni(J); enviaProg(J); envia(J, { t: 'saok', nome: r.nome, efeito: r.efeito }); avisaEnc(c, J); } }
       else if(m.k === 'vender'){ const r = Inv.vender(J.pers, String(m.uid || '').slice(0, 64)); erro = r.erro; if(!erro) aviso = 'Item vendido por ' + r.valor + ' Adena.'; }
+      else if(m.k === 'venderesp'){ const r = Inv.venderEsp(J.pers, m.tudo ? 'tudo' : m.l); erro = r.erro; if(!erro) aviso = 'Você vendeu ' + r.n.toLocaleString('pt-BR') + (r.n > 1 ? ' itens' : ' item') + ' por ' + r.valor.toLocaleString('pt-BR') + ' Adena.'; }      /* [espolios] */
       else if(m.k === 'gk'){                                         /* Gatekeeper: cobra a taxa em Adena (precos do teleports.xml do aCis; os modos da Torre sao gratis) */
         const dst = String(m.dest || '').slice(0, 16), preco = GK_PRECO[dst];
         if(preco === undefined) erro = 'Destino desconhecido.';
@@ -1366,6 +1374,8 @@ wss.on('connection', (ws, req) => {
       let g = grupoDe(A); if(!g){ g = { id: proxGrupo++, lider: A.sid, membros: new Map([[A.sid, { nome: A.nome, J: A, ausente: 0 }]]) }; grupos.set(g.id, g); A.party = g.id; }
       if(g.membros.size >= PARTY_MAX) return; g.membros.set(J.sid, { nome: J.nome, J, ausente: 0 }); J.party = g.id; envieGrupo(g); juntaNaMasmorra(g);
     } else if(m.t === 'pno'){ const A = J.pInv ? c.jog.get(J.pInv.de) : null; J.pInv = null; if(A) envia(A, { t: 'prec', nome: J.nome }); }
+    else if(m.t === 'ploot'){ const g = grupoDe(J), r = m.r | 0; if(g && g.lider === J.sid && r >= 0 && r <= 2 && r !== (g.loot | 0)){ g.loot = r; envieGrupo(g); for(const mm of g.membros.values()) if(mm.J) envia(mm.J, { t: 'chat', n: 'Sistema', c: 's', m: 'Divisão dos itens do grupo: ' + ['quem pega fica', 'sorteio', 'por vez'][r] + '.' }); } }      /* [chao] regra do lider (LootRule do aCis) */
+    else if(m.t === 'pegar'){ const t = agora(); if(t - (J.pegT || 0) < .12) return; J.pegT = t; Chao.pega(c, J, m.id | 0); }
     else if(m.t === 'pleave'){ tiraDoGrupo(J.sid, J, 'saiu'); }
     else if(m.t === 'pkick'){ const g = grupoDe(J); if(g && g.lider === J.sid){ const alvo = [...g.membros].find(([sid, mm]) => mm.J && mm.J.id === (m.to | 0)); if(alvo && alvo[0] !== J.sid) tiraDoGrupo(alvo[0], alvo[1].J, 'expulso'); } }
     else if(m.t === 'dueldesiste' && J.duelo && !J.duelo.fim){ const V = c.jog.get(J.duelo.com); fimDuelo(c, J, V, 'desistiu'); }
