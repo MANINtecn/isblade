@@ -80,9 +80,12 @@ module.exports = function(opts){
     let id = ''; try { id = String(JSON.parse(fs.readFileSync(path.join(__dirname, 'reset_personagens.json'), 'utf8')).id || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40); } catch(e){ return; }
     if(!id) return; DB.meta = DB.meta || {}; DB.meta.resets = DB.meta.resets || []; if(DB.meta.resets.includes(id)) return;
     try { fs.writeFileSync(path.join(DIR, 'contas.antes_reset_' + id + '.json'), JSON.stringify(DB)); } catch(e){ console.error('contas: reset cancelado (sem backup)', e.message); return; }
+    /* [29/12/2026] zerar o servidor todo: clas acabam (os personagens deles nao existem mais) e o castelo volta ao servidor, sem inscritos; a agenda e as regras da siege ficam. Roda antes de clas.js e siege.js lerem os arquivos. */
+    for(const nome of ['clas', 'siege']){ const arq = path.join(DIR, nome + '.json'); let o = null; try { o = JSON.parse(fs.readFileSync(arq, 'utf8')); } catch(e){ if(e.code !== 'ENOENT') console.error('contas: reset nao leu ' + nome + '.json', e.message); continue; }
+      try { fs.copyFileSync(arq, path.join(DIR, nome + '.antes_reset_' + id + '.json')); if(nome === 'clas') o.clas = {}; else { o.dono = null; o.insc = {}; o.andamento = null; o.historico = []; } fs.writeFileSync(arq, JSON.stringify(o)); } catch(e){ console.error('contas: reset nao zerou ' + nome + '.json', e.message); } }
     let nc = 0, np = 0;
     for(const u in DB.contas){
-      const c = DB.contas[u]; nc++; np += (c.pers || []).length; c.pers = [];
+      const c = DB.contas[u]; nc++; np += (c.pers || []).length; c.pers = []; delete c.arm;      /* o armazem e da conta: sai junto */
       const ch = (c.dados && c.dados.chaves) || {}; for(const k in ch){ if(k === 'isblade_characters' || PROG.some(pf => k.startsWith(pf))) delete ch[k]; }
       c.dados = { rev: ((c.dados && c.dados.rev) | 0) + 1, chaves: ch };
     }
