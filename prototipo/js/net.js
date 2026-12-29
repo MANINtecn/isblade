@@ -7,10 +7,10 @@ export const Net = (function(){
   var tEnv = 0, tVis = 0, tHud = 0, reconectar = 0, desligado = false, pedido = null, hudEl = null, MAXV = 30, jaAvisou = false;
   var HERO = {
     human_fighter: 'human_fighter.glb?v=7', fighter: 'human_fighter.glb?v=7', starter: 'human_fighter.glb?v=7',
-    human_m: 'human_fighter_nograde.glb?v=4', human_f: 'human_fighter_female_nograde.glb?v=2',
+    human_m: 'human_fighter_nograde.glb?v=5', human_f: 'human_fighter_female_nograde.glb?v=2',
     imperial: 'human_fighter_imperial.glb?v=7', human_fighter_imperial: 'human_fighter_imperial.glb?v=7',
-    human_fighter_brigandine: 'human_fighter_brigandine.glb?v=4', human_fighter_fullplate: 'human_fighter_fullplate.glb?v=4',
-    human_fighter_doom: 'human_fighter_doom.glb?v=4', human_fighter_nograde: 'human_fighter_nograde.glb?v=4',
+    human_fighter_brigandine: 'human_fighter_brigandine.glb?v=5', human_fighter_fullplate: 'human_fighter_fullplate.glb?v=4',
+    human_fighter_doom: 'human_fighter_doom.glb?v=4', human_fighter_nograde: 'human_fighter_nograde.glb?v=5',
     human_fighter_female: 'human_fighter_female.glb?v=7', human_fighter_female_nograde: 'human_fighter_female_nograde.glb?v=2',
     elf_f: 'elf_f_nograde.glb?v=2', elf_f_nograde: 'elf_f_nograde.glb?v=2', elf_f_brigandine: 'elf_f_brigandine.glb?v=2',
     elf_f_fullplate: 'elf_f_fullplate.glb?v=2', elf_f_doom: 'elf_f_doom.glb?v=2', elf_f_tallum: 'elf_f_tallum.glb?v=2',
@@ -416,6 +416,8 @@ export const Net = (function(){
         if(morreu !== e.morto){ e.morto = morreu; e.curA = ''; if(e.tag) desenhaTag(e); }
       });
       remotos.forEach(function(r, id){ if(!vistos[id]){ r.dentro = false; r.grp.visible = false; } });
+    } else if(m.t === 'erro' && !N.voltando && (m.m === 'Personagem invalido.' || (m.m === 'Entre na conta.' && localStorage.getItem('isblade.conta_token'))) && !/[?&]dev=1/.test(location.search)){      /* [29/12/2026] personagem que o servidor nao conhece (servidor zerado, apagado em outro aparelho) ou conta vencida: volta para a selecao em vez de seguir sozinho, sem mobs e com itens de mentira */
+      N.voltando = true; desligado = true; perdido = false; if(bannerEl) bannerEl.style.opacity = '0'; ctx.banner(m.m === 'Entre na conta.' ? 'ENTRE NA CONTA DE NOVO' : 'PERSONAGEM NÃO EXISTE MAIS', 'Voltando para a seleção de personagens...', '#ff6b6b'); try { Conta.puxar(); } catch(_){} setTimeout(function(){ location.replace('selecao.html'); }, 2500);
     } else if(m.t === 'erro'){ desligado = true; ctx.banner('SEM ACESSO', m.m || 'Conexao recusada', '#ff6b6b'); ctx.sysMsg(m.m || 'Conexao recusada');
     } else if(m.t === 'dgs'){ if(ctx.dgs) ctx.dgs(m);      /* [dg-servidor] ondas da DG da Torre vindas do servidor */
 

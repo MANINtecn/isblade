@@ -841,7 +841,7 @@ var RACE_CONFIG = {
   human_fighter: {
     name: 'Humano Guerreiro',
     title: 'Guerreiro de Aden (M)',
-    model: 'assets/personagens/human_fighter_nograde.glb?v=4',
+    model: 'assets/personagens/human_fighter_nograde.glb?v=5',
     icon: '⚔️',
     stats: { str:40, dex:30, con:43, int:21, wit:11, men:25 },
     lore: 'Lutador nobre e balanceado, mestre no manejo de montantes colossais e escudos de torre.'
@@ -1518,6 +1518,9 @@ window.addEventListener('DOMContentLoaded', function(){
   renderSlots();
   updateHeroCard();
   init3D();
+  /* [29/12/2026] a lista e do SERVIDOR: quem chega direto do jogo (Trocar Personagem, personagem apagado) via a copia antiga do navegador. Confere e refaz so se mudou */
+  var listaDe = function(){ return characters.map(function(c){ return [c.id, c.name, c.level, c.classe].join(':'); }).join('|'); }, antes = listaDe();
+  if(window.Conta && Conta.puxar) Conta.puxar().then(function(){ loadCharactersFromStorage(); if(listaDe() === antes) return; renderSlots(); updateHeroCard(); loadCharacter3D(); });
 });
 </script>
 
