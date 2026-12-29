@@ -177,9 +177,10 @@
         }
         if(H && H.slots[n] && e) pega(e, n, b);
         if(H && H.slots[n] && document.body.classList.contains('mb-janela')) return;      /* janela aberta = arrumando a barra: a skill sai so no toque curto (pega) */
+        if(H && H.slots[n] && H.slots[n].type === 'skill' && window.MiraSkill && MiraSkill.aperta(H.slots[n].skillSlot, 't' + i)) return;      /* [mira-skill] segurar mostra a area no chao; soltar usa; arrastar para fora desiste */
         if(H && typeof H.triggerSlot === 'function') H.triggerSlot(n);
         else if(window.MuHudRef) window.MuHudRef.triggerSlot(n);
-      });
+      }, function(){ if(window.MiraSkill) MiraSkill.solta('t' + i); });
       b._ic = b.querySelector('.ic'); b._cd = b.querySelector('.cd'); b._ct = b.querySelector('.ct'); b.classList.add('vazio');
       mb.appendChild(b); sk.push(b);
     })(i); }
@@ -197,7 +198,7 @@
        com uma janela aberta e hora de arrumar: arrasta direto e a skill so sai no toque curto. */
     function pega(e, n, b){
       var H = window.L2Hud, d = H.slots[n], x0 = e.clientX, y0 = e.clientY, pid = e.pointerId, jan = document.body.classList.contains('mb-janela'), g = null, morto = false, off = pag * 6;
-      var tm = setTimeout(ergue, 450);
+      var tm = setTimeout(function(){ if(!jan && window.MiraSkill && MiraSkill.ativo) tm = setTimeout(ergue, 1100); else ergue(); }, 450);      /* mirando uma skill: so vira 'tirar da barra' segurando mais tempo */
       function ergue(){
         clearTimeout(tm); if(g || morto || H.slots[n] !== d) return;
         g = document.createElement('div'); g.style.cssText = 'position:fixed;left:' + x0 + 'px;top:' + y0 + 'px;width:44px;height:44px;margin:-54px 0 0 -22px;z-index:2147480001;pointer-events:none;border:1px solid #ffd166;box-shadow:0 2px 8px #000;background:#000';
@@ -212,6 +213,7 @@
       function dica(x, y){ var o = onde(x, y); g._t.textContent = o === -1 ? 'Solte para tirar' : o === -2 || o === n ? 'Arraste para fora' : 'Trocar de lugar'; }
       function anda(q){
         if(q.pointerId !== pid || morto) return;
+        if(!jan && window.MiraSkill && MiraSkill.ativo && onde(q.clientX, q.clientY) !== -2 && onde(q.clientX, q.clientY) !== n) MiraSkill.cancela();
         if(!g){ var D = Math.hypot(q.clientX - x0, q.clientY - y0); if(jan && D > 8) ergue(); else if(!jan && D > 14){ morto = true; clearTimeout(tm); } if(!g) return; }
         g.style.left = q.clientX + 'px'; g.style.top = q.clientY + 'px'; dica(q.clientX, q.clientY);
       }

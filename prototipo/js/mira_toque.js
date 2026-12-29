@@ -12,7 +12,7 @@
       var c = lista[i], dx = c.x - S.px, dz = c.z - S.pz, d = Math.hypot(dx, dz);
       if(d > M.alcance || d < 0.05) continue;
       var ang = Math.atan2(dx, dz), df = dif(ang, base);
-      if(analog ? df >= M.coneAnalogico : (d >= M.perto && df >= M.cone)) continue;
+      if(analog ? df >= (d < 2.2 ? 1.2 : M.coneAnalogico) : (d >= M.perto && df >= M.cone)) continue;
       var sc = d + df * (analog ? 4 : 2.5);
       if(fixo && c.m === fixo) sc -= 100;
       if(sc < bs){ bs = sc; best = { ang: ang, x: c.x, z: c.z }; }

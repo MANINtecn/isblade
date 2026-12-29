@@ -450,9 +450,12 @@ export const L2Hud = {
       }
 
       if (slotIdx >= 0 && slotIdx < 12 && self.slots[slotIdx] && !(e.repeat && self.slots[slotIdx].type === 'item')) {
+        var dS = self.slots[slotIdx];      /* [mira-skill] segurar a tecla mostra a area; soltar usa */
+        if (dS.type === 'skill' && window.MiraSkill && MiraSkill.aperta(dS.skillSlot, 'k' + (e.code || k))) return;
         self.triggerSlot(slotIdx);
       }
     });
+    window.addEventListener('keyup', function(e) { if (window.MiraSkill) MiraSkill.solta('k' + (e.code || e.key)); }, true);
   },
 
   triggerSlot: function(idx) {

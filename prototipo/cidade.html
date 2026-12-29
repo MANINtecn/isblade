@@ -775,7 +775,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
   <script src="js/pwa.js" defer></script>
   <!-- <<< CLAUDE [pwa] -->
 <script src="js/conta.js?v=5"></script><script>Conta.fluxo();</script>
-<script src="js/mobile.js?v=54"></script>
+<script src="js/mobile.js?v=55"></script>
 <script src="js/qualidade.js?v=5"></script>
 <script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=8"></script><script src="js/dano_tela.js?v=13"></script><script src="js/ss_l2.js?v=3"></script>
 <script src="js/aura_chefe.js?v=3"></script>
@@ -783,7 +783,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/mago_fx2.js?v=1"></script>
 <script src="js/clerigo_fx.js?v=9"></script>
 <script src="js/l2fx.js?v=26"></script>
-<script src="js/marca_area.js?v=1"></script><script src="js/veneno_l2.js?v=4"></script>
+<script src="js/marca_area.js?v=1"></script><script src="js/mira_skill.js?v=1"></script><script src="js/veneno_l2.js?v=4"></script>
 <script src="js/morte_l2.js?v=1"></script>
 <script src="js/vfx_l2.js?v=4"></script>
 <script src="js/mob_fx.js?v=3"></script>
@@ -793,7 +793,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/remote_vis.js?v=6"></script>
 <script src="js/diag_off.js?v=1"></script>
 <script src="js/perf_log.js?v=5"></script>
-<script src="js/mira_toque.js?v=2"></script>
+<script src="js/mira_toque.js?v=3"></script>
 <script src="js/borda_alvo.js?v=1"></script>
 <script src="js/chat.js?v=5"></script>
 <script src="js/musica.js?v=2"></script>
@@ -1195,7 +1195,8 @@ window.__cenaCongela=function(tl,u){tl.style.background='#000 url("'+u+'") cente
 
   <label><span>Estilo da Interface<small>Lineage 2: interface oficial 1:1 com barras e janelas do L2. Clean: interface translúcida compacta.</small></span><select id="cfgHud" style="margin-left:10px;padding:6px;background:#050a18;color:#fff;border:1px solid #2b3a63;border-radius:6px"><option value="classica">Lineage 2 (Oficial)</option><option value="clean">Clean (Compacta)</option></select></label>
 
-  <label><span>Mostrar alcance das skills no chão<small>Desenha no chão a área que a sua skill vai acertar (e a das skills de inimigos que voam), como o aviso dos chefes. Desligue quando já estiver acostumado.</small></span><input type="checkbox" id="cfgTelegrafo" checked></label>
+  <label><span>Câmera (teste)<small>Padrão: a de sempre. Combate: mais alta e mais longe. Isométrica: de cima e travada; o golpe vai para o cursor.</small></span><select id="cfgCam" style="margin-left:10px;padding:6px;background:#050a18;color:#fff;border:1px solid #2b3a63;border-radius:6px"><option value="padrao">Padrão</option><option value="combate">Combate</option><option value="iso">Isométrica</option></select></label>
+  <label><span>Mostrar alcance das skills no chão<small>Desenha no chão a área que a sua skill vai acertar (e a das skills de inimigos que voam), como o aviso dos chefes. Segure a skill para mirar e solte para usar. Desligue quando já estiver acostumado: a skill sai ao apertar.</small></span><input type="checkbox" id="cfgTelegrafo" checked></label>
 
   <h3 style="margin-top:14px">GRAFICOS</h3>
 
@@ -1298,7 +1299,7 @@ window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 
 import { Guardiao } from './js/guardiao.js?v=54';
-import { Net } from './js/net.js?v=100';
+import { Net } from './js/net.js?v=101';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -1317,7 +1318,7 @@ function ckSet(k,v){try{localStorage.setItem(ck(k),v);}catch(_){}}
 
 /* <<< CLAUDE [guardiao] */
 
-import { MuHud } from './js/mu_hud.js?v=69';
+import { MuHud } from './js/mu_hud.js?v=70';
 
 
 
@@ -7418,7 +7419,7 @@ function ccRecebe(m){try{
       else{S.stun=Math.max(S.stun,m.s);floatText(m.k==='medo'?'MEDO':'ATORDOADO',m.k==='medo'?'#c79bff':'#ffc83a',26,'p');}}}
 }catch(_){}}
 function updateProj(dt){
-  if(window.MagoFX)MagoFX.tick(dt);if(window.MagoFX2)MagoFX2.tick(dt);if(window.ClerigoFX)ClerigoFX.tick(dt);if(window.ElementalFX)ElementalFX.tick(dt);if(window.L2FX)L2FX.tick(dt);if(window.MarcaArea)MarcaArea.tick(dt);if(window.VenenoL2)VenenoL2.tick(dt);if(window.VfxL2)VfxL2.tick(dt);if(window.GuerreiroFX)GuerreiroFX.tick(dt);/* [guerreiro] */zonasTick(dt);
+  if(window.MagoFX)MagoFX.tick(dt);if(window.MagoFX2)MagoFX2.tick(dt);if(window.ClerigoFX)ClerigoFX.tick(dt);if(window.ElementalFX)ElementalFX.tick(dt);if(window.L2FX)L2FX.tick(dt);if(window.MarcaArea)MarcaArea.tick(dt);if(window.MiraSkill)MiraSkill.tick(dt);if(window.VenenoL2)VenenoL2.tick(dt);if(window.VfxL2)VfxL2.tick(dt);if(window.GuerreiroFX)GuerreiroFX.tick(dt);/* [guerreiro] */zonasTick(dt);
 
 
 
@@ -9454,7 +9455,7 @@ function perform(id,q){
 
 
 
-  S.face=aimAngle();/* o golpe vai para onde o mouse aponta */
+  S.face=aimAngle(curtoBas());var _presa=prende(curtoBas());/* o golpe vai para onde o mouse aponta */
 
 
 
@@ -9526,7 +9527,7 @@ function perform(id,q){
 
 
 
-  S.anim=mkAnim(id,dmg,sk,perfect,null);
+  S.anim=mkAnim(id,dmg,sk,perfect,null);S.anim.presa=_presa;/* [golpe-honesto] */
   if(WPN==='staff'&&window.MagoFX&&MagoFX.basico&&S.anim.clipMode&&(id==='sweep'||id==='thrust'||id==='spin')&&vrm&&vrm.mCast)magoBasicoIni(id);/* [mago] */
   if(WPN==='book'&&S.anim&&S.anim.clipMode&&(id==='sweep'||id==='thrust'||id==='spin'))clerigoBasicoIni(id);/* [clerigo] */
   if(L2CLS[WPN]&&!comArco()&&S.anim&&S.anim.clipMode&&(id==='sweep'||id==='thrust'||id==='spin')){elementalBasicoIni(id);conjIni();}/* [classes-l2] ataque padrao de projetil */
@@ -9602,7 +9603,7 @@ function castSkill(i){
 
 
 
-  S.face=aimAngle();var alvoMira=sk.mira?pontoMira(sk):null;if(alvoMira)S.face=alvoMira.ang;/* [mira] */
+  S.face=aimAngle(curtoSk(sk));var _presa=prende(curtoSk(sk)),alvoMira=sk.mira?pontoMira(sk):null;if(alvoMira)S.face=alvoMira.ang;/* [mira] */
 
 
 
@@ -9618,7 +9619,7 @@ function castSkill(i){
 
 
 
-  S.anim=mkAnim(sk.pose,dmg,null,false,sk);conjIni();if(alvoMira)S.anim.alvo=alvoMira;/* [mira] */if(window.RemoteVis&&RemoteVis.meu){try{var _aM=S.anim,_apM=RemoteVis.meu(sk,S.px,S.pz,S.face,alvoMira,undefined,_aM.conj?_aM.hitT+((sk.area&&sk.area.delay)||0):0,_aM.conj?function(){return {x:S.px,z:S.pz,f:aimAngle()};}:null);if(_apM&&_aM.conj)_aM.apagaMarca=_apM;}catch(_){}}/* [telegrafo] alcance da skill no chao */
+  S.anim=mkAnim(sk.pose,dmg,null,false,sk);S.anim.presa=_presa;conjIni();if(alvoMira)S.anim.alvo=alvoMira;/* [mira] */if(window.RemoteVis&&RemoteVis.meu){try{var _aM=S.anim,_apM=RemoteVis.meu(sk,S.px,S.pz,S.face,alvoMira,undefined,_aM.conj?_aM.hitT+((sk.area&&sk.area.delay)||0):0,_aM.conj?function(){return {x:S.px,z:S.pz,f:aimAngle()};}:null);if(_apM&&_aM.conj)_aM.apagaMarca=_apM;}catch(_){}}/* [telegrafo] alcance da skill no chao */
 
   /* >>> CLAUDE [guardiao] 2026-10-27 — efeitos de antes do golpe (carga, voo do escudo) */ Guardiao.aoCastar(sk); /* <<< CLAUDE [guardiao] */
 
@@ -9847,7 +9848,7 @@ function applyHit(an){Net.atacou(an);REGEN.comb=performance.now()/1000;if(an.ski
 
 
 
-  var foraBoss=(an.skill&&an.skill.linha)?(function(){var LN=an.skill.linha,sf=Math.sin(S.face),cf=Math.cos(S.face),ax=S.px+sf*(LN.ini||.8),az=S.pz+cf*(LN.ini||.8);return distSeg(S.ex,S.ez,ax,az,ax+sf*LN.comp,az+cf*LN.comp)>1.5+LN.larg;})():(an.p0&&an.skill&&an.skill.caminho)?(distSeg(S.ex,S.ez,an.p0.x,an.p0.z,S.px,S.pz)>1.5+(an.skill.half||1.3)):an.alvo?(Math.max(0,Math.hypot(S.ex-an.alvo.x,S.ez-an.alvo.z)-1.2)>raioMira(an)):(reach>rng||(half<3.1&&cone>half+(an.skill&&an.skill.larg?Math.atan2(1.5+an.skill.larg,Math.max(reach,.5)):0)));/* [mago] circulo no ponto mirado; [feixe-escudo] corpo do alvo + folga */
+  var foraBoss=(an.presa&&an.presa.chefe&&posPresa(an.presa))?false:(an.skill&&an.skill.linha)?(function(){var LN=an.skill.linha,sf=Math.sin(S.face),cf=Math.cos(S.face),ax=S.px+sf*(LN.ini||.8),az=S.pz+cf*(LN.ini||.8);return distSeg(S.ex,S.ez,ax,az,ax+sf*LN.comp,az+cf*LN.comp)>1.5+LN.larg;})():(an.p0&&an.skill&&an.skill.caminho)?(distSeg(S.ex,S.ez,an.p0.x,an.p0.z,S.px,S.pz)>1.5+(an.skill.half||1.3)):an.alvo?(Math.max(0,Math.hypot(S.ex-an.alvo.x,S.ez-an.alvo.z)-1.2)>raioMira(an)):(reach>rng||(half<3.1&&cone>half+(an.skill&&an.skill.larg?Math.atan2(1.5+an.skill.larg,Math.max(reach,.5)):0)));/* [mago] circulo no ponto mirado; [feixe-escudo] corpo do alvo + folga */
   if(!an.noRange&&foraBoss){if(!mobsHit)floatText('Errou','#7f8db0',16);return;}
 
 
@@ -9870,7 +9871,7 @@ function applyHit(an){Net.atacou(an);REGEN.comb=performance.now()/1000;if(an.ski
 
 
 
-    var sg=Math.min(stMax()-S.st,clamp(STROKE_GAIN_MIN+S.combo*STROKE_GAIN_STEP,STROKE_GAIN_MIN,STROKE_GAIN_MAX)*stMax()/100);
+    var sg=Math.min(stMax()-S.st,clamp(STROKE_GAIN_MIN+S.combo*STROKE_GAIN_STEP,STROKE_GAIN_MIN,STROKE_GAIN_MAX)*stMax()/100*(an.meia?.5:1));
 
 
 
@@ -10173,19 +10174,28 @@ if(/[?&]view=fp/.test(location.search))NAV.view='fp';
 
 /* [camera-segue 26/12/2026] dono: no celular o jogador alterna entre a camera livre com mira automatica (como sempre foi) e a camera que segue o personagem, com o V da mira na tela (a mesma camera e a mesma mira do PC). Botao ao lado do lapis (js/mobile.js); escolha guardada no aparelho */
 try{NAV.segue=localStorage.getItem('isblade.cam_segue')==='1';}catch(_){}
-function soToque(){return MOUSE.touch&&!NAV.segue;}
+function soToque(){return MOUSE.touch&&(!NAV.segue||NAV.iso);}
+/* [camera-teste 29/12/2026] dono: "colocaria uma camera isometrica" so para testar; a de sempre continua a padrao. combate = a mesma, mais alta e mais longe (gira normal). iso = de cima, travada, cursor livre e o golpe vai para o cursor (no celular, mira automatica). CONFIGURACOES > Camera */
+NAV.iso=false;NAV.alto=false;NAV.isoDist=17;
+(function(){var g=document.getElementById('game')||null;var p=Element.prototype.requestPointerLock;if(p)Element.prototype.requestPointerLock=function(){if(NAV.iso)return Promise.resolve();return p.apply(this,arguments);};})();
+window.__camTipo=function(v,ini){
+  if(v!==undefined){v=/^(combate|iso)$/.test(v)?v:'padrao';var era=NAV.iso?'iso':NAV.alto?'combate':'padrao';if(!ini)try{localStorage.setItem('isblade.cam_tipo',v);}catch(_){}
+    if(v!==era){if(era==='padrao')NAV.antes={d:NAV.tpDist,p:cam.pitch,y:cam.yaw};NAV.iso=v==='iso';NAV.alto=v==='combate';if(!NAV.iso&&NAV.nearB){camera.near=NAV.nearB;NAV.nearB=0;camera.updateProjectionMatrix();}var A=NAV.antes||{d:7.5,p:.28,y:cam.yaw};if(v==='combate'){NAV.tpDist=12;cam.pitch=.62;if(era==='iso')cam.yaw=A.y;}else if(v==='padrao'){NAV.tpDist=A.d;cam.pitch=A.p;if(era==='iso')cam.yaw=A.y;}S.aimM=null;S.aimT=false;if(window.BordaAlvo)BordaAlvo.alvo(null);applyMode();}
+    var c=document.getElementById('cfgCam');if(c)c.value=v;}
+  return NAV.iso?'iso':NAV.alto?'combate':'padrao';};
+(function(){var c=document.getElementById('cfgCam');if(c)c.addEventListener('change',function(){__camTipo(c.value);});})();
 window.__camSegue=function(v){if(v!==undefined){NAV.segue=!!v;try{localStorage.setItem('isblade.cam_segue',v?'1':'0');}catch(_){}S.aimM=null;S.aimT=false;if(window.BordaAlvo)BordaAlvo.alvo(null);applyMode();}return !!NAV.segue;};
 window.__camSegue.cam=cam;window.__camSegue.mobs=function(){return MOBS;};/* para os testes */
 function coneMira(x,z){var d=Math.hypot(x-S.px,z-S.pz),df=Math.abs(angDiff(cam.yaw+Math.PI,Math.atan2(x-S.px,z-S.pz)));return d>Math.max(14,alcanceBasico(.5))||df>(d<3?.7:.38)?1e9:d+df*14;}
 function camSegue(dt){/* o analogico para o lado gira a camera junto; em frente ou para tras nao gira. Dedo na camera manda; com um mob ao alcance na mira gira devagar, para nao perder ele */
-  if(!MOUSE.touch||!NAV.segue||!joy||S.pdead)return;var ag=performance.now();if(clickDrag&&clickDrag.moved){S.camMao=ag;return;}if(ag-(S.camMao||0)<500)return;
+  if(!MOUSE.touch||!NAV.segue||NAV.iso||!joy||S.pdead)return;var ag=performance.now();if(clickDrag&&clickDrag.moved){S.camMao=ag;return;}if(ag-(S.camMao||0)<500)return;
   var x=joy.dx,a=Math.abs(x);if(a<.2)return;cam.yaw-=(x>0?1:-1)*(a-.2)/.8*2*(xhEl.classList.contains('lock')?.4:1)*Math.min(dt,.05);
 }
 function applyMode(){
 
 
 
-  var dn=NAV.mode==='dn'&&!soToque();
+  var dn=NAV.mode==='dn'&&!soToque()&&!NAV.iso;
 
 
 
@@ -10205,7 +10215,7 @@ function applyMode(){
 
 
 
-    if(MOUSE.touch&&NAV.mode==='dn'){cam.dist=NAV.tpDist;cam.pitch=clamp(cam.pitch,.05,1.25);}/* [mobile 25/12] mesmo angulo baixo do computador: ve o caminho e os mobs, nao so o chao */
+    if(NAV.iso){cam.dist=NAV.isoDist;cam.pitch=.9;cam.yaw=Math.PI/4;}else if(MOUSE.touch&&NAV.mode==='dn'){cam.dist=NAV.tpDist;cam.pitch=clamp(cam.pitch,.05,1.25);}/* [mobile 25/12] mesmo angulo baixo do computador: ve o caminho e os mobs, nao so o chao */
     else{cam.dist=15;cam.pitch=.62;}
 
 
@@ -10234,7 +10244,7 @@ function applyView(){
 
 
 
-  var fp=NAV.view==='fp'&&NAV.mode==='dn';
+  var fp=NAV.view==='fp'&&NAV.mode==='dn'&&!NAV.iso;
 
 
 
@@ -10449,8 +10459,27 @@ function getMobileSoftLockAngle(){/* [toque] mira assistida (js/mira_toque.js): 
   return MiraToque.angulo(S,moveVec(),c,S.alvoM);
 }
 
-function aimAngle(){
+/* [golpe-honesto 29/12/2026] dono: "o mob ta no meu pe, a borda acende e o golpe passa". Uma regra so para a borda, a direcao e o acerto do corpo a corpo:
+   alvoPerto() = quem o golpe pega agora: o que esta na mira, se der alcance; senao o mais perto na frente (colado conta ate quase do lado). Golpe que comecou com alguem ao alcance entra nele (an.presa), como no L2 (CreatureAttack nao mede a distancia de novo na hora do golpe). */
+function curtoBas(){return !wpnCaster()&&!comArco();}
+function curtoSk(sk){return !!sk&&!sk.proj&&!sk.area&&!sk.mira&&!sk.linha&&!sk.caminho&&!sk.suporte&&sk.range>=1.5&&sk.range<=6&&(sk.half||0)<3;}
+function olharMira(){if(MOUSE.g&&!MOUSE.touch&&!NAV.locked){var x=MOUSE.g.x-S.px,z=MOUSE.g.z-S.pz;if(Math.hypot(x,z)>.3)return Math.atan2(x,z);}return cam.yaw+Math.PI;}
+function alvoPerto(){
+  if(S.pdead)return null;
+  var dm=function(m){return Math.hypot(m.x-S.px,m.z-S.pz);},ch=BOSS_ON&&!S.dead?Math.hypot(S.ex-S.px,S.ez-S.pz):1e9,chOk=ch<=alcanceBasico(.5,true),CH={chefe:1,x:S.ex,z:S.ez},am=S.aimM;
+  if(S.aimT&&chOk)return CH;if(am&&!am.dead&&dm(am)<=alcanceBasico(am.r||.5))return am;
+  var o=olharMira(),b=null,bs=1e9;
+  MOBS.forEach(function(m){if(m.dead)return;var d=dm(m);if(d>alcanceBasico(m.r||.5))return;var p=d-(m.r||.5)*.6,df=Math.abs(angDiff(o,Math.atan2(m.x-S.px,m.z-S.pz)));if(df>(p<1.4?1.9:1.1))return;var s=p+df*2;if(s<bs){bs=s;b=m;}});
+  if(chOk&&!b&&Math.abs(angDiff(o,Math.atan2(S.ex-S.px,S.ez-S.pz)))<1.1)b=CH;
+  return b;
+}
+function posPresa(p){/* onde esta o alvo do golpe em andamento; null = morreu ou fugiu para longe */if(!p)return null;var x,z,a;if(p.chefe){if(!BOSS_ON||S.dead)return null;x=S.ex;z=S.ez;a=alcanceBasico(.5,true);}else{if(p.dead)return null;x=p.x;z=p.z;a=alcanceBasico(p.r||.5);}return Math.hypot(x-S.px,z-S.pz)<=a+1.5?{x:x,z:z}:null;}
+function prende(curto){if(!curto)return null;if(!soToque())return alvoPerto();
+  var b=S.softAlvo;if(!b)return null;if(BOSS_ON&&!S.dead&&b.x===S.ex&&b.z===S.ez)return Math.hypot(S.ex-S.px,S.ez-S.pz)<=alcanceBasico(.5,true)?{chefe:1}:null;
+  var m=MOBS.filter(function(q){return !q.dead&&q.x===b.x&&q.z===b.z;})[0];return m&&Math.hypot(m.x-S.px,m.z-S.pz)<=alcanceBasico(m.r||.5)?m:null;}
+function aimAngle(curto){
   if(ORBIT)return Math.PI;
+  if(curto===undefined&&S.anim){var pP=posPresa(S.anim.presa);if(pP)return Math.atan2(pP.x-S.px,pP.z-S.pz);curto=S.anim.skill?curtoSk(S.anim.skill):curtoBas();}/* [golpe-honesto] golpe em andamento segue o alvo dele */
   /* [toque] celular: com Soft-Lock inteligente (busca automaticamente alvo proximo em cone frontal) */
   if(soToque()){
     var softAng = getMobileSoftLockAngle();
@@ -10460,6 +10489,7 @@ function aimAngle(){
 
 
 
+  if(curto){var aP=alvoPerto();if(aP)return Math.atan2(aP.x-S.px,aP.z-S.pz);}/* [golpe-honesto] */
   if(NAV.mode==='dn'){
 
 
@@ -12220,7 +12250,7 @@ function hitMobs(an,rng,half){
 
   if(!an.skill&&S.nat&&armaTipoL2()==='POLE'){if(S.nat.alc)rng*=80/66;if(S.nat.ang)half=Math.min(Math.PI,half*1.5);}/* [sa] Long Blow e Wide Blow */
   var n=0,full=half>=3.1,capL=0,LISTA=MOBS;
-  if(!an.skill&&S.nat&&armaTipoL2()==='POLE'){capL=1+(S.nat.ac|0)+(bStL2('atkCountMax').add|0);LISTA=MOBS.slice().sort(function(a,b){return Math.hypot(a.x-S.px,a.z-S.pz)-Math.hypot(b.x-S.px,b.z-S.pz);});}else if(!an.skill){capL=1;var nM=function(q){var x=q.x-S.px,z=q.z-S.pz;return Math.hypot(x,z)+Math.abs(angDiff(S.face,Math.atan2(x,z)))*2.5;};LISTA=MOBS.slice().sort(function(a,b){return nM(a)-nM(b);});}/* [um-alvo 26/12/2026] dono: o ataque padrao pega UM alvo so, como no L2 (o que esta na mira); so a lanca pega varios *//* [05/12/2026] lanca do L2: acerta 1 + Polearm Mastery (5/10) + Fell Swoop (1-5) alvos, os mais perto */
+  if(!an.skill&&S.nat&&armaTipoL2()==='POLE'){capL=1+(S.nat.ac|0)+(bStL2('atkCountMax').add|0);LISTA=MOBS.slice().sort(function(a,b){return Math.hypot(a.x-S.px,a.z-S.pz)-Math.hypot(b.x-S.px,b.z-S.pz);});}else if(!an.skill){capL=1;var nM=function(q){if(q===an.presa)return -1;var x=q.x-S.px,z=q.z-S.pz;return Math.hypot(x,z)+Math.abs(angDiff(S.face,Math.atan2(x,z)))*2.5;};LISTA=MOBS.slice().sort(function(a,b){return nM(a)-nM(b);});}/* [um-alvo 26/12/2026] dono: o ataque padrao pega UM alvo so, como no L2 (o que esta na mira); so a lanca pega varios *//* [05/12/2026] lanca do L2: acerta 1 + Polearm Mastery (5/10) + Fell Swoop (1-5) alvos, os mais perto */
 
 
 
@@ -12228,7 +12258,7 @@ function hitMobs(an,rng,half){
 
 
 
-    if(m.dead||(capL&&n>=capL))return;
+    if(m.dead||(capL&&n>=capL))return;var pz=an.presa===m&&!!posPresa(m);/* [golpe-honesto] */
 
 
 
@@ -12237,11 +12267,11 @@ function hitMobs(an,rng,half){
 
 
     if(an.skill&&an.skill.linha){var LN=an.skill.linha,lsf=Math.sin(S.face),lcf=Math.cos(S.face),lax=S.px+lsf*(LN.ini||.8),laz=S.pz+lcf*(LN.ini||.8);if(distSeg(m.x,m.z,lax,laz,lax+lsf*LN.comp,laz+lcf*LN.comp)-m.r*.6>LN.larg)return;var kLin=(m.x-lax)*lsf+(m.z-laz)*lcf;}/* [fenda-luz 25/11/2026] linha: acerta quem esta em cima da fenda inteira (faixa comp x 2*larg a frente), nao num cone */else if(an.p0&&an.skill&&an.skill.caminho){if(distSeg(m.x,m.z,an.p0.x,an.p0.z,S.px,S.pz)-m.r*.6>(an.skill.half||1.3)+.2)return;}else{/* [caminho] acerta quem ficou no caminho do avanco */
-    if(reach>rng)return;
+    if(reach>rng&&!pz)return;
 
 
 
-    if(!full&&Math.abs(angDiff(S.face,Math.atan2(dx,dz)))>half+Math.atan2(m.r+(an.skill&&an.skill.larg||0),Math.max(reach,.5)))return;}/* [feixe-escudo] larg = folga minima perto do escudo */
+    if(!full&&!pz&&Math.abs(angDiff(S.face,Math.atan2(dx,dz)))>half+Math.atan2(m.r+(an.skill&&an.skill.larg||0),Math.max(reach,.5)))return;}/* [feixe-escudo] larg = folga minima perto do escudo */
 
 
 
@@ -12262,7 +12292,7 @@ function hitMobs(an,rng,half){
 
 
 
-    if(!an.skill&&S.st<stMax()){var sg=Math.min(stMax()-S.st,clamp(STROKE_GAIN_MIN+S.combo*STROKE_GAIN_STEP,STROKE_GAIN_MIN,STROKE_GAIN_MAX)*stMax()/100);S.st+=sg;floatText('+'+(Math.round(sg*10)/10)+' EST','#f5c451',14,'p');}
+    if(!an.skill&&S.st<stMax()){var sg=Math.min(stMax()-S.st,clamp(STROKE_GAIN_MIN+S.combo*STROKE_GAIN_STEP,STROKE_GAIN_MIN,STROKE_GAIN_MAX)*stMax()/100*(an.meia?.5:1));S.st+=sg;floatText('+'+(Math.round(sg*10)/10)+' EST','#f5c451',14,'p');}
 
 
 
@@ -15461,7 +15491,7 @@ gc.addEventListener('contextmenu',function(e){e.preventDefault();});
 
 
 gc.addEventListener('pointerdown',function(e){
-  if(e.pointerType==='mouse'&&e.button===0&&!NAV.locked){var _mc=mobNoClique(e.clientX,e.clientY);if(_mc){poeAlvo(_mc);try{SFX.play('ui');}catch(_){}if(NAV.mode==='dn')return;}else if(S.alvoM&&e.shiftKey){poeAlvo(null);if(NAV.mode==='dn')return;}}/* [alvo 05/12] mouse livre (M ou Esc): clicar no mob escolhe o alvo */
+  if(e.pointerType==='mouse'&&e.button===0&&!NAV.locked){var _mc=mobNoClique(e.clientX,e.clientY);if(_mc){poeAlvo(_mc);try{SFX.play('ui');}catch(_){}if(NAV.mode==='dn'&&!NAV.iso)return;}else if(S.alvoM&&e.shiftKey){poeAlvo(null);if(NAV.mode==='dn')return;}}/* [alvo 05/12] mouse livre (M ou Esc): clicar no mob escolhe o alvo */
 
 
 
@@ -15557,7 +15587,7 @@ gc.addEventListener('pointermove',function(e){
 
 
 
-    cam.yaw-=e.movementX*.0022;cam.pitch=clamp(cam.pitch+e.movementY*.0022,fpv?-1.35:-.35,fpv?1.35:1.25);
+    cam.yaw-=e.movementX*.0022;cam.pitch=clamp(cam.pitch+e.movementY*.0022,fpv?-1.35:NAV.alto?.3:-.35,fpv?1.35:1.25);
 
 
 
@@ -15601,7 +15631,7 @@ gc.addEventListener('pointermove',function(e){
 
 
 
-      cam.yaw-=cdx*.006;cam.pitch=clamp(cam.pitch+cdy*.005,NAV.segue?-.35:.05,NAV.segue?1.25:1.3);
+      if(!NAV.iso){cam.yaw-=cdx*.006;cam.pitch=clamp(cam.pitch+cdy*.005,NAV.alto?.3:NAV.segue?-.35:.05,NAV.segue?1.25:1.3);}
 
 
 
@@ -15714,7 +15744,7 @@ gc.addEventListener('pointercancel',pointerEnd);
 
 
 
-gc.addEventListener('wheel',function(e){e.preventDefault();if(NAV.mode==='dn'&&!MOUSE.touch){NAV.tpDist=clamp(NAV.tpDist+e.deltaY*.01,3.5,14);cam.dist=NAV.tpDist;}else cam.dist=clamp(cam.dist+e.deltaY*.02,8,30);},{passive:false});
+gc.addEventListener('wheel',function(e){e.preventDefault();if(NAV.iso){cam.dist=NAV.isoDist=clamp(NAV.isoDist+e.deltaY*.01,11,24);return;}if(NAV.mode==='dn'&&!MOUSE.touch){NAV.tpDist=clamp(NAV.tpDist+e.deltaY*.01,3.5,NAV.alto?17:14);cam.dist=NAV.tpDist;}else cam.dist=clamp(cam.dist+e.deltaY*.02,8,30);},{passive:false});
 /* >>> CLAUDE [zoom-toque] celular: camera mais afastada por padrao (campo de visao maior) e pinca com 2 dedos no lado direito para aproximar/afastar */
 (function(){
   /* [26/12/2026] (dono) a pinca vale na tela toda: antes os 2 dedos tinham de estar no lado direito, embaixo dos botoes, e um dedo de cada lado virava andar + girar.
@@ -16033,7 +16063,7 @@ function alcanceBasico(r,chefe){/* chefe antigo: projetil pega a 1,1 m dele e o 
   if(((L2CLS[WPN]&&!comArco())||WPN==='book')&&b&&b.proj)return b.range+(chefe?1.1:r);
   if(usaGrip()&&gripL2()==='Bow')return 15+((S.nat&&S.nat.arc)||0)+(chefe?1.1:r);
   if(WPN==='staff')return ((b&&b.alcance)||10)+1.4+r*.6;
-  return MRANGE.sweep[0]+(chefe?0:r*.6);
+  return MRANGE.sweep[0]*(S.nat&&S.nat.alc&&armaTipoL2()==='POLE'?80/66:1)+(chefe?0:r*.6);
 }
 var xhEl=document.getElementById('xhair'),xdEl=document.getElementById('xdist'),wbEl=document.querySelector('#winbar div');
 
@@ -16075,8 +16105,13 @@ function corteMapa(){
   for(i=0;i<L.length;i++){var e=L[i],d=Math.hypot(e.x-c.x,e.y-c.y,e.z-c.z)-e.r,f=e.v?1:.93,v=d<220*f&&(d<30||e.r>d*.03/f);if(v!==e.v){e.v=v;e.o.userData.cortada=!v;Oclusao.aplica(e.o);/* [oclusao] js/oclusao.js junta os dois motivos */}}
 }
 /* [ritmo-l2 26/12/2026] dono: ritmo do L2 no ataque padrao. Intervalo entre golpes = 500 / vel. de ataque (aCis: 500000 ms), com Haste e arma; conta do inicio de um golpe ao inicio do outro. Mago fica com o tempo da conjuracao */
-function golpeRitmo(){var I=((!wpnCaster()||comArco())&&S.nat)?500/Math.max(50,conjNatS().spd):0,an=S.anim;S.proxB=I?performance.now()/1000+I:0;WINDOW=Math.max(1.6,I+.7);
-  if(I&&an&&an.clipMode&&an.total>I*.95){var f=an.total/(I*.95);an.total/=f;an.hitT/=f;an.sp=(an.sp||1)*f;if(an.act&&an.act.setEffectiveTimeScale)an.act.setEffectiveTimeScale(an.sp);}/* muito rapido: a animacao acelera junto e cabe no intervalo */
+function golpeRitmo(){var I=((!wpnCaster()||comArco())&&S.nat)?500/Math.max(50,conjNatS().spd):0,an=S.anim,T=I,dois=!!(I&&an&&an.clipMode&&!an.skill&&curtoBas());
+  /* [golpe-duplo 29/12/2026] dono: "o ataque padrao esta lento, nao esta fluido". Dois golpes no intervalo do L2, cada um com metade do dano (como a espada dupla no aCis: doAttackHitByDual). Mesmo dano por segundo; Atk. Spd., Haste e arma contam igual.
+     Muito rapido (gesto menor que .3 s): um gesto so com os dois acertos, para nao virar borrao. */
+  if(dois){an.meia=1;an.dmg=Math.max(1,Math.round(an.dmg/2));if(I/2>=.3)T=I/2;}
+  var ag=performance.now()/1000;S.proxB=I?(ag-(S.proxB||0)<.09?S.proxB:ag)+T:0;/* batendo sem parar, o atraso de um quadro e descontado no golpe seguinte: o ritmo nao cai em tela lenta */WINDOW=Math.max(1.6,T+.7);
+  if(I&&an&&an.clipMode){var al=T*(dois?.98:.95);if(an.total>al||(dois&&an.total<al)){var f=Math.max(dois?.7:0,an.total/al);an.total/=f;an.hitT/=f;an.sp=(an.sp||1)*f;if(an.act&&an.act.setEffectiveTimeScale)an.act.setEffectiveTimeScale(an.sp);}}/* o gesto preenche o intervalo: nem corta, nem sobra tempo parado */
+  if(dois&&T===I){var h1=an.total*.3;an.hitList=[{t:h1,dmg:an.dmg},{t:h1+I*.5,dmg:an.dmg}];an.hi=0;}
 }
 function basicoSeq(){var now=performance.now()/1000,d=(now-S.lastT>WINDOW||S.node===root)?0:S.node.depth,q=getBasicCombo();return q[d%q.length];}
 window.__atkToque=function(on){S.atkToque=!!on;if(on){setTouch(true);if(!S.guard)req('stroke',basicoSeq());}};
@@ -16718,7 +16753,7 @@ function frame2(dt,T){
 
 
 
-    ray.setFromCamera(new THREE.Vector2(0,0.08),camera);
+    ray.setFromCamera(NAV.iso?new THREE.Vector2(MOUSE.x/innerWidth*2-1,-(MOUSE.y/innerHeight)*2+1):new THREE.Vector2(0,0.08),camera);
 
 
 
@@ -16743,7 +16778,7 @@ function frame2(dt,T){
 
 
 
-    var _dA=onT?Math.hypot(S.ex-S.px,S.ez-S.pz):(S.aimM?Math.hypot(S.aimM.x-S.px,S.aimM.z-S.pz):1e9);var _al=_dA<=alcanceBasico((S.aimM&&S.aimM.r)||.5,onT);xhEl.classList.toggle('lock',_al);/* [mira-alcance] */if(window.BordaAlvo)BordaAlvo.alvo(_al?(onT?enemy:(S.aimM&&(S.aimM.modelo||S.aimM.g))):null);/* [borda-alvo] */
+    var _cb=curtoBas(),_ap=_cb?alvoPerto():null,_dA=onT?Math.hypot(S.ex-S.px,S.ez-S.pz):(S.aimM?Math.hypot(S.aimM.x-S.px,S.aimM.z-S.pz):1e9);var _al=_cb?!!_ap:_dA<=alcanceBasico((S.aimM&&S.aimM.r)||.5,onT);xhEl.classList.toggle('lock',_al);/* [mira-alcance] */if(window.BordaAlvo)BordaAlvo.alvo(!_al?null:_cb?(_ap.chefe?enemy:(_ap.modelo||_ap.g)):(onT?enemy:(S.aimM&&(S.aimM.modelo||S.aimM.g))));/* [borda-alvo] */
 
 
 
@@ -16845,7 +16880,7 @@ function frame2(dt,T){
 
 
 
-        applyHit({id:an.id,dmg:hh.dmg,sk:null,perfect:false,skill:an.skill,part:an.hi,parts:an.hitList.length});
+        applyHit({id:an.id,dmg:hh.dmg,sk:null,perfect:false,skill:an.skill,part:an.hi,parts:an.hitList.length,presa:an.presa,meia:an.meia,ss:an.meia?an.ss:undefined});
 
 
 
@@ -17478,7 +17513,7 @@ function frameBody(nowMs){
 
 
 
-  camSegue(dt);if(NAV.mode==='dn'&&!soToque()&&!ORBIT){
+  camSegue(dt);if(NAV.mode==='dn'&&!soToque()&&!ORBIT&&!NAV.iso){
 
 
 
@@ -17542,7 +17577,7 @@ function frameBody(nowMs){
 
 
 
-    camera.position.set(focus.x+Math.sin(cam.yaw)*cp*dd+(Math.random()-.5)*S.shake,focus.y+Math.sin(cam.pitch)*dd+(Math.random()-.5)*S.shake*.6,focus.z+Math.cos(cam.yaw)*cp*dd);camColide('orb',focus.x,focus.y+.4,focus.z,dt);/* [camera] idem na camera orbital (celular) */
+    camera.position.set(focus.x+Math.sin(cam.yaw)*cp*dd+(Math.random()-.5)*S.shake,focus.y+Math.sin(cam.pitch)*dd+(Math.random()-.5)*S.shake*.6,focus.z+Math.cos(cam.yaw)*cp*dd);if(!NAV.iso)camColide('orb',focus.x,focus.y+.4,focus.z,dt);/* [camera] idem na camera orbital (celular) */
 
 
 
@@ -17555,6 +17590,7 @@ function frameBody(nowMs){
 
 
     camera.lookAt(focus.x,focus.y+.6,focus.z);
+    if(NAV.iso){var nI=Math.max(.3,camera.position.distanceTo(focus)-3.2);if(!NAV.nearB)NAV.nearB=camera.near;if(Math.abs(camera.near-nI)>.05){camera.near=nI;camera.updateProjectionMatrix();}}/* [camera-teste] isometrica: parede, telhado ou arvore entre a camera e o personagem nao tampa a visao (nem e desenhada) */
 
 
 
@@ -17650,7 +17686,7 @@ buildPad();buildSkills();renderMastery();initInv();renderHud();renderChain();ren
 
 
 
-if(NAV.mode==='dn'){cam.pitch=.28;cam.yaw=0;}voltaCamera();/* [volta] */
+if(NAV.mode==='dn'){cam.pitch=.28;cam.yaw=0;}voltaCamera();/* [volta] */try{__camTipo(localStorage.getItem('isblade.cam_tipo')||'padrao',true);}catch(_){}/* [camera-teste] */
 
 
 
@@ -18865,7 +18901,7 @@ Guardiao.init({
 
 /* >>> CLAUDE [net] 2026-10-28 — liga o cliente de rede (multiplayer) ao jogo */
 try{MagoFX.init(THREE,FXCENA);}catch(_){}/* [mago] efeitos da Shuriken de Vento */
-try{MagoFX2.init(THREE,FXCENA);}catch(_){}try{ClerigoFX.init(THREE,FXCENA);}catch(_){}try{Object.keys(DATA.armas||{}).forEach(function(k){var w=DATA.armas[k];if(w&&w.sons)SFX.addSons(w.sons,k===WPN);});}catch(_){}/* [classes-l2] sons nativos de cada classe (so baixa os da sua) */try{L2FX.init(THREE,scene);}catch(_){}/* [l2fx] efeitos nativos do L2 (posicao absoluta) */try{ElementalFX.init(THREE,FXCENA);}catch(_){}/* [elemental] */try{GuerreiroFX.init(THREE,FXCENA);}catch(_){}try{RemoteVis.init(THREE,scene,function(x,z){return fxChao(x,z);});}catch(_){}try{GuerreiroFX.preparar({renderer:renderer,camera:camera,scene:scene,rt:function(){if(BLOOM.on){bloomInit();return BLOOM.rt;}return null;},rig:function(){return WPN==='sword'?vrm:null;}});}catch(_){}/* [guerreiro] sobe texturas e compila os shaders dos efeitos antes da 1a skill *//* [guerreiro] *//* [clerigo] *//* [mago] skills 2 a 5 (js/mago_fx2.js) */
+try{MagoFX2.init(THREE,FXCENA);}catch(_){}try{ClerigoFX.init(THREE,FXCENA);}catch(_){}try{Object.keys(DATA.armas||{}).forEach(function(k){var w=DATA.armas[k];if(w&&w.sons)SFX.addSons(w.sons,k===WPN);});}catch(_){}/* [classes-l2] sons nativos de cada classe (so baixa os da sua) */try{L2FX.init(THREE,scene);}catch(_){}/* [l2fx] efeitos nativos do L2 (posicao absoluta) */try{ElementalFX.init(THREE,FXCENA);}catch(_){}/* [elemental] */try{GuerreiroFX.init(THREE,FXCENA);}catch(_){}try{if(window.MiraSkill)MiraSkill.init({THREE:THREE,cena:scene,chao:function(x,z){return fxChao(x,z);},sk:function(i){return SK[i];},usa:function(i){req('skill',i);},livre:function(i){var k=SK[i];return !!k&&k.pronta!==false&&(k.unlock||0)<=mastLevel()&&!S.pdead&&!(S.cd[i]>0);},mira:function(k){var f=aimAngle(curtoSk(k)),p=null;if(k.mira)p=pontoMira(k);else if(k.area){var d=Math.min(+k.range||8,8);p={x:S.px+Math.sin(f)*d,z:S.pz+Math.cos(f)*d};}return {f:p&&p.ang!==undefined?p.ang:f,x:p?p.x:S.px,z:p?p.z:S.pz,px:S.px,pz:S.pz};}});/* [mira-skill] */RemoteVis.init(THREE,scene,function(x,z){return fxChao(x,z);});}catch(_){}try{GuerreiroFX.preparar({renderer:renderer,camera:camera,scene:scene,rt:function(){if(BLOOM.on){bloomInit();return BLOOM.rt;}return null;},rig:function(){return WPN==='sword'?vrm:null;}});}catch(_){}/* [guerreiro] sobe texturas e compila os shaders dos efeitos antes da 1a skill *//* [guerreiro] *//* [clerigo] *//* [mago] skills 2 a 5 (js/mago_fx2.js) */
 try{PerfLog.init(renderer,scene,function(){var o={pg:'cidade'};try{var st=Net.status();o.mapa=st.mapa;o.canal=st.canal;o.rem=st.remotos;}catch(e){}try{o.mobs=MOBS.length;}catch(e){}try{o.dg=!!DG.on;}catch(e){}try{o.boss=!!BOSS_ON;}catch(e){}return o;});}catch(_){}/* [perf] log de desempenho (so no aparelho; Config > LOG DE DESEMPENHO) */
 try{Chat.init({enviar:function(t,c){if(malhaComando(t))return;/* [malha] */if(!Net.chat(t,c))Chat.sistema('Sem conexao com o servidor: a mensagem nao foi enviada.');}});}catch(_){}/* [chat] Enter abre; # = grupo */
 try{ItemInfo.init({base:baseOf,classe:function(){return S.classe;},veste:function(id){return Object.keys(INV.equip).some(function(s){var i=INV.equip[s]&&findItem(INV.equip[s]);return !!(i&&i.base==='l2_'+id);});}});}catch(e){console.warn('ItemInfo',e);}/* [item-info] status dos itens como no L2 */try{Loja.init({estado:lojaEstado,comprar:function(l,id,q){Net.loja('comprar',{loja:l,id:id,qtd:q});},vender:function(uid){Net.loja('vender',{uid:uid});},encantar:function(uid){Net.loja('encantar',{uid:uid});},sa:function(uid,alvo){Net.loja('sa',{uid:uid,alvo:+alvo});},cristal:function(cor){Net.loja('cristal',{cor:cor});},arm:function(k,o){Net.arm(k,o);},desc:function(i){var b=baseOf(i.base),r=ITM.rarities[i.rar]||{};return {nome:b?b.name:i.base,cor:r.css,raridade:r.name};},usar:usarConsumivel,equip:function(id){var b=baseOf(id);if(!b||(b.weapon&&!armaServe(b)))return null;if(b.tipo&&ITM.armaduraClasse&&S.classe){var _tp=ITM.armaduraClasse[S.classe];if(_tp&&_tp.indexOf(b.tipo)<0)return null;}return {preco:b.l2&&b.preco>0?Math.round(b.preco*1.15):0,nome:b.name,slot:b.slot,grau:b.grau||'sem',tag:grauTag(b),stats:statTxt(b.stats),tipo:ITM.slots[b.slot],ico:window.InvUI?InvUI.icone(b,{tam:30}):''};}});}catch(_){}/* [loja] tecla H = pocao; [graus] equipamento a venda */

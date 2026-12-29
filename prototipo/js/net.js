@@ -957,7 +957,7 @@ export const Net = (function(){
   N.mhit = function(id, d, an){      /* [fase5] alem do dano do cliente (usado so em mob que nao e do L2), diz QUAL golpe acertou: o servidor calcula o dano pela formula do L2 */
     if(!N.on) return; var o = { t: 'mhit', id: id, d: Math.round(d) };
     if(an){ if(an.skill && an.skill.bas) o.k = 'b';      /* [dano-tela 25/12] ataque padrao que voa (Wind Strike do mago, flecha, Lamina de Luz): ia sem dizer o golpe, entao nao tinha numero nem a formula do L2 */
-      else if(an.skill){ var sk = ctx.skills(), i = -1; for(var j = 0; j < sk.length; j++) if(sk[j].name === an.skill.name){ i = j; break; } if(i >= 0){ o.k = 's'; o.i = i; if(typeof an.mc === 'number') o.mc = an.mc; } } else if(an.id && BASICOS[an.id]) o.k = 'b'; }
+      else if(an.skill){ var sk = ctx.skills(), i = -1; for(var j = 0; j < sk.length; j++) if(sk[j].name === an.skill.name){ i = j; break; } if(i >= 0){ o.k = 's'; o.i = i; if(typeof an.mc === 'number') o.mc = an.mc; } } else if(an.id && BASICOS[an.id]) o.k = 'b'; if(an.meia) o.h = 1; }      /* [golpe-duplo] metade do golpe */
     send(o); };
   N.mfx = function(id, o){ if(N.on) send({ t: 'mfx', id: id, k: o.k, x: Math.round((o.x || 0) * 100) / 100, z: Math.round((o.z || 0) * 100) / 100, s: o.s || 0, so: o.so || undefined, a: o.a || undefined }); };
   N.refleteMob = function(de){ if(N.on) send({ t: 'mrefl', de: de }); };      /* [24/12/2026] o golpe do mob entrou com Reflect ligado */
@@ -970,7 +970,7 @@ export const Net = (function(){
   N.atacou = function(an){
     if(!N.on || !an) return; if(an.clerB){ send({ t: 'atk', k: 'b', id: an.id, f: r2(ctx.getS().face) }); return; }      /* [clerigo] Lamina de Luz: o servidor faz o projetil voar */ if(an.magoB || an._tarde) return; if(an.noRange && an.skill) return;      /* acerto do proprio projetil em mob/chefe nao e um novo disparo */ var S = ctx.getS();
     if(an.skill){ var sk = ctx.skills(), i = -1; for(var j = 0; j < sk.length; j++) if(sk[j].name === an.skill.name){ i = j; break; } if(i < 0) return; var om = { t: 'atk', k: 's', i: i, f: r2(S.face), p: an.part || 1 }; if(typeof an.mc === 'number') om.mc = an.mc;      /* [feixe-escudo] multiplicador da carga (o servidor limita pelo "carga" do JSON) */ if(an.skill.suporte && ctx.alvoSuporte) om.al = ctx.alvoSuporte(an.skill) || 0; if(an.skill.suporte && an.skill.suporte.tipo === 'corpo') om.co = S.corpoId || 0;      /* corpo mirado */      /* [clerigo] aliado na mira */ if(an.skill.area && an.alvo){ om.x = r2(an.alvo.x); om.z = r2(an.alvo.z); om.d = r2(an.skill.area.delay || .8); } if(an.skill.caminho && an.p0){ om.x0 = r2(an.p0.x); om.z0 = r2(an.p0.z); } send(om); }      /* [caminho] Investida: ponto de partida (para o servidor conferir o corredor) */      /* skill de area (meteoro, coluna): ponto mirado + tempo do aviso */
-    else if(an.id && BASICOS[an.id]) send({ t: 'atk', k: 'b', id: an.id, f: r2(S.face) });
+    else if(an.id && BASICOS[an.id]) send({ t: 'atk', k: 'b', id: an.id, f: r2(S.face), h: an.meia ? 1 : undefined });
   };
   /* ---- dungeon em grupo ---- */
   N.dg = function(o){ if(!N.on) return false; o.t = 'dg'; send(o); return true; };

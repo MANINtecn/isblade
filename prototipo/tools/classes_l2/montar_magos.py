@@ -170,7 +170,7 @@ def skill(A, sid, nome_pose, kind, extra):
         if (cr or 0) <= 200 and rr: s['range'] = round(rr * K, 1)      # golpe em area a frente (Sonic Buster: TARGET_AREA com castRange 40 = raio em volta do alvo colado)
     elif kind == 'carga': s['suporte'] = {'tipo': 'carga'}      # Sonic Focus: so carrega a espada (o servidor soma e manda o numero)
     elif kind == 'travada': s['pronta'] = False; s['motivo'] = extra.pop('motivo', '')      # skill do L2 cuja mecanica ainda nao existe aqui: aparece no livro, travada (dono 29/11/2026)
-    elif kind == 'melee': s['range'] = extra.pop('alcance', 3.2); s['half'] = extra.pop('abertura', 0.9); s['dur'] = 0.3
+    elif kind == 'melee': s['range'] = extra.pop('alcance', 3.6); s['half'] = extra.pop('abertura', 0.9); s['dur'] = 0.3
     elif kind == 'aura': s['half'] = 3.14; s['range'] = round((rr or extra.pop('rr', 200)) * K, 1); extra.pop('rr', None)
     elif kind == 'confunde':      # [24/12/2026] Confusion / Curse Discord: o mob da mira bate nos outros em volta (troca de alvo a cada `time` s); Confusion tambem pega jogador (2 s sem controle, regra DN)
         cnt, tm = int((re.search(r'count="(\d+)"', sk['corpo']) or [0, 1])[1]), int(sk['efeitos'][0][1]); disc = 'ConfuseMob' in sk['corpo']
