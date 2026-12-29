@@ -163,14 +163,14 @@
   left: 50% !important;
   bottom: 12px !important;
   transform: translateX(-50%) !important;
-  width: 492px !important;
+  width: 504px !important;
   height: 46px !important;
   box-sizing: border-box !important;
-  background: transparent url("../assets/ui/l2_shortcut_bar_clean.png") no-repeat 0 0 / 492px 46px !important;
+  background: transparent url("../assets/ui/l2c/shortcut_bg.png?v=4") no-repeat 0 0 / 504px 46px !important;
   z-index: 8500 !important;
   pointer-events: all !important;
   user-select: none !important;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.85) !important;
+  box-shadow: none !important;
 }
 
 #l2-shortcut-wnd .l2-sc-slot {
@@ -801,3 +801,7 @@ body.is-touch #l2-menu-wnd {
 #stp .ms .ic.nova::after, .l2-sk-row.nova .l2-sk-ico::after { content: "NOVA"; position: absolute; left: 0; top: 0; padding: 0 2px; background: #c3202c; color: #fff; font: bold 8px/10px Tahoma, Arial, sans-serif; pointer-events: none; }
 .l2-sk-row.nova .l2-sk-ico { position: relative; }
 @media (prefers-reduced-motion: reduce) { #l2-menu-wnd .l2-mn-btn.skill[data-novas]::after { animation: none; } }
+
+/* [2a fileira 29/12/2026] segunda barra de atalhos do PC, colada em cima da primeira e arrastada junto */
+#l2-shortcut-wnd2 { position: absolute; left: 0; bottom: 46px; width: 504px; height: 46px; background: url("../assets/ui/l2c/shortcut_bg.png?v=4") no-repeat 0 0 / 504px 46px; pointer-events: all; }
+body.is-touch #l2-shortcut-wnd2 { display: none; }

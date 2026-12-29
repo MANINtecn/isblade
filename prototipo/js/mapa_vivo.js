@@ -189,6 +189,7 @@ window.MapaVivo = (function(){
         if(B.vento) try { lg(M, 'vento: ' + GramaDion.vento(THREE, g, B.vento) + ' pecas balancam'); B.vento = null; } catch(e){ console.warn('[vento-dion]', e); }      /* [grama-dion] antes da fusao */
         var n0 = fila.length, tF = performance.now(); try{ if(!window.__MV_SEM_FUSAO) fila = funde(fila, g.scene); }catch(e){ console.warn('[mapa-vivo] fusao', e); } lg(M, 'pecas: ' + n0 + ' -> ' + fila.length + ' (chamadas de desenho) em ' + Math.round(performance.now() - tF) + ' ms');
         if(window.SoloDetalhe) fila.forEach(function(o){ (Array.isArray(o.material) ? o.material : [o.material]).forEach(function(m){ SoloDetalhe.seTerreno(THREE, m, { baixa: opt.baixa }); }); });   /* [solo-detalhe] chao do mapa nitido de perto (antes do preparo de shaders abaixo) */
+        if(window.IsoFuro) fila.forEach(function(o){ (Array.isArray(o.material) ? o.material : [o.material]).forEach(function(m){ IsoFuro.mat(m); }); });      /* [iso] furo em volta do personagem; so vale na camera isometrica */
         var gr = new THREE.Group(); gr.add(g.scene); gr.position.set(M.X.x, M.X.y, M.X.z); gr.rotation.y = M.X.r; gr.name = 'MAPA_' + M.id;
         scene.add(gr); gr.updateMatrixWorld(true); gr.traverse(function(o){ o.matrixAutoUpdate = false; });
         var c = new THREE.Vector3();

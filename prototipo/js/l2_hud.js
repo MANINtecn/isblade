@@ -33,8 +33,8 @@ function perChar(k) {
 
 export const L2Hud = {
   initialized: false,
-  slots: new Array(12).fill(null),
-  keys: DEFAULT_SLOT_KEYS.slice(),
+  slots: new Array(24).fill(null),
+  keys: DEFAULT_SLOT_KEYS.concat(SLOT_KEYS_F),      /* [2a fileira 29/12/2026] slots 12 a 23 = F1 a F12, as teclas de atalho do L2 (so no PC) */
   autoSoulshot: false,
 
   /* [buffs 05/12/2026] AbnormalStatusWnd do L2: icones 24 px dos buffs ativos a direita do StatusWnd (segue a janela quando arrastada).
@@ -102,14 +102,14 @@ export const L2Hud = {
       var raw = localStorage.getItem(perChar(STORAGE_KEY));
       if (raw) {
         var parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length === 12) this.slots = parsed;
+        if (Array.isArray(parsed) && (parsed.length === 12 || parsed.length === 24)) { while (parsed.length < 24) parsed.push(null); this.slots = parsed; }
       }
       this.autoSoulshot = localStorage.getItem(perChar(AUTO_SS_KEY)) === '1';
     } catch (_) {}
 
     // Purgar apenas placeholders antigos com icone de espada ou itens sem icone nem svg e com nome generico
     var changed = false;
-    for (var i = 0; i < 12; i++) {
+    for (var i = 0; i < 24; i++) {
       var d = this.slots[i];
       if (d && d.type === 'skill') {
         var isOldPlaceholder = (d.ico && d.ico.indexOf('sword_long') !== -1) ||
@@ -131,7 +131,7 @@ export const L2Hud = {
     if (!this.initialized || !SK || !SK.length || !SK[0].l2) return;      /* so depois de carregar os atalhos salvos; so classes do L2 */
     var mudou = false, i, k, nomeIdx = {};
     SK.forEach(function(s, ix) { if (s && s.name && nomeIdx[s.name] === undefined) nomeIdx[s.name] = ix; });
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < 24; i++) {
       var d = this.slots[i];
       if (!d || d.type !== 'skill') continue;
       var s = SK[d.skillSlot];
@@ -144,7 +144,7 @@ export const L2Hud = {
     /* [skill-nova 26/12/2026] dono: skill aprendida NAO entra mais sozinha na barra. Fica na janela de Habilidades, o botao do menu acende com a quantidade e o jogador poe no slot que quiser.
        novas[nome]: 1 = ainda nao viu (conta no botao), 2 = ja abriu a janela (so o destaque no icone, ate por na barra) */
     var naBarra = {}, N = this.lerNovas(), nm = false, nomes = {};
-    for (i = 0; i < 12; i++) if (this.slots[i] && this.slots[i].type === 'skill') naBarra[this.slots[i].name] = 1;
+    for (i = 0; i < 24; i++) if (this.slots[i] && this.slots[i].type === 'skill') naBarra[this.slots[i].name] = 1;
     for (k = 0; k < SK.length; k++) {
       var sk = SK[k]; if (sk && sk.name) nomes[sk.name] = 1;
       if (!sk || sk.pronta === false || (sk.unlock || 0) > nivel || vistos[sk.name] || naBarra[sk.name]) continue;
@@ -208,9 +208,11 @@ export const L2Hud = {
       scWnd.id = 'l2-shortcut-wnd';
       scWnd.className = 'ui';
       var slotsHtml = '';
-      for (var i = 0; i < 12; i++) {
-        var sx = SHORTCUT_SLOT_X[i];
-        var badgeKey = this.keys[i] || SLOT_KEYS_F[i];
+      var toque = document.body.classList.contains('is-touch') || (window.QUAL && QUAL.touch);
+      for (var i = 0; i < (toque ? 12 : 24); i++) {
+        if (i === 12) slotsHtml += '<div id="l2-shortcut-wnd2">';
+        var sx = SHORTCUT_SLOT_X[i % 12];
+        var badgeKey = this.keyOf(i);
         slotsHtml += `
           <div class="l2-sc-slot" data-slot="${i}" style="left:${sx}px;" title="Slot ${i + 1} (Tecla: ${badgeKey})">
             <div class="l2-sc-icon"></div>
@@ -221,7 +223,7 @@ export const L2Hud = {
           </div>
         `;
       }
-      scWnd.innerHTML = slotsHtml;
+      scWnd.innerHTML = slotsHtml + (toque ? '' : '</div>');
       document.body.appendChild(scWnd);
     }
 
@@ -336,7 +338,7 @@ export const L2Hud = {
       /* [limpa-slot 26/12/2026] como no L2: arrastar o atalho para fora da barra tira ele de la (o clique direito nos tiros so liga/desliga) */
       slotEl.addEventListener('dragend', function(e) {
         var r = document.getElementById('l2-shortcut-wnd').getBoundingClientRect(), x = e.clientX, y = e.clientY;
-        if (e.dataTransfer.dropEffect !== 'none' || !self.slots[idx] || (x >= r.left - 12 && x <= r.right + 12 && y >= r.top - 12 && y <= r.bottom + 12)) return;
+        if (e.dataTransfer.dropEffect !== 'none' || !self.slots[idx] || (x >= r.left - 12 && x <= r.right + 12 && y >= r.top - 58 && y <= r.bottom + 12)) return;
         self.slots[idx] = null; self.saveSlots(); self.sync();
       });
       slotEl.addEventListener('dragover', function(e) {
@@ -378,6 +380,14 @@ export const L2Hud = {
 
   setupKeyboard: function() {
     var self = this;
+    window.addEventListener('keydown', function(e) {      /* [2a fileira] com atalho no slot, a tecla F e do jogador; o F10 da conta admin continua abrindo o painel */
+      var m = /^F([1-9]|1[0-2])$/.exec(e.key); if (!m || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      var i = 11 + (+m[1]), d = self.slots[i]; if (!d || (m[1] === '10' && window.Net && Net.adm)) return;
+      e.preventDefault(); e.stopImmediatePropagation(); if (e.repeat && d.type !== 'skill') return;
+      if (d.type === 'skill' && window.MiraSkill && MiraSkill.aperta(d.skillSlot, 'k' + (e.code || e.key))) return;
+      self.triggerSlot(i);
+    }, true);
     window.addEventListener('keydown', function(e) {
       if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
       if (window.__soUsar) return;      /* [mobile 25/12] botao FALAR/ENTRAR do celular: a tecla E so conversa, nao dispara a skill do atalho E */
@@ -427,7 +437,7 @@ export const L2Hud = {
 
       // 1. Teclas diretas atribuídas aos slots (Q, E, R, F, T, G / 1 a 6)
       var slotIdx = -1;
-      for (var i = 0; i < 12; i++) {
+      for (var i = 0; i < 24; i++) {
         var sk = (self.keys[i] || '').toLowerCase();
         if (sk && sk === kLow) {
           slotIdx = i;
@@ -443,13 +453,10 @@ export const L2Hud = {
         }
       }
 
-      // 3. F1 a F12
-      if (slotIdx === -1 && /^F([1-9]|1[0-2])$/.test(k)) {
-        e.preventDefault();
-        slotIdx = parseInt(k.substring(1), 10) - 1;
-      }
+      // 3. F1 a F12 = segunda fileira (tratadas em capturaF, antes das outras telas); vazias nao abrem nada do navegador
+      if (/^F([1-9]|1[0-2])$/.test(k)) { e.preventDefault(); return; }
 
-      if (slotIdx >= 0 && slotIdx < 12 && self.slots[slotIdx] && !(e.repeat && self.slots[slotIdx].type !== 'skill')) {
+      if (slotIdx >= 0 && slotIdx < 24 && self.slots[slotIdx] && !(e.repeat && self.slots[slotIdx].type !== 'skill')) {
         var dS = self.slots[slotIdx];      /* [mira-skill] segurar a tecla mostra a area; soltar usa */
         if (dS.type === 'skill' && window.MiraSkill && MiraSkill.aperta(dS.skillSlot, 'k' + (e.code || k))) return;
         self.triggerSlot(slotIdx);
@@ -501,7 +508,7 @@ export const L2Hud = {
       var autoEl = slotEl.querySelector('.l2-sc-auto-border');
       var keyEl = slotEl.querySelector('.l2-sc-key');
 
-      if (keyEl) keyEl.textContent = self.keys[idx] || SLOT_KEYS_F[idx];
+      if (keyEl) keyEl.textContent = self.keyOf(idx);
 
       if (!data) {
         if (iconEl) iconEl.innerHTML = '';
@@ -563,7 +570,7 @@ export const L2Hud = {
   tiraAcabados: function() {
     var I = typeof window.__invDados === 'function' ? window.__invDados() : null, L = window.Loja && window.Loja.dados && window.Loja.dados(), mudou = false;
     if (!I || !I.srv || !L || !L.consumiveis) return;
-    for (var i = 0; i < 12; i++) {
+    for (var i = 0; i < 24; i++) {
       var d = this.slots[i], id = d && d.type === 'item' && !d.uid && (d.consumKey || d.id);
       if (id && L.consumiveis[id] && !((I.consum[id] | 0) > 0)) { this.slots[i] = null; mudou = true; }
     }
@@ -646,7 +653,7 @@ export const L2Hud = {
   },
 
   keyOf: function(i) {
-    return this.keys[i] || SLOT_KEYS_F[i] || ('Slot ' + (i + 1));
+    return this.keys[i] || SLOT_KEYS_F[i % 12] || ('Slot ' + (i + 1));
   },
 
   setKey: function(i, k) {
@@ -660,14 +667,14 @@ export const L2Hud = {
   },
 
   resetKeys: function() {
-    this.keys = DEFAULT_SLOT_KEYS.slice();
+    this.keys = DEFAULT_SLOT_KEYS.concat(SLOT_KEYS_F);
     this.saveSlots();
     this.sync();
   },
 
   keyTrigger: function(k) {
     var kLow = (k || '').toLowerCase();
-    for (var i = 0; i < 12; i++) {
+    for (var i = 0; i < 24; i++) {
       if ((this.keys[i] || '').toLowerCase() === kLow) {
         if (this.slots[i] && this.slots[i].type !== 'skill') return true;      /* [atalho-unico 26/12/2026] so avisa que a tecla e de um item: quem usa e o ouvinte da barra (antes o item era usado duas vezes) */
       }

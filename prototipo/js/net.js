@@ -1028,7 +1028,7 @@ export const Net = (function(){
      Devolve false para o que ainda nao existe no jogo (a janela avisa "em breve"). */
   N.enviar = function(o){ send(o); };
   N.acao = function(cmd){
-    if(cmd === 'Pickup'){ if(!window.ChaoItens || !ChaoItens.perto(20)) ctx.sysMsg('Nenhum item no chão por perto.'); return true; }      /* [chao] acao nativa Pick Up */
+    if(cmd === 'Pickup'){ if(window.ChaoItens) ChaoItens.perto(20); return true; }      /* [chao] acao nativa Pick Up */
     if(window.AcoesL2 && AcoesL2.faz(cmd)) return true;      /* [acoes 29/12/2026] sociais e sentar */
     if(cmd === 'attack'){ if(window.__atkToque){ window.__atkToque(true); setTimeout(function(){ window.__atkToque(false); }, 120); } return true; }
     var al = alvo(), g = N.grupo, souLider = !!(g && g.lider === N.sid), sem = function(m){ ctx.sysMsg(m); return true; };

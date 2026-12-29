@@ -51,7 +51,7 @@ window.Oclusao = (function(){
   O.tick = function(cam, r){
     if(!O.on || !r) return; var agora = performance.now(); if(r !== raiz || agora - tConta > 3000){ tConta = agora; lista(r); if(!O.on) return; }
     var c = cam.position, q = null, ce = 0, fx = -1, k = '', g;
-    for(g = 0; g < G.length; g++){ var h = G[g], ix = Math.round((c.x - h.x) / h.p), iz = Math.round((c.z - h.z) / h.p); if(ix < 0 || iz < 0 || ix >= h.nx || iz >= h.nz) continue;
+    if(!O.livre) for(g = 0; g < G.length; g++){ var h = G[g], ix = Math.round((c.x - h.x) / h.p), iz = Math.round((c.z - h.z) / h.p); if(ix < 0 || iz < 0 || ix >= h.nx || iz >= h.nz) continue;
       ce = iz * h.nx + ix; var a = c.y - h.base[ce]; if(!(a >= -.4) || a > FAIXA[2]) continue; fx = a <= FAIXA[0] ? 0 : a <= FAIXA[1] ? 1 : 2; q = h; k = g + ':' + ce + ':' + fx; break; }
     if(k === chave) return; chave = k; atual = q; if(q && q.alvo) atOff = (fx * q.nx * q.nz + ce) * q.nb; var off = q ? (fx * q.nx * q.nz + ce) * NB : 0, b = q && q.bits, n = 0, i, j, perto = q && q.p > 8 ? 30 : 4;
     for(i = 0; i < L.length; i++){ var e = L[i], v = !q; if(!v){ for(j = 0; j < e.pi.length; j++){ var w = e.pi[j]; if(b[off + (w >> 3)] & (1 << (w & 7))){ v = true; break; } } if(!v && Math.hypot(e.x - c.x, e.y - c.y, e.z - c.z) - e.r < perto && e.r < 15) v = true; }
