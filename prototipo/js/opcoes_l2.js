@@ -7,7 +7,7 @@
    Visual em css/hud_l2c.css (secao OPCOES). */
 (function(){
   'use strict';
-  var I = 'assets/ui/l2c/';
+  var I = 'assets/ui/l2c/', VERSAO = '30/12-1';      /* subir a cada publicacao: o jogador le em Opcoes > Video */
   function $(id){ return document.getElementById(id); }
   function el(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; }
 
@@ -79,6 +79,10 @@
     linha(pgs[0], 38, 'Interface', guarda.querySelector('#cfgHud'));
     caixa(pgs[0], 66, guarda.querySelector('#cfgBloom'), 'Brilho nos efeitos (bloom)');
     caixa(pgs[0], 86, guarda.querySelector('#cfgCombo') || null, 'Modo combo');
+    var TQ = !!(window.QUAL && QUAL.touch), so = el('input'); so.type = 'checkbox'; so.id = 'cfgSombra'; try { so.checked = localStorage.getItem('isblade.sombra') !== '0'; } catch(_){ so.checked = true; }      /* [30/12/2026] sombra do sol (js/sombra_sol.js) */
+    so.addEventListener('change', function(){ try { localStorage.setItem('isblade.sombra', so.checked ? '1' : '0'); } catch(_){} if(window.QUAL) QUAL.recarrega(); else location.reload(); });
+    caixa(pgs[0], TQ ? 84 : 106, so, 'Sombras');
+    var vs = el('div', 'dica', ''); vs.style.setProperty('top', TQ ? '164px' : '198px', 'important'); pgs[0].appendChild(vs); setInterval(function(){ if(!pgs[0].offsetParent) return; var q = window.SombraSol, t = 'Versão ' + VERSAO + ' · sombra ' + (q && q.on ? 'ligada' : q && q.erro ? 'com erro' : 'desligada'); if(vs.textContent !== t) vs.textContent = t; }, 700);
     var at = guarda.querySelector('#cfgAtualizar');
     if(at){ at.removeAttribute('style'); at.className = 'btn largo'; at.textContent = 'Atualizar o jogo'; at.style.top = '150px'; pgs[0].appendChild(at);
       var d = el('div', 'dica', 'Ao trocar a qualidade, você volta ao mesmo ponto.'); d.style.top = '180px'; pgs[0].appendChild(d); }
@@ -86,11 +90,17 @@
     var vol = guarda.querySelector('#cfgVol'), vv = guarda.querySelector('#cfgVolV');
     linha(pgs[1], 14, 'Volume', vol);
     if(vv){ vv.removeAttribute('style'); vv.className = 'vv'; vv.style.top = '14px'; pgs[1].appendChild(vv); }
-    caixa(pgs[1], 44, guarda.querySelector('#cfgMute'), 'Sem som');
+    var temAmb = 0, ivAmb = setInterval(function(){      /* [30/12/2026] o volume do Ambiente (js/sons_l2.js) nasce depois e ficava preso na janela antiga */
+      ['cfgMus', 'cfgAmb'].forEach(function(id, i){ var r = guarda.querySelector('#' + id), v = guarda.querySelector('#' + id + 'V'); if(!r) return; var y = i ? 34 : 54; linha(pgs[1], y, i ? 'Ambiente' : 'Música', r); if(v){ v.removeAttribute('style'); v.className = 'vv'; v.style.top = y + 'px'; pgs[1].appendChild(v); } if(i) clearInterval(ivAmb); });
+      if(++temAmb > 60) clearInterval(ivAmb); }, 500);
+    caixa(pgs[1], 78, guarda.querySelector('#cfgMute'), 'Sem som');
     /* Jogo (option3_back): teclas dos 12 slots da barra */
     var tk = guarda.querySelector('#cfgKeys'), TOQUE = !!(window.QUAL && QUAL.touch);
     linha(pgs[2], 14, 'Câmera', guarda.querySelector('#cfgCam'));      /* [29/12] tinha ficado so na janela antiga */
     caixa(pgs[2], 40, guarda.querySelector('#cfgTelegrafo'), 'Mostrar alcance das skills no chão', 14);
+    if(TOQUE && window.MobileHud){      /* [30/12/2026] dono: camera que segue a mira e mover botoes sairam da tela */
+      var cs = el('input'); cs.type = 'checkbox'; cs.checked = !!MobileHud.segue(); cs.addEventListener('change', function(){ MobileHud.segue(cs.checked); }); caixa(pgs[2], 66, cs, 'Câmera segue a mira', 14);
+      var mv = el('button', 'btn largo', 'Mover os botões da tela'); mv.type = 'button'; mv.style.top = '96px'; mv.addEventListener('click', function(e){ e.stopPropagation(); MobileHud.editar(); }); pgs[2].appendChild(mv); }
     if(TOQUE){ cfg.classList.add('toque'); cfg.appendChild(guarda); return; }      /* celular nao tem teclado: sem a lista de teclas */
     pgs[2].appendChild(Object.assign(el('div', 'rot tit', 'Teclas da barra de atalhos'), { style: 'top:66px' }));
     if(tk){ tk.classList.add('lista'); pgs[2].appendChild(tk); }

@@ -91,6 +91,7 @@ for arq, cid in [('humanFighter', 'humanfighter'), ('humanMystic', 'humanmystic'
     t = open(os.path.join(ACIS, 'classes', arq + '.xml'), encoding='utf8').read(); blk = t.split('</class>')[0]
     its = re.findall(r'<item id="(\d+)"([^>]*)>', blk)      # [05/12/2026] isEquipped="false" vai para o fim: o servidor equipa o 1o item de cada slot (lutador: Squire's Sword na mao, Dagger na mochila, como no L2)
     START[cid] = [porId[int(i)] for i, a in sorted(its, key=lambda x: 'isEquipped="false"' in x[1]) if int(i) in porId]
+    if cid.endswith('fighter') and 13 in porId: START[cid].append(porId[13])      # [30/12/2026 dono] Short Bow na mochila: experimentar o arqueiro antes do nivel 20
 
 # migracao dos itens antigos
 def chave(b): return (b['slot'], b.get('grau', 'sem'), 'staff' if b.get('weapon') == 'staff' else (('sword' if b['l2'].get('tipo') == 'arma 1 mao' else 'outra') if b['slot'] == 'weapon' else None))      # [humanos 04/12] item antigo sem nome igual vira arma de 1 mao (nao adaga/arco)

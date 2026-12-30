@@ -100,6 +100,10 @@ function garante(pers){
   if(!inv.consum || typeof inv.consum !== 'object') inv.consum = {};
   for(const k of Object.keys(inv.consum)){ const n = Math.floor(+inv.consum[k] || 0); if(n > 0 && LJ && LJ.consumiveis[k]) inv.consum[k] = n; else delete inv.consum[k]; }
   inv.auto = (Array.isArray(inv.auto) ? inv.auto : []).filter((k, i, a) => ehTiro(k) && inv.consum[k] > 0 && a.indexOf(k) === i);      /* [soulshot 05/12/2026] tiros ligados (antes: 500 gratis de novo sempre que acabava) */
+  if(!inv.arcoIni && /^(human|elven|dark)fighter$/.test(pers.classe || '')){      /* [30/12/2026 dono] lutador sem 1a classe ganha UMA vez o arco mais simples do L2 (Short Bow) e 200 flechas, para experimentar o arqueiro antes do nivel 20; vale para quem ja tinha personagem */
+    const tem = inv.items.some(i => { const b = baseDe(i.base); return b && b.l2 && b.l2.arma === 'BOW'; });
+    if(tem || inv.items.length < D.bagMax){ if(!tem) inv.items.push(mkItem('l2_13', 'normal')); inv.consum.flecha = Math.max(200, inv.consum.flecha | 0); inv.arcoIni = 1; }
+  }
   if(classe === 'shield'){
     if(!inv.equip.weapon){
       const existingSwd = inv.items.find(i => { const b = baseDe(i.base); return b && b.slot === 'weapon'; });
@@ -122,7 +126,7 @@ function garante(pers){
 }
 
 /* ---- loja (data/loja.json): comprar consumivel, vender equipamento, usar consumivel ---- */
-const MAX_PILHA = 999, pilhaDe = id => (ehTiro(id) || (LJ && LJ.consumiveis[id] && LJ.consumiveis[id].flecha) || (LJ && LJ.consumiveis[id] && (LJ.consumiveis[id].siege || LJ.consumiveis[id].bau || LJ.consumiveis[id].gema || LJ.consumiveis[id].esp)) ? 99999 : MAX_PILHA), precoL2 = b => Math.max(1, Math.round((b.preco || 0) * 1.15));      /* [fase5] preco de compra do L2 = preco do item x 1,15 */
+const MAX_PILHA = 999, pilhaDe = id => (ehTiro(id) || (LJ && LJ.consumiveis[id] && LJ.consumiveis[id].flecha) || (LJ && LJ.consumiveis[id] && (LJ.consumiveis[id].siege || LJ.consumiveis[id].bau || LJ.consumiveis[id].gema || LJ.consumiveis[id].esp)) ? 99999 : MAX_PILHA), precoBase = b => (b.preco || 0) * ((b.slot === 'weapon' && LJ && LJ.descontoArma && +LJ.descontoArma[grauDe(b)]) || 1), precoL2 = b => Math.max(1, Math.round(precoBase(b) * 1.15));      /* [30/12/2026 dono] arma Sem grau e D pela metade (loja.json -> descontoArma), na compra e na revenda */      /* [fase5] preco de compra do L2 = preco do item x 1,15 */
 function comprar(pers, loja, id, qtd){
   const inv = garante(pers); if(!inv || !LJ) return 'Loja indisponivel.';
   const lista = LJ.lojas[loja]; if(!lista || lista.indexOf(id) < 0) return 'Esse comerciante nao vende isso.';
@@ -142,7 +146,7 @@ function vender(pers, uid){
   const inv = garante(pers); if(!inv || !LJ) return { erro: 'Loja indisponivel.' };
   if(equipado(inv, uid)) return { erro: 'Tire o item antes de vender.' };
   const it = inv.items.find(i => i.uid === uid); if(!it) return { erro: 'Item nao encontrado.' };
-  const G = D.graus && D.graus[grauDe(baseDe(it.base))], bv = baseDe(it.base), v = bv && bv.l2 && bv.preco > 0 ? Math.floor(bv.preco / 2) : Math.round((LJ.venda[it.rar] || 1) * ((G && G.venda) || 1)); inv.items = inv.items.filter(i => i.uid !== uid); inv.adena += v; return { erro: '', valor: v, base: it.base, rar: it.rar };
+  const G = D.graus && D.graus[grauDe(baseDe(it.base))], bv = baseDe(it.base), v = bv && bv.l2 && bv.preco > 0 ? Math.floor(precoBase(bv) / 2) : Math.round((LJ.venda[it.rar] || 1) * ((G && G.venda) || 1)); inv.items = inv.items.filter(i => i.uid !== uid); inv.adena += v; return { erro: '', valor: v, base: it.base, rar: it.rar };
 }
 /* [espolios 29/12/2026] vende material e pergaminho ao comerciante pela metade do preco de tabela (como no L2). ids = [[id, qtd]] ou 'tudo' (todos os espolios) */
 function venderEsp(pers, ids){

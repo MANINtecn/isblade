@@ -12,6 +12,10 @@
   var cesta = [], vendaSel = [], selG = null, toqueAnt = {};      /* [grade L2] lista de compra [{id, q}], lista de venda [uid], item marcado na grade ('c:id' / 'v:uid' / 'k:i') */
   fetch('data/loja.json?v=' + Date.now().toString().slice(0, -5)).then(function(r){ return r.json(); }).then(function(j){ D = j; L.atualiza(); }).catch(function(e){ console.warn('Loja: sem data/loja.json', e); });
   L.dados = function(){ return D; };
+  /* [30/12/2026 dono] arma Sem grau e D pela metade (data/loja.json -> descontoArma): mesma conta do servidor, na compra e na revenda */
+  function baseL2(b){ return b.preco * ((b.slot === 'weapon' && D && D.descontoArma && +D.descontoArma[b.grau || 'sem']) || 1); }
+  L.precoL2 = function(b){ return Math.max(1, Math.round(baseL2(b) * 1.15)); };
+  L.revendaL2 = function(b){ return Math.floor(baseL2(b) / 2); };
   /* encantamento (data/loja.json -> encantar): bonus nos status, chance e custo da proxima tentativa (o servidor usa as mesmas regras) */
   function E(){ return D && D.encantar; }
   L.bonusEnc = function(n){ var e = E(); n = n | 0; if(!e || !n) return 0; return Math.min(n, e.seguro) * e.bonus.ate_seguro + Math.max(0, n - e.seguro) * e.bonus.acima; };
@@ -136,7 +140,7 @@
       h += '<div class="pe"><span class="tot">Total: <b>' + tot.toLocaleString('pt-BR') + '</b> A</span><button type="button" data-lp="1"' + (cesta.length ? '' : ' disabled') + '>Limpar</button><button type="button" data-ok="c"' + (!cesta.length || tot > (s.adena | 0) ? ' disabled' : '') + '>Comprar</button></div>';
       if(tot > (s.adena | 0)) h += '<div class="msg" style="color:#ff8a5a">Adena insuficiente para a lista.</div>';
     } else {
-      var b = s.bolsa || [], tv = 0, prV = function(it){ return Math.round(((D.venda && D.venda[it.rar]) || 1) * (it.vm || 1)); };
+      var b = s.bolsa || [], tv = 0, prV = function(it){ return it.vl || Math.round(((D.venda && D.venda[it.rar]) || 1) * (it.vm || 1)); };
       vendaSel = vendaSel.filter(function(u){ return b.some(function(it){ return it.uid === u; }); });
       var livres = b.filter(function(it){ return vendaSel.indexOf(it.uid) < 0; });
       var EP = Object.keys(s.consum || {}).filter(function(k){ var c = D.consumiveis[k]; return c && (c.esp || c.encanta || c.gema) && (s.consum[k] | 0) > 0; }).sort(function(x, y){ return D.consumiveis[y].preco - D.consumiveis[x].preco; }), tE = 0;      /* [espolios 29/12/2026] materiais que os mobs deixam: o comerciante paga a metade do preco de tabela */

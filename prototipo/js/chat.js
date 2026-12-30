@@ -1,6 +1,6 @@
 /* Chat no estilo Lineage 2 (arena e cidade).
    Enter abre/manda; Esc fecha. Texto normal = geral (todos do seu canal/mapa). Começando com # = grupo (verde, chega em qualquer mapa).
-   No celular: botão "CHAT" no canto esquerdo. As linhas somem depois de 15 s; com o chat aberto aparece o histórico (últimas 40).
+   No celular: tira curta embaixo no centro, sempre visivel; tocar nela abre para escrever. As linhas somem depois de 15 s; com o chat aberto aparece o histórico (últimas 40).
    Uso:  Chat.init({ enviar: function(texto, canal){ Net.chat(texto, canal); } });   Chat.recebe({ n, m, c });   Chat.sistema('texto');
    Enquanto o campo está aberto, as teclas não chegam ao jogo (o evento para no campo). */
 (function(){
@@ -28,7 +28,7 @@
         ab.appendChild(b); }); box.appendChild(ab); }
     ['keydown', 'keyup', 'keypress'].forEach(function(t){ campo.addEventListener(t, function(e){ e.stopPropagation(); if(t === 'keydown'){ if(e.key === 'Enter'){ e.preventDefault(); manda(); } else if(e.key === 'Escape'){ e.preventDefault(); fecha(); } } }); });
     campo.addEventListener('blur', function(){ setTimeout(function(){ if(C.aberto && document.activeElement !== campo && !campo.value) fecha(); }, 150); });
-    if(toque()){ btn = document.createElement('button'); btn.id = 'chatBtn'; btn.type = 'button'; btn.textContent = 'CHAT'; btn.addEventListener('click', function(e){ e.stopPropagation(); C.aberto ? fecha() : abre(); }); document.body.appendChild(btn); }
+if(toque()) log.addEventListener('click', function(e){ if(!C.aberto){ e.stopPropagation(); abre(); } });      /* [30/12/2026] dono: sem botao CHAT; tocar na tira do chat abre para escrever */
     window.addEventListener('keydown', function(e){
       if(e.key !== 'Enter' || C.aberto || e.repeat) return;
       var a = document.activeElement; if(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || a.isContentEditable)) return;

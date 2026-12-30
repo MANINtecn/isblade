@@ -32,7 +32,7 @@
     '#mb .sk .cd{position:absolute;left:0;bottom:0;width:100%;background:rgba(0,0,0,.6);height:0}#mb .sk .ct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;text-shadow:0 1px 3px #000}' +
     'body.mb-edit #mb .b{outline:2px dashed rgba(255,214,102,.9);outline-offset:2px;opacity:1}' +
     '#mbfs,#mbedit{position:fixed;z-index:75;padding:0;border:1px solid rgba(205,170,110,.5);border-radius:4px;background:rgba(14,8,8,.66);color:#e8dcc0;font:700 11px Tahoma,Arial,sans-serif;display:none;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
-    '#mbfs{left:64px;top:98px;height:30px;padding:0 10px}' +
+    '#mbfs{left:8px;top:98px;height:30px;padding:0 10px}' +
     '#mbedit{right:196px;top:6px;width:34px;height:34px;font-size:15px}' +
     '#mbfs:active,#mbedit:active{background:rgba(190,40,50,.5)}' +
     '#mbcam{position:fixed;z-index:75;right:236px;top:6px;width:34px;height:34px;padding:0;border:1px solid rgba(205,170,110,.5);border-radius:4px;background:rgba(14,8,8,.66);color:#e8dcc0;display:none;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}#mbcam svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#mbcam.on{border-color:#ffd166;color:#ffd166;background:rgba(96,30,16,.75)}body.is-touch #mbcam{display:flex}#mbcamDica{position:fixed;right:196px;top:46px;z-index:76;max-width:250px;padding:6px 10px;border:1px solid rgba(205,170,110,.5);border-radius:3px;background:rgba(10,6,6,.86);color:#f4e9d2;font:12px/1.35 Tahoma,Arial,sans-serif;pointer-events:none}#mbcamDica b{display:block;color:#ffd166}' +
@@ -60,7 +60,15 @@
     'body.is-touch #chatBox.toq{top:auto;bottom:6px;left:calc(50% - min(165px,21vw));width:min(330px,42vw);font-size:11px}body.is-touch #chatBox.toq.on{bottom:auto;top:8px;z-index:9000}body.is-touch #chatBox.toq:not(.on) #chatLog{max-height:62px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}' +
     'body.is-touch #lojaPocao{display:none!important}' +                       /* a pocao fica nos atalhos */
     '@media (max-height:335px){body.is-touch #minimap-wrap{width:64px!important;height:64px!important}}' +
-    'body.is-touch #netBtn{padding:5px 9px!important;font-size:9.5px!important;letter-spacing:.08em!important}body.is-touch #btnReturnCity{left:152px!important;top:98px!important;height:30px;box-sizing:border-box;padding:0 12px!important;border:1px solid rgba(205,170,110,.5)!important;border-radius:4px!important;background:rgba(14,8,8,.66)!important;color:#e8dcc0!important;font:700 11px Tahoma,Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;box-shadow:none!important}body.is-touch.mb-arena #expBox{display:none!important}body.is-touch #banner{top:17%;width:min(52vw,460px)}body.is-touch #banner .t{font-size:18px;letter-spacing:.08em}body.is-touch #banner .s{font-size:11px;letter-spacing:.04em;color:#e8dcc0;text-shadow:0 1px 2px #000}body.is-touch #netBtn{top:46px!important;left:10px!important}';
+    'body.is-touch #netBtn{padding:5px 9px!important;font-size:9.5px!important;letter-spacing:.08em!important}body.is-touch #btnReturnCity{left:96px!important;top:98px!important;height:30px;box-sizing:border-box;padding:0 12px!important;border:1px solid rgba(205,170,110,.5)!important;border-radius:4px!important;background:rgba(14,8,8,.66)!important;color:#e8dcc0!important;font:700 11px Tahoma,Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;box-shadow:none!important}body.is-touch.mb-arena #expBox{display:none!important}body.is-touch #banner{top:17%;width:min(52vw,460px)}body.is-touch #banner .t{font-size:18px;letter-spacing:.08em}body.is-touch #banner .s{font-size:11px;letter-spacing:.04em;color:#e8dcc0;text-shadow:0 1px 2px #000}body.is-touch #netBtn{top:46px!important;left:10px!important}' +
+    /* [30/12/2026] dono: moldura do L2 nos slots e espada no lugar de ATACAR. Texturas do auto-farm do servidor dele (tools/ui_l2/botoes_toque.py) */
+    '#mb .atk,#mb .sk,#mb .ac,#mb .pg{border:0!important;background:url(assets/ui/mobile/slot.png?v=1) center/100% 100% no-repeat!important;opacity:.96}' +
+    '#mb .sk.vazio{opacity:.72}#mb .poc.vazio{opacity:.8;border:0}#mb .atk:active,#mb .atk.on,#mb .sk:active,#mb .sk.on,#mb .ac:active,#mb .ac.on,#mb .pg:active,#mb .pg.on{background-image:url(assets/ui/mobile/slot_on.png?v=1)!important}' +
+    '#mb .sk .ic,#mb .sk .cd{border-radius:50%}#mb .sk .ic{inset:5%;overflow:hidden}#mb .sk:not(.vazio)::after{content:"";position:absolute;inset:0;background:url(assets/ui/mobile/aro.png?v=1) center/100% 100% no-repeat;pointer-events:none}#mb .sk .cd{left:5%;width:90%;border-radius:0}#mb .poc.vazio .ic{inset:20%}' +
+    '#mb .atk .esp{width:64%;height:64%;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.8))}#mb .atk.usar{color:#c8ffe2;border-radius:50%}#mb .ac svg{width:44%;height:44%;color:#d9b777;filter:drop-shadow(0 1px 1px #000)}#mb .pg{color:#e2c48c}' +
+    '#mb .aca{border:1px solid #6b5636;box-shadow:inset 0 0 0 1px #14100b,0 1px 3px rgba(0,0,0,.7)}' +
+    /* chat sempre na tela: tira curta embaixo no centro; tocar nela abre para escrever */
+    'body.is-touch #chatBox.toq:not(.on) #chatLog{pointer-events:auto;min-height:18px;max-height:34px;padding:2px 4px;background:linear-gradient(90deg,transparent,rgba(8,6,6,.42) 12%,rgba(8,6,6,.42) 88%,transparent)}body.is-touch #chatBox.toq:not(.on) #chatLog div.velha{opacity:.8}body.is-touch #chatBox.toq:not(.on) #chatLog:empty::before{content:"Toque para conversar";color:#b9ad97;text-align:center}';
   var I = {
     pul: '<svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6M6 19l6-6 6 6"/></svg>',
     esq: '<svg viewBox="0 0 24 24"><path d="M5 7l5 5-5 5M12 7l5 5-5 5"/></svg>'
@@ -113,26 +121,20 @@
     window.addEventListener('orientationchange', travaGiro);
     try { history.pushState({ g: 1 }, '', location.href); window.addEventListener('popstate', function(){ try { history.pushState({ g: 1 }, '', location.href); } catch(e){} }); } catch(e){}      /* gesto/botao voltar sem querer nao fecha o jogo */
     if(pagina !== 'outra'){
-      var be = document.createElement('button'); be.id = 'mbedit'; be.type = 'button'; be.textContent = '✎'; be.title = 'Editar botoes'; be.onclick = function(){ editar(true); }; document.body.appendChild(be);
-      /* [camera-segue 26/12/2026] dono: ao lado do lapis, alterna a camera livre (mira automatica) e a que segue o personagem com o V da mira na tela (cidade/arena: __camSegue) */
-      if(/cidade|arena/.test(location.pathname)){
-        var bc = document.createElement('button'), dc = null; bc.id = 'mbcam'; bc.type = 'button'; bc.title = 'Trocar a câmera'; bc.setAttribute('aria-label', 'Trocar a câmera');
-        bc.innerHTML = '<svg viewBox="0 0 24 24"><rect x="2.5" y="8" width="12" height="9" rx="1.5"/><path d="M14.5 11.5l6-3v8l-6-3"/><path d="M5 5a8 8 0 0 1 9-1M14.6 1.6V4.4H11.8"/></svg>';
-        try { bc.classList.toggle('on', localStorage.getItem('isblade.cam_segue') === '1'); } catch(_){}
-        bc.onclick = function(){
-          if(!window.__camSegue) return;      /* o jogo ainda esta carregando */ var v = window.__camSegue(!window.__camSegue()); bc.classList.toggle('on', v); if(dc) dc.remove();
-          dc = document.createElement('div'); dc.id = 'mbcamDica'; dc.innerHTML = v ? '<b>Câmera segue o personagem</b>O golpe vai onde está o V da mira.' : '<b>Câmera livre</b>A mira escolhe o alvo mais perto.'; document.body.appendChild(dc);
-          var d0 = dc; setTimeout(function(){ d0.remove(); }, 2600);
-        };
-        document.body.appendChild(bc);
-      }
+      /* [30/12/2026] dono: o lapis (mover botoes) e a camera que segue a mira sairam da tela e foram para Opcoes > Jogo (js/opcoes_l2.js; na arena, a janela antiga ganha as duas linhas aqui) */
+      window.MobileHud = { editar: function(){ if(window.toggleCfg) try { toggleCfg(false); } catch(_){} editar(true); }, segue: function(v){ return window.__camSegue ? window.__camSegue(v) : localStorage.getItem('isblade.cam_segue') === '1'; } };
+      setTimeout(function(){ var cf = document.getElementById('cfg'), cc = document.getElementById('cfgCam'); if(!cf || !cc || cf.classList.contains('l2opt') || !cc.closest('label')) return;
+        var l = document.createElement('label'), bt = document.createElement('button'); l.innerHTML = '<input type="checkbox"><span>Câmera segue a mira<small>O golpe vai onde está o V da mira. Desligado: a mira escolhe o alvo mais perto.</small></span>';
+        var ck = l.querySelector('input'); ck.checked = !!MobileHud.segue(); ck.addEventListener('change', function(){ MobileHud.segue(ck.checked); });
+        bt.type = 'button'; bt.className = 'l2-cfg-btn sub'; bt.textContent = 'MOVER OS BOTÕES DA TELA'; bt.style.width = '100%'; bt.addEventListener('click', function(e){ e.stopPropagation(); MobileHud.editar(); });
+        var o = cc.closest('label'); o.after(l); l.after(bt); }, 3000);
       var bar = document.createElement('div'); bar.id = 'mbbar'; bar.innerHTML = 'Arraste os botões &nbsp;<button type="button" id="mbsalva">Salvar</button><button type="button" id="mbpadrao">Padrão</button>'; document.body.appendChild(bar);
       bar.querySelector('#mbsalva').onclick = function(){ editar(false); };
       bar.querySelector('#mbpadrao').onclick = function(){ try { localStorage.removeItem(LAY); } catch(e){} posiciona(); };
       montaBotoes();
     }
   }
-  var botoes = {};
+  var botoes = {}, ESPADA = '<img class="esp" src="assets/ui/mobile/espada.png?v=1" alt="Atacar" draggable="false">';
   function posiciona(){ var P = padrao(), S = salvo(); Object.keys(botoes).forEach(function(id){ aplica(botoes[id], S[id] || P[id]); }); }
   function editar(on){ editando = on; document.body.classList.toggle('mb-edit', on); if(on){ document.body.classList.remove('sys-aberto', 'mapa-aberto'); } }
   function tecla(tipo, key, code){ try { window.dispatchEvent(new KeyboardEvent(tipo, { key: key, code: code || '', bubbles: true, cancelable: true })); } catch(e){} }
@@ -162,7 +164,7 @@
   function rotulo(t){ t = (t || '').toLowerCase(); return /falar/.test(t) ? 'FALAR' : /portal|dungeon|entrar|sair|duelo|pvp|arena|retorn/.test(t) ? 'ENTRAR' : (/bau|baú|porta/.test(t) ? 'ABRIR' : 'USAR'); }
   function montaBotoes(){
     var mb = document.createElement('div'); mb.id = 'mb';
-    var atk = botao('atk', 'atk', 'ATACAR', function(){
+    var atk = botao('atk', 'atk', ESPADA, function(){
       if(modoUsar){ window.__soUsar = true; try { tecla('keydown', 'e', 'KeyE'); } finally { window.__soUsar = false; } setTimeout(function(){ tecla('keyup', 'e', 'KeyE'); }, 60); return; }
       seguraAtk = true; if(window.__atkToque) window.__atkToque(true);
     }, function(){ if(seguraAtk){ seguraAtk = false; if(window.__atkToque) window.__atkToque(false); } });
@@ -278,7 +280,7 @@
     };
     setInterval(function(){                                       /* espelha icone e recarga da barra; troca ATACAR por ENTRAR/ABRIR perto de portal, bau ou porta */
       var pr = document.getElementById('portal-prompt'), ver = !editando && !!(pr && getComputedStyle(pr).display !== 'none' && pr.textContent.trim());
-      modoUsar = ver; atk.classList.toggle('usar', ver); var tx = ver ? rotulo(pr.textContent) : 'ATACAR'; if(atk.textContent !== tx) atk.textContent = tx;
+      modoUsar = ver; atk.classList.toggle('usar', ver); var tx = ver ? rotulo(pr.textContent) : ''; if(atk._tx !== tx){ atk._tx = tx; if(tx) atk.textContent = tx; else atk.innerHTML = ESPADA; }
       document.body.classList.toggle('mb-equipa', !!window._selectedSkillToPlace); document.body.classList.toggle('mb-acao', !!window._selectedSkillToPlace && window._selectedSkillToPlace.type === 'acao');
       espelha(); pocao();
     }, 150);

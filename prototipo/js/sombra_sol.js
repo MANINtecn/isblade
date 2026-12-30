@@ -8,7 +8,7 @@
   'use strict';
   var S = window.SombraSol = { on: false, ms: 0, refez: 0, n: 0 }, T, R, cena, key, op, cfg, dir, cx = 1e9, cz = 1e9, pede = false, tPede = 0, grupos = [];
   var CFG = { baixa: { r: 55, px: 2048, per: 4, raio: 18 }, media: { r: 60, px: 2048, per: 9, raio: 24 }, alta: { r: 80, px: 4096, per: 22, raio: 34 } };
-  function off(){ return !!(window.__OFF && __OFF.sombra); }
+  function off(){ try { if(localStorage.getItem('isblade.sombra') === '0') return true; } catch(e){} return !!(window.__OFF && __OFF.sombra); }
 
   S.borda = function(THREE){
     if(off()) return; var C = THREE.ShaderChunk; if(!C.normal_vertex || !C.opaque_fragment || !C.normal_pars_fragment || C.normal_pars_fragment.indexOf('vPers') >= 0) return;
@@ -88,7 +88,7 @@
 
   S.tick = function(dt, x, y, z){
     if(!S.on) return; var em = x > 800; 
-    fumo.value = .3 + .26 * Math.min(1, Math.max(0, (key.intensity - 1.3) / 1.7)); blob.material.opacity = fumo.value * .8;
+    fumo.value = .4 + .18 * Math.min(1, Math.max(0, (key.intensity - 1.3) / 1.7)); blob.material.opacity = fumo.value * .8;
     tPede -= dt;
     if(em && grupos.length && (Math.hypot(x - cx, z - cz) > cfg.r * .3 || tPede <= 0)){ var tx = 2 * cfg.r / cfg.px; cx = Math.round(x / tx) * tx; cz = Math.round(z / tx) * tx; S.cy = y; pede = true; tPede = faltam() ? 2.5 : 1e9; }
     if(em && S.cy !== undefined){ key.target.position.set(cx, S.cy, cz); key.position.set(cx + dir.x * 130, S.cy + dir.y * 130, cz + dir.z * 130); key.target.updateMatrixWorld(); }
