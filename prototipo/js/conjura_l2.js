@@ -11,7 +11,7 @@
    OUTROS JOGADORES: o servidor avisa 'conj' e 'conjfim'; remoto/tickRemoto refazem animacao, efeito, sons e voz no corpo deles (js/net.js).
    Fica do nosso jeito (regra de ouro): anda, mira e esquiva durante a conjuracao; a esquiva cancela a magia. */
 (function(){
-  var TEX = { back21: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAKElEQVQYGWO0tLDsYMADWEByx08cx6mECacMVIJyBWA3AB1KyCYK5AGOtwRCqgBPvwAAAABJRU5ErkJggg==', back22: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAJElEQVQYGWO0tLDsYMADGIFyeBUw4dEMlqJcAQvQkYRsoVAeAPmOAnEI6dJpAAAAAElFTkSuQmCC', back23: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAJElEQVQYGWO0tLDsYMADGIFyOBUANTMw4dEMlqJcAQvIHtoCAH8XAxsoMPugAAAAAElFTkSuQmCC', magic: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAECAIAAAA8r+mnAAAAHklEQVQIHWMUqPzPgA2wRNtiE2ZgYMIuzMDAiMsoAOWOA7Hsfl6lAAAAAElFTkSuQmCC' };
+  var TEX = { back21: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAKElEQVQYGWO0tLDsYMADWEByx08cx6mECacMVIJyBWA3AB1KyCYK5AGOtwRCqgBPvwAAAABJRU5ErkJggg==', back22: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAJElEQVQYGWO0tLDsYMADGIFyeBUw4dEMlqJcAQvQkYRsoVAeAPmOAnEI6dJpAAAAAElFTkSuQmCC', back23: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAJElEQVQYGWO0tLDsYMADGIFyOBUANTMw4dEMlqJcAQvIHtoCAH8XAxsoMPugAAAAAElFTkSuQmCC', arrow: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAECAIAAAA8r+mnAAAAIUlEQVQIHWM8ZmLIgA2wWAoKYhNnYMIqChRkOf7+PVY5AMyNBDeSY2HSAAAAAElFTkSuQmCC', magic: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAECAIAAAA8r+mnAAAAHklEQVQIHWMUqPzPgA2wRNtiE2ZgYMIuzMDAiMsoAOWOA7Hsfl6lAAAAAElFTkSuQmCC' };
   var COL = { MHFighter: 0, FHFighter: 1, MDElf: 2, FDElf: 3, MDwarf: 4, FDwarf: 5, MElf: 6, FElf: 7, MHMagician: 8, FHMagician: 9, MOFighter: 12, FOFighter: 13 };      /* ordem das vozes no cliente; mago orc = 12/13 */
   var D = null, bufs = {}, at = null, el = null, fill = null;
   fetch('data/sons_skills_l2.json?v=8').then(function(r){ return r.json(); }).then(function(j){ D = j; }).catch(function(){});
@@ -73,6 +73,10 @@
     pn.act.timeScale = (fr < -.35 * v ? -1 : 1) * Math.max(.5, Math.min(1.15, v / 6.2)); }
   function preso(o){ return { parent: true, userData: { face: o.corpo().f }, getWorldPosition: function(v){ var b = o.corpo(); this.userData.face = b.f; return v.set(b.x, b.y + 1, b.z); } }; }
   function efeitos(L, o, dura){ if(!L || !window.L2FX || !L2FX.pronto) return []; return L.map(function(n){ return L2FX.tem(n) && L2FX.toca(n, { segue: preso(o), face: o.corpo().f, dura: dura }); }).filter(Boolean); }
+  /* [arco 30/12/2026] barra VERMELHA do arqueiro (aCis doAttackHitByBow: SetupGauge RED, tiro + recarga; textura L2UI_CH3.Minibar_Arrow). Mesma barra dos magos, mesmo lugar; esvazia ate a proxima flecha poder sair */
+  var arc = null; function pinta(p, r, t){ barra(); if(!p){ el.style.display = 'none'; return; } if(el._t !== t){ el._t = t; fill.style.backgroundImage = 'url(' + TEX[t] + ')'; }
+    el.style.display = 'block'; el.style.transform = 'translate(' + Math.round(p[0] - 45) + 'px,' + Math.round(p[1] - 1) + 'px)'; fill.style.width = Math.floor(96 * Math.min(1, r)) + 'px'; }
+  function tickArco(tela){ if(!arc) return; var r = 1 - (performance.now() / 1000 - arc.ini) / arc.T; if(r <= 0){ arc = null; if(el) el.style.display = 'none'; return; } pinta(tela(), r, 'arrow'); }
   var ult = 0, cfg = null;
   /* ---- outro jogador ou bot conjurando: devolve o estado, ou null se a skill nao tem conjuracao nativa ---- */
   function remoto(sk, o){ var q = sons(sk); if(!q || !(o.T > 0)) return null; var an = { skill: sk, clipMode: true, tt: 0, hitT: .3, total: .6 }, g = o.volume(), n = vozDe(q[3], o.voz), s = { an: an, q: q, o: o, conj: o.voz, solto: false, pn: { r: 0, act: null, nome: '', rig: null }, ini: performance.now() / 1000 };
@@ -86,15 +90,15 @@
     /* o golpe/skill comecou */
     inicio: function(an, o){ if(!an || !an.skill || !an.clipMode) return; var q = sons(an.skill); if(!q) return; if(at) fim(); cfg = o; if(o) plano(an, q, o); var n = vozDe(q[3]);
       at = { an: an, q: q, o: o, solto: false, fx: o && an.conj ? efeitos(q[7], o, an.hitT) : [], som: q[0] ? toca(url(q[0]), .55) : null, voz: n ? toca(url(n, 1), .75) : null }; if(o && o.avisa && an.conj) o.avisa(an.conj.T); },
+    arco: function(T){ if(T > 0) arc = { ini: performance.now() / 1000, T: T }; else if(arc){ arc = null; if(el) el.style.display = 'none'; } },
     /* a cada quadro: an = golpe atual (ou null); tela() -> [x, y] do ponto abaixo do nome, ou null */
     golpe: function(sk, fase){ var q = golpe(sk); if(!q) return false; if(fase === 'hit' && q[2]) toca(url(q[2]), .7); return true; },
     golpeIni: function(an){ gp = null; var q = an && an.skill && golpe(an.skill); if(!q) return; var n = vozDe(q[3]); gp = { an: an, q: q, som: q[0] ? toca(url(q[0]), .55) : null, voz: n ? toca(url(n, 1), .75) : null }; },
     tick: function(an, tela){ if(gp){ if(gp.an.hit || gp.an.hi > 0){ if(gp.q[1]) toca(url(gp.q[1]), .65); var vg = vozDe(gp.q[4]); if(vg) toca(url(vg, 1), .8); gp = null; } else if(an !== gp.an){ cala(gp.som, .15); cala(gp.voz, .1); gp = null; } }
       var ag = performance.now() / 1000, dt = Math.min(.1, ag - ult); ult = ag; if(cfg){ pernas(cfg, !!(an && an.conj && cfg.corpo().anda), dt, pn); if(at && an === at.an) fases(an, cfg); }
-      if(!at) return; if(an !== at.an){ if(at.an.hit || at.an.hi > 0) solta(); fim(); return; }
+      if(!at){ tickArco(tela); return; } if(an !== at.an){ if(at.an.hit || at.an.hi > 0) solta(); fim(); return; }
       var r = 1 - an.tt / Math.max(.01, an.hitT); if(an.hit || an.hi > 0 || r <= 0){ if(!an.hit && !(an.hi > 0)) return; solta(); if(el) el.style.display = 'none'; return; }
-      var p = tela(); barra(); if(!p){ el.style.display = 'none'; return; }
-      el.style.display = 'block'; el.style.transform = 'translate(' + Math.round(p[0] - 45) + 'px,' + Math.round(p[1] - 1) + 'px)'; fill.style.width = Math.floor(96 * Math.min(1, r)) + 'px'; },
+      pinta(tela(), r, 'magic'); },
     /* true = os sons desta skill sao os nativos (o chamador nao toca o antigo) */
     trata: function(sk, fase){ var q = sons(sk); if(!q) return false; if(fase === 'hit' && q[2]) toca(url(q[2]), .7); return true; },
     prepara: prepara, _dbg: function(){ return { at: at && { tt: at.an.tt, hitT: at.an.hitT, total: at.an.total, conj: at.an.conj, pernas: pn.r, q: at.q, som: !!at.som, voz: !!at.voz, solto: at.solto }, ok: Object.keys(bufs).filter(function(k){ return bufs[k] !== 1 && bufs[k] !== 2; }).length, falha: Object.keys(bufs).filter(function(k){ return bufs[k] === 2; }) }; } };

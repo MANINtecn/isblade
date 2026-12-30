@@ -773,7 +773,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/conta.js?v=5"></script><script>Conta.fluxo();</script>
 <script src="js/mobile.js?v=57"></script>
 <script src="js/qualidade.js?v=7"></script><script src="js/nomes_tela.js?v=1"></script><script src="js/chao_itens.js?v=3"></script>
-<script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=9"></script><script src="js/dano_tela.js?v=13"></script><script src="js/ss_l2.js?v=3"></script>
+<script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=10"></script><script src="js/dano_tela.js?v=13"></script><script src="js/ss_l2.js?v=3"></script>
 <script src="js/aura_chefe.js?v=3"></script>
 <script src="js/mago_fx.js?v=4"></script>
 <script src="js/mago_fx2.js?v=1"></script>
@@ -795,7 +795,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/musica.js?v=2"></script>
 <script src="js/alvo_l2.js?v=30"></script>
 <script src="js/item_info.js?v=3"></script><script src="js/loja.js?v=14"></script>
-<script src="js/arma_grau.js?v=54"></script><script src="js/armadura_l2.js?v=2"></script>
+<script src="js/arma_grau.js?v=55"></script><script src="js/armadura_l2.js?v=2"></script>
 <script src="js/expedicao.js?v=8"></script>
 <script src="js/modo_camera.js?v=1"></script>
 <script src="js/inventario_ui.js?v=52"></script>
@@ -811,7 +811,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/ceu_l2.js?v=7"></script>
 <script src="js/agua_l2.js?v=2"></script>
 <script src="js/status.js?v=41"></script><script src="js/acoes_l2.js?v=1"></script><script src="js/iso_mouse.js?v=2"></script><script src="js/iso_furo.js?v=3"></script>
-<script src="js/opcoes_l2.js?v=9"></script>
+<script src="js/opcoes_l2.js?v=10"></script>
 <script src="js/l2_teleport.js?v=6"></script>
 <script src="js/mapa_l2.js?v=14"></script>
 <script src="js/siege_ui.js?v=2"></script>
@@ -5284,13 +5284,15 @@ function morteMob(m){var d=Math.hypot((m.x||0)-S.px,(m.z||0)-S.pz);if(d>45)retur
   try{SFX.play('mobDie');}catch(_){}if(n)try{SFX.l2(n,.85*g);}catch(_){}}
 function preSomMob(m){try{var n=m&&SOM_MORTE[m.type];if(n)SFX.pre(n);}catch(_){}}
 var _maoU=null,_maoR='1HS';function maoMago(){try{var u=INV&&INV.equip&&INV.equip.weapon;if(u!==_maoU){_maoU=u;var it=u&&findItem(u),bb=it&&baseOf(it.base),tp=bb&&bb.l2&&bb.l2.tipo||'';_maoR=/cajado/.test(tp)?'2HS':'1HS';}}catch(_){}return _maoR;}/* [poses-mago 02/12/2026] como no L2: cajado = 2 maos; varinha, espada e maca de mago = 1 mao */
+/* [pose-luta 30/12/2026] dono: 'ataca o mob e nao entra em pose de batalha do arco'. Como no L2 (AttackStanceTaskManager do aCis): 15 s em AtkWait_<arma> depois de atacar ou apanhar, qualquer arma */
+function lutaL2(){S.lutaT=performance.now()+15000;}function emLutaL2(){return (S.lutaT||0)>performance.now();}
 function getPlayerIdleClip(){
 
 
 
   if(vrm&&vrm.isL2){
-    if(wpnCaster()&&!comArco()){var _mi=Guardiao.clipeMago(vrm,'idle',maoMago());if(_mi)return _mi;}/* [poses-mago] parado nativo da raca com a arma na mao (1HS varinha, 2HS cajado) */if(WPN==='none'||WPN==='staff'||WPN==='book'||(L2CLS[WPN]&&!comArco()))return (vrm.clips['idle_hand'] ? 'idle_hand' : 'idle');
-    if(usaGrip()){var _gp=gripL2();if(_gp&&vrm.clips['Wait_'+_gp])return 'Wait_'+_gp;}/* [humanos 04/12] parado nativo da arma */
+    if(wpnCaster()&&!comArco()){var _mi=(emLutaL2()&&Guardiao.clipeMago(vrm,'guard',maoMago()))||Guardiao.clipeMago(vrm,'idle',maoMago());if(_mi)return _mi;}/* [poses-mago] parado nativo da raca com a arma na mao (1HS varinha, 2HS cajado) */if(WPN==='none'||WPN==='staff'||WPN==='book'||(L2CLS[WPN]&&!comArco()))return (vrm.clips['idle_hand'] ? 'idle_hand' : 'idle');
+    if(usaGrip()){var _gp=gripL2();if(_gp&&emLutaL2()&&vrm.clips['AtkWait_'+_gp])return 'AtkWait_'+_gp;if(_gp&&vrm.clips['Wait_'+_gp])return 'Wait_'+_gp;}/* [humanos 04/12] parado nativo da arma */
     /* >>> CLAUDE [guardiao] 2026-10-27 — parado do Guardiao: descanso (escudo de lado) ou guarda de combate */
     if(wpnEscudo()){var _gc=Guardiao.clipeLoco('shield',vrm,'idle');if(_gc&&vrm.clips[_gc])return _gc;return 'idle';}
     /* <<< CLAUDE [guardiao] */
@@ -6031,7 +6033,7 @@ function trocaClasseAoVivo(cl,corpo){
   try{if(/troca de classe/i.test((document.getElementById('l2-dialog-title')||{}).textContent||''))L2Npcs.closeDialog();}catch(_){}
   try{localStorage.setItem('isblade.weapon',cl);}catch(_){}
   if(DATA.armas[cl]&&WPN!==cl){
-    S.anim=null;S.proxB=0;WPN=cl;loadWeaponSkills();buildFans();buildSkills();for(var i=0;i<S.cd.length;i++)S.cd[i]=0;for(i=S.cd.length;i<SK.length;i++)S.cd[i]=0;ajustaBarraL2();
+    S.anim=null;S.proxB=0;S.lutaT=0;if(window.ConjuraL2)ConjuraL2.arco(0);WPN=cl;loadWeaponSkills();buildFans();buildSkills();for(var i=0;i<S.cd.length;i++)S.cd[i]=0;for(i=S.cd.length;i<SK.length;i++)S.cd[i]=0;ajustaBarraL2();
     if(vrm){applyWeaponVis(vrm);if(vrm.drv&&!S.walking)playClip(vrm,getPlayerIdleClip(),{fade:.25});}
     try{onSkillsChanged();}catch(_){}try{renderHud();renderMastery();}catch(_){}try{if(window.Status){Status.refresh();}}catch(_){}try{if(skOpen)renderSk();}catch(_){}try{if(window.ConjuraL2)ConjuraL2.prepara(DATA.armas[WPN]||{},!wpnCaster());}catch(_){}
   }
@@ -9624,7 +9626,7 @@ function castSkill(i){
 
 
 
-  S.anim=mkAnim(sk.pose,dmg,null,false,sk);S.anim.presa=_presa;conjIni();if(alvoMira)S.anim.alvo=alvoMira;/* [mira] */if(window.RemoteVis&&RemoteVis.meu){try{var _aM=S.anim,_apM=RemoteVis.meu(sk,S.px,S.pz,S.face,alvoMira,undefined,_aM.conj?_aM.hitT+((sk.area&&sk.area.delay)||0):0,_aM.conj?function(){return {x:S.px,z:S.pz,f:aimAngle()};}:null);if(_apM&&_aM.conj)_aM.apagaMarca=_apM;}catch(_){}}/* [telegrafo] alcance da skill no chao */
+  S.anim=mkAnim(sk.pose,dmg,null,false,sk);if(!sk.suporte)lutaL2();S.anim.presa=_presa;conjIni();if(alvoMira)S.anim.alvo=alvoMira;/* [mira] */if(window.RemoteVis&&RemoteVis.meu){try{var _aM=S.anim,_apM=RemoteVis.meu(sk,S.px,S.pz,S.face,alvoMira,undefined,_aM.conj?_aM.hitT+((sk.area&&sk.area.delay)||0):0,_aM.conj?function(){return {x:S.px,z:S.pz,f:aimAngle()};}:null);if(_apM&&_aM.conj)_aM.apagaMarca=_apM;}catch(_){}}/* [telegrafo] alcance da skill no chao */
 
   /* >>> CLAUDE [guardiao] 2026-10-27 — efeitos de antes do golpe (carga, voo do escudo) */ Guardiao.aoCastar(sk); /* <<< CLAUDE [guardiao] */
 
@@ -11498,7 +11500,7 @@ function resolveEnemyHit(atk){
 
 
 
-function hurtPlayer(d,soft,quiet){if(S.pdead)return;/* ja caido: golpe no corpo nao conta (antes zerava o tempo de morte) */
+function hurtPlayer(d,soft,quiet){if(S.pdead)return;if(d>0)lutaL2();/* ja caido: golpe no corpo nao conta (antes zerava o tempo de morte) */
 
   /* >>> CLAUDE [guardiao] 2026-10-27 — dano recebido: marca combate e aplica reducoes do Guardiao */ Guardiao.tocar('dano recebido'); d=Guardiao.filtrarDano(d);d=supFiltra(d);/* [clerigo] */ /* >>> CLAUDE [guardiao] 2026-10-28 */ if(d<=0&&Guardiao.canalAtivo()){SFX.play('block');S.shake=Math.max(S.shake,.1);return;} /* <<< CLAUDE [guardiao] */ /* <<< CLAUDE [guardiao] */
 
@@ -16115,11 +16117,11 @@ function corteMapa(){
   for(i=0;i<L.length;i++){var e=L[i],d=Math.hypot(e.x-c.x,e.y-c.y,e.z-c.z)-e.r,f=e.v?1:.93,v=d<220*f&&(d<30||e.r>d*.03/f);if(v!==e.v){e.v=v;e.o.userData.cortada=!v;Oclusao.aplica(e.o);/* [oclusao] js/oclusao.js junta os dois motivos */}}
 }
 /* [ritmo-l2 26/12/2026] dono: ritmo do L2 no ataque padrao. Intervalo entre golpes = 500 / vel. de ataque (aCis: 500000 ms), com Haste e arma; conta do inicio de um golpe ao inicio do outro. Mago fica com o tempo da conjuracao */
-function golpeRitmo(){var I=((!wpnCaster()||comArco())&&S.nat)?500/Math.max(50,conjNatS().spd):0,an=S.anim,G=I,T=I=I&&S.nat.frec&&comArco()?I*(1+S.nat.frec*.00069):I,/* [arqueiros 29/12/2026] recarga do arco (aCis: + recarga x 345 / vel): o gesto G dura o tiro e o arqueiro anda e usa skill enquanto recarrega */dois=!!(I&&an&&an.clipMode&&!an.skill&&curtoBas());
+function golpeRitmo(){lutaL2();var I=((!wpnCaster()||comArco())&&S.nat)?500/Math.max(50,conjNatS().spd):0,an=S.anim,G=I,T=I=I&&S.nat.frec&&comArco()?I*(1+S.nat.frec*.00069):I,/* [arqueiros 29/12/2026] recarga do arco (aCis: + recarga x 345 / vel): o gesto G dura o tiro e o arqueiro anda e usa skill enquanto recarrega */dois=!!(I&&an&&an.clipMode&&!an.skill&&curtoBas());
   /* [golpe-duplo 29/12/2026] dono: "o ataque padrao esta lento, nao esta fluido". Dois golpes no intervalo do L2, cada um com metade do dano (como a espada dupla no aCis: doAttackHitByDual). Mesmo dano por segundo; Atk. Spd., Haste e arma contam igual.
      Muito rapido (gesto menor que .3 s): um gesto so com os dois acertos, para nao virar borrao. */
   if(dois){an.meia=1;an.dmg=Math.max(1,Math.round(an.dmg/2));if(I/2>=.3)T=I/2;}
-  var ag=performance.now()/1000;S.proxB=I?(ag-(S.proxB||0)<.09?S.proxB:ag)+T:0;/* batendo sem parar, o atraso de um quadro e descontado no golpe seguinte: o ritmo nao cai em tela lenta */WINDOW=Math.max(1.6,T+.7);
+  var ag=performance.now()/1000;S.proxB=I?(ag-(S.proxB||0)<.09?S.proxB:ag)+T:0;/* batendo sem parar, o atraso de um quadro e descontado no golpe seguinte: o ritmo nao cai em tela lenta */WINDOW=Math.max(1.6,T+.7);if(I&&comArco()&&window.ConjuraL2)ConjuraL2.arco(T);/* [arco] barra vermelha: tiro + recarga */
   if(I&&an&&an.clipMode){var al=(dois?T:G)*(dois?.98:.95);if(an.total>al||(dois&&an.total<al)){var f=Math.max(dois?.7:0,an.total/al);an.total/=f;an.hitT/=f;an.sp=(an.sp||1)*f;if(an.act&&an.act.setEffectiveTimeScale)an.act.setEffectiveTimeScale(an.sp);}}/* o gesto preenche o intervalo: nem corta, nem sobra tempo parado */
   if(dois&&T===I){var h1=an.total*.3;an.hitList=[{t:h1,dmg:an.dmg},{t:h1+I*.5,dmg:an.dmg}];an.hi=0;}
 }
@@ -16841,7 +16843,7 @@ function frame2(dt,T){
 
 
   if(S.stDelay>0)S.stDelay-=dt;else S.st=Math.min(stMax(),S.st+stRegen()*(S.guard?.3:1)*(1+ST.estamina/100)*dt);
-  regenTick(dt);/* [regen] */if(window.ConjuraL2)ConjuraL2.tick(S.anim,conjTela);if(!S.pdead)painelMorte(false);
+  regenTick(dt);/* [regen] */if(window.ConjuraL2){if(S.pdead||!comArco())ConjuraL2.arco(0);ConjuraL2.tick(S.anim,conjTela);}if(!S.pdead)painelMorte(false);
 
 
 

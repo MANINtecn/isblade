@@ -1314,11 +1314,25 @@ function equipL2(c){ var p = PERS_SRV[c.id] || c, inv = p && p.inv; if(!ITENS_L2
   return { equip: inv.equip, achar: function(uid){ for(var i = 0; i < it.length; i++) if(it[i].uid === uid) return it[i]; return null; } }; }
 function arma1hL2(c){      /* [elfos 06/12] dono: a elfa (Elven Fighter) segurava a espada de 1 mao na pose de 2 maos; como no jogo (gripL2), a pose segue a ARMA equipada: espada/maca/adaga de 1 mao = Wait_1HS */
   try { var e = equipL2(c), w = e && e.equip.weapon && e.achar(e.equip.weapon), bw = w && baseL2(w.base), a = String(bw && bw.l2 && bw.l2.arma || '').toUpperCase(); return a === 'SWORD' || a === 'BLUNT' || a === 'DAGGER'; } catch(_){ return false; } }
+/* [arco 30/12/2026] dono: o arco parado estava na mao errada. No L2 ele vai na mao ESQUERDA, com a pose Wait_Bow da raca (os mesmos arquivos de animacao que o jogo ja baixa) */
+function arcoL2(c){ try { var e = equipL2(c), w = e && e.equip.weapon && e.achar(e.equip.weapon), b = w && baseL2(w.base); return !!(b && b.l2 && b.l2.arma === 'BOW'); } catch(_){ return false; } }
+var PSA_ARCO = { human_fighter: 'MFighter', human_fighter_female: 'FFighter', magic_m: 'MMagic', magic_f: 'FMagic', elf_m: 'MElf', elf_f: 'FElf', darkelf_m: 'MDarkElf', darkelf_f: 'FDarkElf' };
+function poseArco(c, root, pronto){
+  var psa = PSA_ARCO[c.charType || c.race]; if(!psa) return;
+  gltfLoader.load(psa === 'MFighter' ? 'assets/personagens/human_fighter_nograde.glb?v=5' : 'assets/personagens/luta_l2/' + psa + '.glb?v=1', function(g){
+    function pega(n){ var s = (g.animations || []).find(function(x){ return x.name === n || x.name === n + '_MFighter'; }); if(!s) return null;
+      var k = s.clone(), q = root.getObjectByName('Bip01_Pelvis'); k.tracks = [];
+      s.tracks.forEach(function(t){ var d = t.name.lastIndexOf('.'), o = t.name.slice(0, d), p = t.name.slice(d + 1);
+        if(p === 'quaternion'){ if(root.getObjectByName(o)) k.tracks.push(t); }
+        else if(p === 'position' && o === 'Bip01_Pelvis' && q){ var v = t.values.slice(), b = [q.position.x - v[0], q.position.y - v[1], q.position.z - v[2]]; for(var i = 0; i < v.length; i++) v[i] += b[i % 3]; k.tracks.push(new THREE.VectorKeyframeTrack(t.name, t.times, v)); } });
+      return k; }
+    var w = pega('Wait_Bow'); if(w) pronto(w, pega('Walk_Bow')); });
+}
 function vesteL2(c){ var e = equipL2(c); return !!(e && window.ArmaduraL2 && ArmaduraL2.cobre(c.charType || c.race, e.equip, baseL2, e.achar)); }
 function modeloLobby(c, cfg){ return vesteL2(c) ? 'assets/personagens/' + (c.charType || c.race) + '.glb?v=9' : cfg.model; }
 function armaL2Lobby(c, root, fundo){      /* arma e escudo do L2 equipados: o modelo do proprio item; devolve false se nao ha arma do L2 */
   var e = equipL2(c); if(!e) return false; var w = e.equip.weapon && e.achar(e.equip.weapon), bw = w && baseL2(w.base); if(!bw || !bw.modelo) return false;
-  var wo = attachL2Item(root, 'Weapon_R_Bone', bw.modelo, { visible: true }); if(!fundo) weaponObj = wo;
+  var wo = attachL2Item(root, bw.l2 && bw.l2.arma === 'BOW' ? 'Weapon_L_Bone' : 'Weapon_R_Bone', bw.modelo, { visible: true }); if(!fundo) weaponObj = wo;
   var s = e.equip.shield && e.achar(e.equip.shield), bs = s && baseL2(s.base); if(bs && bs.modelo){ var so = attachL2Item(root, 'Shield_L_Bone', bs.modelo, { visible: true }); if(!fundo) shieldObj = so; }
   return true; }
 function vesteLobby(c, root){ var e = equipL2(c); if(e && vesteL2(c)) ArmaduraL2.aplica({ root: root, charType: c.charType || c.race }, e.equip, baseL2, e.achar); }
@@ -1440,6 +1454,7 @@ function criaAtor(c){
     var and = ((mago || uma) && (por.walk_1hs || acha(/^Walk_1HS/i))) || por.walk || por.walk_hand || acha(/^Walk/i);
     a.mixer = new THREE.AnimationMixer(root);
     if(clip) a.parado = a.mixer.clipAction(clip); if(and) a.anda = a.mixer.clipAction(and);
+    if(arcoL2(c)) poseArco(c, root, function(w, k){ if(atores.indexOf(a) < 0) return; var andando = a.atual && a.atual === a.anda; a.parado = a.mixer.clipAction(w); if(k) a.anda = a.mixer.clipAction(k); toca(a, andando ? a.anda : a.parado); });
     toca(a, a.parado); if(a.parado) a.parado.time = Math.random() * clip.duration;
   });
   return a;

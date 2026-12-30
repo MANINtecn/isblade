@@ -498,6 +498,12 @@
     if(!rig || !rig.isL2 || !rig.root || !attach) return;
     var w = base && base.weapon, url = (base && base.modelo) || null;
 
+    /* [arco 30/12/2026] dono: "parado, ele segura o arco errado". No L2 o arco vai na mao ESQUERDA (Weapon_L_Bone) e a direita puxa a corda; estava na direita junto com as espadas. O encaixe muda de mao, entao brilho, encantamento e outros jogadores seguem iguais */
+    if(rig.swd2h){
+      var ossoA = rig.root.getObjectByName(base && base.l2 && base.l2.arma === 'BOW' ? 'Weapon_L_Bone' : 'Weapon_R_Bone');
+      if(ossoA && rig.swd2h.parent !== ossoA) ossoA.add(rig.swd2h);
+    }
+
     /* espada de duas maos */
     var is2H = (w === 'sword' && !baseEscudo);
     if(rig.swd2h){
