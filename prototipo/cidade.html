@@ -810,8 +810,8 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/sons_l2.js?v=3"></script>
 <script src="js/ceu_l2.js?v=7"></script>
 <script src="js/agua_l2.js?v=2"></script>
-<script src="js/status.js?v=41"></script><script src="js/acoes_l2.js?v=1"></script><script src="js/iso_mouse.js?v=2"></script><script src="js/iso_furo.js?v=1"></script>
-<script src="js/opcoes_l2.js?v=6"></script>
+<script src="js/status.js?v=41"></script><script src="js/acoes_l2.js?v=1"></script><script src="js/iso_mouse.js?v=2"></script><script src="js/iso_furo.js?v=2"></script>
+<script src="js/opcoes_l2.js?v=7"></script>
 <script src="js/l2_teleport.js?v=6"></script>
 <script src="js/mapa_l2.js?v=13"></script>
 <script src="js/siege_ui.js?v=2"></script>
@@ -3330,6 +3330,11 @@ var OBST = window.OBST = (window.OBST && window.OBST.length ? window.OBST : []).
 
 
 
+/* [iso 30/12/2026] chao embaixo da CAMERA: em Dion, em cima de telhado nao ha chao e getGroundHeight devolvia ~0 (a cidade fica a -46 m): a camera pulava de 16 para 41 m a cada casa. Sem chao = nao empurra; na isometrica vale o piso mais baixo (morro), nunca o andar de cima */
+function camPiso(x, z) {
+  if (x > 800 && window.MapaVivo && MapaVivo.on) { var h = null; if (NAV.iso) { var q = MapaVivo.pisos('dion', x, z); if (q.length) h = Math.min.apply(Math, q); } else h = MapaVivo.chao(x, z, S.py); return h === null ? -1e4 : h; }
+  return getGroundHeight(x, z);
+}
 function getGroundHeight(x, z, yh) {
 
 
@@ -17586,7 +17591,7 @@ function frameBody(nowMs){
 
 
 
-    var camGh = getGroundHeight(camera.position.x, camera.position.z);
+    var camGh = camPiso(camera.position.x, camera.position.z);
 
 
 

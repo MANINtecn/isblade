@@ -1,25 +1,33 @@
 /* iso_furo.js — [iso 29/12/2026] camera isometrica sem cortar as construcoes (dono: "a camera vai cortando essas texturas altas, deformando, apagando").
    Antes o plano de perto da camera fatiava muros e telhados. Agora tudo e desenhado inteiro; so o que esta NA FRENTE do personagem abre um furo redondo e macio em volta dele.
    Sempre um furo pequeno, do tamanho do corpo (so aparece quando algo tampa o corpo); atras de uma casa cresce, e dentro dela cresce mais. O chao nunca fura.
+   [casas 30/12/2026] dono: "ficou uma bolha em volta do personagem". Em Dion vale a PLANTA das casas (assets/maps/dion/dion_casas.png, tools/iso_casas/planta.py): dentro de uma casa o telhado dela
+   sai inteiro (paredes do lado da camera baixas, as do fundo em pe); atras de uma casa, ela abaixa por inteiro (sem pontilhado). Arvore na frente: some aos poucos, sem borda. O furo redondo so sobra onde nao ha planta (masmorra, outros mapas).
    Os materiais so ganham o corte com a isometrica ligada (nas outras cameras o shader e o de sempre).
    IsoFuro.liga(bool) ; .mat(material) ; .varre(raiz) = pecas grandes e paradas ; .tick(dt, camera, S) por quadro, depois de posicionar a camera. */
 (function(){
   'use strict';
-  var F = window.IsoFuro = { on: false, r: 0, coberto: false }, U = { uFuro: { value: null } }, mats = new Set(), pecas = [], vistos = new WeakSet(), tTeste = 0, alvoR = 1.1;
-  U.uFuro.value = { x: 0, y: 0, z: 0, w: 0 };
+  var F = window.IsoFuro = { on: false, r: 0, coberto: false }, U = { uFuro: { value: null }, uPl: { value: null }, uPlo: { value: null }, uCs: { value: null } }, mats = new Set(), pecas = [], vistos = new WeakSet(), tTeste = 0, alvoR = 1.1;
+  function v4(){ return { x: 0, y: 0, z: 0, w: 0 }; }
+  U.uFuro.value = v4(); U.uPlo.value = v4(); U.uCs.value = new Float32Array(12);
   var VS = '\nvarying vec3 vFuroW;', CV = '\n#ifdef USE_INSTANCING\nvFuroW = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;\n#else\nvFuroW = (modelMatrix * vec4(transformed, 1.0)).xyz;\n#endif',
-      FS = '\nvarying vec3 vFuroW; uniform vec4 uFuro;',
-      CF = '\nif(uFuro.w > 0.0 && vFuroW.y > uFuro.y - 0.6){ vec3 fE = cameraPosition - uFuro.xyz; float fL = length(fE); fE /= fL; vec3 fP = vFuroW - uFuro.xyz; float fT = dot(fP, fE);' +
+      FS = '\nvarying vec3 vFuroW; uniform vec4 uFuro; uniform sampler2D uPl; uniform vec4 uPlo; uniform vec4 uCs[3];\nfloat casaEm(vec2 p){ return floor(texture2D(uPl, (p - uPlo.xy) * uPlo.z).r * 255.0 + 0.5); }',
+      /* uPlo = canto x, canto z, 1/lado, ligada; uCs = numero da casa, quanto (0 a 1), altura do piso, 1 dentro / 2 atras. A camera isometrica olha sempre da mesma diagonal (+x +z) */
+      CASA = '\nif(uPlo.w > 0.5 && uCs[0].x + uCs[1].x + uCs[2].x > 0.0 && distance(vFuroW.xz, uFuro.xz) < 60.0){ float cE = casaEm(vFuroW.xz); if(cE > 0.5) for(int k = 0; k < 3; k++){ vec4 cs = uCs[k]; if(abs(cs.x - cE) > 0.5) continue;' +
+        ' float cA = cs.w > 1.5 ? 0.9 : abs(casaEm(vFuroW.xz + 1.5) - cE) > 0.5 ? 0.9 : abs(casaEm(vFuroW.xz - 1.5) - cE) > 0.5 ? 3.4 : 2.4; if(vFuroW.y > cs.z + cA + (1.0 - cs.y) * 12.0) discard; } }\n',
+      ARV = '\nif(uPlo.w > 0.5 && vFuroW.y > uFuro.y - 0.2){ vec3 fE = normalize(cameraPosition - uFuro.xyz), fP = vFuroW - uFuro.xyz; float fT = dot(fP, fE); if(fT > 0.6){ float fD = length(fP - fE * fT), fN = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))); if(fN < 0.85 * (1.0 - smoothstep(1.2, 5.0, fD))) discard; } }\n',
+      RE_ARV = /leaf|bark|tree/i,
+      CF = '\nif(uPlo.w < 0.5 && uFuro.w > 0.0 && vFuroW.y > uFuro.y - 0.6){ vec3 fE = cameraPosition - uFuro.xyz; float fL = length(fE); fE /= fL; vec3 fP = vFuroW - uFuro.xyz; float fT = dot(fP, fE);' +
         ' if(fT > 0.35){ float fD = length(fP - fE * fT), fN = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))); if(fD < uFuro.w * (0.93 + 0.07 * fN)) discard; } }\n';
   F.mat = function(m){
     if(!m || mats.has(m) || (m.userData && m.userData.soloDet) || m.isShaderMaterial) return; mats.add(m);
     var antes = m.onBeforeCompile, chave = m.customProgramCacheKey ? m.customProgramCacheKey() : '';
     m.onBeforeCompile = function(s, r){
-      if(antes) antes.call(this, s, r); if(!F.on) return; s.uniforms.uFuro = U.uFuro;
+      if(antes) antes.call(this, s, r); if(!F.on) return; for(var k in U) s.uniforms[k] = U[k];
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>' + VS).replace('#include <project_vertex>', '#include <project_vertex>' + CV);
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>' + FS).replace('#include <clipping_planes_fragment>', CF + '#include <clipping_planes_fragment>');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>' + FS).replace('#include <clipping_planes_fragment>', CF + (RE_ARV.test(this.name || '') ? ARV : CASA) + '#include <clipping_planes_fragment>');
     };
-    m.customProgramCacheKey = function(){ return chave + (F.on ? '|furo' : ''); };
+    m.customProgramCacheKey = function(){ return chave + (F.on ? RE_ARV.test(this.name || '') ? '|furoA' : '|furoC' : ''); };
     m.addEventListener('dispose', function(){ mats.delete(m); });
     if(F.on) m.needsUpdate = true;
   };
@@ -32,7 +40,7 @@
     });
   };
   F.liga = function(on, raiz, prepara){
-    on = !!on; if(on === F.on) return; F.on = on; F.r = 0; U.uFuro.value.w = 0; F.coberto = false; if(window.Oclusao) Oclusao.livre = false;
+    on = !!on; if(on === F.on) return; F.on = on; if(on) planta(); casas.length = 0; U.uCs.value.fill(0); F.r = 0; U.uFuro.value.w = 0; F.coberto = false; if(window.Oclusao) Oclusao.livre = false;
     window.__cenaIso = raiz; if(on && raiz) F.varre(raiz); mats.forEach(function(m){ m.needsUpdate = true; }); if(prepara) try { prepara(); } catch(_){}
   };
   /* a grade do mapa so sabe que ha construcao no caminho; aqui confere na malha se ela tampa MESMO o corpo (passar por cima do telhado do lado nao conta).
@@ -53,9 +61,35 @@
       if(rl.intersectTriangle(va, vb, vc, false, vp)){ var d = vp.applyMatrix4(o.matrixWorld).distanceTo(j.r.ray.origin); if(d > j.r.near && d < j.r.far){ h.push(1); j.k = 0; return true; } } }
     if(k < n){ j.k = k; return false; } j.k = 0; return true; }
   function anda(j){ var t0 = performance.now(), h = []; while(j.i < j.L.length && !j.bate && performance.now() - t0 < 1.5){ testa(j.L[j.i], j, h) && j.i++; if(h.length) j.bate = true; } F.ms = Math.max(F.ms * .99, performance.now() - t0); return j.bate || j.i >= j.L.length; }
+  /* ---- planta das casas de Dion ---- */
+  var PL = null, PX = 850, PZ = -640, LADO = 1320, casas = [], tC = 0; F.casas = casas;
+  function planta(){
+    if(PL || !window.MapaVivo || !MapaVivo.mapas || !MapaVivo.mapas.dion) return; PL = { ok: false };
+    new THREE.ImageLoader().load('assets/maps/dion/dion_casas.png?v=1', function(im){
+      var n = im.width, c = document.createElement('canvas'); c.width = c.height = n; var g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0); var d = g.getImageData(0, 0, n, n).data, id = new Uint8Array(n * n), h = new Uint8Array(n * n), s = new Uint8Array(n * n);
+      for(var i = 0, j = 0; i < id.length; i++, j += 4){ id[i] = d[j]; h[i] = d[j + 1]; s[i] = d[j + 2] > 127 ? 1 : 0; } c.width = c.height = 1;
+      var t = new THREE.DataTexture(id, n, n, THREE.RedFormat, THREE.UnsignedByteType); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.unpackAlignment = 1; t.needsUpdate = true; U.uPl.value = t;
+      PL = { ok: true, n: n, id: id, h: h, s: s }; }, undefined, function(){ PL = null; console.warn('[iso] sem a planta das casas'); });
+  }
+  function px(x, z){ var a = Math.floor((x - PX) / LADO * PL.n), b = Math.floor((z - PZ) / LADO * PL.n); return a < 0 || b < 0 || a >= PL.n || b >= PL.n ? -1 : b * PL.n + a; }
+  /* de quem o personagem esta dentro, e que casas ficam entre ele e a camera (marcha pela planta: ~40 leituras, nada de malha) */
+  function olha(c, S, y){
+    var p = px(S.px, S.pz), den = p >= 0 && PL.s[p] ? PL.id[p] : 0, q = {}, L = [], dx = c.x - S.px, dy = c.y - y - 1.1, dz = c.z - S.pz, D = Math.hypot(dx, dy, dz), k;
+    if(den) L.push([den, 1]);
+    for(var s = .7; s < D - 1; s += .5){ var f = s / D, i = px(S.px + dx * f, S.pz + dz * f); if(i < 0 || !(k = PL.id[i]) || k === den || PL.h[i] / 2 - 80 < y + 1.1 + dy * f + .2) continue; if((q[k] = (q[k] || 0) + 1) === 2) L.push([k, 2]); }
+    return L.slice(0, 3); }
+  function tickCasas(dt, c, S, y){
+    if((tC -= dt) <= 0){ tC = .08; var L = olha(c, S, y), ag = performance.now();
+      casas.forEach(function(e){ e.viu = false; });
+      L.forEach(function(l){ var e = casas.filter(function(o){ return o.id === l[0] && o.modo === l[1]; })[0]; if(!e){ if(casas.length >= 3){ var v = casas.filter(function(o){ return !o.viu; })[0]; if(!v) return; casas.splice(casas.indexOf(v), 1); } casas.push(e = { id: l[0], modo: l[1], a: 0, y: y, t: 0 }); } e.viu = true; e.t = ag; });
+      F.coberto = L.some(function(l){ return l[1] === 1; }); if(window.Oclusao) Oclusao.livre = casas.length > 0; }
+    for(var i = casas.length - 1; i >= 0; i--){ var e = casas[i], on = e.viu || performance.now() - e.t < 350; e.a += ((on ? 1 : 0) - e.a) * Math.min(1, dt * 8); if(e.viu) e.y += (y - e.y) * Math.min(1, dt * 6); if(!on && e.a < .02) casas.splice(i, 1); }
+    for(i = 0; i < 3; i++){ var u = U.uCs.value, o = casas[i], b = i * 4; u[b] = o ? o.id : 0; u[b + 1] = o ? o.a : 0; u[b + 2] = o ? o.y : 0; u[b + 3] = o ? o.modo : 0; } }
   function V0(){ return !!(window.MapaVivo && MapaVivo.on); }
   F.tick = function(dt, cam, S){
     if(!F.on) return; var y = (S.py || 0), c = cam.position; tTeste -= dt;
+    if(!PL) planta(); var emD = !!(PL && PL.ok && V0() && px(S.px, S.pz) >= 0); U.uPlo.value.x = PX; U.uPlo.value.y = PZ; U.uPlo.value.z = 1 / LADO; U.uPlo.value.w = emD ? 1 : 0;
+    if(emD){ U.uFuro.value.x = S.px; U.uFuro.value.y = y + 1.1; U.uFuro.value.z = S.pz; tickCasas(dt, c, S, y); return; }
     if(tTeste <= 0){ tTeste = .15; var V = window.MapaVivo, h = y + 1.3, t = V && V.on ? V.camera(S.px, h, S.pz, c.x, c.y, c.z) : null, perto = V && V.on ? t !== null && t < 1 : true;
       if(window.Oclusao) Oclusao.livre = perto; if(!V0() && (tV -= .15) <= 0 && window.__cenaIso){ tV = 3; F.varre(window.__cenaIso); }
       if(!perto){ F.coberto = false; alvoR = 1.15; job = ult = null; }
