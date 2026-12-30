@@ -6,10 +6,11 @@
   var touch = false;
   try { touch = window.matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window && navigator.maxTouchPoints > 1 && !window.matchMedia('(any-pointer: fine)').matches); } catch(e){}
   var NIVEIS = {
-    baixa: { ratio: 1,    aa: false, bloom: false, cull: true,  fps: 30, mobs: .6, anim: 28, nevoa: [38, 95], aniso: 1 },        /* aparelho basico (ex.: Redmi C13): 30 quadros/s travados, 60% dos monstros, anima so ate 28 m */
+    baixa: { ratio: 1.5,  aa: true,  bloom: false, cull: true,  fps: 30, mobs: .6, anim: 28, nevoa: [38, 95], aniso: 1 },        /* aparelho basico (ex.: Redmi C13): 30 quadros/s travados, 60% dos monstros, anima so ate 28 m */
     media: { ratio: 2,    aa: true, bloom: false, cull: true,  fps: 45, mobs: .85, anim: 36, nevoa: [48, 120], aniso: 4 },      /* [nitidez 29/12/2026] (dono) 1,5 sem suavizar borrava em tela de 2,5 a 3,5; a resolucao dinamica desce se o aparelho nao aguentar */
     alta:  { ratio: 2,    aa: true,  bloom: true,  cull: false, fps: 0,  mobs: 1,  anim: 44, nevoa: [60, 150], aniso: 4 }   /* nevoa = [inicio, fim] em metros (arena/DG); antes era 22-62 e escondia mobs */
   };
+  if(/arena/.test(location.pathname)){ NIVEIS.baixa.ratio = 1; NIVEIS.baixa.aa = false; }      /* [nitidez 29/12] a baixa mais nitida vale so em Dion por enquanto (teste pedido pelo dono) */
   var nome = null;
   try { var m = /[?&]q=(baixa|media|alta)/.exec(location.search); if(m){ nome = m[1]; localStorage.setItem('isblade.qualidade', nome); } } catch(e){}
   try { if(!nome) nome = localStorage.getItem('isblade.qualidade'); } catch(e){}
@@ -51,7 +52,7 @@
       else if(ms <= 40) ruim = 0;
       if(mudou){}
       /* [nitidez 29/12] so subia com menos de 20 ms: uma engasgada na entrada deixava a imagem borrada o resto do jogo. Subiu e engasgou = fica 90 s abaixo daquele ponto (sem vai e volta) */
-      else if(ms < 28){ var mx = t < tetoT ? Math.min(Q.max, teto) : Q.max, novo = Math.min(mx, Math.round(Q.ratio * 1.15 * 100) / 100); if(++boa >= 3 && novo > Q.ratio + .01){ Q.ratio = novo; boa = 0; subiu = t; mudou = true; } }
+      else if(ms < (Q.fpsMax === 30 ? 36 : 28)){      /* [nitidez 29/12] com 30 quadros travados o quadro dura 33 ms: a baixa caia e nunca mais voltava */ var mx = t < tetoT ? Math.min(Q.max, teto) : Q.max, novo = Math.min(mx, Math.round(Q.ratio * 1.15 * 100) / 100); if(++boa >= 3 && novo > Q.ratio + .01){ Q.ratio = novo; boa = 0; subiu = t; mudou = true; } }
       else boa = 0;
       if(mudou) try { window.dispatchEvent(new Event('resize')); } catch(e){}      /* a pagina refaz o tamanho da tela com o novo ratio */
     }

@@ -772,7 +772,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
   <!-- <<< CLAUDE [pwa] -->
 <script src="js/conta.js?v=5"></script><script>Conta.fluxo();</script>
 <script src="js/mobile.js?v=56"></script>
-<script src="js/qualidade.js?v=6"></script><script src="js/nomes_tela.js?v=1"></script><script src="js/chao_itens.js?v=3"></script>
+<script src="js/qualidade.js?v=7"></script><script src="js/nomes_tela.js?v=1"></script><script src="js/chao_itens.js?v=3"></script>
 <script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=9"></script><script src="js/dano_tela.js?v=13"></script><script src="js/ss_l2.js?v=3"></script>
 <script src="js/aura_chefe.js?v=3"></script>
 <script src="js/mago_fx.js?v=4"></script>
@@ -801,10 +801,10 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/inventario_ui.js?v=52"></script>
 <script src="js/skills_ui.js?v=43"></script>
 <script src="js/moradores.js?v=3"></script>
-<script src="js/cor_viva.js?v=1"></script>
-<script src="js/solo_detalhe.js?v=4"></script>
+<script src="js/cor_viva.js?v=2"></script>
+<script src="js/solo_detalhe.js?v=5"></script>
 <script src="js/mundo_campo.js?v=6"></script>
-<script src="js/grama_dion.js?v=1"></script><script src="js/mapa_vivo.js?v=33"></script><script src="lib/meshopt_simplifier.js"></script><script src="js/lod.js?v=1"></script><script src="js/oclusao.js?v=2"></script>
+<script src="js/sombra_sol.js?v=1"></script><script src="js/grama_dion.js?v=1"></script><script src="js/mapa_vivo.js?v=34"></script><script src="lib/meshopt_simplifier.js"></script><script src="js/lod.js?v=1"></script><script src="js/oclusao.js?v=2"></script>
 <script src="js/lagos.js?v=2"></script>
 <script src="js/brilho_encanto.js?v=3"></script>
 <script src="js/sons_l2.js?v=3"></script>
@@ -3144,7 +3144,7 @@ var WINDOW=1.6;
 
 
 
-var canvas=$('#scene'),renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:QUAL.aa,powerPreference:'high-performance'});/* [qualidade] */
+var canvas=$('#scene'),renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:QUAL.aa,stencil:true,powerPreference:'high-performance'});/* [qualidade] */
 
 
 
@@ -3167,7 +3167,7 @@ try{var _bl=localStorage.getItem('isblade.bloom');BLOOM.on=_bl==='1'||(QUAL.bloo
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,QUAL.ratio));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;if(window.CorViva)CorViva.liga(THREE,renderer);/* [cor-viva] mesma cor em todo aparelho */
+renderer.toneMappingExposure = 1.05;if(window.CorViva)CorViva.liga(THREE,renderer);/* [cor-viva] mesma cor em todo aparelho */if(window.SombraSol)SombraSol.borda(THREE);/* [sombra] luz de borda em quem tem esqueleto */
 if (renderer.shadowMap) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -3250,7 +3250,7 @@ var ambLight=new THREE.AmbientLight(0xffffff,0.65);scene.add(ambLight);
 
 
 
-var key=new THREE.DirectionalLight(0xfff8ee,2.6);key.position.set(60,110,75);scene.add(key);
+var key=new THREE.DirectionalLight(0xfff8ee,2.6);key.position.set(60,110,75);scene.add(key);try{if(window.SombraSol)SombraSol.init(THREE,renderer,scene,key,{nivel:QUAL.nivel,chao:function(x,z,y){return getGroundHeight(x,z,y);},eu:function(){return window.__euG&&__euG();}});}catch(e){console.warn('[sombra] init',e);}/* [sombra] js/sombra_sol.js */
 
 
 
@@ -15890,7 +15890,7 @@ function bloomInit(){
 
 
 
-  BLOOM.rt=new THREE.WebGLRenderTarget(w,h,{type:THREE.HalfFloatType,samples:4});
+  BLOOM.rt=new THREE.WebGLRenderTarget(w,h,{type:THREE.HalfFloatType,stencilBuffer:true,samples:4});
 
 
 
@@ -15960,6 +15960,7 @@ function bordaToque(){
 }
 try{if(window.BordaAlvo)BordaAlvo.init(THREE,renderer,scene,function(o){if(BLOOM.on){bloomInit();renderer.setRenderTarget(BLOOM.rt);}renderer.compile(o,camera,scene);renderer.setRenderTarget(null);},window.QUAL&&QUAL.nivel==='baixa');}catch(e){console.warn('[borda-alvo] init',e);}/* [borda-alvo] */
 function renderFrame(){
+  try{if(window.SombraSol)SombraSol.tick(Math.min(.1,(performance.now()-(renderFrame.t||0))/1000),S.px,S.py||0,S.pz);renderFrame.t=performance.now();}catch(e){if(!renderFrame.e){renderFrame.e=1;console.warn('[sombra]',e);}}
   Oclusao.tick(camera,_dionG());/* [oclusao] logo antes de desenhar, com a camera ja no lugar */
 
 

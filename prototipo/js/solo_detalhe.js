@@ -47,7 +47,7 @@ window.SoloDetalhe = (function(){
        assets/maps/dion/dion_chao_pesos.png   R grama, G terra, B pedra de rua, rocha = 1 - R - G - B (mesmas mascaras/ordem da pintura; 1024 px no tile inteiro)
        assets/maps/dion/dion_chao_detalhe.jpg R/G/B = desenho fino de DI_G2, DI_S4 e G_floor01 (so o brilho, sem a cor media que ja esta na pintura)
      Gerado por tools/dion/detalhe_chao.py. Repeticao alinhada com a pintura (mesma escala do L2: grama 5 m, terra 7 m, pedra 4 m, rocha 9 m do L2 = x2 no jogo). */
-  var DD = { det: null, pes: null };
+  var DD = { det: null, pes: null }; D.calmo = { value: window.__OFF && __OFF.sombra ? 0 : 1 };
   D.aplicaDion = function(THREE, mat, opt){
     if(!mat || mat.userData.soloDet || (window.__OFF && __OFF.solo)) return mat;
     opt = opt || {}; mat.userData.soloDet = 1;
@@ -56,7 +56,7 @@ window.SoloDetalhe = (function(){
     var antes = mat.onBeforeCompile, chave = mat.customProgramCacheKey ? mat.customProgramCacheKey() : '', baixa = !!opt.baixa, ox = (opt.x || 1500);
     mat.onBeforeCompile = function(sh, rd){
       if(antes) antes.call(this, sh, rd);
-      sh.uniforms.tDDet = { value: DD.det }; sh.uniforms.tDPes = { value: DD.pes }; sh.uniforms.uGrama = window.CorViva ? CorViva.grama : { value: 0 }; sh.uniforms.uSDForca = U.uSDForca;
+      sh.uniforms.tDDet = { value: DD.det }; sh.uniforms.tDPes = { value: DD.pes }; sh.uniforms.uCalmo = D.calmo; sh.uniforms.uGrama = window.CorViva ? CorViva.grama : { value: 0 }; sh.uniforms.uSDForca = U.uSDForca;
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vSDW;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvSDW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
       var corpo =
@@ -68,8 +68,9 @@ window.SoloDetalhe = (function(){
         (baixa ? '  float kr = kt;\n' : '  float kr = texture2D(tDDet, mat2(.8, -.6, .6, .8) * dm / 9.0).g;\n') +
         '  float dK = (dw.r * (kg - .5) + dw.g * (kt - .5) + dw.b * (kp - .5) + dr * (kr - .5)) * 2.0;\n' +
         '  diffuseColor.rgb *= clamp(1.0 + dK * .5 * dPerto * uSDForca, .5, 1.5);\n' +
-        '  diffuseColor.rgb *= mix(vec3(1.0), mix(vec3(.92, 1.0, .82), vec3(.72, 1.04, .50), dw.r), uGrama * (1.0 - dw.b));\n}\n';      /* [cor-viva] onde a mascara diz grama, do bege para o verde; a terra so perde o laranja; pedra de rua fica igual */
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tDDet; uniform sampler2D tDPes; uniform float uSDForca, uGrama; varying vec3 vSDW;')
+        '  diffuseColor.rgb *= mix(vec3(1.0), mix(vec3(.92, 1.0, .82), vec3(.72, 1.04, .50), dw.r), uGrama * (1.0 - dw.b));\n' +
+        '  float dC = dot(diffuseColor.rgb, vec3(.3, .59, .11)); diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(dC), diffuseColor.rgb, .97) * .9, uCalmo * (1.0 - dw.r));\n}\n';      /* [calmo 29/12] terra e pedra um pouco mais escuras, com a mesma cor: o personagem aparece; a grama fica como esta */      /* [cor-viva] onde a mascara diz grama, do bege para o verde; a terra so perde o laranja; pedra de rua fica igual */
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tDDet; uniform sampler2D tDPes; uniform float uSDForca, uGrama, uCalmo; varying vec3 vSDW;')
         .replace('#include <color_fragment>', corpo + '#include <color_fragment>');
     };
     mat.customProgramCacheKey = function(){ return chave + '|dionDet' + (baixa ? 'B' : ''); };
@@ -78,7 +79,7 @@ window.SoloDetalhe = (function(){
   };
   D.ehTerreno = function(m){ return !!m && (m.name === 'Terreno' || !!(m.map && /^terr/i.test(m.map.name || ''))); };
   D.seTerreno = function(THREE, m, opt){
-    if(m && m.name === 'chao_dion'){ if(m.map && !(opt && opt.baixa)){ m.map.anisotropy = 8; m.map.needsUpdate = true; } D.aplicaDion(THREE, m, opt); return true; }      /* [chao-dion] */
+    if(m && m.name === 'chao_dion'){ if(m.map){ m.map.anisotropy = opt && opt.baixa ? 4 : 8; m.map.needsUpdate = true; } D.aplicaDion(THREE, m, opt); return true; }      /* [chao-dion] */
     if(!D.ehTerreno(m)) return false;
     if(m.map && !(opt && opt.baixa)){ m.map.anisotropy = 8; m.map.needsUpdate = true; }
     D.aplica(THREE, m, opt); return true;

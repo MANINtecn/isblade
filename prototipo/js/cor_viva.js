@@ -7,7 +7,8 @@
     sat: 1.12, vib: .20, con: 1.08,
     tudo: { value: 1 },       /* 0 = cor crua, so para comparar (caminho com brilho) */
     grama: { value: 1 },      /* forca do verde no chao (0 = como era) */
-    dia: { ceu: 0x6ba3d6, sol: 0xfff4e4, key: 3.0, amb: .42, hemi: 1.3, hemiCeu: 0xdde9f2, hemiChao: 0x4a4e30, nevoa: .0014 },
+    dia: { ceu: 0x6ba3d6, sol: 0xfff4e4, key: 3.1, amb: .52, hemi: 1.75,      /* [sombra 29/12] preenchimento maior: o sol passou para o lado da sombra pintada e as fachadas da frente escureciam */
+       hemiCeu: 0xdde9f2, hemiChao: 0x4a4e30, nevoa: .0014 },
     glsl: function(nome){ return 'vec3 ' + (nome || 'corViva') + '(vec3 c){ c = max(c, 0.0); float l = dot(c, vec3(.2126, .7152, .0722)), mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b)), s = mx > 0.0 ? (mx - mn) / mx : 0.0;' +
       ' c = max(mix(vec3(l), c, ' + C.sat.toFixed(3) + ' + ' + C.vib.toFixed(3) + ' * (1.0 - s)), 0.0);' +      /* cor fraca ganha mais; cor ja forte (magia, roupa) quase nao muda */
       ' c = .18 * pow(c / .18, vec3(' + C.con.toFixed(3) + ')); vec3 a = max(c - .8, 0.0); return min(c, vec3(.8)) + .2 * (1.0 - exp(-a / .2)); }'; },      /* clarao arredonda em vez de estourar */
