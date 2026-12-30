@@ -487,7 +487,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/brilho_encanto.js?v=3"></script>
 <script src="js/sons_l2.js?v=3"></script>
 <script src="js/ceu_l2.js?v=6"></script>
-<script src="js/status.js?v=41"></script><script src="js/acoes_l2.js?v=1"></script><script src="js/iso_mouse.js?v=2"></script><script src="js/iso_furo.js?v=2"></script>
+<script src="js/status.js?v=41"></script><script src="js/acoes_l2.js?v=1"></script><script src="js/iso_mouse.js?v=2"></script><script src="js/iso_furo.js?v=3"></script>
 <script src="js/l2_teleport.js"></script>
 <script src="js/painel_bots.js?v=8"></script>
 <script src="js/painel_admin.js?v=17"></script>
@@ -734,7 +734,7 @@ function ckGet(k){
 function ckSet(k,v){try{localStorage.setItem(ck(k),v);}catch(_){}}
 /* <<< CLAUDE [perchar] */
 
-import { Torre } from './js/torre.js?v=10';
+import { Torre } from './js/torre.js?v=11';
 var TORRE_MODE=/[?&]mapa=torre/.test(location.search);var MAPA_ABERTO=(location.search.match(/[?&]mapa=(fortress|blazing_swamp|curuma|dion)/)||[])[1]||null;/* [mapas-abertos] */var TORRE_DG=!/[?&]dg=classica/.test(location.search);/* DG da torre: portal -> dificuldade -> torre (?dg=classica volta as salas antigas) */window.Torre=Torre;/* >>> CLAUDE [torre] mapa da torre do Baium (3 andares); ?mapa=torre&cenario=0 */
 /* <<< CLAUDE [guardiao] */
 import { MuHud } from './js/mu_hud.js?v=72';

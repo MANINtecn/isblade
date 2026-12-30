@@ -4,7 +4,7 @@
    API: MapaL2.alterna(), MapaL2.abre(), MapaL2.fecha(), MapaL2.radar() (chamado por updateCityMinimap em cidade.html). */
 window.MapaL2 = (function(){
   'use strict';
-  var A = 'assets/mapa/', V = '?v=1';
+  var A = 'assets/mapa/', V = '?v=2';
   var D = null, IMG = {}, pronto = false, carregando = false;
   var el = null, cv = null, cx2 = null, vp = null, tip = null, info = null, loopId = 0, aberto = false;
   var aba = 'regiao';
@@ -58,6 +58,12 @@ window.MapaL2 = (function(){
   function direcao(dx, dz){ var a = Math.atan2(dx, -dz); if(a < 0) a += Math.PI * 2; return BUSSOLA[Math.round(a / (Math.PI / 4)) % 8]; }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
+  /* chefe no mapa e no radar: area vermelha com aro dourado (rz = raio; 0 = sem area) e losango de meia-largura m */
+  function marcaChefe(c, x, y, rz, m){
+    c.save(); c.translate(x, y);
+    if(rz){ c.beginPath(); c.arc(0, 0, rz, 0, 7); c.fillStyle = 'rgba(224,16,48,.42)'; c.fill(); c.strokeStyle = 'rgba(0,0,0,.7)'; c.lineWidth = 3.4; c.stroke(); c.strokeStyle = '#ffd34d'; c.lineWidth = 1.8; c.stroke(); }
+    c.rotate(Math.PI / 4); c.shadowColor = 'rgba(0,0,0,.9)'; c.shadowBlur = 4; c.fillStyle = '#e01030'; c.strokeStyle = '#fff3c4'; c.lineWidth = 1.8; c.fillRect(-m, -m, m * 2, m * 2); c.shadowBlur = 0; c.strokeRect(-m, -m, m * 2, m * 2); c.restore();
+  }
   /* spot recomendado para o nivel do jogador: o mais proximo com nivel entre nv-3 e nv+2; senao o mais proximo acima */
   function recomenda(p){
     if(!D || !p) return null; var best = null, bd = 1e12, alt = null, ad = 1e12;
@@ -198,8 +204,8 @@ window.MapaL2 = (function(){
     if(aba === 'regiao'){
       D.chefes.forEach(function(b){
         var q = S.apply(null, imgReg(b.x, b.z)), x = q[0], y = q[1]; if(x < -20 || y < -20 || x > W + 20 || y > H + 20) return;
-        c.save(); c.translate(x, y); c.rotate(Math.PI / 4); c.fillStyle = '#b0182c'; c.strokeStyle = '#ffe9c2'; c.lineWidth = 1.5; c.shadowColor = 'rgba(0,0,0,.8)'; c.shadowBlur = 4; c.fillRect(-5, -5, 10, 10); c.strokeRect(-5, -5, 10, 10); c.restore();
-        livre(x, y, 14, 14); var t = b.nome + ' (Nv ' + b.nivel + ')'; if(k >= 0.45 && livre(x, y - 14, t.length * 6, 12)) texto(c, t, x, y - 14, '#ff9aa6', 11);
+        var rz = Math.max(15, 24 * 1024 * k / (D.regiao.x1 - D.regiao.x0)); marcaChefe(c, x, y, rz, 8); livre(x, y, 24, 24);
+        var t = b.nome + ' Nv ' + b.nivel, ty = y - 19; if(!livre(x, ty, t.length * 6.6, 13)){ ty = y + 20; livre(x, ty, t.length * 6.6, 13); } texto(c, t, x, ty, '#ffd34d', 12);
         hits.push({ x: x, y: y, r: 9, h: '<b>' + esc(b.nome) + '</b><br>Chefe — Nv ' + b.nivel });
       });
       D.locais.forEach(function(l){
@@ -338,7 +344,12 @@ window.MapaL2 = (function(){
     c.save(); c.translate(-P.x * u, -P.z * u); vilaEm(c, u); c.restore();
     c.save(); c.scale(kimg, kimg); c.globalAlpha = .55; c.drawImage(IMG.zon, -ip[0], -ip[1], 1024, 1024); c.restore();
     var raio2 = (un * 1.15) * (un * 1.15);
-    D.chefes.forEach(function(b){ var dx = b.x - P.x, dz = b.z - P.z; if(dx * dx + dz * dz > raio2) return; c.save(); c.translate(dx * u, dz * u); c.rotate(Math.PI / 4); c.fillStyle = '#b0182c'; c.strokeStyle = '#ffe9c2'; c.lineWidth = 1; c.fillRect(-3.5, -3.5, 7, 7); c.strokeRect(-3.5, -3.5, 7, 7); c.restore(); });
+    /* [30/12/2026] chefe com destaque no radar (dono): area marcada como a dos spots, losango grande e nome com o nivel; perto e fora do radar, o losango fica na borda apontando o lado */
+    D.chefes.forEach(function(b){
+      var dx = b.x - P.x, dz = b.z - P.z, d = Math.sqrt(dx * dx + dz * dz), px = dx * u, pz = dz * u, lim = R - 13, fora = d * u > lim; if(fora && (d > 260 || Math.abs(b.nivel - P.nv) > 12)) return;
+      if(fora){ px *= lim / (d * u); pz *= lim / (d * u); }
+      c.save(); c.translate(px, pz); c.rotate(-ang); marcaChefe(c, 0, 0, fora ? 0 : Math.max(17, 24 * u), fora ? 8.5 : 9); if(!fora){ c.save(); c.lineWidth = 3; texto(c, b.nome + ' ' + b.nivel, 0, -22, '#ffd34d', 17); c.restore(); } c.restore();
+    });
     if(un <= 120 && D.rotulos_vila) D.rotulos_vila.forEach(function(r){
       var uu = vilaUn(r.x, r.y), dx = uu[0] - P.x, dz = uu[1] - P.z; if(dx * dx + dz * dz > raio2) return;
       c.save(); c.translate(dx * u, dz * u); c.rotate(-ang); texto(c, r.t, 0, 0, '#f6ecd0', 9); c.restore();

@@ -12,7 +12,7 @@ const fs = require('fs'), path = require('path');
 const SL2 = require('./status_l2.js'), NATIVO = process.env.DANO_L2N !== '0';      /* [fase5] vida do mob do L2 = aCis (HP x bonus CON) */
 const CORPO_S = 7;      /* [pets 05/12/2026] o corpo fica 7 s como no L2 (corpseTime do aCis): Necromancer invoca nele; o respawn continua contando dos 2 s */
 function racaMob(m){ try { return ((SL2.dados() || {}).mobs || {})[m.tipo].raca || ''; } catch(e){ return ''; } }      /* raca do aCis (undead, angel...) */
-function hpNativo(T, tipo, k){ if(!NATIVO || !T || !T.l2) return T.hp; try { return Math.max(1, Math.round(SL2.statusMob(tipo, T.l2.nivel).hpMax * (k || 1))); } catch(e){ return T.hp; } }
+function hpNativo(T, tipo, k){ if(T && T.vida) return Math.max(1, Math.round(T.vida * (k || 1))); if(!NATIVO || !T || !T.l2) return T.hp; try { return Math.max(1, Math.round(SL2.statusMob(tipo, T.l2.nivel).hpMax * (k || 1))); } catch(e){ return T.hp; } }
 function stMob(m){ return m._st || (m._st = SL2.statusMob(m.tipo, m.T.l2 && m.T.l2.nivel)); }      /* o mesmo cache do server.js (statusMob) */
 const SEM_ANDAR = { magmagoil: 1 };      /* o modelo nao tem animacao de andar */
 const HAB_MARCA = 1.2, HAB_VOO = 18;      /* segundos de aviso no chao; velocidade do projetil (m/s, a mesma do nosso Wind Strike) */
@@ -43,7 +43,7 @@ const mesmoSpot = (q, r) => q.tipo === r.tipo && Math.abs(q.x - r.x) < .3 && Mat
 const GRUPO = 3, GRUPO_RAIO = 10, CHEIO = 20;      /* CHEIO = mobs originais em 80 m a partir de que o grupo e x2 */
 function adensa(base){
   const ini = new Set((SP.dion_inicio && SP.dion_inicio.spots) || []), perto = s => base.reduce((a, o) => a + (!o.chefe && Math.hypot(o.x - s.x, o.z - s.z) < 80 ? (o.n | 0 || 1) : 0), 0), k = new Map(base.map(s => [s, s.chefe || ini.has(s) ? 1 : perto(s) >= CHEIO ? 2 : GRUPO])), G = grade('dion'), irmaos = [];
-  for(const s of ini) if(!s.chefe && G){ let m = null, md = 14; for(const R of [22, 26, 30]) for(let a = 0; a < 6.28; a += .52){ const x = Math.round((s.x + Math.cos(a) * R) * 10) / 10, z = Math.round((s.z + Math.sin(a) * R) * 10) / 10, h = G.chao(x, z, s.h + 1); if(h === null || Math.abs(h - s.h) > 2.5) continue; if([0, 1, 2, 3].some(q => G.chao(x + [5, -5, 0, 0][q], z + [0, 0, 5, -5][q], h + 1) === null)) continue; const d = base.concat(irmaos).reduce((k, o) => Math.min(k, Math.hypot(o.x - x, o.z - z)), 99); if(d > md){ md = d; m = { x, z, h: Math.round(h * 100) / 100 }; } } if(m) irmaos.push(Object.assign({}, s, m)); }
+  for(const s of ini) if(!s.chefe && !s.so && G){ let m = null, md = 14; for(const R of [22, 26, 30]) for(let a = 0; a < 6.28; a += .52){ const x = Math.round((s.x + Math.cos(a) * R) * 10) / 10, z = Math.round((s.z + Math.sin(a) * R) * 10) / 10, h = G.chao(x, z, s.h + 1); if(h === null || Math.abs(h - s.h) > 2.5) continue; if([0, 1, 2, 3].some(q => G.chao(x + [5, -5, 0, 0][q], z + [0, 0, 5, -5][q], h + 1) === null)) continue; const d = base.concat(irmaos).reduce((k, o) => Math.min(k, Math.hypot(o.x - x, o.z - z)), 99); if(d > md){ md = d; m = { x, z, h: Math.round(h * 100) / 100 }; } } if(m) irmaos.push(Object.assign({}, s, m)); }
   const mult = L => L.map(s => { const f = k.get(base.find(b => b.tipo === s.tipo && b.x === s.x && b.z === s.z)) || 1; return f < 2 ? s : Object.assign({}, s, { n: (s.n | 0 || 1) * f, raio: Math.max(s.raio || 0, GRUPO_RAIO) }); });
   return semRemovidos(mult(semRemovidos(base, r => !r.grupo)).concat(irmaos), r => !!r.grupo);      /* /delmob antigo apagava o ponto inteiro (1 mob); o novo tira 1 mob do grupo */
 }

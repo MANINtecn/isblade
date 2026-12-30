@@ -20,6 +20,7 @@ function rola(cats, mult, sai){
 function sorteia(tipo, nivel, cat, rate, rateChefe){
   const s = []; if(!T) return s; nivel = nivel || 1;
   if(cat === 'comum'){ rola(faixa(T.faixas, nivel).cats, rate, s); return s; }
+  if(T.chefinhos && T.chefinhos[tipo]){ rola(T.chefinhos[tipo], rateChefe, s); return s; }      /* [30/12/2026] chefinho com lista propria (Kracha) */
   rola(faixa(T.chefes, nivel).cats, (cat === 'miniChefe' ? T.miniChefe : 1) * rateChefe, s);
   if(T.nativos[tipo]) rola(T.nativos[tipo], rateChefe, s);
   return s;

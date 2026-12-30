@@ -68,13 +68,14 @@ function ganhaXp(J, v){
   if(!J || J.isBot || !J.pers || !(v > 0)) return; const subiu = Prog.ganha(J.pers, v);
   J.lv = J.pers.level; Contas.grava(); envia(J, Object.assign({ t: 'prog', subiu: subiu ? 1 : 0, ganhou: v }, Prog.info(J.pers)));
 }
+const catAbate = tipo => { const f = Prog.chefinho(tipo); return f && Math.random() >= f.conta ? 'comum' : Inv.categoria(tipo); };      /* [30/12/2026] chefinho que volta rapido: so parte dos abates conta como mini-chefe para cla e siege. Mini-chefe do mundo aberto larga a lista cheia do chefe (os 35% sao so da DG) */
 function premia(J, tipo, dif, xp, onde){                                   /* adena (e itens do chefe) no abate: o servidor sorteia, guarda e avisa */
   if(tipo === 'boss' || /^chefe_/.test(tipo)) J.pers.chefes = (J.pers.chefes | 0) + 1;      /* [ranking] chefes derrotados (Baium, chefes de DG e de campo) */
   /* [chao 29/12/2026] o mob deixa um pouco de adena e espolios (chao.js); com `onde` ({c, x, z, so}) cai no chao, sem ele (Baium, DG antiga) vai direto. A Insignia do Trono (siege) vai sempre para a mochila */
-  const RT = Prog.Rates.get(), nv = Prog.nivelMob(dif, tipo) || J.pers.level, cat = Inv.categoria(tipo), ad = Prog.adenaAbate(dif, tipo), L = Chao.sorteia(tipo, nv, cat, +RT.RateDropItems || 0, +RT.RateRaidDropItems || 0), td = Inv.tiroDrop(nv); if(td) L.push(td);
+  const RT = Prog.Rates.get(), nv = Prog.nivelMob(dif, tipo) || J.pers.level, cat = catAbate(tipo), ad = Prog.adenaAbate(dif, tipo), L = Chao.sorteia(tipo, nv, onde && !onde.so && Inv.categoria(tipo) === 'miniChefe' ? 'chefeCampo' : Inv.categoria(tipo), +RT.RateDropItems || 0, +RT.RateRaidDropItems || 0), td = Inv.tiroDrop(nv); if(td) L.push(td);
   if(ad > 0) L.unshift({ id: 'adena', qtd: ad });
   const cons = []; let adena = 0; const insig = Siege.drop(cat); if(insig && Inv.dar(J.pers, Siege.ITEM, insig)) cons.push({ id: Siege.ITEM, qtd: insig });      /* [siege] Insignia do Trono: qualquer mob */
-  if(onde) Chao.solta(onde.c, L, onde.x, onde.z, J, { chefe: cat !== 'comum', so: onde.so });
+  if(onde) Chao.solta(onde.c, L, onde.x, onde.z, J, { chefe: Inv.categoria(tipo) !== 'comum', so: onde.so });
   else for(const d of L){ if(d.id === 'adena'){ Inv.garante(J.pers).adena += d.qtd; adena += d.qtd; } else { const q = Inv.dar(J.pers, d.id, d.qtd); if(q) cons.push({ id: d.id, qtd: q }); } }
   if(adena || cons.length){ Contas.grava(); envia(J, { t: 'drop', adena, itens: [], cons }); envia(J, { t: 'inv', inv: J.pers.inv }); }
 }
@@ -324,7 +325,7 @@ function atualizaClaStatus(J){
 function claAbate(c, K, tipo, x, z){
   const C = K && K.pers && !K.isBot ? Clas.de(K.pers) : null; if(!C) return;
   const juntos = [...c.jog.values()].filter(P => P.pers && !P.isBot && !P.morto && P.pers.cla === C.id && (x === null || Math.hypot(P.x - x, P.z - z) <= ClaNv.RAIO_JUNTOS)).length;
-  const r = ClaNv.abate(C, tipo, Inv.categoria(tipo), juntos, Siege.cfg()); if(!r.mudou) return;
+  const r = ClaNv.abate(C, tipo, catAbate(tipo), juntos, Siege.cfg()); if(!r.mudou) return;
   Clas.grava(); for(const o of membrosOnline(C)){ for(const txt of r.avisos) envia(o, { t: 'chat', n: 'Sistema', m: txt, c: 's' }); enviaCla(o); }
 }
 /* chefe de grupo (DG, Baium): conta uma vez por cla presente */

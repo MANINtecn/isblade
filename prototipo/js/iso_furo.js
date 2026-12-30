@@ -13,7 +13,9 @@
   var VS = '\nvarying vec3 vFuroW;', CV = '\n#ifdef USE_INSTANCING\nvFuroW = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;\n#else\nvFuroW = (modelMatrix * vec4(transformed, 1.0)).xyz;\n#endif',
       FS = '\nvarying vec3 vFuroW; uniform vec4 uFuro; uniform sampler2D uPl; uniform vec4 uPlo; uniform vec4 uCs[3];\nfloat casaEm(vec2 p){ return floor(texture2D(uPl, (p - uPlo.xy) * uPlo.z).r * 255.0 + 0.5); }',
       /* uPlo = canto x, canto z, 1/lado, ligada; uCs = numero da casa, quanto (0 a 1), altura do piso, 1 dentro / 2 atras. A camera isometrica olha sempre da mesma diagonal (+x +z) */
-      CASA = '\nif(uPlo.w > 0.5 && uCs[0].x + uCs[1].x + uCs[2].x > 0.0 && distance(vFuroW.xz, uFuro.xz) < 60.0){ float cE = casaEm(vFuroW.xz); if(cE > 0.5) for(int k = 0; k < 3; k++){ vec4 cs = uCs[k]; if(abs(cs.x - cE) > 0.5) continue;' +
+      /* uPlo.w = 2: andar da Torre (planta de alturas de js/torre.js). Do lado da camera a parede desce a 1 m do piso; do fundo, a 5 m */
+      CASA = '\nif(uPlo.w > 1.5){ float cV = casaEm(vFuroW.xz); if(cV < 254.5){ float cS = dot(vFuroW.xz - uFuro.xz, vec2(0.7071)); if(vFuroW.y > cV * 0.25 - 16.0 + uCs[0].z + mix(5.0, 1.0, smoothstep(-6.0, -1.0, cS))) discard; } }' +
+        '\nelse if(uPlo.w > 0.5 && uCs[0].x + uCs[1].x + uCs[2].x > 0.0 && distance(vFuroW.xz, uFuro.xz) < 60.0){ float cE = casaEm(vFuroW.xz); if(cE > 0.5) for(int k = 0; k < 3; k++){ vec4 cs = uCs[k]; if(abs(cs.x - cE) > 0.5) continue;' +
         ' float cA = cs.w > 1.5 ? 0.9 : abs(casaEm(vFuroW.xz + 1.5) - cE) > 0.5 ? 0.9 : abs(casaEm(vFuroW.xz - 1.5) - cE) > 0.5 ? 3.4 : 2.4; if(vFuroW.y > cs.z + cA + (1.0 - cs.y) * 12.0) discard; } }\n',
       ARV = '\nif(uPlo.w > 0.5 && vFuroW.y > uFuro.y - 0.2){ vec3 fE = normalize(cameraPosition - uFuro.xyz), fP = vFuroW - uFuro.xyz; float fT = dot(fP, fE); if(fT > 0.6){ float fD = length(fP - fE * fT), fN = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))); if(fN < 0.85 * (1.0 - smoothstep(1.2, 5.0, fD))) discard; } }\n',
       RE_ARV = /leaf|bark|tree/i,
@@ -62,14 +64,21 @@
     if(k < n){ j.k = k; return false; } j.k = 0; return true; }
   function anda(j){ var t0 = performance.now(), h = []; while(j.i < j.L.length && !j.bate && performance.now() - t0 < 1.5){ testa(j.L[j.i], j, h) && j.i++; if(h.length) j.bate = true; } F.ms = Math.max(F.ms * .99, performance.now() - t0); return j.bate || j.i >= j.L.length; }
   /* ---- planta das casas de Dion ---- */
-  var PL = null, PX = 850, PZ = -640, LADO = 1320, casas = [], tC = 0; F.casas = casas;
+  var PLT = null, PL = null, PX = 850, PZ = -640, LADO = 1320, casas = [], tC = 0; F.casas = casas;
   function planta(){
     if(PL || !window.MapaVivo || !MapaVivo.mapas || !MapaVivo.mapas.dion) return; PL = { ok: false };
     new THREE.ImageLoader().load('assets/maps/dion/dion_casas.png?v=1', function(im){
       var n = im.width, c = document.createElement('canvas'); c.width = c.height = n; var g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0); var d = g.getImageData(0, 0, n, n).data, id = new Uint8Array(n * n), h = new Uint8Array(n * n), s = new Uint8Array(n * n);
       for(var i = 0, j = 0; i < id.length; i++, j += 4){ id[i] = d[j]; h[i] = d[j + 1]; s[i] = d[j + 2] > 127 ? 1 : 0; } c.width = c.height = 1;
-      var t = new THREE.DataTexture(id, n, n, THREE.RedFormat, THREE.UnsignedByteType); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.unpackAlignment = 1; t.needsUpdate = true; U.uPl.value = t;
+      var t = new THREE.DataTexture(id, n, n, THREE.RedFormat, THREE.UnsignedByteType); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.unpackAlignment = 1; t.needsUpdate = true; U.uPl.value = PLT = t;
       PL = { ok: true, n: n, id: id, h: h, s: s }; }, undefined, function(){ PL = null; console.warn('[iso] sem a planta das casas'); });
+  }
+  /* andar da Torre: refaz a planta quando o personagem sobe ou desce 2 m (escada) */
+  var TP = null, tTo = 0, tTx = null, tVar = 0;
+  function tickTorre(dt, S, y){
+    var T = Torre3; if((tVar -= dt) <= 0 && window.__cenaIso){ tVar = 3; F.varre(window.__cenaIso); }
+    if((tTo -= dt) <= 0 && (!TP || Math.abs(T.baseY - TP.ref) > 2)){ tTo = .4; var P = T.planta(); if(!P) return false; if(tTx) tTx.dispose(); TP = P; tTx = new THREE.DataTexture(P.d, P.n, P.n, THREE.RedFormat, THREE.UnsignedByteType); tTx.magFilter = tTx.minFilter = THREE.NearestFilter; tTx.generateMipmaps = false; tTx.unpackAlignment = 1; tTx.needsUpdate = true; }
+    if(!TP) return false; var o = U.uPlo.value, f = U.uFuro.value; U.uPl.value = tTx; o.x = TP.x0; o.y = TP.z0; o.z = 1 / TP.lado; o.w = 2; f.x = S.px; f.y = y + 1.1; f.z = S.pz; f.w = 0; U.uCs.value[2] = TP.ref - T.baseY; F.coberto = false; return true;
   }
   function px(x, z){ var a = Math.floor((x - PX) / LADO * PL.n), b = Math.floor((z - PZ) / LADO * PL.n); return a < 0 || b < 0 || a >= PL.n || b >= PL.n ? -1 : b * PL.n + a; }
   /* de quem o personagem esta dentro, e que casas ficam entre ele e a camera (marcha pela planta: ~40 leituras, nada de malha) */
@@ -88,8 +97,9 @@
   function V0(){ return !!(window.MapaVivo && MapaVivo.on); }
   F.tick = function(dt, cam, S){
     if(!F.on) return; var y = (S.py || 0), c = cam.position; tTeste -= dt;
+    if(window.Torre3 && Torre3.on && tickTorre(dt, S, y)) return;
     if(!PL) planta(); var emD = !!(PL && PL.ok && V0() && px(S.px, S.pz) >= 0); U.uPlo.value.x = PX; U.uPlo.value.y = PZ; U.uPlo.value.z = 1 / LADO; U.uPlo.value.w = emD ? 1 : 0;
-    if(emD){ U.uFuro.value.x = S.px; U.uFuro.value.y = y + 1.1; U.uFuro.value.z = S.pz; tickCasas(dt, c, S, y); return; }
+    if(emD){ U.uFuro.value.x = S.px; U.uFuro.value.y = y + 1.1; U.uFuro.value.z = S.pz; U.uPl.value = PLT; tickCasas(dt, c, S, y); return; }
     if(tTeste <= 0){ tTeste = .15; var V = window.MapaVivo, h = y + 1.3, t = V && V.on ? V.camera(S.px, h, S.pz, c.x, c.y, c.z) : null, perto = V && V.on ? t !== null && t < 1 : true;
       if(window.Oclusao) Oclusao.livre = perto; if(!V0() && (tV -= .15) <= 0 && window.__cenaIso){ tV = 3; F.varre(window.__cenaIso); }
       if(!perto){ F.coberto = false; alvoR = 1.15; job = ult = null; }

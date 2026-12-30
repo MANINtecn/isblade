@@ -18,9 +18,10 @@ function xpNeed(L){                                                         /* X
   if(L <= top) return Math.max(1, T[L + 1] - T[L]);
   return Math.round((T[top + 1] - T[top]) * Math.pow(1.5, L - top));
 }
+const chefinho = tipo => (P.chefinhos && P.chefinhos[tipo] && P.chefinhos[tipo].semPenaAte ? P.chefinhos[tipo] : null);      /* [30/12/2026] Kracha: no L2 e mob de missao (0 de XP e de adena); aqui vale a mediana do nivel x o peso da tabela */
 /* mob do L2 (tipo 'l2_<nome>'): os numeros do aCis; outro mob: a mediana dos monstros do L2 do nivel dele x o peso da tabela (vida efetiva) */
 function mobL2(dif, tipo){
-  const m = L2 && L2.mobs[tipo]; if(m) return { nivel: m.nivel, exp: m.exp, adena: m.adena, peso: 1 };
+  const m = L2 && L2.mobs[tipo]; if(m && m.exp > 0) return { nivel: m.nivel, exp: m.exp, adena: m.adena, peso: 1 };
   const t = P.mobsNivel[dif] && P.mobsNivel[dif][tipo]; if(!t) return null;
   const md = L2 && (L2.porNivel[t[0]] || L2.porNivel[Math.min(85, Math.max(1, t[0]))]); return { nivel: t[0], exp: md ? md.exp : xpMob(t[0]), adena: md ? md.adena : null, peso: t[1] || 1 };
 }
@@ -45,7 +46,7 @@ const pontosLivres = p => NAT ? 0 : Math.max(0, pontosTotais(Math.max(1, p.level
 
 /* XP de um abate: nivel/peso do mob na dificuldade da dungeon x fator pela diferenca de nivel */
 function xpAbate(dif, tipo, lvJog){
-  if(L2){ const m = mobL2(dif, tipo); if(!m) return 0; let v = m.exp * m.peso * Rates.get().RateXp; const d = lvJog - m.nivel;      /* aCis (Monster.calculateExpAndSp): exp x RateXp; jogador mais de 5 niveis acima: x (5/6)^(diferenca - 5) */
+  if(L2){ const m = mobL2(dif, tipo); if(!m) return 0; let v = m.exp * m.peso * Rates.get().RateXp; const cf = chefinho(tipo), d = cf && lvJog <= cf.semPenaAte ? 0 : lvJog - m.nivel;      /* aCis (Monster.calculateExpAndSp): exp x RateXp; jogador mais de 5 niveis acima: x (5/6)^(diferenca - 5) */
     if(d > 5) v *= Math.pow(5 / 6, d - 5); return Math.max(1, Math.round(v)); }
   const t = P.mobsNivel[dif] && P.mobsNivel[dif][tipo]; if(!t) return 0;
   const f = P.xpPorAbate, d = lvJog - t[0]; let fator = 1;
@@ -86,4 +87,4 @@ const reseta = p => { p.attr = { for: 0, int: 0, agi: 0, vit: 0 }; return true; 
 /* vida maxima que o servidor aceita do cliente: base + equipamento + nivel + vitalidade */
 const pmaxMax = p => NAT ? Math.max(50, NAT(p).hp) : 400 + (p.level | 0) * 20 + 6 * Math.max(0, statsDe(p).vit - ((P.classes[classeDe(p)] || { inicial: {} }).inicial.vit | 0)) + 200;
 
-module.exports = { setNat, perde, adenaAbate, nivelMob, Rates, recarrega: carrega, dados: () => P, NIVEL_MAX, xpNeed, xpMob, abates, pontosTotais, pontosLivres, statsDe, classeDe, xpAbate, info, ganha, distribui, reseta, pmaxMax, ATTRS };
+module.exports = { chefinho, setNat, perde, adenaAbate, nivelMob, Rates, recarrega: carrega, dados: () => P, NIVEL_MAX, xpNeed, xpMob, abates, pontosTotais, pontosLivres, statsDe, classeDe, xpAbate, info, ganha, distribui, reseta, pmaxMax, ATTRS };

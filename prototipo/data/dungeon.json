@@ -2050,8 +2050,138 @@
         }
       ]
     },
+    "l2_kaboo_orc_fighter": {
+      "name": "Kaboo Orc Fighter",
+      "hp": 250,
+      "dmg": 12,
+      "speed": 2.6,
+      "range": 1.8,
+      "wind": 0.6,
+      "rec": 1.0,
+      "size": 0.99,
+      "altura": 1.99,
+      "css": "#8fd07a",
+      "xp": 9,
+      "armor": false,
+      "modelo": "l2_orc_fighter",
+      "l2": {
+        "id": 20471,
+        "nivel": 10,
+        "tipo": "Monster",
+        "aggro": 500
+      }
+    },
+    "l2_kaboo_orc_fighter_lieutenant": {
+      "name": "Kaboo Orc Fighter Lieutenant",
+      "hp": 260,
+      "dmg": 12,
+      "speed": 2.6,
+      "range": 1.8,
+      "wind": 0.6,
+      "rec": 1.0,
+      "size": 0.99,
+      "altura": 1.99,
+      "css": "#8fd07a",
+      "xp": 10,
+      "armor": false,
+      "modelo": "l2_orc_fighter",
+      "l2": {
+        "id": 20473,
+        "nivel": 11,
+        "tipo": "Monster",
+        "aggro": 0
+      }
+    },
+    "l2_dryad": {
+      "name": "Dryad",
+      "hp": 281,
+      "dmg": 14,
+      "speed": 2.6,
+      "range": 1.8,
+      "wind": 0.6,
+      "rec": 1.0,
+      "size": 1.11,
+      "altura": 2.23,
+      "css": "#8fd07a",
+      "xp": 12,
+      "armor": false,
+      "modelo": "l2_dryad",
+      "l2": {
+        "id": 20013,
+        "nivel": 13,
+        "tipo": "Monster",
+        "aggro": 0
+      }
+    },
+    "l2_crimson_spider": {
+      "name": "Crimson Spider",
+      "hp": 301,
+      "dmg": 15,
+      "speed": 2.6,
+      "range": 1.8,
+      "wind": 0.6,
+      "rec": 1.0,
+      "size": 1.67,
+      "altura": 3.34,
+      "css": "#8fd07a",
+      "xp": 14,
+      "armor": false,
+      "modelo": "l2_giant_spider",
+      "l2": {
+        "id": 20460,
+        "nivel": 15,
+        "tipo": "Monster",
+        "aggro": 500
+      }
+    },
+    "l2_pincer_spider": {
+      "name": "Pincer Spider",
+      "hp": 321,
+      "dmg": 16,
+      "speed": 2.6,
+      "range": 1.8,
+      "wind": 0.6,
+      "rec": 1.0,
+      "size": 1.67,
+      "altura": 3.34,
+      "css": "#8fd07a",
+      "xp": 15,
+      "armor": false,
+      "modelo": "l2_giant_spider",
+      "l2": {
+        "id": 20466,
+        "nivel": 17,
+        "tipo": "Monster",
+        "aggro": 500
+      }
+    },
+    "l2_lirein": {
+      "name": "Lirein",
+      "hp": 331,
+      "dmg": 17,
+      "speed": 2.6,
+      "range": 12,
+      "wind": 0.6,
+      "rec": 1.0,
+      "size": 1.34,
+      "altura": 2.69,
+      "css": "#8fd07a",
+      "xp": 16,
+      "armor": false,
+      "modelo": "l2_sylph",
+      "l2": {
+        "id": 20036,
+        "nivel": 18,
+        "tipo": "Monster",
+        "aggro": 500
+      },
+      "ranged": true,
+      "keep": 7,
+      "projSpeed": 11
+    },
     "l2_kracha": {
       "name": "Kracha",
+      "vida": 1200,
       "hp": 2083,
       "dmg": 20,
       "speed": 3.4,

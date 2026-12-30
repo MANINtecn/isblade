@@ -122,6 +122,17 @@ export const Torre = (function(){
       });
     });
   };
+  /* [iso 30/12/2026] planta do andar para a camera isometrica (js/iso_furo.js): por celula, a altura do piso (passo .25 m, a partir de ref - 16). Parede/coluna leva a altura do piso que ela esconde
+     (o que fica ate 14 m atras dela, visto da diagonal +x +z); 255 = nao esconde nada, fica inteira */
+  T.planta = function(){
+    /* so o piso aonde da para chegar andando a partir do personagem: o topo de uma parede tambem e "chao" no walkgrid */
+    if(!T.on || ABERTO || !G) return null; var n = G.n, y = T.baseY, a = new Uint8Array(n * n).fill(255), o = new Uint8Array(n * n), H = new Float32Array(n * n), F = new Int32Array(n * n), ini = 0, fim = 0, c = celula(T.lx, T.lz), ix, iz, i, k;
+    function poe(ix, iz, h, d){ if(ix < 0 || iz < 0 || ix >= n || iz >= n) return; var j = (n - 1 - iz) * n + ix; if(a[j] !== 255) return; var p = iz * n + ix, b = null; for(var q = offs[p]; q < offs[p + 1]; q++){ var e = G.base + G.stride * q, hh = dv.getInt16(e, true) / G.hs; if(dv.getUint8(e + 2) / G.ls < ALTURA || Math.abs(hh - h) > d || Math.abs(hh - y) > 15) continue; if(b === null || Math.abs(hh - h) < Math.abs(b - h)) b = hh; } if(b === null) return; a[j] = Math.max(0, Math.min(254, Math.round((b - y + 16) * 4))); H[p] = b; F[fim++] = p; }
+    for(i = -2; i <= 2; i++) for(k = -2; k <= 2; k++) poe(c[0] + i, c[1] + k, y, 1.2); if(!fim) return null;
+    while(ini < fim){ i = F[ini++]; ix = i % n; iz = (i - ix) / n; var h0 = H[i]; poe(ix + 1, iz, h0, PASSO); poe(ix - 1, iz, h0, PASSO); poe(ix, iz + 1, h0, PASSO); poe(ix, iz - 1, h0, PASSO); }
+    var P = Math.ceil(14 / G.cel / 1.4142); for(iz = 0; iz < n; iz++) for(ix = 0; ix < n; ix++){ i = iz * n + ix; o[i] = a[i]; for(k = 1; k <= P && o[i] === 255; k++) if(ix >= k && iz >= k) o[i] = a[(iz - k) * n + ix - k]; }
+    return { n: n, x0: G.x0, z0: -(G.y0 + n * G.cel), lado: n * G.cel, ref: y, d: o }; };
+  window.Torre3 = T;
   T.andarAtual = function(){ var m = 0, d = 1e9; T.andares.forEach(function(f, i){ var q = Math.abs(T.y - f.y); if(q < d){ d = q; m = i; } }); return d < 8 ? T.andares[m].n : 0; };
   T.porta = PORTA;
   /* o Baium so luta quando o jogador esta DENTRO do salao (ou colado nele, ate 1,5 un); aparece no 3o andar assim que a porta abre */
