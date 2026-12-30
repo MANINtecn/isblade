@@ -14,7 +14,7 @@
 <title>L2 Ikarus - Arena</title>
 
 <link rel="stylesheet" href="css/l2_hud.css?v=50">
-<link rel="stylesheet" href="css/mu_hud.css?v=39">
+<link rel="stylesheet" href="css/mu_hud.css?v=40">
 <link rel="stylesheet" href="css/hud_clean.css?v=7">
 
 <script>
@@ -656,7 +656,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 
   <label><span>Estilo da Interface<small>Lineage 2: interface oficial 1:1 com barras e janelas do L2. Clean: interface translúcida compacta.</small></span><select id="cfgHud" style="margin-left:10px;padding:6px;background:#050a18;color:#fff;border:1px solid #2b3a63;border-radius:6px"><option value="classica">Lineage 2 (Oficial)</option><option value="clean">Clean (Compacta)</option></select></label>
 
-  <label><span>Câmera (teste)<small>Padrão: a de sempre. Combate: mais alta e mais longe. Isométrica: de cima e travada; o golpe vai para o cursor.</small></span><select id="cfgCam" style="margin-left:10px;padding:6px;background:#050a18;color:#fff;border:1px solid #2b3a63;border-radius:6px"><option value="padrao">Padrão</option><option value="combate">Combate</option><option value="iso">Isométrica</option></select></label>
+  <label><span>Câmera (teste)<small>Padrão: a de sempre. Combate: por cima do ombro, com a mira ao lado do personagem. Isométrica: de cima e travada; o golpe vai para o cursor.</small></span><select id="cfgCam" style="margin-left:10px;padding:6px;background:#050a18;color:#fff;border:1px solid #2b3a63;border-radius:6px"><option value="padrao">Padrão</option><option value="combate">Combate</option><option value="iso">Isométrica</option></select></label>
   <label><span>Mostrar alcance das skills no chão<small>Desenha no chão a área que a sua skill vai acertar (e a das skills de inimigos que voam), como o aviso dos chefes. Segure a skill para mirar e solte para usar. Desligue quando já estiver acostumado: a skill sai ao apertar.</small></span><input type="checkbox" id="cfgTelegrafo" checked></label>
 
   <h3 style="margin-top:14px">GRAFICOS</h3>
@@ -718,7 +718,7 @@ import * as THREE from './lib/vendor.js';
 window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [assets-web] troca a origem pela entrega (meshopt + WebP/KTX2); regras em REGRAS_ASSETS_WEB.md */
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 import { Guardiao } from './js/guardiao.js?v=56';
-import { Net } from './js/net.js?v=106';
+import { Net } from './js/net.js?v=107';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -4790,7 +4790,7 @@ NAV.iso=false;NAV.alto=false;NAV.isoDist=QUAL.touch?16:22;NAV.isoAng=.74;NAV.iso
 (function(){var g=document.getElementById('game')||null;var p=Element.prototype.requestPointerLock;if(p)Element.prototype.requestPointerLock=function(){if(NAV.iso)return Promise.resolve();return p.apply(this,arguments);};})();
 window.__camTipo=function(v,ini){
   if(v!==undefined){v=/^(combate|iso)$/.test(v)?v:'padrao';var era=NAV.iso?'iso':NAV.alto?'combate':'padrao';if(!ini)try{localStorage.setItem('isblade.cam_tipo',v);}catch(_){}
-    if(v!==era){if(era==='padrao')NAV.antes={d:NAV.tpDist,p:cam.pitch,y:cam.yaw};NAV.iso=v==='iso';NAV.alto=v==='combate';if(window.IsoFuro)IsoFuro.liga(NAV.iso,scene,ini?null:function(){prepShaders(scene,true);});var A=NAV.antes||{d:7.5,p:.28,y:cam.yaw};if(v==='combate'){NAV.tpDist=12;cam.pitch=.62;if(era==='iso')cam.yaw=A.y;}else if(v==='padrao'){NAV.tpDist=A.d;cam.pitch=A.p;if(era==='iso')cam.yaw=A.y;}S.aimM=null;S.aimT=false;if(window.BordaAlvo)BordaAlvo.alvo(null);applyMode();}
+    if(v!==era){if(era==='padrao')NAV.antes={d:NAV.tpDist,p:cam.pitch,y:cam.yaw};NAV.iso=v==='iso';NAV.alto=v==='combate';if(window.IsoFuro)IsoFuro.liga(NAV.iso,scene,ini?null:function(){prepShaders(scene,true);});var A=NAV.antes||{d:7.5,p:.28,y:cam.yaw};if(v==='combate'){NAV.tpDist=10;cam.pitch=.3;if(era==='iso')cam.yaw=A.y;}else if(v==='padrao'){NAV.tpDist=A.d;cam.pitch=A.p;if(era==='iso')cam.yaw=A.y;}S.aimM=null;S.aimT=false;if(window.BordaAlvo)BordaAlvo.alvo(null);applyMode();}
     var c=document.getElementById('cfgCam');if(c)c.value=v;}
   return NAV.iso?'iso':NAV.alto?'combate':'padrao';};
 (function(){var c=document.getElementById('cfgCam');if(c)c.addEventListener('change',function(){__camTipo(c.value);});})();
@@ -4951,7 +4951,17 @@ function getMobileSoftLockAngle(){/* [toque] mira assistida (js/mira_toque.js): 
    alvoPerto() = quem o golpe pega agora: o que esta na mira, se der alcance; senao o mais perto na frente (colado conta ate quase do lado). Golpe que comecou com alguem ao alcance entra nele (an.presa), como no L2 (CreatureAttack nao mede a distancia de novo na hora do golpe). */
 function curtoBas(){return !wpnCaster()&&!comArco();}
 function curtoSk(sk){return !!sk&&!sk.proj&&!sk.area&&!sk.mira&&!sk.linha&&!sk.caminho&&!sk.suporte&&sk.range>=1.5&&sk.range<=6&&(sk.half||0)<3;}
-function olharMira(){if(MOUSE.g&&!MOUSE.touch&&!NAV.locked){var x=MOUSE.g.x-S.px,z=MOUSE.g.z-S.pz;if(Math.hypot(x,z)>.3)return Math.atan2(x,z);}return cam.yaw+Math.PI;}
+/* [ombro 30/12/2026] dono: 'eu nao consigo subir a mira... arredar ela para o lado, como nos outros jogos'. Camera de combate: sobe e desce igual a padrao e fica por cima do ombro direito.
+   Como a camera esta de lado, o golpe sem alvo vai para o ponto onde a linha da mira passa (na altura do corpo, de 5 a 28 m), e nao reto em paralelo. Com alvo na mira nada muda (vai nele). Padrao e isometrica iguais */
+var MIRA_V=new THREE.Vector3();
+function ombroCam(){return NAV.alto&&NAV.view!=='fp'?clamp(NAV.tpDist*.13,.75,1.6):0;}
+function anguloMira(){
+  if(!ombroCam()||soToque())return cam.yaw+Math.PI;
+  var o=camera.position,d=MIRA_V.set(0,.08,.5).unproject(camera).sub(o),h=Math.hypot(d.x,d.z);if(h<1e-6)return cam.yaw+Math.PI;
+  var ux=d.x/h,uz=d.z/h,ate=(S.px-o.x)*ux+(S.pz-o.z)*uz,k=d.y<0?((S.py||0)+1-o.y)/d.y*h-ate:28;k=ate+clamp(k,5,28);
+  return Math.atan2(o.x+ux*k-S.px,o.z+uz*k-S.pz);
+}
+function olharMira(){if(MOUSE.g&&!MOUSE.touch&&!NAV.locked){var x=MOUSE.g.x-S.px,z=MOUSE.g.z-S.pz;if(Math.hypot(x,z)>.3)return Math.atan2(x,z);}return anguloMira();}
 function alvoPerto(){
   if(S.pdead)return null;
   var dm=function(m){return Math.hypot(m.x-S.px,m.z-S.pz);},ch=BOSS_ON&&!S.dead?Math.hypot(S.ex-S.px,S.ez-S.pz):1e9,chOk=ch<=alcanceBasico(.5,true),CH={chefe:1,x:S.ex,z:S.ez},am=S.aimM;
@@ -4991,7 +5001,7 @@ function aimAngle(curto){
 
     }
 
-    return cam.yaw+Math.PI;
+    return anguloMira();
 
   }
 
@@ -8328,7 +8338,7 @@ gc.addEventListener('pointermove',function(e){
 
     var fpv=NAV.view==='fp';
 
-    cam.yaw-=e.movementX*.0022;cam.pitch=clamp(cam.pitch+e.movementY*.0022,fpv?-1.35:NAV.alto?.3:-.35,fpv?1.35:1.25);
+    cam.yaw-=e.movementX*.0022;cam.pitch=clamp(cam.pitch+e.movementY*.0022,fpv?-1.35:-.35,fpv?1.35:1.25);
 
     return;
 
@@ -8350,7 +8360,7 @@ gc.addEventListener('pointermove',function(e){
 
     if(clickDrag.moved&&!clickDrag.atk&&e.pointerType!=='mouse'){
 
-      if(!NAV.iso){cam.yaw-=cdx*.006;cam.pitch=clamp(cam.pitch+cdy*.005,NAV.alto?.3:NAV.segue?-.35:.05,NAV.segue?1.25:1.3);}
+      if(!NAV.iso){cam.yaw-=cdx*.006;cam.pitch=clamp(cam.pitch+cdy*.005,NAV.segue?-.35:.05,NAV.segue?1.25:1.3);}
 
       clickDrag.x=e.clientX;clickDrag.y=e.clientY;
 
@@ -9222,7 +9232,7 @@ function frameBody(nowMs){
 
     }else{
 
-      camera.position.set(S.px-Fx*NAV.tpDist+shx,Math.max(.5,2.8-Fy*NAV.tpDist+shy)+jumpH()*.85,S.pz-Fz*NAV.tpDist);
+      camera.position.set(S.px-Fx*NAV.tpDist+shx,Math.max(.5,2.8-Fy*NAV.tpDist+shy)+jumpH()*.85,S.pz-Fz*NAV.tpDist);var _om=ombroCam();if(_om){camera.position.x+=cy2*_om;camera.position.z-=sy2*_om;}
 
     }
 

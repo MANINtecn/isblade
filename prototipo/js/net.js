@@ -892,10 +892,10 @@ export const Net = (function(){
       if(reconectar){ clearTimeout(reconectar); reconectar = 0; }
       var S = ctx.getS(); send({ t: 'join', tk: (function(){ try { return localStorage.getItem('isblade.conta_token') || ''; } catch(e){ return ''; } })(), cid: (function(){ try { return localStorage.getItem('isblade_active_character_id') || ''; } catch(e){ return ''; } })(), sid: sessao(), nome: ctx.nome(), raca: ctx.tipo(), cls: /magic/.test(ctx.tipo()) ? 'magic' : 'fighter', arma: ctx.getWPN(), pmax: S.pmax, mapa: N.mapaAlvo, canal: N.canalAlvo | 0, x: r2(S.px), z: r2(S.pz) });
     };
-    s.onmessage = function(ev){ try { msg(JSON.parse(ev.data)); } catch(e){ console.warn('net:', e); } };
+    s.onmessage = function(ev){ if(ws !== s) return; try { msg(JSON.parse(ev.data)); } catch(e){ console.warn('net:', e); } };
     s.onclose = function(){
+      if(ws !== s) return;      /* [fantasma 30/12/2026] conexao antiga que so terminou de fechar agora: nao mexe na nova (com a internet ruim isso apagava os outros jogadores e parava o envio) */
       var estava = N.on; N.on = false; N.tentando = false; remotos.forEach(function(e, id){ removeRemoto(id); }); remotos.clear(); N.duelo = null; N.alvo = 0; N.grupo = null; desenhaAlvo(); atualizaHud();
-      if(ws !== s) return;
       if(estava || perdido){      /* [19/12] conexao perdida: aviso NA FRENTE da tela e tenta de novo ate voltar (antes tentava 1 vez so) */
         if(!perdido){ perdido = true; tentativas = 0; }
         avisoNet(true);

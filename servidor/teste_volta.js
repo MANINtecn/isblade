@@ -15,6 +15,7 @@ async function entra(tk, cid){ const ws = new WebSocket('ws://localhost:' + PORT
   st(a, 500); a.send({ t: 'conj', i, f: 0 }); for(let k = 0; k < 45; k++){ st(a, 500); await esp(100); } a.send({ t: 'atk', k: 's', i, f: 0, p: 1 }); for(let k = 0; k < 30 && !buff(a); k++) await esp(100);
   const b1 = buff(a); ok(b1, 'lancou ' + (b1 && b1.n) + ' por ' + (b1 && b1.dur) + ' s'); a.ws.close(); await esp(1000);
   a = await entra(c.token, id); const b2 = buff(a); ok(b2 && b1 && b2.n === b1.n && b2.g === (b1.g || b1.n) && b2.dur < b1.dur && b2.dur > b1.dur - 15 && b2.mudo, 'voltou com o buff: ' + (b2 && b2.n) + ', faltam ' + (b2 && b2.dur) + ' s'); ok(a.ev.some(e => e.t === 'mp'), 'MP e CP enviados na volta');
+  a.ws._socket.pause(); a = await entra(c.token, id); const b3 = buff(a); ok(b3 && b3.n === b1.n, 'internet caiu sem avisar: volta com o buff tambem (' + (b3 && b3.n) + ')');      /* [fantasma 30/12/2026] */
   a.ws.close(); await esp(300); a = await entra(c.token, r2.char.id); ok(!buff(a), 'outro personagem entra limpo'); a.ws.close();
   console.log(falhas ? falhas + ' FALHA(S)' : 'TUDO OK'); srv.kill(); process.exit(falhas ? 1 : 0);
 })().catch(e => { console.error(e); srv.kill(); process.exit(1); });
