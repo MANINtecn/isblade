@@ -252,7 +252,7 @@
     {
       "name": "Power Shot",
       "pose": "e_s3",
-      "cd": 25.0,
+      "cd": 12.0,
       "dmg": 865,
       "dur": 0.28,
       "range": 21.0,

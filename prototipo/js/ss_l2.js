@@ -113,6 +113,17 @@
     return {grupo:grupo,avaliar:avaliar,duracao:fim,vivo:function(t){return t<fim;},
       liberar:function(){if(grupo.parent)grupo.parent.remove(grupo);}};/* [travada] materiais e quadros do atlas NAO sao descartados: descartar apagava o shader e o proximo tiro recompilava (travadinha em todo golpe) */
   }
+  /* [soulshot-grau 30/12/2026] TABELA DO CLIENTE (system/soulshot.int, lida pelo engine.dll em FL2GameData::SoulShotDataLoad): um efeito por grau.
+     OnSticks (_a, na arma), OnBooks (_b, na mao: arco na ESQUERDA, punho), Atk (_c, NO ALVO, so no ataque padrao: APawn::AttackedNotify) e AtkCr (critico no alvo).
+     Spiritshot (e_u512 a e_u517) so tem o da mao: magia nao tem efeito de tiro no alvo. O que havia aqui antes (it_soul_shot_d_ca) vira a reserva enquanto o fx_l2.json nao baixa. */
+  var GRAUS=['sem','d','c','b','a','s'];
+  function indice(g){var i=GRAUS.indexOf(String(g||'sem').toLowerCase());return i<0?0:i;}
+  function fxL2(n){return window.L2FX&&L2FX.pronto&&L2FX.tem(n);}
+  var MAOS=[],ALVOS=[];
+  function leve(){return !!(window.QUAL&&(QUAL.nivel==='baixa'||QUAL.touch));}
+  function limita(L,max){while(L.length>=max){var h=L.shift();try{h.ef.dura=.01;h.ef.em.forEach(function(e){e.P.length=0;e.feitos=1e9;});h.para();}catch(_){}}}
+  function preparar(){if(!fxL2('e_u505_c'))return false;for(var i=505;i<=510;i++){L2FX.carregado('e_u'+i+'_c');L2FX.carregado('e_u'+i+'_x');L2FX.carregado('e_u'+i+'_a');L2FX.carregado('e_u'+i+'_b');}return true;}
+  (function espera(n){if(!preparar()&&n<120)setTimeout(function(){espera(n+1);},1000);})(0);
   /* disparo no jogo: segue o osso da mao a cada quadro e se apaga sozinho */
   var ATIVOS=[],laco=false,_v=null,_s=null;/* THREE chega depois (modulo), entao os vetores nascem no 1o uso */
   function passo(){
@@ -127,6 +138,8 @@
   }
   function disparar(scene,osso,o){
     if(!scene||!osso||!window.THREE)return;
+    var nm=o&&o.grau!=null&&'e_u'+((o.magia?512:505)+indice(o.grau))+(o.livro?'_b':'_a');
+    if(nm&&fxL2(nm)){limita(MAOS,leve()?2:3);var h=L2FX.toca(nm,{segue:osso,dura:1});if(h)MAOS.push(h);return;}
     if(!_v){_v=new THREE.Vector3();_s=new THREE.Vector3();}
     if(!pronto){carregar();return;}
     o=o||{};
@@ -144,6 +157,9 @@
   var IMP=[];
   function impacto(scene,x,y,z,o){
     if(!scene||!window.THREE)return false;
+    if(o&&o.magia)return true;/* Spiritshot nao tem efeito no alvo no L2 */
+    var nm=o&&o.grau!=null&&'e_u'+(505+indice(o.grau))+(o.so==='crit'?'_x':o.crit?'_e':'_c');
+    if(nm&&fxL2(nm)){limita(ALVOS,leve()?3:6);var h=L2FX.toca(nm,{x:x,y:y,z:z,face:o.face||0});if(h)ALVOS.push(h);return true;}
     if(!pronto){carregar();return false;}
     o=o||{};
     while(IMP.length>=4){IMP[0].fx.liberar();IMP.shift();}

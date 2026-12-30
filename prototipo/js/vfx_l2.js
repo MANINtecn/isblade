@@ -255,11 +255,29 @@
   V.giro = function(sk, x, z){ if(!o || !pm) return; var c = V.cor(sk), y = o.chao(x, z), R = Math.min(9, (sk.range || 3) + .6); placa([x, y + .1, z], [1, 0, 0], [0, 0, 1], R * 2, .38, escuro(c, .75), 0); placa([x, y + 1, z], [1, 0, 0], [0, 0, 1], R * 1.8, .3, escuro(c, .4), 0, .03); poeira(x, z, 10, R * 1.6); };
   /* ---------- acompanha o golpe do proprio jogador: rastro e o efeito de conjurar (Casting do L2), que nos lutadores so saia no acerto (golpe) ou nunca (buff, cura, provocar) ---------- */
   var ult = null, tA, tB, tM;
+  /* [30/12/2026] flecha das skills de arco: a flecha brilhante do L2 (js/flecha_l2.js) com um fio de luz continuo que afina atras dela, brilho na ponta, poucas fagulhas e a luz andando junto.
+     Ataque padrao nao passa por aqui (no L2 ele nao tem efeito na flecha) */
+  var fioG, fioM;
+  function fio(c){
+    if(!fioG){ var S = 16, P = [], I = [], i; for(i = 0; i <= S; i++){ var uu = Math.pow(i / S, 1.6); P.push(uu, -1, 0, uu, 1, 0); if(i < S){ var q = i * 2; I.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); } }
+      fioG = new T.BufferGeometry(); fioG.setAttribute('position', new T.Float32BufferAttribute(P, 3)); fioG.setIndex(I);
+      fioM = new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, uniforms: { uC: { value: new T.Vector3(1, 1, 1) }, uL: { value: 1 } },
+        vertexShader: 'uniform float uL; varying vec2 q; void main(){ q = position.xy; vec3 d = normalize(mat3(modelMatrix) * vec3(0.0, 0.0, 1.0)); vec3 p = (modelMatrix * vec4(0.0, 0.0, 0.62, 1.0)).xyz - d * position.x * uL; vec3 l = normalize(cross(d, cameraPosition - p)); p += l * position.y * mix(0.13, 0.03, position.x) * smoothstep(0.0, 0.16, position.x); gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0); }',
+        fragmentShader: 'uniform vec3 uC; varying vec2 q; void main(){ float y = 1.0 - q.y * q.y, m = pow(y, 5.0), f = (1.0 - q.x) * (1.0 - q.x) * smoothstep(0.0, 0.1, q.x); gl_FragColor = vec4((uC * y * 0.55 + mix(uC, vec3(1.0), 0.6) * m * 0.7) * f, 1.0); }' }); }
+    var h = new T.Mesh(fioG, fioM); h.frustumCulled = false; h.renderOrder = 7; h.userData.fixo = true; h.userData.L = .1; h.onBeforeRender = function(){ fioM.uniforms.uC.value.set(c[0], c[1], c[2]); fioM.uniforms.uL.value = h.userData.L; fioM.uniformsNeedUpdate = true; }; return h;
+  }
+  V.flecha = function(g, sk){ if(!o || !pm) return; var c = V.cor(sk), a = null, ac = 0, tot = 0, d = [Math.sin(g.rotation.y), 0, Math.cos(g.rotation.y)], h = fio(c); g.add(h);
+    vivos.push(function(dt){ if(!g.parent) return true; var p = [g.position.x, g.position.y, g.position.z], i, e;
+      if(!a){ a = p; for(i = 0; i < n(12); i++){ e = esfera(1); solta(p, [d[0] * 3 + e[0] * 2.4, e[1] * 2.4, d[2] * 3 + e[2] * 2.4], r(.2, .36), r(.16, .3), c, 1, .3, 4); } acende(p[0], p[1], p[2], c, 5, .2); return false; }
+      var L = Math.hypot(p[0] - a[0], p[1] - a[1], p[2] - a[2]), q = Math.min(4, (ac += L * (leve() ? .5 : 1.1)) | 0); ac -= q; tot += L; h.userData.L = Math.min(leve() ? 2.4 : 3.4, .1 + tot);
+      for(i = 0; i < q; i++){ e = esfera(1); var u = r(0, 1); solta([p[0] + (a[0] - p[0]) * u, p[1], p[2] + (a[2] - p[2]) * u], [d[0] * 5 + e[0] * 1.2, e[1] * 1.2, d[2] * 5 + e[2] * 1.2], r(.18, .34), r(.1, .18), c, 1, .2, 5, 1); }
+      acende(p[0], p[1], p[2], c, 3, .12); a = p; return false; }); };
   function ehGolpe(sk){ return sk.fx === 'golpe' && !sk.suporte; }
   V.jaConjurou = function(sk){ var a = window.S && window.S.anim; return !!(a && a.skill === sk && a._vfxCa); };
   function acompanha(dt){
     var a = window.S && window.S.anim, rig = window.vrm, on = false, sk = a && a.skill; if(!rig || !rig.root) return;
-    if(a !== ult){ ult = a; if(sk && sk.fxl2 && !a.conj && !a.item && /^e_s/.test(sk.pose || '') && window.L2FX && L2FX.pronto){ a._vfxCa = true; if(ehGolpe(sk) || sk.suporte) (sk.fxl2.ca || []).forEach(function(nm){ if(!/_(cs|ra)$/.test(nm) && L2FX.tem(nm)) L2FX.toca(nm, { segue: rig.root, y0: 1, face: window.S.face, dura: Math.max(.4, a.hitT || .5) }); }); } }
+    if(a !== ult){ ult = a; if(sk && sk.fxl2 && !a.conj && !a.item && /^e_s/.test(sk.pose || '') && window.L2FX && L2FX.pronto){ a._vfxCa = true; if(ehGolpe(sk) || sk.suporte) (sk.fxl2.ca || []).forEach(function(nm){ if(!/_(cs|ra)$/.test(nm) && L2FX.tem(nm)) { var W = sk.l2 && sk.l2.armas, arco = !sk.suporte && W && W.indexOf('BOW') >= 0 && rig.root.getObjectByName('Bip01_L_Hand'), dq = Math.max(.4, a.hitT || .5);      /* skill de arco: preso na mao do arco e some quando a flecha sai */
+      L2FX.toca(nm, arco ? { segue: arco, cola: 1, vmax: dq, face: window.S.face, dura: dq } : { segue: rig.root, y0: 1, face: window.S.face, dura: dq }); } }); } }
     if(sk && sk.suporte && a._vfxCa && a.hit && !a._vfxCs){ a._vfxCs = true; (sk.fxl2.ca || []).forEach(function(nm){ if(/_(cs|ra)$/.test(nm) && L2FX.tem(nm)) L2FX.toca(nm, { segue: rig.root, y0: 1, face: window.S.face, dura: .5 }); }); }
     if(sk && ehGolpe(sk) && !sk.proj && !sk.area && a.clipMode && a.tt > a.hitT * .4 && a.tt < a.hitT + .14){
       if(!tA){ tA = new T.Vector3(); tB = new T.Vector3(); tM = new T.Vector3(); }

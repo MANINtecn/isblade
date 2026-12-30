@@ -37,7 +37,8 @@
   E.l2Conjura = function(sk, x, z, face){ if(!sk || !sk.fxl2) return false; var L = sk.fxl2.ca || [], V = window.VfxL2;
     if(V && V.jaConjurou && V.jaConjurou(sk)) L = L.filter(function(n){ return /_(cs|ra)$/.test(n); });
     if(V && V.giro && sk.fx === 'golpe' && !sk.proj && !sk.area && sk.half >= 3) V.giro(sk, x, z);
-    return l2(L, { x: x, y: chao(x, z) + 1.0, z: z, face: face, dura: 1.0 }); };
+    var W = sk.l2 && sk.l2.armas, mao = W && W.indexOf('BOW') >= 0 && !sk.suporte && window.fxMaoArco && fxMaoArco(x, z);      /* [30/12/2026] skill de arco: o engine.dll prende na mao do arco (SkillEffectInit: GetLHandBoneName + AttachToBone); antes saia parado na altura do quadril */
+    return l2(L, mao ? { segue: mao, cola: 1, vmax: .6, face: face, dura: .5 } : { x: x, y: chao(x, z) + 1.0, z: z, face: face, dura: 1.0 }); };
   E.l2Alvo = function(sk, x, z, face, y){ return !!(sk && sk.fxl2 && l2(sk.fxl2.ta, { x: x, y: (y != null ? y : chao(x, z) + 1.0), z: z, face: face })); };
   /* projetil 'l2:<voa>|<alvo>|<reserva>': o que voa e o efeito do L2 preso ao projetil; no acerto toca o do alvo */
   function criarL2(vis, escala){

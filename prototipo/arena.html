@@ -458,17 +458,18 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/conta.js?v=5"></script><script>Conta.fluxo();</script>
 <script src="js/mobile.js?v=57"></script>
 <script src="js/qualidade.js?v=7"></script><script src="js/nomes_tela.js?v=1"></script><script src="js/chao_itens.js?v=3"></script>
-<script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=10"></script><script src="js/dano_tela.js?v=13"></script><script src="js/ss_l2.js?v=3"></script>
+<script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=10"></script><script src="js/dano_tela.js?v=13"></script><script src="js/ss_l2.js?v=4"></script>
 <script src="js/mago_fx.js?v=4"></script>
 <script src="js/mago_fx2.js?v=1"></script>
 <script src="js/clerigo_fx.js?v=9"></script>
-<script src="js/l2fx.js?v=26"></script>
+<script src="js/l2fx.js?v=27"></script>
 <script src="js/marca_area.js?v=1"></script><script src="js/mira_skill.js?v=1"></script><script src="js/veneno_l2.js?v=4"></script>
 <script src="js/morte_l2.js?v=1"></script>
-<script src="js/vfx_l2.js?v=4"></script>
+<script src="js/vfx_l2.js?v=5"></script>
+<script src="js/flecha_l2.js?v=1"></script>
 <script src="js/levelup_l2.js?v=3"></script>
 <script src="js/mob_fx.js?v=3"></script>
-<script src="js/elemental_fx.js?v=18"></script>
+<script src="js/elemental_fx.js?v=19"></script>
 <script src="js/guerreiro_fx.js?v=28"></script>
 <script src="js/l2_cache.js?v=1"></script>
 <script src="js/remote_vis.js?v=6"></script>
@@ -718,7 +719,7 @@ import * as THREE from './lib/vendor.js';
 window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [assets-web] troca a origem pela entrega (meshopt + WebP/KTX2); regras em REGRAS_ASSETS_WEB.md */
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 import { Guardiao } from './js/guardiao.js?v=56';
-import { Net } from './js/net.js?v=107';
+import { Net } from './js/net.js?v=108';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -2842,7 +2843,6 @@ function mkAnim(pose,dmg,sk,perfect,skill){
   var an={p0:(skill&&skill.caminho)?{x:S.px,z:S.pz}:null/* [caminho] Investida: ponto de partida */,id:pose,t:0,dur:skill?skill.dur:.34,from:{th:S.cur.th,yaw:S.cur.yaw},hit:false,pk:0,dmg:dmg,sk:sk,perfect:perfect,skill:skill};
   try {
     ssTiro(an);
-    if(an.ss && !an.skill && window.spark) spark(S.px, 1.4, S.pz, 2.0, wpnCaster() ? 0x38e1ff : 0x4dd4ff, 0.28);
   } catch(e){ console.warn('ssTiro err:', e); }
 
   var cm=clipsOn()&&getClipConfig(pose,skill);
@@ -3174,14 +3174,16 @@ function spawnProj(sk,dmg,o){
   var f=fwd(O.face),g=new THREE.Group(),inner=new THREE.Group();
 
   if(sk.proj && (sk.proj.flecha || sk.proj.visual==='flecha')){/* [arco 05/12/2026] flecha do L2: haste fina, ponta e penas, voa reta */
+    var bas=!!sk.bas,fl2=window.FlechaL2&&FlechaL2.cria(!bas);/* [flecha-l2 30/12/2026] flecha do proprio L2: madeira no ataque padrao, sem efeito; brilhante na skill (js/flecha_l2.js) */
+    if(fl2)inner.add(fl2);else{
     var fh=new THREE.Mesh(new THREE.ConeGeometry(.045,.22,6),new THREE.MeshBasicMaterial({color:0xe8eef8}));fh.rotation.x=Math.PI/2;fh.position.z=.6;
     var fs=new THREE.Mesh(new THREE.CylinderGeometry(.014,.014,1.15,5),new THREE.MeshBasicMaterial({color:0x8a6a44}));fs.rotation.x=Math.PI/2;
     var fp=new THREE.Mesh(new THREE.PlaneGeometry(.12,.22),new THREE.MeshBasicMaterial({color:0xf4f0e6,side:THREE.DoubleSide}));fp.position.z=-.5;fp.rotation.x=Math.PI/2;
     var fp2=fp.clone();fp2.rotation.z=Math.PI/2;
     var ft=new THREE.Mesh(new THREE.PlaneGeometry(.1,1.6),softMat(TX_STREAK,parseInt((sk.css||'#f0e2b8').slice(1),16)||0xf0e2b8,.45));ft.rotation.x=-Math.PI/2;ft.position.z=-1.1;
-    inner.add(fh);inner.add(fs);inner.add(fp);inner.add(fp2);inner.add(ft);
-    g.add(inner);g.position.set(O.x+f[0]*O.off,1.35,O.z+f[1]*O.off);g.rotation.y=O.face;scene.add(g);
-    PROJ.push({g:g,x:g.position.x,z:g.position.z,dx:f[0],dz:f[1],v:sk.proj.speed||32,range:sk.range,t:0,w:sk.proj.width||.7,dmg:dmg,sk:sk,hit:false,trailT:0,mh:[],vis:!!O.vis,pid:O.pid||0,ss:!O.vis&&!!(S.anim&&S.anim.ss)});
+    inner.add(fh);inner.add(fs);inner.add(fp);inner.add(fp2);inner.add(ft);}
+    g.add(inner);g.position.set(O.x+f[0]*O.off,1.35,O.z+f[1]*O.off);g.rotation.y=O.face;scene.add(g);if(fl2&&!bas&&window.VfxL2&&VfxL2.flecha)VfxL2.flecha(g,sk);
+    PROJ.push({g:g,x:g.position.x,z:g.position.z,dx:f[0],dz:f[1],v:sk.proj.speed||32,range:sk.range,t:0,w:sk.proj.width||.7,dmg:dmg,sk:sk,hit:false,trailT:0,mh:[],vis:!!O.vis,pid:O.pid||0,arc:fl2?(bas?2:1):0,ss:!O.vis&&bas&&!!(S.anim&&S.anim.ss)});
     rangeLine.visible=!O.vis;rangeLine.userData.t=0;if(!O.vis){rangeLine.position.set(S.px,.09,S.pz);rangeLine.rotation.y=S.face;}
     var rmf=rangeLine.children[0];rmf.scale.set(.9,sk.range,1);rmf.position.z=sk.range/2;rmf.material.opacity=.3;
     if(O.vis||!conjNat(sk,'swing'))SFX.play(somGolpe());return;
@@ -3253,7 +3255,7 @@ function spawnProj(sk,dmg,o){
 
 /* [pvp-proj] projetil de outro jogador: so o desenho voando na velocidade real (o servidor decide o acerto); some quando o servidor avisa que acertou */
 function projRemoto(m){
-  var w=DATA.armas&&DATA.armas[m.ar],sk=w&&(m.i<0?(!m.fl&&w.basico&&w.basico.proj?Object.assign({name:'Lamina de Luz'},w.basico):{name:'Flecha',range:15,proj:{speed:32,width:.7,flecha:true},css:'#f0e2b8'}):(w.skills&&w.skills[m.i]));if(!sk||!sk.proj)return;/* [clerigo] i<0 = ataque basico de projetil */
+  var w=DATA.armas&&DATA.armas[m.ar],sk=w&&(m.i<0?(!m.fl&&w.basico&&w.basico.proj?Object.assign({name:'Lamina de Luz'},w.basico):{bas:1,name:'Flecha',range:15,proj:{speed:32,width:.7,flecha:true},css:'#f0e2b8'}):(w.skills&&w.skills[m.i]));if(!sk||!sk.proj)return;/* [clerigo] i<0 = ataque basico de projetil */
   var sk2=Object.assign({},sk,{range:m.r,proj:Object.assign({},sk.proj,{speed:m.v})});
   spawnProj(sk2,0,{x:m.x,z:m.z,face:Math.atan2(m.dx,m.dz),off:0,vis:true,pid:m.pid});
 }
@@ -3289,11 +3291,11 @@ function updateProj(dt){
 
     p.x+=p.dx*step;p.z+=p.dz*step;p.t+=step;
 
-    p.g.position.set(p.x,1.3,p.z);
+    p.g.position.set(p.x,p.arc?1.5:1.3,p.z);
 
     p.trailT-=dt;
 
-    if(p.fx)p.fx.update(dt,Math.min(1,p.t/p.range),p);else if(p.trailT<=0){p.trailT=.035;spark(p.x-p.dx*.7,1.3,p.z-p.dz*.7,1.2,0x8bc1ff,.25);}
+    if(p.fx)p.fx.update(dt,Math.min(1,p.t/p.range),p);else if(!p.arc&&p.trailT<=0){p.trailT=.035;spark(p.x-p.dx*.7,1.3,p.z-p.dz*.7,1.2,0x8bc1ff,.25);}
 
     if(DG.on&&!p.vis){
 
@@ -3301,7 +3303,7 @@ function updateProj(dt){
 
         if(m.dead||p.mh.indexOf(m)>=0||Math.hypot(m.x-p.x,m.z-p.z)>=m.r+.5+p.w*.5)return;
 
-        p.mh.push(m);damageMob(m,mobDmg({dmg:p.dmg}),{skill:p.sk,noRange:true,part:1,parts:1});if(p.sk.proj.paralisa)paralisaAlvo(m.x,m.z,m.T&&m.T.size||1,p.sk);
+        p.mh.push(m);damageMob(m,mobDmg({dmg:p.dmg}),{skill:p.sk,noRange:true,part:1,parts:1});if(p.ss)ssAlvo(m,null);if(p.sk.proj.paralisa)paralisaAlvo(m.x,m.z,m.T&&m.T.size||1,p.sk);
 
         addMastery(mastCfg().xpSkill);S.combo++;S.cT=2.4;S.maxCombo=Math.max(S.maxCombo,S.combo);
 
@@ -3317,7 +3319,7 @@ function updateProj(dt){
 
       p.hit=true;
 
-      applyHit({id:'blade',dmg:p.dmg,sk:null,perfect:false,skill:p.sk,noRange:true,part:1,parts:1});if(p.sk.proj.paralisa)paralisaAlvo(S.ex,S.ez,2,p.sk);
+      applyHit({id:'blade',dmg:p.dmg,sk:null,perfect:false,skill:p.sk,noRange:true,part:1,parts:1});if(p.ss)ssAlvo({x:S.ex,z:S.ez,r:1,T:{size:1.6}},null);if(p.sk.proj.paralisa)paralisaAlvo(S.ex,S.ez,2,p.sk);
 
       if(!p.sk.proj.pierce)p.t=p.range+1;
 
@@ -3325,9 +3327,9 @@ function updateProj(dt){
 
     if(p.t>=p.range){
       if(p.fx&&p.fx.impacto){p.fx.impacto(p);p.fx.dispose();}else if(p.fx){MagoFX.impacto(p.x,1.3,p.z,Math.atan2(p.dx,p.dz),p.sk.proj.escala||.65);burst(p.x,1.3,p.z,14,0x8fe3c8,2.6);p.fx.dispose();}else{
-      burst(p.x,1.3,p.z,8,0x8bc1ff,2);
+      if(!p.arc)burst(p.x,1.3,p.z,8,0x8bc1ff,2);
       scene.remove(p.g);
-      p.g.traverse(function(o){if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose();});}
+      p.g.traverse(function(o){if(o.userData.fixo)return;if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose();});}
 
       PROJ.splice(i,1);
 
@@ -4018,7 +4020,7 @@ function skillFxRemoto(e,i,f,m){
   for(var k=0;k<n;k++)(function(k){(Q?function(fn){fn();}:function(fn){setTimeout(fn,(cjR?0:350)+k*260);})(function(){
     if(e.morto)return;
     var o={px:S.px,pz:S.pz,face:S.face,shake:S.shake,anim:S.anim,wpn:WPN};
-    REMOTEFX=true;S.px=e.x;S.pz=e.z;S.face=f;WPN=e.arma;S.anim=null;
+    REMOTEFX=true;window.__fxRig=e.rig;S.px=e.x;S.pz=e.z;S.face=f;WPN=e.arma;S.anim=null;
     try{skillSwingFx({skill:sk,part:k+1,parts:n,conj:cjR});}catch(_){}
     finally{REMOTEFX=false;S.px=o.px;S.pz=o.pz;S.face=o.face;S.shake=o.shake;S.anim=o.anim;WPN=o.wpn;}
   });})(k);
@@ -4051,7 +4053,7 @@ function fxBasicoRemoto(e,id,f,m){
     return;
   }
   var mr=MRANGE[id],rng=mr?mr[0]:REACH,o={px:S.px,pz:S.pz,face:S.face,shake:S.shake,anim:S.anim,wpn:WPN};
-  REMOTEFX=true;S.px=e.x;S.pz=e.z;S.face=f;WPN=e.arma;S.anim=null;
+  REMOTEFX=true;window.__fxRig=e.rig;S.px=e.x;S.pz=e.z;S.face=f;WPN=e.arma;S.anim=null;
   try{
     SFX.play('swing');
     if(WPN==='shield')Guardiao.fxBasico({id:id});else{flashFan(id,rng);slashArc(S.px,S.pz,S.face,0xcfe6ff,clamp(rng*.38,1.1,2.2),1.4);}
@@ -4579,7 +4581,7 @@ var soVisual=S.dead&&!MOBS.length&&!(an.skill&&(an.skill.proj||an.skill.area)&&!
     magoAreaFx(an.skill,_al,_dl);an._tarde=1;var _so=an.skill.area.solo;if(_so){if(!Net.on)setTimeout(function(){var A=an.skill.area,D=A.dura||(A.ticks||[0]).length*3,C=A.cada||1;if(!S.pdead)VenenoL2.poca({id:'eu'+an.skill.name,a:0,x:_al.x,z:_al.z,r:A.raio,d:D,c:C,v:Math.max(1,Math.round(an.dmg*C/D))});},_dl*1000);return;}/* [area-veneno] o servidor cria a area e avisa */if(an.skill.area.gruda){grudaDano(an,_al,_dl);return;}
     setTimeout(function(){if(S.pdead)return;applyHit(an);},_dl*1000);return;
   }
-  if(an.skill&&an.skill.proj&&!an.noRange){spawnProj(an.skill,an.dmg);if(!(an.skill.proj.visual&&window.MagoFX&&MagoFX.pronto)){slashArc(S.px,S.pz,S.face,0x8bc1ff,1.6,1.4);skillSwingFx(an);}return;}
+  if(an.skill&&an.skill.proj&&!an.noRange){spawnProj(an.skill,an.dmg);if(an.skill.bas&&an.skill.proj.flecha){}else if(!(an.skill.proj.visual&&window.MagoFX&&MagoFX.pronto)){/* [30/12/2026] flecha do ataque padrao: no L2 e so a flecha (antes saia o arco de espada e o clarao no corpo) */slashArc(S.px,S.pz,S.face,0x8bc1ff,1.6,1.4);skillSwingFx(an);}return;}
 
   if(an.skill&&!an.skill.proj&&!an.skill.area&&!an.noRange)skillSwingFx(an);
 
@@ -4679,7 +4681,7 @@ var soVisual=S.dead&&!MOBS.length&&!(an.skill&&(an.skill.proj||an.skill.area)&&!
   spark(hx,1.8,hz,big?3.6:2.2,tc,.38);burst(hx,1.8,hz,big?26:10,tc,big?4:2.4);
 
   if(an.skill){if(!conjNat(an.skill,'hit'))SFX.skill(an.skill.som||an.skill.pose,'hit');skillHitFx(an,S.ex,S.ez);}else{SFX.play(big?'hitBig':'hit');if(an.ss)SFX.play('soulshot_hit');}
-  if(an.ss&&!an.skill){try{if(window.Brilho&&Brilho.soulshotImpacto)Brilho.soulshotImpacto();burst(hx,1.8,hz,18,wpnCaster()?0x38e1ff:0x52d4ff,3.5);spark(hx,1.8,hz,3.0,0xffffff,.25);}catch(_){}}
+  if(an.ss&&!an.skill){try{if(window.Brilho&&Brilho.soulshotImpacto)Brilho.soulshotImpacto();if(!ssAlvo({x:S.ex,z:S.ez,r:1,T:{size:1.6}},an)&&!wpnCaster()){burst(hx,1.8,hz,18,0x52d4ff,3.5);spark(hx,1.8,hz,3.0,0xffffff,.25);}}catch(_){}}
 
   if(an.sk){
 
@@ -5975,7 +5977,7 @@ function damageMob(m,dmg,an){
   spark(m.x,1.4*m.T.size,m.z,an.skill?3:2,0x8bc1ff,.3);burst(m.x,1.4*m.T.size,m.z,an.skill?18:8,0x8bc1ff,an.skill?3.5:2.2);
 
   if(an.skill){if(!conjNat(an.skill,'hit'))SFX.skill(an.skill.som||an.skill.pose,'hit');skillHitFx(an,m.x,m.z);}else{SFX.play('hit');if(an.ss)SFX.play('soulshot_hit');}
-  if(an.ss&&!an.skill){try{if(window.Brilho&&Brilho.soulshotImpacto)Brilho.soulshotImpacto();burst(m.x,1.4*m.T.size,m.z,18,wpnCaster()?0x38e1ff:0x52d4ff,3.5);spark(m.x,1.4*m.T.size,m.z,3.0,0xffffff,.25);}catch(_){}}
+  if(an.ss&&!an.skill){try{if(window.Brilho&&Brilho.soulshotImpacto)Brilho.soulshotImpacto();if(!ssAlvo(m,an)&&!wpnCaster()){burst(m.x,1.4*m.T.size,m.z,18,0x52d4ff,3.5);spark(m.x,1.4*m.T.size,m.z,3.0,0xffffff,.25);}}catch(_){}}
   try{if(m.hp>0)Voz.mob(m.type,'dmg',Math.hypot(m.x-S.px,m.z-S.pz));}catch(_){}/* [voz] gemido do monstro (L2) */
 
   if(!m.net&&m.hp<=0)killMob(m);
@@ -7329,6 +7331,20 @@ function ssAtivo(){/* [soulshot 05/12/2026] como no L2: so o tiro LIGADO, do gra
   return r?{id:r,c:C[r]}:null;
 }
 /* [tiro-falso 26/12/2026] a arena inventava 5000 tiros e acendia a arma sem ter soulshot; agora e a regra de Dion */
+/* [soulshot-grau 30/12/2026] tabela do cliente do L2: arco brilha na mao esquerda (OnBooks), punhos nas duas (OnBooks), duas espadas nas duas (OnSticks), o resto na mao da arma */
+function ssMao(rg,grau,arma,magia){if(!window.SSL2||!rg||!rg.root||!rg.root.getObjectByName)return;var L=arma==='BOW'?'L':arma==='DUAL'||arma==='DUALFIST'||arma==='FIST'?'RL':'R',liv=arma==='BOW'||arma==='DUALFIST'||arma==='FIST';
+  L.split('').forEach(function(q){var o=rg.root.getObjectByName('Bip01_'+q+'_Hand')||(q==='R'&&rg.root.getObjectByName('Weapon_R_Bone'));if(o)SSL2.disparar(scene,o,{magia:magia,grau:grau||'sem',livro:liv});});}
+/* Soulshot no alvo: SO no ataque padrao (skill nao tem, Spiritshot nao tem). O critico quem decide e o servidor e chega em seguida: ssCrit soma as pecas do critico no mesmo ponto */
+function ssAlvo(m,an){try{if(!m||wpnCaster()||an&&an.skill&&!an.skill.bas)return false;var a=ssAtivo(),g=a&&a.c.grau||an&&an.ssg||'sem',s=m.T&&m.T.size||1,d=Math.hypot(S.px-m.x,S.pz-m.z)||1,r=Math.min(m.r||.5,d)*.7,x=m.x+(S.px-m.x)/d*r,z=m.z+(S.pz-m.z)/d*r,y=0+1.25*Math.min(2.4,s);
+  m._ssH={t:performance.now(),x:x,y:y,z:z,g:g,f:S.face};return !!(window.SSL2&&SSL2.impacto(scene,x,y,z,{grau:g,face:S.face,crit:!m.srv&&an&&an.crit}));}catch(_){return false;}}
+function ssCrit(m){var h=m&&m._ssH;if(h&&performance.now()-h.t<900&&window.SSL2){m._ssH=null;SSL2.impacto(scene,h.x,h.y,h.z,{grau:h.g,face:h.f,so:'crit'});}}
+/* o Soulshot dos OUTROS jogadores (aviso do servidor): k 'm' = brilho na mao, 'a' = no alvo (vm = mob, vj = jogador) */
+function ssRemoto(m){try{if(!window.SSL2||!window.Net||!Net._remotos)return;var e=Net._remotos.get(m.a);if(m.k==='m'){if(e&&e.rig&&Math.hypot(e.x-S.px,e.z-S.pz)<32)ssMao(e.rig,m.g,m.w,!!m.mg);return;}
+  var al=null,y=0;if(m.vm!==undefined){for(var q=0;q<MOBS.length;q++)if(MOBS[q].nid===m.vm){al=MOBS[q];break;}if(!al)return;y=0+1.25*Math.min(2.4,al.T&&al.T.size||1);}
+  else if(Net.id===m.vj){al={x:S.px,z:S.pz};y=(S.py||0)+1.25;}else{al=Net._remotos.get(m.vj);if(!al)return;var gr=al.rig&&al.rig.root;y=(gr?gr.getWorldPosition(new THREE.Vector3()).y:(S.py||0))+1.25;}
+  if(Math.hypot(al.x-S.px,al.z-S.pz)>32)return;var ax=m.a===Net.id?S.px:e?e.x:al.x,az=m.a===Net.id?S.pz:e?e.z:al.z,d=Math.hypot(ax-al.x,az-al.z)||1,r=Math.min(.35,d);
+  SSL2.impacto(scene,al.x+(ax-al.x)/d*r,y,al.z+(az-al.z)/d*r,{grau:m.g,face:Math.atan2(al.x-ax,al.z-az),crit:!!m.c});}catch(_){}}
+window.fxMaoArco=function(x,z){if(!REMOTEFX&&Math.hypot(x-S.px,z-S.pz)>3)return null;/* aquecimento dos efeitos: longe da tela */var g=REMOTEFX?window.__fxRig:vrm;return g&&g.root&&g.root.getObjectByName&&g.root.getObjectByName('Bip01_L_Hand')||null;};/* [30/12/2026] mao do arco de quem esta lancando (js/elemental_fx.js) */
 function ssTiro(an){/* [soulshot] o servidor desconta; aqui aplica o bonus no dano e ativa o brilho L2 na arma, SO com o tiro ligado */
   if(REMOTEFX)return;
   var a=ssAtivo();if(!a)return;
@@ -7337,7 +7353,7 @@ function ssTiro(an){/* [soulshot] o servidor desconta; aqui aplica o bonus no da
   an.dmg=Math.round(an.dmg*(1+(c.bonus||0.25)));
   /* ATIVA O BRILHO NOSTÁLGICO DO SOULSHOT NA ARMA (PC e Mobile) */
   try{/* [ss-l2] skill tambem mostra o SS na mao; no alvo nao (estouro so no basico) */
-    if(window.SSL2){var _mao=vrm&&vrm.root&&vrm.root.getObjectByName&&(vrm.root.getObjectByName('Bip01_R_Hand')||vrm.root.getObjectByName('Weapon_R_Bone'));if(_mao)SSL2.disparar(scene,_mao,{magia:wpnCaster()});}/* [ss-l2] soulshot/spiritshot ORIGINAL do L2 na mao (antes: arma pintada de ciano) */
+    var tA=armaTipoL2(),mg=wpnCaster();if(tA==='BOW')setTimeout(function(){setTimeout(function(){ssMao(vrm,c.grau,tA,mg);},Math.min(700,(an.hitT||.4)*450));},0);/* arco: o brilho sai com o braco ja erguido (no L2 e um aviso da animacao) */else ssMao(vrm,c.grau,tA,mg);/* [soulshot-grau] brilho nativo do grau, na mao certa da arma */
     if(window.SFX){
       if(wpnCaster())SFX.play('spirits_shot_cast');
       else SFX.play('soulshot_cast');
@@ -10118,7 +10134,7 @@ Net.init({
   loadL2:function(url,cb){loadL2Player(url,{blade:0xdfe8ff,emis:0x3a5fb0,glow:0x5aa9ff,guard:0x8b7bff},cb);},
   conjQuebra:conjQuebra,skDe:function(a,i){if(a==='item')return {name:'',l2:{id:i}};var w=DATA.armas&&DATA.armas[a];return w&&(i<0?w.basico:w.skills&&w.skills[i])||null;},clipeMago:function(r,q){return Guardiao.clipeMago(r,q,'1HS')||Guardiao.clipeMago(r,q,'2HS');},/* [conjuracao-l2] */
   playClip:playClip,social:function(r){return Guardiao.social(r);},anexar:function(r,T){Guardiao.anexarClipes(r,T);},clipDaPose:function(pose,e,sk){var oW=WPN,oV=vrm;try{WPN=e.arma;vrm=e.rig;var c=getClipConfig(pose,sk);return c&&c.c?{c:c.c,sp:c.sp}:null;}catch(_){return null;}finally{WPN=oW;vrm=oV;}}/* [pose-remota] pose (w_n0, g_s1, c_s2...) -> clipe real do modelo do outro jogador */,ajusteRemoto:function(r,a,c,t,dt){Guardiao.ajusteRemoto(r,a,c,t,dt);},
-  skills:function(){return SK;},mp:function(m){if(m.v!==undefined){S.mp=m.v;S.mpMax=m.max;}if(m.cp!==undefined){S.cp=m.cp;S.cpMax=m.cpm;}if(m.falta){try{floatText('MP insuficiente','#6fa8ff',16,'p');}catch(_){}}},mdan:function(m){var mo=null;for(var q=0;q<MOBS.length;q++)if(MOBS[q].nid===m.id){mo=MOBS[q];break;}if(!mo)return;if(m.dot){if(window.VenenoL2){if(m.fx)VenenoL2.noMob(mo,m.fx);try{VenenoL2.numMob(mo,m.d,window.QUAL&&QUAL.touch?numY(mo,1.3):1.3*mo.T.size,camera);}catch(_){}}return;}/* [24/12] dano continuo: numero pequeno a cada batida */try{DanoTela.num(m.d,{x:mo.x,y:2.2*mo.T.size,z:mo.z,seg:mo},m.c?'c':'n','m'+m.id,'',camera);}catch(_){}},dg:grpRecebe,irDg:function(k){if(DG.run||DG.pvp)return;location.href='arena.html?mode=dungeon&go='+k;},prog:aplicaProg,fxSkill:skillFxRemoto,cc:ccRecebe,projRemoto:projRemoto,dreno:drenoVolta,projFim:projFim,fxBasico:fxBasicoRemoto,hitFx:hitFxRemoto,floatText:floatText,banner:banner,sysMsg:sysMsg,
+  skills:function(){return SK;},mp:function(m){if(m.v!==undefined){S.mp=m.v;S.mpMax=m.max;}if(m.cp!==undefined){S.cp=m.cp;S.cpMax=m.cpm;}if(m.falta){try{floatText('MP insuficiente','#6fa8ff',16,'p');}catch(_){}}},mdan:function(m){var mo=null;for(var q=0;q<MOBS.length;q++)if(MOBS[q].nid===m.id){mo=MOBS[q];break;}if(!mo)return;if(m.dot){if(window.VenenoL2){if(m.fx)VenenoL2.noMob(mo,m.fx);try{VenenoL2.numMob(mo,m.d,window.QUAL&&QUAL.touch?numY(mo,1.3):1.3*mo.T.size,camera);}catch(_){}}return;}/* [24/12] dano continuo: numero pequeno a cada batida */if(m.c)ssCrit(mo);try{DanoTela.num(m.d,{x:mo.x,y:2.2*mo.T.size,z:mo.z,seg:mo},m.c?'c':'n','m'+m.id,'',camera);}catch(_){}},dg:grpRecebe,irDg:function(k){if(DG.run||DG.pvp)return;location.href='arena.html?mode=dungeon&go='+k;},prog:aplicaProg,fxSkill:skillFxRemoto,cc:ccRecebe,projRemoto:projRemoto,dreno:drenoVolta,projFim:projFim,fxBasico:fxBasicoRemoto,ssFx:ssRemoto,hitFx:hitFxRemoto,floatText:floatText,banner:banner,sysMsg:sysMsg,
   iHit:function(d){S.shake=Math.max(S.shake,.08);},
   meHit:function(d,ratio,b,dot,esq){if(esq){DanoTela.num(0,{x:S.px,y:(S.py||0)+3.2,z:S.pz},'n','p','Evaded',camera);return;}/* [dano-tela] Dodge */
     S.php=Math.max(0,Math.round(S.pmax*ratio));if(dot){DanoTela.num(d,{x:S.px,y:(S.py||0)+2.2,z:S.pz},'s','pdot','',camera);renderHud();return;}/* [area-veneno] */DanoTela.num(d,{x:S.px,y:3.2,z:S.pz},'r','p',b?'Blocked':'',camera);/* [dano-tela] */SFX.play(b?'block':'hurt');hurtFlash();S.shake=Math.max(S.shake,b?.1:.25);

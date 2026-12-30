@@ -428,6 +428,7 @@ export const Net = (function(){
     } else if(m.t === 'mp'){ if(ctx.mp) ctx.mp(m);      /* [fase5] MP do L2 (o servidor gasta e regenera) */
     } else if(m.t === 'mdan'){ if(ctx.mdan) ctx.mdan(m);      /* [fase5] dano que o servidor calculou no mob (numero na tela) */
     } else if(m.t === 'prog'){ if(ctx.prog) ctx.prog(m);
+    } else if(m.t === 'ssfx'){ if(ctx.ssFx) ctx.ssFx(m);      /* [soulshot-grau] brilho do tiro dos outros: na mao e no alvo */
     } else if(m.t === 'proj'){ if(ctx.projRemoto) ctx.projRemoto(m);
     } else if(m.t === 'atk'){ e = remotos.get(m.id); if(e && !e.morto){ if(m.k === 's' && ctx.fxSkill) ctx.fxSkill(e, m.v, m.f, m); else if(m.k === 'b' && ctx.fxBasico) ctx.fxBasico(e, m.v, m.f, m); }
     } else if(m.t === 'conj'){ e = remotos.get(m.id); if(e && !e.morto) conjRemota(e, m);      /* [conjuracao-l2] */

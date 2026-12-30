@@ -12,13 +12,15 @@
   function leve(){ return !!(window.QUAL && (QUAL.nivel === 'baixa' || QUAL.touch)); }
   F.init = function(THREE_, cena_){
     if(T) return; T = THREE_; cena = cena_;
-    fetch('data/fx_l2.json?v=10').then(function(r){ return r.json(); }).then(function(j){ DB = j; TEXEXT = j._tex || {}; refina(DB); F.pronto = true; }).catch(function(e){ console.warn('L2FX: sem data/fx_l2.json', e); });
+    fetch('data/fx_l2.json?v=11').then(function(r){ return r.json(); }).then(function(j){ DB = j; TEXEXT = j._tex || {}; refina(DB); F.pronto = true; try{ F.aquece(); }catch(e){ console.warn('L2FX aquece', e); } }).catch(function(e){ console.warn('L2FX: sem data/fx_l2.json', e); });
   };
   /* ACABAMENTO sobre o efeito nativo (refinar, nao substituir): o emissor do L2 fica, so muda o que fica estranho no nosso voo (mais lento que o FlyingTime do L2).
      Hurricane (dono 02/12/2026: "deveria ser melhor visivelmente do que o Twister"): os aneis FlowIn nasciam inclinados ao acaso e ficavam para tras
      encolhendo 4 s (elipses gigantes); agora ficam deitados, presos ao redemoinho e se fechando sem parar (puxam o ar para dentro), e ganha o rastro de
      vento do Twister maior (o Hurricane e o Twister evoluido). */
   function refina(D){
+    /* Soulshot no alvo (soulshot.int do cliente): Atk = _c, critico = AtkCr = _e. O critico so chega do servidor depois do golpe, entao _x = so as pecas que o critico soma por cima do _c [30/12/2026] */
+    for(var gs = 505; gs <= 510; gs++) if(D['e_u' + gs + '_e']) D['e_u' + gs + '_x'] = D['e_u' + gs + '_e'].filter(function(E){ return E.Texture && /^fx_m_t(1021|0105|0085)$/.test(E.Texture.ref); });
     if(D.m_u003_c) D.m_u003_c[0].UseColorScale = false;      /* [corpo 24/12/2026] morcego do Corpse Life Drain: no cliente a escala de cor (alfa 0) vem desligada; aplicada, ele sumia */
     /* seta-guia das missoes (Canvas.DrawQuestArrow: e_u088_a guia, e_u088_b chegada): regras do Unreal que as skills nao usam aqui -> so nestes dois.
        malha com o material dela, opaca (o alfa da textura e mascara de brilho) e sem a cor da particula (UseParticleColor desligado); giro Y = pitch e Z = roll; VelocityScale (sobe e desce) */
@@ -48,6 +50,9 @@
     if(tw && !h.some(function(E){ return E.Name === 'Smog'; })){ var s = tw.filter(function(E){ return E.Name === 'Smog'; })[0];
       if(s){ s = JSON.parse(JSON.stringify(s)); s.StartSizeRange = { X: { Min: 24, Max: 24 }, Y: { Min: 90, Max: 90 }, Z: { Min: 90, Max: 90 } }; s.Opacity = 0.75; s.ColorMultiplierRange = { X: { Min: 0.7, Max: 0.7 }, Y: { Min: 0.85, Max: 0.85 }, Z: { Min: 1, Max: 1 } }; h.push(s); } }
   }
+  /* um material de cada tipo que nunca e descartado: sem ele o three.js apaga o shader quando o ultimo efeito some e recompila no proximo golpe (travadinha) [30/12/2026] */
+  F.aquece = function(){ if(!T || F._quente) return; F._quente = 1; if(!GEO) GEO = new T.PlaneGeometry(1, 1); [1, 3, 5].forEach(function(ds){ var g = new T.InstancedBufferGeometry(); g.copy(GEO); g.instanceCount = 0;
+      ['iP', 'iC', 'iS', 'iD'].forEach(function(k, i){ g.setAttribute(k, new T.InstancedBufferAttribute(new Float32Array(i === 1 || i === 2 ? 4 : 3), i === 1 || i === 2 ? 4 : 3)); }); var m = new T.Mesh(g, matSprite({ DrawStyle: ds })); m.frustumCulled = false; cena.add(m); }); };
   F._vivos = function(){ return vivos; };      /* depuracao */
   /* true quando malhas e texturas do efeito ja baixaram (sem isto a peca opaca aparece preta no primeiro instante); a primeira chamada comeca a baixar */
   F.carregado = function(nome){
@@ -121,7 +126,7 @@
     /* efeito que VOA (ShotActions do skill.usk, preso ao projetil): no L2 o corpo do projetil acompanha o voo. Emissor que nasce de uma vez
        (max <= 4, sem repetir ou com rajada inicial) vai junto do projetil; so o que solta particulas sem parar (rastro) fica para tras no mundo. [02/12/2026 dono: skill que voa tem que voar] */
     if(ef.o.voa && !this.relativo && E.CoordinateSystem !== 2){ var mx0 = E.MaxParticles != null ? E.MaxParticles : 10; if(mx0 <= 4 || E.RespawnDeadParticles === false || E.AutomaticInitialSpawning === false) this.relativo = true; }
-    if(ef.o.preso) this.relativo = true;      /* o cliente reposiciona o efeito a cada quadro */
+    if(ef.o.preso || ef.o.cola) this.relativo = true;      /* o cliente reposiciona o efeito a cada quadro */
     this.malha = E.classe === 'MeshEmitter';
     if(this.malha){ var self = this; this.objs = []; if(E.StaticMesh) malha(E.StaticMesh.ref, function(m){ self.mm = m; }); }
     else if(E.classe === 'VertMeshEmitter'){ var s2 = this; this.vmal = true; this.objs = []; if(E.VertexMesh) vmalha(E.VertexMesh.ref, function(m){ s2.vm = m.J; }); }
@@ -136,7 +141,7 @@
     } else this.inativo = true;                                 /* BeamEmitter: ainda nao */
   }
   Emissor.prototype.nasce = function(){
-    var E = this.E, p = { t: 0, vida: Math.max(0.05, rr(this.vida0, 4)) }, loc;
+    var E = this.E, p = { t: 0, vida: Math.max(0.05, Math.min(rr(this.vida0, 4), this.ef.o.vmax ? this.ef.o.vmax - this.ef.t : 99)) }, loc;
     var sh = E.StartLocationShape || 0;
     if(sh === 2){ var pr = E.StartLocationPolarRange || {}, th = rr(pr.X, 0) * Math.PI / 180, ph = rr(pr.Y, 0) * Math.PI / 180, r = rr(pr.Z, 0);
       if(E._disco) r = Math.sqrt(Math.random()) * pr.Z.Max; loc = [r * Math.sin(ph) * Math.cos(th), r * Math.sin(ph) * Math.sin(th), r * Math.cos(ph)]; }      /* posicao polar do Unreal: X = volta no chao, Y = inclinacao (90 = deitado). Antes trocadas: penas, bolhas e po saiam em pe [24/12/2026: em todos os efeitos] */
