@@ -1,4 +1,4 @@
-/* PWA: registra o service worker e oferece "Instalar" (Android/PC) ou a dica do iPhone. Em localhost NAO registra (cache atrapalharia os testes);
+/* PWA: registra o service worker e oferece "Instalar" (Android/PC); no iPhone quem ensina e js/instalar_ios.js. Em localhost NAO registra (cache atrapalharia os testes);
    para testar o PWA localmente use ?pwa=1 na URL. */
 (function(){
   var host = location.hostname, local = host === 'localhost' || host === '127.0.0.1' || /^192\.168\./.test(host);
@@ -30,7 +30,4 @@
     if(document.body) pilula('Instalar app', function(b){ API.instalar().then(function(){ b.remove(); }); }); else window.addEventListener('DOMContentLoaded', function(){ pilula('Instalar app', function(b){ API.instalar().then(function(){ b.remove(); }); }); });
   });
   window.addEventListener('appinstalled', function(){ API.instalado = true; var b = document.getElementById('isPwaBtn'); if(b) b.remove(); });
-  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
-  if(ios && !standalone){ var dono = false; try { dono = localStorage.getItem('isblade.iosDica') === '1'; } catch(e){}
-    if(!dono) window.addEventListener('DOMContentLoaded', function(){ pilula('Instalar: Compartilhar > Adicionar a Tela de Inicio', function(b){ try { localStorage.setItem('isblade.iosDica', '1'); } catch(e){} b.remove(); }); }); }
 })();

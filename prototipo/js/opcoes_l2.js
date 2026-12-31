@@ -7,7 +7,7 @@
    Visual em css/hud_l2c.css (secao OPCOES). */
 (function(){
   'use strict';
-  var I = 'assets/ui/l2c/', VERSAO = '31/12-3';      /* subir a cada publicacao: o jogador le em Opcoes > Video */
+  var I = 'assets/ui/l2c/', VERSAO = '31/12-4';      /* subir a cada publicacao: o jogador le em Opcoes > Video */
   function $(id){ return document.getElementById(id); }
   function el(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; }
 
@@ -100,7 +100,8 @@
     caixa(pgs[2], 40, guarda.querySelector('#cfgTelegrafo'), 'Mostrar alcance das skills no chão', 14);
     if(TOQUE && window.MobileHud){      /* [30/12/2026] dono: camera que segue a mira e mover botoes sairam da tela */
       var cs = el('input'); cs.type = 'checkbox'; cs.checked = !!MobileHud.segue(); cs.addEventListener('change', function(){ MobileHud.segue(cs.checked); }); caixa(pgs[2], 66, cs, 'Câmera segue a mira', 14);
-      var mv = el('button', 'btn largo', 'Mover os botões da tela'); mv.type = 'button'; mv.style.top = '96px'; mv.addEventListener('click', function(e){ e.stopPropagation(); MobileHud.editar(); }); pgs[2].appendChild(mv); }
+      var mv = el('button', 'btn largo', 'Mover os botões da tela'); mv.type = 'button'; mv.style.top = '96px'; mv.addEventListener('click', function(e){ e.stopPropagation(); MobileHud.editar(); }); pgs[2].appendChild(mv);
+      if(window.InstalarIOS){ var ib = el('button', 'btn largo', 'Instalar no iPhone'); ib.type = 'button'; ib.style.top = '126px'; ib.addEventListener('click', function(e){ e.stopPropagation(); InstalarIOS.abre(); }); pgs[2].appendChild(ib); } }
     if(TOQUE){ cfg.classList.add('toque'); cfg.appendChild(guarda); return; }      /* celular nao tem teclado: sem a lista de teclas */
     pgs[2].appendChild(Object.assign(el('div', 'rot tit', 'Teclas da barra de atalhos'), { style: 'top:66px' }));
     if(tk){ tk.classList.add('lista'); pgs[2].appendChild(tk); }
