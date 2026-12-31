@@ -1,6 +1,6 @@
 'use strict';
 /* SIEGE do castelo de Dion — etapa 1 (08/12/2026; regras em SIEGE.md): estado no servidor, agenda e fases.
-   O dono do jogo agenda, inicia, encerra e cancela pelo painel do site (/api/admin/siege) ou pelo F10.
+   O dono do jogo agenda, inicia, encerra e cancela pelo painel do l2ikarus.com (/api/admin/siege-site) ou pelo F10.
    Estado em <DATA_DIR>/siege.json (fora do git): sobrevive a reinicio do servidor (o sync da VPS reinicia a cada atualizacao).
    Como no L2 (aCis Siege.java): ao comecar e ao terminar, os portoes do castelo voltam fechados. Dono null = o castelo e do servidor.
    Ainda NAO tem: portoes com vida, guardas, trono, inscricao de clas (proximas etapas). */

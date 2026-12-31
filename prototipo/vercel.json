@@ -1,6 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/servidor", "destination": "https://www.l2ikarus.com/?admin=1", "permanent": false },
+    { "source": "/servidor.html", "destination": "https://www.l2ikarus.com/?admin=1", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/sw.js",
