@@ -241,6 +241,11 @@ const nivelInicial = () => Math.max(1, Math.min(NIVEL_MAX, ((process.env.NIVEL_I
         if(!b.acao) return resp(res, 200, { estado: Siege.estado() });
         const r = Siege.comando(String(b.acao), b, 'painel-do-site'); return resp(res, r.erro ? 400 : 200, r);
       }
+      if(url === '/api/admin/rates-site' && req.method === 'POST'){      /* [rates 31/12] aba RATES do painel admin do l2ikarus.com: mesmo caminho da siege, passe de escopo 'rates' */
+        const b = await corpo(req); if(!confereTicket(b.ticket, 'rates')) return resp(res, 401, { erro: 'Passe invalido.' });
+        const Rates = require('./rates'), r = b.rates ? Rates.muda(b.rates, 'painel-do-site') : {};
+        return resp(res, r.erro ? 400 : 200, { erro: r.erro, rates: Rates.get(), padrao: Rates.padrao(), historico: Rates.historico(30) });
+      }
       if(url === '/api/dados'){
         const c = quem(req); if(!c) return resp(res, 401, { erro: 'Entre na conta.' });
         if(req.method === 'GET') return resp(res, 200, { rev: c.dados.rev, chaves: chavesDaConta(c), user: c.user });

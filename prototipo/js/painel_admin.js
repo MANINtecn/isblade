@@ -804,7 +804,7 @@
         '<div style="opacity:.65;margin-top:10px;line-height:1.5">Portao fechado barra a passagem de todos; aberto libera; destruido some e libera. O estado fica salvo no servidor. Para voltar o portao destruido, use Fechar.</div>' +
         '<div class="pa-sec-title" style="margin:16px 0 8px;color:#ffd166">⚔️ Siege do castelo (teste)</div>' +
         '<div class="pa-grid-btns"><button class="pa-btn pa-btn-gold" id="ps-iniciar">Iniciar siege</button><button class="pa-btn" id="ps-encerrar" style="border-color:#ff6b6b;color:#ff9a9a">Encerrar siege</button><button class="pa-btn" id="ps-estado">Ver estado</button></div>' +
-        '<div style="opacity:.65;margin-top:10px;line-height:1.5">Para agendar e mudar as regras, use o painel do site (servidor.html, aba Siege).</div>' +
+        '<div style="opacity:.65;margin-top:10px;line-height:1.5">Para agendar e mudar as regras, use o painel administrativo do l2ikarus.com (aba SIEGE).</div>' +
         '<div style="opacity:.65;margin-top:10px;line-height:1.5">Chefes nascem 1 por spot e voltam em ~5 min. Mobs comuns voltam em ~45 s. A mensagem de resultado aparece no chat.</div>';
       var v = function(id){ return document.getElementById(id); };
       v('pm-spawn').onclick = function(){ som('click'); cmd('mob_spawn', { tipo: v('pm-tipo').value, qtd: +v('pm-qtd').value || 1, raio: +v('pm-raio').value || 5, agr: (+v('pm-agr').value || 0) / 100, fixo: v('pm-fixo').checked }); };
