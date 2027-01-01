@@ -475,6 +475,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/remote_vis.js?v=6"></script>
 <script src="js/perf_log.js?v=5"></script>
 <script src="js/mira_toque.js?v=3"></script>
+<script src="js/alcance_l2.js?v=1"></script>
 <script src="js/borda_alvo.js?v=1"></script>
 <script src="js/chat.js?v=6"></script>
 <script src="js/musica.js?v=2"></script>
@@ -491,7 +492,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/status.js?v=41"></script><script src="js/acoes_l2.js?v=1"></script><script src="js/iso_mouse.js?v=2"></script><script src="js/iso_furo.js?v=3"></script>
 <script src="js/l2_teleport.js"></script>
 <script src="js/painel_bots.js?v=8"></script>
-<script src="js/painel_admin.js?v=18"></script>
+<script src="js/painel_admin.js?v=19"></script>
 <script src="js/ui_janelas.js?v=3"></script>
 <link rel="stylesheet" href="css/barra_l2.css?v=4">
 <link rel="stylesheet" href="css/ponteiro_l2.css?v=1">
@@ -719,7 +720,7 @@ import * as THREE from './lib/vendor.js';
 window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [assets-web] troca a origem pela entrega (meshopt + WebP/KTX2); regras em REGRAS_ASSETS_WEB.md */
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 import { Guardiao } from './js/guardiao.js?v=56';
-import { Net } from './js/net.js?v=108';
+import { Net } from './js/net.js?v=109';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -738,7 +739,7 @@ function ckSet(k,v){try{localStorage.setItem(ck(k),v);}catch(_){}}
 import { Torre } from './js/torre.js?v=11';
 var TORRE_MODE=/[?&]mapa=torre/.test(location.search);var MAPA_ABERTO=(location.search.match(/[?&]mapa=(fortress|blazing_swamp|curuma|dion)/)||[])[1]||null;/* [mapas-abertos] */var TORRE_DG=!/[?&]dg=classica/.test(location.search);/* DG da torre: portal -> dificuldade -> torre (?dg=classica volta as salas antigas) */window.Torre=Torre;/* >>> CLAUDE [torre] mapa da torre do Baium (3 andares); ?mapa=torre&cenario=0 */
 /* <<< CLAUDE [guardiao] */
-import { MuHud } from './js/mu_hud.js?v=72';
+import { MuHud } from './js/mu_hud.js?v=73';
 
 window.THREE = THREE;
 THREE.Texture.DEFAULT_ANISOTROPY = QUAL.aniso || 1;/* [nitidez 29/12] chao, telhado e parede vistos de lado sem borrar */
@@ -762,7 +763,7 @@ try{
 
   DATA.armas={};
 
-  await Promise.all(DATA.weapons.map(async function(id){DATA.armas[id]=await (await fetch('data/armas/'+id+'.json?v='+Date.now())).json();}));
+  await Promise.all(DATA.weapons.map(async function(id){DATA.armas[id]=await (await fetch('data/armas/'+id+'.json?v='+Date.now())).json();AlcanceL2.classe(DATA.armas[id]);}));
 
 }
 
@@ -3297,6 +3298,9 @@ function updateProj(dt){
 
     if(p.fx)p.fx.update(dt,Math.min(1,p.t/p.range),p);else if(!p.arc&&p.trailT<=0){p.trailT=.035;spark(p.x-p.dx*.7,1.3,p.z-p.dz*.7,1.2,0x8bc1ff,.25);}
 
+    /* [alcance-l2] projetil rapido: confere o acerto a cada 0,9 m do trecho deste quadro, para nao atravessar o mob */
+    var xF=p.x,zF=p.z,tF=p.t,nS=p.vis?1:Math.max(1,Math.ceil(step/.9));
+    for(var sS=1;sS<=nS;sS++){var rS=step*(1-sS/nS),tS=tF-rS;p.x=xF-p.dx*rS;p.z=zF-p.dz*rS;p.t=tS;
     if(DG.on&&!p.vis){
 
       MOBS.forEach(function(m){
@@ -3325,6 +3329,7 @@ function updateProj(dt){
 
     }
 
+    if(p.t!==tS||p.t>=p.range)break;}
     if(p.t>=p.range){
       if(p.fx&&p.fx.impacto){p.fx.impacto(p);p.fx.dispose();}else if(p.fx){MagoFX.impacto(p.x,1.3,p.z,Math.atan2(p.dx,p.dz),p.sk.proj.escala||.65);burst(p.x,1.3,p.z,14,0x8fe3c8,2.6);p.fx.dispose();}else{
       if(!p.arc)burst(p.x,1.3,p.z,8,0x8bc1ff,2);
@@ -4431,7 +4436,7 @@ var SOM_ARMA={};try{fetch('data/sons_armas_l2.json?v=1').then(function(r){return
 function flechaDoArco(){var L=window.Loja&&Loja.dados(),C=L&&L.consumiveis;if(!C)return null;var w=INV&&INV.equip&&findItem(INV.equip.weapon),b=w&&baseOf(w.base),g=(b&&b.grau)||'sem';for(var k in C)if(C[k].flecha&&(C[k].grau||'sem')===g&&(CONSUM[k]|0)>0)return k;return null;}
 function arcoBasicoIni(id){var an=S.anim;if(!an)return false;if(!flechaDoArco()){floatText('Sem flechas','#ffb08a',18,'p');try{Chat.sistema('Sem flechas do grau do arco: compre na loja (Lara ou Mammon).');}catch(_){}return false;}
   if(S.nat&&S.nat.fmp&&S.mp!==undefined&&S.mp<S.nat.fmp){floatText('MP insuficiente','#6fa8ff',16,'p');return false;}/* o arco do L2 gasta MP por flecha */
-  var pm=pontoMira({mira_min:2,mira_max:15+((S.nat&&S.nat.arc)||0)});S.face=pm.ang;an.skill={bas:1,name:'Flecha',range:15+((S.nat&&S.nat.arc)||0),proj:{speed:32,width:.7,flecha:true},css:'#f0e2b8',pose:'arco',half:.3};an.clerB=1;return true;}
+  var pm=pontoMira({mira_min:2,mira_max:(AlcanceL2.arco()+((S.nat&&S.nat.arc)||0))});S.face=pm.ang;an.skill={bas:1,name:'Flecha',range:(AlcanceL2.arco()+((S.nat&&S.nat.arc)||0)),proj:{speed:AlcanceL2.flecha(),width:.7,flecha:true},css:'#f0e2b8',pose:'arco',half:.3};an.clerB=1;return true;}
 function bStL2(stat){var mul=1,add=0,b=SUP.bL2,now=performance.now()/1000,arma;if(b)for(var k in b){if(b[k].ate<=now){delete b[k];buffsHud();continue;}var v=b[k].st[stat];if(!v)continue;if(v[2]){if(arma===undefined)arma=armaTipoL2();if(v[2].indexOf(arma)<0)continue;}/* <using kind> do aCis (Rapid Shot so com arco) */if(v[0]==='mul')mul*=v[1];else add+=v[1];}return {mul:mul,add:add};}
 window.natComBuffL2=function(n){/* [buffs 05/12] janela de status (Alt+T) com os buffs, como no L2: mul primeiro, depois add (mesma conta do servidor, comBuffs) */
   var b=SUP.bL2,now=performance.now()/1000,arma,M={pAtk:'pa',pDef:'pd',mAtk:'ma',mDef:'md',accCombat:'acc',rEvas:'eva',pAtkSpd:'spd',runSpd:'run',mAtkSpd:'cast'},ops=[];
@@ -4945,7 +4950,7 @@ function getMobileSoftLockAngle(){/* [toque] mira assistida (js/mira_toque.js): 
   if(BOSS_ON&&!S.dead)c.push({x:S.ex,z:S.ez});
   for(i=0;i<MOBS.length;i++){var m=MOBS[i];if(m&&!m.dead)c.push({x:m.x,z:m.z,m:m});}
   try{if(Net.on&&Net.status().mapa==='pvp'){var gm=(Net.grupo&&Net.grupo.m)||[];Net.alvos().forEach(function(o){if(!o.morto&&!gm.some(function(g){return g.id===o.id;}))c.push({x:o.x,z:o.z});});}}catch(_){}
-  try{MiraToque.alcance=Math.max(14,alcanceBasico(.5));}catch(_){}/* [mobile 25/12] mago e arqueiro batem alem de 14 m: a mira assistida vai ate onde o golpe chega */
+  try{MiraToque.alcance=Math.max(14,Math.min(NAV.iso?20:30,alcanceBasico(.5)));/* [alcance-l2] so quem cabe na tela do celular */}catch(_){}/* [mobile 25/12] mago e arqueiro batem alem de 14 m: a mira assistida vai ate onde o golpe chega */
   return MiraToque.angulo(S,moveVec(),c,S.alvoM);
 }
 
@@ -4960,7 +4965,7 @@ function ombroCam(){return NAV.alto&&NAV.view!=='fp'?clamp(NAV.tpDist*.13,.75,1.
 function anguloMira(){
   if(!ombroCam()||soToque())return cam.yaw+Math.PI;
   var o=camera.position,d=MIRA_V.set(0,.08,.5).unproject(camera).sub(o),h=Math.hypot(d.x,d.z);if(h<1e-6)return cam.yaw+Math.PI;
-  var ux=d.x/h,uz=d.z/h,ate=(S.px-o.x)*ux+(S.pz-o.z)*uz,k=d.y<0?((S.py||0)+1-o.y)/d.y*h-ate:28;k=ate+clamp(k,5,28);
+  var ux=d.x/h,uz=d.z/h,ate=(S.px-o.x)*ux+(S.pz-o.z)*uz,k=d.y<0?((S.py||0)+1-o.y)/d.y*h-ate:99;k=ate+clamp(k,5,Math.max(28,Math.min(50,alcanceBasico(.5))));/* [alcance-l2] o ponto da mira vai ate onde o golpe chega */
   return Math.atan2(o.x+ux*k-S.px,o.z+uz*k-S.pz);
 }
 function olharMira(){if(MOUSE.g&&!MOUSE.touch&&!NAV.locked){var x=MOUSE.g.x-S.px,z=MOUSE.g.z-S.pz;if(Math.hypot(x,z)>.3)return Math.atan2(x,z);}return anguloMira();}
@@ -8604,7 +8609,7 @@ var focus=new THREE.Vector3(0,1,6);
 function alcanceBasico(r,chefe){/* chefe antigo: projetil pega a 1,1 m dele e o corpo a corpo conta ate o centro */
   var b=DATA.armas&&DATA.armas[WPN]&&DATA.armas[WPN].basico;
   if(((L2CLS[WPN]&&!comArco())||WPN==='book')&&b&&b.proj)return b.range+(chefe?1.1:r);
-  if(usaGrip()&&gripL2()==='Bow')return 15+((S.nat&&S.nat.arc)||0)+(chefe?1.1:r);
+  if(usaGrip()&&gripL2()==='Bow')return (AlcanceL2.arco()+((S.nat&&S.nat.arc)||0))+(chefe?1.1:r);
   if(WPN==='staff')return ((b&&b.alcance)||10)+1.4+r*.6;
   return MRANGE.sweep[0]*(S.nat&&S.nat.alc&&armaTipoL2()==='POLE'?80/66:1)+(chefe?0:r*.6);
 }

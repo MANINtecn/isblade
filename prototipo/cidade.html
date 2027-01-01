@@ -791,6 +791,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/diag_off.js?v=1"></script>
 <script src="js/perf_log.js?v=5"></script>
 <script src="js/mira_toque.js?v=3"></script>
+<script src="js/alcance_l2.js?v=1"></script>
 <script src="js/borda_alvo.js?v=1"></script>
 <script src="js/chat.js?v=6"></script>
 <script src="js/musica.js?v=2"></script>
@@ -812,23 +813,23 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/ceu_l2.js?v=7"></script>
 <script src="js/agua_l2.js?v=2"></script>
 <script src="js/status.js?v=41"></script><script src="js/acoes_l2.js?v=1"></script><script src="js/iso_mouse.js?v=2"></script><script src="js/iso_furo.js?v=3"></script>
-<script src="js/opcoes_l2.js?v=17"></script>
+<script src="js/opcoes_l2.js?v=18"></script>
 <script src="js/l2_teleport.js?v=6"></script>
-<script src="js/mapa_l2.js?v=14"></script>
+<script src="js/mapa_l2.js?v=15"></script>
 <script src="js/siege_ui.js?v=2"></script>
 <script src="js/cla_ui.js?v=1"></script>
-<script src="js/l2_npcs.js?v=23"></script>
-<script src="js/dion_npcs.js?v=13"></script>
+<script src="js/l2_npcs.js?v=24"></script>
+<script src="js/dion_npcs.js?v=14"></script>
 <script src="js/marca_alvo.js?v=1"></script>
 <script src="js/levelup_l2.js?v=3"></script>
-<script src="js/dion_objetos.js?v=6"></script>
+<script src="js/dion_objetos.js?v=7"></script>
 <script src="js/trono_ui.js?v=2"></script>
 <script src="js/prime.js?v=1"></script>
 <script src="js/portoes_dion.js?v=1"></script>
 <script src="js/agua_dion.js?v=1"></script>
 <script src="js/horizonte.js?v=3"></script>
 <script src="js/painel_bots.js?v=8"></script>
-<script src="js/painel_admin.js?v=21"></script>
+<script src="js/painel_admin.js?v=22"></script>
 <script src="js/ui_janelas.js?v=3"></script>
 <link rel="stylesheet" href="css/barra_l2.css?v=4">
 <link rel="stylesheet" href="css/ponteiro_l2.css?v=1">
@@ -1297,7 +1298,7 @@ window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 
 import { Guardiao } from './js/guardiao.js?v=56';
-import { Net } from './js/net.js?v=108';
+import { Net } from './js/net.js?v=109';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -1316,7 +1317,7 @@ function ckSet(k,v){try{localStorage.setItem(ck(k),v);}catch(_){}}
 
 /* <<< CLAUDE [guardiao] */
 
-import { MuHud } from './js/mu_hud.js?v=72';
+import { MuHud } from './js/mu_hud.js?v=73';
 
 
 
@@ -1362,7 +1363,7 @@ try{
 
 
 
-  await Promise.all(DATA.weapons.map(async function(id){DATA.armas[id]=await (await fetch('data/armas/'+id+'.json?v='+Date.now())).json();}));
+  await Promise.all(DATA.weapons.map(async function(id){DATA.armas[id]=await (await fetch('data/armas/'+id+'.json?v='+Date.now())).json();AlcanceL2.classe(DATA.armas[id]);}));
 
 
 
@@ -6068,7 +6069,7 @@ function poderSkill(s){if(!s||!s.niveis||!s.niveis.length)return s?s.dmg:0;var L
 function flechaDoArco(){var L=window.Loja&&Loja.dados(),C=L&&L.consumiveis;if(!C)return null;var w=INV&&INV.equip&&findItem(INV.equip.weapon),b=w&&baseOf(w.base),g=(b&&b.grau)||'sem';for(var k in C)if(C[k].flecha&&(C[k].grau||'sem')===g&&(CONSUM[k]|0)>0)return k;return null;}
 function arcoBasicoIni(id){var an=S.anim;if(!an)return false;if(!flechaDoArco()){floatText('Sem flechas','#ffb08a',18,'p');try{Chat.sistema('Sem flechas do grau do arco: compre na loja (Lara ou Mammon).');}catch(_){}return false;}
   if(S.nat&&S.nat.fmp&&S.mp!==undefined&&S.mp<S.nat.fmp){floatText('MP insuficiente','#6fa8ff',16,'p');return false;}/* o arco do L2 gasta MP por flecha */
-  var pm=pontoMira({mira_min:2,mira_max:15+((S.nat&&S.nat.arc)||0)});S.face=pm.ang;an.skill={bas:1,name:'Flecha',range:15+((S.nat&&S.nat.arc)||0),proj:{speed:32,width:.7,flecha:true},css:'#f0e2b8',pose:'arco',half:.3};an.clerB=1;return true;}
+  var pm=pontoMira({mira_min:2,mira_max:(AlcanceL2.arco()+((S.nat&&S.nat.arc)||0))});S.face=pm.ang;an.skill={bas:1,name:'Flecha',range:(AlcanceL2.arco()+((S.nat&&S.nat.arc)||0)),proj:{speed:AlcanceL2.flecha(),width:.7,flecha:true},css:'#f0e2b8',pose:'arco',half:.3};an.clerB=1;return true;}
 function elementalBasicoIni(id){/* [elemental] Aura Bolt: cada golpe do combo dispara uma esfera de aura (data/armas/elemental.json -> basico) */
   var w=(DATA.armas[WPN]&&DATA.armas[WPN].basico)||null,an=S.anim;if(!w||!w.proj||!an)return;var nv=w.niveis[id]||{};
   an.skill={bas:1,idL2:w.l2&&w.l2.id,name:w.name||'Aura Bolt',range:w.range,proj:w.proj,css:w.css||'#c9a6ff',pose:w.som||'e_b',half:.3};an.clerB=1;an.dmg=(w.l2&&w.l2.niveis)?Math.round(poderSkill({niveis:w.l2.niveis})*(.92+Math.random()*.16)):Math.round(an.dmg*(nv.mul||1));/* [classes-l2] ataque padrao = magia do L2: poder do nivel (Wind Strike 12-21), nao o golpe do cajado */
@@ -7456,6 +7457,9 @@ function updateProj(dt){
 
 
 
+    /* [alcance-l2] projetil rapido: confere o acerto a cada 0,9 m do trecho deste quadro, para nao atravessar o mob */
+    var xF=p.x,zF=p.z,tF=p.t,nS=p.vis?1:Math.max(1,Math.ceil(step/.9));
+    for(var sS=1;sS<=nS;sS++){var rS=step*(1-sS/nS),tS=tF-rS;p.x=xF-p.dx*rS;p.z=zF-p.dz*rS;p.t=tS;
     if((DG.on||MUNDO_ABERTO)&&!p.vis){
 
 
@@ -7512,6 +7516,7 @@ function updateProj(dt){
 
 
 
+    if(p.t!==tS||p.t>=p.range)break;}
     if(p.t>=p.range){
       if(p.fx&&p.fx.impacto){p.fx.impacto(p);p.fx.dispose();}else if(p.fx){MagoFX.impacto(p.x,1.3,p.z,Math.atan2(p.dx,p.dz),p.sk.proj.escala||.65);burst(p.x,1.3,p.z,14,0x8fe3c8,2.6);p.fx.dispose();}else{
       if(!p.arc)burst(p.x,1.3,p.z,8,0x8bc1ff,2);
@@ -10470,7 +10475,7 @@ function getMobileSoftLockAngle(){/* [toque] mira assistida (js/mira_toque.js): 
   if(typeof dummyGroup!=='undefined'&&dummyGroup)c.push({x:dummyGroup.position.x,z:dummyGroup.position.z});
   for(i=0;i<MOBS.length;i++){var m=MOBS[i];if(m&&!m.dead)c.push({x:m.x,z:m.z,m:m});}
   try{if(Net.on&&Net.duelo){Net.alvos().forEach(function(o){if(!o.morto&&o.nome===Net.duelo.nome)c.push({x:o.x,z:o.z});});}}catch(_){}
-  try{MiraToque.alcance=Math.max(14,alcanceBasico(.5));}catch(_){}/* [mobile 25/12] mago e arqueiro batem alem de 14 m: a mira assistida vai ate onde o golpe chega */
+  try{MiraToque.alcance=Math.max(14,Math.min(NAV.iso?20:30,alcanceBasico(.5)));/* [alcance-l2] so quem cabe na tela do celular */}catch(_){}/* [mobile 25/12] mago e arqueiro batem alem de 14 m: a mira assistida vai ate onde o golpe chega */
   return MiraToque.angulo(S,moveVec(),c,S.alvoM);
 }
 
@@ -10485,7 +10490,7 @@ function ombroCam(){return NAV.alto&&NAV.view!=='fp'?clamp(NAV.tpDist*.13,.75,1.
 function anguloMira(){
   if(!ombroCam()||soToque())return cam.yaw+Math.PI;
   var o=camera.position,d=MIRA_V.set(0,.08,.5).unproject(camera).sub(o),h=Math.hypot(d.x,d.z);if(h<1e-6)return cam.yaw+Math.PI;
-  var ux=d.x/h,uz=d.z/h,ate=(S.px-o.x)*ux+(S.pz-o.z)*uz,k=d.y<0?((S.py||0)+1-o.y)/d.y*h-ate:28;k=ate+clamp(k,5,28);
+  var ux=d.x/h,uz=d.z/h,ate=(S.px-o.x)*ux+(S.pz-o.z)*uz,k=d.y<0?((S.py||0)+1-o.y)/d.y*h-ate:99;k=ate+clamp(k,5,Math.max(28,Math.min(50,alcanceBasico(.5))));/* [alcance-l2] o ponto da mira vai ate onde o golpe chega */
   return Math.atan2(o.x+ux*k-S.px,o.z+uz*k-S.pz);
 }
 function olharMira(){if(MOUSE.g&&!MOUSE.touch&&!NAV.locked){var x=MOUSE.g.x-S.px,z=MOUSE.g.z-S.pz;if(Math.hypot(x,z)>.3)return Math.atan2(x,z);}return anguloMira();}
@@ -11971,11 +11976,11 @@ function petsTick(dt){for(var i=PETS.length-1;i>=0;i--){var m=PETS[i];if(m.dead&
 function cubosSnap(q){
   var vistos={};
   q.forEach(function(a){var k=a[0]+'_'+a[1];vistos[k]=1;if(CUBOS[k])return;
-    var g=new THREE.Mesh(new THREE.OctahedronGeometry(.2,0),new THREE.MeshBasicMaterial({color:a[1]===6?0xffd36a:0x8fd6ff,transparent:true,opacity:.92,depthWrite:false,blending:THREE.AdditiveBlending}));
+    var g=new THREE.Mesh(new THREE.OctahedronGeometry(.2,0),new THREE.MeshBasicMaterial({color:a[1]===6?0xffd36a:a[1]===3?0x9dffb4:0x8fd6ff,transparent:true,opacity:.92,depthWrite:false,blending:THREE.AdditiveBlending}));
     g.scale.set(1,1.5,1);scene.add(g);CUBOS[k]={g:g,dono:a[0],cid:a[1],t:Math.random()*6};});
   for(var k in CUBOS)if(!vistos[k]){scene.remove(CUBOS[k].g);CUBOS[k].g.geometry.dispose();CUBOS[k].g.material.dispose();delete CUBOS[k];}
 }
-function cubosTick(dt){for(var k in CUBOS){var c=CUBOS[k];c.t+=dt;var p=posDe(c.dono);if(!p){c.g.visible=false;continue;}c.g.visible=true;var a=c.t*1.4+(c.cid===6?Math.PI:0);c.g.position.set(p.x+Math.sin(a)*.95,p.y+2.35+Math.sin(c.t*2.1)*.14,p.z+Math.cos(a)*.95);c.g.rotation.y+=dt*2.4;}}
+function cubosTick(dt){for(var k in CUBOS){var c=CUBOS[k];c.t+=dt;var p=posDe(c.dono);if(!p){c.g.visible=false;continue;}c.g.visible=true;var a=c.t*1.4+(c.cid===6?Math.PI:c.cid===3?2.1:0);c.g.position.set(p.x+Math.sin(a)*.95,p.y+2.35+Math.sin(c.t*2.1)*.14,p.z+Math.cos(a)*.95);c.g.rotation.y+=dt*2.4;}}
 function cuboFx(e){/* raio do Storm Cubic / laco do Binding Cubic: linha quebrada do cubic ate o alvo */
   var c=CUBOS[e.de+'_'+e.cid],ini=null;if(c)ini=c.g.position.clone();else{var q=posDe(e.de);if(q)ini=new THREE.Vector3(q.x,q.y+2.35,q.z);}if(!ini)return;
   var fim=new THREE.Vector3(e.x,getGroundHeight(e.x,e.z)+1.1,e.z),pts=[ini];for(var i=1;i<6;i++){var v=ini.clone().lerp(fim,i/6);v.x+=(Math.random()-.5)*.5;v.y+=(Math.random()-.5)*.5;v.z+=(Math.random()-.5)*.5;pts.push(v);}pts.push(fim);
@@ -16097,7 +16102,7 @@ var focus=new THREE.Vector3(0,1,6);
 function alcanceBasico(r,chefe){/* chefe antigo: projetil pega a 1,1 m dele e o corpo a corpo conta ate o centro */
   var b=DATA.armas&&DATA.armas[WPN]&&DATA.armas[WPN].basico;
   if(((L2CLS[WPN]&&!comArco())||WPN==='book')&&b&&b.proj)return b.range+(chefe?1.1:r);
-  if(usaGrip()&&gripL2()==='Bow')return 15+((S.nat&&S.nat.arc)||0)+(chefe?1.1:r);
+  if(usaGrip()&&gripL2()==='Bow')return (AlcanceL2.arco()+((S.nat&&S.nat.arc)||0))+(chefe?1.1:r);
   if(WPN==='staff')return ((b&&b.alcance)||10)+1.4+r*.6;
   return MRANGE.sweep[0]*(S.nat&&S.nat.alc&&armaTipoL2()==='POLE'?80/66:1)+(chefe?0:r*.6);
 }

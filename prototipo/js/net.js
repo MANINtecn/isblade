@@ -407,6 +407,7 @@ export const Net = (function(){
   /* ---------- mensagens do servidor ---------- */
   function msg(m){
     var e; if(m.t !== 's'){ N.hist.push(m.t + ' ' + JSON.stringify(m).slice(0, 90)); if(N.hist.length > 60) N.hist.shift(); }
+    if(m.alc && window.AlcanceL2) AlcanceL2.cfg(m.alc);      /* [alcance-l2] regulagem do painel: vem na entrada e quando muda */
     if(m.t === 'w'){
       N.adm = !!m.adm;      /* [trava-admin] o servidor diz se esta conta e' super admin (F10/F8/B so abrem para ela; o servidor tambem recusa os comandos) */
       N.on = true; N.tentando = false; if(perdido){ perdido = false; tentativas = 0; avisoNet(false); } N.id = m.id; if(m.sid) N.sid = m.sid; if(m.prog && ctx.prog) ctx.prog(m.prog, true); N.grupo = m.grp || null; N.eu = m.eu; N.canal = m.canal; N.mapa = m.mapa; N.duelo = null; jaAvisou = false;
@@ -498,6 +499,7 @@ export const Net = (function(){
     else if(m.t === 'prime'){ if(window.PrimeUI) PrimeUI.msg(m); }      /* [prime] */
     else if(m.t === 'primebau'){ if(window.PrimeUI) PrimeUI.bau(m, ctx); }
     else if(m.t === 'siege'){ if(window.SiegeUI) SiegeUI.msg(m); }
+    else if(m.t === 'novato'){ if(N._novato) N._novato(m.m || ''); }      /* [01/01/2027] Newbie Guide: recusa (nivel) */
     else if(m.t === 'trono' || m.t === 'selo'){ if(window.TronoUI) TronoUI.msg(m, N); }      /* [siege etapa 4] */
     else if(m.t === 'canalsiege'){ if(N.mapa === 'cidade' && N.canal !== 1) N.entrar('cidade', 1); }
     else if(m.t === 'obras'){ if(ctx.obras) ctx.obras(m.l || []); }      /* [siege etapa 2] portoes e torres de pe */
@@ -954,6 +956,7 @@ export const Net = (function(){
   N.loja = function(k, o){ if(!N.on) return false; send(Object.assign({ t: 'loja', k: k }, o || {})); return true; };
   N.claPede = function(k, o){ if(!N.on) return false; send(Object.assign({ t: 'cla', k: k }, o || {})); return true; };      /* [cla-npc] janela do Mestre de Clas */
   N.siege = function(k, o){ if(!N.on) return false; send(Object.assign({ t: 'siege', k: k }, o || {})); return true; };      /* [siege] Arauto de Dion */
+  N.novato = function(f){ N._novato = f; if(N.on) send({ t: 'novato' }); };      /* [01/01/2027] Newbie Guide: pede a magia de apoio */
   N.arm = function(k, o){ if(!N.on) return false; send(Object.assign({ t: 'arm', k: k }, o || {})); return true; };
   N.usar = function(id, alvo){ if(!N.on) return false; send({ t: 'usar', id: id, m: alvo || undefined }); return true; };
   N.chat = function(txt, c){ if(N.on) send({ t: 'chat', m: String(txt).slice(0, 120), c: c || '' }); return N.on; };      /* chat: '' geral, 'g' grupo */

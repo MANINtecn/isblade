@@ -22,7 +22,8 @@ window.MapaL2 = (function(){
     if(carregando){ if(cb) (carrega._f = carrega._f || []).push(cb); return; }
     carregando = true; if(cb) (carrega._f = carrega._f || []).push(cb);
     fetch('data/mapa_dion.json' + V).then(function(r){ return r.json(); }).then(function(d){
-      D = d; var falta = 0, lista = { base: D.regiao.img, zon: D.regiao.zonas, vila: D.vila.img, ico: A + 'icones.png', arrow: A + 'radar_arrow.png', n: A + 'radar_n.png', pin: A + 'mapicon_mark.png' };
+      D = d; if(window.DionNpcs && DionNpcs.noMapa) DionNpcs.noMapa(D);      /* NPC que o GM mudou de lugar */
+      var falta = 0, lista = { base: D.regiao.img, zon: D.regiao.zonas, vila: D.vila.img, ico: A + 'icones.png', arrow: A + 'radar_arrow.png', n: A + 'radar_n.png', pin: A + 'mapicon_mark.png' };
       Object.keys(lista).forEach(function(k){ falta++; var i = new Image(); i.onload = i.onerror = function(){ if(--falta === 0){ pronto = true; try { mascaraVila(); } catch(_){} (carrega._f || []).forEach(function(f){ try { f(); } catch(_){} }); carrega._f = []; } }; i.src = lista[k] + V; IMG[k] = i; });
     }).catch(function(e){ carregando = false; try { console.warn('mapa_l2: dados nao carregaram', e); } catch(_){} });
   }

@@ -13,7 +13,7 @@ function bot(nome, extra){
 const pos = (b, x, z, f, g, a) => b.send({ t: 'st', x, z, f, a: a || 'idle', g: g ? 1 : 0, w: 'shield', ts: 1 });
 const hits = b => b.ev.filter(e => e.t === 'hit');
 (async () => {
-  await esp(700);
+  for(let k = 0; k < 60; k++){ await esp(300); if(await fetch('http://localhost:8011/status').then(r => r.ok, () => false)) break; }
   /* ---------- CIDADE: zona segura + duelo ---------- */
   const A = await bot('Ana'), B = await bot('Beto'), C = await bot('Caio');
   ok(A.w.canal === 1 && B.w.canal === 1 && C.w.canal === 2 && A.w.mapa === 'cidade', `canais da cidade: Ana/Beto no ${A.w.canal}, Caio (canal cheio) no ${C.w.canal}`);

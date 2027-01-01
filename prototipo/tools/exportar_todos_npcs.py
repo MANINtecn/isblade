@@ -92,6 +92,8 @@ NPCS = [
     {'id': 'e_common_people_MDwarf', 'mesh': 'e_common_people_MDwarf_m00', 'anim': 'e_common_people_MDwarf_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_e_common_people_MDwarf.glb'},
     {'id': 'e_common_people_MOrc', 'mesh': 'e_common_people_MOrc_m00', 'anim': 'e_common_people_MOrc_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_e_common_people_MOrc.glb'},
     {'id': 'a_common_peopleA_MHuman', 'mesh': 'a_common_peopleA_MHuman_m00', 'anim': 'a_common_peopleA_MHuman_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_a_common_peopleA_MHuman.glb'},
+    # [01/01/2027] Newbie Guide (30598, Talking Island)
+    {'id': 'a_sanctuary_teacher_MHuman', 'mesh': 'a_sanctuary_teacher_MHuman_m00', 'anim': 'a_sanctuary_teacher_MHuman_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_a_sanctuary_teacher_MHuman.glb', 'tex': ['b00', 'b01', 'f', 'h']},
     {'id': 'a_casino_MHuman', 'mesh': 'a_casino_MHuman_m00', 'anim': 'a_casino_MHuman_anim', 'altura': 1.80, 'giro': 0.0, 'out': 'npc_a_casino_MHuman.glb'},
 ]
 if sys.argv[1:]: NPCS = [n for n in NPCS if n['id'] in sys.argv[1:]]      # so os pedidos (ex.: python exportar_todos_npcs.py casey sonia lara)
@@ -108,6 +110,12 @@ for npc in NPCS:
     # 2. Exportar Anim (.psa)
     cmd_anim = [UMODEL, f'-path={CLIENTE}', '-export', '-psk', f"-obj={npc['anim']}", 'LineageNpcs.ukx', f'-out={d}']
     subprocess.run(cmd_anim, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    # 2b. malha sem nome de material (material_0, material_1...): a textura de cada slot vem do npcgrp, na ordem
+    for k, sf in enumerate(npc.get('tex', [])):
+        t = npc['mesh'] + '_t00_' + sf
+        subprocess.run([UMODEL, f'-path={CLIENTE}', '-export', '-png', f'-obj={t}', 'LineageNPCsTex.utx', f'-out={d}'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        for a in glob.glob(os.path.join(d, '**', t + '.png'), recursive=True): os.replace(a, os.path.join(os.path.dirname(a), f'material_{k}.png'))
 
     # 3. Localizar arquivos exportados
     psk_list = glob.glob(os.path.join(d, '**', f"{npc['mesh']}.psk"), recursive=True)

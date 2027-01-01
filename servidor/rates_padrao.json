@@ -16,5 +16,8 @@
   "RateQuestRewardSP": 1,
   "RateQuestRewardAdena": 1,
   "RateKarmaExpLost": 1,
+  "_alcanceNota": "01/01/2027 (dono): alcance em % do L2 original (100 = arco 500 e Wind Strike 600 do aCis).",
+  "AlcanceArco": 100,
+  "AlcanceMagia": 100,
   "MaxLevel": 80
 }

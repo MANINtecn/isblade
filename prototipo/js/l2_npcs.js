@@ -1292,9 +1292,21 @@
       else if(n.papel === 'treinador') ops.push({ label: 'Aprender skills', action: function(renderSub){      /* no IS BLADE a skill vem pelo nivel (nao se compra com SP) */
         renderSub('<div class="l2-html-header"><span class="l2-html-name">' + esc(nome) + '</span><span class="l2-html-sub">&lt;Skills&gt;</span></div><div class="l2-html-text">Aqui as skills chegam sozinhas quando você sobe de nível. Treine, suba e volte para me contar das suas vitórias.</div>');
       } });
+      else if(n.papel === 'novato'){      /* [01/01/2027] Newbie Guide (30598): magia de apoio do nivel 8 ao 24 (servidor/novato.js) */
+        var cab = function(s){ return '<div class="l2-html-header"><span class="l2-html-name">' + esc(nome) + '</span><span class="l2-html-sub">&lt;' + s + '&gt;</span></div><div class="l2-html-text">'; }, ouro = function(s){ return '<font color="#e5b338">' + s + '</font>'; };
+        ops.push({ label: 'Receber magia de apoio', action: function(renderSub){
+          if(!window.Net || !Net.novato) return; Net.novato(function(t){ if(!t){ closeDialog(); return; } renderSub(cab('Magia de apoio') + t + '</div>'); });
+        } });
+        ops.push({ label: 'Sobre os personagens novatos', action: function(renderSub){
+          renderSub(cab('Novatos') + 'Um ' + ouro('personagem novato') + ' é quem acabou de chegar a este mundo.<br><br>A ameaça dos monstros pode ser grande demais para um novato, e eu ajudo como posso. ' + ouro('Venha me ver para receber a magia de apoio do seu nível') + ', do nível 8 ao 24. É de graça e dura 1 hora.</div>');
+        } });
+        ops.push({ label: 'Ver a lista de magias de apoio', action: function(renderSub){
+          renderSub(cab('Magias de apoio') + ouro('Guerreiros:') + '<br>Nível 8 - Wind Walk<br>Nível 11 - Shield<br>Nível 12 - Bless the Body<br>Nível 13 - Vampiric Rage<br>Nível 14 - Regeneration<br>Nível 15 - Haste<br>Nível 16 - Life Cubic<br><br>' + ouro('Místicos:') + '<br>Nível 8 - Wind Walk<br>Nível 11 - Shield<br>Nível 12 - Bless the Soul<br>Nível 13 - Acumen<br>Nível 14 - Concentration<br>Nível 15 - Empower<br>Nível 16 - Life Cubic</div>');
+        } });
+      }
       ops.push({ label: 'Sair', action: function(){ closeDialog(); } });
       var data = { id: 'dion_' + n.id, name: nome, subTitle: n.titulo, greeting: n.fala, options: ops };
-      var cores = { gk: '#00d5ff', ferreiro: '#ff9d42', armazem: '#38bdf8', loja: '#4ade80', guarda: '#e8c07a', mestre: '#f5c451', treinador: '#c9a7ff', siege: '#ff5a5a', cla: '#ff6ad5' };      /* guarda (fase 2): so a fala nativa */
+      var cores = { gk: '#00d5ff', ferreiro: '#ff9d42', armazem: '#38bdf8', loja: '#4ade80', guarda: '#e8c07a', mestre: '#f5c451', treinador: '#c9a7ff', siege: '#ff5a5a', cla: '#ff6ad5', novato: '#ffe2a0' };      /* guarda (fase 2): so a fala nativa */
       loadNpc(SCENE_REF, LOADER_REF, { data: data, modelPath: 'assets/personagens/' + n.modelo + '.glb', x: n.x, y: n.y, z: n.z, rotY: n.rot, targetH: n.alt, nameY: n.alt + 0.38,
         nameScaleX: 2.4, nameScaleY: 0.56, subColor: cores[n.papel] || '#c8c0b0', nameColor: '#f5c451', fallbackColor: 0x6b5a40,
         aoCarregar: n.armas ? function(model){ (n.armas || []).forEach(function(a){ prendeArmaNpc(model, a); }); } : null });

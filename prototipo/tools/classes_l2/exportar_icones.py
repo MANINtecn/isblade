@@ -12,7 +12,7 @@ def us(o):
     L = struct.unpack_from('<I', g, o)[0]; return g[o + 4:o + 4 + L].decode('utf-16le', 'replace').rstrip('\x00'), o + 4 + L
 for _ in range(n):
     sid = struct.unpack_from('<I', g, o)[0]; o += 32; _, o = us(o); _, o = us(o); ic, o = us(o); o += 24; ICO[sid] = ic
-falta = set()
+falta = {i for i in (4322, 4323, 4324, 4325, 4326, 4327, 4328, 4329, 4330, 4331) if not os.path.exists(os.path.join(SAIDA, 'skill%d.png' % i))}      # Newbie Guide
 for f in glob.glob(os.path.join(PROTO, 'data', 'armas', '*.json')):
     J = json.load(open(f, encoding='utf8'))
     for s in J.get('skills', []) + J.get('passivas', []):      # [05/12/2026] passivas tambem (janela Skills & Magic)

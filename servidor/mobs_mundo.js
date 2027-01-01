@@ -31,6 +31,8 @@ const ALT = 2.0, PASSO = 1.04, FOCO_S = 6, BONUS_PT = [1, 1, 1.3, 1.39, 1.5, 1.5
 let SP = null, DG = null; const GRADES = {};
 const ARQ_DION = path.join(process.env.DATA_DIR || path.join(__dirname, 'dados'), 'dion_spots.json');
 function spotsDion(){ try { const a = JSON.parse(fs.readFileSync(ARQ_DION, 'utf8')); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
+/* [01/01/2027] dono: "sapos em cima do Warrior Guild". Mob comum do F10 gravado DENTRO da vila (a menos de 35 m de um NPC da cidade) nao nasce: Dion e zona de paz. Chefe continua valendo; o arquivo nao e apagado. */
+let VILA = null; function naVila(q){ if(q.chefe) return false; if(!VILA) try { VILA = J('data/npcs_dion.json').npcs; } catch(e){ VILA = []; } return VILA.some(n => Math.hypot(n.x - q.x, n.z - q.z) < 35); }
 function salvaSpotsDion(lista){ try { fs.mkdirSync(path.dirname(ARQ_DION), { recursive: true }); fs.writeFileSync(ARQ_DION, JSON.stringify(lista, null, 1)); return { ok: 1, arq: ARQ_DION, n: lista.length }; } catch(e){ console.error('mobs_mundo: nao salvou dion_spots', e.message); return { erro: e.message, arq: ARQ_DION }; } }
 /* [gm 03/12] /delmob: mob de spot fixo do jogo (dion_l2 / dion_inicio) apagado pelo GM fica em <DATA_DIR>/dion_spots_removidos.json ({tipo, x, z} local de Dion);
    cada registro tira 1 mob do spot igual (spot com n=1 some). Fica fora do git: o pull da VPS nao desfaz. */
@@ -52,7 +54,7 @@ function semRemovidos(lista, vale){
   for(const r of removidos()){ if(vale && !vale(r)) continue; const s = out.find(q => (q.n | 0 || 1) > 0 && mesmoSpot(q, r)); if(s) s.n = (s.n | 0 || 1) - 1; }
   return out.filter(s => s.n === undefined || s.n > 0);
 }
-function carrega(){ try { HAB = J('data/skills_mobs.json'); } catch(e){ console.warn('sem skills_mobs.json:', e.message); } try { SP = J('data/spots.json'); DG = J('data/dungeon.json'); SP.dion = { dif: 'dion', respawn: 30, ativa: 80, solta: 110, spots: adensa(((SP.dion_l2 && SP.dion_l2.spots) || []).concat((SP.dion_inicio && SP.dion_inicio.spots) || [])).concat(spotsDion().map(q => Object.assign({}, q, { adm: 1 }))) };      /* [dion-l2 28/11/2026] spawns REAIS do L2 (data/spots.json dion_l2) + canto dos iniciantes (dion_inicio) + os do GM (F10); respawn ~ L2 (24-30 s) */ } catch(e){ console.error('mobs_mundo: dados', e.message); } }
+function carrega(){ try { HAB = J('data/skills_mobs.json'); } catch(e){ console.warn('sem skills_mobs.json:', e.message); } try { SP = J('data/spots.json'); DG = J('data/dungeon.json'); SP.dion = { dif: 'dion', respawn: 30, ativa: 80, solta: 110, spots: adensa(((SP.dion_l2 && SP.dion_l2.spots) || []).concat((SP.dion_inicio && SP.dion_inicio.spots) || [])).concat(spotsDion().filter(q => !naVila(q)).map(q => Object.assign({}, q, { adm: 1 }))) };      /* [dion-l2 28/11/2026] spawns REAIS do L2 (data/spots.json dion_l2) + canto dos iniciantes (dion_inicio) + os do GM (F10); respawn ~ L2 (24-30 s) */ } catch(e){ console.error('mobs_mundo: dados', e.message); } }
 carrega();
 
 /* [campo] 09/11/2026: Campo de Talking Island (mundo aberto): relevo e spots vem do mapa-mundi (prototipo/assets/mundo/mundo_grade.*, tools/blender_mundo/exporta_mundo.py).
@@ -106,6 +108,9 @@ function posMapas(){
 function xfDe(mapa){ const P = posMapas()[mapa] || (mapa === 'dion' ? { pos: [1500, 0, 0], rotY: 0 } : null); if(!P) return null; return { x: P.pos[0], y: P.pos[1], z: P.pos[2], c: Math.cos(P.rotY), s: Math.sin(P.rotY) }; }
 const praMundo = (X, x, z) => [x * X.c + z * X.s + X.x, -x * X.s + z * X.c + X.z];
 const praLocal = (X, x, z) => { const dx = x - X.x, dz = z - X.z; return [dx * X.c - dz * X.s, dx * X.s + dz * X.c]; };
+/* [alcance-l2 01/01/2027] ate onde um golpe pode acertar o mob (arco e magia no alcance do L2, com folga de rede). No aCis o mob so desiste do alvo a mais de 2000 unidades (100 m) */
+let ALC_MAX = 26; const DESISTE = 100;
+const alcance = v => v ? (ALC_MAX = Math.max(26, v)) : ALC_MAX;
 class Mundo {
   constructor(mapa, xf){
     this.mapa = mapa; const C = mapa === 'campo' ? campo() : null;
@@ -280,7 +285,7 @@ class Mundo {
     const vk = this.velK(m, t);                                                                   /* [05/12/2026] Shackle prende (0); Hamstring deixa lento (runSpd do debuff) */
     if(m.volta){
       const vx = m.hx - m.x, vz = m.hz - m.z, vd = Math.hypot(vx, vz); m.vt += dt; if(!m.prime) m.hp = Math.min(m.max, m.hp + m.max * dt * .25);      /* [prime] chefe da Prime volta para o lugar sem se curar: senao bastava puxar para zerar a disputa */
-      if(vd < .8 || m.vt > 12){ m.x = m.hx; m.z = m.hz; m.y = m.hy; m.volta = false; m.vt = 0; if(!m.prime) m.hp = m.max; m.dano.clear(); m.alvo = 0; return; }
+      if(vd < .8 || m.vt > 25){ m.x = m.hx; m.z = m.hz; m.y = m.hy; m.volta = false; m.vt = 0; if(!m.prime) m.hp = m.max; m.dano.clear(); m.alvo = 0; return; }
       m.f = Math.atan2(vx, vz); if(!this.anda(m, vx, vz, Math.min(vd, T.speed * 1.4 * dt))){ m.x = m.hx; m.z = m.hz; m.y = m.hy; }
       return;
     }
@@ -293,7 +298,7 @@ class Mundo {
     const R = T.golpes ? null : this.rivalDe(m, t); if(!R && !m.dano.size && !m.alvo && m.rival){ m.rival = null; m.engaj = false; m.volta = true; m.vt = 0; m.st = 0; return; }      /* a briga entre mobs acabou: volta para casa */
     P = R || this.alvoDe(m, t, m.poupa ? vivos.filter(q => !m.poupa(q)) : vivos);      /* [siege] guarda nao mira o cla dono do castelo */
     if(m.prime && !R && !(m.foco && t < m.foco.ate) && (!P || t >= (m.trocaT || 0) || Math.hypot(P.x - m.x, P.z - m.z) > 30)){ m.trocaT = t + 6 + Math.random() * 4; const L = vivos.filter(q => Math.hypot(q.x - m.hx, q.z - m.hz) <= 32 && Math.hypot(q.x - m.x, q.z - m.z) <= 30 && Math.abs((q.y === undefined ? m.y : q.y) - m.y) < 6); if(L.length) P = L[Math.random() * L.length | 0]; }      /* [prime] como na QueenAnt.java: a rainha troca de alvo entre quem esta na luta; quem corre para longe nao leva a luta embora */
-    if(!P || Math.hypot(m.x - m.hx, m.z - m.hz) > this.A.volta || Math.hypot(P.x - m.x, P.z - m.z) > 35){      /* longe de casa ou alvo fugiu: desiste */ m.engaj = false; m.volta = true; m.vt = 0; m.st = 0; return; }
+    if(!P || Math.hypot(m.x - m.hx, m.z - m.hz) > this.A.volta || Math.hypot(P.x - m.x, P.z - m.z) > DESISTE){      /* longe de casa ou alvo fugiu: desiste */ m.engaj = false; m.volta = true; m.vt = 0; m.st = 0; return; }
     if(!R) m.alvo = P.id;
     const dx = P.x - m.x, dz = P.z - m.z, d = Math.hypot(dx, dz), alc = (T.range || 2) + .4;
     if(R){ if(m.hb) this.habLimpa(m); } else if(this.habIa(m, P, vivos, t, dx, dz, d)) return;
@@ -373,7 +378,7 @@ class Mundo {
   acorda(Jg, id){ const m = this.mobs.get(id); if(m && !m.morto && (!m.engaj || m.volta)){ m.volta = false; m.alvo = Jg.id; this.engaja(m); } }      /* [veneno 24/12] maldicao sem dano na hora tambem chama o mob */
   hit(Jg, id, d, t, nat){
     const m = this.mobs.get(id); if(!m || m.morto) return null;
-    if(Math.hypot(Jg.x - m.x, Jg.z - m.z) > 26) return null;                                          /* longe demais para ter acertado */
+    if(Math.hypot(Jg.x - m.x, Jg.z - m.z) > ALC_MAX) return null;                                          /* longe demais para ter acertado */
     d = Math.max(0, Math.min(nat ? 90000 : 2500, d | 0)); if(!d) return null;
     if(m.T.armor) d = Math.max(1, Math.round(d * .85));
     if(m.aoFerir) m.aoFerir(Jg.id, Math.min(d, m.hp));      /* [prime] dano por cla */
@@ -403,14 +408,14 @@ class Mundo {
     if(!b) return null; b.foco = { id: Jg.id, ate: t + FOCO_S }; b.alvo = Jg.id; if(!b.engaj) this.engaja(b, false); return { d: bs }; }
   dorme(Jg, id, s, t){
     const m = this.mobs.get(id); if(!m || m.morto) return null;
-    if(Math.hypot(Jg.x - m.x, Jg.z - m.z) > 26) return null;
+    if(Math.hypot(Jg.x - m.x, Jg.z - m.z) > ALC_MAX) return null;
     if(/^chefe|^mini_boss/.test(m.tipo) || m.T.isMiniBoss || m.T.golpes) return { ok: false, motivo: 'imune' };
     m.st = 0; m.pausaAte = Math.max(m.pausaAte || 0, t + s); return { ok: true };
   }
   /* [05/12/2026] prender (Shackle, Mass Shackling) e medo (Horror, Banish Undead/Seraph) do L2: 2 s certos (regra DN); chefe imune; `so` = so pega essa raca do aCis */
   controla(Jg, id, k, s, t, so){
     const m = this.mobs.get(id); if(!m || m.morto) return null;
-    if(Math.hypot(Jg.x - m.x, Jg.z - m.z) > 26) return null;
+    if(Math.hypot(Jg.x - m.x, Jg.z - m.z) > ALC_MAX) return null;
     if(/^chefe|^mini_boss/.test(m.tipo) || m.T.isMiniBoss || m.T.golpes) return { ok: false, motivo: 'imune' };
     if(so && racaMob(m) !== so) return { ok: false, motivo: 'imune' };
     if(k === 'prende') m.presoAte = Math.max(m.presoAte || 0, t + s); else { m.medoAte = t + s; m.medoX = Jg.x; m.medoZ = Jg.z; m.st = 0; }
@@ -537,4 +542,4 @@ class Mundos {
   snap(P, aoi){ let o = []; for(const W of this.subs) o = o.concat(W.snap(P, aoi)); return o; }
 }
 const mundoAberto = () => new Mundos([['campo', null]].concat(Object.keys(CFG).map(k => [k, xfDe(k)]).filter(q => q[1])));
-module.exports = { tipoDe: tipoMob, habDe: k => HAB.skills[k], grade, Mundo, Mundos, mundoAberto, MundoDg, criaDg, dgTorreOk, xfDe, praMundo, praLocal, CFG, BONUS_PT, recarrega: carrega, dif: mapa => mapa === 'campo' ? 'campo' : ((SP && SP[CFG[mapa].spots] && SP[CFG[mapa].spots].dif) || mapa) };
+module.exports = { alcance, tipoDe: tipoMob, habDe: k => HAB.skills[k], grade, Mundo, Mundos, mundoAberto, MundoDg, criaDg, dgTorreOk, xfDe, praMundo, praLocal, CFG, BONUS_PT, recarrega: carrega, dif: mapa => mapa === 'campo' ? 'campo' : ((SP && SP[CFG[mapa].spots] && SP[CFG[mapa].spots].dif) || mapa) };

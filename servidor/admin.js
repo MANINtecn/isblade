@@ -22,7 +22,7 @@ const fs = require('fs'), path = require('path');
 let CTX = null;
 /* [gm] objetos de Dion colocados pelo GM (NPCs e feixe de luz): dados/dion_objetos.json, em coordenadas do MUNDO da cidade */
 const ARQ_OBJ = path.join(process.env.DATA_DIR || path.join(__dirname, 'dados'), 'dion_objetos.json');
-const TIPOS_OBJ = ['npc_clarissa', 'npc_altran', 'npc_mammon', 'npc_wilford', 'npc_galladucci', 'feixe', 'npc_siege', 'npc_cla'];
+const TIPOS_OBJ = ['npc_clarissa', 'npc_altran', 'npc_mammon', 'npc_wilford', 'npc_galladucci', 'feixe', 'npc_siege', 'npc_cla', 'npc_novato', 'npc_gk'];
 function lerObj(){ try { const a = JSON.parse(fs.readFileSync(ARQ_OBJ, 'utf8')); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
 function salvaObj(a){ try { fs.mkdirSync(path.dirname(ARQ_OBJ), { recursive: true }); fs.writeFileSync(ARQ_OBJ, JSON.stringify(a, null, 1)); return null; } catch(e){ return e.message; } }
 /* [siege 08/12] Arauto de Dion (NPC da siege): enquanto o GM nao posicionar o dele, fica no padrao, na praca ao lado da Gatekeeper. So existe um */
@@ -30,7 +30,13 @@ const ARAUTO_PADRAO = { uid: 'siege_padrao', tipo: 'npc_siege', x: 1483.5, y: -3
 const arautoDion = () => lerObj().find(o => o.tipo === 'npc_siege') || ARAUTO_PADRAO;
 /* [cla-npc 08/12] Mestre de Clas: onde se cria e se evolui o cla; mesma regra do Arauto (padrao na praca, um so, o GM reposiciona pelo F10) */
 const CLA_PADRAO = { uid: 'cla_padrao', tipo: 'npc_cla', x: 1488.5, y: -30.4, z: -156.5, rot: 0 };
-const NPC_UNICO = { npc_siege: ARAUTO_PADRAO, npc_cla: CLA_PADRAO };
+/* [01/01/2027] Newbie Guide (30598): no L2 fica nas vilas iniciais; aqui todos comecam em Dion. Padrao ao lado da arvore da praca (escolha do dono); o GM reposiciona pelo F10 */
+const NOVATO_PADRAO = { uid: 'novato_padrao', tipo: 'npc_novato', x: 1583.2, y: -46, z: -70.6, rot: -.42 };
+const novatoDion = () => lerObj().find(o => o.tipo === 'npc_novato') || NOVATO_PADRAO;
+/* [01/01/2027] Trisha, a Gatekeeper (30059): o padrao e o lugar nativo; o dono pediu para mudar a GK e os NPCs que ficam pelo mapa (evento etc.) pelo F10.
+   NPC NOVO QUE O GM POSICIONA: padrao aqui + TIPOS_OBJ, a ficha em js/dion_objetos.js e a linha na lista do js/painel_admin.js */
+const GK_PADRAO = { uid: 'gk_padrao', tipo: 'npc_gk', x: 1478.48, y: -30.4, z: -159.8, rot: .037 };
+const NPC_UNICO = { npc_siege: ARAUTO_PADRAO, npc_cla: CLA_PADRAO, npc_novato: NOVATO_PADRAO, npc_gk: GK_PADRAO };
 const claDion = () => lerObj().find(o => o.tipo === 'npc_cla') || CLA_PADRAO;
 const objetosDion = () => { const l = lerObj(); return l.concat(Object.keys(NPC_UNICO).filter(t => !l.some(o => o.tipo === t)).map(t => NPC_UNICO[t])); };
 /* [portoes-dion] 23/11/2026: estado dos portoes/portas do castelo (ids 1-9) e da fortaleza (17-28) de Dion = L2ServerObjectID do mapa. Arquivo dados/dion_portoes.json {id: 'fechado'|'aberto'|'destruido'} (so os que nao estao fechados). */
@@ -924,6 +930,7 @@ module.exports = {
   objetosDion,
   arautoDion,
   claDion,
+  novatoDion,
   portoesDion,
   defPortoes,
   defPortao,

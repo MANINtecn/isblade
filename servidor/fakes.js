@@ -101,10 +101,11 @@ function papelSk(sk){
   if(al === 'TARGET_UNDEAD' || sk.so) return '';
   return (sk.proj || sk.area || sk.linha || sk.dmg > 0) ? 'dano' : '';
 }
+const Alc = require('../prototipo/js/alcance_l2.js');
 const L2_KIT = {};      /* id -> [{ papel, range, minLvl }] na ordem do json (o indice e' o mesmo que o servidor usa em atk.i) */
 try {
   const fsK = require('fs'), pathK = require('path'), dirK = pathK.join(__dirname, '..', 'prototipo', 'data', 'armas');
-  for(const id in L2_BOTS){ const j = JSON.parse(fsK.readFileSync(pathK.join(dirK, id + '.json'), 'utf8')); L2_KIT[id] = (j.skills || []).map(sk => ({ papel: papelSk(sk), range: +sk.range || 3, minLvl: (sk.l2 && sk.l2.minLvl) || 99 })); }
+  for(const id in L2_BOTS){ const j = JSON.parse(fsK.readFileSync(pathK.join(dirK, id + '.json'), 'utf8')); L2_KIT[id] = (j.skills || []).map(sk => { const o = { papel: papelSk(sk), range: +sk.range || 3, minLvl: (sk.l2 && sk.l2.minLvl) || 99 }; Alc.registra(o, sk); return o; }); }
 } catch(e) { console.warn('[bots-l2] sem kits:', e.message); }
 /* kit do bot no nivel lv: indices por papel (so skills que o nivel ja libera) */
 function kitL2(id, lv){

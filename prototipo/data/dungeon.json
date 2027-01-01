@@ -2536,7 +2536,7 @@
     "_nota": "Agressao estilo L2 (arena.html -> mobAgro). A maioria e PASSIVA (so ataca se apanhar); agressivos (fracao por dificuldade em difficulties[].agressivos, ou mobs[].agressivo=true) atacam quem chega a menos de visao m. Quando um mob apanha, so os vizinhos parados a ate ajuda m entram junto (sem corrente). Puxado mais longe que volta m do lugar onde nasceu: desiste, volta e recupera a vida.",
     "visao": 7,
     "ajuda": 4.5,
-    "volta": 26
+    "volta": 60
   },
   "difficulties": {
     "normal": {

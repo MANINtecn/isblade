@@ -41,13 +41,13 @@ function invoca(c, J, S, t, i){
   return '';
 }
 function cubo(c, J, S, t, d){
-  const lv = lvDe(J), poder = nivelTab(S.poder, lv) || 0, alvos = [J];
+  const lv = lvDe(J), poder = S.cid === 3 && !S.cura ? CURA_CUBIC[Math.max(0, (S.poder || []).filter(n => lv >= n[0]).length - 1)] || CURA_CUBIC[0] : S.cura || nivelTab(S.poder, lv) || 0, alvos = [J];
   if(S.grupo && J.party) for(const Q of c.jog.values()) if(Q !== J && Q.party === J.party && !Q.morto && Math.hypot(Q.x - J.x, Q.z - J.z) <= (S.raio || 30)) alvos.push(Q);      /* Mass Summon Storm Cubic: o grupo todo ganha */
   for(const Q of alvos){
     Q.cubos = (Q.cubos || []).filter(k => k.ate > t && k.cid !== S.cid);
     if(Q.cubos.length >= 2) Q.cubos.shift();                                           /* ate 2 cubics (um de cada tipo) */
     Q.cubos.push({ cid: S.cid, poder, chance: S.chance || 30, delay: S.delay || 10, ate: t + (S.vida || 900), prox: t + 1 + Math.random() * 2 });
-    dep.envia(Q, { t: 'pet', k: 'cubo', cid: S.cid, vida: S.vida || 900, n: S.cid === 6 ? 'Binding Cubic' : 'Storm Cubic' });
+    dep.envia(Q, { t: 'pet', k: 'cubo', cid: S.cid, vida: S.vida || 900, n: S.cid === 6 ? 'Binding Cubic' : S.cid === 3 ? 'Life Cubic' : 'Storm Cubic' });
   }
   dep.difunde(c, { t: 'sup', k: 'invoca', de: J.id, x: r2(J.x), z: r2(J.z) });
   return '';
@@ -114,10 +114,17 @@ function golpeMob(c, J, P, W, mo, st, t){
   if(morto){ dep.abateMundo(c, W, morto); if(W.aoMatar) W.aoMatar(morto); }
   else if(dono && !mo.foco) mo.alvo = P.id;                                              /* o mob passa a bater no pet quando o dono nao esta batendo nele */
 }
+/* [01/01/2027] Life Cubic (Cubic.java, classe Heal): a cada 13 s cura quem do grupo, perto, estiver com a menor % de vida e tiver perdido mais que o poder (Cubic Heal 4051, niveis 1 a 8) */
+const CURA_CUBIC = [201, 241, 281, 314, 339, 361, 382, 390];
+function curaCubo(c, J, k, t){
+  let V = null, pc = 1;
+  for(const Q of c.jog.values()) if((Q === J || (J.party && Q.party === J.party)) && !Q.morto && Q.hp < Q.pmax && Math.hypot(Q.x - J.x, Q.z - J.z) <= 45 && Q.hp / Q.pmax < pc){ pc = Q.hp / Q.pmax; V = Q; }
+  if(V && V.pmax - V.hp > k.poder) dep.curaJog(c, J, V, k.poder, t, 'l2');
+}
 function tickCubos(c, J, W, t){
   if(!J.cubos || !J.cubos.length) return; J.cubos = J.cubos.filter(k => k.ate > t); if(J.morto) return;
   for(const k of J.cubos){
-    if(t < k.prox) continue; k.prox = t + k.delay; if(Math.random() * 100 >= k.chance) continue;
+    if(t < k.prox) continue; k.prox = t + k.delay; if(k.cid === 3){ curaCubo(c, J, k, t); continue; } if(Math.random() * 100 >= k.chance) continue;
     let V = null, mo = null;
     if(J.petAlvoJ && t - (J.petAlvoJT || 0) < 15){ V = c.jog.get(J.petAlvoJ); if(!V || V.morto || Math.hypot(V.x - J.x, V.z - J.z) > 20 || dep.aliadoDe(c, J, V, t)) V = null; }
     if(!V) mo = alvoMob(c, J, J, W, t);
@@ -179,4 +186,6 @@ function snap(c, A, aoi){
 function solta(J){ J.pet = null; J.cubos = null; }
 /* [26/12/2026] Transfer Pain (transDam do aCis): `pct`% do dano do dono vai para o servitor perto (30 uu x .03 = 27 m), que fica com pelo menos 1 de vida */
 function divide(J, dano, pct, t){ const P = J && J.pet; if(!(pct > 0) || !P || P.morto || Math.hypot(P.x - J.x, P.z - J.z) > 27) return dano; const q = Math.min(Math.floor(P.hp - 1), Math.floor(dano * pct / 100)); if(q <= 0) return dano; P.hp -= q; dep.envia(J, { t: 'pet', k: 'dano', id: P.id, d: q }); return Math.max(1, dano - q); }
-module.exports = { divide, carrega, liga, suporte, apanha, marcaMob, marcaJog, tick, comPets, snap, solta, PID, dados: () => D };
+/* cubic dado por NPC (Newbie Guide): mesma regra de sempre, sem skill do jogador */
+const daCubo = (c, J, S, t) => cubo(c, J, S, t, {});
+module.exports = { daCubo, divide, carrega, liga, suporte, apanha, marcaMob, marcaJog, tick, comPets, snap, solta, PID, dados: () => D };

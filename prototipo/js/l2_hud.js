@@ -397,6 +397,12 @@ export const L2Hud = {
       // NUNCA interceptar WASD de movimentação!
       if (kLow === 'w' || kLow === 'a' || kLow === 's' || kLow === 'd') return;
 
+      /* [e-npc 01/01/2027] dono: perto do NPC o E conversa e NAO solta a skill do atalho E. Vale para todo aviso "Pressione [E]" (NPC, morador, portal, bau, porta) e com a conversa aberta (E fecha) */
+      if (kLow === 'e') {
+        var avE = document.getElementById('portal-prompt');
+        if ((avE && getComputedStyle(avE).display !== 'none' && avE.textContent.trim()) || (window.L2Npcs && L2Npcs.isOpen && L2Npcs.isOpen()) || window.PORTAL_MENU) return;
+      }
+
       // 0. Teclas de Sistema Oficiais do Lineage 2:
       // O = Opções / Configurações do Jogo
       // C = Character Status / Atributos

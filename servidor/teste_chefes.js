@@ -20,7 +20,7 @@ for(const s of SP.mundo.spots.filter(q => q.chefe && q.resp < 200)){
   ok(Object.keys(nomes).length === DG.mobs[s.tipo].golpes.length, s.tipo + ': usou todos os ' + DG.mobs[s.tipo].golpes.length + ' golpes');
   ok(danos.length > 0 && danos.every(e => e.z && e.dmg > 0), s.tipo + ': ' + danos.length + ' golpes acertaram o jogador parado (dano ' + [...new Set(danos.map(e => e.dmg))].join('/') + ')');
   ok(teles.every(o => o.L.every(q => q[8] >= .4 && q[8] <= 1.2)), s.tipo + ': toda marca da entre 0,4 e 1,2 s para sair');
-  ok(Math.hypot(m.x - m.hx, m.z - m.hz) <= 26, s.tipo + ': ficou dentro do limite de casa (' + Math.hypot(m.x - m.hx, m.z - m.hz).toFixed(1) + ' m)');
+  ok(Math.hypot(m.x - m.hx, m.z - m.hz) <= 60.5, s.tipo + ': ficou dentro do limite de casa (' + Math.hypot(m.x - m.hx, m.z - m.hz).toFixed(1) + ' m)');
   /* a marca confere com a geometria: ponto bem fora nao esta dentro */
   const sub = W.subs.find(x => x.mobs.has(m.id));
   ok(sub.dentroMarca({ k: 'rect', x: 0, z: 0, ang: 0, a: 10, b: 2 }, 0, 5, 0) && !sub.dentroMarca({ k: 'rect', x: 0, z: 0, ang: 0, a: 10, b: 2 }, 2, 5, 0) && !sub.dentroMarca({ k: 'rect', x: 0, z: 0, ang: 0, a: 10, b: 2 }, 0, -3, 0), 'rect: dentro/fora');

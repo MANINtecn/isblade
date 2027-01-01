@@ -49,7 +49,7 @@ window.DionNpcs = (function(){
      suave girando devagar, cristal lapidado com Optical Lens Flare no topo e poucas luzes subindo. Anima no onBeforeRender (so quando esta na tela).
      Cor por servico: GK azul, loja ouro, ferreiro brasa, armazem esmeralda, mestre lilas. */
   var DUO = { loja: 0xff9a3a };      /* [cor 05/12] dono: 'amarelo e feio, que tal azul com laranjado': loja = coluna azul com circulo, brilho e lens flare laranja */
-  var COR = { gk: 0x5fb8ff, loja: 0x3f9bff, ferreiro: 0xff8a3a, armazem: 0x4fe0a0, mestre: 0xc49bff, siege: 0xff3a4a, cla: 0xff4fd8 }, TX = null;
+  var COR = { gk: 0x5fb8ff, loja: 0x3f9bff, ferreiro: 0xff8a3a, armazem: 0x4fe0a0, mestre: 0xc49bff, siege: 0xff3a4a, cla: 0xff4fd8, novato: 0xffe2a0 }, TX = null;
   function tela(n, f, m){ var c = document.createElement('canvas'); c.width = n; c.height = m || n; f(c.getContext('2d'), n, m || n); var t = new THREE.CanvasTexture(c); return t; }
   function texturas(){
     if(TX) return TX;
@@ -115,11 +115,20 @@ window.DionNpcs = (function(){
     o._yL2 = n.y; D.lista.push(o); if(COR[n.papel]) try { marcador(o, n.papel, n.alt || 2.2); } catch(e){ console.warn('[destaque npc]', e); }
     [1500, 5000].forEach(function(t){ setTimeout(reassenta, t); }); return o;
   };
+  /* [01/01/2027] o GM mudou um NPC NATIVO de lugar pelo F10 (Trisha, a GK): o mesmo NPC vai para o ponto novo, com destaque, conversa e icone do mapa */
+  D.mudou = {};
+  D.move = function(id, x, y, z, rot){
+    D.mudou[id] = { x: x, y: y, z: z, rot: rot || 0 };
+    D.lista.forEach(function(o){ if(!o.data || o.data.id !== 'dion_' + id) return; var q = chaoPerto(x, z, y); o.group.position.set(x, q, z); o.group.rotation.y = rot || 0; o.pos.set(x, q, z); o._yL2 = y; });
+    D.noMapa(window.MapaL2 && MapaL2._dados()); [300, 1500, 5000].forEach(function(t){ setTimeout(reassenta, t); });
+  };
+  D.noMapa = function(m){ ((m && m.npcs) || []).forEach(function(n){ var k = D.mudou[n.id]; if(k){ n.x = k.x - DX; n.z = k.z; } }); };
   D.tira = function(o){ var i = D.lista.indexOf(o); if(i >= 0) D.lista.splice(i, 1); L2Npcs.remover(o); };
   D.mestreDe = function(classe){ var n = dados && dados.npcs.filter(function(q){ return q.papel === 'mestre' && (q.classes || []).indexOf(classe) >= 0; })[0]; return n ? { nome: n.nome, titulo: n.titulo, x: n.x + DX, z: n.z } : null; };      /* [troca-no-npc] qual mestre de Dion cuida dessa classe */
   function nasce(){
     if(!pronto()) return; clearInterval(timer); timer = null;
     dados.npcs.forEach(function(n){
+      var k = D.mudou[n.id]; if(k) n = Object.assign({}, n, { x: k.x - DX, y: k.y, z: k.z, rot: k.rot });
       var x = n.x + DX, c = Object.assign({}, n, { x: x, y: chaoPerto(x, n.z, n.y) });
       var o = L2Npcs.criarNativo(c); if(o){ o._yL2 = n.y; D.lista.push(o); if(COR[n.papel]) try { marcador(o, n.papel, n.alt || 2.2); } catch(e){ console.warn('[destaque npc]', e); } }
     });
