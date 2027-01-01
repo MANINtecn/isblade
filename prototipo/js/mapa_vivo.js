@@ -193,6 +193,7 @@ window.MapaVivo = (function(){
         var gr = new THREE.Group(); gr.add(g.scene); gr.position.set(M.X.x, M.X.y, M.X.z); gr.rotation.y = M.X.r; gr.name = 'MAPA_' + M.id;
         if(window.SombraSol) SombraSol.mapa(gr);      /* [sombra] quem projeta e quem recebe */
         scene.add(gr); gr.updateMatrixWorld(true); gr.traverse(function(o){ o.matrixAutoUpdate = false; });
+        if(window.PlacasDion && M.id === 'dion') try { lg(M, 'placas acesas: ' + PlacasDion.liga(THREE, gr, { baixa: opt.baixa })); } catch(e){ console.warn('[placas]', e); }      /* [placas] antes do preparo de shaders */
         var c = new THREE.Vector3();
         fila.forEach(function(o){ var gm = o.geometry; if(!gm.boundingSphere) gm.computeBoundingSphere(); c.copy(gm.boundingSphere.center); o.localToWorld(c); o.userData.mvx = c.x; o.userData.mvz = c.z; o.userData.mvr = gm.boundingSphere.radius * o.matrixWorld.getMaxScaleOnAxis(); o.userData.mvtri = (gm.index ? gm.index.count : (gm.attributes.position ? gm.attributes.position.count : 0)) / 3; });
         M.grupo = gr; M.fila = fila; M.tri0 = fila.length; M.tSubir = performance.now(); ordena(M, V.px, V.pz);
