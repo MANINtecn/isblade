@@ -39,12 +39,15 @@ def peca(n, R):
         return np.maximum(borra(t, .6) * 1.15, poli([(124, 79.5), (171, 82), (171, 87.5), (124, 84.5)], .7) * .8)
     if n == 2: return R * np.maximum(poli([(98, 116), (112, 108), (146, 108), (160, 116), (160, 162), (98, 162)], 1.5) - poli([(119, 104), (137, 104), (134, 128), (127, 136), (121, 128)], 1), 0)      # argola
     if n == 3: return poli([(119, 91), (134, 91), (142, 104), (158, 126), (150, 152), (108, 152), (97, 126), (111, 103)], .9)      # miolo do frasco
-    if n == 4:      # espada do canto de cima a esquerda: cabo e guarda do desenho + lamina inteira de luz (no desenho o escudo tapa)
-        cabo = R * poli([(70, 42), (104, 56), (112, 74), (96, 84), (74, 84), (68, 60)], 1.5)
-        return np.maximum(cabo, poli([(96, 77), (101, 72.5), (149, 139), (154, 151), (143, 144)], .5) * .55 + poli([(99, 76), (101, 74), (153, 149)], .5) * .45)
-    if n == 5: return np.maximum(R * poli([(172, 42), (176, 58), (160, 80), (152, 104), (136, 98), (122, 120), (114, 116), (128, 92), (118, 86), (122, 74), (142, 74), (156, 50)], 1),
-                                 np.maximum(R * poli([(112, 134), (122, 142), (88, 178), (80, 176)], 1), poli([(114, 112), (121, 116), (104, 146), (97, 142)], .7) * .6))      # espada inteira, tambem por cima da lua
+    if n == 4:      # espada do canto de cima a esquerda: pomo, cabo e guarda do desenho + a lamina inteira no MESMO eixo, do pomo (73, 47) a ponta entalhada (165, 163.5)
+        return np.maximum(R * poli([(68, 42), (78, 42), (96, 62), (106, 54), (109, 60), (102, 75), (84, 84), (76, 82), (86, 70), (68, 52)], 1), np.maximum(lamina((73, 47), (165, 163.5), 33, 9, 5.4, 17), np.maximum(lamina((73, 47), (95.9, 76), 2, 1.7, 1.7, 1), poli([(71, 46), (73.5, 44.5), (76, 46), (76, 49), (73.5, 50.5), (71, 49)], .6))))
+    if n == 5:      # cabo e guarda do desenho + UMA lamina so, do pomo (167, 50) a ponta entalhada (87, 170): emendar os pedacos do desenho deixava um degrau na lua
+        return np.maximum(np.maximum(R * poli([(172, 42), (176, 58), (160, 80), (156, 106), (146, 98), (144, 88), (136, 86), (122, 90), (116, 86), (120, 74), (142, 72), (156, 48)], 1), lamina((167, 50), (87, 170), 43, 4, 4.7, 36, -1)), lamina((164, 54.5), (140, 90.5), 0, 1.9, 1.9, 1) * .7)
     return R * np.maximum(poli([(98, 108), (119, 82), (122, 84), (122, 120), (100, 118)], .6), poli([(158, 108), (137, 82), (134, 84), (134, 120), (156, 118)], .6))      # asas
+def lamina(a, p, ini, larg, fim, bico, lado=1):                                                          # lamina reta de luz no eixo a -> p: comeca em ini, meia largura de larg (na guarda) ate fim, ponta nos ultimos bico pixels; um lado claro e outro na sombra, como no desenho
+    a, p = np.array(a, float), np.array(p, float); L = np.hypot(*(p - a)); u = (p - a) / L; yy, xx = np.mgrid[0:256 * K, 0:256 * K] / K; dx, dy = xx - a[0], yy - a[1]
+    s = dx * u[0] + dy * u[1]; t = dx * -u[1] + dy * u[0]; w = (larg + (fim - larg) * np.clip((s - ini) / (L - bico - ini), 0, 1)) * np.clip((L - s) / bico, 0, 1); liso = np.clip((w - np.abs(t)) / .8 + .2, 0, 1) * np.clip((s - ini) / 1.5, 0, 1) * (s < L)
+    return liso * (np.where(t * lado < 0, .92, .58) + .25 * np.exp(-(t / .8) ** 2))
 def ajuste(a, b):                                                                           # escala e deslocamento do emblema da fachada (a) na pendurada (b)
     q = K * 2; A = Image.fromarray((a * 255).astype('uint8')).resize((128, 128), Image.BOX); B = borra(b, K * 1.5)[::q, ::q]; B = B - B.mean(); melhor = (-9,)
     for s in np.arange(.6, 1.06, .02):

@@ -36,14 +36,14 @@ window.PlacasDion = (function(){
        'vec3 lc = uPlM * (0.2 + 1.05 * es + 0.5 * pu) * (0.75 + 0.5 * plV(w * 0.07 + uPlT * 0.3)) + uPlM * bo * 0.7 + mix(uPlM, vec3(1.0), 0.5) * plD2(vec2((q.y - nv) / 1.9, 0.0)) * 0.8;\n' +
        'float fora = step(138.0, abs(q.x - 128.0) + 110.0) * step(q.y, 110.0) * step(q.x, 300.0);\n' +
        'x = l.b * mix(uPlM * 0.07, lc * 0.68, liq) + l.r * (1.0 - l.b) * d * mix(mix(vec3(0.55, 0.7, 0.85), uPlM, 0.35 + 0.3 * pu) * 0.5, vec3(1.0, 0.78, 0.35) * (0.55 + 0.45 * sin(uPlT * 2.3 + q.x)), fora);',
-    4: 'float g = plG(t) * 0.5, f = plB(t, CIC); vec2 c = vec2(80.0, 53.0), e = vec2(255.0 - q.x, q.y);\n' +                              /* duas espadas de luz abrem e se chocam */
-       'float m = plA(plR(q, c, g)).b, n = plA(plR(e, c, g)).b, k = step(0.6, t) * step(t, 0.72), r = (plA(plR(q, c, plG(t - 0.03) * 0.5)).b + plA(plR(e, c, plG(t - 0.03) * 0.5)).b) * k;\n' +
+    4: 'float g = plG(t), h = plG(t - 0.03), f = plB(t, CIC); vec2 c = vec2(95.1, 75.0), e = vec2(255.4 - q.x, q.y), s = vec2(0.0, mix(9.0, -6.0, PND));\n' +                              /* duas espadas de luz abrem e se chocam */
+       'float bd = mix(1.0 - smoothstep(163.0, 164.5, q.y), smoothstep(51.0, 52.5, q.y), PND), m = plA(plR(q + s * g, c, g * 0.32)).b * bd, n = plA(plR(e + s * g, c, g * 0.32)).b * bd, k = step(0.6, t) * step(t, 0.72), r = (plA(plR(q + s * h, c, h * 0.32)).b + plA(plR(e + s * h, c, h * 0.32)).b) * k * bd;\n' +
        'float esc = plD2((q - vec2(128.0, 110.0)) / 44.0);\n' +
-       'x = l.r * d * mix(vec3(0.55, 0.62, 0.75), uPlC, 0.45) * (0.2 + 0.22 * esc + 1.1 * f * esc) * (1.0 - 0.7 * max(l.b, plA(e).b));\n' +
-       'x += m * mix(uPlC, vec3(1.0), 0.25) + n * mix(vec3(0.45, 0.75, 1.0), vec3(1.0), 0.25) + r * vec3(0.8, 0.7, 0.5) * 0.35 + vec3(1.0, 0.9, 0.7) * f * (plD2((q - vec2(128.0, 109.0)) / 11.0) * 1.6 + plD2((q - vec2(128.0, 109.0)) / vec2(36.0, 2.5)) + plD2((q - vec2(128.0, 109.0)) / vec2(2.5, 30.0)));',
-    5: 'float g = plG(t), f = plB(t, CIC); vec2 w = q - vec2(0.528, -0.849) * g * 15.0; float m = plA(w).b;\n' +                          /* a luz percorre a lua e a espada desce */
+       'x = l.r * d * mix(vec3(0.55, 0.62, 0.75), uPlC, 0.45) * (0.2 + 0.22 * esc + 1.1 * f * esc) * (1.0 - mix(0.95, 0.7, step(80.0, q.y)) * max(l.b, plA(e).b));\n' +
+       'x += m * mix(uPlC, vec3(1.0), 0.25) + n * mix(vec3(0.45, 0.75, 1.0), vec3(1.0), 0.25) + r * vec3(0.8, 0.7, 0.5) * 0.35 + vec3(1.0, 0.9, 0.7) * f * (plD2((q - vec2(127.7, 116.0)) / 11.0) * 1.6 + plD2((q - vec2(127.7, 116.0)) / vec2(36.0, 2.5)) + plD2((q - vec2(127.7, 116.0)) / vec2(2.5, 30.0)));',
+    5: 'float g = plG(t), f = plB(t, CIC); vec2 w = PND > 0.5 ? plR(q, vec2(111.0, 134.0), g * 0.15) : q - vec2(0.555, -0.832) * g * 9.0; float bd = mix(1.0 - smoothstep(163.0, 164.5, q.y), 1.0, PND), m = plA(w).b * bd;\n' +      /* a luz percorre a lua e a espada desce; na pendurada ela gira na lua, porque subir poria o cabo em cima do nome */
        'vec2 v = q - vec2(133.0, 98.0); float an = fract(atan(v.y, v.x) / 6.2832 + 0.12), on = fract((uPlT + uPlP) / CIC * 1.0) * 1.5 - 0.25, lz = plD2(vec2((an - on) * 5.0, 0.0));\n' +
-       'x = l.r * (1.0 - 0.85 * l.b) * d * uPlC * (0.5 + 1.5 * lz + 0.9 * f) + m * mix(uPlC, vec3(0.9, 0.92, 1.0), 0.6) * (0.85 + 0.9 * f) + mix(uPlC, vec3(1.0), 0.5) * f * (plD2((q - vec2(111.0, 126.0)) / 9.0) * 1.5 + plD2((q - vec2(111.0, 126.0)) / vec2(30.0, 2.2)) * 0.8);',
+       'x = l.r * bd * (1.0 - 0.96 * l.b) * d * uPlC * (0.5 + 1.5 * lz + 0.9 * f) + m * mix(uPlC, vec3(0.9, 0.92, 1.0), 0.6) * (0.85 + 0.9 * f) + mix(uPlC, vec3(1.0), 0.5) * f * (plD2((q - vec2(111.0, 126.0)) / 9.0) * 1.5 + plD2((q - vec2(111.0, 126.0)) / vec2(30.0, 2.2)) * 0.8);',
     6: 'float g = plG(t) * 0.3, f = plB(t, CIC), ld = step(q.x, 128.0); vec2 e = vec2(mix(256.0 - q.x, q.x, ld), q.y);\n' +                /* as asas batem, a lamina pega fogo, a luz corre no losango */
        'float m = plA(plR(e, vec2(124.0, 121.0), g)).b * step(e.x, 125.0);\n' +
        'float ch = plV(vec2(q.x * 0.16, q.y * 0.075 + uPlT * 2.1)) * 0.7 + plV(vec2(q.x * 0.34, q.y * 0.16 + uPlT * 4.2)) * 0.4, lam = plD2(vec2((q.x - 128.0) / 9.0, 0.0)) * smoothstep(62.0, 72.0, q.y) * (1.0 - smoothstep(142.0, 150.0, q.y));\n' +
@@ -55,7 +55,7 @@ window.PlacasDion = (function(){
     if(m.userData.placa) return; m.userData.placa = 1;
     vazia = vazia || (function(){ var t = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); t.needsUpdate = true; return t; })();
     var E = uvDe(n, pend), u = { uPlT: U.uPlT, uPlN: U.uPlN, uPlM: U.uPlM, uPlL: { value: vazia }, uPlC: { value: new THREE.Color(T[n].cor) }, uPlE: { value: new THREE.Vector4(E[0], E[1], E[2], E[3]) }, uPlP: { value: cicloDe(n, pend) * T[n].cic } };
-    new THREE.TextureLoader().load('assets/fx/placas/' + (pend ? 'sign0' : 'fsign0') + n + '.webp?v=2', function(t){ t.flipY = false; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.anisotropy = baixa ? 2 : 8; t.needsUpdate = true; u.uPlL.value = t; });
+    new THREE.TextureLoader().load('assets/fx/placas/' + (pend ? 'sign0' : 'fsign0') + n + '.webp?v=4', function(t){ t.flipY = false; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.anisotropy = baixa ? 2 : 8; t.needsUpdate = true; u.uPlL.value = t; });
     var antes = m.onBeforeCompile, chave = m.customProgramCacheKey ? m.customProgramCacheKey() : '';
     m.onBeforeCompile = function(s, r){
       if(antes) antes.call(m, s, r); for(var k in u) s.uniforms[k] = u[k];
@@ -64,7 +64,7 @@ window.PlacasDion = (function(){
         /* madeira e ferragem ganham um bronze quente (era cinza) */
         .replace('#include <map_fragment>', '#include <map_fragment>\nvec3 plL = texture2D(uPlL, vMapUv).rgb; float plY = dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11));\ndiffuseColor.rgb = mix(diffuseColor.rgb, plY * vec3(1.3, 0.98, 0.55), 0.4 * (1.0 - clamp(plL.r + plL.g, 0.0, 1.0))) * (1.0 - 0.8 * max(plL.r, plL.b * ' + (n === 3 ? '1.0' : '0.0') + '));')      /* o emblema apaga a luz do sol: de dia a cor nao lava para o branco */
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec2 q = (vMapUv - uPlE.zw) / uPlE.xy; vec3 l = plL, x = vec3(0.0); float d = 0.3 + 1.1 * plY, t = fract((uPlT + uPlP) / CIC);\n'.replace(/CIC/g, T[n].cic.toFixed(2)) +
-          'if(q.x > 62.0 && q.x < 194.0 && q.y > 20.0 && q.y < ' + (pend && n === 6 ? '200.0' : '184.0') + '){\n' + MOV[n].replace(/CIC/g, T[n].cic.toFixed(2)).replace(/ERG/g, pend ? '0.66' : '0.92') + '\n}\n' +
+          'if(q.x > 62.0 && q.x < 194.0 && q.y > 20.0 && q.y < ' + (pend && n !== 5 ? '200.0' : '184.0') + '){\n' + MOV[n].replace(/CIC/g, T[n].cic.toFixed(2)).replace(/ERG/g, pend ? '0.66' : '0.92').replace(/PND/g, pend ? '1.0' : '0.0') + '\n}\n' +
           'float nS = q.x / 128.0 - (fract(uPlT / 6.0 + uPlP * 0.13) * 5.0 - 1.0); x += l.g * vec3(1.0, 0.62, 0.2) * (0.5 + 0.06 * sin(uPlT * 1.5 + uPlP) + 0.6 * exp(-nS * nS * 30.0));\n' +      /* plaqueta do nome: ouro parado, com um reflexo a cada 6 s */
           'totalEmissiveRadiance += uPlN * x; }');
     };
@@ -98,7 +98,7 @@ window.PlacasDion = (function(){
         ' else { vec2 o; float n = 0.16, z = 1.0;\n' +
         '  if(aT.x > 2.5 && aT.x < 3.5){ t = fract(uPlT * (0.2 + 0.14 * h(s)) + s * 7.0); o = vec2(126.0 + sin(t * 9.0 + s * 30.0) * (3.0 + 9.0 * t), 48.0 - t * 42.0); al = 0.8 * smoothstep(0.0, 0.1, t) * (1.0 - smoothstep(0.5, 1.0, t)); z = 0.7 + t; }\n' +      /* vapor que sai do gargalo */
         '  else if(aT.x > 5.5){ t = fract(uPlT * (0.24 + 0.16 * h(s)) + s * 7.0); o = vec2(128.0 + (h(s + 1.0) - 0.5) * 62.0 * (1.0 - 0.5 * t) + sin(t * 7.0 + s * 20.0) * 4.0, 128.0 - t * 92.0); al = smoothstep(0.0, 0.12, t) * (1.0 - smoothstep(0.5, 1.0, t)); }\n' +      /* fagulhas que sobem */
-        '  else { float tt = (t - 0.68) * aT.w, a = (aT.x < 1.5 ? mix(3.3, 6.1, h(s + 2.0)) : 6.2832 * h(s + 2.0)), v = mix(45.0, 120.0, h(s + 4.0)), vida = 0.35 + 0.4 * h(s + 6.0); o = aT.x < 1.5 ? vec2(117.0, 96.0) : (aT.x < 2.5 ? vec2(127.0, 62.0) : (aT.x < 4.5 ? vec2(128.0, 109.0) : vec2(111.0, 126.0)));\n' +      /* estouro na hora da batida */
+        '  else { float tt = (t - 0.68) * aT.w, a = (aT.x < 1.5 ? mix(3.3, 6.1, h(s + 2.0)) : 6.2832 * h(s + 2.0)), v = mix(45.0, 120.0, h(s + 4.0)), vida = 0.35 + 0.4 * h(s + 6.0); o = aT.x < 1.5 ? vec2(117.0, 96.0) : (aT.x < 2.5 ? vec2(127.0, 62.0) : (aT.x < 4.5 ? vec2(127.7, 116.0) : vec2(111.0, 126.0)));\n' +      /* estouro na hora da batida */
         '   o += vec2(cos(a), sin(a)) * v * tt + vec2(0.0, 130.0) * tt * tt; n += 0.25 * tt; al = step(0.0, tt) * (1.0 - smoothstep(vida * 0.4, vida, tt)) * 1.3; z = 1.25 - tt; }\n' +
         '  p += aD * (o.x - 128.0) * 0.01 - aA * (o.y - 110.0) * 0.01 + N * n; mv = modelViewMatrix * vec4(p, 1.0); mv.xy += aC.xy * aC.z * max(z, 0.2); }\n' +
         ' al *= 1.0 - smoothstep(70.0, 130.0, -mv.z); vC = vec4(k, al); if(al < 0.004) gl_Position = vec4(2.0, 2.0, 2.0, 1.0); else gl_Position = projectionMatrix * mv; }',
