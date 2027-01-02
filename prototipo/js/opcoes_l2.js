@@ -7,7 +7,7 @@
    Visual em css/hud_l2c.css (secao OPCOES). */
 (function(){
   'use strict';
-  var I = 'assets/ui/l2c/', VERSAO = '01/01-5';      /* subir a cada publicacao: o jogador le em Opcoes > Video */
+  var I = 'assets/ui/l2c/', VERSAO = '01/01-6';      /* subir a cada publicacao: o jogador le em Opcoes > Video */
   function $(id){ return document.getElementById(id); }
   function el(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; }
 

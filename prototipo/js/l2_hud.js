@@ -12,6 +12,9 @@ const STORAGE_KEY = 'isblade.l2_shortcuts_v2';
 const AUTO_SS_KEY = 'isblade.auto_soulshot';
 
 // Teclas de ação familiares (Q, E, R, F, T, G e números), mantendo WASD 100% livre para movimento!
+/* [iso-albion 01/01/2027] camera isometrica no PC: os 6 primeiros slots ficam em Q W E R D F, como no Albion (o clique anda); nas outras cameras valem as teclas de sempre */
+const ISO_KEYS = ['Q', 'W', 'E', 'R', 'D', 'F'];
+function isoPC() { return typeof window.__camTipo === 'function' && window.__camTipo() === 'iso' && !(window.QUAL && window.QUAL.touch); }
 const DEFAULT_SLOT_KEYS = ['Q', 'E', 'R', 'F', 'T', 'G', '1', '2', '3', '4', '5', '6'];
 const SLOT_KEYS_F = ['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12'];
 const SLOT_KEYS_NUM = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '='];
@@ -395,7 +398,7 @@ export const L2Hud = {
       var kLow = k.toLowerCase();
 
       // NUNCA interceptar WASD de movimentação!
-      if (kLow === 'w' || kLow === 'a' || kLow === 's' || kLow === 'd') return;
+      if (kLow === 'a' || kLow === 's' || ((kLow === 'w' || kLow === 'd') && !isoPC())) return;      /* [iso-albion] na isometrica W e D sao slots */
 
       /* [e-npc 01/01/2027] dono: perto do NPC o E conversa e NAO solta a skill do atalho E. Vale para todo aviso "Pressione [E]" (NPC, morador, portal, bau, porta) e com a conversa aberta (E fecha) */
       if (kLow === 'e') {
@@ -444,7 +447,7 @@ export const L2Hud = {
       // 1. Teclas diretas atribuídas aos slots (Q, E, R, F, T, G / 1 a 6)
       var slotIdx = -1;
       for (var i = 0; i < 24; i++) {
-        var sk = (self.keys[i] || '').toLowerCase();
+        var sk = (self.tec(i) || '').toLowerCase();
         if (sk && sk === kLow) {
           slotIdx = i;
           break;
@@ -553,7 +556,7 @@ export const L2Hud = {
     var map = {};
     this.slots.forEach(function(d, i) {
       if (d && d.type === 'skill') {
-        var k = (self.keys[i] || '').toLowerCase();
+        var k = (self.tec(i) || '').toLowerCase();
         if (k) map[k] = d.skillSlot;
       }
     });
@@ -659,12 +662,18 @@ export const L2Hud = {
     }, 100);
   },
 
+  tec: function(i) {
+    if (!isoPC()) return this.keys[i];
+    if (i < 6) return ISO_KEYS[i];
+    return ISO_KEYS.indexOf(this.keys[i]) >= 0 ? '' : this.keys[i];
+  },
+
   keyOf: function(i) {
-    return this.keys[i] || SLOT_KEYS_F[i % 12] || ('Slot ' + (i + 1));
+    return this.tec(i) || SLOT_KEYS_F[i % 12] || ('Slot ' + (i + 1));
   },
 
   setKey: function(i, k) {
-    if (!k || k.length !== 1) return false;
+    if (!k || k.length !== 1 || (isoPC() && i < 6)) return false;
     var kUp = k.toUpperCase();
     if (['W', 'A', 'S', 'D'].indexOf(kUp) >= 0) return false;
     this.keys[i] = kUp;
@@ -682,7 +691,7 @@ export const L2Hud = {
   keyTrigger: function(k) {
     var kLow = (k || '').toLowerCase();
     for (var i = 0; i < 24; i++) {
-      if ((this.keys[i] || '').toLowerCase() === kLow) {
+      if ((this.tec(i) || '').toLowerCase() === kLow) {
         if (this.slots[i] && this.slots[i].type !== 'skill') return true;      /* [atalho-unico 26/12/2026] so avisa que a tecla e de um item: quem usa e o ouvinte da barra (antes o item era usado duas vezes) */
       }
     }

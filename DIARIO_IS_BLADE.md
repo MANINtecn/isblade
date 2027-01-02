@@ -15,6 +15,7 @@ Jogo de acao no navegador (Three.js). PC e celular (botoes de toque desde 31/10/
 
 ### Atualizacao 23/12/2026 (estado atual)
 - 01/01/2027 (Claude): alcance nativo de arqueiro/mago + campos no painel do site, Newbie Guide em Dion (ao lado da arvore), GK e guia moveis pelo F10, tecla E e sapos. PUBLICADO 01/01 (versao 01/01-1). Abertos: LUA (Icaro vai mandar a foto da que quer; a atual parece prototipo).
+- 01/01/2027 (Claude): isometrica no PC com os controles do Albion (versao 01/01-6): clique anda, Q W E R D F no cursor, Espaco ataca e da foco, sem mira automatica. PUBLICADO 01/01. Aberto: celular na isometrica continua com a mira assistida (decidir com o Icaro); foco so em mob, jogador ainda nao.
 - 01/01/2027 (Claude): camera Combate menos de lado, metade do desvio (versao 01/01-5). PUBLICADO 01/01. Falta o Icaro sentir em luta.
 - 01/01/2027 (Claude): re no S com chave no painel do site (ReNoS), efeito nativo da pocao de HP, loja de tamanho fixo e brilho do Soulshot nas skills de ligar (versao 01/01-4). PUBLICADO 01/01, jogo e site. Falta ver em celular de verdade e a opiniao do Icaro sobre a camera Combate.
 - 01/01/2027 (Claude): acerto das espadas nas placas Weapons & Armor e D. Elf Guild (versao 01/01-3). PUBLICADO 01/01.
@@ -5696,3 +5697,8 @@ oll), guarda com escudo/espada, combos basicos (sweep, 	hrust, spin) e uso de sk
   SKILLS LIGADAS: marcaTiros() do l2_hud.js tambem acende o slot da skill com buff 'ligaNNN' ativo (as 18 de ligar e desligar: Vicious Stance, Accuracy, Arcane Power...). O celular espelha.
   TESTES: PC com 2 jogadores (re e pocao vistas pelo outro, chave ao vivo), celular emulado 844x390, arena carregada (re nao jogada la), teste_ligar_l2, teste_cura_dion e teste_buffs OK, 0 erro de JS. Falta celular de verdade.
 - [Claude] 01/01 - CAMERA COMBATE MENOS DE LADO (dono: 'ficou muito de lado'; versao 01/01-5). ombroCam() em cidade.html e arena.html: de dist*.13 (min .75, max 1.6) para dist*.06 (min .36, max .75). Medido no jogo, de longe o personagem foi de 42,5% para 46,5% da largura da tela (50% = centro). Pesquisa: Aion 2 vem com o personagem no centro e a de ombro e opcao; GW2, WoW (addon) e Crimson Desert deixam regular o desvio. A mira segue a posicao real da camera, a conta do golpe nao mudou. Padrao, isometrica e celular iguais.
+- [Claude] 01/01 - ISOMETRICA COM OS CONTROLES DO ALBION, so no PC (pedidos do Icaro; versao 01/01-6).
+  TECLAS: na isometrica os 6 primeiros slots sao Q W E R D F (ISO_KEYS e tec() no l2_hud.js); o resto da barra igual. WASD nao anda nessa camera (setas andam). Nas outras cameras voltam Q E R F T G e o WASD.
+  ESPACO: nao pula. Sem foco e em cima de um mob, da foco nele; com foco, volta a bater no foco; no vazio, golpe na direcao do cursor (segurar repete). Clique no mob tambem da foco; clique no chao anda e para de bater, o foco fica marcado (IsoMouse.foco / alvo em iso_mouse.js).
+  SEM MIRA AUTOMATICA: isoLivre() em cidade.html e arena.html. Skill vai sempre para o cursor (na altura do peito, anguloCursor), nada gruda no mais perto e passar o mouse nao escolhe alvo. So o ataque padrao segue o foco, inclusive mago e arqueiro (skill.bas). Esquiva (Shift) vai para o cursor.
+  TESTES: PC no campo de Dion com lutador, mago e arqueiro; arena so teclas, golpe e esquiva (sem mob la); camera padrao conferida (WASD, letras e pulo). 0 erro de JS.

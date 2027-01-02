@@ -812,8 +812,8 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/sons_l2.js?v=3"></script>
 <script src="js/ceu_l2.js?v=7"></script>
 <script src="js/agua_l2.js?v=2"></script>
-<script src="js/status.js?v=41"></script><script src="js/acoes_l2.js?v=1"></script><script src="js/iso_mouse.js?v=2"></script><script src="js/iso_furo.js?v=3"></script>
-<script src="js/opcoes_l2.js?v=22"></script>
+<script src="js/status.js?v=41"></script><script src="js/acoes_l2.js?v=1"></script><script src="js/iso_mouse.js?v=3"></script><script src="js/iso_furo.js?v=3"></script>
+<script src="js/opcoes_l2.js?v=23"></script>
 <script src="js/l2_teleport.js?v=6"></script>
 <script src="js/mapa_l2.js?v=15"></script>
 <script src="js/siege_ui.js?v=2"></script>
@@ -1194,7 +1194,7 @@ window.__cenaCongela=function(tl,u){tl.style.background='#000 url("'+u+'") cente
 
   <label><span>Estilo da Interface<small>Lineage 2: interface oficial 1:1 com barras e janelas do L2. Clean: interface translúcida compacta.</small></span><select id="cfgHud" style="margin-left:10px;padding:6px;background:#050a18;color:#fff;border:1px solid #2b3a63;border-radius:6px"><option value="classica">Lineage 2 (Oficial)</option><option value="clean">Clean (Compacta)</option></select></label>
 
-  <label><span>Câmera (teste)<small>Padrão: a de sempre. Combate: por cima do ombro, com a mira ao lado do personagem. Isométrica: de cima e travada; o golpe vai para o cursor.</small></span><select id="cfgCam" style="margin-left:10px;padding:6px;background:#050a18;color:#fff;border:1px solid #2b3a63;border-radius:6px"><option value="padrao">Padrão</option><option value="combate">Combate</option><option value="iso">Isométrica</option></select></label>
+  <label><span>Câmera (teste)<small>Padrão: a de sempre. Combate: por cima do ombro, com a mira ao lado do personagem. Isométrica: de cima e travada; clique para andar, Q W E R D F lançam as skills no cursor e o Espaço ataca: em cima do inimigo, dá foco nele. Sem pulo.</small></span><select id="cfgCam" style="margin-left:10px;padding:6px;background:#050a18;color:#fff;border:1px solid #2b3a63;border-radius:6px"><option value="padrao">Padrão</option><option value="combate">Combate</option><option value="iso">Isométrica</option></select></label>
   <label><span>Mostrar alcance das skills no chão<small>Desenha no chão a área que a sua skill vai acertar (e a das skills de inimigos que voam), como o aviso dos chefes. Segure a skill para mirar e solte para usar. Desligue quando já estiver acostumado: a skill sai ao apertar.</small></span><input type="checkbox" id="cfgTelegrafo" checked></label>
 
   <h3 style="margin-top:14px">GRAFICOS</h3>
@@ -1317,7 +1317,7 @@ function ckSet(k,v){try{localStorage.setItem(ck(k),v);}catch(_){}}
 
 /* <<< CLAUDE [guardiao] */
 
-import { MuHud } from './js/mu_hud.js?v=74';
+import { MuHud } from './js/mu_hud.js?v=75';
 
 
 
@@ -9427,7 +9427,8 @@ function magoBasicoHit(an){
 function pontoMira(sk){
   var mn=sk.mira_min||2,mx=sk.mira_max||10,ax=null,az=null;
   if(!soToque()){
-    if(NAV.mode==='dn'&&S.aimT&&!S.dead&&BOSS_ON){ax=S.ex;az=S.ez;}
+    if(isoLivre()){var _pf=sk.name?null:focoBate();if(_pf){ax=_pf.x;az=_pf.z;}else if(MOUSE.g){ax=MOUSE.g.x;az=MOUSE.g.z;if(!sk.name){var _pa=anguloCursor(),_pd=Math.hypot(ax-S.px,az-S.pz);ax=S.px+Math.sin(_pa)*_pd;az=S.pz+Math.cos(_pa)*_pd;}}}/* [iso-sem-alvo] sem nome = ataque padrao do arco e do cajado: segue o foco */
+    else if(NAV.mode==='dn'&&S.aimT&&!S.dead&&BOSS_ON){ax=S.ex;az=S.ez;}
     else if(NAV.mode==='dn'&&S.aimM&&!S.aimM.dead){ax=S.aimM.x;az=S.aimM.z;}
     else if(MOUSE.g){ax=MOUSE.g.x;az=MOUSE.g.z;}
   }else{/* [toque] alvo da mira assistida (MiraToque) ou 7 m na direcao do analogico */
@@ -9470,7 +9471,7 @@ function perform(id,q){
 
 
 
-  S.face=aimAngle(curtoBas());var _presa=prende(curtoBas());/* o golpe vai para onde o mouse aponta */
+  var _fi=focoBate();S.face=_fi?Math.atan2(_fi.x-S.px,_fi.z-S.pz):aimAngle(curtoBas());var _presa=_fi?(curtoBas()?_fi:null):prende(curtoBas());/* o golpe vai para onde o mouse aponta */
 
 
 
@@ -10199,7 +10200,7 @@ window.__camTipo=function(v,ini){
   if(v!==undefined){v=/^(combate|iso)$/.test(v)?v:'padrao';var era=NAV.iso?'iso':NAV.alto?'combate':'padrao';if(!ini)try{localStorage.setItem('isblade.cam_tipo',v);}catch(_){}
     if(v!==era){if(era==='padrao')NAV.antes={d:NAV.tpDist,p:cam.pitch,y:cam.yaw};NAV.iso=v==='iso';NAV.alto=v==='combate';if(window.IsoFuro)IsoFuro.liga(NAV.iso,scene,ini?null:function(){prepShaders(scene,true);});var A=NAV.antes||{d:7.5,p:.28,y:cam.yaw};if(v==='combate'){NAV.tpDist=10;cam.pitch=.3;if(era==='iso')cam.yaw=A.y;}else if(v==='padrao'){NAV.tpDist=A.d;cam.pitch=A.p;if(era==='iso')cam.yaw=A.y;}S.aimM=null;S.aimT=false;if(window.BordaAlvo)BordaAlvo.alvo(null);applyMode();}
     var c=document.getElementById('cfgCam');if(c)c.value=v;}
-  return NAV.iso?'iso':NAV.alto?'combate':'padrao';};
+  if(v!==undefined)try{if(window.L2Hud&&L2Hud.initialized)L2Hud.sync();if(window.__renderKeysCfg)__renderKeysCfg();}catch(_){}/* [iso-albion] as letras dos slots mudam com a camera */return NAV.iso?'iso':NAV.alto?'combate':'padrao';};
 (function(){var c=document.getElementById('cfgCam');if(c)c.addEventListener('change',function(){__camTipo(c.value);});})();
 window.__camSegue=function(v){if(v!==undefined){NAV.segue=!!v;try{localStorage.setItem('isblade.cam_segue',v?'1':'0');}catch(_){}S.aimM=null;S.aimT=false;if(window.BordaAlvo)BordaAlvo.alvo(null);applyMode();}return !!NAV.segue;};
 window.__camSegue.cam=cam;window.__camSegue.mobs=function(){return MOBS;};/* para os testes */
@@ -10284,11 +10285,11 @@ function moveVec(){
 
 
 
-  var ix=(keys['d']||keys['arrowright']?1:0)-(keys['a']||keys['arrowleft']?1:0);
+  var _lt=!isoLivre(),ix=(_lt&&keys['d']||keys['arrowright']?1:0)-(_lt&&keys['a']||keys['arrowleft']?1:0);
 
 
 
-  var iz=(keys['w']||keys['arrowup']?1:0)-(keys['s']||keys['arrowdown']?1:0);
+  var iz=(_lt&&keys['w']||keys['arrowup']?1:0)-(_lt&&keys['s']||keys['arrowdown']?1:0);
 
 
 
@@ -10394,7 +10395,7 @@ function doRoll(){
 
 
 
-  if(mv.m>0){dx=mv.x;dz=mv.z;}
+  if(mv.m>0){dx=mv.x;dz=mv.z;}else if(isoLivre()){var _cr=anguloCursor();dx=Math.sin(_cr);dz=Math.cos(_cr);}/* [iso-albion] sem WASD: esquiva para o cursor */
 
 
 
@@ -10445,8 +10446,16 @@ var MOUSE={x:0,y:0,has:false,touch:false,g:null};
 /* [iso-mouse 29/12/2026] ponto do chao DE VERDADE debaixo do cursor: o plano do jogo fica na altura 0 e Dion a -46 m (o cursor nunca acertava o chao e o golpe saia sempre para o mesmo lado) */
 function altChao(x,z){return getGroundHeight(x,z,S.py);}
 function chaoCursor(cx,cy){ray.setFromCamera(new THREE.Vector2(cx/innerWidth*2-1,-(cy/innerHeight)*2+1),camera);var p=IsoMouse.chao(ray.ray,S,altChao);return p?new THREE.Vector3(p.x,p.y,p.z):null;}
+/* [iso-sem-alvo 01/01/2027] dono: 'nao pode ter mira automatica, a isometrica acaba que rola com target'. No PC o golpe e as skills vao onde o cursor aponta, sem grudar em mob nem corrigir no meio do golpe.
+   A direcao usa o cursor na altura do peito: apontar no corpo do mob acerta o corpo, nao o chao atras dele. Celular (sem cursor) igual. */
+function isoLivre(){return NAV.iso&&!MOUSE.touch;}
+/* [iso-albion 01/01/2027] dono: 'no albion funciona assim': clique anda, Q W E R D F = skills no cursor, Espaco em cima do inimigo da foco nele. So o ataque padrao segue o foco; skill vai sempre para o cursor. */
+function focoIso(){return isoLivre()&&window.IsoMouse?IsoMouse.foco():null;}
+function focoBate(){var f=isoLivre()&&window.IsoMouse?IsoMouse.alvo():null;return f&&Math.hypot(f.x-S.px,f.z-S.pz)<=alcanceBasico(f.r||.5)+1.5?f:null;}
+var ISO_V=new THREE.Vector3();
+function anguloCursor(){if(!MOUSE.has&&!MOUSE.g)return S.face;var o=camera.position,d=ISO_V.set(MOUSE.x/innerWidth*2-1,-(MOUSE.y/innerHeight)*2+1,.5).unproject(camera).sub(o);if(d.y>-1e-4)return S.face;var k=((S.py||0)+1-o.y)/d.y,x=o.x+d.x*k-S.px,z=o.z+d.z*k-S.pz;return Math.hypot(x,z)>.3?Math.atan2(x,z):S.face;}
 function groundAt(cx,cy){
-  if(NAV.iso){var _im=window.IsoMouse&&IsoMouse.mob();if(_im)return new THREE.Vector3(_im.x,S.py||0,_im.z);return chaoCursor(cx,cy);}
+  if(NAV.iso)return chaoCursor(cx,cy);
 
 
 
@@ -10501,19 +10510,19 @@ function olharMira(){if(MOUSE.g&&!MOUSE.touch&&!NAV.locked){var x=MOUSE.g.x-S.px
 function alvoPerto(){
   if(S.pdead)return null;
   var dm=function(m){return Math.hypot(m.x-S.px,m.z-S.pz);},ch=BOSS_ON&&!S.dead?Math.hypot(S.ex-S.px,S.ez-S.pz):1e9,chOk=ch<=alcanceBasico(.5,true),CH={chefe:1,x:S.ex,z:S.ez},am=S.aimM;
-  if(S.aimT&&chOk)return CH;if(am&&!am.dead&&dm(am)<=alcanceBasico(am.r||.5))return am;
+  if(S.aimT&&chOk)return CH;if(am&&!am.dead&&dm(am)<=alcanceBasico(am.r||.5))return am;if(isoLivre())return null;/* sem foco, a borda so acende em quem esta debaixo do cursor */
   var o=olharMira(),b=null,bs=1e9;
   MOBS.forEach(function(m){if(m.dead)return;var d=dm(m);if(d>alcanceBasico(m.r||.5))return;var p=d-(m.r||.5)*.6,df=Math.abs(angDiff(o,Math.atan2(m.x-S.px,m.z-S.pz)));if(df>(p<1.4?1.9:1.1))return;var s=p+df*2;if(s<bs){bs=s;b=m;}});
   if(chOk&&!b&&Math.abs(angDiff(o,Math.atan2(S.ex-S.px,S.ez-S.pz)))<1.1)b=CH;
   return b;
 }
 function posPresa(p){/* onde esta o alvo do golpe em andamento; null = morreu ou fugiu para longe */if(!p)return null;var x,z,a;if(p.chefe){if(!BOSS_ON||S.dead)return null;x=S.ex;z=S.ez;a=alcanceBasico(.5,true);}else{if(p.dead)return null;x=p.x;z=p.z;a=alcanceBasico(p.r||.5);}return Math.hypot(x-S.px,z-S.pz)<=a+1.5?{x:x,z:z}:null;}
-function prende(curto){if(!curto)return null;if(!soToque())return alvoPerto();
+function prende(curto){if(!curto||isoLivre())return null;if(!soToque())return alvoPerto();
   var b=S.softAlvo;if(!b)return null;if(BOSS_ON&&!S.dead&&b.x===S.ex&&b.z===S.ez)return Math.hypot(S.ex-S.px,S.ez-S.pz)<=alcanceBasico(.5,true)?{chefe:1}:null;
   var m=MOBS.filter(function(q){return !q.dead&&q.x===b.x&&q.z===b.z;})[0];return m&&Math.hypot(m.x-S.px,m.z-S.pz)<=alcanceBasico(m.r||.5)?m:null;}
 function aimAngle(curto){
   if(ORBIT)return Math.PI;
-  if(NAV.iso&&window.IsoMouse&&IsoMouse.mob()){var _iM=IsoMouse.mob();return Math.atan2(_iM.x-S.px,_iM.z-S.pz);}/* [iso-mouse] mob clicado */
+  if(isoLivre()){var _fb=S.anim&&(!S.anim.skill||S.anim.skill.bas)&&!S.anim.item?focoBate():null;return _fb?Math.atan2(_fb.x-S.px,_fb.z-S.pz):anguloCursor();}/* [iso-sem-alvo] */
   if(curto===undefined&&S.anim){var pP=posPresa(S.anim.presa);if(pP)return Math.atan2(pP.x-S.px,pP.z-S.pz);curto=S.anim.skill?curtoSk(S.anim.skill):curtoBas();}/* [golpe-honesto] golpe em andamento segue o alvo dele */
   /* [toque] celular: com Soft-Lock inteligente (busca automaticamente alvo proximo em cone frontal) */
   if(soToque()){
@@ -14667,7 +14676,7 @@ function buildPad(){
     e.preventDefault();e.stopImmediatePropagation();
     var k=e.key.toLowerCase(),i=waiting;
     if(k==='escape'){waiting=-1;renderKeys();return;}
-    if(!MuHud.setKey(i,k)){gestMsg('Tecla nao permitida: escolha outra');return;}
+    if(!MuHud.setKey(i,k)){gestMsg(NAV.iso&&i<6?'Na isométrica os 6 primeiros slots são Q W E R D F':'Tecla nao permitida: escolha outra');return;}
     waiting=-1;renderKeys();
   },true);
   $('#cfgKeysReset').addEventListener('click',function(){waiting=-1;MuHud.resetKeys();});
@@ -15384,7 +15393,7 @@ window.addEventListener('keydown',function(e){
 
 
 
-  if(e.code==='Space'){e.preventDefault();if(!e.repeat)req('jump');return;}/* [pulo] */
+  if(e.code==='Space'){e.preventDefault();if(!e.repeat){if(NAV.iso&&!MOUSE.touch&&window.IsoMouse)IsoMouse.espaco();else req('jump');}return;}/* [pulo] na isometrica do PC o Espaco bate o ataque padrao (dono 01/01/2027) */
 
   if(k==='shift'){if(!e.repeat){S.shiftT=performance.now();S.shiftDown=true;req('roll');}return;}/* [corrida] toque = esquiva (ao soltar), segurar = correr */
 
@@ -16819,11 +16828,11 @@ function frame2(dt,T){
 
 
     if(!onT&&MOBS.length){var bd=1e9;MOBS.forEach(function(m){if(m.dead)return;var H=alturaMob(m),gy=m.g?m.g.position.y:0,folga=Math.max(1.3,Math.min(5,H*.35))*(MOUSE.touch?1.6:1),dd=ray.ray.distanceToPoint(new THREE.Vector3(m.x,gy+H*.5,m.z));if(dd<folga&&dd/folga<bd){bd=dd/folga;S.aimM=m;}});}if(MOUSE.touch&&!onT&&!S.aimM){var bC=1e9;MOBS.forEach(function(m){if(m.dead)return;var q=coneMira(m.x,m.z);if(q<bC){bC=q;S.aimM=m;}});}/* [camera-segue] no dedo: sem ninguem exatamente no V, vale o mais alinhado */if(S.aimM){S.miraM=S.aimM;S.miraMT=performance.now();}/* [alvo 05/12] folga pelo tamanho (Queen Ant) */
-    if(S.aimM&&S.aimM!==S.alvoM){if(S.aimM!==S._miraFix){S._miraFix=S.aimM;S._miraFixT=performance.now();}else if(performance.now()-S._miraFixT>500)poeAlvo(S.aimM);}else S._miraFix=null;/* mirou ~0,5 s = alvo fixo *//* [gm 03/12] ultimo mob mirado: o botao Deletar do F10 usa (abrir o painel solta o mouse) */
+    if(!isoLivre()&&S.aimM&&S.aimM!==S.alvoM){if(S.aimM!==S._miraFix){S._miraFix=S.aimM;S._miraFixT=performance.now();}else if(performance.now()-S._miraFixT>500)poeAlvo(S.aimM);}else S._miraFix=null;/* mirou ~0,5 s = alvo fixo *//* [gm 03/12] ultimo mob mirado: o botao Deletar do F10 usa (abrir o painel solta o mouse) */
 
 
 
-    var _cb=curtoBas(),_ap=_cb?alvoPerto():null,_dA=onT?Math.hypot(S.ex-S.px,S.ez-S.pz):(S.aimM?Math.hypot(S.aimM.x-S.px,S.aimM.z-S.pz):1e9);var _al=_cb?!!_ap:_dA<=alcanceBasico((S.aimM&&S.aimM.r)||.5,onT);xhEl.classList.toggle('lock',_al);/* [mira-alcance] */if(window.BordaAlvo)BordaAlvo.alvo(!_al?null:_cb?(_ap.chefe?enemy:(_ap.modelo||_ap.g)):(onT?enemy:(S.aimM&&(S.aimM.modelo||S.aimM.g))));/* [borda-alvo] */
+    var _cb=curtoBas(),_ap=_cb?alvoPerto():null,_dA=onT?Math.hypot(S.ex-S.px,S.ez-S.pz):(S.aimM?Math.hypot(S.aimM.x-S.px,S.aimM.z-S.pz):1e9);var _al=_cb?!!_ap:_dA<=alcanceBasico((S.aimM&&S.aimM.r)||.5,onT);xhEl.classList.toggle('lock',_al);/* [mira-alcance] */var _ff=focoIso();if(window.BordaAlvo)BordaAlvo.alvo(_ff?(_ff.modelo||_ff.g):!_al?null:_cb?(_ap.chefe?enemy:(_ap.modelo||_ap.g)):(onT?enemy:(S.aimM&&(S.aimM.modelo||S.aimM.g))));/* [borda-alvo] */
 
 
 
@@ -18964,7 +18973,7 @@ try{Musica.init({lugar:function(){if(MUNDO_ABERTO&&window.MapaVivo&&MapaVivo.on&
 try{Expedicao.init({pagina:'cidade',unica:true,mapa:function(){var r=MUNDO_ABERTO&&Math.hypot(S.px,S.pz)>100?MundoCampo.regiao(S.px,S.pz):0;return window.MapaVivo&&MapaVivo.porRegiao(r);},S:function(){return S;}});}catch(_){}/* [expedicao] */
 try{Moradores.init({THREE:THREE,scene:scene,camera:function(){return camera;},getS:function(){return S;},chao:function(x,z){return getGroundHeight(x,z);},enviar:function(n,t){Net.mconv(n,t);},
   loadL2:function(url,cb){loadL2Player(url,{blade:0xdfe8ff,emis:0x3a5fb0,glow:0x5aa9ff,guard:0x8b7bff},cb);}});}catch(e){console.warn('moradores',e);}/* [moradores] NPCs com rotina (servidor/moradores.js) */
-try{IsoMouse.init({livre:function(){return NAV.iso||!NAV.locked;},iso:function(){return NAV.iso&&!MOUSE.touch;},getS:function(){return S;},chaoCursor:chaoCursor,mobEm:function(x,y){return mobNoClique(x,y);},alcance:function(m){return alcanceBasico(m.r||.5);},vai:function(x,z,y,marca){tgt={x:x,z:z};if(marca||(y&&tmark.visible)){IsoMouse.poe(tmark,x,y,z,altChao);}else if(tmark.visible&&!y)tmark.visible=false;},para:function(){tgt=null;tmark.visible=false;},indo:function(){return tgt;},teclas:function(){return !!(keys.w||keys.a||keys.s||keys.d||keys.arrowup||keys.arrowdown||keys.arrowleft||keys.arrowright);}});}catch(e){console.warn('iso',e);}
+try{IsoMouse.init({livre:function(){return NAV.iso||!NAV.locked;},iso:function(){return NAV.iso&&!MOUSE.touch;},getS:function(){return S;},chaoCursor:chaoCursor,mobEm:function(x,y){return mobNoClique(x,y);},alcance:function(m){return alcanceBasico(m.r||.5);},vai:function(x,z,y,marca){tgt={x:x,z:z};if(marca||(y&&tmark.visible)){IsoMouse.poe(tmark,x,y,z,altChao);}else if(tmark.visible&&!y)tmark.visible=false;},para:function(){tgt=null;tmark.visible=false;},indo:function(){return tgt;},poe:function(m){poeAlvo(m);},vivo:function(m){return !m.dead&&MOBS.indexOf(m)>=0;},teclas:function(){return !!(keys.arrowup||keys.arrowdown||keys.arrowleft||keys.arrowright);}});}catch(e){console.warn('iso',e);}
 try{AcoesL2.init({getS:function(){return S;},rig:function(){return vrm;},playClip:playClip,social:function(r){return Guardiao.social(r);}});}catch(e){console.warn('acoes',e);}
 try{ChaoItens.init({agacha:function(){try{AcoesL2.pega();}catch(_){}},THREE:THREE,scene:scene,camera:function(){return camera;},getS:function(){return S;},envia:function(o){Net.enviar(o);},chao:function(x,z){return getGroundHeight(x,z,S.py);},loader:window.L2Cache?L2Cache.loader():new THREE.GLTFLoader(),canvas:gc,
   anda:function(x,z){tgt={x:x,z:z};tmark.visible=false;},andando:function(){return !!tgt;},para:function(){tgt=null;},som:function(n){try{SomL2.ui(n);}catch(_){}},msg:function(t){try{Chat.sistema(t);}catch(_){sysMsg(t);}},

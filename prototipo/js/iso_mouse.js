@@ -1,23 +1,29 @@
 /* iso_mouse.js — [iso-mouse 29/12/2026] camera isometrica no PC: clicar no chao anda (dono: "teria que poder clicar no chao e andar, hoje so o WASD, ta injogavel").
-   Esquerdo no chao = anda (segurando, segue o cursor); esquerdo no mob = chega no alcance e bate (segurando, continua); direito ou Shift+esquerdo = golpe parado na direcao do cursor. WASD manda e cancela o clique.
-   IsoMouse.init({ iso(), getS(), chaoCursor(cx,cy), mobEm(cx,cy), alcance(m), vai(x,z,y,marca), para(), indo(), teclas() }); .baixo(e) = true se tratou; .solta(e); .tick(dt) antes do golpe basico (liga S.isoAtk); .mob() = alvo do clique. */
+   Esquerdo no chao = anda (segurando, segue o cursor); esquerdo no mob = da foco nele (chega no alcance e continua batendo, como no Albion); direito, Shift+esquerdo ou ESPACO = golpe parado na direcao do cursor. Espaco sem foco em cima de um mob = da foco nele; com foco, volta a bater no foco (dono 01/01/2027). Clicar no chao anda e para de bater, o foco continua marcado. WASD manda e cancela o clique.
+   IsoMouse.init({ iso(), getS(), chaoCursor(cx,cy), mobEm(cx,cy), alcance(m), vai(x,z,y,marca), para(), indo(), teclas() }); .baixo(e) = true se tratou; .solta(e); .tick(dt) antes do golpe basico (liga S.isoAtk); .foco() = mob com foco; .alvo() = o mesmo, so enquanto esta atacando ele. */
 (function(){
   'use strict';
-  var M = window.IsoMouse = {}, op = null, anda = false, seg = false, mob = null, uma = false, dir = false, cx = 0, cy = 0, tR = 0, preso = 0, perto = 1e9, gx = 0, gz = 0, an0 = null, sobre = false;
+  var M = window.IsoMouse = {}, op = null, anda = false, dir = false, cx = 0, cy = 0, tR = 0, preso = 0, perto = 1e9, gx = 0, gz = 0, sobre = false, foco = null, ataca = false, esp = false, tE = 0, anE = null;
   M.init = function(o){ op = o; };
-  M.mob = function(){ return mob; };
-  M.limpa = function(){ anda = seg = uma = dir = false; mob = null; if(op) op.getS().isoAtk = false; };
+  M.foco = function(){ return foco; };
+  M.alvo = function(){ return ataca ? foco : null; };
+  M.larga = function(){ if(foco){ foco = null; op.poe(null); } ataca = false; };
+  function daFoco(m){ op.para(); foco = m; ataca = true; op.poe(m); }
+  M.limpa = function(){ ataca = false; anda = dir = esp = false; tE = 0; if(op) op.getS().isoAtk = false; };
   function anda1(marca){ var p = op.chaoCursor(cx, cy), S = op.getS(); if(!p) return; if(Math.hypot(p.x - S.px, p.z - S.pz) < .7){ if(!marca) op.para(); return; } op.vai(p.x, p.z, p.y, marca); preso = 0; }
   M.baixo = function(e){
     if(!op || !op.iso() || e.pointerType !== 'mouse') return false; cx = e.clientX; cy = e.clientY; var S = op.getS();
     if(e.button === 2 || (e.button === 0 && e.shiftKey)){ M.limpa(); op.para(); dir = true; return true; }
     if(e.button !== 0) return true;
     M.limpa(); if(S.pdead) return true;
-    var m = op.mobEm(cx, cy); if(m){ mob = m; seg = uma = true; an0 = S.anim; return true; }
+    var m = op.mobEm(cx, cy); if(m){ daFoco(m); return true; }
     anda = true; tR = .12; anda1(true); return true;
   };
-  M.solta = function(e){ if(!op || e.pointerType !== 'mouse') return; if(e.button === 2 || e.button === 0){ dir = false; } if(e.button === 0){ anda = false; seg = false; } };
-  window.addEventListener('pointermove', function(e){ if(e.pointerType === 'mouse'){ cx = e.clientX; cy = e.clientY; sobre = !!(e.target && (e.target.tagName === 'CANVAS' || e.target.id === 'gest' || e.target.id === 'nomesTela')); if(!(e.buttons & 1) && (anda || seg)) M.solta({ pointerType: 'mouse', button: 0 }); if(!(e.buttons & 3)) dir = false; } }, true);      /* botao solto fora da janela: nao continua seguindo o cursor */
+  /* Espaco: segurou = continua batendo; toque rapido = pelo menos um golpe (vale por 0,6 s se outro golpe ainda estiver saindo) */
+  M.espaco = function(){ var S = op && op.getS(); if(!op || !op.iso() || S.pdead) return; M.limpa(); if(foco){ ataca = true; return; } var m = op.mobEm(cx, cy); if(m){ daFoco(m); return; } op.para(); esp = true; tE = .6; anE = S.anim; };
+  window.addEventListener('keyup', function(e){ if(e.code === 'Space') esp = false; }, true);
+  M.solta = function(e){ if(!op || e.pointerType !== 'mouse') return; if(e.button === 2 || e.button === 0){ dir = false; } if(e.button === 0) anda = false; };
+  window.addEventListener('pointermove', function(e){ if(e.pointerType === 'mouse'){ cx = e.clientX; cy = e.clientY; sobre = !!(e.target && (e.target.tagName === 'CANVAS' || e.target.id === 'gest' || e.target.id === 'nomesTela')); if(!(e.buttons & 1) && anda) M.solta({ pointerType: 'mouse', button: 0 }); if(!(e.buttons & 3)) dir = false; } }, true);      /* botao solto fora da janela: nao continua seguindo o cursor */
   window.addEventListener('pointerup', function(e){ M.solta(e); }, true);
   window.addEventListener('blur', function(){ M.limpa(); });
   /* [clique-l2 29/12/2026] a marca do clique do proprio L2: Engine.MarkProjector (textura Gui021 do Engine.u, 256 px x DrawScale 0,10 = 25,6 unidades = 1,28 m; fica ate 10 s ou ate chegar) */
@@ -53,17 +59,17 @@
   }
   M.tick = function(dt){
     if(op && !(window.QUAL && QUAL.touch)) ponteiro(dt);
-    if(!op) return; var S = op.getS(); if(!op.iso() || S.pdead){ if(anda || mob || dir || S.isoAtk) M.limpa(); return; }
-    var bate = dir;
-    if(op.teclas()){ mob = null; anda = false; }
-    if(anda && !S.anim){ tR -= dt; if(tR <= 0){ tR = .08; anda1(false); } }
-    if(mob){
-      if(uma && S.anim && S.anim !== an0) uma = false;      /* o golpe do clique ja saiu */
-      if(mob.dead || (!seg && !uma)) { if(op.indo() && mob.dead) op.para(); mob = null; }
-      else if(Math.hypot(mob.x - S.px, mob.z - S.pz) <= op.alcance(mob) - .25){ if(op.indo()) op.para(); bate = true; }
-      else if(!S.anim) op.vai(mob.x, mob.z, 0, false);
+    if(!op) return; var S = op.getS(); if(!op.iso() || S.pdead){ M.larga(); if(anda || dir || esp || S.isoAtk) M.limpa(); return; }
+    if(tE > 0){ tE -= dt; if(S.anim && S.anim !== anE) tE = 0; }
+    var bate = dir || esp || tE > 0;
+    if(op.teclas()){ anda = false; ataca = false; }
+    if(foco && (!op.vivo(foco) || Math.hypot(foco.x - S.px, foco.z - S.pz) > 45)){ if(ataca && op.indo()) op.para(); M.larga(); }
+    if(foco && ataca){
+      if(Math.hypot(foco.x - S.px, foco.z - S.pz) <= op.alcance(foco) - .25){ if(op.indo()) op.para(); bate = true; }
+      else if(!S.anim) op.vai(foco.x, foco.z, 0, false);
     }
-    var g = op.indo(); if(g && !S.anim && !(S.stun > 0)){ var d = Math.hypot(g.x - S.px, g.z - S.pz); if(d < perto - .15 || Math.hypot(g.x - gx, g.z - gz) > .8){ perto = d; preso = 0; gx = g.x; gz = g.z; } else { preso += dt; if(preso > 1.2){ preso = 0; perto = 1e9; op.para(); anda = false; mob = null; } } } else { preso = 0; if(!g) perto = 1e9; }      /* parede: nao chega mais perto ha 1,2 s = desiste */
+    if(anda && !S.anim){ tR -= dt; if(tR <= 0){ tR = .08; anda1(false); } }
+    var g = op.indo(); if(g && !S.anim && !(S.stun > 0)){ var d = Math.hypot(g.x - S.px, g.z - S.pz); if(d < perto - .15 || Math.hypot(g.x - gx, g.z - gz) > .8){ perto = d; preso = 0; gx = g.x; gz = g.z; } else { preso += dt; if(preso > 1.2){ preso = 0; perto = 1e9; op.para(); anda = false; ataca = false; } } } else { preso = 0; if(!g) perto = 1e9; }      /* parede: nao chega mais perto ha 1,2 s = desiste */
     S.isoAtk = bate;
   };
 })();
