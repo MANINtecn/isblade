@@ -162,7 +162,7 @@
       var se = selG && selG.slice(0, 2) === 'e:' && (s.consum[selG.slice(2)] | 0) > 0 ? selG.slice(2) : '', ce = se && D.consumiveis[se], qe = se ? s.consum[se] | 0 : 0, ve = ce ? Math.floor(ce.preco / 2) : 0;
       h += '<div class="info fx">' + (ce ? '<div class="tx"><b>' + esc(ce.nome) + '</b><small>Você tem ' + qe.toLocaleString('pt-BR') + ' · vende por ' + ve.toLocaleString('pt-BR') + ' A cada</small></div><button type="button" data-e1="' + esc(se) + '" data-q="1">Vender 1</button>' + (qe > 1 ? '<button type="button" data-e1="' + esc(se) + '" data-q="' + qe + '">Vender ' + qe.toLocaleString('pt-BR') + ' por ' + (ve * qe).toLocaleString('pt-BR') + ' A</button>' : '') : sv ? '<div class="tx"><b style="color:' + esc(sv.cor || '#ffd166') + '">' + ((sv.en | 0) ? '+' + (sv.en | 0) + ' ' : '') + esc(sv.nome) + '</b><small>' + 'Vende por ' + prV(sv) + ' A</small>' + (window.ItemInfo ? ItemInfo.html(sv.base, sv.en) : '') + '</div>' +
         (selG[0] === 'v' ? '<button type="button" data-addv="' + esc(sv.uid) + '">Pôr na lista</button>' : '<button type="button" data-remv="' + esc(sv.uid) + '">Tirar da lista</button>') :
-        '<small>' + (b.length ? 'Toque num item para ver; toque duas vezes (ou "Pôr na lista") para vender.' : 'Nada para vender (o que está equipado não aparece).') + '</small>') + '</div>';
+        '<small>' + (b.length ? 'Toque num item para ver; toque duas vezes (ou "Pôr na lista") para vender.' : 'Nada para vender. O que está equipado e o kit inicial não aparecem.') + '</small>') + '</div>';
       h += '<div class="pe"><span class="tot">Total: <b>' + tv.toLocaleString('pt-BR') + '</b> A</span><button type="button" data-lp="1"' + (vendaSel.length ? '' : ' disabled') + '>Limpar</button><button type="button" data-ok="v"' + (vendaSel.length ? '' : ' disabled') + '>Vender</button></div>';
     }
     h += '<div class="msg" id="lojaMsg"' + (falta ? ' style="color:#ff8a5a"' : '') + '>' + esc(falta || L._msg || '') + '</div>';
@@ -190,8 +190,8 @@
     [].forEach.call(el.querySelectorAll('[data-remv]'), function(x){ x.onclick = function(){ var u = x.getAttribute('data-remv'); vendaSel = vendaSel.filter(function(q){ return q !== u; }); selG = null; desenha(); }; });
     [].forEach.call(el.querySelectorAll('[data-lp]'), function(x){ x.onclick = function(){ cesta = []; vendaSel = []; selG = null; desenha(); }; });
     [].forEach.call(el.querySelectorAll('[data-ok]'), function(x){ x.onclick = function(){
-      if(x.getAttribute('data-ok') === 'c'){ var c = cesta; cesta = []; selG = null; c.forEach(function(q){ if(op.comprar) op.comprar(lojaAtual, q.id, q.q); }); }
-      else { var v = vendaSel; vendaSel = []; selG = null; v.forEach(function(u){ if(op.vender) op.vender(u); }); }
+      if(x.getAttribute('data-ok') === 'c'){ var c = cesta; cesta = []; selG = null; if(op.comprar){ if(c.length > 1) op.comprar(lojaAtual, c.map(function(q){ return [q.id, q.q]; })); else op.comprar(lojaAtual, c[0].id, c[0].q); } }      /* [lixeira 02/01/2027] a lista vai num pedido so */
+      else { var v = vendaSel; vendaSel = []; selG = null; if(op.vender) op.vender(v.length > 1 ? v : v[0]); }
       desenha(); }; });
     [].forEach.call(el.querySelectorAll('[data-g]'), function(x){ x.onclick = function(){ if(op.arm) op.arm('guardar', { uid: x.getAttribute('data-g') }); }; });
     [].forEach.call(el.querySelectorAll('[data-r]'), function(x){ x.onclick = function(){ if(op.arm) op.arm('retirar', { uid: x.getAttribute('data-r') }); }; });

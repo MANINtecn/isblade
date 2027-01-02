@@ -419,6 +419,7 @@ export const Net = (function(){
         if(morreu !== e.morto){ e.morto = morreu; e.curA = ''; if(e.tag) desenhaTag(e); }
       });
       remotos.forEach(function(r, id){ if(!vistos[id]){ r.dentro = false; r.grp.visible = false; } });
+    } else if(m.t === 'erro' && m.k === 'outro'){ outroLogin();
     } else if(m.t === 'erro' && !N.voltando && (m.m === 'Personagem invalido.' || (m.m === 'Entre na conta.' && localStorage.getItem('isblade.conta_token'))) && !/[?&]dev=1/.test(location.search)){      /* [29/12/2026] personagem que o servidor nao conhece (servidor zerado, apagado em outro aparelho) ou conta vencida: volta para a selecao em vez de seguir sozinho, sem mobs e com itens de mentira */
       N.voltando = true; desligado = true; perdido = false; if(bannerEl) bannerEl.style.opacity = '0'; ctx.banner(m.m === 'Entre na conta.' ? 'ENTRE NA CONTA DE NOVO' : 'PERSONAGEM NÃO EXISTE MAIS', 'Voltando para a seleção de personagens...', '#ff6b6b'); try { Conta.puxar(); } catch(_){} setTimeout(function(){ location.replace('selecao.html'); }, 2500);
     } else if(m.t === 'erro'){ desligado = true; ctx.banner('SEM ACESSO', m.m || 'Conexao recusada', '#ff6b6b'); ctx.sysMsg(m.m || 'Conexao recusada');
@@ -887,6 +888,17 @@ export const Net = (function(){
   }
   window.addEventListener('online', function(){ if(perdido && !N.on && !desligado){ tentativas = 0; conectar(); } });
   document.addEventListener('visibilitychange', function(){ if(!document.hidden && perdido && !N.on && !desligado && !N.tentando){ tentativas = 0; conectar(); } });
+  /* [um-login 02/01/2027] dono: 'era para identificar que era outro login e dar disconnect'. Aviso do L2 (systemmsg), sem reconectar; o jogo para de responder e o OK volta para a selecao */
+  function outroLogin(){
+    if(N.expulso) return; N.expulso = N.voltando = true; N.sair(); desligado = true;
+    var ve = document.createElement('div'), ido = false; ve.style.cssText = 'position:fixed;inset:0;z-index:10049;background:rgba(0,0,0,.55)'; document.body.appendChild(ve);
+    var vai = function(){ if(ido) return; ido = true; location.replace('selecao.html'); };
+    ['keydown', 'keyup', 'mousedown', 'pointerdown', 'touchstart', 'wheel'].forEach(function(n){ window.addEventListener(n, function(e){
+      if(e.target && e.target.closest && e.target.closest('#perguntaItem') && n.indexOf('key') < 0) return;
+      e.stopImmediatePropagation(); if(n === 'keydown' && (e.key === 'Enter' || e.key === 'Escape')) vai(); }, true); });
+    try { document.exitPointerLock(); } catch(e){}
+    try { MorteL2.dialogo('Another person has logged in with the same account. You have been disconnected from the server.', 0, vai); } catch(e){ ctx.banner('OUTRO LOGIN', 'Esta conta entrou em outro aparelho.', '#ff6b6b'); setTimeout(vai, 4000); }
+  }
   function conectar(){
     if(desligado) return;
     if(reconectar){ clearTimeout(reconectar); reconectar = 0; }
@@ -954,7 +966,7 @@ export const Net = (function(){
     atualizaRemotos(dt); atualizaAlvo(); atualizaCoroas(); if(window.RemoteVis) RemoteVis.tick(dt);
   };
   /* chamados pelo jogo */
-  N.inv = function(k, uid, slot){ if(!N.on) return false; send({ t: 'inv', k: k, uid: uid || '', slot: slot || '' }); return true; };      /* inventario: o servidor decide */
+  N.inv = function(k, uid, slot, qtd){ if(!N.on) return false; send({ t: 'inv', k: k, uid: uid || '', slot: slot || '', qtd: qtd || undefined }); return true; };      /* inventario: o servidor decide */
   N.loja = function(k, o){ if(!N.on) return false; send(Object.assign({ t: 'loja', k: k }, o || {})); return true; };
   N.claPede = function(k, o){ if(!N.on) return false; send(Object.assign({ t: 'cla', k: k }, o || {})); return true; };      /* [cla-npc] janela do Mestre de Clas */
   N.siege = function(k, o){ if(!N.on) return false; send(Object.assign({ t: 'siege', k: k }, o || {})); return true; };      /* [siege] Arauto de Dion */

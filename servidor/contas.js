@@ -243,7 +243,7 @@ const nivelInicial = () => Math.max(1, Math.min(NIVEL_MAX, ((process.env.NIVEL_I
       if(url === '/api/personagens' || url === '/api/personagens/renomear' || url === '/api/personagens/apagar'){
         const c = quem(req); if(!c) return resp(res, 401, { erro: 'Entre na conta.' }); migra(c);
         const mexeu = () => { c.dados.rev++; grava(); };
-        if(url === '/api/personagens' && req.method === 'GET') return resp(res, 200, { pers: c.pers });
+        if(url === '/api/personagens' && req.method === 'GET') return resp(res, 200, { pers: c.pers, agora: Date.now() });
         if(req.method !== 'POST') return resp(res, 405, { erro: 'metodo' });
         const b = await corpo(req);
         if(url === '/api/personagens'){

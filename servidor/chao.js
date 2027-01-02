@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 let X = null, T = null, seq = 1;
 const MAX = 400;                                                   /* por canal: passou disso, some o mais antigo */
-function carrega(){ try { T = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'prototipo', 'data', 'espolios.json'), 'utf8')); } catch(e){ console.error('chao: sem espolios.json', e.message); } return T; }
+function carrega(){ try { T = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'prototipo', 'data', 'espolios.json'), 'utf8')); T.jogar = T.jogar || 4.5; } catch(e){ console.error('chao: sem espolios.json', e.message); } return T; }
 carrega();
 const faixa = (L, nv) => { let r = L[0]; for(const f of L) if(nv >= f.nv) r = f; return r; };
 /* cada categoria sorteia no maximo 1 item (aCis); peso = 4o numero (sem ele, igual para todos) */
@@ -40,6 +40,18 @@ function solta(c, L, x, z, K, o){                                  /* L = [{id, 
   if(K.isBot || K.ia) novos.forEach((i, n) => setTimeout(() => { if(c.chao && c.chao.get(i.id) === i && c.jog.get(K.id) === K) pega(c, K, i.id, true); }, 1800 + n * 700));      /* bots recolhem o que derrubaram */
   return novos;
 }
+/* [adena 02/01/2027] dono: "a adena tem que existir fisicamente como item; o pessoal ajuda os novatos jogando". Como no RequestDropItem do aCis: o jogador joga perto dele e qualquer um pega na hora
+   (sem preferencia). So a adena por enquanto. Devolve '' ou o erro. */
+const JOGADOS = 20;                                                 /* por jogador no canal: montinhos demais empurrariam os itens dos outros para fora do limite MAX */
+function joga(c, J, q, x, z){
+  if(!J.pers || J.morto) return 'Você não pode fazer isso agora.';
+  const inv = X.Inv.garante(J.pers); q = Number(q); if(!Number.isSafeInteger(q) || q < 1 || q > inv.adena) return 'Quantidade inválida.';
+  const M = c.chao || (c.chao = new Map()); let n = 0; for(const i of M.values()) if(i.jog === J.pers.id) n++; if(n >= JOGADOS) return 'Você já deixou itens demais no chão.';
+  let dx = +x - J.x, dz = +z - J.z, d = Math.hypot(dx, dz); if(!Number.isFinite(d)){ dx = Math.sin(J.f || 0); dz = Math.cos(J.f || 0); d = 1; }
+  const k = d > T.jogar ? T.jogar / d : 1, r = v => Math.round(v * 100) / 100, i = { id: seq++, k: 'adena', q, x: r(J.x + dx * k), z: r(J.z + dz * k), dono: J.pers.id, prot: 0, fim: X.agora() + T.some, so: '', jog: J.pers.id };
+  inv.adena -= q; M.set(i.id, i); while(M.size > MAX) some(c, M.values().next().value);
+  avisa(c, i, { t: 'chao', de: [r(J.x), r(J.z)], l: [linha(i)] }); X.envia(J, { t: 'inv', inv: J.pers.inv }); X.envia(J, { t: 'chat', n: 'Sistema', c: 's', m: 'Você jogou no chão ' + q.toLocaleString('pt-BR') + ' Adena.' }); X.grava(); return '';
+}
 function avisa(c, i, o){ if(!i.so) return X.difunde(c, o); for(const P of c.jog.values()) if(ve(i, P)) X.envia(P, o); }
 function some(c, i, v){ c.chao.delete(i.id); avisa(c, i, { t: 'chaosai', id: i.id, v: v || 0 }); }
 function entra(c, J){ if(!c.chao || !c.chao.size) return; const l = [...c.chao.values()].filter(i => ve(i, J)).map(linha); if(l.length) X.envia(J, { t: 'chao', l }); }
@@ -65,4 +77,4 @@ function pega(c, J, id, longe){
   X.grava();
 }
 function limpa(canais){ const t = X.agora(); for(const L of Object.values(canais)) for(const c of L) if(c.chao) for(const i of [...c.chao.values()]) if(t > i.fim) some(c, i); }
-module.exports = { init: ctx => { X = ctx; }, carrega, tabela: () => T, sorteia, solta, entra, pega, limpa };
+module.exports = { init: ctx => { X = ctx; }, carrega, tabela: () => T, sorteia, solta, joga, entra, pega, limpa };

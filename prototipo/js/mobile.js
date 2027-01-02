@@ -273,6 +273,8 @@
       window.addEventListener('pointermove', anda, true); window.addEventListener('pointerup', solta, true); window.addEventListener('pointercancel', solta, true);
     };
     window.__mbSolta = function(x, y){      /* [arrasta-toque 26/12/2026] item da mochila solto com o dedo em cima de um botao de atalho (js/inventario_ui.js) */
+      var lx = document.querySelector('#inv .l2-inv-trash'), cl = window._selectedSkillToPlace, rl = lx && lx.getBoundingClientRect(); if(rl && rl.width && cl && cl.isConsum && window.__invLixo && x >= rl.left - 5 && x <= rl.right + 5 && y >= rl.top - 5 && y <= rl.bottom + 5){ window._selectedSkillToPlace = null; document.body.classList.remove('mb-equipa'); __invLixo('__c_' + cl.consumKey); return true; }      /* [lixeira 02/01/2027] */
+      if(cl && cl.consumKey === 'adena'){ window._selectedSkillToPlace = null; document.body.classList.remove('mb-equipa'); var fo = document.elementFromPoint(x, y); if(window.__invChao && !(fo && fo.closest && fo.closest('#inv'))) __invChao('adena', x, y); return true; }      /* [adena 02/01/2027] soltou fora da mochila = joga no chao; adena nao vira atalho */
       var rp = poc.getBoundingClientRect(), cg = window._selectedSkillToPlace; if(cg && cg.type === 'item' && x >= rp.left - 5 && x <= rp.right + 5 && y >= rp.top - 5 && y <= rp.bottom + 5 && /pocao_vida/.test(JSON.stringify(cg))){ window._selectedSkillToPlace = null; document.body.classList.remove('mb-equipa'); return true; }      /* a pocao ja mora no botao dela: soltar ali nao ocupa habilidade */
       if(cg && cg.type === 'acao') for(var a = 0; a < 3; a++){ var ra = ac[a].getBoundingClientRect(); if(x >= ra.left - 5 && x <= ra.right + 5 && y >= ra.top - 5 && y <= ra.bottom + 5){ window._selectedSkillToPlace = null; document.body.classList.remove('mb-equipa'); acPoe(a, cg.id); return true; } }
       for(var i = 0; i < 6; i++){ var r = sk[i].getBoundingClientRect(), dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2); if(dx * dx + dy * dy <= Math.pow(r.width / 2 + 5, 2)){ guarda(i + pag * 6); return true; } }
@@ -301,7 +303,7 @@
     /* ---- janelas: cabem inteiras na tela do celular (encolhe e encosta) e o X ganha area de toque de dedo ---- */
     var X = document.createElement('div'); X.id = 'mbx'; X.style.cssText = 'position:fixed;width:44px;height:44px;z-index:2147480000;display:none;touch-action:none'; document.body.appendChild(X);
     X.addEventListener('pointerdown', function(e){ e.preventDefault(); e.stopPropagation(); }); X.addEventListener('click', function(e){ e.stopPropagation(); var f = X._j; X.style.display = 'none'; if(f){ if(f.fechar) f.fechar(); else UIJanelas.fecharTopo(); } });
-    var FORA = { chat: 1, painel_morte: 1, pergunta_res: 1, netPed: 1 }, EXTRA = ['l2-sysmenu', 'siegeWin', 'claWin', 'tronoWin'];
+    var FORA = { chat: 1, painel_morte: 1, pergunta_res: 1, pergunta_item: 1, netPed: 1 }, EXTRA = ['l2-sysmenu', 'siegeWin', 'claWin', 'tronoWin'];
     function encaixa(el){
       var cs = getComputedStyle(el); if(cs.position !== 'fixed' && cs.position !== 'absolute') return null;
       var w = el.offsetWidth, h = el.offsetHeight; if(!w || !h || w >= innerWidth - 4) return null;

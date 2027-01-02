@@ -73,7 +73,7 @@
     s.textContent = [
       '#inv, #inv.invui{',
       '  position:fixed !important;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9000;',
-      '  width:256px !important;height:401px !important;box-sizing:border-box !important;',
+      '  width:256px !important;height:401px !important;max-height:none !important;box-sizing:border-box !important;',      /* [lixeira 02/01/2027] o max-height de 90vh antigo cortava a adena e a lixeira no celular; quem encolhe e o encaixa() do mobile.js */
       '  background:url("assets/ui/ikarustm/FrameBackLeft.png") no-repeat 0 0,url("assets/ui/ikarustm/FrameBackRight.png") no-repeat 240px 0,url("assets/ui/ikarustm/FrameBackMid.png") repeat-x 0 0 !important;',
       '  background-size:16px 32px !important;',
       '  border:none !important;border-radius:0 !important;',
@@ -109,8 +109,8 @@
       '.l2-item-slot[draggable="true"]:active{cursor:grabbing;}',
       '.l2-adena-txt{position:absolute;left:110px;top:336px;width:90px;text-align:right;font:11px Tahoma,Arial,sans-serif;color:#dcdcdc;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
       '.l2-inv-recipe{position:absolute;left:14px;top:331px;width:34px;height:34px;cursor:pointer;background:transparent;}',
-      '.l2-inv-trash{position:absolute;left:208px;top:331px;width:34px;height:34px;cursor:pointer;background:transparent;}',
-      '.l2-inv-trash:hover{filter:drop-shadow(0 0 4px #ff6a5a);}',
+      '.l2-inv-trash{position:absolute;left:208px;top:331px;width:34px;height:34px;cursor:pointer;background:url("assets/ui/exported/L2UI_CH3/Texture/inventory_trash.png") no-repeat 0 0;}',      /* [lixeira 02/01/2027] textura nativa: faltava, a lixeira era invisivel */
+      '.l2-inv-trash:hover{background-image:url("assets/ui/exported/L2UI_CH3/Texture/inventory_trash_over.png");}.l2-inv-trash.solta{background-image:url("assets/ui/exported/L2UI_CH3/Texture/inventory_trash_drag.png");}',
       '.l2-inv-tooltip{position:absolute;left:262px;top:0;width:210px;padding:8px 10px;background:#090d16 url("assets/ui/TargetBack.png") repeat;border:1px solid #3c301c;border-radius:2px;box-shadow:0 8px 24px rgba(0,0,0,0.9), inset 0 0 0 1px #8a7038;z-index:9999;pointer-events:all;}',
       '.l2-inv-tooltip b{display:block;font-size:12px;color:#ffd166;font-family:"Cinzel", Georgia, serif;}',
       '.l2-inv-tooltip small{display:block;font-size:10px;color:#8fa4c2;margin-top:2px;}',
@@ -163,6 +163,23 @@
       }
     }
 
+    /* [lixeira 02/01/2027] como no InventoryWnd.uc: pergunta antes de destruir (systemmsg 74) e, na pilha, quantos (systemmsg 73) */
+    function jogaFora(u){
+      var c = u && u.indexOf('__c_') === 0 ? u.slice(4) : '', it = c ? null : acha(u), n = c === 'adena' ? E.adena | 0 : c ? (consums[c] | 0) : 1; if(c ? !n : !it) return;
+      var nome = c ? (consumDefs[c] || { name: c }).name : op.nome(it) + ((it.en | 0) ? ' +' + (it.en | 0) : '');
+      MorteL2.dialogo(n > 1 ? 'How many of your ' + nome + '(s) do you wish to destroy?' : 'Do you wish to destroy your ' + nome + '?', n, function(q){ if(q > 0){ sel = null; op.descartar(u, q); } });
+    }
+    window.__invLixo = jogaFora;
+    /* [adena 02/01/2027] soltar fora da janela = jogar no chao (systemmsg 71 com o NumberPad; 1 so = "You are attempting to drop"). x, y = ponto da tela; sem ele, cai na frente do personagem */
+    window.__invChao = function(k, x, y){
+      var n = E.adena | 0, p = null; if(k !== 'adena' || n < 1 || !op.jogar) return; if(x !== undefined && op.chaoEm) try { p = op.chaoEm(x, y); } catch(_){}
+      MorteL2.dialogo(n > 1 ? 'How many of your Adena(s) do you wish to discard?' : 'You are attempting to drop Adena. Do you wish to continue?', n, function(q){ if(q > 0){ sel = null; op.jogar(q, p); } });
+    };
+    if(!U._fora){ U._fora = 1;
+      var noMundo = function(e){ var d = window._l2DragItem, t = e.target; return d && d.uid === '__c_adena' && t && (t.tagName === 'CANVAS' || t.id === 'nomesTela'); };
+      window.addEventListener('dragover', function(e){ if(noMundo(e)){ e.preventDefault(); e.dataTransfer.dropEffect = 'move'; } });
+      window.addEventListener('drop', function(e){ if(noMundo(e)){ e.preventDefault(); window._l2DragItem = null; window.__invChao('adena', e.clientX, e.clientY); } });
+    }
     var h = [
       '<div class="l2-inv-title">Inventory</div>',
       '<button type="button" class="l2-inv-close" data-a="fechar" title="Fechar (I)"></button>',
@@ -206,7 +223,11 @@
       };
       var ldC = (E.lojaDados && E.lojaDados.consumiveis) || {}, ssAuto = E.ssAuto || [];      /* [soulshot 05/12/2026] todos os tiros (grau, Blessed) vem da loja.json */
       Object.keys(ldC).forEach(function(k){ if(ldC[k].ss || ldC[k].siege || ldC[k].bau || ldC[k].flecha || ldC[k].gema || ldC[k].esp || ldC[k].encanta || ldC[k].cristal !== undefined) consumDefs[k] = { name: ldC[k].nome, ico: k, id: k, ss: ldC[k].ss ? 1 : 0, fl: ldC[k].flecha ? 1 : 0, esp: ldC[k].esp ? 1 : 0 }; });      /* [siege] a Insignia do Trono tambem aparece na mochila */
+      /* [adena 02/01/2027] dono: a adena existe como item, com o icone e a pilha, e o total continua embaixo */
+      consumDefs.adena = { name: 'Adena', ico: 'adena', id: 'adena', esp: 1, moeda: 1 };
+      if((E.adena | 0) > 0) bagItens.unshift({ uid: '__c_adena', base: 'adena', id: 'adena', name: 'Adena', ico: 'adena', isConsum: true, qtd: E.adena | 0 });
       for(var cKey in consumDefs){
+        if(cKey === 'adena') continue;
         var qtd = consums[cKey];
         if(qtd !== undefined && qtd > 0){
           bagItens.push({
@@ -237,7 +258,7 @@
             h.push(
               '<div class="l2-item-slot' + (sel === it.uid ? ' sel' : '') + '" draggable="true" data-u="' + esc(it.uid) + '" data-bag="1" title="' + esc(it.name) + ' (x' + it.qtd + ') - ' + (consumDefs[it.base] && consumDefs[it.base].ss ? 'Clique direito liga/desliga o uso automático' + (ssOn ? ' (LIGADO)' : '') : consumDefs[it.base] && consumDefs[it.base].fl ? 'Munição do arco do mesmo grau (gasta sozinha)' : 'Clique direito para usar') + '" style="left:' + sx + 'px;top:' + sy + 'px;' + (TOQ ? 'touch-action:none;' : '') + (ssOn ? 'box-shadow:0 0 0 2px #ffe066,0 0 8px rgba(255,224,102,.85);' : '') + '">' +
                 '<img src="assets/icones/' + it.ico + '.png" width="32" height="32" alt="" style="display:block;width:32px;height:32px;pointer-events:none;" onerror="this.onerror=null;this.src=\'assets/icones/pocao_vida.png\';"/>' +
-                '<span class="en" style="color:#ffd166;font-size:8px;">' + (it.qtd > 999 ? (it.qtd / 1000).toFixed(0) + 'k' : it.qtd) + '</span>' +
+                '<span class="en" style="color:#ffd166;font-size:8px;">' + (it.qtd > 999999 ? Math.floor(it.qtd / 1e5) / 10 + 'm' : it.qtd > 999 ? Math.floor(it.qtd / 1000) + 'k' : it.qtd) + '</span>' +
               '</div>'
             );
           } else {
@@ -266,16 +287,18 @@
         if(sel.indexOf('__c_') === 0){
           var cKey = sel.replace('__c_', '');
           var cDef = consumDefs[cKey] || { name: cKey, ico: cKey, id: cKey };
-          var qtdC = consums[cKey] || 1;
+          var qtdC = (cDef.moeda ? E.adena | 0 : consums[cKey] || 1).toLocaleString('pt-BR');
           h.push(
             '<div class="l2-inv-tooltip">',
             '  <b style="color:#ffd166">' + esc(cDef.name) + '</b>',
-            '  <small>' + (cDef.esp ? 'Material' : 'Consumível') + ' · Quantidade: ' + qtdC + '</small>',
+            '  <small>' + (cDef.moeda ? 'Moeda' : cDef.esp ? 'Material' : 'Consumível') + ' · Quantidade: ' + qtdC + '</small>',
             (window.ItemInfo ? ItemInfo.consumo(ldC[cKey]) : ''),
             '  <small style="color:#8fa4c2;margin-top:4px;display:block;">' + (cDef.ss ? (TOQ ? 'Uso automático (' : 'Clique direito liga/desliga o uso automático (') + (ssAuto.indexOf(cKey) >= 0 ? 'LIGADO' : 'desligado') + '). Só vale no grau da sua arma.' : cDef.fl ? 'Munição do arco do mesmo grau: gasta 1 por tiro.' : cDef.esp ? '' : TOQ ? '' : 'Dica: Clique com o botão direito para usar imediatamente.') + '</small>',
             '  <div class="l2-inv-tooltip-bts">',
             cDef.esp ? '' : '    <button type="button" class="l2-inv-btn" data-a="usar" data-v="' + esc(cDef.id) + '">' + (cDef.ss ? (ssAuto.indexOf(cKey) >= 0 ? 'DESLIGAR' : 'LIGAR') : 'USAR') + '</button>',
             (TOQ && !cDef.esp ? '    <button type="button" class="l2-inv-btn" data-a="atalho" data-v="' + esc(sel) + '">ATALHO</button>' : ''),
+            cDef.moeda ? '    <button type="button" class="l2-inv-btn" data-a="chao" data-v="adena">JOGAR NO CHÃO</button>' : '',
+            '    <button type="button" class="l2-inv-btn pe" data-a="desc" data-v="' + esc(sel) + '">DESCARTAR</button>',
             '  </div>',
             '</div>'
           );
@@ -292,7 +315,7 @@
               TOQ ? '' : '  <small style="color:#8fa4c2;margin-top:4px;display:block;">Dica: Botão direito para ' + (slotEq ? 'desequipar' : 'equipar') + ' ou arraste para ' + (slotEq ? 'a bolsa' : 'o corpo') + '.</small>',
               '  <div class="l2-inv-tooltip-bts">',
               (slotEq ? '<button type="button" class="l2-inv-btn" data-a="tirar" data-v="' + slotEq + '">TIRAR</button>' : '<button type="button" class="l2-inv-btn" data-a="equip" data-v="' + esc(it.uid) + '">EQUIPAR</button>'),
-              (slotEq ? '' : '<button type="button" class="l2-inv-btn pe" data-a="desc" data-v="' + esc(it.uid) + '">' + (conf === it.uid ? 'CONFIRMAR' : 'DESCARTAR') + '</button>'),
+              (slotEq ? '' : '<button type="button" class="l2-inv-btn pe" data-a="desc" data-v="' + esc(it.uid) + '">DESCARTAR</button>'),
               '  </div>',
               '</div>'
             );
@@ -312,7 +335,7 @@
     h.push(
       '<div class="l2-adena-txt" title="' + (E.adena | 0) + ' Adena">' + (E.adena | 0).toLocaleString('en-US') + '</div>',
       '<div class="l2-inv-recipe" title="Livro de Receitas (Crystallize / Recipe)"></div>',
-      '<div class="l2-inv-trash" title="Lixeira (Arraste itens aqui para descartar)"></div>'
+      '<div class="l2-inv-trash" data-a="lixo" title="Lixeira: arraste o item até aqui"></div>'
     );
     /* peso (InvenWeight do xdat em 117,372: barra de 85 px com as 4 cores do DetailStatusWnd.uc - ate 50%, 66,66%, 80% e acima) */
     var carga = (window.S && S.nat && S.nat.carga) || 0, peso = (window.L2Peso && L2Peso.pronto()) ? L2Peso.carregado() : -1;
@@ -343,7 +366,7 @@
       // Consumível -> Usa imediatamente
       if(u.indexOf('__c_') === 0){
         var cKey = u.replace('__c_', '');
-        op.usar && op.usar(cKey);
+        if(cKey !== 'adena') op.usar && op.usar(cKey);
         sel = null; conf = '';
         return;
       }
@@ -376,7 +399,7 @@
 
       if(u.indexOf('__c_') === 0){
         var cKey = u.replace('__c_', '');
-        op.usar && op.usar(cKey);
+        if(cKey !== 'adena') op.usar && op.usar(cKey);
         sel = null; conf = '';
         return;
       }
@@ -431,7 +454,7 @@
         var cKey = u.replace('__c_', '');
         var def = consumDefs[cKey] || { name: cKey, ico: cKey, id: cKey };
         payload = JSON.stringify({
-          type: 'item',
+          type: def.moeda ? 'moeda' : 'item',
           id: def.id,
           name: def.name,
           ico: 'assets/icones/' + def.ico + '.png',
@@ -456,6 +479,7 @@
     box.ondragover = function(ev){
       ev.preventDefault();
       ev.dataTransfer.dropEffect = 'move';
+      var lx = box.querySelector('.l2-inv-trash'); if(lx) lx.classList.toggle('solta', ev.target === lx);
     };
 
     box.ondrop = function(ev){
@@ -477,9 +501,7 @@
       // 1. Soltar na Lixeira (Descartar)
       var trashEl = ev.target.closest('.l2-inv-trash');
       if(trashEl){
-        if(!dragInfo.isEquipped && !dragInfo.isConsum){
-          op.descartar(dragInfo.uid);
-        }
+        trashEl.classList.remove('solta'); jogaFora(dragInfo.uid);
         window._l2DragItem = null;
         return;
       }
@@ -531,9 +553,10 @@
       }
       if(a === 'usar'){ op.usar && op.usar(v); sel = null; conf = ''; return; }
       if(a === 'desc'){
-        if(conf === v){ op.descartar(v); sel = null; conf = ''; return; }
-        conf = v; U.render(box, E, op); return;
+        jogaFora(v); return;
       }
+      if(a === 'chao'){ window.__invChao(v); return; }
+      if(a === 'lixo'){ if(sel) jogaFora(sel); return; }      /* toque: escolhe o item e toca na lixeira */
       var u = t.getAttribute('data-u');
       if(u){
         sel = (sel === u ? null : u);

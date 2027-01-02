@@ -770,8 +770,8 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <script src="js/pwa.js" defer></script><script src="js/instalar_ios.js?v=1" defer></script>
   <!-- <<< CLAUDE [pwa] -->
-<script src="js/conta.js?v=5"></script><script>Conta.fluxo();</script>
-<script src="js/mobile.js?v=57"></script>
+<script src="js/conta.js?v=7"></script><script>Conta.fluxo();</script>
+<script src="js/mobile.js?v=58"></script>
 <script src="js/qualidade.js?v=7"></script><script src="js/nomes_tela.js?v=1"></script><script src="js/chao_itens.js?v=3"></script>
 <script src="js/voz.js?v=2"></script><script src="js/conjura_l2.js?v=10"></script><script src="js/dano_tela.js?v=13"></script><script src="js/ss_l2.js?v=4"></script>
 <script src="js/aura_chefe.js?v=3"></script>
@@ -780,7 +780,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/clerigo_fx.js?v=9"></script>
 <script src="js/l2fx.js?v=28"></script>
 <script src="js/marca_area.js?v=1"></script><script src="js/mira_skill.js?v=1"></script><script src="js/veneno_l2.js?v=4"></script>
-<script src="js/morte_l2.js?v=1"></script>
+<script src="js/morte_l2.js?v=2"></script>
 <script src="js/vfx_l2.js?v=5"></script>
 <script src="js/flecha_l2.js?v=1"></script>
 <script src="js/mob_fx.js?v=3"></script>
@@ -796,11 +796,11 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/chat.js?v=6"></script>
 <script src="js/musica.js?v=2"></script>
 <script src="js/alvo_l2.js?v=30"></script>
-<script src="js/item_info.js?v=3"></script><script src="js/loja.js?v=15"></script>
+<script src="js/item_info.js?v=3"></script><script src="js/loja.js?v=16"></script>
 <script src="js/arma_grau.js?v=55"></script><script src="js/armadura_l2.js?v=2"></script>
 <script src="js/expedicao.js?v=8"></script>
 <script src="js/modo_camera.js?v=1"></script>
-<script src="js/inventario_ui.js?v=52"></script>
+<script src="js/inventario_ui.js?v=53"></script>
 <script src="js/skills_ui.js?v=43"></script>
 <script src="js/moradores.js?v=3"></script>
 <script src="js/cor_viva.js?v=2"></script>
@@ -813,7 +813,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/ceu_l2.js?v=7"></script>
 <script src="js/agua_l2.js?v=2"></script>
 <script src="js/status.js?v=41"></script><script src="js/acoes_l2.js?v=1"></script><script src="js/iso_mouse.js?v=3"></script><script src="js/iso_furo.js?v=3"></script>
-<script src="js/opcoes_l2.js?v=23"></script>
+<script src="js/opcoes_l2.js?v=24"></script>
 <script src="js/l2_teleport.js?v=6"></script>
 <script src="js/mapa_l2.js?v=15"></script>
 <script src="js/siege_ui.js?v=2"></script>
@@ -830,7 +830,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/horizonte.js?v=3"></script>
 <script src="js/painel_bots.js?v=8"></script>
 <script src="js/painel_admin.js?v=22"></script>
-<script src="js/ui_janelas.js?v=3"></script>
+<script src="js/ui_janelas.js?v=4"></script>
 <link rel="stylesheet" href="css/barra_l2.css?v=4">
 <link rel="stylesheet" href="css/ponteiro_l2.css?v=1">
 </head>
@@ -1298,7 +1298,7 @@ window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 
 import { Guardiao } from './js/guardiao.js?v=56';
-import { Net } from './js/net.js?v=110';
+import { Net } from './js/net.js?v=111';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -3604,7 +3604,7 @@ if (window.MundoCampo) MundoCampo.carregar(THREE, scene, { baixa: QUAL.nivel ===
   if (/[?&]malha=1/.test(location.search)) MundoCampo.verMalha(true);/* [malha] */
   if (window.Lagos) Lagos.carregar(THREE, scene, { baixa: QUAL.nivel === 'baixa' }).catch(function(e){ console.warn('lagos', e); });/* [lagos] bacias fechadas do terreno, com agua propria (nao e o mar) */
   if (typeof waterMesh !== 'undefined') waterMesh.visible = false;/* [mar] o mar da ilha antiga (plano em -4,6) vazava no terreno novo (falsa lagoa perto da cidade, Pantano alagado); o mundo aberto e fechado por cordilheira e os mapas tem a propria agua */
-  if (window.MapaVivo && MapaVivo.init(THREE, scene, { baixa: QUAL.nivel === 'baixa', renderer: renderer, preparar: prepShaders })) { var _lc = /[?&]local=(curuma|fortress|pantano|dion)/.exec(location.search) || (/[?&]talking=1/.test(location.search) ? null : [0, 'dion']), _sp = _lc && MapaVivo.spawn(_lc[1]);      /* [dion] 21/11: sem ?local= o jogo comeca em Dion (a vila de Talking Island so com ?talking=1) */ if (_sp && _lc[1] === 'dion') { window.__DION_ESPERA = true; MapaVivo.precarrega('dion'); Oclusao.init('assets/maps/dion/dion_visivel.bin?v=2'); Lod.init({ baixa: QUAL.nivel === 'baixa' }); var _wd = setInterval(function () { if (MapaVivo.pronto('dion') || performance.now() > 90000) { clearInterval(_wd); var _gp = posSalva(_sp); S.px = _gp[0]; S.pz = _gp[1]; S.py = _gp[2]; S.vx = 0; S.vz = 0; MUNDO_ULT = [S.px, S.pz]; window.__DION_PRONTO = true;      /* [posicao 23/11/2026] recarregar a pagina continua onde estava */ } }, 150); } else if (_sp) { S.px = _sp[0]; S.pz = _sp[1]; S.py = _sp[2]; MUNDO_ULT = [S.px, S.pz]; } }/* [pagina-unica] */
+  if (window.MapaVivo && MapaVivo.init(THREE, scene, { baixa: QUAL.nivel === 'baixa', renderer: renderer, preparar: prepShaders })) { var _lc = /[?&]local=(curuma|fortress|pantano|dion)/.exec(location.search) || (/[?&]talking=1/.test(location.search) ? null : [0, 'dion']), _sp = _lc && MapaVivo.spawn(_lc[1]);      /* [dion] 21/11: sem ?local= o jogo comeca em Dion (a vila de Talking Island so com ?talking=1) */ if (_sp && _lc[1] === 'dion') { window.__DION_ESPERA = true; MapaVivo.precarrega('dion'); Oclusao.init('assets/maps/dion/dion_visivel.bin?v=2'); Lod.init({ baixa: QUAL.nivel === 'baixa' }); var _wd = setInterval(function () { if (performance.now() > 90000 || (MapaVivo.pronto('dion') && posBusca())) { clearInterval(_wd); var _gp = posSalva(_sp); S.px = _gp[0]; S.pz = _gp[1]; S.py = _gp[2]; S.vx = 0; S.vz = 0; MUNDO_ULT = [S.px, S.pz]; window.__DION_PRONTO = true;      /* [posicao 23/11/2026] recarregar a pagina continua onde estava */ } }, 150); } else if (_sp) { S.px = _sp[0]; S.pz = _sp[1]; S.py = _sp[2]; MUNDO_ULT = [S.px, S.pz]; } }/* [pagina-unica] */
   SAIDAS.forEach(function(s){ if (s.gate && s.gate.group) s.gate.group.visible = false; var bx = s.gx + s.nx, bz = s.gz + s.nz; for (var k = OBST.length - 1; k >= 0; k--) { if (Math.hypot(OBST[k].x - bx, OBST[k].z - bz) < 2.6) OBST.splice(k, 1); } });
 }).catch(function(e){ console.warn('mundo', e); if (window.PerfLog) PerfLog.marca('mundo_falhou', { m: String(e && e.message || e).slice(0, 120) }); });
 
@@ -11603,14 +11603,22 @@ function hurtPlayer(d,soft,quiet){if(S.pdead)return;if(d>0)lutaL2();/* ja caido:
 /* [posicao 23/11/2026] (dono): recarregar a pagina (F5) continua ONDE O PERSONAGEM ESTAVA; so volta para a praca de Dion quando MORRE ou quando ele pede (/dion, Gatekeeper, botao de voltar).
    Guarda a posicao a cada 2 s no navegador, por personagem (localStorage isblade.pos.<id>); morto = apaga (volta a Dion); mais de 7 dias ou sem chao carregado no ponto = praca. */
 function posSalvaChave(){try{return 'isblade.pos.'+(localStorage.getItem('isblade_active_character_id')||'x');}catch(_){return null;}}
+/* [posicao-conta 02/01/2027] dono: sair do PC e entrar no celular tem que nascer no mesmo lugar: a posicao vem do servidor; a do aparelho so vale se for mais nova (servidor reiniciou). Compara a IDADE das duas, nao a hora (relogio do celular pode estar errado). Pede no ultimo instante, com o mapa ja pronto */
+var POS_SRV,_posT=0;
+function posBusca(){
+  if(!_posT){_posT=performance.now();try{if(!window.Conta||!Conta.logado()){POS_SRV=null;return true;}Conta.api('GET','/api/personagens',null,function(cod,j){var id=localStorage.getItem('isblade_active_character_id'),p=cod===200&&j&&j.pers&&j.pers.find(function(c){return c.id===id;});POS_SRV=p&&p.pos&&p.pos.t?Object.assign({idade:Math.max(0,(j.agora||Date.now())-p.pos.t)},p.pos):null;});}catch(_){POS_SRV=null;}}
+  return POS_SRV!==undefined||performance.now()-_posT>6000;
+}
+function vidaDaConta(hp,pm){var t0=Date.now(),iv=setInterval(function(){if(Date.now()-t0>6e4||S.pdead){clearInterval(iv);return;}if(!window.Net||!Net.on||!S.nat)return;clearInterval(iv);setTimeout(function(){S.php=hp>=pm?S.pmax:Math.max(1,Math.min(S.pmax,hp));renderHud();},400);},100);}
 function posSalva(sp){
-  try{var k=posSalvaChave(),j=k&&JSON.parse(localStorage.getItem(k)||'null');
+  try{var k=posSalvaChave(),j=k&&JSON.parse(localStorage.getItem(k)||'null'),v=POS_SRV;
+    if(v&&(!j||v.idade<=Date.now()-(j.t||0)+3000)){if(v.m)return sp;j={x:v.x,z:v.z,y:v.y,t:Date.now()-v.idade};if(!VOLTA){S.face=v.f||0;cam.yaw=S.face+Math.PI;if(v.hp>0)vidaDaConta(v.hp,v.pm);}}
     if(!j||!isFinite(j.x)||!isFinite(j.z)||!isFinite(j.y)||Date.now()-(j.t||0)>7*864e5)return sp;
     if(!/[?&]talking=1/.test(location.search)&&Math.abs(j.x)<400&&Math.abs(j.z)<400)return sp;/* [18/12] posicao salva na vila antiga de Talking Island (o botao F10 levava para la): volta para a praca de Dion */
     var ok=(window.MapaVivo&&MapaVivo.chao&&MapaVivo.chao(j.x,j.z,j.y)!==null)||(window.MundoCampo&&MundoCampo.pronto&&MundoCampo.anda&&MundoCampo.anda(j.x,j.z));
     return ok?[j.x,j.z,j.y]:sp;}catch(_){return sp;}
 }
-function salvaPos(){try{var k=posSalvaChave();if(!k||!window.S)return;if(S.pdead||S.dead){localStorage.removeItem(k);return;}if(window.DG&&DG.on)return;if(!window.__DION_PRONTO)return;localStorage.setItem(k,JSON.stringify({x:Math.round(S.px*100)/100,z:Math.round(S.pz*100)/100,y:Math.round((S.py||0)*100)/100,t:Date.now()}));}catch(_){}}
+function salvaPos(){try{var k=posSalvaChave();if(!k||!window.S||(window.Net&&Net.expulso))return;if(S.pdead||S.dead){localStorage.removeItem(k);return;}if(window.DG&&DG.on)return;if(!window.__DION_PRONTO)return;localStorage.setItem(k,JSON.stringify({x:Math.round(S.px*100)/100,z:Math.round(S.pz*100)/100,y:Math.round((S.py||0)*100)/100,t:Date.now()}));}catch(_){}}
 setInterval(salvaPos,2000);window.addEventListener('pagehide',salvaPos);
 /* [volta 26/12/2026] (dono) recarregar devolve ao momento exato: alem da posicao, vida, estamina, recargas, direcao e camera (sessionStorage, 3 min). MP, CP, buffs e servitor voltam pelo servidor (guardaVolta em server.js).
    Troca de qualidade ou de interface: a cena congela (foto do ultimo quadro) e a carga acontece por tras dela, sem a tela de entrada em Dion. */
@@ -13470,7 +13478,8 @@ function invDoServidor(m){
   try{Loja.atualiza();}catch(_){}
 }
 /* [loja] consumiveis e loja (js/loja.js + data/loja.json): o servidor gasta e devolve o efeito */
-function lojaEstado(){var R=ITM.rarities;return {srv:INV_SRV,adena:ADENA,consum:CONSUM,todos:INV.items.map(function(i){var b=baseOf(i.base),r=R[i.rar]||{};return {uid:i.uid,base:i.base,nome:b?b.name:i.base,rar:i.rar,cor:r.css,raridade:r.name,en:i.en|0,slot:b?b.slot:'',equip:Object.keys(INV.equip).some(function(s){return INV.equip[s]===i.uid;})};}),bolsa:INV.items.filter(function(i){return !Object.keys(INV.equip).some(function(s){return INV.equip[s]===i.uid;});}).map(function(i){var b=baseOf(i.base),r=R[i.rar]||{};return {uid:i.uid,base:i.base,nome:b?b.name:i.base,rar:i.rar,cor:r.css,raridade:r.name,vm:(ArmaGrau.info(ITM,b).venda||1),vl:b&&b.l2&&b.preco>0?Loja.revendaL2(b):0,ico:window.InvUI?InvUI.icone(b,{tam:30}):''};})};}
+function doKit(b){var K=ITM.startL2||{};return Object.keys(K).some(function(c){return Array.isArray(K[c])&&K[c].indexOf(b)>=0;});}/* [lixeira] kit inicial nao se vende (is_sellable do L2) */
+function lojaEstado(){var R=ITM.rarities;return {srv:INV_SRV,adena:ADENA,consum:CONSUM,todos:INV.items.map(function(i){var b=baseOf(i.base),r=R[i.rar]||{};return {uid:i.uid,base:i.base,nome:b?b.name:i.base,rar:i.rar,cor:r.css,raridade:r.name,en:i.en|0,slot:b?b.slot:'',equip:Object.keys(INV.equip).some(function(s){return INV.equip[s]===i.uid;})};}),bolsa:INV.items.filter(function(i){return !doKit(i.base)&&!Object.keys(INV.equip).some(function(s){return INV.equip[s]===i.uid;});}).map(function(i){var b=baseOf(i.base),r=R[i.rar]||{};return {uid:i.uid,base:i.base,nome:b?b.name:i.base,rar:i.rar,cor:r.css,raridade:r.name,vm:(ArmaGrau.info(ITM,b).venda||1),vl:b&&b.l2&&b.preco>0?Loja.revendaL2(b):0,ico:window.InvUI?InvUI.icone(b,{tam:30}):''};})};}
 function usarConsumivel(id){if(!INV_SRV){gestMsg('Disponível só conectado ao servidor.');return;}if(S.pdead&&id!=='pergaminho_res')return;Net.usar(id,/^sc_/.test(id)&&S.alvoM&&!S.alvoM.dead?S.alvoM.nid:0);}/* [pergaminho-res] caido so usa o pergaminho de ressurreicao */
 window.usarConsumivel = usarConsumivel;/* [barra-l2] a barra de atalhos (l2_hud.js) chama por window: sem isso a pocao no slot nao fazia nada */
 function usouRecebido(m){
@@ -13658,8 +13667,8 @@ window.unequipSlot = unequipSlot;
 
 
 
-function discardItem(uid){som('lixo');/* [sons-l2] */
-  if(INV_SRV){Net.inv('descartar',uid);return;}
+function discardItem(uid,qtd){som('lixo');/* [sons-l2] */
+  if(INV_SRV){Net.inv('descartar',uid,'',qtd);return;}
 
 
 
@@ -13796,7 +13805,7 @@ function renderInv(){
 
   var box=$('#inv');if(!invOpen)return;
   if(window.InvUI){try{InvUI.render(box,{itm:ITM,inv:INV,st:ST,pmax:S.pmax,conj:S.conj,adena:ADENA,srv:INV_SRV,consum:CONSUM,ssAuto:SS_AUTO,lvl:S.lvl||1,lojaDados:window.Loja&&Loja.dados()},
-    {equip:equipItem,tirar:unequipSlot,descartar:discardItem,usar:usarConsumivel,fechar:function(){toggleInv(false);},statsDe:statsDe,nome:itemName});return;}catch(e){console.warn('InvUI',e);}}/* [inventario-ui] 09/11/2026: inventario com cara de jogo (js/inventario_ui.js) */
+    {equip:equipItem,tirar:unequipSlot,descartar:discardItem,jogar:function(q,p){Net.enviar({t:'jogar',q:q,x:p?p.x:undefined,z:p?p.z:undefined});},chaoEm:chaoCursor,usar:usarConsumivel,fechar:function(){toggleInv(false);},statsDe:statsDe,nome:itemName});return;}catch(e){console.warn('InvUI',e);}}/* [inventario-ui] 09/11/2026: inventario com cara de jogo (js/inventario_ui.js) */
 
 
 
@@ -18958,7 +18967,7 @@ try{MagoFX.init(THREE,FXCENA);}catch(_){}/* [mago] efeitos da Shuriken de Vento 
 try{MagoFX2.init(THREE,FXCENA);}catch(_){}try{ClerigoFX.init(THREE,FXCENA);}catch(_){}try{Object.keys(DATA.armas||{}).forEach(function(k){var w=DATA.armas[k];if(w&&w.sons)SFX.addSons(w.sons,k===WPN);});}catch(_){}/* [classes-l2] sons nativos de cada classe (so baixa os da sua) */try{L2FX.init(THREE,scene);}catch(_){}/* [l2fx] efeitos nativos do L2 (posicao absoluta) */try{ElementalFX.init(THREE,FXCENA);}catch(_){}/* [elemental] */try{GuerreiroFX.init(THREE,FXCENA);}catch(_){}try{if(window.MiraSkill)MiraSkill.init({THREE:THREE,cena:scene,chao:function(x,z){return fxChao(x,z);},sk:function(i){return SK[i];},usa:function(i){req('skill',i);},livre:function(i){var k=SK[i];return !!k&&k.pronta!==false&&(k.unlock||0)<=mastLevel()&&!S.pdead&&!(S.cd[i]>0);},mira:function(k){var f=aimAngle(curtoSk(k)),p=null;if(k.mira)p=pontoMira(k);else if(k.area){var d=Math.min(+k.range||8,8);p={x:S.px+Math.sin(f)*d,z:S.pz+Math.cos(f)*d};}return {f:p&&p.ang!==undefined?p.ang:f,x:p?p.x:S.px,z:p?p.z:S.pz,px:S.px,pz:S.pz};}});/* [mira-skill] */RemoteVis.init(THREE,scene,function(x,z){return fxChao(x,z);});}catch(_){}try{GuerreiroFX.preparar({renderer:renderer,camera:camera,scene:scene,rt:function(){if(BLOOM.on){bloomInit();return BLOOM.rt;}return null;},rig:function(){return WPN==='sword'?vrm:null;}});}catch(_){}/* [guerreiro] sobe texturas e compila os shaders dos efeitos antes da 1a skill *//* [guerreiro] *//* [clerigo] *//* [mago] skills 2 a 5 (js/mago_fx2.js) */
 try{PerfLog.init(renderer,scene,function(){var o={pg:'cidade'};try{var st=Net.status();o.mapa=st.mapa;o.canal=st.canal;o.rem=st.remotos;}catch(e){}try{o.mobs=MOBS.length;}catch(e){}try{o.dg=!!DG.on;}catch(e){}try{o.boss=!!BOSS_ON;}catch(e){}return o;});}catch(_){}/* [perf] log de desempenho (so no aparelho; Config > LOG DE DESEMPENHO) */
 try{Chat.init({enviar:function(t,c){if(malhaComando(t))return;/* [malha] */if(!Net.chat(t,c))Chat.sistema('Sem conexao com o servidor: a mensagem nao foi enviada.');}});}catch(_){}/* [chat] Enter abre; # = grupo */
-try{ItemInfo.init({base:baseOf,classe:function(){return S.classe;},veste:function(id){return Object.keys(INV.equip).some(function(s){var i=INV.equip[s]&&findItem(INV.equip[s]);return !!(i&&i.base==='l2_'+id);});}});}catch(e){console.warn('ItemInfo',e);}/* [item-info] status dos itens como no L2 */try{Loja.init({estado:lojaEstado,comprar:function(l,id,q){Net.loja('comprar',{loja:l,id:id,qtd:q});},vender:function(uid){Net.loja('vender',{uid:uid});},encantar:function(uid,perg){Net.loja('encantar',{uid:uid,perg:perg||undefined});},venderEsp:function(o){Net.loja('venderesp',o);},sa:function(uid,alvo){Net.loja('sa',{uid:uid,alvo:+alvo});},cristal:function(cor){Net.loja('cristal',{cor:cor});},arm:function(k,o){Net.arm(k,o);},desc:function(i){var b=baseOf(i.base),r=ITM.rarities[i.rar]||{};return {nome:b?b.name:i.base,cor:r.css,raridade:r.name};},usar:usarConsumivel,equip:function(id){var b=baseOf(id);if(!b||(b.weapon&&!armaServe(b)))return null;if(b.tipo&&ITM.armaduraClasse&&S.classe){var _tp=ITM.armaduraClasse[S.classe];if(_tp&&_tp.indexOf(b.tipo)<0)return null;}return {preco:b.l2&&b.preco>0?Loja.precoL2(b):0,nome:b.name,slot:b.slot,grau:b.grau||'sem',tag:grauTag(b),stats:statTxt(b.stats),tipo:ITM.slots[b.slot],ico:window.InvUI?InvUI.icone(b,{tam:30}):''};}});}catch(_){}/* [loja] tecla H = pocao; [graus] equipamento a venda */
+try{ItemInfo.init({base:baseOf,classe:function(){return S.classe;},veste:function(id){return Object.keys(INV.equip).some(function(s){var i=INV.equip[s]&&findItem(INV.equip[s]);return !!(i&&i.base==='l2_'+id);});}});}catch(e){console.warn('ItemInfo',e);}/* [item-info] status dos itens como no L2 */try{Loja.init({estado:lojaEstado,comprar:function(l,id,q){if(Array.isArray(id)){Net.loja('comprar',{loja:l,l:id});return;}Net.loja('comprar',{loja:l,id:id,qtd:q});},vender:function(uid){Net.loja('vender',Array.isArray(uid)?{l:uid}:{uid:uid});},encantar:function(uid,perg){Net.loja('encantar',{uid:uid,perg:perg||undefined});},venderEsp:function(o){Net.loja('venderesp',o);},sa:function(uid,alvo){Net.loja('sa',{uid:uid,alvo:+alvo});},cristal:function(cor){Net.loja('cristal',{cor:cor});},arm:function(k,o){Net.arm(k,o);},desc:function(i){var b=baseOf(i.base),r=ITM.rarities[i.rar]||{};return {nome:b?b.name:i.base,cor:r.css,raridade:r.name};},usar:usarConsumivel,equip:function(id){var b=baseOf(id);if(!b||(b.weapon&&!armaServe(b)))return null;if(b.tipo&&ITM.armaduraClasse&&S.classe){var _tp=ITM.armaduraClasse[S.classe];if(_tp&&_tp.indexOf(b.tipo)<0)return null;}return {preco:b.l2&&b.preco>0?Loja.precoL2(b):0,nome:b.name,slot:b.slot,grau:b.grau||'sem',tag:grauTag(b),stats:statTxt(b.stats),tipo:ITM.slots[b.slot],ico:window.InvUI?InvUI.icone(b,{tam:30}):''};}});}catch(_){}/* [loja] tecla H = pocao; [graus] equipamento a venda */
 try{SomL2.ambiente('cidade');}catch(_){}/* [sons-l2] vento, ondas e gaivotas de Talking Island */
 /* [ambiente-zonas] a cada 1,5 s escolhe a zona: cidade (dentro da muralha), campo (dia/noite), Cruma, Fortaleza, Pantano, mais a camada de lago por perto */
 function ambZona(){

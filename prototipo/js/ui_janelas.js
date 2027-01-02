@@ -68,6 +68,14 @@
       fechar: function(){ if(window.MorteL2) MorteL2.cancela(); }
     },
     {
+      id: 'pergunta_item',
+      nome: 'Pergunta da lixeira (DialogBox do L2)',
+      prioridade: 99,
+      el: function(){ return document.getElementById('perguntaItem'); },
+      aberta: function(){ return !!document.getElementById('perguntaItem'); },
+      fechar: function(){ if(window.MorteL2) MorteL2.cancelaItem(); }
+    },
+    {
       id: 'painel_admin',
       nome: 'Painel Admin (GM Power)',
       prioridade: 90,

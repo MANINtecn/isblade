@@ -152,7 +152,10 @@
     if(g(SUJO) === '1') pedeSync('PUT', '/api/dados', { chaves: chavesLocais() });
     pedeSync('POST', '/api/conta/sair', {});
     var ch = chavesLocais(); for(var k in ch) remI(k);
-    remI(TOK); remI(USR); remI(REV); remI(SUJO); remI('isblade_active_character_id'); location.reload();
+    remI(TOK); remI(USR); remI(REV); remI(SUJO); remI('isblade_active_character_id'); try { sessionStorage.removeItem('isblade.fluxo'); } catch(x){}
+    /* [sair 02/01/2027] dono: saia e o site jogava de volta para dentro, porque a sessao do site continuava aberta na mesma conta. Agora sai das duas e cai no login do site (sair=1) */
+    if(Conta.ssoAtivo && !/^(localhost|127\.0\.0\.1|192\.168\.)/.test(location.hostname)){ var J = window; try { if(top.__casca) J = top; } catch(x){} J.location.replace(Conta.site + '/?jogar=1&sair=1'); return; }
+    location.reload();
   }
   function quando(f){ if(document.body) f(); else document.addEventListener('DOMContentLoaded', f); }
 

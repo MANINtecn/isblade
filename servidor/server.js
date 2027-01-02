@@ -1047,6 +1047,13 @@ const srv = http.createServer((req, res) => {
 /* [volta 26/12/2026] quem recarrega a pagina (troca de qualidade, F5, queda) volta como estava: MP, CP, buffs e debuffs, recargas, cargas, servitor e cubics ficam guardados por VOLTA_S.
    So no mundo (cidade), so com o personagem vivo. Vida, camera e direcao voltam pelo navegador (cidade.html, [volta]). Antes recarregar enchia tudo e apagava os buffs. */
 const VOLTA_S = 180, VOLTAS = new Map();
+/* [posicao-conta 02/01/2027] dono: saiu do PC e entrou no celular, tem que estar no mesmo lugar. A posicao (e a vida) mora no personagem, no servidor; morto = praca de Dion, como ja era. Vai para o disco a cada 30 s e na saida */
+let posSuja = false;
+function guardaPos(J){
+  if(!J.pers || J.isBot || (Math.abs(J.x) < 400 && Math.abs(J.z) < 400)) return;      /* perto do zero = mundo de Dion ainda nao carregou */
+  J.pers.pos = J.morto || J.hp <= 0 ? { m: 1, t: Date.now() } : { x: r2(J.x), z: r2(J.z), y: r2(J.y || 0), f: r2(J.f || 0), hp: Math.round(J.hp), pm: J.pmax, t: Date.now() }; posSuja = true;
+}
+setInterval(() => { if(posSuja){ posSuja = false; Contas.grava(); } }, 30000).unref();
 function guardaVolta(c, J){
   if(!J.pers || J.isBot || c.mapa !== 'cidade'){ return; } if(J.morto){ VOLTAS.delete(J.cid); return; }
   const t = agora(); for(const [k, v] of VOLTAS) if(t - v.t > VOLTA_S) VOLTAS.delete(k);
@@ -1086,7 +1093,8 @@ wss.on('connection', (ws, req) => {
       if(AUTH){
         conta = Contas.validaToken(m.tk); pers = conta && Array.isArray(conta.pers) ? conta.pers.find(p => p.id === String(m.cid || '')) : null;
         if(!pers){ try { ws.send(JSON.stringify({ t: 'erro', m: conta ? 'Personagem invalido.' : 'Entre na conta.' })); } catch (e) {} return ws.close(); }
-        for(const cc of todosCanais()) for(const o of cc.jog.values()) if(o.cid === pers.id){ try { o.ws.send(JSON.stringify({ t: 'erro', m: 'Este personagem entrou em outro lugar.' })); } catch (e) {} if(o.sai) o.sai(); o.ws.close(); const vw = o.ws; setTimeout(() => { try { vw.terminate(); } catch (e) {} }, 3000); }      /* um personagem, uma conexao. [fantasma 30/12/2026] dono: 'deu lag e apareci eu mesmo na minha tela': sai do mundo NA HORA; antes esperava a conexao caida responder (ate 30 s com dois) */
+        const chv = Admins.chaveDaConta(conta);      /* [um-login 02/01/2027] como no L2: uma conexao por CONTA; quem entra por ultimo fica, o outro recebe k 'outro' e nao reconecta (antes os dois aparelhos ficavam se derrubando) */
+        for(const cc of todosCanais()) for(const o of [...cc.jog.values()]) if(!o.isBot && (o.cid === pers.id || (chv && o.contaChave === chv))){ try { o.ws.send(JSON.stringify({ t: 'erro', k: 'outro', m: 'Este personagem entrou em outro lugar.' })); } catch (e) {} if(o.sai) o.sai(); o.ws.close(); const vw = o.ws; setTimeout(() => { try { vw.terminate(); } catch (e) {} }, 3000); }      /* um personagem, uma conexao. [fantasma 30/12/2026] dono: 'deu lag e apareci eu mesmo na minha tela': sai do mundo NA HORA; antes esperava a conexao caida responder (ate 30 s com dois) */
         m.nome = pers.name; m.raca = pers.charType; m.cls = /magic/.test(pers.charType) ? 'magic' : 'fighter';
       }
       const mapa = MAPAS[m.mapa] ? m.mapa : 'cidade', sid = pers ? pers.id : String(m.sid || ('s' + proxId)).slice(0, 24), mate = colega(mapa, sid); const gJoin = [...grupos.values()].find(x => x.membros.has(sid));
@@ -1124,6 +1132,7 @@ wss.on('connection', (ws, req) => {
       const naSiege = c.mapa === 'cidade' && !!Siege.andamento() && noCastelo(J.x, J.z);
       if(naSiege) J.hpSiege = true; else if(J.hpSiege && typeof m.h === 'number' && m.h > 0 && !J.morto){ J.hpSiege = false; J.hp = J.pmax; }      /* saiu do castelo de pe: volta a regra da cidade */
       if((c.mapa === 'masmorra' || abertoAqui(c, J) || J.hpSiege || ((c.mapa === 'cidade' || c.mapa === 'dion') && !J.duelo)) && typeof m.h === 'number' && !J.morto){ const h = Math.max(0, Math.min(J.pmax, m.h | 0)); if(h <= J.hp || !(t - (J.pvpHitT || 0) < 3)) J.hp = h; if(J.hpSiege && J.hp <= 0 && !J.morto){ J.morto = true; J.tMorte = t; J.mortes = (J.mortes | 0) + 1; difunde(c, { t: 'die', v: J.id, a: 0, nv: J.nome, na: 'guarda' }); } }      /* [siege] caiu nos guardas do castelo: a vida vem do jogo, entao o servidor passa a saber que morreu e controla o reaparecimento */      /* [pk] logo depois de golpe de jogador so aceita vida menor (pacote atrasado nao desfaz o dano) */      /* so para a barra do grupo: na masmorra o combate e do jogo */      /* [23/12/2026] Dion tambem (fora de duelo): o servidor nao sabia do dano dos mobs e qualquer cura ou pocao enchia a vida toda */
+      if(c.mapa === 'cidade') guardaPos(J);
       if(typeof m.f === 'number') J.f = m.f; J.a = String(m.a || 'idle').slice(0, 24); { const ts = +m.ts || 1; J.ts = (ts < 0 ? -1 : 1) * Math.max(.2, Math.min(5, Math.abs(ts))); }      /* negativo = andando de re */
        J.guarda = !!m.g;
       if(SKILLS[m.w] && m.w !== J.arma && !J.morto){ J.arma = m.w; }
@@ -1131,7 +1140,7 @@ wss.on('connection', (ws, req) => {
     else if(m.t === 'conj') conjura(c, J, m); else if(m.t === 'conjfim') fimConj(c, J);      /* [conjuracao-l2] */
     else if(m.t === 'inv'){                                          /* equipar / tirar / descartar: o servidor valida e devolve o estado */
       const t = agora(); if(t - (J.invT || 0) < .08 || !J.pers) return; J.invT = t;
-      const erro = Inv.pedido(J.pers, { k: String(m.k || ''), uid: String(m.uid || '').slice(0, 64), slot: String(m.slot || '').slice(0, 16) });
+      const erro = Inv.pedido(J.pers, { k: String(m.k || ''), uid: String(m.uid || '').slice(0, 64), slot: String(m.slot || '').slice(0, 16), qtd: m.qtd });
       if(!erro) Contas.grava(); envia(J, { t: 'inv', inv: J.pers.inv, erro: erro || undefined }); avisaEnc(c, J);
       if(!erro && NATIVO){ J._st = null; mpIni(J); cpIni(J); enviaProg(J); envia(J, { t: 'mp', v: Math.floor(J.mp || 0), max: J.mpMax || 0, cp: Math.floor(J.cp || 0), cpm: J.cpMax || 0 }); }      /* [02/12/2026 dono] equipou/tirou: status do L2 recalculado na hora (P.Atk, P.Def, M.Def, velocidade...) e enviado; MP/CP max seguem */
     }
@@ -1143,7 +1152,9 @@ wss.on('connection', (ws, req) => {
     }
     else if(m.t === 'loja'){                                         /* comprar consumivel / vender equipamento (data/loja.json) */
       const t = agora(); if(t - (J.lojaT || 0) < .15 || !J.pers) return; J.lojaT = t; let erro = '', aviso = '', gkOk = '';
-      if(m.k === 'comprar'){ const id = String(m.id || '').slice(0, 32), q = m.qtd | 0; erro = Inv.comprar(J.pers, String(m.loja || '').slice(0, 32), id, q); if(!erro) aviso = Inv.loja().consumiveis[id] ? 'Você comprou ' + q + 'x ' + Inv.loja().consumiveis[id].nome + '.' : 'Você comprou ' + Inv.nome(id) + '.'; }
+      if(m.k === 'comprar' && Array.isArray(m.l)){ const r = Inv.comprarLista(J.pers, String(m.loja || '').slice(0, 32), m.l); erro = r.erro; if(r.n){ Contas.grava(); aviso = 'Você comprou ' + r.n + (r.n > 1 ? ' itens da lista.' : ' item da lista.'); } }      /* [lixeira 02/01/2027] */
+      else if(m.k === 'vender' && Array.isArray(m.l)){ const r = Inv.venderLista(J.pers, m.l); erro = r.erro; if(!erro) aviso = (r.n > 1 ? r.n + ' itens vendidos' : 'Item vendido') + ' por ' + r.valor.toLocaleString('pt-BR') + ' Adena.'; }
+      else if(m.k === 'comprar'){ const id = String(m.id || '').slice(0, 32), q = m.qtd | 0; erro = Inv.comprar(J.pers, String(m.loja || '').slice(0, 32), id, q); if(!erro) aviso = Inv.loja().consumiveis[id] ? 'Você comprou ' + q + 'x ' + Inv.loja().consumiveis[id].nome + '.' : 'Você comprou ' + Inv.nome(id) + '.'; }
       else if(m.k === 'encantar'){                                   /* ferreiro Altran */
         const r = Inv.encantar(J.pers, String(m.uid || '').slice(0, 64), m.perg ? String(m.perg).slice(0, 16) : ''); erro = r.erro;
         if(!erro){ aviso = r.ok ? 'Encantamento bem-sucedido: ' + r.nome + ' +' + r.nivel + '.' : r.zerou ? 'O encantamento falhou: ' + r.nome + ' voltou para +0.' : 'O encantamento falhou e ' + r.nome + ' +' + r.nivel + ' se quebrou.'; Contas.grava(); envia(J, { t: 'enc', ok: r.ok ? 1 : 0, zerou: r.zerou ? 1 : 0, nivel: r.nivel, nome: r.nome, slot: r.slot }); avisaEnc(c, J); }
@@ -1386,6 +1397,7 @@ wss.on('connection', (ws, req) => {
       if(g.membros.size >= PARTY_MAX) return; g.membros.set(J.sid, { nome: J.nome, J, ausente: 0 }); J.party = g.id; envieGrupo(g); juntaNaMasmorra(g);
     } else if(m.t === 'pno'){ const A = J.pInv ? c.jog.get(J.pInv.de) : null; J.pInv = null; if(A) envia(A, { t: 'prec', nome: J.nome }); }
     else if(m.t === 'ploot'){ const g = grupoDe(J), r = m.r | 0; if(g && g.lider === J.sid && r >= 0 && r <= 2 && r !== (g.loot | 0)){ g.loot = r; envieGrupo(g); for(const mm of g.membros.values()) if(mm.J) envia(mm.J, { t: 'chat', n: 'Sistema', c: 's', m: 'Divisão dos itens do grupo: ' + ['quem pega fica', 'sorteio', 'por vez'][r] + '.' }); } }      /* [chao] regra do lider (LootRule do aCis) */
+    else if(m.t === 'jogar'){ const t = agora(); if(t - (J.jogT || 0) < .5) return; J.jogT = t; const e = Chao.joga(c, J, m.q, m.x, m.z); if(e && J.pers) envia(J, { t: 'inv', inv: J.pers.inv, erro: e }); }      /* [adena 02/01/2027] */
     else if(m.t === 'pegar'){ const t = agora(); if(t - (J.pegT || 0) < .12) return; J.pegT = t; Chao.pega(c, J, m.id | 0); }
     else if(m.t === 'pleave'){ tiraDoGrupo(J.sid, J, 'saiu'); }
     else if(m.t === 'pkick'){ const g = grupoDe(J); if(g && g.lider === J.sid){ const alvo = [...g.membros].find(([sid, mm]) => mm.J && mm.J.id === (m.to | 0)); if(alvo && alvo[0] !== J.sid) tiraDoGrupo(alvo[0], alvo[1].J, 'expulso'); } }
@@ -1398,7 +1410,7 @@ wss.on('connection', (ws, req) => {
       if(J.duelo && !J.duelo.fim){ const V = c.jog.get(J.duelo.com); fimDuelo(c, J, V, 'saiu'); if(V) V.duelo = null; }
       const gg = grupoDe(J); if(gg){ const mm = gg.membros.get(J.sid); if(mm && mm.J === J){ mm.J = null; mm.ausente = agora(); envieGrupo(gg); } }          /* grupo guarda o lugar por 90 s */
       if(c.mapa === 'masmorra' && c.dg){ const gg = c.gid && grupos.get(c.gid); if(!gg || gg.lider === J.sid){ difunde(c, { t: 'dg', k: 'end', de: J.id }, J); c.dg = null; if(gg){ gg.dg = null; envieGrupo(gg); } } }      /* o lider saiu: a dungeon acaba para todos */
-      guardaVolta(c, J);
+      guardaVolta(c, J); if(posSuja){ posSuja = false; Contas.grava(); }
       c.jog.delete(J.id); difunde(c, { t: 'l', id: J.id }); console.log(`- ${J.nome} ${c.mapa} canal ${c.n} [${c.jog.size}/${CAP}]`);
     }
   }

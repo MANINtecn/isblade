@@ -142,11 +142,23 @@ function comprar(pers, loja, id, qtd){
   const total = c.preco * qtd; if(inv.adena < total) return 'Adena insuficiente (precisa de ' + total + ').';
   inv.adena -= total; inv.consum[id] = (inv.consum[id] || 0) + qtd; return '';
 }
+/* [lixeira 02/01/2027] kit inicial (itens.json -> startL2): is_sellable=false no aCis; nao se vende, so se destroi */
+const doKit = id => !!(D && D.startL2 && Object.values(D.startL2).some(l => Array.isArray(l) && l.includes(id)));
 function vender(pers, uid){
   const inv = garante(pers); if(!inv || !LJ) return { erro: 'Loja indisponivel.' };
   if(equipado(inv, uid)) return { erro: 'Tire o item antes de vender.' };
   const it = inv.items.find(i => i.uid === uid); if(!it) return { erro: 'Item nao encontrado.' };
+  if(doKit(it.base)) return { erro: 'O comerciante não compra itens do kit inicial.' };
   const G = D.graus && D.graus[grauDe(baseDe(it.base))], bv = baseDe(it.base), v = bv && bv.l2 && bv.preco > 0 ? Math.floor(precoBase(bv) / 2) : Math.round((LJ.venda[it.rar] || 1) * ((G && G.venda) || 1)); inv.items = inv.items.filter(i => i.uid !== uid); inv.adena += v; return { erro: '', valor: v, base: it.base, rar: it.rar };
+}
+/* [lixeira 02/01/2027] a lista inteira num pedido so: antes ia um pedido por item e a trava de 0,15 s engolia todos menos o primeiro */
+function venderLista(pers, l){
+  let valor = 0, n = 0, erro = ''; for(const u of [...new Set(l.slice(0, 100).map(x => String(x || '').slice(0, 64)))]){ const r = vender(pers, u); if(r.erro) erro = erro || r.erro; else { valor += r.valor; n++; } }
+  return n ? { erro: '', valor, n } : { erro: erro || 'Item nao encontrado.' };
+}
+function comprarLista(pers, loja, l){
+  let n = 0; for(const p of l.slice(0, 100)){ if(!Array.isArray(p)) continue; const e = comprar(pers, loja, String(p[0] || '').slice(0, 32), p[1]); if(e) return { erro: e, n }; n++; }
+  return { erro: n ? '' : 'Lista vazia.', n };
 }
 /* [espolios 29/12/2026] vende material e pergaminho ao comerciante pela metade do preco de tabela (como no L2). ids = [[id, qtd]] ou 'tudo' (todos os espolios) */
 function venderEsp(pers, ids){
@@ -282,7 +294,12 @@ function pedido(pers, m){
     inv.equip[b.slot] = it.uid; return '';
   }
   if(m.k === 'tirar'){ const s = String(m.slot || ''); delete inv.equip[s]; return ''; }
-  if(m.k === 'descartar'){ if(equipado(inv, m.uid)) return 'Tire o item antes de descartar.'; const n = inv.items.length; inv.items = inv.items.filter(i => i.uid !== m.uid); return inv.items.length < n ? '' : 'Item nao encontrado.'; }
+  if(m.k === 'descartar'){      /* [lixeira 02/01/2027] destruir como no L2 (RequestDestroyItem): pilha com quantidade; item vestido sai do corpo e e destruido */
+    if(m.uid === '__c_adena'){ const q = Number(m.qtd); if(!Number.isSafeInteger(q) || q < 1 || q > inv.adena) return 'Quantidade invalida.'; inv.adena -= q; return ''; }      /* [adena 02/01/2027] */
+    if(String(m.uid).startsWith('__c_')){ const id = m.uid.slice(4), q = Math.floor(+m.qtd || 0), tem = Object.prototype.hasOwnProperty.call(inv.consum || {}, id) ? inv.consum[id] | 0 : 0;
+      if(!tem) return 'Item nao encontrado.'; if(q < 1 || q > tem) return 'Quantidade invalida.'; return tirar(pers, id, q) ? '' : 'Item nao encontrado.'; }
+    for(const s of Object.keys(inv.equip)) if(inv.equip[s] === m.uid) delete inv.equip[s];
+    const n = inv.items.length; inv.items = inv.items.filter(i => i.uid !== m.uid); return inv.items.length < n ? '' : 'Item nao encontrado.'; }
   return 'Pedido desconhecido.';
 }
 
@@ -295,4 +312,4 @@ function temEscudo(pers){ const inv = pers && pers.inv; return !!(inv && inv.equ
 /* [siege 08/12] poe n itens empilhaveis na mochila (devolve quantos couberam) e tira (devolve false se nao tem) */
 function dar(pers, id, n){ const inv = garante(pers); if(!inv || !LJ || !LJ.consumiveis[id] || !(n > 0)) return 0; const tem = inv.consum[id] || 0, cabe = Math.min(pilhaDe(id) - tem, Math.floor(n)); if(cabe > 0) inv.consum[id] = tem + cabe; return Math.max(0, cabe); }
 function tirar(pers, id, n){ const inv = garante(pers); if(!inv || !(n > 0) || (inv.consum[id] || 0) < n) return false; inv.consum[id] -= n; if(!inv.consum[id]) delete inv.consum[id]; return true; }
-module.exports = { base: baseDe, dar, tirar, categoria, tiroDrop, armaBase, armaTipo, armaGrau: pers => grauDe(armaEq(pers)), armaduraTipo, temEscudo, nome: id => (baseDe(id) || { name: id }).name, recarrega: carrega, garante, pedido, comprar, vender, venderEsp, usar, encantar, encArma, armazem, tiro, flecha, garanteArm, loja: () => LJ };
+module.exports = { base: baseDe, dar, tirar, categoria, tiroDrop, armaBase, armaTipo, armaGrau: pers => grauDe(armaEq(pers)), armaduraTipo, temEscudo, nome: id => (baseDe(id) || { name: id }).name, recarrega: carrega, garante, pedido, comprar, comprarLista, vender, venderLista, venderEsp, usar, encantar, encArma, armazem, tiro, flecha, garanteArm, loja: () => LJ };
