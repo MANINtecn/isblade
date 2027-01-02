@@ -68,6 +68,7 @@ const XP_SALAS = { shade: 1, caster: 1, brute: 1, mini_boss: 1, boss: 1 };      
 function ganhaXp(J, v){
   if(!J || J.isBot || !J.pers || !(v > 0)) return; const subiu = Prog.ganha(J.pers, v);
   J.lv = J.pers.level; Contas.grava(); envia(J, Object.assign({ t: 'prog', subiu: subiu ? 1 : 0, ganhou: v }, Prog.info(J.pers)));
+  if(subiu) setTimeout(() => { if(J.canalRef && J.canalRef.jog.get(J.id) === J) difunde(J.canalRef, { t: 'ent_update', id: J.id, lv: J.lv, pmax: J.pmax }, J); }, 1200);      /* [sexta 02/01/2027] quem esta perto ve o nivel e a vida maxima novos na placa (antes so ao reentrar); 1,2 s = a vida maxima nova chega no 'st' dele */
 }
 const catAbate = tipo => { const f = Prog.chefinho(tipo); return f && Math.random() >= f.conta ? 'comum' : Inv.categoria(tipo); };      /* [30/12/2026] chefinho que volta rapido: so parte dos abates conta como mini-chefe para cla e siege. Mini-chefe do mundo aberto larga a lista cheia do chefe (os 35% sao so da DG) */
 function premia(J, tipo, dif, xp, onde){                                   /* adena (e itens do chefe) no abate: o servidor sorteia, guarda e avisa */
