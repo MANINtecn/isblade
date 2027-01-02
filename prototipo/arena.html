@@ -4965,7 +4965,7 @@ function curtoSk(sk){return !!sk&&!sk.proj&&!sk.area&&!sk.mira&&!sk.linha&&!sk.c
 /* [ombro 30/12/2026] dono: 'eu nao consigo subir a mira... arredar ela para o lado, como nos outros jogos'. Camera de combate: sobe e desce igual a padrao e fica por cima do ombro direito.
    Como a camera esta de lado, o golpe sem alvo vai para o ponto onde a linha da mira passa (na altura do corpo, de 5 a 28 m), e nao reto em paralelo. Com alvo na mira nada muda (vai nele). Padrao e isometrica iguais */
 var MIRA_V=new THREE.Vector3();
-function ombroCam(){return NAV.alto&&NAV.view!=='fp'?clamp(NAV.tpDist*.13,.75,1.6):0;}
+function ombroCam(){return NAV.alto&&NAV.view!=='fp'?clamp(NAV.tpDist*.06,.36,.75):0;}/* [01/01/2027] dono: 'ficou muito de lado'; metade do desvio (era .13/.75/1.6) */
 function anguloMira(){
   if(!ombroCam()||soToque())return cam.yaw+Math.PI;
   var o=camera.position,d=MIRA_V.set(0,.08,.5).unproject(camera).sub(o),h=Math.hypot(d.x,d.z);if(h<1e-6)return cam.yaw+Math.PI;
