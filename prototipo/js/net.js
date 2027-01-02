@@ -408,7 +408,8 @@ export const Net = (function(){
   function msg(m){
     var e; if(m.t !== 's'){ N.hist.push(m.t + ' ' + JSON.stringify(m).slice(0, 90)); if(N.hist.length > 60) N.hist.shift(); }
     if(m.alc && window.AlcanceL2) AlcanceL2.cfg(m.alc);      /* [alcance-l2] regulagem do painel: vem na entrada e quando muda */
-    if(m.t === 'w'){
+    if(m.re !== undefined) window.RE_S = !!m.re;      /* [re-no-s] chave do painel: vem na entrada e quando muda */
+    if(m.t === 'w'){ if(!N.fxItem) N.fxItem = setInterval(function(){ if(window.L2FX && L2FX.carregado && L2FX.carregado('it_healing_potion_ta')) clearInterval(N.fxItem); }, 2500);      /* baixa o efeito da pocao antes do 1o uso */
       N.adm = !!m.adm;      /* [trava-admin] o servidor diz se esta conta e' super admin (F10/F8/B so abrem para ela; o servidor tambem recusa os comandos) */
       N.on = true; N.tentando = false; if(perdido){ perdido = false; tentativas = 0; avisoNet(false); } N.id = m.id; if(m.sid) N.sid = m.sid; if(m.prog && ctx.prog) ctx.prog(m.prog, true); N.grupo = m.grp || null; N.eu = m.eu; N.canal = m.canal; N.mapa = m.mapa; N.duelo = null; jaAvisou = false;
       if(ctx.chaoLimpa) ctx.chaoLimpa(); m.jog.forEach(addRemoto); ctx.onEntrou(m); atualizaHud(); ctx.sysMsg((m.mapa === 'pvp' ? 'Arena PvP' : 'Cidade') + ' - canal ' + m.canal + (m.eu.team ? ' - Time ' + (m.eu.team === 'A' ? 'Azul' : 'Vermelho') : ''));
@@ -504,6 +505,7 @@ export const Net = (function(){
     else if(m.t === 'canalsiege'){ if(N.mapa === 'cidade' && N.canal !== 1) N.entrar('cidade', 1); }
     else if(m.t === 'obras'){ if(ctx.obras) ctx.obras(m.l || []); }      /* [siege etapa 2] portoes e torres de pe */
     else if(m.t === 'claerro'){ if(window.ClaUI) ClaUI.erro(m.m); }
+    else if(m.t === 'usafx'){ e = m.id === N.id ? null : remotos.get(m.id); if(ctx.usaFx && (e ? e.vis : m.id === N.id)) ctx.usaFx(m.fx, e && e.grp); }      /* efeito nativo do item em quem usou */
     else if(m.t === 'usou'){ if(ctx.usou) ctx.usou(m); }
     else if(m.t === 'enc'){ if(ctx.enc) ctx.enc(m); }
     else if(m.t === 'arm'){ if(ctx.arm) ctx.arm(m); }

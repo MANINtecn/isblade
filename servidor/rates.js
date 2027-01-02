@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path');
 const PADRAO = path.join(__dirname, 'rates_padrao.json');
 let DIR = path.join(__dirname, 'dados'), R = null, base = {};
-const LIMITES = { MaxLevel: [1, 99], AlcanceArco: [30, 150], AlcanceMagia: [30, 150] }, OUVE = [];                     /* o resto: numero de 0 a 10000 */
+const LIMITES = { MaxLevel: [1, 99], AlcanceArco: [30, 150], AlcanceMagia: [30, 150], ReNoS: [0, 1] }, OUVE = [];                     /* o resto: numero de 0 a 10000 */
 function carrega(){
   try { base = JSON.parse(fs.readFileSync(PADRAO, 'utf8')); } catch(e){ console.error('rates: sem', PADRAO, e.message); base = { RateXp: 1, MaxLevel: 80 }; }
   let ov = {}; try { ov = JSON.parse(fs.readFileSync(path.join(DIR, 'rates.json'), 'utf8')); } catch(e){}
@@ -23,7 +23,7 @@ function muda(novos, quem){
     if(!(k in atual)) return { erro: 'rate desconhecido: ' + k };
     const v = Number(novos[k]), lim = LIMITES[k] || [0, 10000];
     if(!isFinite(v) || v < lim[0] || v > lim[1]) return { erro: k + ' tem que ser um numero de ' + lim[0] + ' a ' + lim[1] };
-    if(k === 'MaxLevel' && !Number.isInteger(v)) return { erro: 'MaxLevel tem que ser inteiro' };
+    if((k === 'MaxLevel' || k === 'ReNoS') && !Number.isInteger(v)) return { erro: k + ' tem que ser inteiro' };
     if(v !== atual[k]) mud[k] = [atual[k], v];
   }
   if(!Object.keys(mud).length) return { ok: true, rates: atual };

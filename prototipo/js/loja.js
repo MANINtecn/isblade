@@ -41,6 +41,8 @@
       '#lojaWin .cel.vz{cursor:default;opacity:.55}#lojaWin .cel:not(.vz):hover{border-color:#d4af37}#lojaWin .cel.sel{border-color:#ffd166;box-shadow:0 0 6px #ffd166,inset 0 0 0 1px #000}#lojaWin .cel img{width:32px;height:32px;display:block;pointer-events:none}#lojaWin .cel .ico{width:32px;height:32px;border:none;background:none;clip-path:none}#lojaWin .cel .ico img,#lojaWin .cel svg{max-width:32px;max-height:32px}' +
       '#lojaWin .cel .qt{position:absolute;right:1px;bottom:0;font:700 9px Tahoma,sans-serif;color:#fff;text-shadow:0 0 2px #000,0 1px 1px #000;pointer-events:none}#lojaWin .cel.caro::after{content:"";position:absolute;inset:0;background:rgba(120,0,0,.35);pointer-events:none}' +
       '#lojaWin .tt{font:11px Tahoma,sans-serif;color:#b09b79;margin:8px 0 3px;display:flex;justify-content:space-between}#lojaWin .info{min-height:52px;margin-top:6px;padding:6px 8px;background:rgba(9,13,22,.9);border:1px solid #3c301c;font:11px Tahoma,sans-serif;color:#cfc6b4}#lojaWin .info b{color:#ffd166;font-size:12px}#lojaWin .info small{display:block;color:#8fa4c2;margin-top:2px}' +
+      /* [janela-fixa 01/01/2027] dono: a loja mudava de tamanho a cada item clicado. Largura e caixa de descricao fixas: texto comprido rola dentro dela e os botoes ficam sempre no mesmo lugar */
+      '#lojaWin.l2g{width:352px;max-width:94vw;max-height:96vh;box-sizing:border-box;scrollbar-width:none}#lojaWin.l2g::-webkit-scrollbar{display:none}#lojaWin .info.fx{height:210px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-content:flex-start;align-items:flex-end}#lojaWin .info.fx .tx .ii{max-height:none;overflow:visible}#lojaWin .info.fx .tx{flex:0 0 100%;height:166px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#6b5a3a #1a1712}@media(max-height:690px){#lojaWin .info.fx{height:150px}#lojaWin .info.fx .tx{height:106px}}@media(max-height:480px){#lojaWin .info.fx{height:104px}#lojaWin .info.fx .tx{height:60px}}' +
       '#lojaWin .pe{display:flex;align-items:center;gap:6px;margin-top:8px;font:11px Tahoma,sans-serif}#lojaWin .pe .tot{margin-right:auto;color:#dcdcdc}#lojaWin .pe .tot b{color:#f5c451}#lojaWin .info button{padding:3px 8px;margin:5px 4px 0 0;font-size:11px}' +
       '#lojaWin .msg{min-height:16px;margin-top:6px;color:#9fb0cc}#lojaPocao{position:fixed;left:84px;top:138px;z-index:61;pointer-events:auto;font:700 11px system-ui,sans-serif;color:#d8ffe2;background:rgba(10,30,20,.78);border:1px solid #2f7a4a;border-radius:6px;padding:6px 10px}';
     document.head.appendChild(st);
@@ -81,20 +83,20 @@
         '<button type="button" data-sam="' + esc(q[0]) + '"' + (pode ? '' : ' disabled style="opacity:.45"') + '>Colocar</button></div>'; });
     return h;
   }
-  function vazias(n, col){ var r = Math.max(col * 2, Math.ceil(n / col) * col) - n, h = ''; for(var i = 0; i < r; i++) h += '<div class="cel vz"></div>'; return h; }
+  function vazias(n, col, li){ var r = Math.max(col * (li || 2), Math.ceil(n / col) * col) - n, h = ''; for(var i = 0; i < r; i++) h += '<div class="cel vz"></div>'; return h; }
   function poe(id, q){ var cc = D.consumiveis[id]; if(cc && cc.lote) q = q * cc.lote; var x = null;      /* [soulshot 05/12/2026] tiro entra de lote em lote (100) */ cesta.forEach(function(c){ if(c.id === id && D.consumiveis[id]) x = c; }); if(x) x.q += q; else cesta.push({ id: id, q: q }); desenha(); }
   function info(sel, it8, s){
     var x = null, k = -1;
     if(sel && sel[0] === 'c') x = it8.filter(function(y){ return 'c:' + y.id === sel; })[0];
     if(sel && sel[0] === 'k'){ k = +sel.slice(2); var c = cesta[k]; x = c && it8.filter(function(y){ return y.id === c.id; })[0]; }
-    if(!x) return '<div class="info"><small>Toque num item para ver; toque duas vezes (ou "Pôr na lista") para comprar.</small></div>';
-    return '<div class="info"><b>' + esc(x.nome) + '</b><small>' + x.det + '</small>' + (x.ii || '') + '<small style="color:#f5c451">' + x.preco.toLocaleString('pt-BR') + ' A' + (k >= 0 && cesta[k].q > 1 ? ' x' + cesta[k].q : '') + '</small>' +
+    if(!x) return '<div class="info fx"><small>Toque num item para ver; toque duas vezes (ou "Pôr na lista") para comprar.</small></div>';
+    return '<div class="info fx"><div class="tx"><b>' + esc(x.nome) + '</b><small>' + x.det + '</small>' + (x.ii || '') + '<small style="color:#f5c451">' + x.preco.toLocaleString('pt-BR') + ' A' + (k >= 0 && cesta[k].q > 1 ? ' x' + cesta[k].q : '') + '</small></div>' +
       (k >= 0 ? '<button type="button" data-rem="' + k + '">Tirar da lista</button>' : '<button type="button" data-add="' + esc(x.id) + '" data-q="1">Pôr na lista</button>' + (x.eq ? '' : '<button type="button" data-add="' + esc(x.id) + '" data-q="10">x10</button>')) + '</div>';
   }
   function desenha(){
     if(!el || el.style.display === 'none') return;
     el.classList.toggle('l2g', lojaAtual !== 'altran' && lojaAtual !== 'wilford');
-    var s = op.estado ? op.estado() : {}, fer = lojaAtual === 'altran', h = '<div class="hd"><b>' + (quemAtual ? quemAtual.toUpperCase() + (fer ? ' · FORJA' : lojaAtual === 'wilford' ? ' · ARMAZÉM' : '') : fer ? 'ALTRAN · FORJA' : lojaAtual === 'wilford' ? 'WILFORD · ARMAZÉM' : lojaAtual === 'mammon' ? 'MAMMON' : 'GALLADUCCI') + '</b><span class="ad">Adena: ' + ((s.adena | 0).toLocaleString('pt-BR')) + '</span><button type="button" data-x="1">Fechar</button></div>' +
+    var s = op.estado ? op.estado() : {}, fer = lojaAtual === 'altran', falta = '', h = '<div class="hd"><b>' + (quemAtual ? quemAtual.toUpperCase() + (fer ? ' · FORJA' : lojaAtual === 'wilford' ? ' · ARMAZÉM' : '') : fer ? 'ALTRAN · FORJA' : lojaAtual === 'wilford' ? 'WILFORD · ARMAZÉM' : lojaAtual === 'mammon' ? 'MAMMON' : 'GALLADUCCI') + '</b><span class="ad">Adena: ' + ((s.adena | 0).toLocaleString('pt-BR')) + '</span><button type="button" data-x="1">Fechar</button></div>' +
       (fer || lojaAtual === 'wilford' ? '' : '<div style="display:flex;gap:6px;margin-bottom:6px"><button type="button" data-aba="comprar" class="' + (aba === 'comprar' ? 'on' : '') + '">Comprar</button><button type="button" data-aba="vender" class="' + (aba === 'vender' ? 'on' : '') + '">Vender</button></div>');
     if(fer) h += '<div style="display:flex;gap:6px;margin-bottom:6px"><button type="button" data-aba="comprar" class="' + (aba !== 'sa' ? 'on' : '') + '">Encantar</button><button type="button" data-aba="sa" class="' + (aba === 'sa' ? 'on' : '') + '">Special Ability (SA)</button></div>';
     if(!s.srv) h += '<div class="msg">' + (fer ? 'A forja' : 'A loja') + ' só funciona conectado ao servidor.</div>';
@@ -131,14 +133,14 @@
       var it8 = itensLoja(s), tot = 0;
       h += '<div class="tt"><span>Itens da loja</span><span>' + it8.length + '</span></div><div class="gr">';
       it8.forEach(function(x){ h += '<div class="cel' + (selG === 'c:' + x.id ? ' sel' : '') + (x.preco > (s.adena | 0) ? ' caro' : '') + '" data-gc="' + esc(x.id) + '" ' + (x.eq ? 'data-ii="' + esc(x.id) + '|0"' : 'title="' + esc(x.nome + ' · ' + x.preco.toLocaleString('pt-BR') + ' A') + '"') + '>' + x.ico + '</div>'; });
-      h += vazias(it8.length, 8) + '</div>';
+      h += vazias(it8.length, 8, 4) + '</div>';
       h += '<div class="tt"><span>Lista de compra</span><span>' + cesta.length + '</span></div><div class="gr min">';
       cesta.forEach(function(c, k){ var x = it8.filter(function(y){ return y.id === c.id; })[0]; if(!x) return; tot += x.preco * c.q;
         h += '<div class="cel' + (selG === 'k:' + k ? ' sel' : '') + '" data-gk="' + k + '" ' + (x.eq ? 'data-ii="' + esc(x.id) + '|0"' : 'title="' + esc(x.nome) + '"') + '>' + x.ico + (c.q > 1 ? '<span class="qt">' + c.q + '</span>' : '') + '</div>'; });
       h += vazias(cesta.length, 8) + '</div>';
       h += info(selG, it8, s);
       h += '<div class="pe"><span class="tot">Total: <b>' + tot.toLocaleString('pt-BR') + '</b> A</span><button type="button" data-lp="1"' + (cesta.length ? '' : ' disabled') + '>Limpar</button><button type="button" data-ok="c"' + (!cesta.length || tot > (s.adena | 0) ? ' disabled' : '') + '>Comprar</button></div>';
-      if(tot > (s.adena | 0)) h += '<div class="msg" style="color:#ff8a5a">Adena insuficiente para a lista.</div>';
+      if(tot > (s.adena | 0)) falta = 'Adena insuficiente para a lista.';
     } else {
       var b = s.bolsa || [], tv = 0, prV = function(it){ return it.vl || Math.round(((D.venda && D.venda[it.rar]) || 1) * (it.vm || 1)); };
       vendaSel = vendaSel.filter(function(u){ return b.some(function(it){ return it.uid === u; }); });
@@ -151,20 +153,21 @@
       }
       h += '<div class="tt"><span>Sua mochila</span><span>' + livres.length + '</span></div><div class="gr">';
       livres.forEach(function(it){ h += '<div class="cel' + (selG === 'v:' + it.uid ? ' sel' : '') + '" data-gv="' + esc(it.uid) + '" data-ii="' + esc(it.base) + '|' + (it.en | 0) + '" style="border-color:' + esc(it.cor || '#2e2a22') + '">' + (it.ico || '') + ((it.en | 0) ? '<span class="qt">+' + (it.en | 0) + '</span>' : '') + '</div>'; });
-      h += vazias(livres.length, 8) + '</div>';
+      h += vazias(livres.length, 8, 4) + '</div>';
       h += '<div class="tt"><span>Lista de venda</span><span>' + vendaSel.length + '</span></div><div class="gr min">';
       vendaSel.forEach(function(u){ var it = b.filter(function(q){ return q.uid === u; })[0]; tv += prV(it);
         h += '<div class="cel' + (selG === 'w:' + u ? ' sel' : '') + '" data-gw="' + esc(u) + '" data-ii="' + esc(it.base) + '|' + (it.en | 0) + '" style="border-color:' + esc(it.cor || '#2e2a22') + '">' + (it.ico || '') + '</div>'; });
       h += vazias(vendaSel.length, 8) + '</div>';
       var sv = selG && /^[vw]:/.test(selG) ? b.filter(function(q){ return q.uid === selG.slice(2); })[0] : null;
       var se = selG && selG.slice(0, 2) === 'e:' && (s.consum[selG.slice(2)] | 0) > 0 ? selG.slice(2) : '', ce = se && D.consumiveis[se], qe = se ? s.consum[se] | 0 : 0, ve = ce ? Math.floor(ce.preco / 2) : 0;
-      h += '<div class="info">' + (ce ? '<b>' + esc(ce.nome) + '</b><small>Você tem ' + qe.toLocaleString('pt-BR') + ' · vende por ' + ve.toLocaleString('pt-BR') + ' A cada</small><button type="button" data-e1="' + esc(se) + '" data-q="1">Vender 1</button>' + (qe > 1 ? '<button type="button" data-e1="' + esc(se) + '" data-q="' + qe + '">Vender ' + qe.toLocaleString('pt-BR') + ' por ' + (ve * qe).toLocaleString('pt-BR') + ' A</button>' : '') : sv ? '<b style="color:' + esc(sv.cor || '#ffd166') + '">' + ((sv.en | 0) ? '+' + (sv.en | 0) + ' ' : '') + esc(sv.nome) + '</b><small>' + 'Vende por ' + prV(sv) + ' A</small>' + (window.ItemInfo ? ItemInfo.html(sv.base, sv.en) : '') +
+      h += '<div class="info fx">' + (ce ? '<div class="tx"><b>' + esc(ce.nome) + '</b><small>Você tem ' + qe.toLocaleString('pt-BR') + ' · vende por ' + ve.toLocaleString('pt-BR') + ' A cada</small></div><button type="button" data-e1="' + esc(se) + '" data-q="1">Vender 1</button>' + (qe > 1 ? '<button type="button" data-e1="' + esc(se) + '" data-q="' + qe + '">Vender ' + qe.toLocaleString('pt-BR') + ' por ' + (ve * qe).toLocaleString('pt-BR') + ' A</button>' : '') : sv ? '<div class="tx"><b style="color:' + esc(sv.cor || '#ffd166') + '">' + ((sv.en | 0) ? '+' + (sv.en | 0) + ' ' : '') + esc(sv.nome) + '</b><small>' + 'Vende por ' + prV(sv) + ' A</small>' + (window.ItemInfo ? ItemInfo.html(sv.base, sv.en) : '') + '</div>' +
         (selG[0] === 'v' ? '<button type="button" data-addv="' + esc(sv.uid) + '">Pôr na lista</button>' : '<button type="button" data-remv="' + esc(sv.uid) + '">Tirar da lista</button>') :
         '<small>' + (b.length ? 'Toque num item para ver; toque duas vezes (ou "Pôr na lista") para vender.' : 'Nada para vender (o que está equipado não aparece).') + '</small>') + '</div>';
       h += '<div class="pe"><span class="tot">Total: <b>' + tv.toLocaleString('pt-BR') + '</b> A</span><button type="button" data-lp="1"' + (vendaSel.length ? '' : ' disabled') + '>Limpar</button><button type="button" data-ok="v"' + (vendaSel.length ? '' : ' disabled') + '>Vender</button></div>';
     }
-    h += '<div class="msg" id="lojaMsg">' + esc(L._msg || '') + '</div>';
-    el.innerHTML = h;
+    h += '<div class="msg" id="lojaMsg"' + (falta ? ' style="color:#ff8a5a"' : '') + '>' + esc(falta || L._msg || '') + '</div>';
+    var rol = [].map.call(el.querySelectorAll('.gr'), function(g){ return g.scrollTop; }); el.innerHTML = h;
+    if(el._rol === lojaAtual + aba) [].forEach.call(el.querySelectorAll('.gr'), function(g, i){ if(rol[i]) g.scrollTop = rol[i]; }); el._rol = lojaAtual + aba;      /* a grade nao volta para o topo ao clicar num item */
     el.querySelector('[data-x]').onclick = L.fechar;
     [].forEach.call(el.querySelectorAll('[data-aba]'), function(x){ x.onclick = function(){ aba = x.getAttribute('data-aba'); L._msg = ''; selG = null; desenha(); }; });
     [].forEach.call(el.querySelectorAll('[data-sc]'), function(x){ x.onclick = function(){ if(op.cristal) op.cristal(x.getAttribute('data-sc')); }; });

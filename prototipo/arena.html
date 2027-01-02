@@ -462,7 +462,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/mago_fx.js?v=4"></script>
 <script src="js/mago_fx2.js?v=1"></script>
 <script src="js/clerigo_fx.js?v=9"></script>
-<script src="js/l2fx.js?v=27"></script>
+<script src="js/l2fx.js?v=28"></script>
 <script src="js/marca_area.js?v=1"></script><script src="js/mira_skill.js?v=1"></script><script src="js/veneno_l2.js?v=4"></script>
 <script src="js/morte_l2.js?v=1"></script>
 <script src="js/vfx_l2.js?v=5"></script>
@@ -480,7 +480,7 @@ body:not(.combo-ui) #panel,body:not(.combo-ui) #chain,body:not(.combo-ui) #winba
 <script src="js/chat.js?v=6"></script>
 <script src="js/musica.js?v=2"></script>
 <script src="js/alvo_l2.js?v=30"></script>
-<script src="js/item_info.js?v=3"></script><script src="js/loja.js?v=14"></script>
+<script src="js/item_info.js?v=3"></script><script src="js/loja.js?v=15"></script>
 <script src="js/arma_grau.js?v=55"></script><script src="js/armadura_l2.js?v=2"></script>
 <script src="js/expedicao.js?v=8"></script>
 <script src="js/modo_camera.js?v=1"></script>
@@ -720,7 +720,7 @@ import * as THREE from './lib/vendor.js';
 window.AssetsWeb && window.AssetsWeb.instala(THREE.GLTFLoader, THREE);      /* [assets-web] troca a origem pela entrega (meshopt + WebP/KTX2); regras em REGRAS_ASSETS_WEB.md */
 /* >>> CLAUDE [guardiao] 2026-10-27 — modulo do Guardiao e regras de classe por arma */
 import { Guardiao } from './js/guardiao.js?v=56';
-import { Net } from './js/net.js?v=109';
+import { Net } from './js/net.js?v=110';
 import { CC } from './js/cc.js?v=1';
 /* >>> CLAUDE [perchar] dados de PROGRESSO por personagem (inventario, escolha de skills, maestria, DGs feitas): chave = base + '.' + id do personagem ativo.
    Migracao: os dados antigos (globais) ficam com o PRIMEIRO personagem que carregar depois desta mudanca; os outros comecam do zero. */
@@ -739,7 +739,7 @@ function ckSet(k,v){try{localStorage.setItem(ck(k),v);}catch(_){}}
 import { Torre } from './js/torre.js?v=11';
 var TORRE_MODE=/[?&]mapa=torre/.test(location.search);var MAPA_ABERTO=(location.search.match(/[?&]mapa=(fortress|blazing_swamp|curuma|dion)/)||[])[1]||null;/* [mapas-abertos] */var TORRE_DG=!/[?&]dg=classica/.test(location.search);/* DG da torre: portal -> dificuldade -> torre (?dg=classica volta as salas antigas) */window.Torre=Torre;/* >>> CLAUDE [torre] mapa da torre do Baium (3 andares); ?mapa=torre&cenario=0 */
 /* <<< CLAUDE [guardiao] */
-import { MuHud } from './js/mu_hud.js?v=73';
+import { MuHud } from './js/mu_hud.js?v=74';
 
 window.THREE = THREE;
 THREE.Texture.DEFAULT_ANISOTROPY = QUAL.aniso || 1;/* [nitidez 29/12] chao, telhado e parede vistos de lado sem borrar */
@@ -2952,6 +2952,7 @@ function playerLoco(){
   if((want==='run'||want==='run_hand'||want.indexOf('L_Run')===0||want==='Run_1HS_MFighter'||want==='Run_1HS'||want==='g_run_rest')&&d.cur){
     d.cur.timeScale = clamp(Math.hypot(S.vx,S.vz)/RUN, 0.75, S.sprint?2.05:1.15);
   }
+  if(d.cur&&S.walking&&!S.guard){var _re=performance.now()-(S.reT||-9e9)<250&&S.vx*Math.sin(S.face)+S.vz*Math.cos(S.face)<0;if(_re!==(d.cur.timeScale<0))d.cur.timeScale=-d.cur.timeScale;}/* [re-no-s] passada ao contrario; os outros jogadores recebem a mesma velocidade */
 
 }
 
@@ -4843,6 +4844,9 @@ function applyView(){
 
 function setTouch(v){if(MOUSE.touch!==v){MOUSE.touch=v;applyMode();}}
 
+/* [re-no-s 01/01/2027] dono: 'quando era S, o personagem recuava dando re'. PC com a mira presa: no S (e S+A, S+D) o corpo fica virado para a mira e recua com a corrida nativa ao contrario.
+   Correndo (Shift) vira e foge; celular, isometrica e mouse solto: como sempre. Liga e desliga no painel do l2ikarus.com (ReNoS) */
+function reNoS(){return window.RE_S!==false&&NAV.mode==='dn'&&NAV.locked&&!NAV.iso&&!MOUSE.touch&&!S.sprint&&!!(keys['s']||keys['arrowdown'])&&!(keys['w']||keys['arrowup']);}
 function moveVec(){
 
   var ix=(keys['d']||keys['arrowright']?1:0)-(keys['a']||keys['arrowleft']?1:0);
@@ -8763,7 +8767,7 @@ function frame2(dt,T){
 
     tvx=mv.x*spd;tvz=mv.z*spd;if(S.sprint&&S.dashT>DASH_T*.75&&mv.m>.1){S.vx=tvx;S.vz=tvz;}/* [dash] arrancada instantanea */
 
-    if(!S.guard&&!an0){var tf=Math.atan2(mv.x,mv.z);S.face+=clamp(angDiff(S.face,tf),-13*dt,13*dt);}
+    if(!S.guard&&!an0){var tf=Math.atan2(mv.x,mv.z);if(reNoS()){var _ra=aimAngle();S.reT=performance.now();tf=_ra+clamp(angDiff(_ra,tf+Math.PI),-.8,.8)*.5;}/* [re-no-s] na diagonal o corpo abre um pouco, para o pe nao patinar */S.face+=clamp(angDiff(S.face,tf),-13*dt,13*dt);}
 
   }
 
@@ -10129,6 +10133,7 @@ try{ChaoItens.init({agacha:function(){try{AcoesL2.pega();}catch(_){}},THREE:THRE
   livre:function(){return NAV.iso||!NAV.locked;},prepara:function(r){try{prepShaders(r);}catch(_){}}});}catch(e){console.warn('chao',e);}/* [chao 29/12/2026] itens caidos (js/chao_itens.js) */
 Net.init({
   suporte:suporteRecebe,alvoSuporte:alvoSuporte,/* [clerigo] fase 2 */
+  usaFx:function(fx,g){var o=g||(vrm&&vrm.root);if(o&&window.L2FX&&L2FX.tem(fx))L2FX.toca(fx,{segue:o,y0:1});},/* [pocao] efeito nativo do item, preso no corpo */
   curaFx:function(m,x,z){if(m&&m.fx&&m.fx!=='l2'&&window.L2FX&&L2FX.tem(m.fx)){try{L2FX.toca(m.fx,{x:x,y:(window.fxChao?fxChao(x,z):0)+1,z:z});SFX.play('bp1_hit');}catch(_){}return;}/* [l2fx] cura com o efeito nativo */if(m&&m.fx==='l2'&&window.ElementalFX&&ElementalFX.pronto){try{ElementalFX.cura(x,z,(m.q|0)>=150);SFX.play('bp1_hit');}catch(_){}return;}/* [classes-l2] cura do Bishop */if(m&&m.de&&window.ClerigoFX&&ClerigoFX.pronto)try{ClerigoFX.cura(x,z,(m.q|0)>=40);SFX.play('c_s1_hit');}catch(_){}},livroRemoto:function(r,on){livroNoRig(r,false);},/* [clerigo] sem livro */
   armaRemota:function(rig,b){try{ArmaGrau.aplica(rig,b?baseOf(b):null,attachL2Item);}catch(_){}},/* [graus] arma do grau nos outros jogadores */
   ms:mobSrvSnap,mdmg:mobSrvDano,mtiro:mobSrvTiro,mtele:function(e){if(window.MobFx)MobFx.chefe(e,mobFxCtx);},mhab:function(e){if(window.MobFx)MobFx.recebe(e,mobFxCtx);},/* [skills-mob] */mfxr:mobSrvFxRes,dgs:dgsRecebe,/* [mobs-servidor] [dg-servidor] */

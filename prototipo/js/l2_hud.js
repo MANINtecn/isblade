@@ -562,11 +562,12 @@ export const L2Hud = {
 
   /* [tiro-ligado 24/12/2026] brilho nativo no slot do Soulshot/Spiritshot ligado; roda no laco da HUD porque ligar/desligar vem do servidor e nao redesenha a barra */
   marcaTiros: function() {
-    var self = this, L = typeof window.__ssAuto === 'function' ? window.__ssAuto() : [];
+    var self = this, L = typeof window.__ssAuto === 'function' ? window.__ssAuto() : [], lig = [], B = typeof window.__sup === 'function' && window.__sup().bL2, ag = performance.now() / 1000;
+    if (B) for (var g in B) if (/^liga\d+$/.test(g) && B[g].ate > ag) lig.push([g.slice(4), B[g].n]);      /* [ligada 01/01/2027] dono: skill de ligar e desligar (Vicious Stance, Accuracy...) ativa brilha no slot igual ao Soulshot */
     document.querySelectorAll('.l2-sc-slot').forEach(function(el, i) {
       var d = self.slots[i], a = el.querySelector('.l2-sc-auto-border'), v;
       if (!a) return;
-      v = d && d.type === 'item' && L.indexOf(d.consumKey || d.id) >= 0 && ehTiroL2(d) ? 'block' : 'none';
+      v = d && (d.type === 'item' ? L.indexOf(d.consumKey || d.id) >= 0 && ehTiroL2(d) : d.type === 'skill' && lig.some(function(x) { return x[1] === d.name || new RegExp('skill0*' + x[0] + '\\.').test(d.ico || ''); })) ? 'block' : 'none';
       if (a.style.display !== v) a.style.display = v;
     });
   },

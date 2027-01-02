@@ -19,5 +19,7 @@
   "_alcanceNota": "01/01/2027 (dono): alcance em % do L2 original (100 = arco 500 e Wind Strike 600 do aCis).",
   "AlcanceArco": 100,
   "AlcanceMagia": 100,
+  "_reNota": "01/01/2027 (dono): 1 = no PC, com a mira presa, o S recua de frente para a mira (estilo Dragon Nest); 0 = o personagem vira e corre, como era.",
+  "ReNoS": 1,
   "MaxLevel": 80
 }
